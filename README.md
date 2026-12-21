@@ -10,7 +10,8 @@ und er pflegt sich selbst: Einträge werden automatisch gefunden, beschrieben, g
 ## Einen Eintrag vorschlagen
 
 Ein [Issue mit der Vorlage „Eintrag vorschlagen“](https://github.com/discostu105/ai-hub-austria/issues/new?template=eintrag.yml)
-anlegen und eine Adresse angeben. Mehr ist nicht nötig.
+anlegen und eine Adresse angeben. Mehr ist nicht nötig. Die Adresse landet als eigene Datei in `catalog/submissions/`
+und kommt beim nächsten täglichen Lauf vorne in die Warteschlange.
 
 ## Wie es funktioniert
 

@@ -1,12 +1,12 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { loadEntries, catalogErrors, isPublicHttpsUrl, slugify } from '../scripts/lib.mjs';
+import { loadEntries, catalogErrors, isPublicHttpsUrl, slugify, mergeSubmissions } from '../scripts/lib.mjs';
 import { classify, nextState } from '../scripts/check.mjs';
-import { gate } from '../scripts/enrich.mjs';
-import { extractUrl } from '../scripts/submit.mjs';
+import { gate, afterFailure, ServiceError } from '../scripts/enrich.mjs';
+import { extractUrl, decide } from '../scripts/submit.mjs';
 import { assemble, score, themeOf, locate } from '../scripts/build.mjs';
 import worker, { handleRpc, search, searchResources } from '../mcp/worker.mjs';
-import { toEntry } from '../scripts/import-apps.mjs';
+import { toEntry, dueForCheck } from '../scripts/import-apps.mjs';
 import { parseOpenApi, parseWfs, parseWms, parseWmts, parseDataGvAt, clean, normalizePublisher, mergePublishers, publisherResources } from '../scripts/describe.mjs';
 
 const entries = loadEntries().map((l) => l.entry);
@@ -270,4 +270,52 @@ test('Nicht gefundene Seiten werden nach einer Woche archiviert, Ausfälle erst 
   const out = nextState(undefined, { status: 'down', http: 0, ms: 1 }, '2026-01-01T00:00:00Z');
   assert.equal(nextState(out, { status: 'down', http: 0, ms: 1 }, '2026-01-09T00:00:00Z').archived, false);
   assert.equal(nextState(first, { status: 'blocked', http: 403, ms: 1 }, '2026-01-09T00:00:00Z').archived, undefined);
+});
+
+test('Störungen bei Schlüssel, Guthaben oder Rate-Limit kosten den Kandidaten keinen Versuch', () => {
+  assert.equal(afterFailure({}, new ServiceError('Modell-API antwortet mit HTTP 400: credit balance too low')), 'stop');
+  assert.equal(afterFailure({ attempts: 2 }, new ServiceError('GitHub-API antwortet mit HTTP 403')), 'stop');
+  assert.equal(afterFailure({}, new Error('Seite nicht erreichbar (HTTP 404)')), 'retry');
+  assert.equal(afterFailure({ attempts: 1 }, new Error('Seite nicht erreichbar')), 'retry');
+  assert.equal(afterFailure({ attempts: 2 }, new Error('Seite nicht erreichbar')), 'reject');
+});
+
+test('Einreichungen kommen vorne in die Warteschlange, ohne Doppelte', () => {
+  const queue = [{ url: 'https://github.com/a/b', source: 'github' }];
+  const merged = mergeSubmissions(queue, [
+    { url: 'https://example.at/', source: 'submission' },
+    { url: 'https://GitHub.com/A/B/', source: 'submission' },
+    { url: 'https://example.at', source: 'submission' },
+  ]);
+  assert.deepEqual(merged.map((c) => c.url), ['https://example.at/', 'https://github.com/a/b']);
+});
+
+test('Einreichung: bekannte, wartende und abgelehnte Adressen werden erkannt, auch anders geschrieben', () => {
+  const state = {
+    entries: [{ urls: { home: 'https://im-katalog.at/' } }],
+    queue: [{ url: 'https://github.com/x/y' }],
+    pending: [{ url: 'https://eingereicht.at' }],
+    rejected: { 'https://abgelehnt.at': { reason: 'kein Österreich-Bezug' } },
+  };
+  assert.match(decide(null, state).reply, /keine gültige/);
+  assert.match(decide('https://im-katalog.at', state).reply, /bereits im Katalog/);
+  assert.match(decide('https://github.com/X/Y/', state).reply, /Warteschlange/);
+  assert.match(decide('https://eingereicht.at/', state).reply, /Warteschlange/);
+  assert.match(decide('https://abgelehnt.at/', state).reply, /kein Österreich-Bezug/);
+  assert.match(decide('https://neu.at', { ...state, queue: Array(200).fill({ url: 'https://q.at' }) }).reply, /voll/);
+  const { candidate } = decide('https://neu.at', state);
+  assert.equal(candidate.url, 'https://neu.at');
+  assert.equal(candidate.source, 'submission');
+});
+
+test('Import: nicht antwortende Adressen werden dreimal im Wochenabstand geprüft, alles andere nur einmal', () => {
+  const now = Date.parse('2026-12-21');
+  const dead = (date, attempts) => ({ status: 'übersprungen', reason: 'Adresse antwortet nicht', date, ...(attempts ? { attempts } : {}) });
+  assert.equal(dueForCheck(undefined, now), true);
+  assert.equal(dueForCheck({ status: 'aufgenommen', entry: 'x', date: '2020-01-01' }, now), false);
+  assert.equal(dueForCheck({ status: 'übersprungen', reason: 'kein eigener Auftritt', date: '2020-01-01' }, now), false);
+  assert.equal(dueForCheck(dead('2026-12-20'), now), false, 'noch keine Woche vergangen');
+  assert.equal(dueForCheck(dead('2026-12-14'), now), true, 'alter Eintrag ohne Zähler gilt als ein Versuch');
+  assert.equal(dueForCheck(dead('2026-12-14', 2), now), true);
+  assert.equal(dueForCheck(dead('2026-12-14', 3), now), false, 'nach drei Versuchen endgültig');
 });

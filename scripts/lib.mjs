@@ -8,6 +8,8 @@ import addFormats from 'ajv-formats';
 export const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 export const CATALOG = join(ROOT, 'catalog');
 export const ENTRIES_DIR = join(CATALOG, 'entries');
+// Each submission lands in its own file, so the submission workflow and the daily run never edit the same file.
+export const SUBMISSIONS_DIR = join(CATALOG, 'submissions');
 export const USER_AGENT = 'ai-hub-austria-bot/1.0 (+https://github.com/discostu105/ai-hub-austria)';
 
 export function readJson(path, fallback) {
@@ -25,6 +27,32 @@ export function loadEntries() {
     .filter((f) => f.endsWith('.yaml'))
     .sort()
     .map((f) => ({ file: f, entry: YAML.parse(readFileSync(join(ENTRIES_DIR, f), 'utf8')) }));
+}
+
+export function readSubmissions() {
+  if (!existsSync(SUBMISSIONS_DIR)) return [];
+  return readdirSync(SUBMISSIONS_DIR)
+    .filter((f) => f.endsWith('.json'))
+    .sort()
+    .map((f) => ({ path: join(SUBMISSIONS_DIR, f), candidate: readJson(join(SUBMISSIONS_DIR, f)) }));
+}
+
+// The same address in comparable form: a GitHub repository by owner/name, anything else without trailing slash.
+export function candidateKey(url) {
+  const lower = String(url).toLowerCase();
+  return githubRepo(lower) ?? lower.replace(/\/+$/, '');
+}
+
+// Puts submissions at the front of the queue, since a person asked for them; addresses already queued are not added twice.
+export function mergeSubmissions(queue, submissions) {
+  const keys = new Set(queue.map((c) => candidateKey(c.url)));
+  const fresh = [];
+  for (const c of submissions) {
+    if (!c?.url || keys.has(candidateKey(c.url))) continue;
+    keys.add(candidateKey(c.url));
+    fresh.push(c);
+  }
+  return [...fresh, ...queue];
 }
 
 export function writeEntry(entry) {

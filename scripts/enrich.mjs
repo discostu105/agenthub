@@ -2,10 +2,11 @@
 // An LLM drafts the entry; deterministic gates decide whether it is accepted.
 // Everything fetched from a candidate is untrusted text: the model only fills fields,
 // and every field is checked again here before anything is written.
+import { rmSync } from 'node:fs';
 import { join } from 'node:path';
 import {
   CATALOG, loadEntries, readJson, writeJson, writeEntry, entryErrors, fetchWithTimeout,
-  githubHeaders, githubRepo, isPublicHttpsUrl, slugify, today,
+  githubHeaders, githubRepo, isPublicHttpsUrl, slugify, today, readSubmissions, mergeSubmissions,
 } from './lib.mjs';
 
 const QUEUE_FILE = join(CATALOG, 'candidates.json');
@@ -43,6 +44,29 @@ Otherwise answer with these fields:
 - "spec": OpenAPI/WSDL URL from the source, else null
 - "austria_evidence": a short phrase copied verbatim from the source that shows the relation to Austria`;
 
+// Trouble on the catalog's side: a missing or exhausted API key, a rate limit, an outage. The candidate is not at fault,
+// so the run stops and the candidate keeps its place in the queue without losing an attempt.
+export class ServiceError extends Error {}
+
+// What happens to a candidate whose processing failed: 'stop' the run, 'retry' it on a later run, or 'reject' it.
+export function afterFailure(candidate, err) {
+  if (err instanceof ServiceError) return 'stop';
+  return (candidate.attempts ?? 0) + 1 < 3 ? 'retry' : 'reject';
+}
+
+async function githubApi(url, accept) {
+  let res;
+  try {
+    res = await fetchWithTimeout(url, { headers: { ...githubHeaders(), ...(accept ? { accept } : {}) } });
+  } catch (err) {
+    throw new ServiceError(`GitHub-API nicht erreichbar (${err.message})`);
+  }
+  if (res.status === 401 || res.status === 403 || res.status === 429 || res.status >= 500) {
+    throw new ServiceError(`GitHub-API antwortet mit HTTP ${res.status}`);
+  }
+  return res;
+}
+
 function stripHtml(html) {
   return html.replace(/<(script|style|noscript)[\s\S]*?<\/\1>/gi, ' ').replace(/<[^>]+>/g, ' ')
     .replace(/&nbsp;/g, ' ').replace(/&amp;/g, '&').replace(/\s+/g, ' ').trim();
@@ -51,12 +75,10 @@ function stripHtml(html) {
 async function loadSource(candidate) {
   const repo = githubRepo(candidate.url);
   if (repo) {
-    const meta = await fetchWithTimeout(`https://api.github.com/repos/${repo}`, { headers: githubHeaders() });
+    const meta = await githubApi(`https://api.github.com/repos/${repo}`);
     if (!meta.ok) throw new Error(`Repository nicht lesbar (HTTP ${meta.status})`);
     const info = await meta.json();
-    const readmeRes = await fetchWithTimeout(`https://api.github.com/repos/${repo}/readme`, {
-      headers: { ...githubHeaders(), accept: 'application/vnd.github.raw+json' },
-    });
+    const readmeRes = await githubApi(`https://api.github.com/repos/${repo}/readme`, 'application/vnd.github.raw+json');
     const readme = readmeRes.ok ? await readmeRes.text() : '';
     const text = [
       `Repository: ${info.full_name}`, `Description: ${info.description ?? ''}`, `Homepage: ${info.homepage ?? ''}`,
@@ -73,17 +95,23 @@ async function loadSource(candidate) {
 }
 
 async function draftWithModel(source, knownIds) {
-  const res = await fetchWithTimeout('https://api.anthropic.com/v1/messages', {
-    method: 'POST',
-    headers: { 'content-type': 'application/json', 'x-api-key': process.env.ANTHROPIC_API_KEY, 'anthropic-version': '2023-06-01' },
-    body: JSON.stringify({
-      model: MODEL,
-      max_tokens: 1200,
-      system: SYSTEM,
-      messages: [{ role: 'user', content: `<known_entries>${knownIds.join(', ')}</known_entries>\n<source>\n${source.text}\n</source>` }],
-    }),
-  }, 60000);
-  if (!res.ok) throw new Error(`Modell-API antwortet mit HTTP ${res.status}`);
+  let res;
+  try {
+    res = await fetchWithTimeout('https://api.anthropic.com/v1/messages', {
+      method: 'POST',
+      headers: { 'content-type': 'application/json', 'x-api-key': process.env.ANTHROPIC_API_KEY, 'anthropic-version': '2023-06-01' },
+      body: JSON.stringify({
+        model: MODEL,
+        max_tokens: 1200,
+        system: SYSTEM,
+        messages: [{ role: 'user', content: `<known_entries>${knownIds.join(', ')}</known_entries>\n<source>\n${source.text}\n</source>` }],
+      }),
+    }, 60000);
+  } catch (err) {
+    throw new ServiceError(`Modell-API nicht erreichbar (${err.message})`);
+  }
+  // Every refusal of the model API is the catalog's problem: a bad key, no credit (that comes as HTTP 400), a rate limit.
+  if (!res.ok) throw new ServiceError(`Modell-API antwortet mit HTTP ${res.status}: ${(await res.text().catch(() => '')).slice(0, 200)}`);
   const body = await res.json();
   const text = (body.content ?? []).filter((b) => b.type === 'text').map((b) => b.text).join('');
   const start = text.indexOf('{');
@@ -169,7 +197,8 @@ if (import.meta.url === `file://${process.argv[1]}`) {
     console.log('ANTHROPIC_API_KEY fehlt: Anreicherung übersprungen.');
     process.exit(0);
   }
-  const queue = readJson(QUEUE_FILE, []);
+  const submitted = readSubmissions();
+  const queue = mergeSubmissions(readJson(QUEUE_FILE, []), submitted.map((s) => s.candidate));
   const rejected = readJson(REJECTED_FILE, {});
   // id -> host or name that must appear in a source before builds_on is believed
   const existing = new Map(loadEntries().map(({ entry }) => {
@@ -179,7 +208,8 @@ if (import.meta.url === `file://${process.argv[1]}`) {
   const batch = queue.splice(0, MAX_PER_RUN);
   let accepted = 0;
 
-  for (const candidate of batch) {
+  for (let i = 0; i < batch.length; i++) {
+    const candidate = batch[i];
     let outcome;
     try {
       if (!isPublicHttpsUrl(candidate.url)) throw new Error('keine öffentliche https-Adresse');
@@ -188,9 +218,15 @@ if (import.meta.url === `file://${process.argv[1]}`) {
       outcome = gate(draft, source, candidate, existing);
       if (outcome.entry && !(await isLive(outcome.entry.urls.home))) outcome = { reject: 'Adresse antwortet nicht' };
     } catch (err) {
-      // Model or network trouble is not the candidate's fault: retry on a later run, up to three times.
+      const next = afterFailure(candidate, err);
+      if (next === 'stop') {
+        queue.unshift(...batch.slice(i));
+        console.log(`::warning::Anreicherung abgebrochen, ${batch.length - i} Kandidaten bleiben in der Warteschlange: ${err.message}`);
+        break;
+      }
+      // A page that fails to load may come back: retry on a later run, up to three times.
       candidate.attempts = (candidate.attempts ?? 0) + 1;
-      if (candidate.attempts < 3) { queue.push(candidate); console.log(`  später erneut: ${candidate.url} (${err.message})`); continue; }
+      if (next === 'retry') { queue.push(candidate); console.log(`  später erneut: ${candidate.url} (${err.message})`); continue; }
       outcome = { reject: `Fehler: ${err.message}` };
     }
     if (outcome.entry) {
@@ -205,5 +241,7 @@ if (import.meta.url === `file://${process.argv[1]}`) {
   }
   writeJson(QUEUE_FILE, queue);
   writeJson(REJECTED_FILE, rejected);
+  // The submissions are in the queue now; their files can go.
+  for (const s of submitted) rmSync(s.path);
   console.log(`${accepted} aufgenommen, ${batch.length - accepted} verworfen oder vertagt, ${queue.length} offen.`);
 }

@@ -1,7 +1,7 @@
 // Finds new candidates on GitHub and queues them in catalog/candidates.json.
 // Candidates are only suggestions; enrich.mjs decides whether they become entries.
 import { join } from 'node:path';
-import { CATALOG, loadEntries, readJson, writeJson, fetchWithTimeout, githubHeaders, githubRepo, today } from './lib.mjs';
+import { CATALOG, loadEntries, readJson, writeJson, readSubmissions, fetchWithTimeout, githubHeaders, githubRepo, today } from './lib.mjs';
 
 const QUEUE_FILE = join(CATALOG, 'candidates.json');
 const REJECTED_FILE = join(CATALOG, 'rejected.json');
@@ -25,7 +25,7 @@ for (const { entry } of loadEntries()) {
 }
 const queue = readJson(QUEUE_FILE, []);
 const rejected = readJson(REJECTED_FILE, {});
-for (const c of queue) known.add((githubRepo(c.url) ?? c.url).toLowerCase());
+for (const c of [...queue, ...readSubmissions().map((s) => s.candidate)]) known.add((githubRepo(c.url) ?? c.url).toLowerCase());
 for (const url of Object.keys(rejected)) known.add((githubRepo(url) ?? url).toLowerCase());
 
 const twoYearsAgo = Date.now() - 2 * 365 * 86400000;

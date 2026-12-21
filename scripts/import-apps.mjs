@@ -11,6 +11,17 @@ import { clean } from './describe.mjs';
 const API = 'https://www.data.gv.at/api/hub/search/search?filter=resource_applications';
 const SEEN_FILE = join(CATALOG, 'imported.json');
 const MAX_NEW_PER_RUN = Number(process.env.IMPORT_MAX ?? 1200);
+const DEAD = 'Adresse antwortet nicht';
+const RETRY_AFTER_DAYS = 7;
+const MAX_LIVENESS_ATTEMPTS = 3;
+
+// Whether an application should be looked at in this run. Most outcomes are final, but an address that did not
+// answer may have been down only for a moment: it gets three tries, a week apart. Older records without a count had one.
+export function dueForCheck(record, now = Date.now()) {
+  if (!record) return true;
+  if (record.reason !== DEAD) return false;
+  return (record.attempts ?? 1) < MAX_LIVENESS_ATTEMPTS && now - Date.parse(record.date) >= RETRY_AFTER_DAYS * 86400000;
+}
 
 // Publishers of the datasets an application uses, mapped to the catalog entry that stands for them.
 export const PUBLISHERS = {
@@ -162,7 +173,7 @@ if (import.meta.url === `file://${process.argv[1]}`) {
     console.log(`Import übersprungen: ${err.message}`);
     process.exit(0);
   }
-  const fresh = apps.filter((a) => a?.id && !seen[a.id]).slice(0, MAX_NEW_PER_RUN);
+  const fresh = apps.filter((a) => a?.id && dueForCheck(seen[a.id])).slice(0, MAX_NEW_PER_RUN);
   const live = await mapLimit(fresh, 12, async (app) => {
     const url = endpointOf(app);
     return url ? isLive(url) : false;
@@ -172,7 +183,7 @@ if (import.meta.url === `file://${process.argv[1]}`) {
   let added = 0;
   fresh.forEach((app, i) => {
     let outcome = toEntry(app, taken);
-    if (outcome.entry && !live[i]) outcome = { skip: 'Adresse antwortet nicht' };
+    if (outcome.entry && !live[i]) outcome = { skip: DEAD };
     if (outcome.entry) {
       writeEntry(outcome.entry);
       taken.ids.add(outcome.entry.id);
@@ -180,7 +191,8 @@ if (import.meta.url === `file://${process.argv[1]}`) {
       seen[app.id] = { status: 'aufgenommen', entry: outcome.entry.id, date: today() };
       added++;
     } else {
-      seen[app.id] = { status: 'übersprungen', reason: outcome.skip, date: today() };
+      const attempts = outcome.skip === DEAD ? { attempts: (seen[app.id]?.reason === DEAD ? seen[app.id].attempts ?? 1 : 0) + 1 } : {};
+      seen[app.id] = { status: 'übersprungen', reason: outcome.skip, ...attempts, date: today() };
       reasons[outcome.skip.replace(/^Schema:.*/, 'Schema')] = (reasons[outcome.skip.replace(/^Schema:.*/, 'Schema')] ?? 0) + 1;
     }
   });
