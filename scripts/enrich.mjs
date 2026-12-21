@@ -30,7 +30,7 @@ tutorial repository, or the source is too thin to describe truthfully, answer {"
 Otherwise answer with these fields:
 - "name": the project's own name, at most 80 characters
 - "type": "api" (callable interface), "data-service" (downloads, portals), "project" (open-source software, tools, libraries), or "product" (commercial offering)
-- "summary": two German sentences, plain text, no links, saying what it is and what one can build with it. Only state what the source supports.
+- "summary": two short German sentences, together at most 280 characters, plain text, no links, saying what it is and what one can build with it. Only state what the source supports.
 - "provider_name": organisation or author
 - "provider_level": "bund", "land", "gemeinde", "forschung", "community" or "unternehmen"
 - "commercial": true only if it is a paid or company-run offering
@@ -46,7 +46,7 @@ Otherwise answer with these fields:
 - "spec": OpenAPI/WSDL URL from the source, else null
 - "endpoint": for type "api", the base address or address pattern of the interface copied verbatim from the source, else null
 - "test_url": for type "api", one complete GET address copied verbatim from the source that works without a key, else null
-- "austria_evidence": a short phrase copied verbatim from the source that shows the relation to Austria`;
+- "austria_evidence": a short phrase copied verbatim, character for character, from the source that names Austria, an Austrian place or an Austrian organisation`;
 
 // Where the model is called: Anthropic directly, or OpenRouter, which takes the same messages under its own model names.
 // Returns null without a key. Secrets that are not set arrive as empty strings.
@@ -117,7 +117,7 @@ async function loadSource(candidate) {
   return { text: `URL: ${candidate.url}\n\n${text}`, home: candidate.url };
 }
 
-async function draftWithModel(source, knownIds) {
+async function draftWithModel(source, knownIds, refused) {
   const target = modelTarget(process.env);
   let res;
   try {
@@ -128,7 +128,13 @@ async function draftWithModel(source, knownIds) {
         model: target.model,
         max_tokens: 1200,
         system: SYSTEM,
-        messages: [{ role: 'user', content: `<known_entries>${knownIds.join(', ')}</known_entries>\n<source>\n${source.text}\n</source>` }],
+        messages: [
+          { role: 'user', content: `<known_entries>${knownIds.join(', ')}</known_entries>\n<source>\n${source.text}\n</source>` },
+          ...(refused ? [
+            { role: 'assistant', content: JSON.stringify(refused.draft) },
+            { role: 'user', content: `The entry was refused by an automatic check: ${refused.reason}. Correct exactly this and answer again with the complete JSON object. If the source does not support a correct answer, reject the candidate.` },
+          ] : []),
+        ],
       }),
     }, 60000);
   } catch (err) {
@@ -242,6 +248,15 @@ export function gate(draft, source, candidate, existing) {
   return { entry };
 }
 
+// Drafts an entry. A mistake of form gets one second attempt that names the mistake; the same checks decide again.
+export async function draftEntry(source, candidate, existing, ask = draftWithModel) {
+  const ids = [...existing.keys()];
+  const draft = await ask(source, ids);
+  const first = gate(draft, source, candidate, existing);
+  if (!first.reject || draft?.reject || !/^(Schema:|Österreich-Bezug|Beschreibung enthält)/.test(first.reject)) return first;
+  return gate(await ask(source, ids, { draft, reason: first.reject }), source, candidate, existing);
+}
+
 async function isLive(url) {
   try {
     const res = await fetchWithTimeout(url, { redirect: 'follow' });
@@ -274,8 +289,7 @@ if (import.meta.url === `file://${process.argv[1]}`) {
     try {
       if (!isPublicHttpsUrl(candidate.url)) throw new Error('keine öffentliche https-Adresse');
       const source = await loadSource(candidate);
-      const draft = await draftWithModel(source, [...existing.keys()]);
-      outcome = gate(draft, source, candidate, existing);
+      outcome = await draftEntry(source, candidate, existing);
       if (outcome.entry && !(await isLive(outcome.entry.urls.home))) outcome = { reject: 'Adresse antwortet nicht' };
       if (outcome.entry) outcome = await proveApi(outcome.entry);
     } catch (err) {

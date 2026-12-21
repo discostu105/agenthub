@@ -52,11 +52,18 @@ export function recipeErrors(recipes, ids) {
   return problems;
 }
 
+// One failed connection says little about an API: the test runs from a single place once a day. For three days
+// after the last success the last good result stands. A wrong answer counts at once.
+export function settled(last) {
+  if (!last || last.ok || !/^(nicht erreichbar|Zeitüberschreitung|HTTP (429|5\d\d))$/.test(last.problem)) return last;
+  return last.last_ok && Date.parse(last.checked) - Date.parse(last.last_ok) < 3 * 86400000 ? { ok: true, checked: last.last_ok } : last;
+}
+
 // What the site and the MCP server publish: every call with a filled-in example and the result of the last test.
 export function publishedCalls({ calls }, status = {}) {
   return calls.map((c) => {
     const { url, body } = exampleCall(c);
-    const last = status[c.name];
+    const last = settled(status[c.name]);
     return {
       name: c.name, method: c.method ?? 'GET', url: c.url, body: c.body, params: c.params, example_url: url, example_body: body, returns: c.returns,
       works: last?.ok, tested: last?.checked, problem: last?.problem,

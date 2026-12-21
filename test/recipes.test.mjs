@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { loadEntries } from '../scripts/lib.mjs';
-import { loadRecipes, recipeErrors, exampleCall, judge, publishedCalls, readText } from '../scripts/recipes.mjs';
+import { loadRecipes, recipeErrors, exampleCall, judge, publishedCalls, readText, settled } from '../scripts/recipes.mjs';
 
 const call = { name: 'x', url: 'https://a.at/{art}?q={wort}', params: { art: { hint: 'h', example: 'ä b' }, wort: { hint: 'h', example: "n='1'&x" } }, returns: { a: 'b' }, expect: ['a.0.b'] };
 
@@ -46,4 +46,15 @@ test('a large answer is cut off by its real size', async () => {
   assert.equal(await readText(new Response('grüß'), 10), 'grüß');
   assert.equal(await readText(new Response('x'.repeat(11)), 10), null);
   assert.equal(await readText(new Response(null)), '');
+});
+
+test('one failed connection does not mark a call as broken, a wrong answer does', () => {
+  const failed = (problem, last_ok) => settled({ ok: false, checked: '2026-12-21T03:00:00Z', problem, last_ok });
+  assert.deepEqual(failed('nicht erreichbar', '2026-12-20T03:00:00Z'), { ok: true, checked: '2026-12-20T03:00:00Z' });
+  assert.equal(failed('HTTP 503', '2026-12-20T03:00:00Z').ok, true);
+  assert.equal(failed('nicht erreichbar', '2026-12-17T03:00:00Z').ok, false);
+  assert.equal(failed('nicht erreichbar', null).ok, false);
+  assert.equal(failed('HTTP 404', '2026-12-20T03:00:00Z').ok, false);
+  assert.equal(failed('Feld fehlt: a', '2026-12-20T03:00:00Z').ok, false);
+  assert.equal(settled(undefined), undefined);
 });

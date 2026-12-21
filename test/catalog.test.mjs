@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import { join } from 'node:path';
 import { CATALOG, ROOT, readJson, loadEntries, catalogErrors, apiErrors, isPublicHttpsUrl, slugify, mergeSubmissions } from '../scripts/lib.mjs';
 import { classify, nextState } from '../scripts/check.mjs';
-import { gate, proveApi, afterFailure, ServiceError, modelServiceFault, modelTarget } from '../scripts/enrich.mjs';
+import { gate, draftEntry, proveApi, afterFailure, ServiceError, modelServiceFault, modelTarget } from '../scripts/enrich.mjs';
 import { excerpt } from '../scripts/samples.mjs';
 import { extractUrl, decide } from '../scripts/submit.mjs';
 import { assemble, score, themeOf, locate, fateOf, survival, badgeSvg, nightSvg, viewOf } from '../scripts/build.mjs';
@@ -395,6 +395,24 @@ test('Nur Fehler der Modell-API auf Seiten des Katalogs halten den Lauf an', () 
   assert.equal(modelServiceFault(400, '{"error":{"message":"Your credit balance is too low"}}'), true);
   assert.equal(modelServiceFault(400, '{"error":{"message":"invalid request body"}}'), false, 'ein Kandidat darf den Lauf nicht dauerhaft blockieren');
   assert.equal(modelServiceFault(413), false);
+});
+
+test('Ein Formfehler bekommt einen zweiten Versuch mit Begründung, eine Ablehnung nicht', async () => {
+  const source = { text: 'Abfahrten in Wien', home: 'https://github.com/a/b', repo: 'https://github.com/a/b', owner: 'a' };
+  const good = { name: 'Abfahrten', type: 'project', summary: 'Zeigt Abfahrten in Wien an. Damit lassen sich Anzeigen bauen.', provider_name: 'Anna', provider_level: 'community', auth: 'none', tags: ['wien', 'verkehr'], austria_evidence: 'Abfahrten in Wien' };
+  const run = async (...answers) => {
+    const asked = [];
+    const out = await draftEntry(source, { url: source.home }, new Map(), async (s, ids, refused) => { asked.push(refused?.reason); return answers[asked.length - 1]; });
+    return { ...out, asked };
+  };
+  const long = { ...good, summary: 'x'.repeat(400) };
+  const second = await run(long, good);
+  assert.equal(second.entry.summary, good.summary);
+  assert.match(second.asked[1], /summary/);
+  assert.equal((await run(good)).asked.length, 1);
+  assert.match((await run(long, long)).reject, /Schema/, 'nur ein zweiter Versuch');
+  assert.match((await run({ ...good, austria_evidence: 'Vienna' }, { ...good, austria_evidence: 'Vienna, Austria' })).reject, /Österreich-Bezug/, 'die Prüfung bleibt streng');
+  assert.equal((await run({ reject: 'kein Bezug' })).asked.length, 1);
 });
 
 test('Das Modell läuft über Anthropic oder OpenRouter, je nach Schlüssel', () => {
