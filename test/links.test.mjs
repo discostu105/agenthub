@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { createServer } from 'node:http';
-import { SAMPLE, isPublicUrl, toDataset, hostVerdict, linkVerdict, callOnce, believe, sample, report } from '../scripts/links.mjs';
+import { SAMPLE, isPublicUrl, toDataset, hostVerdict, linkVerdict, callOnce, isInternalAddress, believe, sample, report } from '../scripts/links.mjs';
 import { deadLinksPage } from '../scripts/build.mjs';
 
 const raw = (id, publisher, ...urls) => ({ id, title: { en: `Titel ${id}` }, publisher: { name: publisher }, distributions: urls.map((u) => ({ access_url: [u] })) });
@@ -97,17 +97,29 @@ test('Links: die Seite nennt die Zahlen und übernimmt kein fremdes Markup', () 
 
 test('Links: ein Aufruf endet auch, wenn der Server mitten in der Antwort stehen bleibt', async () => {
   const pages = { '/ok': '<title>Bäume</title>', '/weich': '<title>Seite nicht gefunden</title>' };
+  const moved = { '/umgezogen': '/ok', '/kreis': '/kreis', '/intern': 'http://router.example.at/' };
+  const asked = [];
   const server = createServer((req, res) => {
     if (req.url === '/weg') { res.writeHead(404).end(); return; }
+    if (moved[req.url]) { res.writeHead(302, { location: moved[req.url] }).end(); return; }
     res.writeHead(200, { 'content-type': 'text/html' });
     if (pages[req.url]) res.end(pages[req.url]); else res.flushHeaders();
   });
   await new Promise((resolve) => server.listen(0, '127.0.0.1', resolve));
-  const at = (path) => callOnce(`http://127.0.0.1:${server.address().port}${path}`, 300);
+  const at = (path) => callOnce(`http://127.0.0.1:${server.address().port}${path}`, { ms: 300, allowed: async (url) => { asked.push(url); return url.startsWith('http://127.0.0.1:'); } });
   try {
     assert.deepEqual(await Promise.all(['/ok', '/weich', '/weg', '/haengt'].map(at)), ['ok', 'weg', 'weg', 'offen']);
+    assert.deepEqual(await Promise.all(['/umgezogen', '/kreis'].map(at)), ['ok', 'offen']);
+    assert.equal(await at('/intern'), 'offen');
+    assert.equal(asked.at(-1), 'http://router.example.at/', 'auch das Ziel einer Umleitung wird vorher geprüft');
+    assert.equal(await callOnce(`http://127.0.0.1:${server.address().port}/ok`), 'offen', 'ohne Ausnahme wird nichts Internes aufgerufen');
   } finally {
     server.closeAllConnections();
     server.close();
   }
+});
+
+test('Links: Adressen im eigenen Netz werden erkannt', () => {
+  for (const ip of ['127.0.0.1', '10.1.2.3', '172.20.0.1', '192.168.1.1', '169.254.169.254', '100.64.0.1', '0.0.0.0', '::1', '::ffff:192.168.1.1', '::ffff:c0a8:101', 'fd00::1', 'fe80::1', 'kein-ip']) assert.ok(isInternalAddress(ip), ip);
+  for (const ip of ['194.232.104.150', '172.66.147.243', '192.0.66.2', '2606:4700::6812:1', '2a02:1788::1']) assert.equal(isInternalAddress(ip), false, ip);
 });

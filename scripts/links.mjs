@@ -3,7 +3,8 @@
 // Writes catalog/links.json. A link counts as dead only on hard evidence: its host has no address, or the server
 // itself says the page is gone. Time-outs, bot protection and certificate problems prove nothing and stay open.
 import { createHash } from 'node:crypto';
-import { Resolver } from 'node:dns/promises';
+import { Resolver, lookup } from 'node:dns/promises';
+import { BlockList, isIP } from 'node:net';
 import { join } from 'node:path';
 import { CATALOG, USER_AGENT, readJson, writeJson, mapLimit, isPublicHttpsUrl } from './lib.mjs';
 import { looksMissing } from './check.mjs';
@@ -22,12 +23,37 @@ const NAMESERVERS = [['1.1.1.1', '1.0.0.1'], ['9.9.9.9', '149.112.112.112'], ['8
 
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 // The limit covers the body too. One server that stalls halfway through an answer must not hold up the whole pipeline.
-const call = (url, accept, ms) => fetch(url, { redirect: 'follow', signal: AbortSignal.timeout(ms), headers: { 'user-agent': USER_AGENT, accept } });
+const call = (url, accept, ms) => fetch(url, { redirect: 'manual', signal: AbortSignal.timeout(ms), headers: { 'user-agent': USER_AGENT, accept } });
 const first = (v) => (Array.isArray(v) ? v : [v]).filter((x) => typeof x === 'string' && x.trim());
 const german = (t) => (typeof t === 'string' ? t : t?.de ?? Object.values(t ?? {})[0] ?? '');
 
 // Many datasets still link to plain http. The rules for public addresses are the same.
 export const isPublicUrl = (url) => isPublicHttpsUrl(String(url).replace(/^http:/i, 'https:'));
+
+// The links are written by strangers. A public name or a redirect can still lead into the network this script runs in,
+// so every address is resolved before it is called, and nothing that is not on the public internet is called at all.
+// One list per family: the rule for IPv4 written as IPv6 (::ffff:) would otherwise match every IPv4 address.
+const INTERNAL = {
+  ipv4: ['0.0.0.0/8', '10.0.0.0/8', '100.64.0.0/10', '127.0.0.0/8', '169.254.0.0/16', '172.16.0.0/12', '192.0.0.0/24', '192.168.0.0/16', '198.18.0.0/15', '224.0.0.0/3'],
+  ipv6: ['::/96', '::ffff:0:0/96', '64:ff9b::/96', '64:ff9b:1::/48', '2002::/16', 'fc00::/7', 'fe80::/10', 'fec0::/10', 'ff00::/8'],
+};
+for (const [family, nets] of Object.entries(INTERNAL)) {
+  INTERNAL[family] = new BlockList();
+  for (const net of nets) {
+    const [address, bits] = net.split('/');
+    INTERNAL[family].addSubnet(address, Number(bits), family);
+  }
+}
+export function isInternalAddress(ip) {
+  const family = { 4: 'ipv4', 6: 'ipv6' }[isIP(ip)];
+  return !family || INTERNAL[family].check(ip, family);
+}
+
+async function isPublicTarget(url) {
+  if (!isPublicUrl(url)) return false;
+  const addresses = await lookup(new URL(url).hostname, { all: true });
+  return addresses.length > 0 && addresses.every(({ address }) => !isInternalAddress(address));
+}
 
 // One dataset in the form the report needs: every address once, only those that can be called.
 export function toDataset(raw) {
@@ -98,9 +124,17 @@ export function linkVerdict(http) {
   return http === 404 || http === 410 ? 'weg' : 'offen';
 }
 
-export async function callOnce(url, ms = 12000) {
+export async function callOnce(url, { ms = 12000, allowed = isPublicTarget } = {}) {
   try {
-    const res = await call(url, '*/*', ms);
+    let res;
+    for (let hops = 0, target = url; ; hops++) {
+      if (hops > 5 || !(await allowed(target))) return 'offen';
+      res = await call(target, '*/*', ms);
+      const next = [301, 302, 303, 307, 308].includes(res.status) && res.headers.get('location');
+      if (!next) break;
+      await res.body?.cancel();
+      target = new URL(next, target).href;
+    }
     const verdict = linkVerdict(res.status);
     if (verdict === 'ok' && /html/i.test(res.headers.get('content-type') ?? '')) {
       const reader = res.body?.getReader();
