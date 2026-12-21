@@ -29,7 +29,7 @@ test('slugify handles umlauts', () => {
 
 test('health classification and archiving', () => {
   assert.equal(classify(200), 'live');
-  assert.equal(classify(403), 'live');
+  assert.equal(classify(403), 'blocked');
   assert.equal(classify(404), 'degraded');
   assert.equal(classify(503), 'down');
   const first = nextState(undefined, { status: 'down', http: 0, ms: 1 }, '2026-01-01T00:00:00Z');
@@ -254,4 +254,20 @@ test('Atlas-Daten enthalten jeden Eintrag und nur bekannte Verknüpfungen', asyn
   for (const place of Object.values(atlas.capitals)) assert.ok(atlas.places[place], place);
   assert.equal(Object.keys(atlas.capitals).length, 9);
   assert.equal(atlas.entries.find((e) => e.id === 'data-gv-at').year, 2011);
+});
+
+test('Fehlerseiten mit Status 200 werden am Titel erkannt', async () => {
+  const { looksMissing } = await import('../scripts/check.mjs');
+  assert.ok(looksMissing('<html><head><title>404 - Seite nicht gefunden</title></head>'));
+  assert.ok(looksMissing('<title>Page Not Found | Example</title>'));
+  assert.ok(!looksMissing('<title>Budget 2024 der Stadt Wien</title>'));
+});
+
+test('Nicht gefundene Seiten werden nach einer Woche archiviert, Ausfälle erst nach 30 Tagen', () => {
+  const first = nextState(undefined, { status: 'degraded', http: 404, ms: 1 }, '2026-01-01T00:00:00Z');
+  assert.equal(first.archived, false);
+  assert.equal(nextState(first, { status: 'degraded', http: 404, ms: 1 }, '2026-01-09T00:00:00Z').archived, true);
+  const out = nextState(undefined, { status: 'down', http: 0, ms: 1 }, '2026-01-01T00:00:00Z');
+  assert.equal(nextState(out, { status: 'down', http: 0, ms: 1 }, '2026-01-09T00:00:00Z').archived, false);
+  assert.equal(nextState(first, { status: 'blocked', http: 403, ms: 1 }, '2026-01-09T00:00:00Z').archived, undefined);
 });

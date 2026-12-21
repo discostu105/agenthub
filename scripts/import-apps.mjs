@@ -141,7 +141,8 @@ async function isLive(url) {
   try {
     const res = await fetchWithTimeout(url, { redirect: 'follow' }, 9000);
     await res.body?.cancel();
-    return (res.status >= 200 && res.status < 400) || res.status === 401 || res.status === 403 || res.status === 429;
+    // Only what can actually be verified gets in. A site that refuses the check may be long gone.
+    return res.status >= 200 && res.status < 400;
   } catch {
     return false;
   }

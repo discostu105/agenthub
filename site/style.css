@@ -160,6 +160,7 @@ h1 {
 .status-degraded::before { background: var(--amber); border-radius: 0; }
 .status-down { color: var(--red); }
 .status-down::before { background: var(--red); border-radius: 0; transform: rotate(45deg); }
+.status-blocked::before { background: transparent; border: 1px dashed var(--muted); }
 .status-unverified::before { background: transparent; border: 1px solid var(--muted); }
 
 .empty { padding: 2rem 1.25rem; background: var(--sheet); }

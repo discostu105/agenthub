@@ -12,7 +12,7 @@ const SITE_URL = (process.env.SITE_URL ?? config.url).replace(/\/$/, '');
 const TYPE_LABEL = { api: 'API', 'data-service': 'Datendienst', project: 'Projekt', product: 'Produkt' };
 const LEVEL_LABEL = { bund: 'Bund', land: 'Länder', gemeinde: 'Gemeinde', forschung: 'Forschung', community: 'Community', unternehmen: 'Unternehmen' };
 const AUTH_LABEL = { none: 'ohne Anmeldung', 'api-key': 'API-Key nötig', registration: 'Registrierung nötig', oauth: 'OAuth', unknown: 'unbekannt' };
-const STATUS_LABEL = { live: 'erreichbar', degraded: 'gestört', down: 'nicht erreichbar', unverified: 'noch ungeprüft' };
+const STATUS_LABEL = { live: 'erreichbar', blocked: 'nicht prüfbar', degraded: 'Seite nicht gefunden', down: 'nicht erreichbar', unverified: 'noch ungeprüft' };
 
 const GEO = readJson(join(ROOT, 'geo', 'laender.json')).laender;
 const PLACES = readJson(join(ROOT, 'geo', 'places.json'));
@@ -59,7 +59,7 @@ export function lightsData() {
 // Ranking. Availability scales everything; on top come reuse by other entries, how well the entry documents itself,
 // how recent it is and, for repositories, GitHub stars. Explained for readers on the page "Über".
 export function score(entry, status, metrics, dependents) {
-  const available = { live: 1, unverified: 0.7, degraded: 0.5, down: 0 }[status];
+  const available = { live: 1, unverified: 0.7, blocked: 0.6, degraded: 0.15, down: 0 }[status] ?? 0.6;
   const reuse = 30 * Math.min(1, Math.log2(1 + dependents) / Math.log2(1 + 200));
   const substance = (entry.urls.docs || entry.urls.spec ? 6 : 0) + (entry.example ? 4 : 0) + (entry.access?.license || metrics?.license ? 4 : 0) + (entry.access?.auth && entry.access.auth !== 'unknown' ? 6 : 0);
   let fresh;
@@ -382,7 +382,13 @@ function aboutPage(items) {
 <p>Was die Quellen im Einzelnen anbieten, liest der Katalog aus deren Selbstbeschreibung: OpenAPI-Dokumente, die Verzeichnisse von Geodiensten und die Datensatzlisten von data.gv.at. So werden auch einzelne Endpunkte, Kartenebenen und Datensätze durchsuchbar.</p>
 
 <h2 id="pruefung">Wie geprüft wird</h2>
-<p>Einmal täglich ruft eine automatische Prüfung jede Adresse auf. Antwortet sie, gilt der Eintrag als erreichbar. Antwortet sie 30 Tage lang nicht, wird der Eintrag archiviert und verschwindet aus der Liste. Aktuell sind ${n((e) => e.status.state === 'live')} von ${num(items.length)} Einträgen erreichbar.</p>
+<p>Einmal täglich ruft eine automatische Prüfung jede Adresse auf. Aktuell sind ${n((e) => e.status.state === 'live')} von ${num(items.length)} Einträgen erreichbar.</p>
+<ul>
+<li><strong>Erreichbar:</strong> Die Seite antwortet und zeigt keine Fehlerseite.</li>
+<li><strong>Nicht prüfbar:</strong> Die Seite weist automatische Abrufe ab, meist durch einen Bot-Schutz. Ob sie für Menschen funktioniert, weiß der Katalog dann nicht. Das betrifft derzeit ${n((e) => e.status.state === 'blocked')} Einträge.</li>
+<li><strong>Seite nicht gefunden:</strong> Die Adresse meldet, dass es die Seite nicht mehr gibt. Nach 7 Tagen wird der Eintrag archiviert.</li>
+<li><strong>Nicht erreichbar:</strong> Der Server antwortet nicht. Nach 30 Tagen wird der Eintrag archiviert.</li>
+</ul>
 
 <h2 id="reihung">Wie gereiht wird</h2>
 <p>Die Reihung ist eine Zahl von 0 bis 100 und entsteht ohne menschliches Zutun aus vier Dingen:</p>
@@ -399,6 +405,7 @@ function aboutPage(items) {
 <li>Beschreibungen stammen aus den Quellen selbst oder wurden automatisch erstellt. Sie können Fehler enthalten.</li>
 <li>Die Markierung „KI-Bezug“ beruht auf Stichwörtern in der Beschreibung und ist unvollständig.</li>
 <li>Erreichbar heißt, dass die Adresse antwortet. Ob ein Dienst inhaltlich noch gepflegt wird, prüft niemand.</li>
+<li>Einträge mit dem Status „nicht prüfbar“ können tot sein, ohne dass der Katalog es merkt.</li>
 <li>Die meisten Gemeinden veröffentlichen vor allem ihre Budgetdaten. Viele Lichtpunkte auf der Karte bedeuten also nicht viele verschiedene Datenarten.</li>
 </ul>
 <p>Etwas stimmt nicht? <a href="${esc(config.repo)}/issues/new">Fehler melden</a>.</p>
