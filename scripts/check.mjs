@@ -21,7 +21,7 @@ export function looksMissing(html) {
 }
 
 async function probe(entry) {
-  const url = entry.urls.probe ?? entry.urls.home;
+  const url = entry.urls.probe ?? entry.api?.test ?? entry.urls.home;
   if (!isPublicHttpsUrl(url)) return { status: 'down', http: 0, ms: 0 };
   const started = Date.now();
   for (let attempt = 0; attempt < 2; attempt++) {

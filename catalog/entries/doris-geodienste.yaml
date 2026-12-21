@@ -10,6 +10,14 @@ urls:
   home: https://www.doris.at/
   docs: https://doris-metadaten.ooe.gv.at/at.gv.ooe.doris.geonetwork_extern/srv/api/records/E73EC0E4-DB9F-4C44-B764-B86B47624A53
   probe: https://ags.doris.at/arcgis/services/HVD/MapServer/WFSServer?request=GetCapabilities&service=WFS
+  spec: https://ags.doris.at/arcgis/services/HVD/MapServer/WFSServer?request=GetCapabilities&service=WFS
+api:
+  endpoint: https://ags.doris.at/arcgis/services/HVD/MapServer/WFSServer
+  test: https://ags.doris.at/arcgis/services/HVD/MapServer/WFSServer?service=WFS&version=2.0.0&request=GetFeature&typeNames=HVD:Geb%C3%A4ude_LoD1&count=1
+  note: Geodienst nach dem Standard WFS. GetCapabilities listet alle Ebenen, GetFeature liefert die Daten einer Ebene. QGIS und andere GIS-Programme können die Adresse direkt einbinden.
+  evidence:
+    kind: official
+    url: https://doris-metadaten.ooe.gv.at/at.gv.ooe.doris.geonetwork_extern/srv/api/records/E73EC0E4-DB9F-4C44-B764-B86B47624A53
 access:
   auth: none
   license: CC BY 4.0

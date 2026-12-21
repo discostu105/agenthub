@@ -9,6 +9,14 @@ commercial: false
 urls:
   home: https://einsaetze.ooelfv.at/publikationsformen
   probe: https://cf-einsaetze.ooelfv.at/webext2/rss/json_laufend.txt
+  docs: https://einsaetze.ooelfv.at/publikationsformen
+api:
+  endpoint: https://cf-einsaetze.ooelfv.at/webext2/rss/json_laufend.txt
+  test: https://cf-einsaetze.ooelfv.at/webext2/rss/json_laufend.txt
+  note: Liefert die laufenden Feuerwehreinsätze in Oberösterreich. Gibt es gerade keine, ist die Liste leer.
+  evidence:
+    kind: official
+    url: https://einsaetze.ooelfv.at/publikationsformen
 access:
   auth: none
   formats:

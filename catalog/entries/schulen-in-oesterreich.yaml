@@ -9,6 +9,14 @@ commercial: false
 urls:
   home: https://data.statistik.gv.at/web/meta.jsp?dataset=OGDEXT_SCHULSRV_1
   probe: https://www.statistik.at/gs-open/ATLAS_SCHULE_OPEN/ows?service=wfs&version=2.0.0&request=GetCapabilities
+  spec: https://www.statistik.at/gs-open/ATLAS_SCHULE_OPEN/ows?service=wfs&version=2.0.0&request=GetCapabilities
+api:
+  endpoint: https://www.statistik.at/gs-open/ATLAS_SCHULE_OPEN/ows
+  test: https://www.statistik.at/gs-open/ATLAS_SCHULE_OPEN/ows?service=WFS&version=2.0.0&request=GetFeature&typeNames=ATLAS_SCHULE_OPEN:SCHULEN_2024_25&count=1&outputFormat=application/json
+  note: Geodienst nach dem Standard WFS. GetCapabilities listet alle Ebenen, GetFeature liefert die Daten einer Ebene. QGIS und andere GIS-Programme können die Adresse direkt einbinden.
+  evidence:
+    kind: open-data
+    url: https://data.statistik.gv.at/web/meta.jsp?dataset=OGDEXT_SCHULSRV_1
 access:
   auth: none
   license: CC BY 4.0

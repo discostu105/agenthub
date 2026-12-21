@@ -8,6 +8,13 @@ provider:
 commercial: false
 urls:
   home: https://gis.lfrz.gv.at/api/geodata/i000901/ogc/features/v1/
+api:
+  endpoint: https://gis.lfrz.gv.at/api/geodata/i000901/ogc/features/v1/collections/{Ebene}/items?limit={Anzahl}
+  test: https://gis.lfrz.gv.at/api/geodata/i000901/ogc/features/v1/collections/i000901:wlv_ereignisse/items?limit=1&f=application/json
+  docs_note: Folgt dem Standard OGC API Features. Die Einstiegsadresse verlinkt alle Ebenen
+  note: "Das Beispiel holt ein dokumentiertes Ereignis der Wildbach- und Lawinenverbauung. Alle Ebenen: https://gis.lfrz.gv.at/api/geodata/i000901/ogc/features/v1/collections?f=json"
+  evidence:
+    kind: response
 access:
   auth: none
   formats:

@@ -1,8 +1,9 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { loadEntries, catalogErrors, isPublicHttpsUrl, slugify, mergeSubmissions } from '../scripts/lib.mjs';
+import { loadEntries, catalogErrors, apiErrors, isPublicHttpsUrl, slugify, mergeSubmissions } from '../scripts/lib.mjs';
 import { classify, nextState } from '../scripts/check.mjs';
-import { gate, afterFailure, ServiceError, modelServiceFault } from '../scripts/enrich.mjs';
+import { gate, proveApi, afterFailure, ServiceError, modelServiceFault } from '../scripts/enrich.mjs';
+import { excerpt } from '../scripts/samples.mjs';
 import { extractUrl, decide } from '../scripts/submit.mjs';
 import { assemble, score, themeOf, locate, fateOf, survival, badgeSvg } from '../scripts/build.mjs';
 import { diffDetails, recordChange, complete } from '../scripts/changes.mjs';
@@ -72,6 +73,40 @@ test('gate rejects missing Austria evidence, invented evidence, links in text an
   assert.match(reason(draft, { ...source, fork: true }), /Fork/);
   assert.match(reason(draft, source, new Map([...existing, ['linz-tool', 'x'], ['linz-tool-someone', 'y']])), /existiert/);
   assert.match(reason({ ...draft, type: 'nonsense' }), /Schema/);
+});
+
+test('an API must say how to call it and where that is known from', () => {
+  const api = { type: 'api', urls: { home: 'https://example.at/' } };
+  assert.equal(apiErrors(api).length, 3);
+  assert.equal(apiErrors({ ...api, api: { test: 'https://example.at/v1', evidence: { kind: 'response' } } }).length, 1, 'missing documentation must be stated');
+  assert.deepEqual(apiErrors({ ...api, api: { test: 'https://example.at/v1', docs_note: 'Keine Doku gefunden', evidence: { kind: 'response' } } }), []);
+  assert.deepEqual(apiErrors({ ...api, urls: { ...api.urls, docs: 'https://example.at/docs' }, api: { evidence: { kind: 'official' } } }), []);
+});
+
+test('a new API needs documentation or a working call, both from its own source', async () => {
+  const site = { text: 'API: https://api.linz-tool.at/v1/stops und https://evil.example/v1. Linz AG Linien', home: 'https://www.linz-tool.at/' };
+  const make = (extra) => gate({ ...draft, type: 'api', docs: null, ...extra }, site, { source: 'submission' }, existing);
+  const { entry } = make({ test_url: 'https://api.linz-tool.at/v1/stops', endpoint: 'https://evil.example/v1' });
+  assert.equal(entry.api.test, 'https://api.linz-tool.at/v1/stops');
+  assert.equal(entry.api.endpoint, undefined, 'foreign host is dropped');
+  assert.ok((await proveApi(structuredClone(entry), async () => ({ text: '{}' }))).entry);
+  assert.match((await proveApi(structuredClone(entry), async () => null)).reject, /ohne Dokumentation/);
+  assert.match(make({ test_url: 'https://api.linz-tool.at/v2/invented' }).reject, /api/);
+  const documented = structuredClone(entry);
+  documented.urls.docs = 'https://www.linz-tool.at/docs';
+  assert.equal((await proveApi(documented, async () => null)).entry.api.test, undefined, 'a dead test call is not shown');
+});
+
+test('answer excerpts are short, readable and never a web page', () => {
+  assert.equal(excerpt('<!DOCTYPE html><html></html>'), null);
+  assert.equal(excerpt(''), null);
+  assert.deepEqual(excerpt('{"a":1}'), { format: 'JSON', text: '{\n  "a": 1\n}', cut: false });
+  assert.equal(excerpt('<a><b>1</b></a>').format, 'XML');
+  const long = excerpt(JSON.stringify(Array.from({ length: 500 }, (_, i) => i)));
+  assert.ok(long.cut && long.text.split('\n').length <= 24);
+  assert.ok(excerpt('x'.repeat(500)).cut);
+  const area = excerpt('{"coordinates":[[1,2],[3,4]],"name":"Linz"}');
+  assert.ok(area.cut && area.text.includes('Linz') && !area.text.includes('3'));
 });
 
 test('submission takes exactly one public https URL from untrusted text', () => {

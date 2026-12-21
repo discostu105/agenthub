@@ -90,6 +90,21 @@ export function entryErrors(entry) {
   for (const [key, value] of Object.entries(entry?.urls ?? {})) {
     if (typeof value === 'string' && !isPublicHttpsUrl(value)) errors.push(`/urls/${key} ist keine öffentliche https-Adresse`);
   }
+  for (const [key, value] of [['test', entry?.api?.test], ['evidence/url', entry?.api?.evidence?.url]]) {
+    if (typeof value === 'string' && !isPublicHttpsUrl(value)) errors.push(`/api/${key} ist keine öffentliche https-Adresse`);
+  }
+  if (entry?.type === 'api') errors.push(...apiErrors(entry));
+  return errors;
+}
+
+// An entry may only call itself an API if a reader can find the interface: documentation or an address to call,
+// and in any case where the knowledge about it comes from.
+export function apiErrors(entry) {
+  const { urls = {}, api } = entry;
+  const errors = [];
+  if (!api?.evidence) errors.push('/api/evidence fehlt: Woher ist bekannt, dass es die API gibt?');
+  if (!urls.docs && !urls.spec && !api?.endpoint && !api?.test) errors.push('/api braucht Dokumentation, Spezifikation oder eine Adresse zum Aufrufen');
+  if (!urls.docs && !urls.spec && !api?.docs_note) errors.push('/api/docs_note fehlt: Ohne Dokumentation muss das dabeistehen');
   return errors;
 }
 

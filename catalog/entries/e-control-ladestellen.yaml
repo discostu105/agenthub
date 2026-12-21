@@ -8,6 +8,13 @@ provider:
 commercial: false
 urls:
   home: https://www.ladestellen.at/
+api:
+  endpoint: https://api.e-control.at/charge/1.0/search
+  docs_note: Die Doku ist nach der kostenlosen Registrierung zugänglich, zusammen mit dem API-Key
+  note: Registrieren kann man sich unter https://admin.ladestellen.at/#/api/registrieren. Ohne Schlüssel antwortet die Adresse mit einer Erklärung dazu.
+  evidence:
+    kind: official
+    url: https://api.e-control.at/charge/1.0/search
 access:
   auth: api-key
   formats:

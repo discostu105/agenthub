@@ -8,8 +8,15 @@ provider:
 commercial: false
 urls:
   home: https://fahrplan.oebb.at/
+api:
+  endpoint: https://fahrplan.oebb.at/bin/ajax-getstop.exe/dn?REQ0JourneyStopsS0A=1&REQ0JourneyStopsS0G={Name}&js=true
+  test: https://fahrplan.oebb.at/bin/ajax-getstop.exe/dn?REQ0JourneyStopsS0A=1&REQ0JourneyStopsS0G=Linz&js=true
+  docs_note: Keine offizielle Schnittstelle und keine Doku. Sie kann sich jederzeit ändern
+  note: Das Beispiel sucht einen Bahnhof, so wie es die Website der ÖBB selbst tut. Offizielle Daten der ÖBB, etwa Fahrpläne, gibt es unter https://data.oebb.at/
+  evidence:
+    kind: response
 access:
-  auth: unknown
+  auth: none
 region: AT
 tags:
   - bahn

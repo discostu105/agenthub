@@ -9,6 +9,13 @@ commercial: false
 urls:
   home: https://kulturpool.at/
   docs: https://api.kulturpool.at/reference/
+api:
+  endpoint: https://api.kulturpool.at/search/?q={Suchwort}
+  test: https://api.kulturpool.at/search/?q=klimt&per_page=1
+  note: Durchsucht die Objekte aller teilnehmenden Museen, Archive und Bibliotheken.
+  evidence:
+    kind: official
+    url: https://api.kulturpool.at/reference/
 access:
   auth: none
   license: CC0

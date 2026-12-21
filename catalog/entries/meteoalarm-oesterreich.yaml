@@ -9,6 +9,14 @@ commercial: false
 urls:
   home: https://feeds.meteoalarm.org/feeds/meteoalarm-legacy-atom-austria
   probe: https://feeds.meteoalarm.org/api/v1/warnings/feeds-austria
+  docs: https://feeds.meteoalarm.org/
+api:
+  endpoint: https://feeds.meteoalarm.org/api/v1/warnings/feeds-austria
+  test: https://feeds.meteoalarm.org/api/v1/warnings/feeds-austria
+  note: Liefert alle aktuellen Warnungen für Österreich im Format CAP als JSON. Denselben Inhalt gibt es als Atom-Feed.
+  evidence:
+    kind: official
+    url: https://feeds.meteoalarm.org/
 access:
   auth: none
   formats:

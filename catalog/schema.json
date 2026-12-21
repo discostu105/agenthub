@@ -94,6 +94,57 @@
         }
       }
     },
+    "api": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "evidence"
+      ],
+      "description": "Wie man die API aufruft und woher bekannt ist, dass es sie gibt. Pflicht bei type: api.",
+      "properties": {
+        "endpoint": {
+          "type": "string",
+          "pattern": "^https://[^\\s]+$",
+          "maxLength": 300,
+          "description": "Adressmuster, veränderliche Teile in {geschweiften Klammern}."
+        },
+        "test": {
+          "$ref": "#/$defs/url",
+          "description": "Aufruf per GET ohne Anmeldung, der eine echte Antwort liefert."
+        },
+        "note": {
+          "type": "string",
+          "minLength": 10,
+          "maxLength": 320
+        },
+        "docs_note": {
+          "type": "string",
+          "minLength": 10,
+          "maxLength": 240,
+          "description": "Was statt einer öffentlichen Dokumentation gilt."
+        },
+        "evidence": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "kind"
+          ],
+          "properties": {
+            "kind": {
+              "enum": [
+                "official",
+                "open-data",
+                "code",
+                "response"
+              ]
+            },
+            "url": {
+              "$ref": "#/$defs/url"
+            }
+          }
+        }
+      }
+    },
     "access": {
       "type": "object",
       "additionalProperties": false,

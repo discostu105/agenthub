@@ -9,6 +9,13 @@ commercial: false
 urls:
   home: https://maps.wien.gv.at/
   probe: https://maps.wien.gv.at/wmts/1.0.0/WMTSCapabilities.xml
+  spec: https://maps.wien.gv.at/wmts/1.0.0/WMTSCapabilities.xml
+api:
+  endpoint: https://maps.wien.gv.at/wmts/{Ebene}/{Stil}/google3857/{z}/{y}/{x}.{Format}
+  test: https://maps.wien.gv.at/wmts/1.0.0/WMTSCapabilities.xml
+  note: Kartenkacheln nach dem Standard WMTS. Die Beschreibungsdatei nennt alle Ebenen und das Adressmuster der Kacheln, QGIS, Leaflet und OpenLayers können sie einbinden.
+  evidence:
+    kind: response
 access:
   auth: none
   formats:

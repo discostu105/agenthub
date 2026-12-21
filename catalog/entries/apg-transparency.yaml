@@ -9,6 +9,13 @@ commercial: false
 urls:
   home: https://transparency.apg.at/
   docs: https://transparency.apg.at/api/swagger/index.html
+api:
+  endpoint: https://transparency.apg.at/api/v1/{Datensatz}/Data/{Sprache}/{Auflösung}/{von}/{bis}
+  test: https://transparency.apg.at/api/v1/AGPT/Data/German/PT60M/2026-12-01T000000/2026-12-02T000000
+  note: Das Beispiel holt die Stromerzeugung nach Energieträger für einen Tag in Stundenwerten.
+  evidence:
+    kind: official
+    url: https://transparency.apg.at/api/swagger/index.html
 access:
   auth: registration
   formats:

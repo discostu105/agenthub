@@ -46,6 +46,7 @@ jobs:
           npm run discover
           npm run import-apps
           npm run enrich
+          npm run samples
           npm run validate
 
       - name: Änderungen committen

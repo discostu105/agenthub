@@ -9,6 +9,15 @@ commercial: false
 urls:
   home: https://api.operation-point.jpromi.com/swagger-ui/index.html
   repo: https://github.com/JPromi/operation-point
+  docs: https://api.operation-point.jpromi.com/swagger-ui/index.html
+  spec: https://api.operation-point.jpromi.com/v3/api-docs
+api:
+  endpoint: https://api.operation-point.jpromi.com/firedepartment/list?q={Name}&limit={Anzahl}
+  test: https://api.operation-point.jpromi.com/firedepartment/list?q=Linz&limit=1
+  note: Das Beispiel sucht eine Feuerwehr. Einsätze stehen unter https://api.operation-point.jpromi.com/operation/list
+  evidence:
+    kind: official
+    url: https://api.operation-point.jpromi.com/swagger-ui/index.html
 access:
   auth: none
   license: GPL-3.0

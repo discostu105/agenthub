@@ -8,6 +8,13 @@ provider:
   level: unternehmen
 urls:
   home: https://www.untis.com/
+api:
+  endpoint: https://{Server}.webuntis.com/WebUntis/jsonrpc.do?school={Schule}
+  docs_note: Die Doku gibt Untis an Partner und auf Anfrage weiter. Als Ersatz dient die Doku offener Clients wie python-webuntis
+  note: JSON-RPC per POST. Zuerst meldet man sich mit authenticate und einem Schulkonto an. Den Server zeigt die Adresse, unter der die eigene Schule WebUntis öffnet.
+  evidence:
+    kind: code
+    url: https://github.com/python-webuntis/python-webuntis
 access:
   auth: registration
   formats:

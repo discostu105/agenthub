@@ -8,6 +8,7 @@ import {
   CATALOG, loadEntries, readJson, writeJson, writeEntry, entryErrors, fetchWithTimeout,
   githubHeaders, githubRepo, isPublicHttpsUrl, slugify, today, readSubmissions, mergeSubmissions,
 } from './lib.mjs';
+import { loadSample } from './samples.mjs';
 
 const QUEUE_FILE = join(CATALOG, 'candidates.json');
 const REJECTED_FILE = join(CATALOG, 'rejected.json');
@@ -43,6 +44,8 @@ Otherwise answer with these fields:
 - "builds_on": ids from the <known_entries> list that the source explicitly says it uses, else []
 - "docs": documentation URL from the source, else null
 - "spec": OpenAPI/WSDL URL from the source, else null
+- "endpoint": for type "api", the base address or address pattern of the interface copied verbatim from the source, else null
+- "test_url": for type "api", one complete GET address copied verbatim from the source that works without a key, else null
 - "austria_evidence": a short phrase copied verbatim from the source that shows the relation to Austria`;
 
 // Trouble on the catalog's side: a missing or exhausted API key, a rate limit, an outage. The candidate is not at fault,
@@ -144,6 +147,33 @@ function allowedLink(value, source) {
   return false;
 }
 
+// The part of a host name that belongs to one owner: example.at, but ministry.gv.at.
+function ownerDomain(url) {
+  const labels = new URL(url).hostname.split('.');
+  return labels.slice(/^(gv|co|or|ac)$/.test(labels.at(-2)) ? -3 : -2).join('.');
+}
+
+// Addresses to call must be written in the source and belong to the same owner, unless the source is a repository.
+function apiBlock(draft, source, urls) {
+  const named = (value) => typeof value === 'string' && isPublicHttpsUrl(value) && source.text.includes(value)
+    && (Boolean(source.repo) || ownerDomain(value) === ownerDomain(source.home));
+  return {
+    ...(named(draft.endpoint) ? { endpoint: draft.endpoint } : {}),
+    ...(named(draft.test_url) ? { test: draft.test_url } : {}),
+    ...(!urls.docs && !urls.spec ? { docs_note: 'Keine eigene Dokumentation gefunden. Hinweise stehen in der verlinkten Quelle.' } : {}),
+    evidence: { kind: source.repo ? 'code' : 'official', url: source.repo ?? source.home },
+  };
+}
+
+// A test call that does not deliver data is dropped. Without documentation nothing is left to prove the API, so the entry is rejected.
+export async function proveApi(entry, fetchSample = loadSample) {
+  if (entry.type !== 'api') return { entry };
+  const sample = entry.api.test ? await fetchSample(entry.api.test) : null;
+  if (entry.api.test && !sample) delete entry.api.test;
+  if (!sample && !entry.urls.docs && !entry.urls.spec) return { reject: 'API ohne Dokumentation und ohne funktionierenden Aufruf' };
+  return { entry };
+}
+
 // Deterministic gates. Returns { entry } or { reject: reason }.
 export function gate(draft, source, candidate, existing) {
   if (!draft || typeof draft !== 'object') return { reject: 'kein gültiger Entwurf' };
@@ -189,6 +219,7 @@ export function gate(draft, source, candidate, existing) {
     ...(buildsOn.length ? { builds_on: buildsOn } : {}),
     provenance: { source: candidate.source === 'submission' ? 'submission' : 'github', generated: 'llm', added: today() },
   };
+  if (entry.type === 'api') entry.api = apiBlock(draft, source, entry.urls);
   const errors = entryErrors(entry);
   if (errors.length) return { reject: `Schema: ${errors.slice(0, 3).join('; ')}` };
   return { entry };
@@ -229,6 +260,7 @@ if (import.meta.url === `file://${process.argv[1]}`) {
       const draft = await draftWithModel(source, [...existing.keys()]);
       outcome = gate(draft, source, candidate, existing);
       if (outcome.entry && !(await isLive(outcome.entry.urls.home))) outcome = { reject: 'Adresse antwortet nicht' };
+      if (outcome.entry) outcome = await proveApi(outcome.entry);
     } catch (err) {
       const next = afterFailure(candidate, err);
       if (next === 'stop') {

@@ -12,6 +12,7 @@
     "metrics": "node scripts/metrics.mjs",
     "discover": "node scripts/discover.mjs",
     "enrich": "node scripts/enrich.mjs",
+    "samples": "node scripts/samples.mjs",
     "describe": "node scripts/describe.mjs",
     "import-apps": "node scripts/import-apps.mjs",
     "build": "node scripts/build.mjs",

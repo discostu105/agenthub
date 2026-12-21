@@ -8,8 +8,16 @@ provider:
 commercial: false
 urls:
   home: https://www.land-oberoesterreich.gv.at/opendata.htm
+  docs: https://e-gov.ooe.gv.at/at.gv.ooe.ogd2-ckan/ckan-docu.html
   spec: https://e-gov.ooe.gv.at/at.gv.ooe.ogd2-ckan/v3/api-docs
   probe: https://e-gov.ooe.gv.at/at.gv.ooe.ogd2-ckan/v3/api-docs
+api:
+  endpoint: https://e-gov.ooe.gv.at/at.gv.ooe.ogd2-ckan/api/{metadataIdentifier}
+  test: https://e-gov.ooe.gv.at/at.gv.ooe.ogd2-ckan/v3/api-docs
+  note: Das Beispiel zeigt die Beschreibung der Schnittstelle. Die Kennungen der Datensätze stehen auf data.gv.at.
+  evidence:
+    kind: official
+    url: https://e-gov.ooe.gv.at/at.gv.ooe.ogd2-ckan/v3/api-docs
 access:
   auth: none
   license: CC BY 4.0

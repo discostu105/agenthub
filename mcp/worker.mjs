@@ -39,7 +39,7 @@ const TOOLS = [
   },
   {
     name: 'get_entry',
-    description: 'Get one catalog entry with URLs, access details, example call, status, and what it builds on / is used by.',
+    description: 'Get one catalog entry with URLs, access details, how to call the API (address pattern, tested example call, documentation, evidence), status, and what it builds on / is used by.',
     inputSchema: { type: 'object', properties: { id: { type: 'string' } }, required: ['id'] },
   },
   {
@@ -51,7 +51,7 @@ const TOOLS = [
 
 const brief = (e) => ({
   id: e.id, name: e.name, type: e.type, summary: e.summary, provider: e.provider.name,
-  home: e.urls.home, auth: e.access.auth, status: e.status.state, score: e.score,
+  home: e.urls.home, docs: e.urls.docs ?? e.urls.spec, endpoint: e.api?.endpoint ?? e.api?.test, auth: e.access.auth, status: e.status.state, score: e.score,
 });
 
 export function search(entries, { query = '', type, ai_only, limit = 10 } = {}) {

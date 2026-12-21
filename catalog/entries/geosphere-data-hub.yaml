@@ -12,6 +12,13 @@ urls:
   spec: https://dataset.api.hub.geosphere.at/v1/openapi.json
   probe: https://dataset.api.hub.geosphere.at/v1/datasets
   repo: https://github.com/Geosphere-Austria/dataset-api-docs
+api:
+  endpoint: https://dataset.api.hub.geosphere.at/v1/{Art}/{Modus}/{Datensatz}
+  test: https://dataset.api.hub.geosphere.at/v1/datasets
+  note: Das Beispiel listet alle Datensätze mit ihren Adressen.
+  evidence:
+    kind: official
+    url: https://dataset.api.hub.geosphere.at/v1/docs/
 access:
   auth: none
   license: CC BY 4.0

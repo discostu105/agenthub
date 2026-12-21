@@ -9,6 +9,14 @@ commercial: false
 urls:
   home: https://www.wienerlinien.at/open-data
   probe: https://www.wienerlinien.at/ogd_realtime/monitor?stopId=147
+  docs: https://www.wienerlinien.at/ogd_realtime/doku/ogd/wienerlinien-echtzeitdaten-dokumentation.pdf
+api:
+  endpoint: https://www.wienerlinien.at/ogd_realtime/monitor?stopId={Nummer}
+  test: https://www.wienerlinien.at/ogd_realtime/monitor?stopId=147
+  note: Liefert die nächsten Abfahrten einer Haltestelle. Die Nummern der Haltestellen stehen in den offenen Daten der Wiener Linien.
+  evidence:
+    kind: official
+    url: https://www.wienerlinien.at/open-data
 access:
   auth: none
   license: CC BY 4.0

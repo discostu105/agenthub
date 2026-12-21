@@ -8,6 +8,13 @@ provider:
 commercial: false
 urls:
   home: https://www.polleninformation.at/en/data-interface
+  docs: https://www.polleninformation.at/en/data-interface
+api:
+  endpoint: https://www.polleninformation.at/api/forecast/public?country=AT&lang=de&latitude={Breite}&longitude={Länge}&apikey={Schlüssel}
+  note: Den Schlüssel fordert man unter https://www.polleninformation.at/en/data-interface/request-an-api-key an.
+  evidence:
+    kind: official
+    url: https://www.polleninformation.at/en/data-interface
 access:
   auth: api-key
   license: nichtkommerziell
@@ -22,3 +29,4 @@ provenance:
   source: seed
   generated: llm
   added: 2026-12-21
+example: curl "https://www.polleninformation.at/api/forecast/public?country=AT&lang=de&latitude=48.2&longitude=16.37&apikey=<SCHLÜSSEL>"

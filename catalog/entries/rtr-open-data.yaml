@@ -9,6 +9,14 @@ commercial: false
 urls:
   home: https://www.rtr.at/rtr/service/opendata/
   probe: https://data.rtr.at/api/v1/tables
+  docs: https://www.rtr.at/rtr/service/opendata/OD_Uebersicht.de.html
+api:
+  endpoint: https://data.rtr.at/api/v1/tables/{Tabelle}.json?size={Anzahl}
+  test: https://data.rtr.at/api/v1/tables/MedienFrequenzbuch.json?size=1
+  note: Das Beispiel holt einen Sender aus dem Frequenzbuch. Alle Tabellen listet https://data.rtr.at/api/v1/tables
+  evidence:
+    kind: official
+    url: https://www.rtr.at/rtr/service/opendata/
 access:
   auth: none
   formats:

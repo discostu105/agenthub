@@ -327,7 +327,7 @@ input[type="search"]::-webkit-search-cancel-button { appearance: none; width: 1.
 /* Entry page: what it is on the left, facts beside it */
 .entry { padding-block: 2rem 4rem; }
 .entry h2 { margin: 2.5rem 0 0.75rem; font-size: 1.25rem; font-weight: 600; }
-.detail { display: grid; grid-template-columns: minmax(0, 1fr) 21rem; grid-template-areas: "head side" "main side"; grid-template-rows: auto 1fr; gap: 0 3rem; align-items: start; }
+.detail { display: grid; grid-template-columns: minmax(0, 1fr) 21rem; grid-template-areas: "head side" "call side" "main side"; grid-template-rows: auto auto 1fr; gap: 0 3rem; align-items: start; }
 .dhead { grid-area: head; }
 .dside { grid-area: side; }
 .dmain { grid-area: main; min-width: 0; }
@@ -360,6 +360,18 @@ code { font-family: ui-monospace, "Cascadia Mono", Menlo, monospace; font-size: 
 .allrel summary, .ftable summary, .change summary { width: fit-content; cursor: pointer; color: var(--acc-ink); font-size: 0.9375rem; }
 .allrel[open] summary { margin-bottom: 0.75rem; }
 .allin { margin: 0.75rem 0 0; font-size: 0.9375rem; }
+/* How to call an API: the first thing on its page */
+.call { grid-area: call; min-width: 0; }
+.call > h2 { margin-top: 2.25rem; }
+.call h3 { margin: 1.25rem 0 0.5rem; font-size: 1rem; font-weight: 600; }
+.call > p { max-width: var(--measure); margin: 1rem 0 0; overflow-wrap: anywhere; }
+.call dl { margin: 0; padding: 0.4rem 1.25rem; border: 1px solid var(--edge); border-radius: var(--r-card); background: var(--sheet); box-shadow: var(--lift); }
+.call dl div { display: grid; grid-template-columns: 5rem minmax(0, 1fr); gap: 0.75rem; padding-block: 0.6rem; }
+.call dl div + div { border-top: 1px solid var(--edge); }
+.call dt { color: var(--muted); }
+.call dd { margin: 0; overflow-wrap: anywhere; }
+.call .answer { max-height: 22rem; overflow: auto; color-scheme: dark; }
+.call .stamp { margin-top: 0.5rem; color: var(--muted); font-size: 0.875rem; }
 .note { max-width: var(--measure); margin-top: 2.5rem; color: var(--muted); font-size: 0.9375rem; }
 .note a { margin-right: 1rem; white-space: nowrap; }
 .rcount { max-width: var(--measure); margin: 0 0 0.75rem; color: var(--muted); font-size: 0.9375rem; }
@@ -431,7 +443,7 @@ code { font-family: ui-monospace, "Cascadia Mono", Menlo, monospace; font-size: 
   .heroin { grid-template-columns: minmax(0, 1fr); gap: 1rem; padding-block: 1.25rem 3.25rem; }
   .hero h1 { max-width: 15ch; }
   .heromap { max-width: 34rem; }
-  .detail { grid-template-columns: minmax(0, 1fr); grid-template-areas: "head" "side" "main"; }
+  .detail { grid-template-columns: minmax(0, 1fr); grid-template-areas: "head" "call" "side" "main"; grid-template-rows: none; }
   .dside { margin-top: 1.5rem; }
 
   .fopen { display: inline-flex; min-height: 3.4rem; border-radius: 15px; background: var(--field); box-shadow: 0 10px 30px -14px rgb(11 16 32 / 0.45); }

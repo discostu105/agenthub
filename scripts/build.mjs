@@ -89,7 +89,9 @@ export function assemble(entries, statusMap, metricsMap) {
   const usedBy = new Map(entries.map((e) => [e.id, []]));
   for (const e of entries) for (const ref of e.builds_on ?? []) usedBy.get(ref)?.push(e.id);
   return entries
-    .map((e) => {
+    .map((raw) => {
+      // A tested address is an example call, even if nobody wrote one down.
+      const e = raw.api?.test && !raw.example ? { ...raw, example: `curl "${raw.api.test}"` } : raw;
       const s = statusMap[e.id];
       // GitHub sometimes rate-limits the page check. If its API has just confirmed the repository, the entry exists.
       const status = s?.status === 'blocked' && metricsMap[e.id] && !metricsMap[e.id].archived ? 'live' : s?.status ?? 'unverified';
@@ -352,6 +354,39 @@ ${facetGroups(items)}
   });
 }
 
+const EVIDENCE_LABEL = {
+  official: ['Der Anbieter beschreibt sie selbst', 'Beschreibung des Anbieters'],
+  'open-data': ['Sie ist als offener Datensatz gemeldet', 'Eintrag im Datenkatalog'],
+  code: ['Öffentlicher Code verwendet sie', 'Code ansehen'],
+  response: ['Sie antwortet auf unseren Testaufruf', 'Antwort ansehen'],
+};
+
+// Plain addresses in a note become links; those with {placeholders} stay text.
+const linked = (text) => esc(text).replace(/https:\/\/[^\s{}]+[^\s{}.,](?![^\s]*\{)/g, (url) => `<a href="${url}" rel="noopener">${url}</a>`);
+
+// How to call the API: address, example, a real answer, documentation and how the catalog knows about it.
+function apiSection(e) {
+  const { endpoint, test, note, docs_note: docsNote, evidence } = e.api;
+  const link = (url, label) => `<a href="${esc(url)}" rel="noopener">${label}</a>`;
+  const docs = [e.urls.docs && link(e.urls.docs, 'Dokumentation'), e.urls.spec && link(e.urls.spec, 'Spezifikation')].filter(Boolean).join(', ');
+  const [why, whyLink] = EVIDENCE_LABEL[evidence.kind];
+  const source = evidence.url ?? (evidence.kind === 'response' ? test : null);
+  const row = (label, value) => (value ? `<div><dt>${label}</dt><dd>${value}</dd></div>` : '');
+  const day = (iso) => new Date(iso).toLocaleDateString('de-AT', { timeZone: 'Europe/Vienna' });
+  return `<section class="call" id="aufruf"><h2>So rufst du die API auf</h2>
+<dl>
+${row('Adresse', endpoint && `<code>${esc(endpoint)}</code>`)}
+${row('Zugang', AUTH_LABEL[e.access.auth])}
+${row('Doku', [docs, esc(docsNote)].filter(Boolean).join('. '))}
+${row('Beleg', `${why}${source ? `: ${link(source, whyLink)}` : ''}`)}
+</dl>
+${note ? `<p>${linked(note)}</p>` : ''}
+${e.example ? `<h3>Beispielaufruf</h3><pre><code>${esc(e.example)}</code></pre>` : ''}
+${e.sample ? `<h3>Echte Antwort${e.sample.cut ? ' (Anfang)' : ''}</h3><pre class="answer" tabindex="0"><code>${esc(e.sample.text)}${e.sample.cut ? '\n…' : ''}</code></pre>
+<p class="stamp">${e.sample.format}, abgerufen am ${day(e.sample.fetched)}. ${link(e.sample.url, 'Ganze Antwort ansehen')}</p>` : ''}
+</section>`;
+}
+
 function entryPage(e, byId, items, changeLog) {
   const card = (id) => {
     const o = byId.get(id);
@@ -363,7 +398,9 @@ function entryPage(e, byId, items, changeLog) {
     return `<ul class="cards">${first.map(card).join('')}</ul>${rest.length ? `<details class="allrel"><summary>Alle ${ids.length} zeigen</summary><ul class="cards">${rest.map(card).join('')}</ul></details>` : ''}`;
   };
   const fact = (label, value) => (value ? `<div><dt>${label}</dt><dd>${value}</dd></div>` : '');
-  const links = [['Website', e.urls.home], ['Dokumentation', e.urls.docs], ['Spezifikation', e.urls.spec], ['Quellcode', e.urls.repo]]
+  const links = (e.type === 'api'
+    ? [['API-Doku', e.urls.docs], ['Spezifikation', e.urls.spec], ['API testen', e.api?.test], ['Website', e.urls.home], ['Quellcode', e.urls.repo]]
+    : [['Website', e.urls.home], ['Dokumentation', e.urls.docs], ['Spezifikation', e.urls.spec], ['Quellcode', e.urls.repo]])
     .filter(([, url]) => url)
     .map(([label, url], i) => `<li><a${i === 0 ? ' class="primary"' : ''} href="${esc(url)}" rel="noopener">${label}</a></li>`).join('');
   const checked = e.status.checked ? `, geprüft am ${new Date(e.status.checked).toLocaleDateString('de-AT', { timeZone: 'Europe/Vienna' })}` : '';
@@ -402,8 +439,9 @@ function entryPage(e, byId, items, changeLog) {
   ${fact('Schlagwörter', e.tags.map((t) => filtered('tag', t, t)).join(', '))}
 </dl>
 </aside>
+${e.api ? apiSection(e) : ''}
 <div class="dmain">
-${e.example ? `<h2>Beispielaufruf</h2><pre><code>${esc(e.example)}</code></pre>` : ''}
+${!e.api && e.example ? `<h2>Beispielaufruf</h2><pre><code>${esc(e.example)}</code></pre>` : ''}
 ${e.builds_on?.length ? `<h2>Baut auf</h2>${cards(e.builds_on)}` : ''}
 ${e.used_by.length ? `<h2 id="nutzer">${builders(e.used_by.length)}</h2>${cards(e.used_by)}<p class="allin"><a href="../../?quelle=${e.id}#katalog">Im Katalog weiter filtern</a></p>` : ''}
 ${resourcesSection(e)}
@@ -870,6 +908,7 @@ if (import.meta.url === `file://${process.argv[1]}`) {
   const problems = catalogErrors(loaded);
   if (problems.length) { console.error(problems.join('\n')); process.exit(1); }
 
+  const samples = readJson(join(CATALOG, 'samples.json'), {});
   const all = assemble(loaded.map((l) => l.entry), readJson(join(CATALOG, 'status.json'), {}), readJson(join(CATALOG, 'metrics.json'), {}));
   const items = all.filter((e) => !e.status.archived);
   const byId = new Map(all.map((e) => [e.id, e]));
@@ -884,6 +923,7 @@ if (import.meta.url === `file://${process.argv[1]}`) {
     e.resource_count = e.resources.length;
     if (details) e.resources_fetched = details.fetched;
     delete e.describe;
+    if (e.api?.test && samples[e.id]?.url === e.api.test) e.sample = samples[e.id];
   }
 
   const changeLog = readChanges();
@@ -898,7 +938,7 @@ if (import.meta.url === `file://${process.argv[1]}`) {
     writeFileSync(join(DIST, 'e', e.id, 'index.html'), entryPage(e, byId, items, changeLog));
     writeJson(join(DIST, 'api', 'v1', 'entries', `${e.id}.json`), e);
   }
-  const slim = items.map(({ resources, ...rest }) => rest);
+  const slim = items.map(({ resources, sample, ...rest }) => rest);
   writeJson(join(DIST, 'api', 'v1', 'catalog.json'), { generated: new Date().toISOString(), count: items.length, entries: slim });
   // Compact index of every endpoint, layer and dataset: [entry id, kind, name, title].
   const index = items.flatMap((e) => e.resources.map((r) => [e.id, r.kind, r.name ?? '', r.title ?? '', r.count ?? 0]));

@@ -7,8 +7,15 @@ provider:
   level: gemeinde
 commercial: false
 urls:
-  home: https://geodaten.graz.at/webshare/OGD/
+  home: https://www.data.gv.at/datasets?locale=de&query=Stadt%20Graz
   probe: https://geodaten.graz.at/mapping/services/OGD_WFS/MapServer/WFSServer?service=WFS&request=GetCapabilities
+  spec: https://geodaten.graz.at/mapping/services/OGD_WFS/MapServer/WFSServer?service=WFS&request=GetCapabilities
+api:
+  endpoint: https://geodaten.graz.at/mapping/services/OGD_WFS/MapServer/WFSServer
+  test: https://geodaten.graz.at/mapping/services/OGD_WFS/MapServer/WFSServer?service=WFS&version=2.0.0&request=GetFeature&typeNames=OGD_WFS:Baumkataster&count=1
+  note: Geodienst nach dem Standard WFS. GetCapabilities listet alle Ebenen, GetFeature liefert die Daten einer Ebene. QGIS und andere GIS-Programme können die Adresse direkt einbinden.
+  evidence:
+    kind: response
 access:
   auth: none
   formats:

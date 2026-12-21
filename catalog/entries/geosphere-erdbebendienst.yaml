@@ -9,6 +9,15 @@ commercial: false
 urls:
   home: https://www.data.gv.at/datasets/9100472e-bf26-49e2-90df-64c436521157
   probe: https://geoweb.geosphere.at/fdsnws/event/1/query?limit=1
+  docs: https://geoweb.geosphere.at/fdsnws/event/1/
+  spec: https://geoweb.geosphere.at/fdsnws/event/1/application.wadl
+api:
+  endpoint: https://geoweb.geosphere.at/fdsnws/event/1/query?limit={Anzahl}&format={text|xml}
+  test: https://geoweb.geosphere.at/fdsnws/event/1/query?limit=5&format=text
+  note: Folgt dem internationalen Standard FDSN, daher funktionieren auch fertige Werkzeuge wie ObsPy.
+  evidence:
+    kind: open-data
+    url: https://www.data.gv.at/datasets/9100472e-bf26-49e2-90df-64c436521157
 access:
   auth: none
   license: CC BY 3.0 AT

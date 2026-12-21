@@ -9,6 +9,13 @@ commercial: false
 urls:
   home: https://atlas.noe.gv.at/webgisatlas/
   probe: https://sdi.noe.gv.at/at.gv.noe.geoserver/OGD/wfs?service=WFS&request=GetCapabilities
+  spec: https://sdi.noe.gv.at/at.gv.noe.geoserver/OGD/wfs?service=WFS&request=GetCapabilities
+api:
+  endpoint: https://sdi.noe.gv.at/at.gv.noe.geoserver/OGD/wfs
+  test: https://sdi.noe.gv.at/at.gv.noe.geoserver/OGD/wfs?service=WFS&version=2.0.0&request=GetFeature&typeNames=OGD:HYD_WATERSHED_100K&count=1&outputFormat=application/json
+  note: Geodienst nach dem Standard WFS. GetCapabilities listet alle Ebenen, GetFeature liefert die Daten einer Ebene. QGIS und andere GIS-Programme können die Adresse direkt einbinden.
+  evidence:
+    kind: response
 access:
   auth: none
   formats:

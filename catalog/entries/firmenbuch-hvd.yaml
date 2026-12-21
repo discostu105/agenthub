@@ -9,6 +9,12 @@ commercial: false
 urls:
   home: https://www.bmj.gv.at/service/weiterverwendung-von-informationen.html
   docs: https://www.data.gv.at/datasets/e91bd464-be86-453c-b693-2ab818e11df2
+api:
+  endpoint: https://justizonline.gv.at/jop/api/at.gv.justiz.fbw/ws
+  note: SOAP-Dienst, der einen API-Key verlangt. Ohne Schlüssel kommt der Status 401.
+  evidence:
+    kind: open-data
+    url: https://www.data.gv.at/datasets/e91bd464-be86-453c-b693-2ab818e11df2
 access:
   auth: registration
   formats:

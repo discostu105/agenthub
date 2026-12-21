@@ -1,18 +1,15 @@
 id: inspire-geoportal
 name: INSPIRE Geoportal Österreich
-type: api
-summary: Metadatenkatalog aller österreichischen INSPIRE-Geodienste mit CSW-Schnittstelle. Damit lassen sich Kartendienste von Bund, Ländern und Gemeinden automatisch finden.
+type: data-service
+summary: Metadatenkatalog der österreichischen INSPIRE-Geodienste mit Suche im Browser. Damit findet man Kartendienste von Bund, Ländern und Gemeinden; die CSW-Schnittstelle für automatische Abfragen ist derzeit abgeschaltet.
 provider:
   name: Bundesministerium für Land- und Forstwirtschaft
   level: bund
 commercial: false
 urls:
   home: https://geoportal.inspire.gv.at/
-  probe: https://geoportal.inspire.gv.at/metadatensuche/inspire/ger/csw?service=CSW&request=GetCapabilities
 access:
   auth: none
-  formats:
-    - CSW
 region: AT
 tags:
   - geodaten

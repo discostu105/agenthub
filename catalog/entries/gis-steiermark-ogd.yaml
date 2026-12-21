@@ -7,8 +7,15 @@ provider:
   level: land
 commercial: false
 urls:
-  home: https://gis.stmk.gv.at/arcgis/rest/services/OGD?f=json
+  home: https://gis.stmk.gv.at/arcgis/rest/services/OGD
   probe: https://gis.stmk.gv.at/arcgis/services/OGD/OrthophotosSteiermark_Metadaten/MapServer/WMSServer?service=WMS&request=GetCapabilities
+  spec: https://gis.stmk.gv.at/arcgis/services/OGD/OrthophotosSteiermark_Metadaten/MapServer/WMSServer?service=WMS&request=GetCapabilities
+api:
+  endpoint: https://gis.stmk.gv.at/arcgis/rest/services/OGD/{Dienst}/MapServer?f=json
+  test: https://gis.stmk.gv.at/arcgis/rest/services/OGD?f=json
+  note: Das Beispiel listet alle Dienste. Jeder davon lässt sich über ArcGIS REST abfragen, die Spezifikation zeigt einen davon als WMS.
+  evidence:
+    kind: response
 access:
   auth: none
   formats:

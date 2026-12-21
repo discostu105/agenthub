@@ -31,6 +31,7 @@ Der Workflow `.github/workflows/pipeline.yml` läuft täglich und bei jedem Push
 | Finden | `scripts/discover.mjs` | `catalog/candidates.json`: neue Kandidaten aus der GitHub-Suche |
 | Lesen | `scripts/describe.mjs` | `catalog/details/`: Endpunkte, Ebenen und Datensätze der Quellen, wöchentlich. Was dazukommt oder wegfällt, landet in `catalog/changes.json` |
 | Beschreiben | `scripts/enrich.mjs` | neue Dateien in `catalog/entries/`, Ablehnungen in `catalog/rejected.json` |
+| Abrufen | `scripts/samples.mjs` | `catalog/samples.json`: der Anfang einer echten Antwort je API, wöchentlich |
 | Bauen | `scripts/build.mjs` | `dist/` mit Website und API, Atom-Feeds der Änderungen, Abzeichen für Quellen und der Auswertung „Was aus den Apps wurde“ |
 
 ### Aufnahme ohne Review
@@ -41,6 +42,7 @@ Ein Sprachmodell entwirft den Eintrag, entscheidet aber nicht über die Aufnahme
 - Der Österreich-Bezug ist belegt: `.at`-Adresse oder ein wörtliches Zitat aus der Quelle, das Österreich, ein Bundesland oder eine Stadt nennt.
 - Links auf Doku und Spezifikation müssen zur selben Website oder zum selben Repository gehören, sonst entfallen sie.
 - `builds_on` zählt nur, wenn die Quelle den anderen Eintrag tatsächlich nennt.
+- Eine API braucht eine Doku oder einen Aufruf, der im Test Daten liefert. Sonst wird sie nicht aufgenommen.
 - Die Beschreibung enthält keine Links und kein Markup.
 - Der Eintrag entspricht `catalog/schema.json`.
 
@@ -89,4 +91,6 @@ npx wrangler dev  # Website und MCP-Server zusammen unter http://localhost:8787
 
 Ein Eintrag ist eine YAML-Datei in `catalog/entries/`. Pflichtfelder: `id`, `name`, `type`, `summary`, `provider`,
 `commercial`, `urls.home`, `access.auth`, `tags`, `provenance`. Das wichtigste optionale Feld ist `builds_on`: Es verknüpft
-Projekte mit den APIs und Daten, auf denen sie aufbauen. Das vollständige Schema steht in `catalog/schema.json`.
+Projekte mit den APIs und Daten, auf denen sie aufbauen. Bei `type: api` ist
+auch der Block `api` Pflicht: Adressmuster (`endpoint`), getesteter Aufruf (`test`), Hinweis bei fehlender Doku (`docs_note`) und der
+Beleg, woher die API bekannt ist (`evidence`). Das vollständige Schema steht in `catalog/schema.json`.

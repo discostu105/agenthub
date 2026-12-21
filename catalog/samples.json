@@ -1,0 +1,240 @@
+{
+  "apg-transparency": {
+    "url": "https://transparency.apg.at/api/v1/AGPT/Data/German/PT60M/2026-12-01T000000/2026-12-02T000000",
+    "fetched": "2026-12-21T20:50:46.384Z",
+    "format": "JSON",
+    "text": "{\n  \"ResponseData\": {\n    \"Description\": \"(EU) Nr. 543/2013\\n---------------------------------------------------\\nArticle 16.1.b Actual aggregated generation per type\",\n    \"ValueColumns\": [\n      {\n        \"InternalName\": \"B19\"\n      },\n      {\n        \"InternalName\": \"B16\"\n      },\n      {\n        \"InternalName\": \"B01\"\n      },\n      {\n        \"InternalName\": \"B04\"\n      },\n      {\n        \"InternalName\": \"B05\"\n      },\n      {\n        \"InternalName\": \"B06\"\n      },\n      {\n        \"InternalName\": \"B09\"",
+    "cut": true
+  },
+  "awattar-at": {
+    "url": "https://api.awattar.at/v1/marketdata",
+    "fetched": "2026-12-21T20:50:46.384Z",
+    "format": "JSON",
+    "text": "{\n  \"object\": \"list\",\n  \"data\": [\n    {\n      \"start_timestamp\": 1797883200000,\n      \"end_timestamp\": 1797886800000,\n      \"marketprice\": 183.63,\n      \"unit\": \"Eur/MWh\"\n    },\n    {\n      \"start_timestamp\": 1797886800000,\n      \"end_timestamp\": 1797890400000,\n      \"marketprice\": 171.74,\n      \"unit\": \"Eur/MWh\"\n    },\n    {\n      \"start_timestamp\": 1797890400000,\n      \"end_timestamp\": 1797894000000,\n      \"marketprice\": 161.27,\n      \"unit\": \"Eur/MWh\"\n    },\n    {\n      \"start_timestamp\": 1797894000000,\n      \"end_timestamp\": 1797897600000,",
+    "cut": true
+  },
+  "basemap-at": {
+    "url": "https://basemap.at/wmts/1.0.0/WMTSCapabilities.xml",
+    "fetched": "2026-12-21T20:50:46.384Z",
+    "format": "XML",
+    "text": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<Capabilities xmlns=\"http://www.opengis.net/wmts/1.0\" xmlns:ows=\"http://www.opengis.net/ows/1.1\" xmlns:xlink=\"http://www.w3.org/1999/xlink\" xmlns:xsi=\"http://w…\n<ows:ServiceIdentification>\n<ows:Title>basemap.at</ows:Title>\n<ows:Abstract>basemap.at ist eine Rasterkarte in Form eines vorgenerierten Kachel-Caches,\n     in der Web Mercator Auxiliary Sphere und damit kompatibel zu den g&#x00E4;ngigen weltweiten \n     Basiskarten wie beispielsweise jenen von OpenStreetMap, Google Maps und Bing Maps.\n    </ows:Abstract>\n<ows:ServiceType>OGC WMTS</ows:ServiceType>\n<ows:ServiceTypeVersion>1.0.0</ows:ServiceTypeVersion>\n<ows:Fees>none</ows:Fees>\n<ows:AccessConstraints>https://www.basemap.at</ows:AccessConstraints>\n</ows:ServiceIdentification>\n<ows:ServiceProvider>\n<ows:ProviderName>City of Vienna</ows:ProviderName>\n<ows:ProviderSite xlink:href=\"https://www.wien.gv.at/viennagis\"/>\n<ows:ServiceContact>\n<ows:ContactInfo>\n<ows:Address>\n<ows:City>Vienna</ows:City>\n<ows:Country>Austria</ows:Country>\n<ows:ElectronicMailAddress>viennagis@post.wien.gv.at</ows:ElectronicMailAddress>\n</ows:Address>\n</ows:ContactInfo>",
+    "cut": true
+  },
+  "data-gv-at": {
+    "url": "https://www.data.gv.at/api/hub/search/search?q=wien&filter=dataset&limit=1",
+    "fetched": "2026-12-21T20:50:46.384Z",
+    "format": "JSON",
+    "text": "{\n  \"result\": {\n    \"index\": \"dataset\",\n    \"count\": 5793,\n    \"facets\": [\n      {\n        \"id\": \"dataScope\",\n        \"title\": \"Data scope\",\n        \"items\": [\n          {\n            \"id\": \"eu\",\n            \"title\": \"European Union Data\",\n            \"count\": 0\n          },\n          {\n            \"id\": \"io\",\n            \"title\": \"International Data\",\n            \"count\": 0\n          },\n          {\n            \"id\": \"countryData\",\n            \"title\": \"National Data\",\n            \"count\": 5793\n          }",
+    "cut": true
+  },
+  "doris-geodienste": {
+    "url": "https://ags.doris.at/arcgis/services/HVD/MapServer/WFSServer?service=WFS&version=2.0.0&request=GetFeature&typeNames=HVD:Geb%C3%A4ude_LoD1&count=1",
+    "fetched": "2026-12-21T20:50:46.384Z",
+    "format": "XML",
+    "text": "<?xml version=\"1.0\" encoding=\"utf-8\" ?>\n<wfs:FeatureCollection xmlns:xs=\"http://www.w3.org/2001/XMLSchema\" xmlns:wfs=\"http://www.opengis.net/wfs/2.0\" xmlns:gml=\"http://www.opengis.net/gml/3.2\" xmlns:…\n<wfs:member>\n<HVD:Gebäude_LoD1 gml:id=\"Gebäude_LoD1.1\">\n<HVD:OBJECTID>1</HVD:OBJECTID>\n<HVD:Gebaeudeart>Nebengebaeude</HVD:Gebaeudeart>\n<HVD:Methodik>photogrammetrisch</HVD:Methodik>\n<HVD:Erfassung>2010-07-03T00:00:00</HVD:Erfassung>\n<HVD:Bodenhoehe>550.70000000</HVD:Bodenhoehe>\n<HVD:rel_OH>2.80000000</HVD:rel_OH>\n<HVD:abs_OH>553.50000000</HVD:abs_OH>\n<HVD:Bearbeitung>2017-05-29T00:00:00</HVD:Bearbeitung>\n<HVD:GlobalID>{DCF9765A-7A72-4766-8379-B4D5973312A5}</HVD:GlobalID>\n<HVD:InspireID>bu.B5F38A56-A2A3-442B-BAE9-CE8241FEAEA9</HVD:InspireID>\n<HVD:SHAPE>\n<gml:MultiSurface gml:id=\"Gebäude_LoD1.1.pl\" srsName=\"urn:ogc:def:crs:EPSG::31255\" srsDimension=\"3\">\n<gml:surfaceMember>\n<gml:Polygon gml:id=\"Gebäude_LoD1.1.pl.0\" srsDimension=\"3\">\n<gml:exterior>\n<gml:LinearRing>\n<gml:posList>319182.12400000 9792.61800000 550.67000000 319183.81000000 9786.77100000 550.67000000 319189.68900000 9788.46700000 550.67000000 319191.10550000 9…\n</gml:LinearRing>\n</gml:exterior>\n</gml:Polygon>",
+    "cut": true
+  },
+  "e-control-spritpreisrechner": {
+    "url": "https://api.e-control.at/sprit/1.0/regions",
+    "fetched": "2026-12-21T20:50:46.384Z",
+    "format": "JSON",
+    "text": "[\n  {\n    \"code\": 1,\n    \"type\": \"BL\",\n    \"name\": \"Burgenland\",\n    \"subRegions\": [\n      {\n        \"code\": 101,\n        \"type\": \"PB\",\n        \"name\": \"Eisenstadt(Stadt)\",\n        \"subRegions\": [],\n        \"postalCodes\": [\n          \"7000\"\n        ]\n      },\n      {\n        \"code\": 102,\n        \"type\": \"PB\",\n        \"name\": \"Rust(Stadt)\",\n        \"subRegions\": [],\n        \"postalCodes\": [\n          \"7071\"\n        ]\n      },",
+    "cut": true
+  },
+  "geosphere-data-hub": {
+    "url": "https://dataset.api.hub.geosphere.at/v1/datasets",
+    "fetched": "2026-12-21T20:50:46.384Z",
+    "format": "JSON",
+    "text": "{\n  \"/grid/historical/apolis_short-v1-1d-100m\": {\n    \"type\": \"grid\",\n    \"mode\": \"historical\",\n    \"response_formats\": [\n      \"geojson\",\n      \"netcdf\"\n    ],\n    \"url\": \"https://dataset.api.hub.geosphere.at/v1/grid/historical/apolis_short-v1-1d-100m\"\n  },\n  \"/timeseries/historical/apolis_short-v1-1d-100m\": {\n    \"type\": \"timeseries\",\n    \"mode\": \"historical\",\n    \"response_formats\": [\n      \"geojson\",\n      \"csv\"\n    ],\n    \"url\": \"https://dataset.api.hub.geosphere.at/v1/timeseries/historical/apolis_short-v1-1d-100m\"\n  },\n  \"/grid/historical/apolis-v2-1d-100m\": {\n    \"type\": \"grid\",\n    \"mode\": \"historical\",\n    \"response_formats\": [\n      \"geojson\",",
+    "cut": true
+  },
+  "geosphere-erdbebendienst": {
+    "url": "https://geoweb.geosphere.at/fdsnws/event/1/query?limit=5&format=text",
+    "fetched": "2026-12-21T20:50:46.384Z",
+    "format": "Text",
+    "text": "53294555|2026-12-21T19:51:25.104Z|46.492|14.841|0.0|oaDbl|ZAMG|oaDbl|53294555|ML|1.9|am|NORTHWESTERN BALKAN REGION\n53294501|2026-12-21T12:40:39.010Z|38.971|43.708|13.7|EMSC|ZAMG|EMSC|53294501|mb|5.3|EMSC|TURKEY\n53294431|2026-12-21T08:00:49.000Z|-18.600|-175.720|308.0|GFZ:C|ZAMG|GFZ:C|53294431|mb|4.8|GFZ:M|TONGA ISLANDS\n53294469|2026-12-21T06:58:15.360Z|46.022|13.940|20.0|EMSC|ZAMG|EMSC|53294469|ML|0.6|EMSC|AUSTRIA\n53294468|2026-12-21T03:22:07.797Z|47.631|10.019|4.0|GSAT:seismoml|ZAMG|GSAT:seismoml|53294468|ML|1.4|ampmag|AUSTRIA",
+    "cut": false
+  },
+  "geosphere-warnungen": {
+    "url": "https://warnungen.zamg.at/wsapp/api/getWarningsForCoords?lon=16.37&lat=48.21&lang=de",
+    "fetched": "2026-12-21T20:50:46.384Z",
+    "format": "JSON",
+    "text": "{\n  \"type\": \"Feature\",\n  \"geometry\": {\n    \"type\": \"MultiPolygon\",\n    \"coordinates\": [\n      \"…\"\n    ]\n  },\n  \"properties\": {\n    \"location\": {\n      \"type\": \"Municipal\",\n      \"properties\": {\n        \"gemeindenr\": 90101,\n        \"name\": \"Wien-Innere Stadt\",\n        \"urlname\": \"wien_innere_stadt\"\n      }\n    },\n    \"warnings\": []\n  }\n}",
+    "cut": true
+  },
+  "gis-steiermark-ogd": {
+    "url": "https://gis.stmk.gv.at/arcgis/rest/services/OGD?f=json",
+    "fetched": "2026-12-21T20:50:46.384Z",
+    "format": "JSON",
+    "text": "{\n  \"currentVersion\": 11.5,\n  \"folders\": [],\n  \"services\": [\n    {\n      \"name\": \"OGD/als_schummerung\",\n      \"type\": \"MapServer\"\n    },\n    {\n      \"name\": \"OGD/ALSGelaendeinformation_1m_UTM33N\",\n      \"type\": \"MapServer\"\n    },\n    {\n      \"name\": \"OGD/ALSHoeheninformation_1m_BMN\",\n      \"type\": \"MapServer\"\n    },\n    {\n      \"name\": \"OGD/ALSHoeheninformation_1m_UTM33N\",\n      \"type\": \"MapServer\"\n    },\n    {\n      \"name\": \"OGD/als\",\n      \"type\": \"MapServer\"\n    },",
+    "cut": true
+  },
+  "graz-geodaten-wfs": {
+    "url": "https://geodaten.graz.at/mapping/services/OGD_WFS/MapServer/WFSServer?service=WFS&version=2.0.0&request=GetFeature&typeNames=OGD_WFS:Baumkataster&count=1",
+    "fetched": "2026-12-21T20:50:46.384Z",
+    "format": "XML",
+    "text": "<?xml version=\"1.0\" encoding=\"utf-8\" ?>\n<wfs:FeatureCollection xmlns:xs=\"http://www.w3.org/2001/XMLSchema\" xmlns:wfs=\"http://www.opengis.net/wfs/2.0\" xmlns:gml=\"http://www.opengis.net/gml/3.2\" xmlns:…\n<wfs:member>\n<OGD_WFS:Baumkataster gml:id=\"Baumkataster.7176\">\n<OGD_WFS:OBJEKT_ID>7176</OGD_WFS:OBJEKT_ID>\n<OGD_WFS:BAUMTYP>waldähnlicher Bestand</OGD_WFS:BAUMTYP>\n<OGD_WFS:BAUMART>waldähnlicher Bestand</OGD_WFS:BAUMART>\n<OGD_WFS:SHAPE>\n<gml:Point gml:id=\"Baumkataster.7176.pn.0\" srsName=\"urn:ogc:def:crs:EPSG::31256\">\n<gml:pos>217602.42600000 -67106.79210000</gml:pos>\n</gml:Point>\n</OGD_WFS:SHAPE>\n</OGD_WFS:Baumkataster>\n</wfs:member>\n</wfs:FeatureCollection>",
+    "cut": true
+  },
+  "hochschulen-api": {
+    "url": "https://extapp.noc-science.at/apex/shibb/api/v1/hochschulen",
+    "fetched": "2026-12-21T20:50:46.384Z",
+    "format": "JSON",
+    "text": "{\n  \"items\": [\n    {\n      \"de\": \"Akademie der bildenden Künste Wien\",\n      \"en\": \"Akademie der bildenden Künste Wien\"\n    },\n    {\n      \"de\": \"Anton-Bruckner-Privatuniversität\",\n      \"en\": \"Anton-Bruckner-Privatuniversität\"\n    },\n    {\n      \"de\": \"Bertha von Suttner Privatuniversität St. Pölten GmbH\",\n      \"en\": \"Bertha von Suttner Privatuniversität St. Pölten GmbH\"\n    },\n    {\n      \"de\": \"CEU PU - Central European University Private University\",\n      \"en\": \"CEU PU - Central European University Private University\"\n    },\n    {\n      \"de\": \"CU Hochschule Kärnten\",\n      \"en\": \"CU Hochschule Kärnten\"\n    },\n    {\n      \"de\": \"CU Hochschule Kärnten\",",
+    "cut": true
+  },
+  "kulturpool": {
+    "url": "https://api.kulturpool.at/search/?q=klimt&per_page=1",
+    "fetched": "2026-12-21T20:50:46.384Z",
+    "format": "JSON",
+    "text": "{\n  \"facet_counts\": [\n    {\n      \"counts\": [\n        {\n          \"count\": 448,\n          \"highlighted\": \"Wien Museum\",\n          \"value\": \"Wien Museum\"\n        },\n        {\n          \"count\": 306,\n          \"highlighted\": \"eSel.at\",\n          \"value\": \"eSel.at\"\n        },\n        {\n          \"count\": 230,\n          \"highlighted\": \"Albertina\",\n          \"value\": \"Albertina\"\n        },\n        {\n          \"count\": 201,\n          \"highlighted\": \"Österreichische Galerie Belvedere\",\n          \"value\": \"Österreichische Galerie Belvedere\"\n        },",
+    "cut": true
+  },
+  "land-ooe-open-data": {
+    "url": "https://e-gov.ooe.gv.at/at.gv.ooe.ogd2-ckan/v3/api-docs",
+    "fetched": "2026-12-21T20:50:46.384Z",
+    "format": "JSON",
+    "text": "{\n  \"openapi\": \"3.0.1\",\n  \"info\": {\n    \"title\": \"\",\n    \"description\": \"\",\n    \"contact\": {\n      \"name\": \"Land Oberösterreich, Abteilung Informationstechnologie\",\n      \"url\": \"https://www.land-oberoesterreich.gv.at\",\n      \"email\": \"it.post@ooe.gv.at\"\n    },\n    \"version\": \"\"\n  },\n  \"servers\": [\n    {\n      \"url\": \"https://e-gov.ooe.gv.at/at.gv.ooe.ogd2-ckan/\"\n    }\n  ],\n  \"tags\": [\n    {\n      \"name\": \"LandOOE OGD API\",\n      \"externalDocs\": {\n        \"description\": \"Find out more in the Documentation here: \",\n        \"url\": \"../ckan-docu.html\"\n      }",
+    "cut": true
+  },
+  "lfrz-inspire-geodienste": {
+    "url": "https://gis.lfrz.gv.at/api/geodata/i000901/ogc/features/v1/collections/i000901:wlv_ereignisse/items?limit=1&f=application/json",
+    "fetched": "2026-12-21T20:50:46.384Z",
+    "format": "JSON",
+    "text": "{\n  \"type\": \"FeatureCollection\",\n  \"features\": [\n    {\n      \"type\": \"Feature\",\n      \"id\": \"wlv_ereignisse.1\",\n      \"geometry\": {\n        \"type\": \"Point\",\n        \"coordinates\": [\n          14.78734383,\n          48.03079822\n        ]\n      },\n      \"geometry_name\": \"geom\",\n      \"properties\": {\n        \"gml_id\": \"AT.ccca05aa-728d-4218-9f4c-81286c537527-nz-core.ObservedEvent.1\",\n        \"identifier\": \"https://data.inspire.gv.at/ccca05aa-728d-4218-9f4c-81286c537527/nz-core.ObservedEvent/1\",\n        \"locationstring\": \"Einzugsgebiet: Doppelgraben, Gemeinde: Allhartsberg, Bezirk: Amstetten, Bundesland: Niederösterreich\",\n        \"beginlifespanversion\": \"\",\n        \"inspireid.localid\": \"1\",\n        \"inspireid.namespace\": \"https://data.inspire.gv.at/ccca05aa-728d-4218-9f4c-81286c537527/nz-core.ObservedEvent\",\n        \"nameofevent\": \"Wasser: Hochwasser - Intensität: gering\",\n        \"validfrom\": \"unbekannt\",\n        \"validto\": \"\",",
+    "cut": true
+  },
+  "linz-ag-linien-efa": {
+    "url": "https://www.linzag.at/linz2/XML_STOPFINDER_REQUEST?name_sf=Hauptplatz&type_sf=any&outputFormat=JSON",
+    "fetched": "2026-12-21T20:50:46.384Z",
+    "format": "JSON",
+    "text": "{\n  \"parameters\": [\n    {\n      \"name\": \"serverID\",\n      \"value\": \"www.linzag.at\"\n    },\n    {\n      \"name\": \"requestID\",\n      \"value\": \"0\"\n    },\n    {\n      \"name\": \"sessionID\",\n      \"value\": \"0\"\n    },\n    {\n      \"name\": \"calcTime\",\n      \"value\": \"6.694\"\n    },\n    {\n      \"name\": \"serverTime\",\n      \"value\": \"2026-12-21T21:50:47\"\n    },\n    {\n      \"name\": \"logRequestId\",",
+    "cut": true
+  },
+  "meteoalarm-oesterreich": {
+    "url": "https://feeds.meteoalarm.org/api/v1/warnings/feeds-austria",
+    "fetched": "2026-12-21T20:50:46.384Z",
+    "format": "JSON",
+    "text": "{\n  \"warnings\": [\n    {\n      \"alert\": {\n        \"identifier\": \"2.49.0.0.40.0.AT.20261216141229.4898_1_101\",\n        \"incidents\": \"Update\",\n        \"info\": [\n          {\n            \"area\": [\n              {\n                \"areaDesc\": \"Eisenstadt (Stadt)\",\n                \"geocode\": [\n                  {\n                    \"value\": \"AT101\",\n                    \"valueName\": \"EMMA_ID\"\n                  }\n                ]\n              }\n            ],\n            \"category\": [\n              \"Met\"\n            ],\n            \"certainty\": \"Likely\",\n            \"description\": \"Starker Wind mit Spitzen bis 70 km/h ist zu erwarten.\",",
+    "cut": true
+  },
+  "noe-geoserver": {
+    "url": "https://sdi.noe.gv.at/at.gv.noe.geoserver/OGD/wfs?service=WFS&version=2.0.0&request=GetFeature&typeNames=OGD:HYD_WATERSHED_100K&count=1&outputFormat=application/json",
+    "fetched": "2026-12-21T20:50:46.384Z",
+    "format": "JSON",
+    "text": "{\n  \"type\": \"FeatureCollection\",\n  \"features\": [\n    {\n      \"type\": \"Feature\",\n      \"id\": \"HYD_WATERSHED_100K.1\",\n      \"geometry\": {\n        \"type\": \"Polygon\",\n        \"coordinates\": [\n          \"…\"\n        ]\n      },\n      \"geometry_name\": \"GEOM\",\n      \"properties\": {\n        \"HYD_WATERSHED_100K_AREA\": 0,\n        \"PERIMETER\": 87175.8046875,\n        \"MERIDIAN\": \"M34\",\n        \"WS100\": 7,\n        \"TEILGEBIET\": \"Donau Ost2\",\n        \"NAME\": \"Kamp\",\n        \"AREA_KM2\": 162.21003843,\n        \"EMASST\": 2000,\n        \"LASTUPDATE\": \"2026-12-18T23:00:00Z\"\n      }",
+    "cut": true
+  },
+  "oebb-fahrplanauskunft": {
+    "url": "https://fahrplan.oebb.at/bin/ajax-getstop.exe/dn?REQ0JourneyStopsS0A=1&REQ0JourneyStopsS0G=Linz&js=true",
+    "fetched": "2026-12-21T20:50:46.384Z",
+    "format": "Text",
+    "text": "SLs.sls={\"suggestions\":[{\"value\":\"Linz/Donau\",\"id\":\"A=1@O=Linz/Donau@X=14291860@Y=48290241@U=81@L=001140101@B=1@p=1797499621@\",\"extId\":\"001140101\",\"type\":\"1\",\"…",
+    "cut": true
+  },
+  "oenb-statistik-webservice": {
+    "url": "https://www.oenb.at/isadataservice/data?lang=DE&hierid=11&pos=VDBFKBSC217000",
+    "fetched": "2026-12-21T20:50:46.384Z",
+    "format": "XML",
+    "text": "<OeNBData>\n<data>\n<dataSet pos=\"VDBFKBSC217000\" posTitle=\"Aktiva - Kredite an Ansässige im Euroraum - Ingesamt\" attr1=\"AT\" attr2=\"00100KI\" attr3=\"AT\" attr4=\"Z0Z\" attr1Dim=\"PRODU…\n<values>\n<obs value=\"2558.00000\" periode=\"1998\"/>\n<obs value=\"15780.00000\" periode=\"1999\"/>\n<obs value=\"9552.00000\" periode=\"2000\"/>\n<obs value=\"5538.00000\" periode=\"2001\"/>\n<obs value=\"7815.00000\" periode=\"2002\"/>\n<obs value=\"6933.00000\" periode=\"2003\"/>\n<obs value=\"10963.00000\" periode=\"2004\"/>\n<obs value=\"14678.00000\" periode=\"2005\"/>\n<obs value=\"14770.00000\" periode=\"2006\"/>\n<obs value=\"15242.00000\" periode=\"2007\"/>\n<obs value=\"41695.00000\" periode=\"2008\"/>\n<obs value=\"22089.00000\" periode=\"2009\"/>\n<obs value=\"9892.00000\" periode=\"2010\"/>\n<obs value=\"16278.00000\" periode=\"2011\"/>\n<obs value=\"17903.00000\" periode=\"2012\"/>\n<obs value=\"8628.00000\" periode=\"2013\"/>\n<obs value=\"14205.00000\" periode=\"2014\"/>\n<obs value=\"15949.00000\" periode=\"2015\"/>\n<obs value=\"13516.00000\" periode=\"2016\"/>\n<obs value=\"22338.00000\" periode=\"2017\"/>",
+    "cut": true
+  },
+  "ooe-lfv-einsatz-feeds": {
+    "url": "https://cf-einsaetze.ooelfv.at/webext2/rss/json_laufend.txt",
+    "fetched": "2026-12-21T20:50:46.384Z",
+    "format": "JSON",
+    "text": "{\n  \"webext2\": true,\n  \"version\": \"1.3.1\",\n  \"title\": \"laufend\",\n  \"pubDate\": \"Mon, 21 Dec 2026 21:49:01 +0100\",\n  \"cnt_einsaetze\": 0,\n  \"cnt_feuerwehren\": 0\n}",
+    "cut": false
+  },
+  "operation-point": {
+    "url": "https://api.operation-point.jpromi.com/firedepartment/list?q=Linz&limit=1",
+    "fetched": "2026-12-21T20:50:46.384Z",
+    "format": "JSON",
+    "text": "{\n  \"content\": [\n    {\n      \"uuid\": \"b2f41492-c49d-4898-b652-efc01670cf56\",\n      \"nameId\": null,\n      \"name\": \"FF Altenberg bei Linz\",\n      \"atFireDepartmentId\": \"412302\",\n      \"isVolunteer\": true,\n      \"address\": {\n        \"street\": \"\",\n        \"zipCode\": \"\",\n        \"city\": \"\",\n        \"federalState\": \"Upper Austria\",\n        \"country\": null\n      },\n      \"links\": [],\n      \"logo\": \"https://api.operation-point.jpromi.com/static/images/korpsabzeichen.svg\",\n      \"banner\": \"https://api.operation-point.jpromi.com/static/images/banner-default.jpg\"\n    }\n  ],\n  \"empty\": false,\n  \"first\": true,\n  \"last\": false,\n  \"number\": 0,",
+    "cut": true
+  },
+  "ris-ogd": {
+    "url": "https://data.bka.gv.at/ris/api/v2.6/Bundesrecht?Applikation=BrKons&Suchworte=Datenschutz",
+    "fetched": "2026-12-21T20:50:46.384Z",
+    "format": "JSON",
+    "text": "{\n  \"OgdSearchResult\": {\n    \"OgdDocumentResults\": {\n      \"Hits\": {\n        \"@pageNumber\": \"1\",\n        \"@pageSize\": \"20\",\n        \"#text\": \"8422\"\n      },\n      \"OgdDocumentReference\": [\n        {\n          \"Data\": {\n            \"Metadaten\": {\n              \"Technisch\": {\n                \"ID\": \"NOR11000696\",\n                \"Applikation\": \"BrKons\",\n                \"Organ\": \"BKA (Bundeskanzleramt)\",\n                \"ImportTimestamp\": {\n                  \"@xsi:nil\": \"true\",\n                  \"@xmlns:xsi\": \"http://www.w3.org/2001/XMLSchema-instance\"\n                }\n              },\n              \"Allgemein\": {\n                \"DokumentUrl\": \"https://ogd.ris.bka.gv.at/eli/bgbl/1980/358/P0/NOR11000696\"\n              },",
+    "cut": true
+  },
+  "rtr-open-data": {
+    "url": "https://data.rtr.at/api/v1/tables/MedienFrequenzbuch.json?size=1",
+    "fetched": "2026-12-21T20:50:46.384Z",
+    "format": "JSON",
+    "text": "{\n  \"data\": [\n    {\n      \"programm_typ\": \"Analoger Hörfunk\",\n      \"programm_liste\": \"Radio Pinzgau\",\n      \"veranstalter_name\": \"\\\"Freier Rundfunk Salzburg\\\", Verein zur Förderung von freien, lokalen Radio- und Fernsehprojekten\\\"\",\n      \"funkst_name\": \"SAALFELDEN 4\",\n      \"funkst_standort\": \"Pabing Mobilfunkmast\",\n      \"funkst_bundesland\": \"Salzburg\",\n      \"funkst_ost\": \"012E50 25\",\n      \"funkst_nord\": \"47N26 09\",\n      \"funkst_polarisation\": \"V\",\n      \"funkst_frequenz\": 107.5,\n      \"funkst_channel\": null,\n      \"funkst_leistung_kw\": 0.1,\n      \"funkst_rds\": \"A857\",\n      \"gebiet_code\": \"1419\",\n      \"gebiet_name\": \"Pinzgau\"\n    }\n  ],\n  \"message\": \"OK\",\n  \"status\": 200,\n  \"timestamp\": \"2026-12-21T13:03:36.338478625+01:00\",\n  \"total_elements\": null,",
+    "cut": true
+  },
+  "sagis-geodienste": {
+    "url": "https://service.salzburg.gv.at/arcgis/services/OGD/OGD_Verkehr_Land_Salzburg/MapServer/WFSServer?service=WFS&version=2.0.0&request=GetFeature&typeNames=OGD_Verkehr_Land_Salzburg:Park_and_Ride&count=1",
+    "fetched": "2026-12-21T20:50:46.384Z",
+    "format": "XML",
+    "text": "<?xml version=\"1.0\" encoding=\"utf-8\" ?>\n<wfs:FeatureCollection xmlns:xs=\"http://www.w3.org/2001/XMLSchema\" xmlns:wfs=\"http://www.opengis.net/wfs/2.0\" xmlns:gml=\"http://www.opengis.net/gml/3.2\" xmlns:…\n<wfs:member>\n<OGD_Verkehr_Land_Salzburg:Park_and_Ride gml:id=\"Park_and_Ride.1\">\n<OGD_Verkehr_Land_Salzburg:OBJECTID>1</OGD_Verkehr_Land_Salzburg:OBJECTID>\n<OGD_Verkehr_Land_Salzburg:eindeutige_ID>10010</OGD_Verkehr_Land_Salzburg:eindeutige_ID>\n<OGD_Verkehr_Land_Salzburg:Name>Seekirchen am Wallersee Bahnhof (Süd)</OGD_Verkehr_Land_Salzburg:Name>\n<OGD_Verkehr_Land_Salzburg:Typ>P&amp;R</OGD_Verkehr_Land_Salzburg:Typ>\n<OGD_Verkehr_Land_Salzburg:SHAPE>\n<gml:Point gml:id=\"Park_and_Ride.1.pn.0\" srsName=\"urn:ogc:def:crs:EPSG::31258\">\n<gml:pos>306809.45610000 434939.04110000</gml:pos>\n</gml:Point>\n</OGD_Verkehr_Land_Salzburg:SHAPE>\n</OGD_Verkehr_Land_Salzburg:Park_and_Ride>\n</wfs:member>\n</wfs:FeatureCollection>",
+    "cut": true
+  },
+  "schulen-in-oesterreich": {
+    "url": "https://www.statistik.at/gs-open/ATLAS_SCHULE_OPEN/ows?service=WFS&version=2.0.0&request=GetFeature&typeNames=ATLAS_SCHULE_OPEN:SCHULEN_2024_25&count=1&outputFormat=application/json",
+    "fetched": "2026-12-21T20:50:46.384Z",
+    "format": "JSON",
+    "text": "{\n  \"type\": \"FeatureCollection\",\n  \"features\": [\n    {\n      \"type\": \"Feature\",\n      \"id\": \"SCHULEN_2024_25.101010\",\n      \"geometry\": {\n        \"type\": \"Point\",\n        \"coordinates\": [\n          1840679.837,\n          6081590.74\n        ]\n      },\n      \"geometry_name\": \"geom\",\n      \"properties\": {\n        \"SKZ\": \"101010\",\n        \"GMNR\": \"10101\",\n        \"GEMNAME\": \"Eisenstadt\",\n        \"BEZEICHNUNG\": \"Schule für allgemeine Gesundheits- und Krankenpflege - Expositur Eisenstadt\",\n        \"ERHALTER\": \"öffentl.\",\n        \"TYP\": \"GKS\"\n      },\n      \"bbox\": [\n        1840679.837,",
+    "cut": true
+  },
+  "statistik-austria-regionale-gliederungen": {
+    "url": "https://www.statistik.at/gs-open/GEODATA/ows?service=WFS&version=2.0.0&request=GetFeature&typeNames=GEODATA:STATISTIK_AUSTRIA_GEM_20240101&count=1&outputFormat=application/json",
+    "fetched": "2026-12-21T20:50:46.384Z",
+    "format": "JSON",
+    "text": "{\n  \"type\": \"FeatureCollection\",\n  \"features\": [\n    {\n      \"type\": \"Feature\",\n      \"id\": \"STATISTIK_AUSTRIA_GEM_20240101.10101\",\n      \"geometry\": {\n        \"type\": \"MultiPolygon\",\n        \"coordinates\": [\n          \"…\"\n        ]\n      },\n      \"geometry_name\": \"geom\",\n      \"properties\": {\n        \"g_id\": \"10101\",\n        \"g_name\": \"Eisenstadt\"\n      },\n      \"bbox\": [\n        635620.34,\n        437595.29,\n        643290.1,\n        447748.75\n      ]\n    }",
+    "cut": true
+  },
+  "statistik-austria-unfallatlas": {
+    "url": "https://www.statistik.at/gs-open/ATLAS_UNFALL_OPEN/wms?service=WMS&version=1.3.0&request=GetCapabilities",
+    "fetched": "2026-12-21T20:50:46.384Z",
+    "format": "XML",
+    "text": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<WMS_Capabilities version=\"1.3.0\" updateSequence=\"988\" xmlns=\"http://www.opengis.net/wms\" xmlns:xlink=\"http://www.w3.org/1999/xlink\" xmlns:xsi=\"http://www.w3.o…\n<Service>\n<Name>WMS</Name>\n<Title>Statistik Austria open.data - Straßenverkehrsunfälle</Title>\n<Abstract>WMS der Straßenverkehrsunfälle mit Personenschaden.</Abstract>\n<KeywordList/>\n<OnlineResource xlink:type=\"simple\" xlink:href=\"https://www.statistik.gv.at\"/>\n<ContactInformation>\n<ContactPersonPrimary>\n<ContactPerson/>\n<ContactOrganization>Bundesanstalt Statistik Ã&#150;sterreich</ContactOrganization>\n</ContactPersonPrimary>\n<ContactPosition/>\n<ContactAddress>\n<AddressType>Guglgasse 13</AddressType>\n<Address/>\n<City>Wien</City>\n<StateOrProvince/>\n<PostCode>1110</PostCode>\n<Country>Austria</Country>\n</ContactAddress>\n<ContactVoiceTelephone/>\n<ContactFacsimileTelephone/>",
+    "cut": true
+  },
+  "tiris-geodienste": {
+    "url": "https://gis.tirol.gv.at/arcgis/services/Service_Public/orthofoto/MapServer/WMSServer?request=GetCapabilities&service=WMS",
+    "fetched": "2026-12-21T20:50:46.384Z",
+    "format": "XML",
+    "text": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<WMS_Capabilities version=\"1.3.0\"\n  xmlns=\"http://www.opengis.net/wms\"\n  xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\"\n  xmlns:esri_wms=\"http://www.esri.com/wms\"\n  xsi:schemaLocation=\"http://www.opengis.net/wms http://schemas.opengis.net/wms/1.3.0/capabilities_1_3_0.xsd http://www.esri.com/wms https://gis.tirol.gv.at/ar…\n<Service>\n<Name>\n<![CDATA[WMS]]>\n</Name>\n<Title>\n<![CDATA[Orthophoto WMS for Tyrol/Austria]]>\n</Title>\n<Abstract>\n<![CDATA[Frei zugänglicher, kostenloser Orthofoto-WMS-Dienst des Landes Tirol. Der WMS-Dienst enthält die aktuellen Orthofotos (RGB/CIR) mit einer Bodenauflösu…\n</Abstract>\n<KeywordList>\n<Keyword>\n<![CDATA[]]>\n</Keyword>\n</KeywordList>\n<OnlineResource xmlns:xlink=\"http://www.w3.org/1999/xlink\" xlink:type=\"simple\" xlink:href=\"https://gis.tirol.gv.at/arcgis/services/Service_Public/orthofoto/Map…\n<ContactInformation>\n<ContactPersonPrimary>",
+    "cut": true
+  },
+  "tiss-api": {
+    "url": "https://tiss.tuwien.ac.at/api/course/185A91-2026W",
+    "fetched": "2026-12-21T20:50:46.384Z",
+    "format": "XML",
+    "text": "<?xml version=\"1.0\" encoding=\"UTF-8\" standalone=\"yes\"?>\n<tuvienna xmlns=\"https://tiss.tuwien.ac.at/api/schemas/course/v10\" xmlns:ns2=\"https://tiss.tuwien.ac.at/api/schemas/i18n/v10\" xmlns:ns3=\"https://tiss.tuwien.ac…\n<course>\n<courseNumber>185A91</courseNumber>\n<semesterCode>2026W</semesterCode>\n<courseType>VU</courseType>\n<title>\n<ns2:de>Einführung in die Programmierung 1</ns2:de>\n<ns2:en>Introduction to Programming 1</ns2:en>\n</title>\n<objective>\n<ns2:de>&lt;p&gt;Nach positiver Absolvierung der Lehrveranstaltung sind Studierende in der Lage&lt;/p&gt;&#13;\n&lt;ul&gt;&#13;\n&lt;li&gt;wichtige Konzepte einer aktuellen alltagstauglichen Programmiersprache zu beschreiben&lt;/li&gt;&#13;\n&lt;li&gt;Inhalte natürlichsprachiger Programmieraufgaben in ausführbare kleine Programme umzusetzen&lt;/li&gt;&#13;\n&lt;li&gt;Vorgehensweisen und Werkzeuge beim Programmieren anzuwenden&lt;/li&gt;&#13;\n&lt;li&gt;ausgewählte Algorithmen zu implementieren und zu analysieren&lt;/li&gt;&#13;\n&lt;/ul&gt;</ns2:de>\n<ns2:en>&lt;p&gt;After successful completion of the course, students are able to&lt;/p&gt;&#13;\n&lt;ul&gt;&#13;",
+    "cut": true
+  },
+  "vogis-geoserver": {
+    "url": "https://vogis.cnv.at/geoserver/ows?service=WFS&version=2.0.0&request=GetFeature&typeNames=vogis:gemeinden&count=1&outputFormat=application/json",
+    "fetched": "2026-12-21T20:50:46.384Z",
+    "format": "JSON",
+    "text": "{\n  \"type\": \"FeatureCollection\",\n  \"features\": [\n    {\n      \"type\": \"Feature\",\n      \"id\": \"gemeinden.1\",\n      \"geometry\": {\n        \"type\": \"MultiPolygon\",\n        \"coordinates\": [\n          \"…\"\n        ]\n      },\n      \"geometry_name\": \"the_geom\",\n      \"properties\": {\n        \"fid\": 0,\n        \"area\": 27209514.2051901,\n        \"perimeter\": 24825.9674928847,\n        \"pgem_name\": \"Bartholomäberg\",\n        \"pgem_abk\": \"Barthobg\",\n        \"pbez_name\": \"Bludenz\",\n        \"pbez_abk\": \"Bludenz\",\n        \"pvbg_nr\": \"8\",\n        \"pbez_nr\": \"01\",\n        \"pgem_nr\": \"01\",",
+    "cut": true
+  },
+  "wien-ogd": {
+    "url": "https://data.wien.gv.at/daten/geo?service=WFS&version=1.1.0&request=GetFeature&typeName=ogdwien:UBAHNHALTOGD&srsName=EPSG:4326&outputFormat=json&maxFeatures=1",
+    "fetched": "2026-12-21T20:50:46.384Z",
+    "format": "JSON",
+    "text": "{\n  \"type\": \"FeatureCollection\",\n  \"features\": [\n    {\n      \"type\": \"Feature\",\n      \"id\": \"UBAHNHALTOGD.414549\",\n      \"geometry\": {\n        \"type\": \"Point\",\n        \"coordinates\": [\n          16.3242297,\n          48.16071547\n        ]\n      },\n      \"geometry_name\": \"SHAPE\",\n      \"properties\": {\n        \"OBJECTID\": 414549,\n        \"LINFO\": 6,\n        \"HSTNR\": null,\n        \"HTXT\": \"Am Schöpfwerk\",\n        \"HBEM\": null,\n        \"EROEFFNUNG_JAHR\": 1995,\n        \"EROEFFNUNG_MONAT\": 4,\n        \"SE_ANNO_CAD_DATA\": null\n      }",
+    "cut": true
+  },
+  "wien-wmts": {
+    "url": "https://maps.wien.gv.at/wmts/1.0.0/WMTSCapabilities.xml",
+    "fetched": "2026-12-21T20:50:46.384Z",
+    "format": "XML",
+    "text": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<Capabilities xmlns=\"http://www.opengis.net/wmts/1.0\" xmlns:ows=\"http://www.opengis.net/ows/1.1\" xmlns:xlink=\"http://www.w3.org/1999/xlink\" xmlns:xsi=\"http://w…\n<ows:ServiceIdentification>\n<ows:Title>Web Map Tile Service</ows:Title>\n<ows:ServiceType>OGC WMTS</ows:ServiceType>\n<ows:ServiceTypeVersion>1.0.0</ows:ServiceTypeVersion>\n<ows:Fees>none</ows:Fees>\n<ows:AccessConstraints>http://data.wien.gv.at/nutzungsbedingungen</ows:AccessConstraints>\n</ows:ServiceIdentification>\n<ows:ServiceProvider>\n<ows:ProviderName>Magistrat Wien</ows:ProviderName>\n<ows:ProviderSite xlink:href=\"http://www.wien.gv.at\"/>\n<ows:ServiceContact>\n<ows:IndividualName>MA01-ViennaGIS</ows:IndividualName>\n</ows:ServiceContact>\n</ows:ServiceProvider>\n<ows:OperationsMetadata>\n<ows:Operation name=\"GetCapabilities\">\n<ows:DCP>\n<ows:HTTP>\n<ows:Get xlink:href=\"http://maps.wien.gv.at/wmts\">\n<ows:Constraint name=\"GetEncoding\">\n<ows:AllowedValues>\n<ows:Value>RESTful</ows:Value>",
+    "cut": true
+  },
+  "wiener-linien-echtzeit": {
+    "url": "https://www.wienerlinien.at/ogd_realtime/monitor?stopId=147",
+    "fetched": "2026-12-21T20:50:46.384Z",
+    "format": "JSON",
+    "text": "{\n  \"data\": {\n    \"monitors\": [\n      {\n        \"locationStop\": {\n          \"type\": \"Feature\",\n          \"geometry\": {\n            \"type\": \"Point\",\n            \"coordinates\": [\n              16.3492933,\n              48.2248218\n            ]\n          },\n          \"properties\": {\n            \"name\": \"60201510\",\n            \"title\": \"Währinger Straße, Volksoper U\",\n            \"municipality\": \"Wien\",\n            \"municipalityId\": 49000001,\n            \"type\": \"stop\",\n            \"coordName\": \"WGS84\",\n            \"gate\": \"C\",\n            \"attributes\": {\n              \"rbl\": 147\n            }",
+    "cut": true
+  }
+}

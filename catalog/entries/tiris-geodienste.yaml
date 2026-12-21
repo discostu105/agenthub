@@ -9,6 +9,13 @@ commercial: false
 urls:
   home: https://www.tirol.gv.at/statistik-budget/tiris/
   probe: https://gis.tirol.gv.at/arcgis/services/Service_Public/orthofoto/MapServer/WMSServer?request=GetCapabilities&service=WMS
+  spec: https://gis.tirol.gv.at/arcgis/services/Service_Public/orthofoto/MapServer/WMSServer?request=GetCapabilities&service=WMS
+api:
+  endpoint: https://gis.tirol.gv.at/arcgis/services/Service_Public/{Dienst}/MapServer/WMSServer
+  test: https://gis.tirol.gv.at/arcgis/services/Service_Public/orthofoto/MapServer/WMSServer?request=GetCapabilities&service=WMS
+  note: Kartendienst nach dem Standard WMS. GetCapabilities listet alle Ebenen, GetMap liefert fertige Kartenbilder. QGIS und andere GIS-Programme können die Adresse direkt einbinden.
+  evidence:
+    kind: response
 access:
   auth: none
   formats:

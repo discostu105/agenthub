@@ -9,6 +9,13 @@ commercial: false
 urls:
   home: https://www.data.gv.at/datasets/3e1371d1-f650-41e1-85b0-4f42d16a6269
   probe: https://extapp.noc-science.at/apex/shibb/api/v1/hochschulen
+api:
+  endpoint: https://extapp.noc-science.at/apex/shibb/api/v1/hochschulen
+  test: https://extapp.noc-science.at/apex/shibb/api/v1/hochschulen
+  docs_note: Keine eigene Doku. Der Aufruf hat keine Parameter und liefert die ganze Liste
+  evidence:
+    kind: open-data
+    url: https://www.data.gv.at/datasets/3e1371d1-f650-41e1-85b0-4f42d16a6269
 access:
   auth: none
   formats:

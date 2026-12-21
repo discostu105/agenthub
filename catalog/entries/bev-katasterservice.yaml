@@ -9,6 +9,12 @@ commercial: false
 urls:
   home: https://kataster.bev.gv.at/
   docs: https://www.bev.gv.at/Services/Geoinformationsdienste/Services/Katasterservice.html
+api:
+  endpoint: https://kataster.bev.gv.at/tiles/kataster/{z}/{x}/{y}.pbf
+  note: Der Kataster kommt als Vektorkacheln. Die Seite des BEV erklärt, wie man sie in QGIS einbindet.
+  evidence:
+    kind: official
+    url: https://www.bev.gv.at/Services/Geoinformationsdienste/Services/Katasterservice.html
 access:
   auth: none
 region: AT
