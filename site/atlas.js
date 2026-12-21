@@ -674,7 +674,8 @@
     layoutFlow(); layoutMap();
     var params = new URLSearchParams(location.search);
     var view = params.get('view');
-    setView(view === 'map' || view === 'time' ? view : 'flow');
+    // The map is the start view. A link to one entry opens the Geflecht, where its connections are easier to follow.
+    setView(view === 'flow' || view === 'time' || view === 'map' ? view : byId[params.get('e')] ? 'flow' : 'map');
     if (params.get('year')) setYear(Number(params.get('year')));
     if (params.get('q')) { q.value = params.get('q'); search(); }
     var pre = byId[params.get('e')];

@@ -330,8 +330,8 @@ function atlasPage(items, resourceCount) {
 <h1 class="sr">Atlas der Quellen und Projekte</h1>
 <div class="abar">
   <div class="atabs" role="group" aria-label="Ansicht wählen">
-    <button type="button" data-view="flow" aria-pressed="true">Geflecht</button>
-    <button type="button" data-view="map" aria-pressed="false">Landkarte</button>
+    <button type="button" data-view="map" aria-pressed="true">Landkarte</button>
+    <button type="button" data-view="flow" aria-pressed="false">Geflecht</button>
     <button type="button" data-view="time" aria-pressed="false">Zeitreise</button>
   </div>
   <label class="asearch"><span class="sr">Im Atlas suchen</span>
