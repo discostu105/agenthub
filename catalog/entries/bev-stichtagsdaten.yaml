@@ -21,6 +21,14 @@ tags:
   - adressen
   - verwaltungsgrenzen
   - geodaten
+keywords:
+  - address register
+  - adressregister
+  - cadastre
+  - land parcels
+  - administrative boundaries
+  - elevation
+  - download
 provenance:
   source: seed
   generated: llm

@@ -189,6 +189,17 @@
         "maxLength": 30
       }
     },
+    "keywords": {
+      "type": "array",
+      "maxItems": 14,
+      "uniqueItems": true,
+      "description": "Suchwörter, vor allem englische, die in Name, Beschreibung und Tags fehlen. Nur für die Suche.",
+      "items": {
+        "type": "string",
+        "pattern": "^[a-zäöüß0-9][a-zäöüß0-9 .-]*$",
+        "maxLength": 40
+      }
+    },
     "builds_on": {
       "type": "array",
       "maxItems": 10,

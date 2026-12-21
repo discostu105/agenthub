@@ -20,6 +20,10 @@ tags:
   - open-data
   - stadt
   - geodaten
+keywords:
+  - city data
+  - datasets
+  - linz
 builds_on:
   - data-gv-at
 provenance:

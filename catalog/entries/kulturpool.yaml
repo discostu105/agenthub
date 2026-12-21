@@ -28,6 +28,15 @@ tags:
   - kultur
   - museen
   - kulturerbe
+keywords:
+  - museum collections
+  - artworks
+  - paintings
+  - cultural heritage
+  - archives
+  - kunstwerke
+  - gemälde
+  - sammlungen
 provenance:
   source: seed
   generated: llm

@@ -26,6 +26,13 @@ tags:
   - geodaten
   - karten
   - orthofoto
+keywords:
+  - aerial imagery
+  - solar potential
+  - wms
+  - arcgis
+  - styria
+  - luftbild
 describe:
   - kind: wms
     url: https://gis.stmk.gv.at/arcgis/services/OGD/OrthophotosSteiermark_Metadaten/MapServer/WMSServer?service=WMS&request=GetCapabilities

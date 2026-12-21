@@ -19,6 +19,11 @@ tags:
   - forschungsdaten
   - sozialwissenschaften
   - umfragen
+keywords:
+  - social science data
+  - surveys
+  - survey data
+  - research data
 provenance:
   source: seed
   generated: llm

@@ -29,6 +29,12 @@ tags:
   - erdbeben
   - warnungen
   - geophysik
+keywords:
+  - earthquakes
+  - seismology
+  - seismic events
+  - fdsn
+  - quakeml
 example: curl "https://geoweb.geosphere.at/fdsnws/event/1/query?limit=5&format=text"
 provenance:
   source: seed

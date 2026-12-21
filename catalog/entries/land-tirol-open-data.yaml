@@ -15,6 +15,10 @@ region: Tirol
 tags:
   - open-data
   - land
+keywords:
+  - state government
+  - datasets
+  - tyrol
 builds_on:
   - data-gv-at
 provenance:

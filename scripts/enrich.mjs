@@ -41,6 +41,7 @@ Otherwise answer with these fields:
 - "formats": up to 5 data formats or protocols named in the source, else []
 - "region": "AT" or the Austrian state or city it covers
 - "tags": 2 to 6 short lowercase German or English keywords
+- "keywords": 4 to 10 short lowercase search words somebody would type to find this and that are missing above, mostly English translations, e.g. "fuel prices"
 - "builds_on": ids from the <known_entries> list that the source explicitly says it uses, else []
 - "docs": documentation URL from the source, else null
 - "spec": OpenAPI/WSDL URL from the source, else null
@@ -200,6 +201,9 @@ export function gate(draft, source, candidate, existing) {
   const buildsOn = (Array.isArray(draft.builds_on) ? draft.builds_on : [])
     .filter((ref) => existing.has(ref) && lower.includes(existing.get(ref).toLowerCase()));
 
+  const keywords = [...new Set((Array.isArray(draft.keywords) ? draft.keywords : []).map((k) => String(k).toLowerCase().trim()))]
+    .filter((k) => /^[a-zäöüß0-9][a-zäöüß0-9 .-]{1,39}$/.test(k)).slice(0, 10);
+
   const entry = {
     id,
     name: String(draft.name ?? '').trim(),
@@ -216,6 +220,7 @@ export function gate(draft, source, candidate, existing) {
     },
     ...(draft.region ? { region: String(draft.region) } : {}),
     tags: (Array.isArray(draft.tags) ? draft.tags : []).map((t) => String(t).toLowerCase().trim().replace(/\s+/g, '-')).slice(0, 6),
+    ...(keywords.length ? { keywords } : {}),
     ...(buildsOn.length ? { builds_on: buildsOn } : {}),
     provenance: { source: candidate.source === 'submission' ? 'submission' : 'github', generated: 'llm', added: today() },
   };

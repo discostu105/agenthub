@@ -26,6 +26,15 @@ tags:
   - treibstoff
   - preise
   - mobilität
+keywords:
+  - fuel prices
+  - petrol
+  - gasoline
+  - diesel
+  - gas stations
+  - tankstellen
+  - benzinpreis
+  - tanken
 example: curl "https://api.e-control.at/sprit/1.0/regions"
 provenance:
   source: seed

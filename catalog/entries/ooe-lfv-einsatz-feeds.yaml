@@ -28,6 +28,13 @@ tags:
   - feuerwehr
   - einsätze
   - echtzeit
+keywords:
+  - fire brigade
+  - fire department
+  - incidents
+  - emergency
+  - feuerwehreinsätze
+  - upper austria
 example: curl https://cf-einsaetze.ooelfv.at/webext2/rss/json_laufend.txt
 provenance:
   source: seed

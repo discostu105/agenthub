@@ -17,6 +17,11 @@ tags:
   - recht
   - judikatur
   - datensatz
+keywords:
+  - asylum law
+  - court decisions
+  - corpus
+  - nlp
 provenance:
   source: seed
   generated: llm

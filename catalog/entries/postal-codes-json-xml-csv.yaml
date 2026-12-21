@@ -20,6 +20,11 @@ access:
 tags:
   - postleitzahlen
   - stammdaten
+keywords:
+  - postal codes
+  - zip codes
+  - postcodes
+  - plz
 provenance:
   source: github
   generated: llm

@@ -24,6 +24,11 @@ tags:
   - bildung
   - schulen
   - stundenplan
+keywords:
+  - school timetable
+  - class schedule
+  - substitutions
+  - vertretungsplan
 provenance:
   source: seed
   generated: llm

@@ -30,6 +30,19 @@ tags:
   - geodaten
   - stadt
   - open-data
+keywords:
+  - trees
+  - drinking fountains
+  - playgrounds
+  - districts
+  - public toilets
+  - wfs
+  - city of vienna
+  - baumkataster
+  - trinkbrunnen
+  - spielplätze
+  - bezirke
+  - wc
 describe:
   - kind: wfs
     url: https://data.wien.gv.at/daten/geo?service=WFS&request=GetCapabilities&version=1.1.0

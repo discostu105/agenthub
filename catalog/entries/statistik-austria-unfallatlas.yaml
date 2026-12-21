@@ -24,6 +24,11 @@ tags:
   - verkehr
   - unfälle
   - sicherheit
+keywords:
+  - traffic accidents
+  - road accidents
+  - road safety
+  - verkehrsunfälle
 describe:
   - kind: wms
     url: https://www.statistik.at/gs-open/ATLAS_UNFALL_OPEN/wms?service=WMS&version=1.3.0&request=GetCapabilities

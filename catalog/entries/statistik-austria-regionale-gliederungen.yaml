@@ -25,6 +25,14 @@ tags:
   - verwaltungsgrenzen
   - geodaten
   - statistik
+keywords:
+  - administrative boundaries
+  - municipality boundaries
+  - districts
+  - nuts
+  - geojson
+  - gemeindegrenzen
+  - bezirksgrenzen
 describe:
   - kind: wfs
     url: https://www.statistik.at/gs-open/GEODATA/ows?service=WFS&version=2.0.0&request=GetCapabilities

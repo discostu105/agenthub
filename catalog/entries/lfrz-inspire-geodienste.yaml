@@ -26,6 +26,14 @@ tags:
   - wasser
   - naturgefahren
   - geodaten
+keywords:
+  - natural hazards
+  - flood zones
+  - protected areas
+  - agriculture
+  - wms
+  - wfs
+  - hochwasserzonen
 describe:
   - kind: wms
     url: https://gis.lfrz.gv.at/api/geodata/i000501/wms?service=WMS&request=GetCapabilities

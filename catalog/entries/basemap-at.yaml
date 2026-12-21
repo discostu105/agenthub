@@ -26,6 +26,13 @@ region: AT
 tags:
   - karten
   - geodaten
+keywords:
+  - base map
+  - map tiles
+  - wmts
+  - vector tiles
+  - background map
+  - kartenkacheln
 describe:
   - kind: wmts
     url: https://basemap.at/wmts/1.0.0/WMTSCapabilities.xml

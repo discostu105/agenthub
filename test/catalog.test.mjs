@@ -1,13 +1,15 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { loadEntries, catalogErrors, apiErrors, isPublicHttpsUrl, slugify, mergeSubmissions } from '../scripts/lib.mjs';
+import { join } from 'node:path';
+import { CATALOG, ROOT, readJson, loadEntries, catalogErrors, apiErrors, isPublicHttpsUrl, slugify, mergeSubmissions } from '../scripts/lib.mjs';
 import { classify, nextState } from '../scripts/check.mjs';
 import { gate, proveApi, afterFailure, ServiceError, modelServiceFault } from '../scripts/enrich.mjs';
 import { excerpt } from '../scripts/samples.mjs';
 import { extractUrl, decide } from '../scripts/submit.mjs';
 import { assemble, score, themeOf, locate, fateOf, survival, badgeSvg, nightSvg, viewOf } from '../scripts/build.mjs';
 import { diffDetails, recordChange, complete } from '../scripts/changes.mjs';
-import worker, { handleRpc, search, searchResources } from '../mcp/worker.mjs';
+import worker, { handleRpc, searchCatalog } from '../mcp/worker.mjs';
+import { buildIndex } from '../mcp/search.mjs';
 import { toEntry, dueForCheck, facts } from '../scripts/import-apps.mjs';
 import { parseOpenApi, parseWfs, parseWms, parseWmts, parseDataGvAt, clean, normalizePublisher, mergePublishers, publisherResources } from '../scripts/describe.mjs';
 
@@ -129,6 +131,9 @@ test('score rewards availability and dependents', () => {
 });
 
 const assembled = assemble(entries, {}, {});
+const resources = assembled.flatMap((e) => (readJson(join(CATALOG, 'details', `${e.id}.json`), {}).resources ?? []).map((r) => [e.id, r.kind, r.name ?? '', r.title ?? '']));
+const index = buildIndex(assembled, resources, readJson(join(ROOT, 'geo', 'places.json')));
+const served = { entries: async () => assembled, resources: async () => resources, index: async () => index };
 
 test('assemble links dependencies in both directions', () => {
   const byId = new Map(assembled.map((e) => [e.id, e]));
@@ -137,7 +142,7 @@ test('assemble links dependencies in both directions', () => {
 });
 
 test('MCP: initialize, tools/list, search, get_entry, errors', async () => {
-  const get = async () => assembled;
+  const get = served;
   const init = await handleRpc({ jsonrpc: '2.0', id: 1, method: 'initialize', params: { protocolVersion: '2025-03-26' } }, get);
   assert.equal(init.result.protocolVersion, '2025-03-26');
   assert.equal(await handleRpc({ jsonrpc: '2.0', method: 'notifications/initialized' }, get), null);
@@ -145,7 +150,7 @@ test('MCP: initialize, tools/list, search, get_entry, errors', async () => {
   assert.deepEqual(list.result.tools.map((t) => t.name).slice(0, 4), ['search_catalog', 'search_resources', 'get_entry', 'list_related']);
 
   const call = async (name, args) => handleRpc({ jsonrpc: '2.0', id: 3, method: 'tools/call', params: { name, arguments: args } }, get);
-  const found = JSON.parse((await call('search_catalog', { query: 'wetter' })).result.content[0].text);
+  const found = JSON.parse((await call('search_catalog', { query: 'wetter' })).result.content[0].text).results;
   assert.ok(found.some((e) => e.id === 'geosphere-data-hub'));
   const one = JSON.parse((await call('get_entry', { id: 'ris-ogd' })).result.content[0].text);
   assert.equal(one.name, 'RIS OGD API');
@@ -153,7 +158,7 @@ test('MCP: initialize, tools/list, search, get_entry, errors', async () => {
   assert.ok(related.used_by.some((e) => e.id === 'statistik-austria-mcp'));
   assert.equal((await call('get_entry', { id: 'nope' })).result.isError, true);
   assert.equal((await handleRpc({ jsonrpc: '2.0', id: 4, method: 'nope' }, get)).error.code, -32601);
-  assert.equal(search(assembled, { ai_only: true }).every((e) => assembled.find((a) => a.id === e.id).ai), true);
+  assert.ok(searchCatalog(index, resources, { ai_only: true }).results.every((e) => assembled.find((a) => a.id === e.id).ai));
 });
 
 test('MCP worker speaks HTTP', async () => {
@@ -171,14 +176,18 @@ test('MCP worker serves the site from assets and reads the catalog from them', a
     async fetch(req) {
       const path = new URL(req.url).pathname;
       asked.push(path);
-      if (path === '/api/v1/catalog.json') return Response.json({ entries: [{ id: 'a', name: 'Wetter API', type: 'api', summary: 'x', provider: { name: 'p' }, tags: [], urls: { home: 'h' }, access: { auth: 'none' }, status: { state: 'up' }, score: 1 }] });
+      if (path === '/api/v1/search-index.json') return Response.json({ index: buildIndex([{ id: 'a', name: 'Wetter API', type: 'api', summary: 'x', provider: { name: 'p' }, tags: [], urls: { home: 'h' }, access: { auth: 'none' }, status: { state: 'live' }, score: 1, land: 'AT' }], [['a', 'dataset', 'n', 'Regenmengen']], {}) });
+      if (path === '/api/v1/resources.json') return Response.json({ resources: [['a', 'dataset', 'n', 'Regenmengen']] });
       return new Response('page', { status: path === '/' ? 200 : 404 });
     },
   };
   assert.equal(await (await worker.fetch(new Request('https://x/'), { ASSETS })).text(), 'page');
   const res = await worker.fetch(new Request('https://x/mcp', { method: 'POST', body: JSON.stringify({ jsonrpc: '2.0', id: 1, method: 'tools/call', params: { name: 'search_catalog', arguments: { query: 'wetter' } } }) }), { ASSETS });
-  assert.equal(JSON.parse((await res.json()).result.content[0].text)[0].id, 'a');
-  assert.deepEqual(asked, ['/', '/api/v1/catalog.json']);
+  assert.equal(JSON.parse((await res.json()).result.content[0].text).results[0].id, 'a');
+  assert.deepEqual(asked, ['/', '/api/v1/search-index.json', '/api/v1/resources.json']);
+  const plain = await (await worker.fetch(new Request('https://x/api/v1/search?q=rain&auth=none'), { ASSETS })).json();
+  assert.deepEqual([plain.query, plain.results[0].id, plain.results[0].matching_resources], ['rain', 'a', ['Regenmengen']]);
+  assert.equal((await worker.fetch(new Request('https://x/api/v1/search', { method: 'POST' }), { ASSETS })).status, 405);
   assert.equal((await worker.fetch(new Request('https://x/'), {})).status, 404);
 });
 
@@ -213,13 +222,15 @@ test('describe: data.gv.at datasets, with untrusted fields cleaned', () => {
 });
 
 test('MCP: search_resources', async () => {
-  const resources = [['doris-geodienste', 'layer', 'HVD:FLWI', 'Flächenwidmung Widmungen'], ['engerwitzdorf-open-data', 'dataset', 'abc', 'Rechnungsabschluss 2024']];
-  assert.deepEqual(searchResources(resources, assembled, { query: 'flächenwidmung' }), [{ entry_id: 'doris-geodienste', entry_name: 'DORIS Geodienste', kind: 'layer', name: 'HVD:FLWI', title: 'Flächenwidmung Widmungen' }]);
-  assert.equal(searchResources(resources, assembled, { query: 'rechnungsabschluss', entry_id: 'doris-geodienste' }).length, 0);
-  const res = await handleRpc({ jsonrpc: '2.0', id: 1, method: 'tools/call', params: { name: 'search_resources', arguments: { query: '2024' } } }, async () => assembled, async () => resources);
-  assert.equal(JSON.parse(res.result.content[0].text)[0].entry_id, 'engerwitzdorf-open-data');
-  const empty = await handleRpc({ jsonrpc: '2.0', id: 2, method: 'tools/call', params: { name: 'search_resources', arguments: { query: ' ' } } }, async () => assembled, async () => resources);
-  assert.equal(empty.result.isError, true);
+  const call = async (args) => (await handleRpc({ jsonrpc: '2.0', id: 1, method: 'tools/call', params: { name: 'search_resources', arguments: args } }, served)).result;
+  const list = async (args) => JSON.parse((await call(args)).content[0].text);
+  const zoning = await list({ query: 'Flächenwidmung Linz', limit: 3 });
+  assert.equal(zoning[0].entry_id, 'doris-geodienste');
+  assert.match(zoning[0].title, /Flächenwidmung/);
+  assert.equal((await list({ query: 'drinking fountains', limit: 1 }))[0].title, 'Trinkbrunnen');
+  assert.ok((await list({ query: 'rechnungsabschluss', entry_id: 'engerwitzdorf-open-data' })).every((r) => r.entry_id === 'engerwitzdorf-open-data'));
+  assert.equal((await call({ query: ' ' })).isError, true);
+  assert.equal((await call({ query: 'x', entry_id: 'nope' })).isError, true);
 });
 
 test('themes and regions are derived from tags and region text', () => {

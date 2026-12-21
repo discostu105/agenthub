@@ -25,6 +25,12 @@ tags:
   - alarmierung
   - einsatzorganisationen
   - api
+keywords:
+  - emergency alerting
+  - alarm
+  - sms
+  - first responders
+  - dispatch
 provenance:
   source: github
   generated: llm

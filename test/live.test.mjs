@@ -93,13 +93,13 @@ async function run(name, args, routes = ROUTES) {
   clearLiveCache();
   const net = fakeFetch(routes);
   const noCatalog = async () => { throw new Error('catalog down'); };
-  const res = await handleRpc({ jsonrpc: '2.0', id: 1, method: 'tools/call', params: { name, arguments: args } }, noCatalog, noCatalog, { fetchImpl: net.impl, today: new Date('2026-12-21T12:00:00Z') });
+  const res = await handleRpc({ jsonrpc: '2.0', id: 1, method: 'tools/call', params: { name, arguments: args } }, { entries: noCatalog, resources: noCatalog, index: noCatalog, live: { fetchImpl: net.impl, today: new Date('2026-12-21T12:00:00Z') } });
   const body = res.result.content[0].text;
   return { error: res.result.isError ? body : null, data: res.result.isError ? null : JSON.parse(body), seen: net.seen };
 }
 
 test('live tools are listed with a schema each', async () => {
-  const list = await handleRpc({ jsonrpc: '2.0', id: 1, method: 'tools/list' }, async () => []);
+  const list = await handleRpc({ jsonrpc: '2.0', id: 1, method: 'tools/list' }, {});
   const names = list.result.tools.map((t) => t.name);
   for (const t of LIVE_TOOLS) {
     assert.ok(names.includes(t.name), t.name);
@@ -206,7 +206,7 @@ test('RIS: documents only from the RIS document host, as plain text in pieces', 
 test('answers are cached per address', async () => {
   clearLiveCache();
   const net = fakeFetch(ROUTES);
-  const call = () => handleRpc({ jsonrpc: '2.0', id: 1, method: 'tools/call', params: { name: 'wiener_linien_stops', arguments: { query: 'schottentor' } } }, async () => [], async () => [], { fetchImpl: net.impl });
+  const call = () => handleRpc({ jsonrpc: '2.0', id: 1, method: 'tools/call', params: { name: 'wiener_linien_stops', arguments: { query: 'schottentor' } } }, { live: { fetchImpl: net.impl } });
   await call();
   await call();
   assert.equal(net.seen.length, 1);

@@ -17,6 +17,16 @@ tags:
   - wasser
   - pegel
   - umwelt
+keywords:
+  - water level
+  - river
+  - groundwater
+  - rainfall
+  - hydrology
+  - wasserstand
+  - donau
+  - danube
+  - grundwasser
 provenance:
   source: seed
   generated: llm

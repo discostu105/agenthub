@@ -20,6 +20,15 @@ tags:
   - geodaten
   - grenzen
   - karten
+keywords:
+  - boundaries
+  - municipality boundaries
+  - districts
+  - states
+  - geojson
+  - topojson
+  - gemeindegrenzen
+  - bezirksgrenzen
 provenance:
   source: github
   generated: llm

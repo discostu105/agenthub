@@ -26,6 +26,16 @@ region: AT
 tags:
   - warnungen
   - wetter
+keywords:
+  - severe weather warnings
+  - storm
+  - thunderstorm
+  - heat
+  - unwetterwarnung
+  - sturm
+  - gewitter
+  - hitze
+  - zamg
 example: curl "https://warnungen.zamg.at/wsapp/api/getWarningsForCoords?lon=16.37&lat=48.21&lang=de"
 provenance:
   source: seed

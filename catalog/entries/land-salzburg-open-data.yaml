@@ -15,6 +15,10 @@ region: Salzburg
 tags:
   - open-data
   - land
+keywords:
+  - state government
+  - datasets
+  - salzburg
 builds_on:
   - data-gv-at
 provenance:

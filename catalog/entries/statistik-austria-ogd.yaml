@@ -20,6 +20,17 @@ tags:
   - bevölkerung
   - wirtschaft
   - bildung
+keywords:
+  - population
+  - census
+  - demographics
+  - economy
+  - prices
+  - consumer price index
+  - inflation
+  - einwohnerzahl
+  - einwohner
+  - verbraucherpreisindex
 describe:
   - kind: datagvat
     url: https://www.data.gv.at/api/hub/search/search?filter=dataset&facets=%7B%22publisher%22%3A%5B%22Statistik%20Austria%22%5D%7D

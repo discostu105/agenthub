@@ -28,6 +28,13 @@ tags:
   - warnungen
   - wetter
   - cap
+keywords:
+  - severe weather warnings
+  - storm
+  - cap
+  - unwetterwarnung
+  - sturm
+  - gewitter
 provenance:
   source: seed
   generated: llm

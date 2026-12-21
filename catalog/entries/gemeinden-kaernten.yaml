@@ -14,6 +14,11 @@ region: Kärnten
 tags:
   - open-data
   - gemeinden
+keywords:
+  - municipalities
+  - local government
+  - budget
+  - carinthia
 builds_on:
   - data-gv-at
 describe:

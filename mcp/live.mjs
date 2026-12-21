@@ -112,6 +112,13 @@ export const LIVE_TOOLS = [
   },
 ];
 
+// Which tools ask which catalogued service, so that a search hit can point to them.
+export const LIVE_FOR = {
+  'wiener-linien-echtzeit': ['wiener_linien_departures', 'wiener_linien_disruptions', 'wiener_linien_stops'],
+  'geosphere-data-hub': ['geosphere_current', 'geosphere_forecast'],
+  'ris-ogd': ['ris_search', 'ris_document'],
+};
+
 export const isLiveTool = (name) => LIVE_TOOLS.some((t) => t.name === name);
 
 // --- fetching -----------------------------------------------------------------------------------------------------

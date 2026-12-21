@@ -25,6 +25,13 @@ tags:
   - geodaten
   - karten
   - orthofoto
+keywords:
+  - aerial imagery
+  - zoning
+  - wms
+  - wfs
+  - tyrol
+  - luftbild
 describe:
   - kind: wms
     url: https://gis.tirol.gv.at/arcgis/services/Service_Public/orthofoto/MapServer/WMSServer?request=GetCapabilities&service=WMS

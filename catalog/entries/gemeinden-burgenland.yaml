@@ -14,6 +14,11 @@ region: Burgenland
 tags:
   - open-data
   - gemeinden
+keywords:
+  - municipalities
+  - local government
+  - budget
+  - burgenland
 builds_on:
   - data-gv-at
 describe:

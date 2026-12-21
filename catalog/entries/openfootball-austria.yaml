@@ -17,6 +17,13 @@ tags:
   - fussball
   - sport
   - open-data
+keywords:
+  - football
+  - soccer
+  - bundesliga
+  - match results
+  - fixtures
+  - spielergebnisse
 provenance:
   source: github
   generated: llm

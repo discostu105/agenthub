@@ -28,6 +28,13 @@ tags:
   - geodaten
   - karten
   - raumordnung
+keywords:
+  - land use
+  - zoning
+  - wfs
+  - wms
+  - spatial data
+  - vorarlberg
 describe:
   - kind: wfs
     url: https://vogis.cnv.at/geoserver/ows?service=WFS&request=GetCapabilities

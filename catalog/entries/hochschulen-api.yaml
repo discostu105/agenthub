@@ -24,6 +24,13 @@ region: AT
 tags:
   - bildung
   - hochschulen
+keywords:
+  - universities
+  - colleges
+  - higher education
+  - university statistics
+  - universitäten
+  - fachhochschulen
 example: curl https://extapp.noc-science.at/apex/shibb/api/v1/hochschulen
 provenance:
   source: seed

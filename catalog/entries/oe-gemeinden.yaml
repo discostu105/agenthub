@@ -17,6 +17,12 @@ tags:
   - gemeinden
   - stammdaten
   - verwaltung
+keywords:
+  - municipalities
+  - municipality codes
+  - gemeindekennziffer
+  - gkz
+  - list of municipalities
 provenance:
   source: github
   generated: llm

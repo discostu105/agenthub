@@ -20,6 +20,10 @@ tags:
   - polizei
   - sicherheit
   - geodaten
+keywords:
+  - police stations
+  - polizeiinspektion
+  - locations
 provenance:
   source: seed
   generated: llm

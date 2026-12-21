@@ -18,6 +18,13 @@ tags:
   - öffi
   - fahrplan
   - mobilität
+keywords:
+  - gtfs
+  - netex
+  - timetable
+  - public transport
+  - bus
+  - train
 provenance:
   source: seed
   generated: llm

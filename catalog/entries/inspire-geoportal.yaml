@@ -15,6 +15,11 @@ tags:
   - geodaten
   - katalog
   - inspire
+keywords:
+  - spatial data catalogue
+  - inspire
+  - metadata
+  - environment
 provenance:
   source: seed
   generated: llm

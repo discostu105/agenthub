@@ -25,6 +25,13 @@ region: AT
 tags:
   - gewerbe
   - unternehmen
+keywords:
+  - trade licence
+  - trade register
+  - business licence
+  - gewerbeberechtigung
+  - gewerbeschein
+  - gewerberegister
 provenance:
   source: seed
   generated: llm

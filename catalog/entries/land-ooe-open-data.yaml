@@ -28,6 +28,11 @@ tags:
   - open-data
   - katalog
   - metadaten
+keywords:
+  - state government
+  - datasets
+  - upper austria
+  - ckan
 describe:
   - kind: openapi
     url: https://e-gov.ooe.gv.at/at.gv.ooe.ogd2-ckan/v3/api-docs

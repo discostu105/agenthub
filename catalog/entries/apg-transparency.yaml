@@ -24,6 +24,15 @@ region: AT
 tags:
   - energie
   - strom
+keywords:
+  - electricity generation
+  - grid load
+  - power grid
+  - consumption
+  - stromerzeugung
+  - energy mix
+  - energieträger
+  - day-ahead price
 provenance:
   source: seed
   generated: llm

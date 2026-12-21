@@ -25,6 +25,17 @@ tags:
   - parlament
   - politik
   - gesetzgebung
+keywords:
+  - parliament
+  - members of parliament
+  - votes
+  - voting records
+  - bills
+  - debates
+  - nationalrat
+  - bundesrat
+  - abgeordnete
+  - abstimmungen
 provenance:
   source: seed
   generated: llm

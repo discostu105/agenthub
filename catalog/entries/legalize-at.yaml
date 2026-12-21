@@ -18,6 +18,11 @@ tags:
   - recht
   - gesetze
   - git
+keywords:
+  - laws as git repository
+  - federal law
+  - markdown
+  - version history
 provenance:
   source: github
   generated: llm

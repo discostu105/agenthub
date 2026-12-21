@@ -27,6 +27,19 @@ tags:
   - öffi
   - echtzeit
   - mobilität
+keywords:
+  - departures
+  - subway
+  - metro
+  - tram
+  - bus
+  - public transport
+  - disruptions
+  - elevators
+  - u-bahn
+  - straßenbahn
+  - abfahrten
+  - störungen
 example: curl "https://www.wienerlinien.at/ogd_realtime/monitor?stopId=147"
 provenance:
   source: seed

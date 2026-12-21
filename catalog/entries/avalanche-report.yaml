@@ -19,6 +19,13 @@ region: Tirol
 tags:
   - warnungen
   - lawinen
+keywords:
+  - avalanche danger
+  - avalanche bulletin
+  - snow
+  - lawinengefahr
+  - lawinenwarnung
+  - ski touring
 provenance:
   source: seed
   generated: llm

@@ -26,6 +26,14 @@ tags:
   - energie
   - strompreis
   - smart-home
+keywords:
+  - electricity price
+  - spot price
+  - day-ahead
+  - hourly prices
+  - epex
+  - börsenstrompreis
+  - spotpreis
 example: curl "https://api.awattar.at/v1/marketdata"
 provenance:
   source: seed

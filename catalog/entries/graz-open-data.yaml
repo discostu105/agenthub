@@ -15,6 +15,10 @@ region: Graz
 tags:
   - open-data
   - stadt
+keywords:
+  - city data
+  - datasets
+  - graz
 builds_on:
   - data-gv-at
 provenance:

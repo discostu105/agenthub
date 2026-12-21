@@ -5,6 +5,8 @@ import { createHash } from 'node:crypto';
 import { readFileSync } from 'node:fs';
 import { ROOT, CATALOG, loadEntries, catalogErrors, readJson, writeJson, slugify } from './lib.mjs';
 import { readChanges } from './changes.mjs';
+import { buildIndex } from '../mcp/search.mjs';
+import { LIVE_FOR } from '../mcp/live.mjs';
 
 const DIST = join(ROOT, 'dist');
 const config = readJson(join(ROOT, 'site.config.json'));
@@ -543,9 +545,13 @@ function developersPage(items, resourceCount) {
       lede: 'Alles, was diese Seite zeigt, gibt es auch maschinenlesbar. Ohne Anmeldung, ohne Schlüssel, einmal täglich neu gebaut.',
       body: `${section('start', 'Gleich ausprobieren', `<p>Dieser Aufruf listet die Namen aller APIs im Katalog.</p>
 ${codeBox('Shell', `curl -s ${SITE_URL}/api/v1/catalog.json \\\n  | jq '.entries[] | select(.type == "api") | .name'`)}`)}
-${MCP_URL ? section('mcp', 'MCP-Server', `<p>Damit durchsucht ein KI-Assistent den Katalog selbst. Vier Werkzeuge stehen bereit: <code>search_catalog</code>, <code>search_resources</code>, <code>get_entry</code> und <code>list_related</code>.</p>
-${codeBox('Claude Code', `claude mcp add --transport http ${key} ${MCP_URL}`)}
-${codeBox('Konfiguration als JSON', JSON.stringify({ mcpServers: { [key]: { type: 'http', url: MCP_URL } } }, null, 2))}`) : section('mcp', 'MCP-Server', `<p>Ein MCP-Server mit den Werkzeugen <code>search_catalog</code>, <code>search_resources</code>, <code>get_entry</code> und <code>list_related</code> liegt im <a href="${esc(config.repo)}/tree/main/mcp">Repository</a> und lässt sich selbst betreiben.</p>`)}
+${section('mcp', 'MCP-Server', `<p>Damit durchsucht ein KI-Assistent den Katalog selbst, in ganzen Fragen auf Deutsch oder Englisch: <code>search_catalog</code>, <code>search_resources</code>, <code>get_entry</code> und <code>list_related</code>.</p>
+<p>Einige Quellen fragt der Server auch gleich selbst ab und antwortet mit Live-Daten:</p>
+<dl class="paths">${Object.entries(LIVE_FOR).map(([id, tools]) => `<div><dt>${tools.map((t) => `<code>${t}</code>`).join('<br>')}</dt><dd><a href="../e/${id}/">${esc(items.find((e) => e.id === id)?.name ?? id)}</a></dd></div>`).join('')}</dl>
+${MCP_URL ? `${codeBox('Claude Code', `claude mcp add --transport http ${key} ${MCP_URL}`)}
+${codeBox('Konfiguration als JSON', JSON.stringify({ mcpServers: { [key]: { type: 'http', url: MCP_URL } } }, null, 2))}` : `<p>Der Server liegt im <a href="${esc(config.repo)}/tree/main/mcp">Repository</a> und lässt sich selbst betreiben.</p>`}`)}
+${MCP_URL ? section('suche', 'Suche ohne MCP', `<p>Dieselbe Suche als einfacher Aufruf. Neben <code>q</code> gibt es <code>type</code>, <code>auth</code> und <code>limit</code>.</p>
+${codeBox('Shell', `curl -s "${new URL('/api/v1/search', MCP_URL)}?q=Wettervorhersage+Graz&auth=none"`)}`) : ''}
 ${section('api', 'JSON-API', `<dl class="paths">
 ${row('api/v1/catalog.json', `Alle ${num(items.length)} Einträge mit Beschreibung, Adressen, Zugang, Status, Reihung und Verknüpfungen (<code>builds_on</code>, <code>used_by</code>)`)}
 ${row(`api/v1/entries/${sample.id}.json`, 'Ein einzelner Eintrag samt seiner Inhalte im Feld <code>resources</code>. Die Kennung steht in der Adresse jeder Eintragsseite')}
@@ -556,7 +562,7 @@ ${row('api/v1/changes.json', 'Was die beobachteten Quellen neu anbieten oder nic
 ${row('api/v1/lebensdauer.json', 'Wie viele der auf data.gv.at gemeldeten Anwendungen noch antworten, nach Meldejahr und Quelle')}
 </dl>
 <p>Die Adressen unter <code>/api/v1/</code> bleiben stabil. Neue Felder können dazukommen, bestehende werden nicht umbenannt.</p>`)}
-${section('llms', 'llms.txt', `<p>Unter <a href="../llms.txt"><code>/llms.txt</code></a> steht der Katalog als eine Textdatei: je Eintrag eine Zeile mit Name, Art, Anbieter, Beschreibung und der Adresse des JSON. Gedacht für Sprachmodelle, die sich schnell einen Überblick holen.</p>`)}
+${section('llms', 'llms.txt', `<p>Unter <a href="../llms.txt"><code>/llms.txt</code></a> steht der Katalog als Textdatei: zuerst, wie man sucht, dann je API und Datendienst eine Zeile. Mit allen Projekten: <a href="../llms-full.txt"><code>/llms-full.txt</code></a>. Gedacht für Sprachmodelle, die sich schnell einen Überblick holen.</p>`)}
 ${section('feeds', 'Feeds und Abzeichen', `<p>Unter <a href="../aenderungen.xml"><code>/aenderungen.xml</code></a> stehen alle <a href="../aenderungen/">Änderungen an den Quellen</a> als Atom-Feed. Jeder Eintrag, der selbst beobachtet wird oder auf einer beobachteten Quelle aufbaut, hat einen eigenen Feed unter <code>/feeds/&lt;kennung&gt;.xml</code>. Wer ein Projekt betreibt, abonniert also am besten den Feed des eigenen Eintrags.</p>
 <p>Quellen, auf denen Projekte aufbauen, haben ein Abzeichen unter <code>/badge/&lt;kennung&gt;.svg</code>, das die Zahl dieser Projekte zeigt. Den fertigen Code zum Einbinden gibt es auf der jeweiligen Eintragsseite.</p>`)}
 ${section('daten', 'Die Rohdaten', `<p>Quelle der Wahrheit ist das <a href="${esc(config.repo)}">Git-Repository</a>: eine YAML-Datei je Eintrag unter <code>catalog/entries/</code>, dazu Prüfstatus, GitHub-Kennzahlen und die ausgelesenen Inhalte der Quellen. Jede Änderung ist dort nachvollziehbar.</p>
@@ -970,19 +976,34 @@ ${items}
 `;
 }
 
-function llmsTxt(items) {
-  const lines = items.map((e) => `- [${e.name}](${SITE_URL}/api/v1/entries/${e.id}.json): ${TYPE_LABEL[e.type]}, ${e.provider.name}. ${e.summary}`);
+// llms.txt stays short enough to read in one go: how to ask, then the sources. llms-full.txt adds the projects.
+function llmsTxt(items, full) {
+  const line = (e) => `- [${e.name}](${SITE_URL}/api/v1/entries/${e.id}.json): ${TYPE_LABEL[e.type]}, ${e.provider.name}, ${AUTH_LABEL[e.access.auth]}. ${e.summary}`;
+  const sources = items.filter((e) => e.type === 'api' || e.type === 'data-service');
+  const projects = items.filter((e) => !sources.includes(e));
+  const ask = MCP_URL ? `
+- MCP server (best way, no key): ${MCP_URL}
+  Search, details of every entry, and live answers from Wiener Linien, GeoSphere Austria and RIS.
+- Without MCP: GET ${new URL('/api/v1/search', MCP_URL)}?q=weather+forecast+vienna
+  Whole questions in German or English. Optional: type (api, data-service, project), auth (none, api-key, registration), limit.` : '';
   return `# ${config.title}
 
+> Catalog of APIs, open data services and projects related to Austria, maintained automatically and checked daily. Texts are German.
 > Katalog für APIs, Datendienste und Projekte mit Österreich-Bezug. Automatisch gepflegt und täglich geprüft.
 
-Der gesamte Katalog liegt als JSON unter ${SITE_URL}/api/v1/catalog.json, das Schema eines Eintrags unter ${SITE_URL}/api/v1/schema.json.
-Felder je Eintrag: urls (home, docs, spec, repo), access (auth, license, formats), builds_on und used_by (Abhängigkeiten zwischen Einträgen), status, score.
-Einzelne Endpunkte, Kartenebenen und Datensätze der Quellen stehen im Feld resources der Einzeleinträge und gesammelt unter ${SITE_URL}/api/v1/resources.json.
-${MCP_URL ? `MCP-Server: ${MCP_URL} (Katalogsuche und Live-Abfragen bei Wiener Linien, GeoSphere Austria und RIS)\n` : ''}
-## Einträge
+## How to use it
+${ask}
+- One entry with address pattern, tested example, access, licence and contents: ${SITE_URL}/api/v1/entries/{id}.json
+- Everything at once: ${SITE_URL}/api/v1/catalog.json (about 1 MB, too large for most contexts; prefer the search). Schema: ${SITE_URL}/api/v1/schema.json
+- All ${num(items.reduce((n, e) => n + e.resources.length, 0))} endpoints, map layers and datasets of the sources: ${SITE_URL}/api/v1/resources.json
 
-${lines.join('\n')}
+## APIs and data services
+
+${sources.map(line).join('\n')}
+
+## Projects
+
+${full ? projects.map(line).join('\n') : `${num(projects.length)} projects that build on these sources are listed in ${SITE_URL}/llms-full.txt`}
 `;
 }
 
@@ -1027,8 +1048,11 @@ if (import.meta.url === `file://${process.argv[1]}`) {
   // Compact index of every endpoint, layer and dataset: [entry id, kind, name, title].
   const index = items.flatMap((e) => e.resources.map((r) => [e.id, r.kind, r.name ?? '', r.title ?? '', r.count ?? 0]));
   writeFileSync(join(DIST, 'api', 'v1', 'resources.json'), JSON.stringify({ generated: new Date().toISOString(), count: index.length, fields: ['entry', 'kind', 'name', 'title', 'count'], resources: index }));
+  // Words of all entries and resources, looked up by the MCP server and /api/v1/search.
+  writeFileSync(join(DIST, 'api', 'v1', 'search-index.json'), JSON.stringify({ generated: new Date().toISOString(), index: buildIndex(items, index, PLACES) }));
   cpSync(join(CATALOG, 'schema.json'), join(DIST, 'api', 'v1', 'schema.json'));
-  writeFileSync(join(DIST, 'llms.txt'), llmsTxt(items));
+  writeFileSync(join(DIST, 'llms.txt'), llmsTxt(items, false));
+  writeFileSync(join(DIST, 'llms-full.txt'), llmsTxt(items, true));
   writeFileSync(join(DIST, 'api', 'v1', 'atlas.json'), JSON.stringify(atlasData(items)));
   writeFileSync(join(DIST, 'api', 'v1', 'lights.json'), JSON.stringify(lightsData()));
   writeFileSync(join(DIST, 'index.html'), indexPage(items, index.length));

@@ -31,6 +31,18 @@ tags:
   - wetter
   - klima
   - geodaten
+keywords:
+  - weather forecast
+  - temperature
+  - rain
+  - wind
+  - historical weather
+  - climate data
+  - weather stations
+  - wettervorhersage
+  - messwerte
+  - niederschlag
+  - zamg
 example: curl "https://dataset.api.hub.geosphere.at/v1/datasets"
 describe:
   - kind: openapi

@@ -14,6 +14,11 @@ region: Steiermark
 tags:
   - open-data
   - gemeinden
+keywords:
+  - municipalities
+  - local government
+  - budget
+  - styria
 builds_on:
   - data-gv-at
 describe:

@@ -14,6 +14,11 @@ region: Vorarlberg
 tags:
   - open-data
   - gemeinden
+keywords:
+  - municipalities
+  - local government
+  - budget
+  - vorarlberg
 builds_on:
   - data-gv-at
 describe:

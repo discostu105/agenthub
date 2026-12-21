@@ -19,6 +19,11 @@ tags:
   - kennzeichen
   - stammdaten
   - open-data
+keywords:
+  - licence plates
+  - number plates
+  - district codes
+  - nummerntafel
 provenance:
   source: github
   generated: llm

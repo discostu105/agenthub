@@ -28,6 +28,20 @@ tags:
   - recht
   - gesetze
   - judikatur
+keywords:
+  - law
+  - legal information system
+  - legislation
+  - statutes
+  - court decisions
+  - case law
+  - supreme court
+  - constitutional court
+  - gesetzestext
+  - abgb
+  - ogh
+  - vfgh
+  - vwgh
 example: curl "https://data.bka.gv.at/ris/api/v2.6/Bundesrecht?Applikation=BrKons&Suchworte=Datenschutz"
 provenance:
   source: seed

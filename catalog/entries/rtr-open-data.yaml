@@ -27,6 +27,14 @@ tags:
   - transparenz
   - medien
   - telekommunikation
+keywords:
+  - media transparency
+  - media funding
+  - spectrum
+  - telecom
+  - phone numbers
+  - medienförderung
+  - rufnummern
 example: curl https://data.rtr.at/api/v1/tables
 provenance:
   source: seed

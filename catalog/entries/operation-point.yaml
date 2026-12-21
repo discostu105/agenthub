@@ -28,6 +28,12 @@ tags:
   - feuerwehr
   - einsätze
   - echtzeit
+keywords:
+  - fire brigade
+  - fire department
+  - incidents
+  - emergency
+  - feuerwehreinsätze
 builds_on:
   - ooe-lfv-einsatz-feeds
 provenance:

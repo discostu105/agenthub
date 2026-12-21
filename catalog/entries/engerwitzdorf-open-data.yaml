@@ -21,6 +21,11 @@ tags:
   - gemeinde
   - finanzen
   - bevölkerung
+keywords:
+  - municipality
+  - budget
+  - population
+  - datasets
 builds_on:
   - data-gv-at
 describe:

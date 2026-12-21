@@ -5,10 +5,11 @@ import assert from 'node:assert/strict';
 import { readdirSync } from 'node:fs';
 import { Miniflare, Response, convertV4MiniflareOptions } from 'miniflare';
 import { LIVE_TOOLS } from '../mcp/live.mjs';
+import { buildIndex } from '../mcp/search.mjs';
 
 // The entry module has to come first.
-const MODULES = readdirSync('mcp').filter((f) => f.endsWith('.mjs')).sort((a, b) => (b === 'worker.mjs') - (a === 'worker.mjs'))
-  .map((f) => ({ type: 'ESModule', path: `mcp/${f}` }));
+const MODULES = ['mcp/worker.mjs', ...readdirSync('mcp').filter((f) => f.endsWith('.mjs') && f !== 'worker.mjs').map((f) => `mcp/${f}`), 'site/search.js']
+  .map((path) => ({ type: 'ESModule', path }));
 const CSV = 'DIVA;PlatformText;Municipality;MunicipalityID;Longitude;Latitude\r\n60200657;Karlsplatz;Wien;49000001;16.3689484;48.2009554\r\n';
 const upstream = (request) => {
   const { pathname } = new URL(request.url);
@@ -21,7 +22,7 @@ const upstream = (request) => {
 
 async function start(t, limit = 1000) {
   const mf = new Miniflare(convertV4MiniflareOptions({
-    modulesRoot: 'mcp', modules: MODULES, compatibilityDate: '2026-01-01',
+    modulesRoot: '.', modules: MODULES, compatibilityDate: '2026-01-01',
     outboundService: upstream, ratelimits: { LIVE_LIMIT: { namespace_id: '1', simple: { limit, period: 60 } } },
   }));
   t.after(() => mf.dispose());
@@ -51,4 +52,17 @@ test('Workers runtime: live requests are limited per address', async (t) => {
   await call('wiener_linien_disruptions', {});
   await call('wiener_linien_disruptions', {});
   assert.match((await call('wiener_linien_disruptions', {})).content[0].text, /Too many live requests/);
+});
+
+test('Workers runtime: the search answers over plain HTTP', async (t) => {
+  const docs = [{ id: 'a', name: 'Wetter', type: 'api', summary: 'x', provider: { name: 'p' }, tags: ['wetter'], urls: { home: 'h' }, access: { auth: 'none' }, status: { state: 'live' }, score: 1, land: 'AT' }];
+  const files = { 'search-index.json': { index: buildIndex(docs, [], {}) }, 'resources.json': { resources: [] } };
+  const mf = new Miniflare(convertV4MiniflareOptions({
+    modulesRoot: '.', modules: MODULES, compatibilityDate: '2026-01-01', bindings: { CATALOG_URL: 'https://catalog.test/catalog.json' },
+    outboundService: (request) => Response.json(files[new URL(request.url).pathname.slice(1)]),
+  }));
+  t.after(() => mf.dispose());
+  const res = await mf.dispatchFetch('https://x/api/v1/search?q=weather%20forecast%20vienna');
+  assert.equal(res.headers.get('access-control-allow-origin'), '*');
+  assert.equal((await res.json()).results[0].id, 'a');
 });

@@ -14,6 +14,11 @@ region: Tirol
 tags:
   - open-data
   - gemeinden
+keywords:
+  - municipalities
+  - local government
+  - budget
+  - tyrol
 builds_on:
   - data-gv-at
 describe:

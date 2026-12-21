@@ -25,6 +25,12 @@ tags:
   - gesundheit
   - pollen
   - allergie
+keywords:
+  - pollen forecast
+  - allergy
+  - hay fever
+  - pollenbelastung
+  - heuschnupfen
 provenance:
   source: seed
   generated: llm

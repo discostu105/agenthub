@@ -14,6 +14,11 @@ region: Salzburg
 tags:
   - open-data
   - gemeinden
+keywords:
+  - municipalities
+  - local government
+  - budget
+  - salzburg
 builds_on:
   - data-gv-at
 describe:

@@ -30,6 +30,12 @@ tags:
   - schulen
   - geodaten
   - statistik
+keywords:
+  - schools
+  - school locations
+  - list of schools
+  - schulkennzahl
+  - schulstandorte
 describe:
   - kind: wfs
     url: https://www.statistik.at/gs-open/ATLAS_SCHULE_OPEN/ows?service=wfs&version=2.0.0&request=GetCapabilities

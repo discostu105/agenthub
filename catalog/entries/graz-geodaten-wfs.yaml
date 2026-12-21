@@ -24,6 +24,11 @@ region: Graz
 tags:
   - geodaten
   - karten
+keywords:
+  - wfs
+  - city map
+  - graz
+  - spatial data
 describe:
   - kind: wfs
     url: https://geodaten.graz.at/mapping/services/OGD_WFS/MapServer/WFSServer?service=WFS&request=GetCapabilities

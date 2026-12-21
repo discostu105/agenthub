@@ -22,6 +22,15 @@ tags:
   - bahn
   - fahrplan
   - mobilität
+keywords:
+  - train timetable
+  - train connections
+  - departures
+  - railway
+  - hafas
+  - zugverbindungen
+  - abfahrten
+  - züge
 provenance:
   source: seed
   generated: llm

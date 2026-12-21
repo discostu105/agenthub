@@ -66,7 +66,7 @@ Die Suche im Katalog läuft vollständig im Browser. `site/search.js` enthält d
 ## Einrichten
 
 1. **Veröffentlichung auf Cloudflare:** Website und MCP-Server laufen als ein Worker (`wrangler.toml`, Code in
-   `mcp/worker.mjs`). Statische Dateien kommen direkt aus `dist/`, nur `/mcp` läuft durch den Worker. Der Free-Plan reicht.
+   `mcp/worker.mjs`). Statische Dateien kommen direkt aus `dist/`, nur `/mcp` und `/api/v1/search` laufen durch den Worker. Der Free-Plan reicht.
    - Unter Settings > Secrets and variables > Actions die Secrets `CLOUDFLARE_API_TOKEN` (Vorlage „Edit Cloudflare Workers“)
      und `CLOUDFLARE_ACCOUNT_ID` anlegen. Ab dann veröffentlicht die Pipeline auf Cloudflare statt auf GitHub Pages.
    - Solange es keine eigene Domain gibt: die Variable `SITE_URL` auf die workers.dev-Adresse setzen,
@@ -82,6 +82,15 @@ Die Suche im Katalog läuft vollständig im Browser. `site/search.js` enthält d
 Der Server in `mcp/` läuft als Cloudflare Worker, braucht keinen Schlüssel und hat zwei Arten von Tools.
 
 **Katalog** (`mcp/worker.mjs`): `search_catalog`, `search_resources`, `get_entry`, `list_related` lesen die veröffentlichte JSON-API.
+
+Die Suche (`mcp/search.mjs`) versteht ganze Fragen auf Deutsch und Englisch. Der Build legt dafür ein Wortverzeichnis an (`api/v1/search-index.json`).
+
+- Fehlt ein Wort, sinkt der Rang, der Treffer bleibt. Seltene Wörter zählen mehr.
+- Übersetzungen und Synonyme stehen in `mcp/words.mjs`, Suchwörter je Eintrag im Feld `keywords`. Zusammengesetzte Wörter werden zerlegt.
+- Orte verschieben den Rang: Österreichweite Quellen bleiben, Einträge anderer Länder fallen zurück.
+- `test/fixtures/questions.json` enthält Fragen, wie Agenten sie stellen. Bei jeder muss die richtige Quelle unter den ersten drei stehen. Findet die Suche etwas nicht, gehört die Frage dort hinein.
+
+Ohne MCP geht dieselbe Suche mit `GET /api/v1/search?q=…` (`type`, `auth`, `limit`).
 
 **Live-Abfragen** (`mcp/live.mjs`): Der Server fragt drei katalogisierte Dienste selbst ab und gibt gekürzte, einheitliche Antworten zurück.
 

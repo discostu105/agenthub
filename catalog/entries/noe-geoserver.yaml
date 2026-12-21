@@ -25,6 +25,11 @@ region: Niederösterreich
 tags:
   - geodaten
   - karten
+keywords:
+  - wfs
+  - wms
+  - spatial data
+  - lower austria
 describe:
   - kind: wfs
     url: https://sdi.noe.gv.at/at.gv.noe.geoserver/OGD/wfs?service=WFS&request=GetCapabilities

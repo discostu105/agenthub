@@ -25,6 +25,16 @@ tags:
   - öffi
   - echtzeit
   - mobilität
+keywords:
+  - public transport
+  - tram
+  - bus
+  - departures
+  - timetable
+  - linz
+  - straßenbahn
+  - abfahrten
+  - haltestellen
 provenance:
   source: seed
   generated: llm

@@ -28,6 +28,13 @@ tags:
   - open-data
   - katalog
   - metadaten
+keywords:
+  - open data portal
+  - open data catalogue
+  - datasets
+  - government data
+  - ckan
+  - metadata
 provenance:
   source: seed
   generated: llm

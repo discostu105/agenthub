@@ -19,6 +19,13 @@ tags:
   - bahn
   - fahrplan
   - geodaten
+keywords:
+  - train timetable
+  - railway stations
+  - gtfs
+  - rail network
+  - bahnhöfe
+  - streckennetz
 provenance:
   source: seed
   generated: llm

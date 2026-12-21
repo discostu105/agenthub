@@ -20,6 +20,13 @@ tags:
   - mobilität
   - fahrplan
   - verkehr
+keywords:
+  - mobility data
+  - national access point
+  - traffic
+  - timetable
+  - gtfs
+  - netex
 provenance:
   source: seed
   generated: llm

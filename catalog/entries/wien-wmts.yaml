@@ -25,6 +25,13 @@ tags:
   - karten
   - geodaten
   - orthofoto
+keywords:
+  - map tiles
+  - aerial imagery
+  - city map
+  - vienna
+  - stadtplan
+  - luftbild
 describe:
   - kind: wmts
     url: https://maps.wien.gv.at/wmts/1.0.0/WMTSCapabilities.xml
