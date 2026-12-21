@@ -282,12 +282,13 @@ test('Störungen bei Schlüssel, Guthaben oder Rate-Limit kosten den Kandidaten 
 
 test('Einreichungen kommen vorne in die Warteschlange, ohne Doppelte', () => {
   const queue = [{ url: 'https://github.com/a/b', source: 'github' }];
-  const merged = mergeSubmissions(queue, [
+  const { queue: merged, done } = mergeSubmissions(queue, [
     { url: 'https://example.at/', source: 'submission' },
     { url: 'https://GitHub.com/A/B/', source: 'submission' },
     { url: 'https://example.at', source: 'submission' },
   ]);
   assert.deepEqual(merged.map((c) => c.url), ['https://example.at/', 'https://github.com/a/b']);
+  assert.deepEqual(done, [0, 1, 2], 'Doppelte gelten als erledigt');
 });
 
 test('Einreichung: bekannte, wartende und abgelehnte Adressen werden erkannt, auch anders geschrieben', () => {
@@ -331,6 +332,7 @@ test('Nur Fehler der Modell-API auf Seiten des Katalogs halten den Lauf an', () 
 
 test('Die Obergrenze der Warteschlange gilt auch für gleichzeitig eingereichte Adressen', () => {
   const queue = [{ url: 'https://a.at' }, { url: 'https://b.at' }];
-  const merged = mergeSubmissions(queue, [{ url: 'https://c.at' }, { url: 'https://d.at' }], 3);
+  const { queue: merged, done } = mergeSubmissions(queue, [{ url: 'https://c.at' }, { url: 'https://d.at' }], 3);
   assert.deepEqual(merged.map((c) => c.url), ['https://c.at', 'https://a.at', 'https://b.at']);
+  assert.deepEqual(done, [0], 'was nicht mehr hineinpasst, wartet auf einen späteren Lauf');
 });

@@ -210,7 +210,7 @@ if (import.meta.url === `file://${process.argv[1]}`) {
     process.exit(0);
   }
   const submitted = readSubmissions();
-  const queue = mergeSubmissions(readJson(QUEUE_FILE, []), submitted.map((s) => s.candidate), MAX_QUEUE);
+  const { queue, done } = mergeSubmissions(readJson(QUEUE_FILE, []), submitted.map((s) => s.candidate), MAX_QUEUE);
   const rejected = readJson(REJECTED_FILE, {});
   // id -> host or name that must appear in a source before builds_on is believed
   const existing = new Map(loadEntries().map(({ entry }) => {
@@ -255,7 +255,7 @@ if (import.meta.url === `file://${process.argv[1]}`) {
   }
   writeJson(QUEUE_FILE, queue);
   writeJson(REJECTED_FILE, rejected);
-  // The submissions are in the queue now; their files can go.
-  for (const s of submitted) rmSync(s.path);
+  // Submissions now in the queue (or already there) are done; those over the cap keep their file for a later run.
+  for (const i of done) rmSync(submitted[i].path);
   console.log(`${accepted} aufgenommen, ${batch.length - accepted} verworfen oder vertagt, ${queue.length} offen.`);
 }
