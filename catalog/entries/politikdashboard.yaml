@@ -1,0 +1,23 @@
+id: politikdashboard
+name: PolitikDashboard
+type: product
+summary: Sitzungswerkzeug für österreichische Gemeinden, das Gemeinderatssitzungen transkribiert, Anwesenheit und Abstimmungen festhält und frühere Sitzungen per KI durchsuchbar macht. Eine öffentliche Ansicht beantwortet Fragen zu gefassten Beschlüssen, als Beispiel ist Linz online.
+provider:
+  name: PolitikDashboard
+  level: unternehmen
+commercial: true
+ai: true
+urls:
+  home: https://www.politikdashboard.at/
+access:
+  auth: unknown
+region: Linz
+tags:
+  - politik
+  - gemeinderat
+  - transparenz
+  - ki
+provenance:
+  source: submission
+  generated: llm
+  added: 2026-12-21
