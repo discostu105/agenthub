@@ -539,6 +539,15 @@ code { font-family: ui-monospace, "Cascadia Mono", Menlo, monospace; font-size: 
 .fval b { color: var(--ink); }
 .ftable { font-size: 0.9375rem; }
 .ftable[open] summary { margin-bottom: 0.75rem; }
+/* Tote Links: the bar over all datasets, and host names, which may be long and hold nothing to break at. */
+.fbar.tall { height: 2.25rem; margin: 1.25rem 0 1rem; }
+.fbar.tall i { min-width: 3px; }
+.flegend b { color: var(--ink); font-weight: 600; font-variant-numeric: tabular-nums; }
+.host { overflow-wrap: anywhere; }
+.watched .host { display: block; color: var(--ink); font-size: 1rem; font-weight: 550; }
+.tbl td p { margin: 0.2rem 0; font-weight: 400; }
+.hosts .sub { overflow-wrap: anywhere; }
+.hosts .n { white-space: nowrap; }
 .tbl .sub { display: block; color: var(--muted); font-size: 0.875rem; font-weight: 400; }
 
 /* Änderungen */
@@ -552,6 +561,15 @@ code { font-family: ui-monospace, "Cascadia Mono", Menlo, monospace; font-size: 
 .clist { margin: 0; padding: 0; list-style: none; font-size: 0.9375rem; }
 .clist li { margin: 0.15rem 0; }
 .clist code { margin-left: 0.4rem; color: var(--muted); font-size: 0.8125rem; }
+
+/* Seven links and the search field share one line before the menu button takes over. */
+@media (min-width: 60.01rem) and (max-width: 72rem) {
+  .topin { gap: 0.5rem 0.9rem; }
+  .top nav a { padding-inline: 0.5rem; }
+  .jump { flex-basis: 8rem; }
+  .jump input { padding-right: 0.6rem; }
+  .jump kbd { display: none; }
+}
 
 @media (max-width: 60rem) {
   .topin { gap: 0.6rem; }
@@ -597,6 +615,7 @@ code { font-family: ui-monospace, "Cascadia Mono", Menlo, monospace; font-size: 
   .ffoot { display: block; padding: 0.75rem 1.25rem max(0.9rem, env(safe-area-inset-bottom)); border-top: 1px solid var(--edge); }
   .ffoot .btn { width: 100%; min-height: 3rem; }
   .tbl td, .tbl th { padding-inline: 0.75rem; }
+  .hosts td + td, .hosts th + th { padding-left: 0; }
 }
 @keyframes up { from { transform: translateY(60px); opacity: 0; } }
 /* Without a pointer that can hover there is nothing to reveal "ohne" with, so it is always there. */

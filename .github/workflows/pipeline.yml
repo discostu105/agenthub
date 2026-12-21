@@ -50,6 +50,7 @@ jobs:
           npm run enrich
           npm run samples
           npm run recipes
+          npm run links
           npm run validate
 
       - name: Änderungen committen

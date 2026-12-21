@@ -1,0 +1,1519 @@
+{
+  "checked": "2026-12-21",
+  "datasets": 77416,
+  "with_links": 77175,
+  "links": 157317,
+  "dead_links": 29849,
+  "dead_datasets": 29825,
+  "partly_dead_datasets": 6,
+  "unchecked_datasets": 26206,
+  "answering_datasets": 21144,
+  "hosts": {
+    "total": 437,
+    "gone": 15,
+    "open": 0
+  },
+  "gone": [
+    {
+      "host": "vrv97.offenerhaushalt.at",
+      "since": "2026-12-21",
+      "links": 29825,
+      "datasets": 29807,
+      "publishers": 1461,
+      "examples": [
+        {
+          "id": "9d59038e-b9bd-4183-9688-2b80658c92c4~~1",
+          "title": "Rechnungsabschluss Gmünd 2009 (Statistik Austria)",
+          "publisher": "Gmünd",
+          "url": "https://vrv97.offenerhaushalt.at/data/download/30908_2009_STA_RA"
+        },
+        {
+          "id": "e830c89a-716d-4c11-9598-d6657fc33013~~1",
+          "title": "Rechnungsabschluss Goldwörth 2004 (Statistik Austria)",
+          "publisher": "Goldwörth",
+          "url": "https://vrv97.offenerhaushalt.at/data/download/41608_2004_STA_RA"
+        },
+        {
+          "id": "7e0d9ffb-5c99-4cf8-9817-fb53831a06a8~~1",
+          "title": "Rechnungsabschluss Reinsberg 2011 (Statistik Austria)",
+          "publisher": "Reinsberg",
+          "url": "https://vrv97.offenerhaushalt.at/data/download/32010_2011_STA_RA"
+        }
+      ]
+    },
+    {
+      "host": "snails.nhm-wien.ac.at",
+      "since": "2026-12-21",
+      "links": 5,
+      "datasets": 5,
+      "publishers": 1,
+      "examples": [
+        {
+          "id": "420fc2d8-8453-5f81-a532-708a634ca27f",
+          "title": "Arianta 2 - Arianta-Jahrbuch 1995 und Symposium 1996. Alpine Landschnecken, alpine landsnails Johnsbach/Steiermark, Styria/Austria",
+          "publisher": "Nationalparks Austria",
+          "url": "https://snails.nhm-wien.ac.at/"
+        },
+        {
+          "id": "e3f88558-118f-5b2c-9fcb-47f839b70520",
+          "title": "Arianta 1 - Bericht zum Exkursionsworkshop 1994 Taxonomie und Ökologie alpiner Landschnecken am Beispiel von Arianta und Cylindrus",
+          "publisher": "Nationalparks Austria",
+          "url": "https://snails.nhm-wien.ac.at/"
+        },
+        {
+          "id": "a27a0413-a0c2-5291-9c89-db61c4c48ea9",
+          "title": "Arianta 4 - Report on the Workshop Alpine Land Snails 2014",
+          "publisher": "Nationalparks Austria",
+          "url": "https://snails.nhm-wien.ac.at/"
+        }
+      ]
+    },
+    {
+      "host": "covid19-dashboard.ages.at",
+      "since": "2026-12-21",
+      "links": 4,
+      "datasets": 4,
+      "publishers": 1,
+      "examples": [
+        {
+          "id": "846448a5-a26e-4297-ac08-ad7040af20f1",
+          "title": "COVID-19: Daten zur Auslastung in Spitälern und Testergebnissen",
+          "publisher": "BMASGPK",
+          "url": "https://covid19-dashboard.ages.at/data/Hospitalisierung.csv"
+        },
+        {
+          "id": "3765ed62-0f9d-49ad-83b0-1405ed833108",
+          "title": "COVID-19: Daten Covid19-Fälle je Altergruppe",
+          "publisher": "BMASGPK",
+          "url": "https://covid19-dashboard.ages.at/data/CovidFaelle_Altersgruppe.csv"
+        },
+        {
+          "id": "2f6649b6-2b2d-49a9-ab31-6c7e43728001",
+          "title": "COVID-19: Daten Covid19-Fälle je GKZ",
+          "publisher": "BMASGPK",
+          "url": "https://covid19-dashboard.ages.at/data/CovidFaelle_GKZ.csv"
+        }
+      ]
+    },
+    {
+      "host": "diva.ktn.gv.at",
+      "since": "2026-12-21",
+      "links": 4,
+      "datasets": 4,
+      "publishers": 1,
+      "examples": [
+        {
+          "id": "c6d2df9a-c170-492a-85db-aafd4ce3f65e",
+          "title": "IFG Veröffentlichung Qualitätsoffensive betriebliche Tourismusinfrastruktur 2026 Sonderförderung (07-ZJD07-40098/2026)",
+          "publisher": "Land Kärnten",
+          "url": "https://diva.ktn.gv.at/fsc/public/3djmrlkzqf2fw2rrfcxlxqs4o3"
+        },
+        {
+          "id": "e7aea95c-e280-41ba-9350-1da42c57dba0",
+          "title": "IFG Veröffentlichung Breitbandinitiative Kärnten GmbH BIK Gesellschafterzuschuss (07-ZJD07-61785/2026)",
+          "publisher": "Land Kärnten",
+          "url": "https://diva.ktn.gv.at/fsc/public/3lcpx19lsd72h1ind4tatuzpmp"
+        },
+        {
+          "id": "eb17a6cc-d9a8-4a5b-a3ab-d833cdaab05a",
+          "title": "Kärntner Gemeinden - Bericht zum Rechnungsabschluss 2025 und operative Eigenfinanzierungskraft (76605/2026)",
+          "publisher": "Land Kärnten",
+          "url": "https://diva.ktn.gv.at/fsc/public/23j79jd8a493c0rkz1s26k8pe3"
+        }
+      ]
+    },
+    {
+      "host": "atlas.mediathek.at",
+      "since": "2026-12-21",
+      "links": 1,
+      "datasets": 1,
+      "publishers": 1,
+      "examples": [
+        {
+          "id": "e0b87326-652d-44a5-9c7e-7c2090f9f36b",
+          "title": "Daten und Texte audiovisueller Atlas",
+          "publisher": "Österreichische Mediathek / Technisches Museum Wien",
+          "url": "https://atlas.mediathek.at/api.php?type=json"
+        }
+      ]
+    },
+    {
+      "host": "brauunion-biere-inkl-allergene.csv",
+      "since": "2026-12-21",
+      "links": 1,
+      "datasets": 1,
+      "publishers": 1,
+      "examples": [
+        {
+          "id": "0eb18c62-cfc3-47b2-8447-c87651d8d59f",
+          "title": "Brau Union Biere inklusive Allergene",
+          "publisher": "BRAU UNION ÖSTERREICH AG",
+          "url": "http://brauunion-biere-inkl-allergene.csv"
+        }
+      ]
+    },
+    {
+      "host": "cusers15960desktopsubventionsbericht-erlauterungen-2013.rtf",
+      "since": "2026-12-21",
+      "links": 1,
+      "datasets": 1,
+      "publishers": 1,
+      "examples": [
+        {
+          "id": "11fdfcac-9141-47f3-8d43-051770ab19be",
+          "title": "Erläuterungen Subventionen Amtsbericht",
+          "publisher": "Salzburg",
+          "url": "http://cusers15960desktopsubventionsbericht-erlauterungen-2013.rtf"
+        }
+      ]
+    },
+    {
+      "host": "data.sentinel.zamg.ac.at",
+      "since": "2026-12-21",
+      "links": 1,
+      "datasets": 1,
+      "publishers": 1,
+      "examples": [
+        {
+          "id": "023edef7-a280-4c55-ae80-b3e4faaa8d29",
+          "title": "Sentinel Satellitendaten",
+          "publisher": "ZAMG",
+          "url": "https://data.sentinel.zamg.ac.at/odata/v1/Products"
+        }
+      ]
+    },
+    {
+      "host": "ebwnthal-kaernten.gv.at",
+      "since": "2026-12-21",
+      "links": 1,
+      "datasets": 1,
+      "publishers": 1,
+      "examples": [
+        {
+          "id": "werkvertrag",
+          "title": "Marktgemeinde Ebenthal in Kärnten, Vertrag, Volksschule Ebenthal: Generalsanierung und Errichtung Zubau (Speisesaal), Ziviltechnische Begle…",
+          "publisher": "Ebenthal in Kärnten",
+          "url": "https://ebwnthal-kaernten.gv.at"
+        }
+      ]
+    },
+    {
+      "host": "gisgba.geologie.ac.at",
+      "since": "2026-12-21",
+      "links": 1,
+      "datasets": 1,
+      "publishers": 1,
+      "examples": [
+        {
+          "id": "f541ee2b-7851-49a2-a918-264cc1f9a024",
+          "title": "OneGeology GBA",
+          "publisher": "Geologische Bundesanstalt",
+          "url": "http://gisgba.geologie.ac.at/ArcGIS/services/OneGeologyGBA/MapServer/WMSServer?request=GetMap&version=1.1.0&&width=1000&height=347&layers=AT%20GBA%201:1.5M%20Bedrock%20Lithology%2CAT%20GBA%201:1.5M%20Tectonic%20Lineaments&styles=&format=image/gif&bbox=9.53%2C46.37%2C17.16%2C49.02&srs=EPSG:4326"
+        }
+      ]
+    },
+    {
+      "host": "neu.ref.wien.gv.at",
+      "since": "2026-12-21",
+      "links": 1,
+      "datasets": 1,
+      "publishers": 1,
+      "examples": [
+        {
+          "id": "9858d349-7191-467c-8ff0-f1d6cea6f1c2",
+          "title": "OGD Metadaten Österreich - Dokument",
+          "publisher": "Cooperation OGD Österreich",
+          "url": "https://neu.ref.wien.gv.at/at.gv.wien.ref-live/documents/20189/68315/OGD-Metadaten_2_3_2015_02_19.pdf/63adfc3c-aad9-47b8-ab5f-a22ea1be7bd7"
+        }
+      ]
+    },
+    {
+      "host": "pwfsvie01.intern.bka.gv.atusermchomegrualedesktopdata.gv.ateinkommensbericht2015.pdf",
+      "since": "2026-12-21",
+      "links": 1,
+      "datasets": 1,
+      "publishers": 1,
+      "examples": [
+        {
+          "id": "4be406e7-f0f4-4990-be49-2d66fb1730ee",
+          "title": "Einkommensbericht 2015",
+          "publisher": "BKA",
+          "url": "http://pwfsvie01.intern.bka.gv.atusermchomegrualedesktopdata.gv.ateinkommensbericht2015.pdf"
+        }
+      ]
+    },
+    {
+      "host": "vergabeplattform.at",
+      "since": "2026-12-21",
+      "links": 1,
+      "datasets": 1,
+      "publishers": 1,
+      "examples": [
+        {
+          "id": "0b16f29d-150c-4167-a346-2720df9fc991",
+          "title": "Metadatensatz zur Kerndaten-Sammlung gemäß BVergG 2018 von 'vergabeplattform - Mandacis GmbH'",
+          "publisher": "vergabeplattform - Mandacis GmbH",
+          "url": "https://vergabeplattform.at/open-data/data-gv/core"
+        }
+      ]
+    },
+    {
+      "host": "www.data.wien.gv.at",
+      "since": "2026-12-21",
+      "links": 1,
+      "datasets": 1,
+      "publishers": 1,
+      "examples": [
+        {
+          "id": "a5508172-f55e-4d11-8838-9d6a93ad1191",
+          "title": "Bohrungen Baugrundkataster Standorte Wien",
+          "publisher": "Wien",
+          "url": "https://www.data.wien.gv.at/icons/bohrlochogd.svg"
+        }
+      ]
+    },
+    {
+      "host": "www.geologie.ac.at",
+      "since": "2026-12-21",
+      "links": 1,
+      "datasets": 1,
+      "publishers": 1,
+      "examples": [
+        {
+          "id": "d31cf1a1-011e-44a6-9588-cc29126b3573",
+          "title": "Geologie Österreichs 1:500.000",
+          "publisher": "Geologische Bundesanstalt",
+          "url": "http://www.geologie.ac.at/shop/produkte/geodaten/pid1605_km500_austria_geologie.zip"
+        }
+      ]
+    }
+  ],
+  "dead_publishers": 1469,
+  "sampled": {
+    "per_host": 12,
+    "links": 2094,
+    "ok": 1796,
+    "weg": 160,
+    "offen": 138,
+    "hosts": [
+      {
+        "host": "infothek.donauauen.at",
+        "links": 256,
+        "datasets": 256,
+        "checked": 12,
+        "missing": 12,
+        "examples": [
+          {
+            "id": "ece4761a-b426-5c75-b90b-6b2b5f699c5b",
+            "title": "Aublick - Ausgabe Nr. 8 Winter 2000/2001",
+            "publisher": "Nationalparks Austria",
+            "url": "https://infothek.donauauen.at/fileadmin/Infothek/3_GeschichteNPDA/32_GeschichteNPDAabErricht/321_GeschichteNPDAGmbHMedien/3214_AllgemInfo_Periodika/32143_AuBlick/08_00350_NPDAAuBlick8_2000_01-08.pdf"
+          },
+          {
+            "id": "ace21327-dfec-52e0-80b4-c37e7b8659f2",
+            "title": "Ein Beitrag zur flussmorphologisch orientierten Untersuchung der Sohlstabilität der Donau zwischen Wien und Marchmündung",
+            "publisher": "Nationalparks Austria",
+            "url": "https://infothek.donauauen.at/fileadmin/Infothek/2_WissenschaftlPublikationen/21_WissenschaftlicheReihe/6900_NPDA_29_2013_Klasz_Donau_Sohlerosion.pdf"
+          },
+          {
+            "id": "00a264b8-25c1-5b22-856f-2c8f7d7adfbf",
+            "title": "Einfluss der Verbuschung auf die Artengemeinschaften auf Heißländen in der Unteren Lobau",
+            "publisher": "Nationalparks Austria",
+            "url": "https://infothek.donauauen.at/fileadmin/Infothek/2_WissenschaftlPublikationen/21_WissenschaftlicheReihe/277_NPDA_22_2006_Rotter_Heilnden_B_Lobau.pdf"
+          }
+        ]
+      },
+      {
+        "host": "fohnsdorf.at",
+        "links": 16,
+        "datasets": 16,
+        "checked": 12,
+        "missing": 12,
+        "examples": [
+          {
+            "id": "voranschlag-2025-samt-beilagen",
+            "title": "Voranschlag 2025 samt Beilagen",
+            "publisher": "Finanzverwaltung",
+            "url": "https://fohnsdorf.at/daten/pdf/finanzen/Gde_Fohnsdorf_(62007)_-_Voranschlag_2025.pdf"
+          },
+          {
+            "id": "voranschlag-2026-mit-beilagen",
+            "title": "Voranschlag 2026 mit Beilagen",
+            "publisher": "Finanzverwaltung",
+            "url": "https://fohnsdorf.at/daten/pdf/finanzen/Gemeinde_Fohnsdorf_GKZ_62007_-_Voranschlag_2026_(GR_11.12.2025)_HP.pdf"
+          },
+          {
+            "id": "1-nachtragsvoranschlag-2025",
+            "title": "1. Nachtragsvoranschlag 2025",
+            "publisher": "Finanzverwaltung",
+            "url": "https://fohnsdorf.at/daten/finanzdaten/Gde_Fohnsdorf_(62007)_-_1._NTVA_2025_(GR_06.10.2025).pdf"
+          }
+        ]
+      },
+      {
+        "host": "www.verbrauchergesundheit.gv.at",
+        "links": 164,
+        "datasets": 7,
+        "checked": 12,
+        "missing": 12,
+        "examples": [
+          {
+            "id": "5c9d6ea4-e67d-42d0-b9bb-8132d2a42eff",
+            "title": "Lebensmittelbuch - Codexkapitel des Österreichischen Lebensmittelbuches IV. Auflage",
+            "publisher": "BMASGPK",
+            "url": "https://www.verbrauchergesundheit.gv.at/lebensmittel/buch/codex/B6_Sirupe.pdf"
+          },
+          {
+            "id": "bef9fd84-86cf-41be-83b3-8bbb713daccf",
+            "title": "Lebensmittelbuch Leitlinien, Richtlinien, Empfehlungen usw. der Codexkommission",
+            "publisher": "BMASGPK",
+            "url": "https://www.verbrauchergesundheit.gv.at/lebensmittel/buch/codex/beschluesse/Beilage_RL_Behaelterpasteur.pdf"
+          },
+          {
+            "id": "5c9d6ea4-e67d-42d0-b9bb-8132d2a42eff",
+            "title": "Lebensmittelbuch - Codexkapitel des Österreichischen Lebensmittelbuches IV. Auflage",
+            "publisher": "BMASGPK",
+            "url": "https://www.verbrauchergesundheit.gv.at/lebensmittel/buch/codex/A1_Judikatur.pdf"
+          }
+        ]
+      },
+      {
+        "host": "www.hausdernatur.at",
+        "links": 7,
+        "datasets": 7,
+        "checked": 7,
+        "missing": 7,
+        "examples": [
+          {
+            "id": "e480e9c4-afce-531f-80eb-e8e7780fa064",
+            "title": "Biodiversitätsdatenbank des Nationalparks Hohe Tauern - Zwischenbericht 2012",
+            "publisher": "Nationalparks Austria",
+            "url": "http://www.hausdernatur.at/biodiv-npht.html"
+          },
+          {
+            "id": "fbc53306-b1e3-59ad-aee9-13b07fcc9188",
+            "title": "Biodiversitätsdatenbank des Nationalparks Hohe Tauern - Zwischenbericht 2011",
+            "publisher": "Nationalparks Austria",
+            "url": "http://www.hausdernatur.at/biodiv-npht.html"
+          },
+          {
+            "id": "d84d2fbc-eb5e-57ff-b86b-1509b0074e3b",
+            "title": "Biodiversitätsdatenbank des Nationalparks Hohe Tauern - Endbericht 2014 - 2016",
+            "publisher": "Nationalparks Austria",
+            "url": "http://www.hausdernatur.at/biodiv-npht.html"
+          }
+        ]
+      },
+      {
+        "host": "www.oeffentlicherdienst.gv.at",
+        "links": 7,
+        "datasets": 7,
+        "checked": 7,
+        "missing": 7,
+        "examples": [
+          {
+            "id": "5da38fc7-08e3-47af-be3d-8d837addefc0",
+            "title": "11. Gleichhandlungsbericht des Bundes 2016",
+            "publisher": "BKA",
+            "url": "https://www.oeffentlicherdienst.gv.at/fakten/publikationen/bundes-gleichbehandlungsbericht_2016_-_teil_1_und_2_%28barrier.pdf?61ppdv"
+          },
+          {
+            "id": "0cfdf45f-dda1-4071-85dc-1d58dfb6a0e5",
+            "title": "Monitoring der Beamtenpensionen 2017",
+            "publisher": "BKA",
+            "url": "https://www.oeffentlicherdienst.gv.at/fakten/publikationen/Pensionsmonitoring_Bericht_2017_BF.pdf?61ppm7"
+          },
+          {
+            "id": "abe705ec-8b96-4ab4-bcc4-148cac55bc99",
+            "title": "Personal im Verantwortungsbereich der Bundesländer 2016",
+            "publisher": "BKA",
+            "url": "https://www.oeffentlicherdienst.gv.at/fakten/publikationen/Personal_der_Bundeslaender_Erhebung_2016.pdf?61pplz"
+          }
+        ]
+      },
+      {
+        "host": "www.trofaiach.gv.at",
+        "links": 7,
+        "datasets": 7,
+        "checked": 7,
+        "missing": 7,
+        "examples": [
+          {
+            "id": "wirtschaftsfoerderungen-15092025",
+            "title": "Wirtschaftsförderungen 15.09.2025",
+            "publisher": "Trofaiach",
+            "url": "https://www.trofaiach.gv.at/ifg/FIN045-2025_geschwaerzt.pdf"
+          },
+          {
+            "id": "wirtschaftsfoerderung-10-2025",
+            "title": "Wirtschaftsförderung 10/2025",
+            "publisher": "Trofaiach",
+            "url": "https://www.trofaiach.gv.at/ifg/FIN057-2025_wirtschaftsfoerderung.pdf"
+          },
+          {
+            "id": "tagesordnung-gemeinderatssitzung-25092025",
+            "title": "Tagesordnung Gemeinderatssitzung 25.09.2025",
+            "publisher": "Trofaiach",
+            "url": "https://www.trofaiach.gv.at/ifg/GRS_Tagesordnung_25092025.pdf"
+          }
+        ]
+      },
+      {
+        "host": "data.oebb.at",
+        "links": 16,
+        "datasets": 3,
+        "checked": 12,
+        "missing": 12,
+        "examples": [
+          {
+            "id": "919d40b2-031f-430e-bf6c-4183f6dc8b64",
+            "title": "Soll Fahrplan",
+            "publisher": "ÖBB",
+            "url": "https://data.oebb.at/oebb?dataset=uddi:cd36722f-1b9a-11e8-8087-b71b4f81793a&file=uddi:d3e25791-7889-11e8-8fc8-edb0b0e1f0ef/agency.csv"
+          },
+          {
+            "id": "919d40b2-031f-430e-bf6c-4183f6dc8b64",
+            "title": "Soll Fahrplan",
+            "publisher": "ÖBB",
+            "url": "https://data.oebb.at/oebb?dataset=uddi:cd36722f-1b9a-11e8-8087-b71b4f81793a&file=uddi:d3e25791-7889-11e8-8fc8-edb0b0e1f0ef/stops.csv"
+          },
+          {
+            "id": "dbf77760-9877-46ae-a687-014572b483bf",
+            "title": "Vertriebsstellen",
+            "publisher": "ÖBB",
+            "url": "https://data.oebb.at/oebb?dataset=uddi:5be16257-003b-11e8-bd01-8d632f4d6e02&file=uddi:d3e25791-7889-11e8-8fc8-edb0b0e1f0ef/json_opendata_vsti_16042018_Vertriebststellen.json"
+          }
+        ]
+      },
+      {
+        "host": "avalanche.report",
+        "links": 9,
+        "datasets": 3,
+        "checked": 9,
+        "missing": 9,
+        "examples": [
+          {
+            "id": "e2e7100e-7094-48cf-9d6d-146a52c8dd8b",
+            "title": "Lawinen.report deutsch Tirol",
+            "publisher": "Land Tirol",
+            "url": "https://avalanche.report/albina_files/latest/de_bw.pdf"
+          },
+          {
+            "id": "e2e7100e-7094-48cf-9d6d-146a52c8dd8b",
+            "title": "Lawinen.report deutsch Tirol",
+            "publisher": "Land Tirol",
+            "url": "https://avalanche.report/albina_files/latest/de.pdf"
+          },
+          {
+            "id": "e2e7100e-7094-48cf-9d6d-146a52c8dd8b",
+            "title": "Lawinen.report deutsch Tirol",
+            "publisher": "Land Tirol",
+            "url": "https://avalanche.report/albina_files/latest/de.xml"
+          }
+        ]
+      },
+      {
+        "host": "horn.gv.at",
+        "links": 3,
+        "datasets": 3,
+        "checked": 3,
+        "missing": 3,
+        "examples": [
+          {
+            "id": "31196736-6bc6-4dd1-9175-36818c77d103",
+            "title": "Trinkwasseruntersuchungsbefunde der Stadtgemeinde Horn",
+            "publisher": "Horn",
+            "url": "https://horn.gv.at/de/einrichtungen/wasserwerk/"
+          },
+          {
+            "id": "0fe89f8a-8f9c-4e56-8b1e-cebb4a64c45f",
+            "title": "Protokolle der GR-Sitzungen der Stadtgemeinde Horn",
+            "publisher": "Horn",
+            "url": "https://horn.gv.at/de/downloads/gemeinderatsprotokolle/"
+          },
+          {
+            "id": "d3be2763-0099-47e0-b5de-e8b4b187ebef",
+            "title": "Wasserbefunde vom Stadtsee Horn",
+            "publisher": "Horn",
+            "url": "https://horn.gv.at/de/freizeit-kultur-/stadtsee/"
+          }
+        ]
+      },
+      {
+        "host": "www.wien-ticket.at",
+        "links": 3,
+        "datasets": 3,
+        "checked": 3,
+        "missing": 3,
+        "examples": [
+          {
+            "id": "f60ac494-a855-4162-8ba8-5943be7d8a71",
+            "title": "Wien Ticket Events",
+            "publisher": "Wien-Ticket.AT",
+            "url": "http://www.wien-ticket.at/feeds/events.php?format=csv"
+          },
+          {
+            "id": "3180c9ff-84aa-4012-87ec-d4ae3b19ec16",
+            "title": "Wien Ticket Kategorien",
+            "publisher": "Wien-Ticket.AT",
+            "url": "http://www.wien-ticket.at/feeds/categories.php?format=csv"
+          },
+          {
+            "id": "6946e2a8-e5f7-4881-8cf6-d21d3d9838c8",
+            "title": "Wien Ticket Vorverkauf",
+            "publisher": "Wien-Ticket.AT",
+            "url": "http://www.wien-ticket.at/feeds/vorverkauf.php?format=csv"
+          }
+        ]
+      },
+      {
+        "host": "www.avalanches.org",
+        "links": 3,
+        "datasets": 2,
+        "checked": 3,
+        "missing": 3,
+        "examples": [
+          {
+            "id": "9a78b016-2cb4-4be3-aecd-60ff99b4f356",
+            "title": "Lawinen-Gefahrenstufenicons Tirol",
+            "publisher": "Land Tirol",
+            "url": "https://www.avalanches.org/wp-content/uploads/2019/05/Icons-Avalanche-Danger-Level-Dry-Snow-EAWS.zip"
+          },
+          {
+            "id": "b04b81d6-eba4-4ec3-b35d-130df9fd716b",
+            "title": "Lawinen-Probleme icons Tirol",
+            "publisher": "Land Tirol",
+            "url": "https://www.avalanches.org/wp-content/uploads/2019/05/Icons-Avalanche-Problems-Grey-EAWS.zip"
+          },
+          {
+            "id": "b04b81d6-eba4-4ec3-b35d-130df9fd716b",
+            "title": "Lawinen-Probleme icons Tirol",
+            "publisher": "Land Tirol",
+            "url": "https://www.avalanches.org/wp-content/uploads/2019/05/Icons-Avalanche-Problems-Colour-EAWS.zip"
+          }
+        ]
+      },
+      {
+        "host": "wko.at",
+        "links": 2,
+        "datasets": 2,
+        "checked": 2,
+        "missing": 2,
+        "examples": [
+          {
+            "id": "ebdef955-3682-436e-9432-87bc2ae6721c",
+            "title": "Unternehmensneugründungen: Frauenanteil der natürlichen Personen (EinzelunternehmerInnen) ab 1993, österreichweit und nach Bundesland",
+            "publisher": "Wirtschaftskammer Österreich",
+            "url": "http://wko.at/statistik/opendata/ng/ogd_ngstat_ng_ezu_bld_fant.csv"
+          },
+          {
+            "id": "644c7667-05b2-4475-b7a2-20a768026d29",
+            "title": "Anzahl der ruhenden Spartenmitglieder (Sparte Bank und Versicherung) nach Bundesland und Rechtsform ab 2001",
+            "publisher": "Wirtschaftskammer Österreich",
+            "url": "http://wko.at/statistik/opendata/sm/OGD_mgstat_sm_s11-2_bld_sp4_rf.csv"
+          }
+        ]
+      },
+      {
+        "host": "www.bmvit.gv.at",
+        "links": 2,
+        "datasets": 2,
+        "checked": 2,
+        "missing": 2,
+        "examples": [
+          {
+            "id": "cedbda7a-97b1-48ed-bb57-b738e8a3e45d",
+            "title": "Big Data in Austria - Österreichische Potenziale und Best Practice für Big Data",
+            "publisher": "BMK",
+            "url": "http://www.bmvit.gv.at/service/publikationen/innovation/downloads/big_data_in_austria.pdf"
+          },
+          {
+            "id": "876105ef-a1ab-4075-ba32-c6e8e11e8eee",
+            "title": "Österreichische Forschungs- und Technologieberichte",
+            "publisher": "BMK",
+            "url": "http://www.bmvit.gv.at/service/publikationen/innovation/forschungsberichte/index.html"
+          }
+        ]
+      },
+      {
+        "host": "www.interreg-danube.eu",
+        "links": 2,
+        "datasets": 2,
+        "checked": 2,
+        "missing": 2,
+        "examples": [
+          {
+            "id": "5e620a07-3eb5-51f2-a8c1-2ce080b8da0c",
+            "title": "DANUBEparksCONNECTED - 1st Newsletter",
+            "publisher": "Nationalparks Austria",
+            "url": "http://www.interreg-danube.eu/news-and-events/newsletters/778"
+          },
+          {
+            "id": "b5ce704d-c798-5e37-b765-0467122ac967",
+            "title": "DANUBEparksCONNECTED - Newsletter",
+            "publisher": "Nationalparks Austria",
+            "url": "http://www.interreg-danube.eu/news-and-events/newsletters/953"
+          }
+        ]
+      },
+      {
+        "host": "www.sozialministerium.at",
+        "links": 17,
+        "datasets": 1,
+        "checked": 12,
+        "missing": 12,
+        "examples": [
+          {
+            "id": "f5fab2fc-7884-49cd-848e-3f7a4efbe2d3",
+            "title": "aktuelle Arbeitsmarktdaten 2019",
+            "publisher": "BMASGPK",
+            "url": "https://www.sozialministerium.at/cms/site/attachments/5/9/5/CH3434/CMS1549014635400/al_nach_ausbildung_uebersichtsblatt_8uhr30.xlsx"
+          },
+          {
+            "id": "f5fab2fc-7884-49cd-848e-3f7a4efbe2d3",
+            "title": "aktuelle Arbeitsmarktdaten 2019",
+            "publisher": "BMASGPK",
+            "url": "https://www.sozialministerium.at/cms/site/attachments/7/3/1/CH3434/CMS1554120378031/al_nach_ausbildung_uebersichtsblatt_8uhr30.xlsx"
+          },
+          {
+            "id": "f5fab2fc-7884-49cd-848e-3f7a4efbe2d3",
+            "title": "aktuelle Arbeitsmarktdaten 2019",
+            "publisher": "BMASGPK",
+            "url": "https://www.sozialministerium.at/cms/site/attachments/9/4/6/CH3434/CMS1556786696853/aktuelle_amlage_8uhr30.xlsx"
+          }
+        ]
+      },
+      {
+        "host": "www.stadtbibliothek.graz.at",
+        "links": 16,
+        "datasets": 1,
+        "checked": 12,
+        "missing": 12,
+        "examples": [
+          {
+            "id": "48761380-f394-4f51-a46f-225c3168c622",
+            "title": "Stadtbibliothek_RSS_Feeds Graz",
+            "publisher": "Graz",
+            "url": "http://www.stadtbibliothek.graz.at/feed.asp?mgrp-type=VC&new-media=1"
+          },
+          {
+            "id": "48761380-f394-4f51-a46f-225c3168c622",
+            "title": "Stadtbibliothek_RSS_Feeds Graz",
+            "publisher": "Graz",
+            "url": "http://www.stadtbibliothek.graz.at/feed.asp?mgrp-type=NDS&new-media=1"
+          },
+          {
+            "id": "48761380-f394-4f51-a46f-225c3168c622",
+            "title": "Stadtbibliothek_RSS_Feeds Graz",
+            "publisher": "Graz",
+            "url": "http://www.stadtbibliothek.graz.at/feed.asp?mgrp-type=ZS&new-media=1"
+          }
+        ]
+      },
+      {
+        "host": "mitglieder.piratenpartei.at",
+        "links": 1,
+        "datasets": 1,
+        "checked": 1,
+        "missing": 1,
+        "examples": [
+          {
+            "id": "3a4b1022-86c0-47ec-8f36-1f862dfb5dc5",
+            "title": "Piratenpartei Österreichs - Mitgliederstatistik",
+            "publisher": "Piratenpartei Österreichs",
+            "url": "https://mitglieder.piratenpartei.at/opendata/index.php/member/count/?stateOrganisation=0"
+          }
+        ]
+      },
+      {
+        "host": "raumberg-gumpenstein.at",
+        "links": 1,
+        "datasets": 1,
+        "checked": 1,
+        "missing": 1,
+        "examples": [
+          {
+            "id": "0a7ea7db-0668-56d4-b050-a2229ff29c65",
+            "title": "The importance of avalanches and avalanche tracks from an ecological point of view",
+            "publisher": "Nationalparks Austria",
+            "url": "https://raumberg-gumpenstein.at/jdownloads/FODOK/2008/fodok_2_5175_Monitor_2008.pdf"
+          }
+        ]
+      },
+      {
+        "host": "trofaiach.gv.at",
+        "links": 1,
+        "datasets": 1,
+        "checked": 1,
+        "missing": 1,
+        "examples": [
+          {
+            "id": "d254e648-5ce5-474c-b3b2-0b4aa4b6a750",
+            "title": "Organigramm der Stadtgemeinde Trofaiach",
+            "publisher": "",
+            "url": "https://trofaiach.gv.at/usppub/organigramm-stadtgemeinde-trofaiach_042025.pdf"
+          }
+        ]
+      },
+      {
+        "host": "www.a-trust.at",
+        "links": 1,
+        "datasets": 1,
+        "checked": 1,
+        "missing": 1,
+        "examples": [
+          {
+            "id": "657f3821-3b37-4e36-887c-897a8cee6950",
+            "title": "A-Trust Registrierungsstellen",
+            "publisher": "A-Trust",
+            "url": "http://www.a-trust.at/registrierungsstellen/data"
+          }
+        ]
+      },
+      {
+        "host": "www.altmuenster.at",
+        "links": 1,
+        "datasets": 1,
+        "checked": 1,
+        "missing": 1,
+        "examples": [
+          {
+            "id": "a4475c4c-a8db-4746-9e57-2afcc7902ca4",
+            "title": "Vergabe qualifizierte Nachmittagsbetreuung im Rahmen der ganztägig geführten Schulform mit Tagesbetreuung 2020 / 2021",
+            "publisher": "Altmünster",
+            "url": "https://www.altmuenster.at/verwaltung/files/pdfs/Rahmenbedingungen%20Altmünster%20NABE.docx.pdf"
+          }
+        ]
+      },
+      {
+        "host": "www.degruyter.com",
+        "links": 1,
+        "datasets": 1,
+        "checked": 1,
+        "missing": 1,
+        "examples": [
+          {
+            "id": "04821b40-4136-58a4-ae10-86b92dc980dc",
+            "title": "Debris-flow in five adjacent gullies in a limestone mountain range",
+            "publisher": "Nationalparks Austria",
+            "url": "https://www.degruyter.com/view/j/geochr"
+          }
+        ]
+      },
+      {
+        "host": "www.edtbeilambach.at",
+        "links": 1,
+        "datasets": 1,
+        "checked": 1,
+        "missing": 1,
+        "examples": [
+          {
+            "id": "4e81ec1b-22d9-4cfc-ac35-354f18678d7f",
+            "title": "Lieferung eines Kleinlöschfahrzeuges mit Allradantrieb (KLF-A) für die FF Edt-Klaus (Direktvergabe mit vorheriger Bekanntmachung)",
+            "publisher": "Edt bei Lambach",
+            "url": "https://www.edtbeilambach.at/Bekanntmachung_Ausschreibung_Kleinloeschfahrzeug_fuer_die_FF_Edt-Klaus17625923&menuonr=220314388"
+          }
+        ]
+      },
+      {
+        "host": "www.goessendorf.com",
+        "links": 1,
+        "datasets": 1,
+        "checked": 1,
+        "missing": 1,
+        "examples": [
+          {
+            "id": "f271ab9f-85b4-427e-8727-cd4147a6f9e3",
+            "title": "Ausschreibung Direktvergabe mit öffentlicher Bekanntmachung",
+            "publisher": "Gössendorf",
+            "url": "https://www.goessendorf.com/buergerinnen-service/services/veroeffentlichungen/"
+          }
+        ]
+      },
+      {
+        "host": "www.klaffer.ooe.gv.at",
+        "links": 1,
+        "datasets": 1,
+        "checked": 1,
+        "missing": 1,
+        "examples": [
+          {
+            "id": "ec7914e5-2d1e-43cb-a0c0-6948fbae82b0",
+            "title": "Heizungserneuerung in der Volksschule Klaffer am Hochficht",
+            "publisher": "Klaffer am Hochficht",
+            "url": "http://www.klaffer.ooe.gv.at/news/einzelansicht-news.html?tx_ttnews%5Btt_news%5D=1450&cHash=d01955cd159a266be58c96420d91b079"
+          }
+        ]
+      },
+      {
+        "host": "www.neukirchen.ooe.gv.at",
+        "links": 1,
+        "datasets": 1,
+        "checked": 1,
+        "missing": 1,
+        "examples": [
+          {
+            "id": "aa66c00d-46e1-4c41-bc83-9435a0243072",
+            "title": "Studentinnen- und Studentenbeihilfe",
+            "publisher": "Neukirchen an der Enknach",
+            "url": "https://www.neukirchen.ooe.gv.at/Studentinnen-_und_Studentenbeihilfe_1"
+          }
+        ]
+      },
+      {
+        "host": "www.schwarzenberg.co.at",
+        "links": 1,
+        "datasets": 1,
+        "checked": 1,
+        "missing": 1,
+        "examples": [
+          {
+            "id": "3724745d-bf2b-432a-82ff-a7db9f6301a4",
+            "title": "Bekanntmachung Ausschreibung Teleskop Radlader für die Gemeinde Schwarzenberg am Böhmerwald",
+            "publisher": "Schwarzenberg am Böhmerwald",
+            "url": "http://www.schwarzenberg.co.at/Ausschreibung_Kommunalfahrzeug_Teleskop_Radlader_fuer_den_Bauhof_Heizwerk_Schwarzenberg_am_Bw_"
+          }
+        ]
+      },
+      {
+        "host": "www.vorarlberg.at",
+        "links": 1,
+        "datasets": 1,
+        "checked": 1,
+        "missing": 1,
+        "examples": [
+          {
+            "id": "26f4d3e5-9ad6-456a-9045-34badb1f33cf",
+            "title": "Landtagswahlergebnisse",
+            "publisher": "Land Vorarlberg",
+            "url": "https://www.vorarlberg.at/wahlen/download/LT-2014.csv"
+          }
+        ]
+      },
+      {
+        "host": "www.wartberg-aist.at",
+        "links": 1,
+        "datasets": 1,
+        "checked": 1,
+        "missing": 1,
+        "examples": [
+          {
+            "id": "beaabef7-7003-4ece-8fb4-99e874f8ec62",
+            "title": "Ankauf eines KLF-L",
+            "publisher": "Wartberg ob der Aist",
+            "url": "https://www.wartberg-aist.at/fileadmin/Wartberg/Amtstafel/Ausschreibung_-_Ankauf_eines_Kleinloeschfahrzeuges-Logistik_fuer_die_Freiwillige_Feuerwehr_Wartberg_ob_der_Aist.pdf"
+          }
+        ]
+      },
+      {
+        "host": "opac.geologie.ac.at",
+        "links": 3,
+        "datasets": 1,
+        "checked": 3,
+        "missing": 2,
+        "examples": [
+          {
+            "id": "78b906a0-1e2e-4176-9a74-6be3587fde6d",
+            "title": "Geologische Bundesanstalt (GBA) - Online Katalog - Bibliothek",
+            "publisher": "Geologische Bundesanstalt",
+            "url": "http://opac.geologie.ac.at/wwwopacx/wwwopac.ashx?database=ChoiceFullCatalogue&search=all"
+          },
+          {
+            "id": "78b906a0-1e2e-4176-9a74-6be3587fde6d",
+            "title": "Geologische Bundesanstalt (GBA) - Online Katalog - Bibliothek",
+            "publisher": "Geologische Bundesanstalt",
+            "url": "http://opac.geologie.ac.at/wwwopacx/wwwopac.ashx"
+          }
+        ]
+      },
+      {
+        "host": "www.basemap.at",
+        "links": 2,
+        "datasets": 2,
+        "checked": 2,
+        "missing": 1,
+        "examples": [
+          {
+            "id": "8f057721-c4f7-4979-9fe0-22d55827477a",
+            "title": "Web Map Tile Service (WMTS) der Stadt Linz (Linz)",
+            "publisher": "Linz",
+            "url": "https://www.basemap.at/application/index.html#%7B%22center%22:%5B1591543.2400141982%2C6155954.305902162%5D%2C%22zoom%22:14%2C%22rotation%22:0%2C%22layers%22:%2210000000%22%7D"
+          }
+        ]
+      },
+      {
+        "host": "www.netztest.at",
+        "links": 2,
+        "datasets": 1,
+        "checked": 2,
+        "missing": 1,
+        "examples": [
+          {
+            "id": "13a9f9d7-f013-4b12-a990-387714039247",
+            "title": "RTR-Netztest",
+            "publisher": "",
+            "url": "https://www.netztest.at/netztest-opendata.zip"
+          }
+        ]
+      },
+      {
+        "host": "www.wasserwirtschaft.steiermark.at",
+        "links": 2,
+        "datasets": 1,
+        "checked": 2,
+        "missing": 1,
+        "examples": [
+          {
+            "id": "foerderungsrichtlinien-siedlungswasserwirtschaft",
+            "title": "Förderungsrichtlinien Siedlungswasserwirtschaft",
+            "publisher": "Land Steiermark",
+            "url": "https://www.wasserwirtschaft.steiermark.at/cms/dokumente/11685134_107206520/bb466748/FRL_SWW_2026_Layout.pdf"
+          }
+        ]
+      },
+      {
+        "host": "www.dnet.at",
+        "links": 6,
+        "datasets": 4,
+        "checked": 6,
+        "missing": 2,
+        "examples": [
+          {
+            "id": "ad122534-f82a-438b-835e-d1fb1341bff7",
+            "title": "AMIS Datenbank",
+            "publisher": "BMAW",
+            "url": "https://www.dnet.at/amis/Datenbank/DB_Index.aspx"
+          },
+          {
+            "id": "583fe392-e5d5-45cf-8ecd-b49a52580d4d",
+            "title": "AMIS Tabellen",
+            "publisher": "BMAW",
+            "url": "https://www.dnet.at/amis/Tabellen/taIndex.aspx"
+          }
+        ]
+      },
+      {
+        "host": "www.doris.bmk.gv.at",
+        "links": 3,
+        "datasets": 3,
+        "checked": 3,
+        "missing": 1,
+        "examples": [
+          {
+            "id": "3dd02bb0-68d2-42d2-9ba7-ec51cce2e788",
+            "title": "Liegestellenatlas der österreichischen Donau",
+            "publisher": "",
+            "url": "https://www.doris.bmk.gv.at/fileadmin/content/doris/ECDIS_Download/Liegestellenatlas_AT_Donau_2023_FINAL.pdf"
+          }
+        ]
+      },
+      {
+        "host": "www.freistadt.at",
+        "links": 3,
+        "datasets": 3,
+        "checked": 3,
+        "missing": 1,
+        "examples": [
+          {
+            "id": "e90c7b44-5190-4f52-91c5-c4b7bcfb0eb1",
+            "title": "Geänderte Öffnungstage und Eintrittspreise in der Freistädter Sauna ab 01.01.2026",
+            "publisher": "Freistadt",
+            "url": "https://www.freistadt.at/de/Freistaedter_Saunawelt_Neue_Oeffnungszeiten_und_Tarife_ab_1_1_2026"
+          }
+        ]
+      },
+      {
+        "host": "data-tiris.opendata.arcgis.com",
+        "links": 113,
+        "datasets": 76,
+        "checked": 12,
+        "missing": 3,
+        "examples": [
+          {
+            "id": "89674d7f-3427-48a2-9874-4a05c2e8b6ff",
+            "title": "Örtliches Raumordnungskonzept Tirol",
+            "publisher": "Land Tirol",
+            "url": "https://data-tiris.opendata.arcgis.com/datasets/ork-sanierungszone-1"
+          },
+          {
+            "id": "17b2c470-a860-4352-b994-83c447e9c650",
+            "title": "Schwallstrecken Tirol",
+            "publisher": "Land Tirol",
+            "url": "https://data-tiris.opendata.arcgis.com/datasets/schwallstrecken-1"
+          },
+          {
+            "id": "c8bc08ab-c987-4be5-8d54-07f3a815684d",
+            "title": "Waldentwicklungsplan Tirol",
+            "publisher": "Land Tirol",
+            "url": "https://data-tiris.opendata.arcgis.com/datasets/waldentwicklungsplan-1"
+          }
+        ]
+      },
+      {
+        "host": "www.lvwg-stmk.gv.at",
+        "links": 5,
+        "datasets": 5,
+        "checked": 5,
+        "missing": 1,
+        "examples": [
+          {
+            "id": "geschaeftseinteilung-und-organigramm-des-landesverwaltungsgerichts-steiermark",
+            "title": "Geschäftseinteilung und Organigramm des Landesverwaltungsgerichts Steiermark",
+            "publisher": "Landesverwaltungsgericht Steiermark",
+            "url": "https://www.lvwg-stmk.gv.at/cms/dokumente/12762685_134825543/6a8a43fb/Gesch%C3%A4ftseinteilung%20und%20Organigramm%20Stand%2029.09.2025.pdf"
+          }
+        ]
+      },
+      {
+        "host": "www.vfgh.gv.at",
+        "links": 5,
+        "datasets": 5,
+        "checked": 5,
+        "missing": 1,
+        "examples": [
+          {
+            "id": "hausordnung-des-verfassungsgerichtshofes",
+            "title": "Hausordnung des Verfassungsgerichtshofes",
+            "publisher": "Verfassungsgerichtshof Österreich",
+            "url": "https://www.vfgh.gv.at/downloads/Hausordnung_Stand_September_2024.pdf"
+          }
+        ]
+      },
+      {
+        "host": "data.bka.gv.at",
+        "links": 11,
+        "datasets": 3,
+        "checked": 11,
+        "missing": 2,
+        "examples": [
+          {
+            "id": "c9dda969-a1f5-4688-bbfe-b86734585235",
+            "title": "Landesgesetzblätter und Landesrecht Tirol",
+            "publisher": "Land Tirol",
+            "url": "http://data.bka.gv.at/ris/api/v2.5/Landesgesetzblaetter?Applikation=LgblAuth&Bundesland=Tirol"
+          },
+          {
+            "id": "9c977b93-4c8a-4bae-8839-ccd45c5be6a2",
+            "title": "Landesgesetzblätter Wien",
+            "publisher": "Wien",
+            "url": "https://data.bka.gv.at/ris/api/v2.5/Landesgesetzblaetter?Applikation=LgblAuth&Bundesland=Wien"
+          }
+        ]
+      },
+      {
+        "host": "www.kjh-ooe.at",
+        "links": 27,
+        "datasets": 27,
+        "checked": 12,
+        "missing": 2,
+        "examples": [
+          {
+            "id": "7ac4b1f9-ed2e-4c3f-834c-bf55091255c8",
+            "title": "Hochrisikostudie - Hochrisikoparameter der kindlichen Entwicklung",
+            "publisher": "Land Oberösterreich",
+            "url": "https://www.kjh-ooe.at/uploads/Downloads/Hochrisikostudie-kompakt_2026-05-06.pdf"
+          },
+          {
+            "id": "0430fd6c-cafe-4171-9766-2f61791994a5",
+            "title": "Qualitätshandbuch Streetwork OÖ",
+            "publisher": "Land Oberösterreich",
+            "url": "https://www.kjh-ooe.at/uploads/Downloads/TQM-Handbuch-Streetwork.pdf"
+          }
+        ]
+      },
+      {
+        "host": "www.graz.at",
+        "links": 12,
+        "datasets": 12,
+        "checked": 12,
+        "missing": 2,
+        "examples": [
+          {
+            "id": "a630672b-ac54-4e89-822f-43b965b1ac7f",
+            "title": "Geschäftseinteilung für den Magistrat",
+            "publisher": "Graz",
+            "url": "https://www.graz.at/cms/dokumente/10023703_7743948/5d22e7fb/Gesch%C3%A4ftseinteilung_Stand_26.September%202025.pdf"
+          },
+          {
+            "id": "2d42e2c0-4ba5-4062-b28a-fed2be22a674",
+            "title": "Grazer Stadtbaum - Baumbilanz 2024",
+            "publisher": "Graz",
+            "url": "https://www.graz.at/cms/beitrag/10419339/8029094/Grazer_Stadtbaum_Baumbilanz.html"
+          }
+        ]
+      },
+      {
+        "host": "t.gemeindecloud.at",
+        "links": 900,
+        "datasets": 279,
+        "checked": 10,
+        "missing": 1,
+        "examples": [
+          {
+            "id": "a59a62a8-bba5-458c-8e24-1266958bdc94",
+            "title": "Monatsstatistik Oktober",
+            "publisher": "Vomp",
+            "url": "https://t.gemeindecloud.at/s/XF7oDK5wXjXSfYB"
+          }
+        ]
+      },
+      {
+        "host": "stmk.gemeindecloud.at",
+        "links": 978,
+        "datasets": 488,
+        "checked": 12,
+        "missing": 1,
+        "examples": [
+          {
+            "id": "6dd0a831-8a15-48e8-913d-df77659dcc4f",
+            "title": "Einladung zur Eröffnung des Erweiterungsbaus Kindergarten Mühltal II – 2. Oktober 2025",
+            "publisher": "Leoben",
+            "url": "https://stmk.gemeindecloud.at/s/CpMmqCH5WaZ4PHG"
+          }
+        ]
+      },
+      {
+        "host": "go.gv.at",
+        "links": 186,
+        "datasets": 151,
+        "checked": 12,
+        "missing": 1,
+        "examples": [
+          {
+            "id": "19b9d19f-0501-4b34-8299-15b2e946d38e",
+            "title": "Working Papers zum Klimaschutzprogramm Wien",
+            "publisher": "Wien",
+            "url": "https://go.gv.at/l9ogdworkingpaper6"
+          }
+        ]
+      },
+      {
+        "host": "gis.lfrz.gv.at",
+        "links": 113,
+        "datasets": 104,
+        "checked": 12,
+        "missing": 1,
+        "examples": [
+          {
+            "id": "b78613e2-f6dc-4b9f-901c-dfe13122dd54",
+            "title": "INVEKOS Feldstücke Österreich 2023-1",
+            "publisher": "AMA",
+            "url": "https://gis.lfrz.gv.at/ogcapi009501/ogc/features/"
+          }
+        ]
+      },
+      {
+        "host": "geodaten.graz.at",
+        "links": 243,
+        "datasets": 56,
+        "checked": 12,
+        "missing": 1,
+        "examples": [
+          {
+            "id": "64f0f230-58c8-4b74-9bcc-3e28716307ed",
+            "title": "Apotheken Graz",
+            "publisher": "",
+            "url": "https://geodaten.graz.at/webshare/OGD/Kategorien/Gesundheit/GEOPACKAGE/Apotheken_Graz.gpkg"
+          }
+        ]
+      },
+      {
+        "host": "www.klosterneuburg.at",
+        "links": 39,
+        "datasets": 38,
+        "checked": 12,
+        "missing": 1,
+        "examples": [
+          {
+            "id": "tarifordnung-strandbad-klosterneuburg-2026",
+            "title": "Tarifordnung Strandbad Klosterneuburg 2026",
+            "publisher": "Klosterneuburg",
+            "url": "https://www.klosterneuburg.at/Stadtinfo/Transparente_Gemeinde/Proaktive_Veroeffentlichung"
+          }
+        ]
+      },
+      {
+        "host": "www.sozialversicherung.at",
+        "links": 17,
+        "datasets": 17,
+        "checked": 12,
+        "missing": 1,
+        "examples": [
+          {
+            "id": "822a9f75-9189-4d09-abf4-ddd515bada6d",
+            "title": "Druck und Lieferung der Broschüre \"Erstattungskodex\" Ausgabe 2023",
+            "publisher": "Dachverband der Sozialversicherungsträger",
+            "url": "https://www.sozialversicherung.at/cdscontent/?contentid=10007.844481&portal=svportal"
+          }
+        ]
+      },
+      {
+        "host": "opendata-files.sozialversicherung.at",
+        "links": 28,
+        "datasets": 16,
+        "checked": 12,
+        "missing": 1,
+        "examples": [
+          {
+            "id": "krankenstandstatistik-krankheitsgruppen",
+            "title": "Krankenstandstatistik – Krankheitsgruppen (KL50)",
+            "publisher": "Dachverband der Sozialversicherungsträger",
+            "url": "https://opendata-files.sozialversicherung.at/krankenstandstat/DVSV_Statistik_KrankenstandKrankheitsgruppen_v1.csv"
+          }
+        ]
+      },
+      {
+        "host": "sport.ktn.gv.at",
+        "links": 14,
+        "datasets": 14,
+        "checked": 12,
+        "missing": 1,
+        "examples": [
+          {
+            "id": "e41b21eb-d88c-4df8-8872-25ee603f358a",
+            "title": "IFG - Skischuldatenbank (06-SPORTSAG-90293/2025)",
+            "publisher": "Land Kärnten",
+            "url": "https://sport.ktn.gv.at/skischuldatenbank"
+          }
+        ]
+      },
+      {
+        "host": "www.tirol.gv.at",
+        "links": 19,
+        "datasets": 13,
+        "checked": 12,
+        "missing": 1,
+        "examples": [
+          {
+            "id": "4f4a47f9-220a-4fb9-948e-b5cf7c849fb5",
+            "title": "Schulische Nachmittagsbetreuung, Standorte Tirol",
+            "publisher": "Land Tirol",
+            "url": "https://www.tirol.gv.at/fileadmin/themen/bildung/bildung/downloads/2020/Standorte_Schuljahr_2020-21.pdf"
+          }
+        ]
+      }
+    ]
+  },
+  "unchecked": [
+    {
+      "host": "offenerhaushalt.at",
+      "links": 64787,
+      "datasets": 23785
+    },
+    {
+      "host": "mybox-amtdigital.noel.gv.at",
+      "links": 1034,
+      "datasets": 1034
+    },
+    {
+      "host": "noe.gemeindecloud.at",
+      "links": 1170,
+      "datasets": 557
+    },
+    {
+      "host": "www.fma.gv.at",
+      "links": 922,
+      "datasets": 410
+    },
+    {
+      "host": "egovdata.vorarlberg.at",
+      "links": 264,
+      "datasets": 264
+    },
+    {
+      "host": "opendata.bmlv.gv.at",
+      "links": 102,
+      "datasets": 102
+    },
+    {
+      "host": "dservices3.arcgis.com",
+      "links": 113,
+      "datasets": 75
+    },
+    {
+      "host": "www.bmlv.gv.at",
+      "links": 30,
+      "datasets": 30
+    },
+    {
+      "host": "resolver.obvsg.at",
+      "links": 13,
+      "datasets": 13
+    },
+    {
+      "host": "data.mumok.at",
+      "links": 12,
+      "datasets": 6
+    },
+    {
+      "host": "cloud.hallein.gv.at",
+      "links": 5,
+      "datasets": 5
+    },
+    {
+      "host": "geoweb.zamg.ac.at",
+      "links": 6,
+      "datasets": 3
+    },
+    {
+      "host": "cloud.viadonau.org",
+      "links": 4,
+      "datasets": 3
+    },
+    {
+      "host": "api.avalanche.report",
+      "links": 3,
+      "datasets": 3
+    },
+    {
+      "host": "ckan.city-monitor.com",
+      "links": 3,
+      "datasets": 3
+    },
+    {
+      "host": "metadata.geoportal.at",
+      "links": 3,
+      "datasets": 3
+    },
+    {
+      "host": "portal.lfrz.at",
+      "links": 3,
+      "datasets": 3
+    },
+    {
+      "host": "egov.stmk.gv.at",
+      "links": 4,
+      "datasets": 2
+    },
+    {
+      "host": "gerasdorfwien.sharepoint.com",
+      "links": 2,
+      "datasets": 2
+    },
+    {
+      "host": "www.nationalpark-neusiedlersee-seewinkel.at",
+      "links": 2,
+      "datasets": 2
+    },
+    {
+      "host": "www.offenerhaushalt.at",
+      "links": 2,
+      "datasets": 2
+    },
+    {
+      "host": "resource.geolba.ac.at",
+      "links": 11,
+      "datasets": 1
+    },
+    {
+      "host": "opendata.wifi.at",
+      "links": 4,
+      "datasets": 1
+    },
+    {
+      "host": "stp.wien.gv.at",
+      "links": 3,
+      "datasets": 1
+    },
+    {
+      "host": "corona-ampel.gv.at",
+      "links": 2,
+      "datasets": 1
+    },
+    {
+      "host": "app.luis.steiermark.at",
+      "links": 1,
+      "datasets": 1
+    },
+    {
+      "host": "illiesia.speciesfile.org",
+      "links": 1,
+      "datasets": 1
+    },
+    {
+      "host": "ldap.gv.at",
+      "links": 1,
+      "datasets": 1
+    },
+    {
+      "host": "luft.umweltbundesamt.at",
+      "links": 1,
+      "datasets": 1
+    },
+    {
+      "host": "media.asfinag.at",
+      "links": 1,
+      "datasets": 1
+    },
+    {
+      "host": "nextbike.net",
+      "links": 1,
+      "datasets": 1
+    },
+    {
+      "host": "portal.onegeology.org",
+      "links": 1,
+      "datasets": 1
+    },
+    {
+      "host": "research.wu.ac.at",
+      "links": 1,
+      "datasets": 1
+    },
+    {
+      "host": "treemaps.openapc.net",
+      "links": 1,
+      "datasets": 1
+    },
+    {
+      "host": "www-03.ibm.com",
+      "links": 1,
+      "datasets": 1
+    },
+    {
+      "host": "www.auftrag.at",
+      "links": 1,
+      "datasets": 1
+    },
+    {
+      "host": "www.awv-osttirol.at",
+      "links": 1,
+      "datasets": 1
+    },
+    {
+      "host": "www.bmi.gv.at",
+      "links": 1,
+      "datasets": 1
+    },
+    {
+      "host": "www.europeana.eu",
+      "links": 1,
+      "datasets": 1
+    },
+    {
+      "host": "www.gesundheitsfonds.at",
+      "links": 1,
+      "datasets": 1
+    },
+    {
+      "host": "www.mdpi.com",
+      "links": 1,
+      "datasets": 1
+    },
+    {
+      "host": "www.researchgate.net",
+      "links": 1,
+      "datasets": 1
+    },
+    {
+      "host": "www.scharnstein.ooe.gv.at",
+      "links": 1,
+      "datasets": 1
+    },
+    {
+      "host": "www.volksmeister.com",
+      "links": 1,
+      "datasets": 1
+    }
+  ]
+}

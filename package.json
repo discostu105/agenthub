@@ -15,6 +15,7 @@
     "recipes": "node scripts/recipes.mjs",
     "feedback": "node scripts/feedback.mjs",
     "samples": "node scripts/samples.mjs",
+    "links": "node scripts/links.mjs",
     "describe": "node scripts/describe.mjs",
     "import-apps": "node scripts/import-apps.mjs",
     "build": "node scripts/build.mjs",

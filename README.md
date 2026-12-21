@@ -32,7 +32,8 @@ Der Workflow `.github/workflows/pipeline.yml` läuft täglich und bei jedem Push
 | Lesen | `scripts/describe.mjs` | `catalog/details/`: Endpunkte, Ebenen und Datensätze der Quellen, wöchentlich. Was dazukommt oder wegfällt, landet in `catalog/changes.json` |
 | Beschreiben | `scripts/enrich.mjs` | neue Dateien in `catalog/entries/`, Ablehnungen in `catalog/rejected.json` |
 | Abrufen | `scripts/samples.mjs` | `catalog/samples.json`: der Anfang einer echten Antwort je API, wöchentlich |
-| Bauen | `scripts/build.mjs` | `dist/` mit Website und API, Atom-Feeds der Änderungen, Abzeichen für Quellen und der Auswertung „Was aus den Apps wurde“ |
+| Links prüfen | `scripts/links.mjs` | `catalog/links.json`: welche Datensätze auf data.gv.at auf Server zeigen, die es nicht gibt, dazu eine Stichprobe von Links je Server, wöchentlich |
+| Bauen | `scripts/build.mjs` | `dist/` mit Website und API, Atom-Feeds der Änderungen, Abzeichen für Quellen und den Auswertungen „Was aus den Apps wurde“ und „Tote Links auf data.gv.at“ |
 
 ### Aufnahme ohne Review
 
