@@ -10,15 +10,17 @@ calls:
       features[].properties: Eigenschaften, je Ebene andere Felder
       numberMatched: Zahl aller Treffer
     expect: [features.0.geometry.coordinates, features.0.properties.BASIS_TYP_TXT, numberMatched]
-  - name: Objekte nach einer Eigenschaft
-    url: https://data.wien.gv.at/daten/geo?service=WFS&version=1.1.0&request=GetFeature&typeName=ogdwien:{ebene}&srsName=EPSG:4326&outputFormat=json&cql_filter={bedingung}
+  - name: Alle Objekte einer Ebene
+    url: https://data.wien.gv.at/daten/geo?service=WFS&version=1.1.0&request=GetFeature&typeName=ogdwien:{ebene}&srsName=EPSG:4326&outputFormat=json&maxFeatures={anzahl}
     params:
       ebene: { hint: Kennung der Ebene., example: UBAHNHALTOGD }
-      bedingung: { hint: "Feld und Wert in CQL. Die Feldnamen zeigt ein Abruf mit maxFeatures=1.", example: "HTXT='Karlsplatz'" }
+      anzahl: { hint: "Höchstzahl der Objekte. Nach einer Eigenschaft wie HTXT (Name der Station) danach selbst filtern.", example: 200 }
     returns:
+      features[].geometry: Punkt, Linie oder Fläche, Länge vor Breite
       features[].properties: Eigenschaften, je Ebene andere Felder
-    expect: [features.0.properties.HTXT]
+    expect: [features.0.geometry.coordinates, features.0.properties.HTXT]
 pitfalls:
   - Ohne srsName=EPSG:4326 kommen die Koordinaten in einem österreichischen Meternetz statt in Grad.
+  - cql_filter ist unzuverlässig. Dieselbe Abfrage liefert einmal Daten und einmal XML mit „Invalid Parameter“, beides mit HTTP 200. Besser alles oder einen Ausschnitt holen und selbst filtern.
   - bbox und cql_filter schließen einander aus. Nur eines von beiden mitschicken.
   - Eine unbekannte Ebene liefert XML mit einer Fehlermeldung, auch wenn JSON verlangt war.
