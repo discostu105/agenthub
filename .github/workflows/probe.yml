@@ -1,0 +1,30 @@
+name: Diagnose
+
+on:
+  workflow_dispatch:
+    inputs:
+      urls:
+        description: Adressen, durch Leerzeichen getrennt
+        required: true
+      head:
+        description: Zeichen pro Antwort
+        default: "400"
+
+permissions:
+  contents: read
+
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: node scripts/probe.mjs
+        env:
+          PROBE_URLS: ${{ inputs.urls }}
+          PROBE_HEAD: ${{ inputs.head }}
