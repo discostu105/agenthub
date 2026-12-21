@@ -198,7 +198,13 @@ ${body}
 </main>`;
 }
 
-const NAV = [['karte', 'Karte', 'atlas/'], ['katalog', 'Katalog', '#katalog'], ['lebensdauer', 'Lebensdauer', 'lebensdauer/'], ['tote-links', 'Tote Links', 'tote-links/'], ['aenderungen', 'Änderungen', 'aenderungen/'], ['entwickler', 'Für Entwickler', 'entwickler/'], ['ueber', 'Über', 'ueber/']];
+const NAV = [['karte', 'Karte', 'atlas/'], ['katalog', 'Katalog', '#katalog'], ['entwickler', 'Für Entwickler', 'entwickler/'], ['ueber', 'Über', 'ueber/']];
+// Side pages about the data itself. They are linked from the foot of every page and explained on "Über", not in the menu.
+const REPORTS = [
+  ['lebensdauer', 'Was aus den Apps wurde', 'Wie viele der auf data.gv.at gemeldeten Anwendungen heute noch antworten.'],
+  ['tote-links', 'Tote Links auf data.gv.at', 'Welche Datensätze auf Server verweisen, die es nicht gibt.'],
+  ['aenderungen', 'Änderungen an den Quellen', 'Was die Quellen neu anbieten oder nicht mehr anbieten, auch als Feed.'],
+];
 
 function page({ title, description, root, body, bodyClass = '', active = '', head = '' }) {
   const nav = NAV.map(([id, label, href]) => `<a href="${root}${href}"${id === active ? ' aria-current="page"' : ''}>${label}</a>`).join('\n    ');
@@ -237,6 +243,7 @@ ${body}
 <footer class="foot">
   <div class="footin">
   <p>Einträge werden automatisch gefunden und täglich geprüft. Beschreibungen können Fehler enthalten.</p>
+  <p>${REPORTS.map(([id, label]) => `<a href="${root}${id}/"${id === active ? ' aria-current="page"' : ''}>${label}</a>`).join(' ')}</p>
   <p><a href="${esc(config.repo)}/issues/new?template=eintrag.yml">Eintrag vorschlagen</a> <a href="${esc(config.repo)}/issues/new">Fehler melden</a> <a href="${esc(config.repo)}">Quellcode auf GitHub</a>${config.imprint_html ? ` <a href="${root}impressum/">Impressum</a>` : ''}</p>
   </div>
 </footer>
@@ -637,6 +644,8 @@ ${section('reihung', 'Wie gereiht wird', `<p>Die Reihung ist eine Zahl von 0 bis
     [WEIGHT.stars, 'Zuspruch', 'Bei Repositories die GitHub-Sterne. Bei allem anderen entfällt dieser Teil.'],
   ].map(([w, label, text]) => `<li style="--w:${w}"><b>${label}</b><span>bis ${w} Punkte</span><p>${text}</p></li>`).join('')}</ol>
 <p>Die Summe wird auf 100 umgerechnet. Ist ein Eintrag nicht erreichbar, fällt die Zahl auf null. Zugriffszahlen dieser Seite fließen nicht ein, sie werden nicht erhoben.</p>`)}
+${section('auswertungen', 'Auswertungen', `<p>Beim täglichen Prüfen fällt mehr an, als in den Katalog passt. Drei Seiten zeigen es:</p>
+<ul>${REPORTS.map(([id, label, text]) => `<li><a href="../${id}/">${label}</a>. ${text}</li>`).join('')}</ul>`)}
 ${section('grenzen', 'Was der Katalog nicht kann', `<ul>
 <li>Beschreibungen stammen aus den Quellen selbst oder wurden automatisch erstellt. Sie können Fehler enthalten.</li>
 <li>Die Markierung „KI-Bezug“ beruht auf Stichwörtern in der Beschreibung und ist unvollständig.</li>

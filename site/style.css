@@ -487,6 +487,7 @@ code { font-family: ui-monospace, "Cascadia Mono", Menlo, monospace; font-size: 
 .footin { padding-block: 1.75rem 2.5rem; }
 .foot p { max-width: var(--measure); margin: 0 0 0.5rem; }
 .foot a { margin-right: 1.25rem; color: var(--ink); white-space: nowrap; }
+.foot a[aria-current] { text-decoration: none; font-weight: 550; }
 
 /* Lebensdauer: the curve floats over the edge of the night, one bar per source follows. */
 .over { padding-top: 0; }
@@ -561,15 +562,6 @@ code { font-family: ui-monospace, "Cascadia Mono", Menlo, monospace; font-size: 
 .clist { margin: 0; padding: 0; list-style: none; font-size: 0.9375rem; }
 .clist li { margin: 0.15rem 0; }
 .clist code { margin-left: 0.4rem; color: var(--muted); font-size: 0.8125rem; }
-
-/* Seven links and the search field share one line before the menu button takes over. */
-@media (min-width: 60.01rem) and (max-width: 72rem) {
-  .topin { gap: 0.5rem 0.9rem; }
-  .top nav a { padding-inline: 0.5rem; }
-  .jump { flex-basis: 8rem; }
-  .jump input { padding-right: 0.6rem; }
-  .jump kbd { display: none; }
-}
 
 @media (max-width: 60rem) {
   .topin { gap: 0.6rem; }
