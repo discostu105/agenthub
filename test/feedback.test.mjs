@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { cleanUrl, missingWords } from '../mcp/feedback.mjs';
+import { cleanUrl, missingWords, senderOf } from '../mcp/feedback.mjs';
 import { takeSuggestions, sumReports } from '../scripts/feedback.mjs';
 
 test('only public addresses are kept, without anything personal in the query', () => {
@@ -26,4 +26,11 @@ test('reports are summed per entry and checked', () => {
   const day = '2026-12-20';
   assert.deepEqual(sumReports([{ entry: 'a', problem: 'outdated', day, count: 2 }, { entry: 'a', problem: 'outdated', day: '2026-12-21', count: 1 }, { entry: 'zz', problem: 'outdated', day, count: 1 }, { entry: 'a', problem: '<b>', day, count: 1 }], new Set(['a'])), { a: { last: '2026-12-21', problems: { outdated: 3 } } });
   assert.deepEqual(sumReports(null, new Set()), {});
+});
+
+test('an IPv6 network counts as one sender', () => {
+  assert.equal(senderOf('2001:db8:1:2:3:4:5:6'), senderOf('2001:db8:1:2:ffff::1'));
+  assert.equal(senderOf('2001:db8::1'), '2001:db8');
+  assert.equal(senderOf('203.0.113.7'), '203.0.113.7');
+  assert.equal(senderOf(null), 'unknown');
 });

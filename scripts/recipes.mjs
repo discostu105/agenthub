@@ -3,7 +3,7 @@
 import { existsSync, readFileSync, readdirSync } from 'node:fs';
 import { join } from 'node:path';
 import YAML from 'yaml';
-import { CATALOG, readJson, writeJson, fetchWithTimeout, mapLimit, isPublicHttpsUrl } from './lib.mjs';
+import { CATALOG, readJson, writeJson, mapLimit, USER_AGENT, isPublicHttpsUrl } from './lib.mjs';
 
 const DIR = join(CATALOG, 'recipes');
 const STATUS_FILE = join(CATALOG, 'recipe-status.json');
@@ -78,13 +78,28 @@ export function judge(call, { status, type, body }) {
   return missing.length ? `Feld fehlt: ${missing.join(', ')}` : null;
 }
 
+// The whole body, or null as soon as it is larger than allowed. Counts the bytes, since content-length may be missing or wrong.
+export async function readText(res, max = MAX_BYTES) {
+  const chunks = [];
+  let size = 0;
+  for await (const chunk of res.body ?? []) {
+    size += chunk.length;
+    if (size > max) return null;
+    chunks.push(chunk);
+  }
+  return Buffer.concat(chunks).toString('utf8');
+}
+
 async function tryCall(call) {
   const { method, url, body } = exampleCall(call);
   try {
-    const res = await fetchWithTimeout(url, { method, body, headers: { accept: 'application/json, */*;q=0.8', ...(body ? { 'content-type': 'application/json' } : {}) } }, 30000);
-    const size = Number(res.headers.get('content-length') ?? 0);
-    if (size > MAX_BYTES) { await res.body?.cancel(); return 'Antwort ist zu groß'; }
-    const text = await res.text();
+    // The time limit covers the body as well.
+    const res = await fetch(url, {
+      signal: AbortSignal.timeout(30000),  method, body, headers: { 'user-agent': USER_AGENT, accept: 'application/json, */*;q=0.8', ...(body ? { 'content-type': 'application/json' } : {}) },
+    });
+    if (!isPublicHttpsUrl(res.url)) { await res.body?.cancel(); return 'Weiterleitung auf eine nicht öffentliche Adresse'; }
+    const text = await readText(res);
+    if (text === null) return 'Antwort ist zu groß';
     return judge(call, { status: res.status, type: res.headers.get('content-type') ?? '', body: text });
   } catch (err) {
     return err.name === 'AbortError' || err.name === 'TimeoutError' ? 'Zeitüberschreitung' : 'nicht erreichbar';

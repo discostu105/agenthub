@@ -130,8 +130,9 @@ Der Zwischenspeicher lebt nur im Speicher einer Worker-Instanz. Live-Abfragen si
 
 - Vorschläge kommen in dieselbe Warteschlange wie Einreichungen, höchstens 30 gleichzeitig. Die Prüfregeln entscheiden.
 - Meldungen landen in `catalog/reports.json`. Für gemeldete Einträge wird die Beispielantwort neu geholt.
-- Von Suchen ohne Treffer werden nur einzelne Wörter gezählt.
-- Alles im Speicher ist öffentlich und wird nach 30 Tagen gelöscht. Es gibt keinen Freitext, keine Absenderadresse und keine Uhrzeit. Das muss so bleiben, sonst braucht `/api/v1/feedback` einen Schutz.
+- Von Suchen ohne Treffer werden nur einzelne Wörter gezählt. Sie können Namen sein und werden deshalb nie veröffentlicht. Zu sehen sind sie nur im Cloudflare-Konto (Tabelle `words` im Durable Object `Feedback`).
+- Je Absender und Tag gibt es Obergrenzen. Gezählt wird nur im Arbeitsspeicher.
+- Meldungen und Vorschläge sind öffentlich, alles wird nach 30 Tagen gelöscht. Es gibt keinen Freitext, keine Absenderadresse und keine Uhrzeit. Das muss so bleiben, sonst braucht `/api/v1/feedback` einen Schutz.
 
 ## Lokal
 

@@ -52,5 +52,4 @@ if (import.meta.url === `file://${process.argv[1]}`) {
   writeJson(join(CATALOG, 'reports.json'), reports);
   console.log(`${next.length - queue.length} Vorschläge übernommen, ${Object.keys(reports).length} Einträge gemeldet.`);
   for (const [id, r] of Object.entries(reports)) console.log(`  ${id}: ${Object.entries(r.problems).map(([k, n]) => `${k} ${n}`).join(', ')}`);
-  for (const { word, count } of (Array.isArray(data.missing_words) ? data.missing_words : []).slice(0, 20)) console.log(`  gesucht, nicht gefunden: ${String(word).replace(/[^\p{L}-]/gu, '')} (${Number(count)})`);
 }

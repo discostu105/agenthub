@@ -1,7 +1,7 @@
 // Minimal stateless MCP server (Streamable HTTP, JSON responses) for Cloudflare Workers.
 import { LIVE_TOOLS, LIVE_FOR, isLiveTool, callLive } from './live.mjs';
 import { brief, createSearch } from './search.mjs';
-import { FEEDBACK_TOOLS, isFeedbackTool, callFeedback, feedbackStore, missingWords } from './feedback.mjs';
+import { FEEDBACK_TOOLS, isFeedbackTool, callFeedback, feedbackStore, senderOf, missingWords } from './feedback.mjs';
 
 // The store class has to be exported by the entry module (wrangler.toml, durable_objects).
 export { Feedback } from './feedback.mjs';
@@ -99,7 +99,7 @@ function logged(found, args, feedback) {
   const words = missingWords(args.query);
   if (!feedback || !words.length) return found;
   feedback.note(words);
-  return { ...found, hint: `${found.hint} The words of this search were counted, without any data about you, to find out what is missing.` };
+  return { ...found, hint: `${found.hint} The single words of this search were counted, unpublished and without any data about you, to find out what is missing.` };
 }
 
 async function callTool(name, args, { entries: getEntries, resources, index, live = {}, feedback }) {
@@ -182,7 +182,7 @@ const limiter = (request, limit) => (limit
 
 // Feedback has its own, tighter limit. Words are written after the answer is sent, and never hold it up.
 function feedbackFor(request, env, ctx) {
-  const store = feedbackStore(env ?? {});
+  const store = feedbackStore(env ?? {}, senderOf(request.headers.get('cf-connecting-ip')));
   if (!store) return undefined;
   const allow = limiter(request, env.FEEDBACK_LIMIT);
   const note = async (words) => {
@@ -202,7 +202,7 @@ export default {
       const args = { query: searchParams.get('q') ?? '', type: searchParams.get('type') ?? undefined, auth: searchParams.get('auth') ?? undefined, limit: searchParams.get('limit') ?? undefined };
       return json({ query: args.query, ...logged(searchCatalog(await loadIndex(env), await loadResources(env), args), args, feedbackFor(request, env, ctx)) });
     }
-    // Everything agents have sent, read by the daily pipeline. Public, because nothing in it is private.
+    // Reports and suggestions, read by the daily pipeline. Public, because nothing in them is private.
     if (pathname === '/api/v1/feedback') {
       if (request.method !== 'GET') return json({ error: 'Use GET. To send feedback use the MCP tools report_problem and suggest_entry.' }, 405);
       const store = feedbackStore(env ?? {});

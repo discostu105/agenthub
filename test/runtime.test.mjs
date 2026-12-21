@@ -93,10 +93,22 @@ test('Workers runtime: feedback is stored without data about the sender', async 
   const stored = await res.json();
   assert.deepEqual(stored.reports.map(({ entry, problem, count }) => [entry, problem, count]), [['a', 'unreachable', 2]]);
   assert.deepEqual(stored.suggestions.map((s) => s.url), ['https://new.at/api']);
-  // Searched only once, so it stays hidden.
-  assert.deepEqual(stored.missing_words, []);
-  assert.doesNotMatch(JSON.stringify(stored), /203\.0\.113/);
+  // Words of a search can be names and are never published, the sender is not stored.
+  assert.doesNotMatch(JSON.stringify(stored), /203\.0\.113|angelkarten|muster/i);
   await call('suggest_entry', { url: 'https://b.at/' });
   assert.match(await call('suggest_entry', { url: 'https://c.at/' }), /Too many messages/);
   assert.equal((await mf.dispatchFetch('https://x/api/v1/feedback', { method: 'POST' })).status, 405);
+});
+
+test('Workers runtime: one sender cannot use up the day for everyone', async (t) => {
+  const mf = new Miniflare(convertV4MiniflareOptions({ modulesRoot: '.', modules: MODULES, compatibilityDate: '2026-01-01', durableObjects: { FEEDBACK: { className: 'Feedback', useSQLite: true } } }));
+  t.after(() => mf.dispose());
+  const store = await mf.getDurableObjectNamespace('FEEDBACK');
+  const stub = store.get(store.idFromName('main'));
+  const post = async (path, body) => (await stub.fetch(`https://feedback${path}`, { method: 'POST', body: JSON.stringify(body) })).json();
+  const from = async (sender, n) => { const out = []; for (let i = 0; i < n; i++) out.push((await post('/suggest', { sender, url: `https://${sender}${i}.at/` })).stored); return out; };
+  assert.deepEqual(await from('a', 7), [true, true, true, true, true, false, false]);
+  assert.deepEqual(await from('b', 1), [true]);
+  for (let i = 0; i < 25; i++) await post('/report', { sender: 'a', entry: 'x', problem: 'outdated' });
+  assert.equal((await (await stub.fetch('https://feedback/')).json()).reports[0].count, 20);
 });
