@@ -580,8 +580,10 @@
       ctx.beginPath(); ctx.arc(n.px, n.py, n.gr - line / 2, 0, 6.2832); ctx.stroke();
     });
     // Rings for the selection and for search hits.
+    // Dimming everything else already shows the hits. Rings come on top only while they are few enough to read.
+    var hitCount = S.words.length ? nodes.reduce(function (sum, n) { return sum + (n.hit ? 1 : 0); }, 0) : 0;
     nodes.forEach(function (n) {
-      if (!(S.sel === n || (S.words.length && n.hit)) || !seen(n, n.gr + 8)) return;
+      if (!(S.sel === n || (hitCount && hitCount <= 12 && n.hit)) || !seen(n, n.gr + 8)) return;
       ctx.globalAlpha = 1; ctx.strokeStyle = '#ffffff'; ctx.lineWidth = 2 / k;
       ctx.beginPath(); ctx.arc(n.px, n.py, n.gr + 3.5 / k, 0, 6.2832); ctx.stroke();
     });
