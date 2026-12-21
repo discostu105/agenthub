@@ -271,7 +271,10 @@
     return node;
   }
 
-  function names(ids) { return ids.map(function (id) { return byId[id] ? byId[id].name : id; }).join(', '); }
+  function names(ids) {
+    var list = ids.map(function (id) { return byId[id] ? byId[id].name : id; });
+    return list.length > 8 ? list.slice(0, 8).join(', ') + ' und ' + (list.length - 8) + ' weitere' : list.join(', ');
+  }
 
   function showPanel() {
     panel.textContent = '';
@@ -289,7 +292,7 @@
     var facts = [];
     if (n.rows.length) facts.push(n.rows.length + ' Inhalte' + (words.length ? ', davon ' + n.rowHits + ' Treffer' : ''));
     if (n.builds.length) facts.push('Baut auf: ' + names(n.builds));
-    if (n.used.length) facts.push('Wird genutzt von: ' + names(n.used));
+    if (n.used.length) facts.push('Wird genutzt von ' + n.used.length + (n.used.length === 1 ? ' Eintrag: ' : ' Einträgen: ') + names(n.used));
     facts.forEach(function (f) { panel.appendChild(el('p', f, 'afact')); });
     var link = el('a', 'Eintrag öffnen', 'aopen');
     var query = selectedRow ? selectedRow.label : q.value.trim();
