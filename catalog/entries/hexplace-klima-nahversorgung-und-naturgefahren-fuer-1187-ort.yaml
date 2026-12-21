@@ -1,0 +1,22 @@
+id: hexplace-klima-nahversorgung-und-naturgefahren-fuer-1187-ort
+name: "hexplace: Klima, Nahversorgung und Naturgefahren für 1187 Orte in Österreich"
+type: project
+summary: "hexplace hat eine Datenseite für jeden der 1187 Orte Österreichs mit mindestens 1000 Einwohnern: Klima nach Monaten (ERA5-Land, geprüft an den amtlichen Stationsnormalwerten 1991-2020), Geschäfte, Apotheken und Ärzte in Gehweite, die nächsten Bahnhöfe, Spitäler und Flughäfen, Naturgefahren wie Erdbeben und Waldbrände…"
+provider:
+  name: hexplace.org
+  level: community
+commercial: false
+urls:
+  home: https://hexplace.org/developers/
+  docs: https://www.data.gv.at/applications/9e5c3692-b9af-4b38-ae70-49913ea3aa35
+access:
+  auth: unknown
+region: AT
+tags:
+  - gesellschaft
+builds_on:
+  - statistik-austria-ogd
+provenance:
+  source: datagvat
+  generated: human
+  added: 2026-12-21

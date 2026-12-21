@@ -1,0 +1,28 @@
+id: rtr-netztest
+name: RTR Netztest
+type: project
+summary: Der RTR-Netztest bietet Nutzerinnen und Nutzern die Möglichkeit, ihre Internetverbindung ausführlich und zuverlässig zu überprüfen und Informationen rund um dieses Thema zu beziehen. Ziel ist es, umfassend zu informieren.
+provider:
+  name: apps.apple.com
+  level: community
+commercial: false
+urls:
+  home: https://apps.apple.com/at/app/rtr-netztest/id724321403
+  docs: https://www.data.gv.at/applications/6bda7663-12a4-48d1-adba-c94b2f2187b4
+access:
+  auth: unknown
+region: AT
+tags:
+  - verwaltung
+  - stadt
+  - mobilität
+  - web-app
+  - visualisierung
+  - mobile-app
+builds_on:
+  - basemap-at
+  - statistik-austria-ogd
+provenance:
+  source: datagvat
+  generated: human
+  added: 2026-12-21

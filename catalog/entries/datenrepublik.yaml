@@ -1,0 +1,22 @@
+id: datenrepublik
+name: Datenrepublik
+type: project
+summary: Ein Spiel auf Basis offener Daten von data.gv.at. Finde deine Gemeinde, vergleiche die neun Bundesländer, bilde eine Koalition im Nationalrat, steuere einen Gesetzesentwurf durchs Parlament und teile 100 Euro so auf wie der Staat. Jeder Schritt verknüpft reale Zahlen mit deinem eigenen Leben.
+provider:
+  name: phantazometha.com
+  level: community
+commercial: false
+urls:
+  home: https://www.phantazometha.com/apps/datenrepublik/datenrepublik.html
+  docs: https://www.data.gv.at/applications/11a043e6-ea7e-49de-be0f-800cef217511
+access:
+  auth: unknown
+region: AT
+tags:
+  - gesellschaft
+builds_on:
+  - statistik-austria-ogd
+provenance:
+  source: datagvat
+  generated: human
+  added: 2026-12-21

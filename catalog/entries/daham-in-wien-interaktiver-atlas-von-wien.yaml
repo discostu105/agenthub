@@ -1,0 +1,27 @@
+id: daham-in-wien-interaktiver-atlas-von-wien
+name: Daham in Wien, interaktiver Atlas von Wien
+type: project
+summary: Wie und wo wollen wir wohnen in Wien? Diese Frage stellen sich viele, sei es sie sind zugezogen aus fernen Erdteilen(=Bundesländer!), die Familie natürliches Wachstum erfährt oder man hat die Hoffnung auf den Lottogewinn noch nicht begraben und sucht schon jetzt die Gegend für eine standesgemäße Bleibe.
+provider:
+  name: facebook.com
+  level: community
+commercial: false
+urls:
+  home: https://www.facebook.com/Daham.in.Wien/
+  docs: https://www.data.gv.at/applications/6f422a00-9e0e-413e-ada3-df9b6d313f0b
+access:
+  auth: unknown
+region: Wien
+tags:
+  - verwaltung
+  - mobilität
+  - stadt
+  - gesellschaft
+  - datenaufbereitungstools
+  - visualisierung
+builds_on:
+  - wien-ogd
+provenance:
+  source: datagvat
+  generated: human
+  added: 2026-12-21

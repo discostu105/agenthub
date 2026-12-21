@@ -1,0 +1,23 @@
+id: corona-information-bezirk-schwaz
+name: Corona Information Bezirk Schwaz
+type: project
+summary: Den Besuchern auf [ und damit verwandte Seiten wird als Information die aktuelle Ampelfarbe des Bezirks Schwaz bereitgestellt.
+provider:
+  name: sportnenner.at
+  level: community
+commercial: false
+urls:
+  home: https://sportnenner.at/
+  docs: https://www.data.gv.at/applications/7ce52e7f-b9b4-4ad3-b4fc-4834edbd2d7c
+access:
+  auth: unknown
+region: AT
+tags:
+  - gesundheit
+  - visualisierung
+builds_on:
+  - data-gv-at
+provenance:
+  source: datagvat
+  generated: human
+  added: 2026-12-21

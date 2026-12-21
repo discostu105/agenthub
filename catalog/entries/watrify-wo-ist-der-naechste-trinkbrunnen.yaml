@@ -1,0 +1,24 @@
+id: watrify-wo-ist-der-naechste-trinkbrunnen
+name: Watrify - Wo ist der nächste Trinkbrunnen?
+type: project
+summary: Watrify ist ein nicht-kommerzielles Open-Data-Projekt, das im Juli 2025 in Karlsruhe entstanden ist. Ziel ist es, den Zugang zu kostenlosem Trinkwasser sichtbar zu machen – nachhaltig, kostenlos und ohne Tracking - in ganz Europa.
+provider:
+  name: watrify.de
+  level: community
+commercial: false
+urls:
+  home: https://www.watrify.de/trinkbrunnen-wien/
+  docs: https://www.data.gv.at/applications/c3e88249-0860-406a-9b17-17a5c23a5569
+access:
+  auth: unknown
+region: Linz
+tags:
+  - anwendung
+builds_on:
+  - linz-open-data
+  - innsbruck-open-data
+  - wien-ogd
+provenance:
+  source: datagvat
+  generated: human
+  added: 2026-12-21

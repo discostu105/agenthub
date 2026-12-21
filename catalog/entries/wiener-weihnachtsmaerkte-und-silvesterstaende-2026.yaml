@@ -1,0 +1,22 @@
+id: wiener-weihnachtsmaerkte-und-silvesterstaende-2026
+name: Wiener Weihnachtsmärkte und Silvesterstände 2026
+type: project
+summary: Deutschsprachige Web-Anwendung zur Nachnutzung des offenen Datensatzes „Weihnachtsmärkte und Silvesterstände Standorte Wien“ (Stadt Wien, CC BY 4.0; Abruf 5. Dezember 2026). Alle 16 Zeilen sind ohne Konto nach Datum, Bezirk, Namen oder Adresse und Silvester-Kennzeichen durchsuchbar.
+provider:
+  name: spreadsheettoapp.ai
+  level: community
+commercial: false
+urls:
+  home: https://spreadsheettoapp.ai/case-studies/vienna-christmas-markets
+  docs: https://www.data.gv.at/applications/0e821e99-f546-4791-a232-23a2edd63f7f
+access:
+  auth: unknown
+region: Wien
+tags:
+  - bildung
+builds_on:
+  - wien-ogd
+provenance:
+  source: datagvat
+  generated: human
+  added: 2026-12-21

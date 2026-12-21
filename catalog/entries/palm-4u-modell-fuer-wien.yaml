@@ -1,0 +1,23 @@
+id: palm-4u-modell-fuer-wien
+name: PALM-4U-Modell für Wien
+type: project
+summary: Anwendung des Stadtklimamodells PALM-4U zur Untersuchung der Hitzebelastung in der Stadt Wien.
+provider:
+  name: zamg.ac.at
+  level: community
+commercial: false
+urls:
+  home: https://www.zamg.ac.at/cms/de/klima/news/neues-computermodell-zur-untersuchung-von-hitze-in-staedten
+  docs: https://www.data.gv.at/applications/2bea09cd-f258-41b0-acdc-183f6a3c474b
+access:
+  auth: unknown
+region: Wien
+tags:
+  - stadt
+  - umwelt
+builds_on:
+  - wien-ogd
+provenance:
+  source: datagvat
+  generated: human
+  added: 2026-12-21

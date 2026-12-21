@@ -1,0 +1,24 @@
+id: karte-mit-gemeindebauwohnungen-pro-zaehlbezirk
+name: Karte mit Gemeindebauwohnungen pro Zählbezirk
+type: project
+summary: Wiener Zählbezirke, gefärbt nach Anzahl der Gemeindebauwohnungen. Die 100 größten Höfe sind rot eingetragen. Verarbeitet und geplottet werden die Daten mit Python, vor allem mit den libraries [geopandas]( und [cartopy](
+provider:
+  name: twitter.com
+  level: community
+commercial: false
+urls:
+  home: https://twitter.com/luigi_peperoni/status/1325765725227790338/photo/1
+  docs: https://www.data.gv.at/applications/584ec4b8-8bd6-4b9d-92f2-fffb0aff01eb
+access:
+  auth: unknown
+region: Wien
+tags:
+  - gesellschaft
+  - verwaltung
+  - visualisierung
+builds_on:
+  - wien-ogd
+provenance:
+  source: datagvat
+  generated: human
+  added: 2026-12-21

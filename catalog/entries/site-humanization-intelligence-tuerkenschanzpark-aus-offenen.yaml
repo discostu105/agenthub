@@ -1,0 +1,26 @@
+id: site-humanization-intelligence-tuerkenschanzpark-aus-offenen
+name: Site Humanization Intelligence – Türkenschanzpark aus offenen Daten
+type: project
+summary: Was sagen die offenen Daten eines bestehenden Parks über den Komfort seiner Besucher:innen? Diese Web-App wertet den Türkenschanzpark (1180 Wien) ausschließlich aus offenen Daten aus und zeigt die Ergebnisse auf einer Karte und in zwei 3D-Ansichten.
+provider:
+  name: lab.geovya.com
+  level: community
+commercial: false
+urls:
+  home: https://lab.geovya.com/humanization/?lang=en
+  docs: https://www.data.gv.at/applications/e798ae41-c57a-440c-b392-24ab941393c3
+access:
+  auth: unknown
+region: Wien
+tags:
+  - wirtschaft
+  - stadt
+  - umwelt
+  - bildung
+  - landwirtschaft
+builds_on:
+  - wien-ogd
+provenance:
+  source: datagvat
+  generated: human
+  added: 2026-12-21

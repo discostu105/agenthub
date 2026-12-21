@@ -1,0 +1,22 @@
+id: topolines-generator-fuer-hoehenlinienkarten
+name: TopoLines – Generator für Höhenlinienkarten
+type: project
+summary: "TopoLines ist ein Web-Werkzeug, das aus echten Höhendaten Höhenlinienkarten für jedes Gebiet erzeugt: Gebiet auf der Karte wählen, Äquidistanz und Zählkurven einstellen, als PNG, SVG mit Ebenen, DXF (AutoCAD) oder GeoJSON exportieren."
+provider:
+  name: topolines.app
+  level: community
+commercial: false
+urls:
+  home: https://www.topolines.app/
+  docs: https://www.data.gv.at/applications/850884ee-f943-40fa-a0fe-453ed3766d03
+access:
+  auth: unknown
+region: AT
+tags:
+  - stadt
+builds_on:
+  - bev-stichtagsdaten
+provenance:
+  source: datagvat
+  generated: human
+  added: 2026-12-21

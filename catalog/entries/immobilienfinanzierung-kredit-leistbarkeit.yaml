@@ -1,0 +1,22 @@
+id: immobilienfinanzierung-kredit-leistbarkeit
+name: Immobilienfinanzierung & Kredit-Leistbarkeit
+type: project
+summary: Der Marktüberblick auf kredit123.at bietet eine kompakte Übersicht zum aktuellen Markt bezüglich Immobilienkredit in Österreich, einschließlich Zinsen, Anforderungen und Trends in der Finanzierung aus 3 Datasets.
+provider:
+  name: kredit123.at
+  level: community
+commercial: false
+urls:
+  home: https://kredit123.at/marktueberblick
+  docs: https://www.data.gv.at/applications/734c3acb-f8b4-4d0c-b041-b5e6ff9a91e4
+access:
+  auth: unknown
+region: AT
+tags:
+  - anwendung
+builds_on:
+  - statistik-austria-ogd
+provenance:
+  source: datagvat
+  generated: human
+  added: 2026-12-21

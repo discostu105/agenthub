@@ -1,0 +1,24 @@
+id: steine-der-erinnerung-uebersichtskarte-und-datenbank
+name: Steine der Erinnerung - Übersichtskarte und Datenbank
+type: project
+summary: Der Verein „Steine der Erinnerung“ hat es sich zum Ziel gesetzt, der jüdischen Opfer des Holocausts zu gedenken und die Erinnerung an das jüdische Leben und die jüdische Kultur in Wien vor der Machtergreifung durch die Nationalsozialisten wach zu halten.
+provider:
+  name: steinedererinnerung.net
+  level: community
+commercial: false
+urls:
+  home: https://steinedererinnerung.net/karte/
+  docs: https://www.data.gv.at/applications/a711af5f-9b21-44f1-bfbc-5332358c49dd
+access:
+  auth: unknown
+region: AT
+tags:
+  - stadt
+  - datenaufbereitungstools
+  - visualisierung
+builds_on:
+  - basemap-at
+provenance:
+  source: datagvat
+  generated: human
+  added: 2026-12-21

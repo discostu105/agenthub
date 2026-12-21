@@ -1,0 +1,22 @@
+id: vorausschau-at
+name: vorausschau.at
+type: project
+summary: "vorausschau.at ist ein kostenloser wöchentlicher E-Mail-Dienst für Wien: Er zeigt, was in der eigenen Straße ansteht, etwa Baustellen, Öffi-Änderungen und Parken, auf Basis offener Daten der Stadt Wien. Ein Produkt der Neuklick GmbH."
+provider:
+  name: vorausschau.at
+  level: community
+commercial: false
+urls:
+  home: https://vorausschau.at/
+  docs: https://www.data.gv.at/applications/0ac3ddc6-bd0c-49f4-a8de-404e14af3112
+access:
+  auth: unknown
+region: Wien
+tags:
+  - mobilität
+builds_on:
+  - wien-ogd
+provenance:
+  source: datagvat
+  generated: human
+  added: 2026-12-21

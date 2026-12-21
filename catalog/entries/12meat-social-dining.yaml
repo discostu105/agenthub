@@ -1,0 +1,22 @@
+id: 12meat-social-dining
+name: 12meat Social Dining
+type: project
+summary: 12meat ist ein neues Social Dining Erlebnis in Österreich. Statt Matching-Algorithmen und Swipen bringen wir 12 Unbekannte an einen Tisch in lokalen Restaurants.
+provider:
+  name: 12meat.de
+  level: community
+commercial: false
+urls:
+  home: https://12meat.de
+  docs: https://www.data.gv.at/applications/b3dafb01-bb51-46c3-9714-5ad41dc7ee3f
+access:
+  auth: unknown
+region: AT
+tags:
+  - anwendung
+builds_on:
+  - basemap-at
+provenance:
+  source: datagvat
+  generated: human
+  added: 2026-12-21

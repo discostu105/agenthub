@@ -1,0 +1,24 @@
+id: mountain-peaks-comparison
+name: Mountain peaks comparison
+type: project
+summary: Compare OpenStreetMap dataset with OGD Salzburg in order to find peaks present in OGD but missing in OSM.
+provider:
+  name: todvora.github.io
+  level: community
+commercial: false
+urls:
+  home: https://todvora.github.io/gipfel/
+  docs: https://www.data.gv.at/applications/481dbd11-33a6-4dcd-950b-ccde56e9f079
+access:
+  auth: unknown
+region: Salzburg
+tags:
+  - web-app
+  - datenaufbereitungstools
+  - visualisierung
+builds_on:
+  - land-salzburg-open-data
+provenance:
+  source: datagvat
+  generated: human
+  added: 2026-12-21

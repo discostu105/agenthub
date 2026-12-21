@@ -1,0 +1,24 @@
+id: austria-map-card-oesterreichkarte-fuer-home-assistant
+name: Austria Map Card – Österreichkarte für Home Assistant
+type: project
+summary: "Kostenlose Open-Source-Karte von Österreich für das Home-Assistant-Dashboard, gezeichnet aus offiziellen offenen Daten. - Elf Ebenen: Gelände, Gletscher, Seen, Flüsse, Bundesländer, Bezirke, Gemeinden, Orte, Gipfel, Autobahnen und Hauptstraßen - Zoom von ganz Österreich bis zur einzelnen Gemeinde - Auswahl eines…"
+provider:
+  name: github.com
+  level: community
+commercial: false
+urls:
+  home: https://github.com/rolandzeiner/austria-map-card
+  docs: https://www.data.gv.at/applications/6be7726b-4ff6-43be-b1e5-4fa3363ed3c6
+access:
+  auth: unknown
+region: AT
+tags:
+  - stadt
+  - umwelt
+  - verwaltung
+builds_on:
+  - bev-stichtagsdaten
+provenance:
+  source: datagvat
+  generated: human
+  added: 2026-12-21

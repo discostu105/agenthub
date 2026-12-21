@@ -1,0 +1,22 @@
+id: sari-dashboard
+name: SARI Dashboard
+type: project
+summary: Dieses Dashboard zeigt die stationären Aufnahmen in österreichischen Krankenanstalten mit Diagnosen von Schweren Akuten Respiratorischen Infektionen (SARI).
+provider:
+  name: sari-dashboard.at
+  level: community
+commercial: false
+urls:
+  home: https://www.sari-dashboard.at/
+  docs: https://www.data.gv.at/applications/3dde0eed-7e35-4c56-b5e1-32b307ece5b9
+access:
+  auth: unknown
+region: AT
+tags:
+  - anwendung
+builds_on:
+  - data-gv-at
+provenance:
+  source: datagvat
+  generated: human
+  added: 2026-12-21

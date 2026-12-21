@@ -1,0 +1,23 @@
+id: coceso-coordination-center-software
+name: CoCeSo - Coordination Center Software
+type: project
+summary: CoCeSo ist ein webbasiertes Einsatzleitsystem für Ambulanzen bei Großveranstaltungen. Das Projekt wurde im Wiener Roten Kreuz entwickelt, um plattformunabhängig Einsätze abwickeln zu können.
+provider:
+  name: github.com
+  level: community
+commercial: false
+urls:
+  home: https://github.com/wrk-fmd/CoCeSo
+  docs: https://www.data.gv.at/applications/7d8a981a-5a8d-4a72-a57c-a3a708d1138b
+access:
+  auth: unknown
+region: AT
+tags:
+  - stadt
+  - web-app
+builds_on:
+  - basemap-at
+provenance:
+  source: datagvat
+  generated: human
+  added: 2026-12-21

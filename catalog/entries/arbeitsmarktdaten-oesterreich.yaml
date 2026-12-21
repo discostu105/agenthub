@@ -1,0 +1,25 @@
+id: arbeitsmarktdaten-oesterreich
+name: Arbeitsmarktdaten Österreich
+type: project
+summary: Eine Sammlung interaktiver Visualisierungen zu Arbeitsmarktdaten in Österreich, die vom Arbeitsmarktservice veröffentlicht wurden/werden.
+provider:
+  name: drawingdata.net
+  level: community
+commercial: false
+urls:
+  home: https://drawingdata.net/ams
+  docs: https://www.data.gv.at/applications/62380dd0-1d2b-4bf4-9bf7-47ba0125d84f
+access:
+  auth: unknown
+region: AT
+tags:
+  - wirtschaft
+  - gesellschaft
+  - stadt
+  - visualisierung
+builds_on:
+  - statistik-austria-ogd
+provenance:
+  source: datagvat
+  generated: human
+  added: 2026-12-21

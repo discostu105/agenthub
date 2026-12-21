@@ -1,0 +1,22 @@
+id: datte-detection-of-attic-extensions
+name: DAttE – Detection of attic extensions
+type: project
+summary: Wien zählt zu jenen europäischen Städten die derzeit durch ein starkes Wachstum geprägt sind und somit unter dem Druck einer hohen Nachfrage nach Wohnraum stehen. Dachbodenausbauten bildet dabei eine Möglichkeit, diese Nachfrage zu befriedigen.
+provider:
+  name: dap.tuwien.ac.at
+  level: community
+commercial: false
+urls:
+  home: https://www.dap.tuwien.ac.at/files/DAttE/index.html
+  docs: https://www.data.gv.at/applications/f0762815-9ab0-495d-8dee-98164af54cbc
+access:
+  auth: unknown
+region: Wien
+tags:
+  - stadt
+builds_on:
+  - wien-ogd
+provenance:
+  source: datagvat
+  generated: human
+  added: 2026-12-21

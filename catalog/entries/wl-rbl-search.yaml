@@ -1,0 +1,22 @@
+id: wl-rbl-search
+name: WL RBL Search
+type: project
+summary: Suche nach RBL-ID (Rechnergesteuertes Betriebsleitsystem) über Linie und Station und Richtung/Steig.
+provider:
+  name: till.mabe.at
+  level: community
+commercial: false
+urls:
+  home: https://till.mabe.at/rbl/
+  docs: https://www.data.gv.at/applications/4500eee6-bb4b-47b4-a622-cca2f3803e88
+access:
+  auth: unknown
+region: Wien
+tags:
+  - anwendung
+builds_on:
+  - wien-ogd
+provenance:
+  source: datagvat
+  generated: human
+  added: 2026-12-21

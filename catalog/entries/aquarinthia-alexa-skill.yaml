@@ -1,0 +1,25 @@
+id: aquarinthia-alexa-skill
+name: Aquarinthia -Alexa Skill
+type: project
+summary: Kärnten ist voller Seen und der AQUArinthia Amazon Alexa Skill ermöglicht es dir mittels deinem Amazon oder Echo oder Echo Dot Informationen zu diesen Seen zu erhalten.
+provider:
+  name: github.com
+  level: community
+commercial: false
+urls:
+  home: https://github.com/salendron/aquarinthia-alexa-skill
+  docs: https://www.data.gv.at/applications/665de072-9b9e-428d-aa71-00107b6296fd
+access:
+  auth: unknown
+region: Kärnten
+tags:
+  - stadt
+  - bildung
+  - umwelt
+  - datenaufbereitungstools
+builds_on:
+  - land-kaernten-open-data
+provenance:
+  source: datagvat
+  generated: human
+  added: 2026-12-21

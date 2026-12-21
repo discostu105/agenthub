@@ -1,0 +1,24 @@
+id: coronavirus-covid-19-faelle-in-oesterreich
+name: Coronavirus COVID-19 Fälle in Österreich
+type: project
+summary: Das Corona-Virus bewegt die Welt. Auch die Medienlandschaft wird von diesem Thema dominiert. Nahezu minütlich werden aktuelle Informationen zu Corona-Lage in Livetickern ausgegeben. Aber was fehlt, sind aktuelle Datenvisualisierungen zu den Erkrankungsfällen.
+provider:
+  name: coronavirus.datenfakten.at
+  level: community
+commercial: false
+urls:
+  home: https://coronavirus.datenfakten.at/
+  docs: https://www.data.gv.at/applications/f8097a9b-2cca-441e-a13a-273209fbdadd
+access:
+  auth: unknown
+region: AT
+tags:
+  - gesundheit
+  - web-app
+  - visualisierung
+builds_on:
+  - data-gv-at
+provenance:
+  source: datagvat
+  generated: human
+  added: 2026-12-21

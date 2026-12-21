@@ -1,0 +1,23 @@
+id: fireyak-wasserentnahmestellen
+name: FireYak-Wasserentnahmestellen
+type: project
+summary: Eine Info-App für Feuerwehren. Zeigt Löschwasserentnahmestellen in der Umgebung an. Löschwasserförderungen können berechnet werden. Es werden dabei die Pumpenanzahl und die benötigte Anzahl an B-Schläuchen berechnet.
+provider:
+  name: play.google.com
+  level: community
+commercial: false
+urls:
+  home: https://play.google.com/store/apps/details?id=at.jst.fireyak
+  docs: https://www.data.gv.at/applications/c3c60e8f-ac01-41bf-8839-60adce88802f
+access:
+  auth: unknown
+region: AT
+tags:
+  - stadt
+  - mobile-app
+builds_on:
+  - basemap-at
+provenance:
+  source: datagvat
+  generated: human
+  added: 2026-12-21

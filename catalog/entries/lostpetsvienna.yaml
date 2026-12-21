@@ -1,0 +1,24 @@
+id: lostpetsvienna
+name: LostPetsVienna
+type: project
+summary: "Sämtliche Verlustmeldungen, die beim Fundservice für Haustiere der Stadt Wien eingehen, finden dank des APA-Projektteams der „Wiener Dateng’schichten“ Eingang ins Twitter-Universum: Aus den offen verfügbaren Daten werden automatische Tweets getextet, damit Hund und Katz‘ (und Maus, Schildkröte, Agarporniden usw.) zu…"
+provider:
+  name: twitter.com
+  level: community
+commercial: false
+urls:
+  home: https://twitter.com/LostPetsVienna
+  docs: https://www.data.gv.at/applications/1264176f-7c79-4352-85e0-e4b19c91aef4
+access:
+  auth: unknown
+region: Wien
+tags:
+  - verwaltung
+  - gesellschaft
+  - web-app
+builds_on:
+  - wien-ogd
+provenance:
+  source: datagvat
+  generated: human
+  added: 2026-12-21

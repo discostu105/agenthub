@@ -1,0 +1,24 @@
+id: corona-dashboard-002c85
+name: Corona Dashboard
+type: project
+summary: Dashboard zur Visualisierung der Coronazahlen in Österreich. Einschränkbarkeit der Sichten auf reine Infektionszahlen, Gesamtansicht (Gestorben, Genesen, Infiziert), Nur Genesen, Nur Gestorben, 7 Tage Trend, Zeit bis zur Verdoppelung und Neuinfektionen gegliedert nach Wochentag (nur Screens größer als 1820 px)
+provider:
+  name: kienil.github.io
+  level: community
+commercial: false
+urls:
+  home: https://kienil.github.io/corona/
+  docs: https://www.data.gv.at/applications/002c85ba-4f0c-4cee-b645-bbd5c31f995b
+access:
+  auth: unknown
+region: AT
+tags:
+  - gesellschaft
+  - visualisierung
+  - datenaufbereitungstools
+builds_on:
+  - statistik-austria-ogd
+provenance:
+  source: datagvat
+  generated: human
+  added: 2026-12-21

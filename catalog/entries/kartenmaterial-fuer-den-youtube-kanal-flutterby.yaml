@@ -1,0 +1,23 @@
+id: kartenmaterial-fuer-den-youtube-kanal-flutterby
+name: Kartenmaterial für den YouTube-Kanal flutterby
+type: project
+summary: Zur Planung und Visualisierung meiner Touren habe ich einen eigenen Kartenstil entwickelt, welcher alle mir bekannten öffentlichen Datensätze kombiniert und mit Informationen von OpenStreetMap kombiniert.
+provider:
+  name: youtube.com
+  level: community
+commercial: false
+urls:
+  home: https://www.youtube.com/@flutterby
+  docs: https://www.data.gv.at/applications/97679bfa-9f28-44c3-9347-8df341502e0e
+access:
+  auth: unknown
+region: AT
+tags:
+  - stadt
+  - visualisierung
+builds_on:
+  - data-gv-at
+provenance:
+  source: datagvat
+  generated: human
+  added: 2026-12-21

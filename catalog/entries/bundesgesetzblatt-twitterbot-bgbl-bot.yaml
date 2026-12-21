@@ -1,0 +1,23 @@
+id: bundesgesetzblatt-twitterbot-bgbl-bot
+name: Bundesgesetzblatt Twitterbot @BGBl_Bot
+type: project
+summary: Ein Twitterbot, der das Bundesgesetzblatt tweetet, sobald es erscheint. @[BGBl\_Bot](
+provider:
+  name: twitter.com
+  level: community
+commercial: false
+urls:
+  home: https://twitter.com/BGBl_bot
+  docs: https://www.data.gv.at/applications/cb105ed2-9000-4de7-8edc-4e3f73b6ed43
+access:
+  auth: unknown
+region: AT
+tags:
+  - verwaltung
+  - partizipation
+builds_on:
+  - data-gv-at
+provenance:
+  source: datagvat
+  generated: human
+  added: 2026-12-21

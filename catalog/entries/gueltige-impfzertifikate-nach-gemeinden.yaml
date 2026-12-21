@@ -1,0 +1,23 @@
+id: gueltige-impfzertifikate-nach-gemeinden
+name: Gültige Impfzertifikate nach Gemeinden
+type: project
+summary: Entwicklung der gültigen Impfzertifikate nach Gemeinden Österreichs im Wochenabstand Fortsetzung der bisherigen Visualisierung "[Anteil der vollimmunisierten Personen nach Gemeinden](
+provider:
+  name: gwschule.net
+  level: community
+commercial: false
+urls:
+  home: https://www.gwschule.net/aktuelles
+  docs: https://www.data.gv.at/applications/ae7413c5-1ce0-4d6d-87c9-50b317723c45
+access:
+  auth: unknown
+region: AT
+tags:
+  - gesundheit
+  - visualisierung
+builds_on:
+  - data-gv-at
+provenance:
+  source: datagvat
+  generated: human
+  added: 2026-12-21

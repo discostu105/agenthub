@@ -1,0 +1,22 @@
+id: woher-kommt-das-geld-des-landes-oberoesterreich
+name: Woher kommt das Geld des Landes Oberösterreich?
+type: project
+summary: Treemap die zeigt, woher die Einzahlungen in das oberösterreichische Landesbudget kommen. Die Datengrundlage bildet der Voranschlag des Landes Oberösterreich für das Finanzjahr 2026. 42,2% als Transfers von Bund, Gemeinden und Sozialversicherungsträgern. 31,1% kommen als Ertragsanteile vom Bund.
+provider:
+  name: bsky.app
+  level: community
+commercial: false
+urls:
+  home: https://bsky.app/profile/luziw.bsky.social/post/3migck7wnsc2b
+  docs: https://www.data.gv.at/applications/b3b8dc67-0e2a-4d3e-84cb-5c69c4ac1643
+access:
+  auth: unknown
+region: Oberösterreich
+tags:
+  - anwendung
+builds_on:
+  - land-ooe-open-data
+provenance:
+  source: datagvat
+  generated: human
+  added: 2026-12-21

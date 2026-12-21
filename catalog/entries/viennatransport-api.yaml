@@ -1,0 +1,22 @@
+id: viennatransport-api
+name: ViennaTransport API
+type: project
+summary: "**API für Abfahrtszeiten und Geodaten der Wiener Linien** **Einfach Abfahrtszeiten und Geodaten abfragen – unter vtapi.floscodes.net/monitor** **Beispiel:** [vtapi.floscodes.net/monitor/?line=14A&station=Keplerplatz&towards=Reumannplatz]( **Linie abfragen:** &line=14A **Station abfragen:** &station=Keplerplatz…"
+provider:
+  name: vtapi.floscodes.net
+  level: community
+commercial: false
+urls:
+  home: https://vtapi.floscodes.net
+  docs: https://www.data.gv.at/applications/3b30087e-8454-4706-b649-a924660d64ff
+access:
+  auth: unknown
+region: Wien
+tags:
+  - anwendung
+builds_on:
+  - wien-ogd
+provenance:
+  source: datagvat
+  generated: human
+  added: 2026-12-21

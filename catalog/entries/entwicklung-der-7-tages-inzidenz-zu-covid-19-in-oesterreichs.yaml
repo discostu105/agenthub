@@ -1,0 +1,24 @@
+id: entwicklung-der-7-tages-inzidenz-zu-covid-19-in-oesterreichs
+name: Entwicklung der 7-Tages-Inzidenz zu Covid-19 in Österreichs Bezirken
+type: project
+summary: Die Visualisierung zeigt die Entwicklung der 7-Tages-Inzidenz, also die Summe der durch Tests bestätigten Fälle mit Covid-19 pro sieben Tagen und 100.000 Personen, in Österreichs Bezirken. Alternativ können Siedlungseinheiten als Symbol für die Bezirke verwendet werden.
+provider:
+  name: drawingdata.net
+  level: community
+commercial: false
+urls:
+  home: https://www.drawingdata.net/cov_bezirke/
+  docs: https://www.data.gv.at/applications/bb1191f5-427f-483a-b060-c0c2eff08363
+access:
+  auth: unknown
+region: AT
+tags:
+  - gesundheit
+  - stadt
+  - visualisierung
+builds_on:
+  - statistik-austria-ogd
+provenance:
+  source: datagvat
+  generated: human
+  added: 2026-12-21

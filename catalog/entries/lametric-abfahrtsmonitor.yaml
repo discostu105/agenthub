@@ -1,0 +1,22 @@
+id: lametric-abfahrtsmonitor
+name: LaMetric Abfahrtsmonitor
+type: project
+summary: Zeigt die nächsten Abfahrten (inkl. Echtzeitabweichungen, wenn vorhanden) an einer Haltestelle der Wiener Linien auf einem LaMetric Device.
+provider:
+  name: apps.lametric.com
+  level: community
+commercial: false
+urls:
+  home: https://apps.lametric.com/apps/abfahrtsmonitor__departure_monitor/6816
+  docs: https://www.data.gv.at/applications/f7baf002-9cac-4345-9186-034aec5e66b6
+access:
+  auth: unknown
+region: Wien
+tags:
+  - anwendung
+builds_on:
+  - wien-ogd
+provenance:
+  source: datagvat
+  generated: human
+  added: 2026-12-21

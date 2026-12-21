@@ -1,0 +1,23 @@
+id: firmen-a-z
+name: Firmen A-Z
+type: project
+summary: Mit 3,5 Mio. Zugriffen pro Monat ist das WKO Firmen A-Z das aktuellste und zuverlässigste Online-Firmenverzeichnis Österreichs. Es ist frei zugänglich und kostenlos. WKO-Mitglieder sind mit den Basisdaten gelistet und können ihr Profil individuell ergänzen.
+provider:
+  name: firmen.wko.at
+  level: community
+commercial: false
+urls:
+  home: https://firmen.wko.at/
+  docs: https://www.data.gv.at/applications/e8f5fd52-2f85-4e95-ba37-2c4dd2efca5f
+access:
+  auth: unknown
+region: AT
+tags:
+  - stadt
+  - web-app
+builds_on:
+  - basemap-at
+provenance:
+  source: datagvat
+  generated: human
+  added: 2026-12-21

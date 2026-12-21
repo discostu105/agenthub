@@ -1,0 +1,25 @@
+id: opentrees-org
+name: OpenTrees.org
+type: project
+summary: Explore the combined urban tree datasets of 150+ cities around the world, including Linz and Vienna. A number of visualisations are provided, including by species, rarity, health or maturity.
+provider:
+  name: opentrees.org
+  level: community
+commercial: false
+urls:
+  home: https://opentrees.org
+  docs: https://www.data.gv.at/applications/70e720cc-f5b0-4a92-bb92-2ab072e1a288
+access:
+  auth: unknown
+region: Linz
+tags:
+  - umwelt
+  - web-app
+  - visualisierung
+builds_on:
+  - linz-open-data
+  - wien-ogd
+provenance:
+  source: datagvat
+  generated: human
+  added: 2026-12-21

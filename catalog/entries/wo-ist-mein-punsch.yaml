@@ -1,0 +1,25 @@
+id: wo-ist-mein-punsch
+name: Wo ist mein Punsch?
+type: project
+summary: Die Anwendung lokalisiert den Benutzer und zeigt die Advent- und Sylvestermärkte in seiner Umgebung an und berechnet eine Route mit den Wiener Linien zu eben diesem Markt.
+provider:
+  name: nitricware.com
+  level: community
+commercial: false
+urls:
+  home: https://nitricware.com/NWDev/NWWIMP/index.html
+  docs: https://www.data.gv.at/applications/23f09f86-70db-4435-9455-64463364877c
+access:
+  auth: unknown
+region: Wien
+tags:
+  - stadt
+  - bildung
+  - mobilität
+  - mobile-app
+builds_on:
+  - wien-ogd
+provenance:
+  source: datagvat
+  generated: human
+  added: 2026-12-21

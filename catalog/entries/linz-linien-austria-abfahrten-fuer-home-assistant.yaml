@@ -1,0 +1,22 @@
+id: linz-linien-austria-abfahrten-fuer-home-assistant
+name: Linz Linien Austria – Abfahrten für Home Assistant
+type: project
+summary: "Kostenlose Open-Source-Integration für Home Assistant: Echtzeit-Abfahrten der LINZ AG LINIEN am eigenen Smart-Home-Dashboard."
+provider:
+  name: demo.rolandzeiner.at
+  level: community
+commercial: false
+urls:
+  home: https://demo.rolandzeiner.at/#linz
+  docs: https://www.data.gv.at/applications/2c902c78-74a5-450d-a51c-4077630bdbe8
+access:
+  auth: unknown
+region: Linz
+tags:
+  - mobilität
+builds_on:
+  - linz-open-data
+provenance:
+  source: datagvat
+  generated: human
+  added: 2026-12-21

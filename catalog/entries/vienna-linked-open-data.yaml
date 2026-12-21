@@ -1,0 +1,24 @@
+id: vienna-linked-open-data
+name: Vienna Linked Open Data
+type: project
+summary: Im Rahmen des Vienna Linked Open Data (LOD) Projektes wurden Datensätze von OGD Wien in Linked Open Data (RDF-Format) konvertiert und intern sowie mit anderen LOD-Datensätzen verlinkt. Alle Anforderungen des World Wide Web Consortiums bzgl. LOD wurden dabei berücksichtigt.
+provider:
+  name: web.archive.org
+  level: community
+commercial: false
+urls:
+  home: https://web.archive.org/web/20161024144550/http://cweiss.net/lod/
+  docs: https://www.data.gv.at/applications/ac89dc10-9753-422c-8d1d-0f2e55a518af
+access:
+  auth: unknown
+region: AT
+tags:
+  - web-app
+  - visualisierung
+  - konzept
+builds_on:
+  - data-gv-at
+provenance:
+  source: datagvat
+  generated: human
+  added: 2026-12-21

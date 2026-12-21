@@ -1,0 +1,22 @@
+id: pawtrify-europaweite-gassikarte
+name: Pawtrify - Europaweite Gassikarte
+type: project
+summary: Pawtrify ist eine kostenlose Gassikarte für Hundehalter in ganz Europa, verfügbar als App für iOS und Android sowie im Browser, mit über 370.000 erfassten Spots wie Hundewiesen, Kotbeutelspendern, Badestellen und einem Giftköder-Radar.
+provider:
+  name: pawtrify.de
+  level: community
+commercial: false
+urls:
+  home: https://www.pawtrify.de/gassikarte/?lat=48.2083537&lon=16.3725042#pawtrify-map
+  docs: https://www.data.gv.at/applications/74a3351b-1298-449f-821f-5f5298fbabdc
+access:
+  auth: unknown
+region: Wien
+tags:
+  - anwendung
+builds_on:
+  - wien-ogd
+provenance:
+  source: datagvat
+  generated: human
+  added: 2026-12-21

@@ -1,0 +1,24 @@
+id: rainbow-road
+name: Rainbow Road
+type: project
+summary: Eine Karte aller Regenbogen-Zebrastreifen in Österreich. Das Datenset basiert auf Medienberichten und Hinweisen auf fehlende Einträge und ist unter einer Open Data Lizenz veröffentlicht (CC BY-SA 4.0).
+provider:
+  name: rainbowroad.lw1.at
+  level: community
+commercial: false
+urls:
+  home: https://rainbowroad.lw1.at/
+  docs: https://www.data.gv.at/applications/4f3a3866-c358-49af-b777-306ebb108622
+access:
+  auth: unknown
+region: AT
+tags:
+  - stadt
+  - web-app
+  - visualisierung
+builds_on:
+  - basemap-at
+provenance:
+  source: datagvat
+  generated: human
+  added: 2026-12-21

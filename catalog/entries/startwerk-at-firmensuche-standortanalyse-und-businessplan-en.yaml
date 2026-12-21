@@ -1,0 +1,22 @@
+id: startwerk-at-firmensuche-standortanalyse-und-businessplan-en
+name: STARTWERK.at – Firmensuche, Standortanalyse und Businessplan-Entwurf für Gründe…
+type: project
+summary: STARTWERK.at ist eine Web-Anwendung für Gründer:innen in Österreich. Sie verbindet Firmensuche, Standortanalyse, Förderrecherche und Businessplan-Entwurf in einem strukturierten Workflow und macht offene Verwaltungsdaten für Gründungsentscheidungen leichter nutzbar.
+provider:
+  name: startwerk.at
+  level: community
+commercial: false
+urls:
+  home: https://startwerk.at
+  docs: https://www.data.gv.at/applications/99b0c439-62e8-4304-992c-afddb9e789c7
+access:
+  auth: unknown
+region: AT
+tags:
+  - anwendung
+builds_on:
+  - basemap-at
+provenance:
+  source: datagvat
+  generated: human
+  added: 2026-12-21

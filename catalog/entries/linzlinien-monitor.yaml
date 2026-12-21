@@ -1,0 +1,22 @@
+id: linzlinien-monitor
+name: LinzLinien Monitor
+type: project
+summary: Zeigt alle zukünftige, aktive und vergangene Störungen im Verkehrsnetz der LinzAG Linien in einer übersichtlichen Liste an.
+provider:
+  name: vendell.dev
+  level: community
+commercial: false
+urls:
+  home: https://vendell.dev/linzlinien/
+  docs: https://www.data.gv.at/applications/339e1764-ca58-46de-9810-f4d36fce9a0f
+access:
+  auth: unknown
+region: Linz
+tags:
+  - anwendung
+builds_on:
+  - linz-open-data
+provenance:
+  source: datagvat
+  generated: human
+  added: 2026-12-21

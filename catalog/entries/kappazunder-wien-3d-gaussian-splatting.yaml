@@ -1,0 +1,22 @@
+id: kappazunder-wien-3d-gaussian-splatting
+name: Kappazunder Wien 3D Gaussian Splatting
+type: project
+summary: Small collection of scripts and notebooks for turning parts of the City of Vienna's Kappazunder street-view data into assets that can be used for 3D Gaussian Splatting (3DGS).
+provider:
+  name: yemsb.github.io
+  level: community
+commercial: false
+urls:
+  home: https://yemsb.github.io/Kappazunder-Wien-3D-Gaussian-Splatting/
+  docs: https://www.data.gv.at/applications/f971fdbe-6ed6-4790-b970-64f26b3ab875
+access:
+  auth: unknown
+region: Wien
+tags:
+  - anwendung
+builds_on:
+  - wien-ogd
+provenance:
+  source: datagvat
+  generated: human
+  added: 2026-12-21

@@ -1,0 +1,23 @@
+id: wassertemperatur-at
+name: wassertemperatur.at
+type: project
+summary: Aktuelle Wassertemperatur der österreichischen Gewässer. Soweit eine Schnittstelle verfügbar ist.
+provider:
+  name: wassertemperatur.at
+  level: community
+commercial: false
+urls:
+  home: https://www.wassertemperatur.at/
+  docs: https://www.data.gv.at/applications/b3c46ae3-d100-4cd5-b8fa-a3e0fc21e3c0
+access:
+  auth: unknown
+region: Oberösterreich
+tags:
+  - umwelt
+  - visualisierung
+builds_on:
+  - land-ooe-open-data
+provenance:
+  source: datagvat
+  generated: human
+  added: 2026-12-21

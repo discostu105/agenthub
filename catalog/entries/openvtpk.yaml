@@ -1,0 +1,23 @@
+id: openvtpk
+name: OpenVTPK
+type: project
+summary: OpenVTPK ermöglicht es Anwendern, die im Format VTPK vorliegenden Vector Tiles in einen MBTiles Container zu verpacken. Dadurch wird es möglich, eine Vielzahl frei verfügbarer (Vector) Tile Server für die Bereitstellung von basemap.at zu verwenden.
+provider:
+  name: github.com
+  level: community
+commercial: false
+urls:
+  home: https://github.com/ThomasHalwax/openvtpk
+  docs: https://www.data.gv.at/applications/876d204c-3615-49e0-9b46-517c977f4bd7
+access:
+  auth: unknown
+region: AT
+tags:
+  - stadt
+  - datenaufbereitungstools
+builds_on:
+  - basemap-at
+provenance:
+  source: datagvat
+  generated: human
+  added: 2026-12-21

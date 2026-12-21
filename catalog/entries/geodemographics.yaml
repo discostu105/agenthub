@@ -1,0 +1,27 @@
+id: geodemographics
+name: GeoDemographics
+type: project
+summary: GeoDemographics ermöglicht es, Zielgruppen mit Hilfe von ausgewählten Open Data-Datensätzen auf einer Karte zu visualisieren, um faktenbasierte Entscheidungen treffen zu können. Es handelt sich aktuell noch um einen Prototyp, die Erweiterung um alternative Szenarien ist in Planung.
+provider:
+  name: mariplaza.shinyapps.io
+  level: community
+commercial: false
+urls:
+  home: https://mariplaza.shinyapps.io/GeoDemographics/
+  docs: https://www.data.gv.at/applications/c0b86191-1296-4ad9-a95b-e0dd6a6cfd72
+access:
+  auth: unknown
+region: Wien
+tags:
+  - verwaltung
+  - stadt
+  - bildung
+  - gesellschaft
+  - mobilität
+  - visualisierung
+builds_on:
+  - wien-ogd
+provenance:
+  source: datagvat
+  generated: human
+  added: 2026-12-21

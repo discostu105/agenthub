@@ -1,0 +1,22 @@
+id: das-gipfelbuch
+name: Das Gipfelbuch
+type: project
+summary: "Das Gipfelbuch ist eine Web- und App-Plattform für Bergsportler, die als digitales Gipfeltagebuch dient: Nutzer halten ihre Touren mit Fotos und Informationen fest, tauschen sich mit der Community über Erfahrungen und aktuelle Bedingungen aus und profitieren von Statistiken sowie spielerischen Elementen."
+provider:
+  name: das-gipfelbuch.at
+  level: community
+commercial: false
+urls:
+  home: https://das-gipfelbuch.at/
+  docs: https://www.data.gv.at/applications/45dae581-c555-4da5-9dab-2609e138e5f2
+access:
+  auth: unknown
+region: AT
+tags:
+  - anwendung
+builds_on:
+  - basemap-at
+provenance:
+  source: datagvat
+  generated: human
+  added: 2026-12-21

@@ -1,0 +1,26 @@
+id: av-alanche-da-ta-vis-ualization
+name: /av/alanche /da/ta /vis/ualization
+type: project
+summary: Textuelle Darstellung der Messdaten der Wetterstationen in Tirol mit Links zu den Stationsgrafiken
+provider:
+  name: avdavis.legner.me
+  level: community
+commercial: false
+urls:
+  home: https://avdavis.legner.me/
+  docs: https://www.data.gv.at/applications/229ccf17-d391-4f1f-ab46-ea12993f20cd
+access:
+  auth: unknown
+region: Tirol
+tags:
+  - bildung
+  - umwelt
+  - datenaufbereitungstools
+  - web-app
+  - visualisierung
+builds_on:
+  - land-tirol-open-data
+provenance:
+  source: datagvat
+  generated: human
+  added: 2026-12-21

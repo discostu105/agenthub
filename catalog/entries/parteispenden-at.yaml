@@ -1,0 +1,25 @@
+id: parteispenden-at
+name: Parteispenden.at
+type: project
+summary: "[Parteispenden.at]( bereitet Daten und Informationen rund um die Finanzierung der Parteien auf. Die Plattform aggregiert dabei auch Daten zu ausbezahlten Förderungen, bietet Visualisierungen und Hintergrundinformationen, und macht die Daten nutzerfreundlich zugänglich."
+provider:
+  name: parteispenden.at
+  level: community
+commercial: false
+urls:
+  home: https://www.parteispenden.at/oeffentliche-gelder/
+  docs: https://www.data.gv.at/applications/b73863d2-9c52-4dfd-b938-96bf0f9e3be2
+access:
+  auth: unknown
+region: Salzburg (Stadt)
+tags:
+  - wirtschaft
+  - datenaufbereitungstools
+  - visualisierung
+  - web-app
+builds_on:
+  - stadt-salzburg-open-data
+provenance:
+  source: datagvat
+  generated: human
+  added: 2026-12-21

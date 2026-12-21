@@ -1,0 +1,27 @@
+id: wassertemperatur-in-oesterreich
+name: Wassertemperatur in Österreich
+type: project
+summary: Visualisierung der Temperaturen unserer Seen und Badegewässer! Zusätzlich zur Wassertemperatur erfährst du auch die Sichttiefe, Anzahl der Keime (Intestinale Enterokokken und Escherichia coli), sowie die Wasserqualität (von ausgezeichnet über gut oder mangelhaft bis baden verboten).
+provider:
+  name: play.google.com
+  level: community
+commercial: false
+urls:
+  home: https://play.google.com/store/apps/details?id=tech.pertiller.wetter.wassertemperaturen&utm_campaign=data.gv.at
+  docs: https://www.data.gv.at/applications/38ea1e24-8129-40a2-b4da-bb4bbeee44fd
+access:
+  auth: unknown
+region: AT
+tags:
+  - bildung
+  - umwelt
+  - gesundheit
+  - visualisierung
+  - web-app
+  - mobile-app
+builds_on:
+  - data-gv-at
+provenance:
+  source: datagvat
+  generated: human
+  added: 2026-12-21

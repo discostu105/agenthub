@@ -1,0 +1,22 @@
+id: hundeparks-in-wien
+name: Hundeparks in Wien
+type: project
+summary: Alle 224 Hundeparks mit persönlichen Reviews, Filtern nach Bezirk, Einzäunung & Ausstattung.
+provider:
+  name: hundeparks.at
+  level: community
+commercial: false
+urls:
+  home: https://hundeparks.at
+  docs: https://www.data.gv.at/applications/37f4acac-964b-4ef1-9ec6-a7ae8a302511
+access:
+  auth: unknown
+region: Wien
+tags:
+  - anwendung
+builds_on:
+  - wien-ogd
+provenance:
+  source: datagvat
+  generated: human
+  added: 2026-12-21

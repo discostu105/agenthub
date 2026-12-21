@@ -1,0 +1,25 @@
+id: virus-atlas-oesterreich
+name: Virus Atlas Österreich
+type: project
+summary: Seit dem Ausbruch der COVID-19 Pandemie werden vermehrt kartographische Darstellung verwendet, um die Ausbreitung des Virus darzustellen. Die allermeisten weisen jedoch kartographische Mängel auf, die zu einer missverständlichen Aussage der Darstellung führen und somit keinen Mehrwert bieten.
+provider:
+  name: map.geo.univie.ac.at
+  level: community
+commercial: false
+urls:
+  home: https://map.geo.univie.ac.at/virus_atlas
+  docs: https://www.data.gv.at/applications/34b5e20d-615a-4c4f-91f4-c36db206fd80
+access:
+  auth: unknown
+region: AT
+tags:
+  - gesellschaft
+  - gesundheit
+  - web-app
+  - visualisierung
+builds_on:
+  - statistik-austria-ogd
+provenance:
+  source: datagvat
+  generated: human
+  added: 2026-12-21

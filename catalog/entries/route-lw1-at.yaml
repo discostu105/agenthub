@@ -1,0 +1,22 @@
+id: route-lw1-at
+name: route.lw1.at
+type: project
+summary: Inspiriert von [transitous.org]( ist route.lw1.at eine Österreich-fokussierte Instanz von [MOTIS]( welche alle Open Data Datasets zu öffentlichen Verkehrsmitteln kombiniert, visualisiert und damit ermöglicht die optimale Öffi-Verbindung zu finden.
+provider:
+  name: route.lw1.at
+  level: community
+commercial: false
+urls:
+  home: https://route.lw1.at/
+  docs: https://www.data.gv.at/applications/ff904e4d-cc5e-47fd-b869-04632af6e298
+access:
+  auth: unknown
+region: Wien
+tags:
+  - anwendung
+builds_on:
+  - wien-ogd
+provenance:
+  source: datagvat
+  generated: human
+  added: 2026-12-21

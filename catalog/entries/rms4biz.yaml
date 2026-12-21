@@ -1,0 +1,23 @@
+id: rms4biz
+name: rms4BIZ
+type: project
+summary: rms4BIZ ist eine webbasierende Lösung für die Etablierung von Rechtsmanagementsystemen. Neben tagesaktuellen Österreichischen Bundes- und Landesgesetzen stellt die Plattform auch eine Auswahl an EU-Vorschriften aus dem EUR-Lex zur Verfügung.
+provider:
+  name: rms4biz.at
+  level: community
+commercial: false
+urls:
+  home: https://rms4biz.at
+  docs: https://www.data.gv.at/applications/3a815c50-1045-4200-87cc-a1b252569a54
+access:
+  auth: unknown
+region: AT
+tags:
+  - verwaltung
+  - datenaufbereitungstools
+builds_on:
+  - data-gv-at
+provenance:
+  source: datagvat
+  generated: human
+  added: 2026-12-21

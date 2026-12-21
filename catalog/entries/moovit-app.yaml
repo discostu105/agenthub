@@ -1,0 +1,23 @@
+id: moovit-app
+name: Moovit App
+type: project
+summary: "Moovit ist die # 1 Transit-App mit mehr als 100 Millionen Nutzern weltweit. Moovit ist gratis im Apple Store und im Google Play Store erhältlich."
+provider:
+  name: moovitapp.com
+  level: community
+commercial: false
+urls:
+  home: https://moovitapp.com/
+  docs: https://www.data.gv.at/applications/4f12d484-5075-44b6-8280-697121ab9488
+access:
+  auth: unknown
+region: Wien
+tags:
+  - mobilität
+  - mobile-app
+builds_on:
+  - wien-ogd
+provenance:
+  source: datagvat
+  generated: human
+  added: 2026-12-21

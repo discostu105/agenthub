@@ -1,0 +1,26 @@
+id: vergleich-der-benutzung-oeffentlicher-verkehrsmittel-vs-pkw
+name: Vergleich der Benutzung öffentlicher Verkehrsmittel vs. PKW in Wien
+type: project
+summary: Hier kann man die Kosten der Benutzung von öffentlichen Verkehrsmitteln mit der Benutzung von PKWs vergleichen. Man kann viele Einstellungen wie z.B. Treibstoffverbrauch vornehmen. Die Visualisierung ist interaktiv, also man kann bestimmte Bereiche auswählen und darüber mehr Informationen heraus lesen.
+provider:
+  name: mionisation.shinyapps.io
+  level: community
+commercial: false
+urls:
+  home: https://mionisation.shinyapps.io/ViennaOpenEnergyDataChallenge/
+  docs: https://www.data.gv.at/applications/e9162750-dcda-4224-9804-b9d2dda17e8a
+access:
+  auth: unknown
+region: Wien
+tags:
+  - mobilität
+  - umwelt
+  - datenaufbereitungstools
+  - web-app
+  - visualisierung
+builds_on:
+  - wien-ogd
+provenance:
+  source: datagvat
+  generated: human
+  added: 2026-12-21

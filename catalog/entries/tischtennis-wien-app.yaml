@@ -1,0 +1,28 @@
+id: tischtennis-wien-app
+name: Tischtennis Wien - APP
+type: project
+summary: Die Tischtennis Wien App ist eine kostenlose Progressive Web App (PWA) des gemeinnützigen Vereins Tischtennis Hobby Wien für Hobbyspieler:innen in allen 23 Wiener Gemeindebezirken. Aus Wien, für ganz Wien.
+provider:
+  name: tischtennishobbywien.at
+  level: community
+commercial: false
+urls:
+  home: https://www.tischtennishobbywien.at/tischtennis-wien-app/
+  docs: https://www.data.gv.at/applications/5bd5022f-be8e-49df-beb6-6b1fff9abcea
+access:
+  auth: unknown
+region: Wien
+tags:
+  - stadt
+  - landwirtschaft
+  - wirtschaft
+  - umwelt
+  - bildung
+  - verwaltung
+builds_on:
+  - wien-ogd
+  - basemap-at
+provenance:
+  source: datagvat
+  generated: human
+  added: 2026-12-21

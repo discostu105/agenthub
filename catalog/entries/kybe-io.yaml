@@ -1,0 +1,22 @@
+id: kybe-io
+name: Kybe.io
+type: project
+summary: KYBE is a developer-first KYB (Know-Your-Business) and company-intelligence API for compliance and investigations. It unifies 60M+ companies across 25+ jurisdictions — registries, beneficial owners, officers, sanctions, PEPs and adverse media — into one fast API, MCP server, and investigative dossier, so a compliance…
+provider:
+  name: kybe.io
+  level: community
+commercial: false
+urls:
+  home: https://kybe.io
+  docs: https://www.data.gv.at/applications/404a088e-dc7b-4e2d-9297-26b1d51ba5d1
+access:
+  auth: unknown
+region: AT
+tags:
+  - anwendung
+builds_on:
+  - statistik-austria-ogd
+provenance:
+  source: datagvat
+  generated: human
+  added: 2026-12-21

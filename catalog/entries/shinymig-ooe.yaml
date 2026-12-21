@@ -1,0 +1,22 @@
+id: shinymig-ooe
+name: shinyMig OÖ
+type: project
+summary: Visualisierung der Migrationsbilanzen oö. Bezirke auf ShinyApps.io Für das Kurs-Projekt vom MOOC [Developing Data Products]( wurde eine simple [Visualisierungs App]( entwickelt.
+provider:
+  name: donk23.shinyapps.io
+  level: community
+commercial: false
+urls:
+  home: https://donk23.shinyapps.io/shinyMig_UpperAT/
+  docs: https://www.data.gv.at/applications/ad4a9766-aa7e-4190-8f99-8a559daab7f0
+access:
+  auth: unknown
+region: AT
+tags:
+  - visualisierung
+builds_on:
+  - data-gv-at
+provenance:
+  source: datagvat
+  generated: human
+  added: 2026-12-21

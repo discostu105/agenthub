@@ -1,0 +1,24 @@
+id: stadtplan3d
+name: Stadtplan3D
+type: project
+summary: Die Stadtvermessung Wien (MA 41) stellt für das Wiener Stadtgebiet zahlreiche Geodaten zur Verfügung. Die Stadtplan3D-Webapplikation bietet Benutzer\*innen die Möglichkeit, online Situation, Gelände und thematische Darstellungen dreidimensional einzusehen sowie Messungen und Simulationen vorzunehmen.
+provider:
+  name: wien.gv.at
+  level: community
+commercial: false
+urls:
+  home: https://www.wien.gv.at/stadtplan3d/#/
+  docs: https://www.data.gv.at/applications/7b7b75bf-36a8-4964-8054-d624ad3bbe80
+access:
+  auth: unknown
+region: Wien
+tags:
+  - stadt
+  - web-app
+  - visualisierung
+builds_on:
+  - wien-ogd
+provenance:
+  source: datagvat
+  generated: human
+  added: 2026-12-21

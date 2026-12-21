@@ -1,0 +1,25 @@
+id: pegelalarm
+name: PegelAlarm
+type: project
+summary: PegelAlarm enthält Pegeldaten von mehr als 4.500 Gewässer-Messstationen in Deutschland, Österreich, Schweiz, Slowenien, Südtirol und entlang der gesamten Donau. Sie macht dich auf potenziell gefährliche Wasserstände aufmerksam, damit du frühzeitig darauf reagieren kannst.
+provider:
+  name: microsoft.com
+  level: community
+commercial: false
+urls:
+  home: https://www.microsoft.com/de-at/store/p/pegelalarm-hochwasser-warner/9nblggh51mdn
+  docs: https://www.data.gv.at/applications/00e51fae-9ee4-40ee-b2b0-53acd5d2667c
+access:
+  auth: unknown
+region: Tirol
+tags:
+  - umwelt
+  - mobile-app
+  - visualisierung
+  - datenaufbereitungstools
+builds_on:
+  - land-tirol-open-data
+provenance:
+  source: datagvat
+  generated: human
+  added: 2026-12-21

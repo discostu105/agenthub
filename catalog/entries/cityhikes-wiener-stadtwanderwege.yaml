@@ -1,0 +1,25 @@
+id: cityhikes-wiener-stadtwanderwege
+name: CityHikes - Wiener Stadtwanderwege
+type: project
+summary: Die CityHikes - Wiener Stadtwanderwege App soll einen Überblick über die Stadtwanderwege in Wien geben. Sie soll sowohl zum Planen eines Weges, als auch während der Wanderung zur Navigation dienen.
+provider:
+  name: play.google.com
+  level: community
+commercial: false
+urls:
+  home: https://play.google.com/store/apps/details?id=wtf.bouchal.city.hiking
+  docs: https://www.data.gv.at/applications/23e6a4ef-5edd-462e-9a29-161e245432ac
+access:
+  auth: unknown
+region: Wien
+tags:
+  - umwelt
+  - bildung
+  - gesundheit
+  - mobile-app
+builds_on:
+  - wien-ogd
+provenance:
+  source: datagvat
+  generated: human
+  added: 2026-12-21

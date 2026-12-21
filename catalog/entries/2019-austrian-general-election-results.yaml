@@ -1,0 +1,24 @@
+id: 2019-austrian-general-election-results
+name: 2019 Austrian General Election Results
+type: project
+summary: The interactive map shows the final results of the 2019 Austrian General Election at the scale of municipalities (and districts of Vienna) – re-sized by number of eligible voters.
+provider:
+  name: austromorph.space
+  level: community
+commercial: false
+urls:
+  home: https://austromorph.space/kartogramm/nrw2019/
+  docs: https://www.data.gv.at/applications/f2702f48-ae84-40cb-8e97-3de0767b8726
+access:
+  auth: unknown
+region: AT
+tags:
+  - verwaltung
+  - stadt
+  - visualisierung
+builds_on:
+  - statistik-austria-ogd
+provenance:
+  source: datagvat
+  generated: human
+  added: 2026-12-21

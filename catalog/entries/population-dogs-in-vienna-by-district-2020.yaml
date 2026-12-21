@@ -1,0 +1,23 @@
+id: population-dogs-in-vienna-by-district-2020
+name: "Population: dogs in Vienna by district 2020"
+type: project
+summary: "Dogs in Vienna by district, part of #30DayMapChallenge, created by @[fleischkas]("
+provider:
+  name: twitter.com
+  level: community
+commercial: false
+urls:
+  home: https://twitter.com/fleischkas/status/1329857988769837060
+  docs: https://www.data.gv.at/applications/673ab238-d1e6-4f4e-844d-2f3d88af48c4
+access:
+  auth: unknown
+region: Wien
+tags:
+  - verwaltung
+  - visualisierung
+builds_on:
+  - wien-ogd
+provenance:
+  source: datagvat
+  generated: human
+  added: 2026-12-21

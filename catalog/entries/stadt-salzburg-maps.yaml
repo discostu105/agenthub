@@ -1,0 +1,23 @@
+id: stadt-salzburg-maps
+name: STADT:SALZBURG maps
+type: project
+summary: Offizieller Stadtplan der Stadt Salzburg mit Informationen zu Einrichtungen aus den Bereichen Freizeit und Sport, Gesundheit und Soziales, Kinder/Jugend/Familie, Raum, Umwelt, Wissen und Verkehr.
+provider:
+  name: maps.stadt-salzburg.at
+  level: community
+commercial: false
+urls:
+  home: https://maps.stadt-salzburg.at/
+  docs: https://www.data.gv.at/applications/4b4c9376-addf-46c6-bf40-f2d6a026f6c5
+access:
+  auth: unknown
+region: AT
+tags:
+  - stadt
+  - web-app
+builds_on:
+  - basemap-at
+provenance:
+  source: datagvat
+  generated: human
+  added: 2026-12-21

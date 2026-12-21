@@ -1,0 +1,24 @@
+id: kartogramm-mit-wahlergebnissen-nrw-2024
+name: Kartogramm mit Wahlergebnissen NRW 2024
+type: project
+summary: Ein Kartogramm ist eine Art Karte, bei der geografische Gebiete an die Darstellung einer bestimmten Variablen angepasst werden, anstatt ihre tatsächliche Landfläche abzubilden. In diesem speziellen Kartogramm repräsentiert jedes Hexagon 10.000 Einwohner:innen, wobei die Karte nach Bezirken unterteilt ist.
+provider:
+  name: public.flourish.studio
+  level: community
+commercial: false
+urls:
+  home: https://public.flourish.studio/visualisation/20136747/
+  docs: https://www.data.gv.at/applications/6897edfa-2c70-4d7f-9d5a-b7f61b7e87f1
+access:
+  auth: unknown
+region: AT
+tags:
+  - verwaltung
+  - visualisierung
+  - web-app
+builds_on:
+  - data-gv-at
+provenance:
+  source: datagvat
+  generated: human
+  added: 2026-12-21

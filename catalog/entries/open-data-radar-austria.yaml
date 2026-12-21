@@ -1,0 +1,25 @@
+id: open-data-radar-austria
+name: Open Data Radar Austria
+type: project
+summary: "Das **Open Data Radar** ist eine Auflistung von Open Data mit Bezug zu Österreich. Jeder Datensatz wird mithilfe des [Open Data Maturity Model (ODMM)]( von ODON nach zwei Kriterien bewertet: - **Technische Offenheit (T1–T4):** Wie gut lassen sich die Daten maschinell abrufen und weiterverarbeiten?"
+provider:
+  name: github.com
+  level: community
+commercial: false
+urls:
+  home: https://github.com/odon-at/open-data-radar
+  docs: https://www.data.gv.at/applications/da655f7b-d88b-4f39-aae5-fd139f732c37
+access:
+  auth: unknown
+region: Linz
+tags:
+  - gesellschaft
+  - mobilität
+builds_on:
+  - linz-open-data
+  - innsbruck-open-data
+  - wien-ogd
+provenance:
+  source: datagvat
+  generated: human
+  added: 2026-12-21

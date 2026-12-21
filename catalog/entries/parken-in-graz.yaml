@@ -1,0 +1,24 @@
+id: parken-in-graz
+name: Parken in Graz
+type: project
+summary: Parken und Park+Ride in Graz bietet Ihnen die Möglichkeit Parkgaragen und Park+Ride Plätze in Graz, Österreich, leicht zu finden.
+provider:
+  name: itunesconnect.apple.com
+  level: community
+commercial: false
+urls:
+  home: https://itunesconnect.apple.com/WebObjects/iTunesConnect.woa/wo/4.0.9.9.3.11.11.3.0.4.0.1
+  docs: https://www.data.gv.at/applications/51f3e07b-ba2a-4b68-8580-77cc2e5fdb25
+access:
+  auth: unknown
+region: Graz
+tags:
+  - stadt
+  - mobilität
+  - mobile-app
+builds_on:
+  - graz-open-data
+provenance:
+  source: datagvat
+  generated: human
+  added: 2026-12-21

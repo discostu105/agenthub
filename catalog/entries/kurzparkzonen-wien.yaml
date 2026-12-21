@@ -1,0 +1,23 @@
+id: kurzparkzonen-wien
+name: Kurzparkzonen Wien
+type: project
+summary: Kurzparkzonen Wien erkennt anhand der aktuellen Position automatisch, ob Sie sich in einer Kurzparkzone befinden und ob diese im Moment aktiv ist. Kostenpflichtige Kurzparkzonen und Kurzparkstreifen sowie AnwohnerInnen-Parkplätze werden rot, aktuell inaktive grün dargestellt.
+provider:
+  name: itunes.apple.com
+  level: community
+commercial: false
+urls:
+  home: https://itunes.apple.com/at/app/id548389439?mt=8&at=1001l9LE&ct=parkenwiendatagvat
+  docs: https://www.data.gv.at/applications/70be8730-db6a-4ab6-bd28-2501d7799498
+access:
+  auth: unknown
+region: Wien
+tags:
+  - mobilität
+  - mobile-app
+builds_on:
+  - wien-ogd
+provenance:
+  source: datagvat
+  generated: human
+  added: 2026-12-21

@@ -1,0 +1,23 @@
+id: covid-19-genesene-erkrankte-verstorbene
+name: Covid-19 - Genesene, Erkrankte & Verstorbene
+type: project
+summary: Die Karte zeigt die Entwicklung der Fälle von Covid-19 auf Bundesländerebene in Österreich seit 8. März 2020. Dabei wird zwischen aktiven Fällen, wieder gesunden Personen und Verstorbenen unterschieden.
+provider:
+  name: drawingdata.net
+  level: community
+commercial: false
+urls:
+  home: https://www.drawingdata.net/covcases/
+  docs: https://www.data.gv.at/applications/5fc40698-fad6-4f1b-bae4-b90bbc686190
+access:
+  auth: unknown
+region: AT
+tags:
+  - gesundheit
+  - visualisierung
+builds_on:
+  - data-gv-at
+provenance:
+  source: datagvat
+  generated: human
+  added: 2026-12-21

@@ -1,0 +1,27 @@
+id: furrow-wert-von-agrarflaechen-auf-der-karte
+name: "Furrow: Wert von Agrarflächen auf der Karte"
+type: project
+summary: Furrow ist eine kostenlose Karte zum Wert von Agrarflächen. Ein Konto ist nicht nötig. In Österreich zeichnet die Karte die Grundstücksgrenzen der Digitalen Katastralmappe des BEV über das Satellitenbild. Entlang dieser Linien lässt sich ein Feld vermessen.
+provider:
+  name: furrow.land
+  level: community
+commercial: false
+urls:
+  home: https://furrow.land/map#q=48.2050,16.6400
+  docs: https://www.data.gv.at/applications/40c8b334-3449-4753-bb3d-35ba08d590cc
+access:
+  auth: unknown
+region: AT
+tags:
+  - verwaltung
+  - wirtschaft
+  - technologie
+  - gesundheit
+  - recht
+  - stadt
+builds_on:
+  - bev-stichtagsdaten
+provenance:
+  source: datagvat
+  generated: human
+  added: 2026-12-21

@@ -1,0 +1,23 @@
+id: lagekarte-info
+name: Lagekarte.info
+type: project
+summary: Ein Online-Tool um während eines (Blaulicht-) Einsatzes auf der Lagekarte eine Lageführung führen zu können. Wird auch gerne zur Vorbereitung von Übungen verwendet.
+provider:
+  name: team122.at
+  level: community
+commercial: false
+urls:
+  home: https://www.team122.at/
+  docs: https://www.data.gv.at/applications/f1ed7ee9-be77-4f6c-98ad-8a81b51b6404
+access:
+  auth: unknown
+region: AT
+tags:
+  - stadt
+  - visualisierung
+builds_on:
+  - basemap-at
+provenance:
+  source: datagvat
+  generated: human
+  added: 2026-12-21

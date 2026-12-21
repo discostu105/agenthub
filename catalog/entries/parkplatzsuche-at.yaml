@@ -1,0 +1,24 @@
+id: parkplatzsuche-at
+name: Parkplatzsuche.at
+type: project
+summary: Parkplatzsuche.at ist ein Such- und Anzeigenportal für Parkmöglichkeiten in Österreichs Städten. Parkplatzsuche.at nutzt die offenen Datensätze über österreichische Kurzparkzone, um Nutzer neben den Parkhäusern und Tiefgaragen auch über die Parkmöglichkeit am Straßenrand zu informieren.
+provider:
+  name: parkplatzsuche.at
+  level: community
+commercial: false
+urls:
+  home: https://parkplatzsuche.at/
+  docs: https://www.data.gv.at/applications/5b541eea-fc3e-4eb2-a301-9ce31cdc8ee6
+access:
+  auth: unknown
+region: Innsbruck
+tags:
+  - mobilität
+  - web-app
+builds_on:
+  - innsbruck-open-data
+  - wien-ogd
+provenance:
+  source: datagvat
+  generated: human
+  added: 2026-12-21

@@ -1,0 +1,29 @@
+id: app-sharedmobility-ai
+name: app.SharedMobility.ai
+type: project
+summary: Die SharedMobility.ai-App zeigt Vorhersagen für die Auslastung von Citybike Wien Stationen an. Als Eingangsvariablen für das Vorhersagemodell wurden dabei ZAMG-Wetterdaten genutzt, da je nach Wetter unterschiedliche Verleihmuster auftreten.
+provider:
+  name: app.sharedmobility.ai
+  level: community
+commercial: false
+ai: true
+urls:
+  home: https://app.sharedmobility.ai/
+  docs: https://www.data.gv.at/applications/03c22ef2-e151-489d-b18b-ba10e285ae02
+access:
+  auth: unknown
+region: Wien
+tags:
+  - mobilität
+  - bildung
+  - umwelt
+  - datenaufbereitungstools
+  - web-app
+  - konzept
+builds_on:
+  - wien-ogd
+  - geosphere-data-hub
+provenance:
+  source: datagvat
+  generated: human
+  added: 2026-12-21

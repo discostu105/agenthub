@@ -1,0 +1,24 @@
+id: covid19-entwicklung-oesterreich
+name: COVID19 Entwicklung Österreich
+type: project
+summary: Tägliche Fallzahlen je 100.000 EinwohnerInnen auf Bezirksebene.
+provider:
+  name: twitter.com
+  level: community
+commercial: false
+urls:
+  home: https://twitter.com/v_s_map/status/1329036606783811584
+  docs: https://www.data.gv.at/applications/3505b772-05fc-40f2-9bee-0d914071c909
+access:
+  auth: unknown
+region: AT
+tags:
+  - stadt
+  - gesundheit
+  - visualisierung
+builds_on:
+  - statistik-austria-ogd
+provenance:
+  source: datagvat
+  generated: human
+  added: 2026-12-21

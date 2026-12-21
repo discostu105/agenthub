@@ -1,0 +1,24 @@
+id: toilet-map-vienna-augmented-reality-app
+name: Toilet Map Vienna - Augmented Reality App
+type: project
+summary: Die „Toilet Map Vienna“ übernimmt die Geokoordinaten des Datensatzes "[Öffentliche WC-Anlagen - Standorte]( und seit v2.0 die Standorte der Hundekotsackerlspender und stellt diese in einem Augmented-Reality Browser (Layar beziehungsweise Wikitude) dar.
+provider:
+  name: open3.at
+  level: community
+commercial: false
+urls:
+  home: https://www.open3.at/projekte/toilet-map-vienna
+  docs: https://www.data.gv.at/applications/6faf9b88-9ce8-4cff-975b-ec3160773921
+access:
+  auth: unknown
+region: Wien
+tags:
+  - verwaltung
+  - umwelt
+  - mobile-app
+builds_on:
+  - wien-ogd
+provenance:
+  source: datagvat
+  generated: human
+  added: 2026-12-21

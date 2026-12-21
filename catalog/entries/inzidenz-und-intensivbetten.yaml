@@ -1,0 +1,23 @@
+id: inzidenz-und-intensivbetten
+name: Inzidenz und Intensivbetten
+type: project
+summary: Die Visualisierung zeichnet Inzidenz und Belegung der Intensivbetten im Rahmen der Covid-19-Pandemie über die vergangenen zwölf Monate nach.
+provider:
+  name: drawingdata.net
+  level: community
+commercial: false
+urls:
+  home: https://www.drawingdata.net/cov_intensiv/
+  docs: https://www.data.gv.at/applications/73b3ef29-f654-4288-b991-30457ff2a6da
+access:
+  auth: unknown
+region: AT
+tags:
+  - gesundheit
+  - visualisierung
+builds_on:
+  - data-gv-at
+provenance:
+  source: datagvat
+  generated: human
+  added: 2026-12-21

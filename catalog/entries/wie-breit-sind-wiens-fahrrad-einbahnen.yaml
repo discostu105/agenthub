@@ -1,0 +1,22 @@
+id: wie-breit-sind-wiens-fahrrad-einbahnen
+name: Wie breit sind Wiens Fahrrad-Einbahnen?
+type: project
+summary: Berechnung und Visualisierung der (befahrbaren) Fahrbahnbreite von für Radfahrende nicht geöffneten Einbahnen in Wien.
+provider:
+  name: elias-gander.github.io
+  level: community
+commercial: false
+urls:
+  home: https://elias-gander.github.io/data-visualization/wie-breit-sind-wiens-fahrrad-einbahnen/
+  docs: https://www.data.gv.at/applications/cc048bc1-cd14-4b34-9d17-de22c8547e6b
+access:
+  auth: unknown
+region: Wien
+tags:
+  - anwendung
+builds_on:
+  - wien-ogd
+provenance:
+  source: datagvat
+  generated: human
+  added: 2026-12-21

@@ -1,0 +1,22 @@
+id: usp-ausschreibungssuche
+name: USP Ausschreibungssuche
+type: project
+summary: Mit dem Service "Ausschreibungssuche" ist es möglich, ohne zusätzliche Anmeldung alle nach dem österreichischen Bundesvergabegesetz [veröffentlichten Ausschreibungen]( an einer Stelle zu suchen und einzusehen.
+provider:
+  name: ausschreibungen.usp.gv.at
+  level: community
+commercial: false
+urls:
+  home: https://ausschreibungen.usp.gv.at/
+  docs: https://www.data.gv.at/applications/9a6a52fc-5c75-4d8f-b6d0-dda457d26885
+access:
+  auth: unknown
+region: AT
+tags:
+  - web-app
+builds_on:
+  - data-gv-at
+provenance:
+  source: datagvat
+  generated: human
+  added: 2026-12-21

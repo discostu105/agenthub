@@ -1,0 +1,22 @@
+id: welcheswindrad-karte-der-windraeder-in-oesterreich
+name: WelchesWindrad — Karte der Windräder in Österreich
+type: project
+summary: "WelchesWindrad ist eine kostenlose Web-App, die die Frage „Welches Windrad ist das?“ beantwortet: Man richtet das Handy auf ein Windrad, die App erkennt es anhand von GPS-Position, Kompass und Datenbank und zeigt Windpark, Hersteller, Modell, Leistung, Abmessungen und Status."
+provider:
+  name: welcheswindrad.de
+  level: community
+commercial: false
+urls:
+  home: https://welcheswindrad.de/karte-der-windraeder-in-oesterreich.html
+  docs: https://www.data.gv.at/applications/c3123bec-ab95-4958-becc-cc216d9f484f
+access:
+  auth: unknown
+region: Niederösterreich
+tags:
+  - anwendung
+builds_on:
+  - land-noe-open-data
+provenance:
+  source: datagvat
+  generated: human
+  added: 2026-12-21

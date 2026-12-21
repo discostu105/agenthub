@@ -1,0 +1,23 @@
+id: intime-linz
+name: InTime Linz
+type: project
+summary: "Update 2024: die Anwendung ist leider nicht mehr verfügbar, nachfolgender Eintrag wird aus Archivzwecken erhalten und zu archive.org verlinkt. Wann kommt meine Bahn? Muss ich mich beeilen oder habe ich noch Zeit? Noch ein Achtel, oder fährt der letzte Bus schon?"
+provider:
+  name: web.archive.org
+  level: community
+commercial: false
+urls:
+  home: https://web.archive.org/web/20140724211513/http://www.tntbrain.com/travel-apps/intime-linz
+  docs: https://www.data.gv.at/applications/2b7363be-d8ec-4cd8-a969-de84ea16ee5d
+access:
+  auth: unknown
+region: Linz
+tags:
+  - mobilität
+  - mobile-app
+builds_on:
+  - linz-open-data
+provenance:
+  source: datagvat
+  generated: human
+  added: 2026-12-21

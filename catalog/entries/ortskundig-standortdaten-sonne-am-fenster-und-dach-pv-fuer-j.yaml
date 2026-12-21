@@ -1,0 +1,36 @@
+id: ortskundig-standortdaten-sonne-am-fenster-und-dach-pv-fuer-j
+name: ortskundig – Standortdaten, Sonne am Fenster und Dach-PV für jede Adresse in Ös…
+type: project
+summary: "**ortskundig** bündelt offene Verwaltungsdaten für jede Adresse in Österreich auf einer interaktiven Webkarte, fasst sie in einem **Standort-Steckbrief** samt **PDF-Standortbericht** zusammen und ergänzt sie um eigene Berechnungen zu **Sonne am Fenster** und **Photovoltaik am Dach**."
+provider:
+  name: app.ortskundig.at
+  level: community
+commercial: false
+urls:
+  home: https://app.ortskundig.at/#sample
+  docs: https://www.data.gv.at/applications/bae76f35-5b91-4ec3-9b41-e0f68db40f0b
+access:
+  auth: unknown
+region: Wien
+tags:
+  - technologie
+  - recht
+  - wirtschaft
+  - verwaltung
+  - stadt
+  - energie
+builds_on:
+  - wien-ogd
+  - bev-stichtagsdaten
+  - basemap-at
+  - land-vorarlberg-open-data
+  - statistik-austria-ogd
+  - land-salzburg-open-data
+  - land-tirol-open-data
+  - land-kaernten-open-data
+  - land-ooe-open-data
+  - land-noe-open-data
+provenance:
+  source: datagvat
+  generated: human
+  added: 2026-12-21

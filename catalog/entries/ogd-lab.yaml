@@ -1,0 +1,27 @@
+id: ogd-lab
+name: OGD Lab
+type: project
+summary: Das OGD Lab ist bietet Analysetools und -demos basierend auf OGD und ergänzenden offenen Datenquellen. Das Lab Repository umfasst eine Sammlung von Python-Werkzeugen zur Datenaufbereitung und -analyse, sowie zahlreiche Jupyter-Notebooks mit anschaulichen Beispielen.
+provider:
+  name: mybinder.org
+  level: community
+commercial: false
+urls:
+  home: https://mybinder.org/v2/gh/anitagraser/ogd-at-lab/main?urlpath=lab/tree/notebooks/index.ipynb
+  docs: https://www.data.gv.at/applications/06e149aa-8fc0-4ad0-bef5-b0ed949a44ec
+access:
+  auth: unknown
+region: Wien
+tags:
+  - bildung
+  - gesellschaft
+  - mobilität
+  - gesundheit
+  - umwelt
+  - datenaufbereitungstools
+builds_on:
+  - wien-ogd
+provenance:
+  source: datagvat
+  generated: human
+  added: 2026-12-21

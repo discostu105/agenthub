@@ -1,0 +1,23 @@
+id: covid-inzidenz-nach-bezirken-in-oesterreich-hexagon-karte
+name: Covid-Inzidenz nach Bezirken in Österreich (Hexagon-Karte)
+type: project
+summary: Experimentelle Hexagon-Karte zu Österreichs Bezirken und 3d-Visualisierung der Covid-19-Inzidenz. Die Grafik wurde mit R erstellt, der Code für die Reproduktion ist frei verfügbar.
+provider:
+  name: twitter.com
+  level: community
+commercial: false
+urls:
+  home: https://twitter.com/matschnetzer/status/1459092614318333957?s=20
+  docs: https://www.data.gv.at/applications/c2f44f37-cf7c-4698-9d5b-7c10b7c9e0aa
+access:
+  auth: unknown
+region: AT
+tags:
+  - gesundheit
+  - visualisierung
+builds_on:
+  - data-gv-at
+provenance:
+  source: datagvat
+  generated: human
+  added: 2026-12-21

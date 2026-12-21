@@ -1,0 +1,23 @@
+id: avact-austrian-vaccination-age-case-trends
+name: AVACT (Austrian Vaccination Age Case Trends)
+type: project
+summary: Through Tableau Dashboard this project aimed to provide the recent condition first dose vaccination program in Austria. Map and charts are automatically update everyday directly after the government updating their own data.
+provider:
+  name: public.tableau.com
+  level: community
+commercial: false
+urls:
+  home: https://public.tableau.com/app/profile/zealandia.sarah/viz/avact/Dashboard1
+  docs: https://www.data.gv.at/applications/c2e2bfce-162b-466f-b33d-28d8241e13ce
+access:
+  auth: unknown
+region: AT
+tags:
+  - gesundheit
+  - visualisierung
+builds_on:
+  - data-gv-at
+provenance:
+  source: datagvat
+  generated: human
+  added: 2026-12-21

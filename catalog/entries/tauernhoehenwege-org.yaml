@@ -1,0 +1,23 @@
+id: tauernhoehenwege-org
+name: tauernhoehenwege.org
+type: project
+summary: Das Tourenportal "Wandern, Trekking & Bergsteigen in den Hohen Tauern" stellt den Benutzern Informationen über Wege, Hütten und Talorte in dieser Region zur Verfügung.
+provider:
+  name: tauernhoehenwege.org
+  level: community
+commercial: false
+urls:
+  home: https://www.tauernhoehenwege.org/
+  docs: https://www.data.gv.at/applications/c58a9f0c-004c-45ad-944c-7157c3055310
+access:
+  auth: unknown
+region: AT
+tags:
+  - stadt
+  - visualisierung
+builds_on:
+  - basemap-at
+provenance:
+  source: datagvat
+  generated: human
+  added: 2026-12-21

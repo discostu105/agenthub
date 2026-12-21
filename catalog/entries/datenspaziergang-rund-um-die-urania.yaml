@@ -1,0 +1,25 @@
+id: datenspaziergang-rund-um-die-urania
+name: Datenspaziergang rund um die Urania
+type: project
+summary: Wie sieht Partizipation im Zeitalter von Open Data aus? In einer geführten Wanderung rund um die Wiener Urania lernten am 10.März 2016 Data BesucherInnen eines VHS Kurses wo überall Daten “drinnen stecken”.
+provider:
+  name: schoolofdata.wordpress.com
+  level: community
+commercial: false
+urls:
+  home: https://schoolofdata.wordpress.com/2016/03/17/datenspaziergang-rund-um-die-urania/
+  docs: https://www.data.gv.at/applications/25687365-66e9-4bee-9e28-c677918d5a9a
+access:
+  auth: unknown
+region: Wien
+tags:
+  - mobilität
+  - bildung
+  - partizipation
+  - tutorial
+builds_on:
+  - wien-ogd
+provenance:
+  source: datagvat
+  generated: human
+  added: 2026-12-21

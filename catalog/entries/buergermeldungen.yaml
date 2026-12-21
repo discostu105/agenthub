@@ -1,0 +1,22 @@
+id: buergermeldungen
+name: Bürgermeldungen
+type: project
+summary: Bürgermeldungen.com ist direkte und schnelle Bürgerkommunikation. Mit dem web-basierten Anliegenmanagement-System Bürgermeldungen.com bieten Gemeinden Ihren Bürgern einen direkten Draht zu verantwortlichen Stellen in der Verwaltung.
+provider:
+  name: market.android.com
+  level: community
+commercial: false
+urls:
+  home: https://market.android.com/details?id=com.styleflasher.buergermeldungen
+  docs: https://www.data.gv.at/applications/792d3e2c-6837-4ad0-b170-63ce3685fec3
+access:
+  auth: unknown
+region: AT
+tags:
+  - partizipation
+builds_on:
+  - data-gv-at
+provenance:
+  source: datagvat
+  generated: human
+  added: 2026-12-21

@@ -1,0 +1,22 @@
+id: seestadt-city-bot
+name: Seestadt.city-Bot
+type: project
+summary: Der Seestadt.city-Bot verbindet Öffi-Abfahrtszeiten mit dem offenen Seestadt-Verzeichnis data.seestadt.city. So können BewohnerInnen schnell und auch mobil sehr einfach in Facebook Messenger oder Telegram eine Suchabfrage starten.
+provider:
+  name: telegram.me
+  level: community
+commercial: false
+urls:
+  home: https://telegram.me/SeestadtBot
+  docs: https://www.data.gv.at/applications/0390f8b6-6773-48db-abdc-4d4fe09ecd9d
+access:
+  auth: unknown
+region: Wien
+tags:
+  - anwendung
+builds_on:
+  - wien-ogd
+provenance:
+  source: datagvat
+  generated: human
+  added: 2026-12-21

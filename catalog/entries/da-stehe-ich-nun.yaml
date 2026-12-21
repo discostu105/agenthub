@@ -1,0 +1,24 @@
+id: da-stehe-ich-nun
+name: Da stehe ich nun…
+type: project
+summary: Das Projekt „Da stehe ich nun…“ schafft eine innovative Verbindung von Kunst, Technologie und urbanem Raum. Es schöpft aus einer Datenbank der Stadt Wien, in der Informationen über öffentliche Kunstwerke aufgezeichnet sind.
+provider:
+  name: da-stehe-ich-nun.palacz.at
+  level: community
+commercial: false
+urls:
+  home: https://da-stehe-ich-nun.palacz.at/
+  docs: https://www.data.gv.at/applications/140ab80e-bb35-44e4-91f4-4dca5d4b8b80
+access:
+  auth: unknown
+region: Wien
+tags:
+  - bildung
+  - mobile-app
+  - web-app
+builds_on:
+  - wien-ogd
+provenance:
+  source: datagvat
+  generated: human
+  added: 2026-12-21

@@ -1,0 +1,24 @@
+id: gefoerderte-neubau-sanierungsprojekte-in-wien
+name: Geförderte Neubau- & Sanierungsprojekte in Wien
+type: project
+summary: Auf einer Map sind geförderte Wohnbauprojekte (Neubau & Sanierung) dargestellt und mit Informationen (Fotos & Beschreibung) hinterlegt
+provider:
+  name: wohnfonds.wien.at
+  level: community
+commercial: false
+urls:
+  home: https://www.wohnfonds.wien.at/maps
+  docs: https://www.data.gv.at/applications/067f74a5-9460-40d7-842a-2450cb66755c
+access:
+  auth: unknown
+region: AT
+tags:
+  - stadt
+  - visualisierung
+  - web-app
+builds_on:
+  - basemap-at
+provenance:
+  source: datagvat
+  generated: human
+  added: 2026-12-21

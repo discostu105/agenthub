@@ -1,0 +1,23 @@
+id: wahlsystem-in-wien
+name: Wahlsystem in Wien
+type: project
+summary: Die Visualisierung zeigt in mehreren Schritten, wie das Wahlsystem für die Wiener Gemeinderatswahl funktioniert und illustriert einige Details des Wahlrechts.
+provider:
+  name: vis.strategieanalysen.at
+  level: community
+commercial: false
+urls:
+  home: https://vis.strategieanalysen.at/mandate_wien/
+  docs: https://www.data.gv.at/applications/4a215742-621d-4b2b-8733-c68e1369d793
+access:
+  auth: unknown
+region: Wien
+tags:
+  - verwaltung
+  - visualisierung
+builds_on:
+  - wien-ogd
+provenance:
+  source: datagvat
+  generated: human
+  added: 2026-12-21

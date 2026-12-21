@@ -1,0 +1,23 @@
+id: transitland
+name: Transitland
+type: project
+summary: Transitland is a community-edited data service aggregating transit networks across metropolitan and rural areas around the world. Transitland's Feed Registry now lists the Vienna GTFS feed.
+provider:
+  name: transit.land
+  level: community
+commercial: false
+urls:
+  home: https://transit.land/feed-registry/operators/o-u2e9-wlb
+  docs: https://www.data.gv.at/applications/603a2682-3c8f-4799-bc43-7f17572c3964
+access:
+  auth: unknown
+region: Wien
+tags:
+  - mobilität
+  - web-app
+builds_on:
+  - wien-ogd
+provenance:
+  source: datagvat
+  generated: human
+  added: 2026-12-21

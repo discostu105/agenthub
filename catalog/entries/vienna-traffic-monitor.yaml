@@ -1,0 +1,22 @@
+id: vienna-traffic-monitor
+name: Vienna Traffic Monitor
+type: project
+summary: "Vienna Traffic Monitor ist ein Echtzeit-Abfahrtsmonitor für das Netz der Wiener Linien. Kurzfassung der Funktionen: * Übersichtskarte aller Linien * Abfahrts-Monitor * Ausblenden einzelner Verkehrsmittel * Verschiedene Styles Mindestvoraussetzungen: * Betriebssystem: Windows 7 oder neuer * Internetverbindung"
+provider:
+  name: github.com
+  level: community
+commercial: false
+urls:
+  home: https://github.com/CodefoundryDE/ViennaTrafficMonitor
+  docs: https://www.data.gv.at/applications/42897ff1-c245-442b-a792-377d48f1d0c1
+access:
+  auth: unknown
+region: Wien
+tags:
+  - anwendung
+builds_on:
+  - wien-ogd
+provenance:
+  source: datagvat
+  generated: human
+  added: 2026-12-21

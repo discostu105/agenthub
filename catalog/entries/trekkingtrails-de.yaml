@@ -1,0 +1,24 @@
+id: trekkingtrails-de
+name: TrekkingTrails.de
+type: project
+summary: Trekking- und Hüttentouren mit Karten, GPX-Tracks, Tourbeschreibungen, Bildern und Erfahrungen.
+provider:
+  name: trekkingtrails.de
+  level: community
+commercial: false
+urls:
+  home: https://trekkingtrails.de/tag/oesterreich/
+  docs: https://www.data.gv.at/applications/cd518854-05f1-42b1-a413-77cb9530f523
+access:
+  auth: unknown
+region: AT
+tags:
+  - stadt
+  - web-app
+  - visualisierung
+builds_on:
+  - basemap-at
+provenance:
+  source: datagvat
+  generated: human
+  added: 2026-12-21
