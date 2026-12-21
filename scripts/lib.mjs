@@ -10,7 +10,7 @@ export const CATALOG = join(ROOT, 'catalog');
 export const ENTRIES_DIR = join(CATALOG, 'entries');
 // Each submission lands in its own file, so the submission workflow and the daily run never edit the same file.
 export const SUBMISSIONS_DIR = join(CATALOG, 'submissions');
-export const USER_AGENT = 'ai-hub-austria-bot/1.0 (+https://github.com/discostu105/ai-hub-austria)';
+export const USER_AGENT = 'agenthub-bot/1.0 (+https://github.com/discostu105/agenthub)';
 
 export function readJson(path, fallback) {
   return existsSync(path) ? JSON.parse(readFileSync(path, 'utf8')) : fallback;
