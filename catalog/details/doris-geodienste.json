@@ -1,0 +1,333 @@
+{
+  "fetched": "2026-12-21T13:00:55.231Z",
+  "sources": [
+    {
+      "kind": "wfs",
+      "url": "https://ags.doris.at/arcgis/services/HVD/MapServer/WFSServer?request=GetCapabilities&service=WFS",
+      "ok": true,
+      "count": 28
+    },
+    {
+      "kind": "wms",
+      "url": "https://ags.doris.at/arcgis/services/INSPIRE/MapServer/WMSServer?request=GetCapabilities&service=WMS&version=1.3.0",
+      "ok": true,
+      "count": 29
+    }
+  ],
+  "resources": [
+    {
+      "kind": "layer",
+      "name": "HVD:Gebäude_LoD1",
+      "title": "Gebäude LoD1"
+    },
+    {
+      "kind": "layer",
+      "name": "HVD:Grünzonen-Regionale_Raumordnungsprogramme",
+      "title": "Grünzonen-Regionale Raumordnungsprogramme"
+    },
+    {
+      "kind": "layer",
+      "name": "HVD:Konfliktzonen_Kiesleitplan_1997",
+      "title": "Konfliktzonen Kiesleitplan 1997"
+    },
+    {
+      "kind": "layer",
+      "name": "HVD:Vorbehaltszonen_Kiesleitplan_Überarbeitungsbereiche",
+      "title": "Vorbehaltszonen Kiesleitplan Überarbeitungsbereiche"
+    },
+    {
+      "kind": "layer",
+      "name": "HVD:Negativzonen_Kiesleitplan",
+      "title": "Negativzonen Kiesleitplan"
+    },
+    {
+      "kind": "layer",
+      "name": "HVD:Wildtierkorridore",
+      "title": "Wildtierkorridore"
+    },
+    {
+      "kind": "layer",
+      "name": "HVD:Wildtierlebensräume",
+      "title": "Wildtierlebensräume"
+    },
+    {
+      "kind": "layer",
+      "name": "HVD:Wildtierkorridore_Rot-Zonen",
+      "title": "Wildtierkorridore Rot-Zonen"
+    },
+    {
+      "kind": "layer",
+      "name": "HVD:Wildtierkorridore_Gelb-Zonen",
+      "title": "Wildtierkorridore Gelb-Zonen"
+    },
+    {
+      "kind": "layer",
+      "name": "HVD:Biotopkartierung_Abgrenzungen_der_Biotopflächen",
+      "title": "Biotopkartierung Abgrenzungen der Biotopflächen"
+    },
+    {
+      "kind": "layer",
+      "name": "HVD:Almen",
+      "title": "Almen"
+    },
+    {
+      "kind": "layer",
+      "name": "HVD:FLWI_Widmungen_Punkte",
+      "title": "FLWI Widmungen Punkte"
+    },
+    {
+      "kind": "layer",
+      "name": "HVD:FLWI_Einrichtungen",
+      "title": "FLWI Einrichtungen"
+    },
+    {
+      "kind": "layer",
+      "name": "HVD:FLWI_Widmungen_Linien",
+      "title": "FLWI Widmungen Linien"
+    },
+    {
+      "kind": "layer",
+      "name": "HVD:FLWI_Überlagerung_Schipiste",
+      "title": "FLWI Überlagerung Schipiste"
+    },
+    {
+      "kind": "layer",
+      "name": "HVD:FLWI_Überlagerung_Vorbehaltsflächen",
+      "title": "FLWI Überlagerung Vorbehaltsflächen"
+    },
+    {
+      "kind": "layer",
+      "name": "HVD:FLWI_Überlagerung_Bauland",
+      "title": "FLWI Überlagerung Bauland"
+    },
+    {
+      "kind": "layer",
+      "name": "HVD:FLWI_Überlagerung_Grünland",
+      "title": "FLWI Überlagerung Grünland"
+    },
+    {
+      "kind": "layer",
+      "name": "HVD:FLWI_Geschossbezogen",
+      "title": "FLWI Geschossbezogen"
+    },
+    {
+      "kind": "layer",
+      "name": "HVD:FLWI_Widmungen_Flächen",
+      "title": "FLWI Widmungen Flächen"
+    },
+    {
+      "kind": "layer",
+      "name": "HVD:Landschaftserhebung_Abgrenzungen_der_Erhebungsflächen",
+      "title": "Landschaftserhebung Abgrenzungen der Erhebungsflächen"
+    },
+    {
+      "kind": "layer",
+      "name": "HVD:Windkraft_Ausschlusszone",
+      "title": "Windkraft Ausschlusszone"
+    },
+    {
+      "kind": "layer",
+      "name": "HVD:Wasserschutzgebiete",
+      "title": "Wasserschutzgebiete"
+    },
+    {
+      "kind": "layer",
+      "name": "HVD:Naturdenkmäler",
+      "title": "Naturdenkmäler"
+    },
+    {
+      "kind": "layer",
+      "name": "HVD:Nationalpark_Zonierung",
+      "title": "Nationalpark Zonierung"
+    },
+    {
+      "kind": "layer",
+      "name": "HVD:Europaschutzgebiete_Natura2000",
+      "title": "Europaschutzgebiete Natura2000"
+    },
+    {
+      "kind": "layer",
+      "name": "HVD:Nationale_Schutzgebiete",
+      "title": "Nationale Schutzgebiete"
+    },
+    {
+      "kind": "layer",
+      "name": "HVD:Ramsar_Gebiete",
+      "title": "Ramsar Gebiete"
+    },
+    {
+      "kind": "layer",
+      "name": "1",
+      "title": "Nationale Schutzgebiete Oberösterreich",
+      "description": "Nationale Schutzgebiete Oberösterreich"
+    },
+    {
+      "kind": "layer",
+      "name": "2",
+      "title": "Europaschutzgebiet (Natura2000) Oberösterreich",
+      "description": "Europaschutzgebiet (Natura2000) Oberösterreich"
+    },
+    {
+      "kind": "layer",
+      "name": "3",
+      "title": "Nationalpark Zonierung Oberösterreich",
+      "description": "Nationalpark Zonierung Oberösterreich"
+    },
+    {
+      "kind": "layer",
+      "name": "4",
+      "title": "Naturdenkmäler Oberösterreich",
+      "description": "Naturdenkmäler Oberösterreich"
+    },
+    {
+      "kind": "layer",
+      "name": "5",
+      "title": "Wasserschutzgebiete in Oberösterreich",
+      "description": "Wasserschutzgebiete in Oberösterreich"
+    },
+    {
+      "kind": "layer",
+      "name": "6",
+      "title": "Windkraftmasterplan Ausschlusszone Oberösterreich",
+      "description": "Windkraftmasterplan Ausschlusszone Oberösterreich"
+    },
+    {
+      "kind": "layer",
+      "name": "7",
+      "title": "Landschaftserhebungen - Abgrenzungen der Erhebungsflächen gesamt Oberösterreich",
+      "description": "Landschaftserhebungen - Abgrenzungen der Erhebungsflächen gesamt Oberösterreich"
+    },
+    {
+      "kind": "layer",
+      "name": "8",
+      "title": "Flächenwidmung Widmungen Flächen Oberösterreich",
+      "description": "Flächenwidmung Widmungen Flächen Oberösterreich"
+    },
+    {
+      "kind": "layer",
+      "name": "9",
+      "title": "Flächenwidmung Geschossbezogen Oberösterreich",
+      "description": "Flächenwidmung Geschossbezogen Oberösterreich"
+    },
+    {
+      "kind": "layer",
+      "name": "10",
+      "title": "Flächenwidmung Überlagerung Grünland Oberösterreich",
+      "description": "Flächenwidmung Überlagerung Grünland Oberösterreich"
+    },
+    {
+      "kind": "layer",
+      "name": "11",
+      "title": "Flächenwidmung Überlagerung Bauland Oberösterreich",
+      "description": "Flächenwidmung Überlagerung Bauland Oberösterreich"
+    },
+    {
+      "kind": "layer",
+      "name": "12",
+      "title": "Flächenwidmung Überlagerung Vorbehaltsflächen Oberösterreich",
+      "description": "Flächenwidmung Überlagerung Vorbehaltsflächen Oberösterreich"
+    },
+    {
+      "kind": "layer",
+      "name": "13",
+      "title": "Flächenwidmung Überlagerung Schipiste Oberösterreich",
+      "description": "Flächenwidmung Überlagerung Schipiste Oberösterreich"
+    },
+    {
+      "kind": "layer",
+      "name": "14",
+      "title": "Flächenwidmung Widmungen Linien Oberösterreich",
+      "description": "Flächenwidmung Widmungen Linien Oberösterreich"
+    },
+    {
+      "kind": "layer",
+      "name": "15",
+      "title": "Flächenwidmung Einrichtungen Oberösterreich",
+      "description": "Flächenwidmung Einrichtungen Oberösterreich"
+    },
+    {
+      "kind": "layer",
+      "name": "16",
+      "title": "Flächenwidmung Widmungen Punkte Oberösterreich",
+      "description": "Flächenwidmung Widmungen Punkte Oberösterreich"
+    },
+    {
+      "kind": "layer",
+      "name": "17",
+      "title": "Almen Oberösterreich",
+      "description": "Almen Oberösterreich"
+    },
+    {
+      "kind": "layer",
+      "name": "18",
+      "title": "Schulen Punkte Oberösterreich",
+      "description": "Schulen Punkte Oberösterreich"
+    },
+    {
+      "kind": "layer",
+      "name": "19",
+      "title": "Biotopkartierung - Abgrenzungen der Biotopflächen Oberösterreich",
+      "description": "Biotopkartierung - Abgrenzungen der Biotopflächen Oberösterreich"
+    },
+    {
+      "kind": "layer",
+      "name": "20",
+      "title": "Wildtierkorridore (Gelb-Zonen) Oberösterreich",
+      "description": "Wildtierkorridore (Gelb-Zonen) Oberösterreich"
+    },
+    {
+      "kind": "layer",
+      "name": "21",
+      "title": "Wildtierkorridore (Rot-Zonen) Oberösterreich",
+      "description": "Wildtierkorridore (Rot-Zonen) Oberösterreich"
+    },
+    {
+      "kind": "layer",
+      "name": "22",
+      "title": "Wildtierlebensräume Oberösterreich",
+      "description": "Wildtierlebensräume Oberösterreich"
+    },
+    {
+      "kind": "layer",
+      "name": "23",
+      "title": "Wildtierkorridore Oberösterreich",
+      "description": "Wildtierkorridore Oberösterreich"
+    },
+    {
+      "kind": "layer",
+      "name": "24",
+      "title": "Kinderbildungs- und -betreuungseinrichtungen Oberösterreich",
+      "description": "Kinderbildungs- und -betreuungseinrichtungen Oberösterreich"
+    },
+    {
+      "kind": "layer",
+      "name": "25",
+      "title": "Negativzonen Kiesleitplan Oberösterreich",
+      "description": "Negativzonen Kiesleitplan Oberösterreich"
+    },
+    {
+      "kind": "layer",
+      "name": "26",
+      "title": "Vorbehaltszonen Kiesleitplan (Überarbeitungsbereiche) Oberösterreich",
+      "description": "Vorbehaltszonen Kiesleitplan (Überarbeitungsbereiche) Oberösterreich"
+    },
+    {
+      "kind": "layer",
+      "name": "27",
+      "title": "Konfliktzonen Kiesleitplan 1997 Oberösterreich",
+      "description": "Konfliktzonen Kiesleitplan 1997 Oberösterreich"
+    },
+    {
+      "kind": "layer",
+      "name": "28",
+      "title": "Grünzonen - Regionale Raumordnungsprogramme Oberösterreich",
+      "description": "Grünzonen - Regionale Raumordnungsprogramme Oberösterreich"
+    },
+    {
+      "kind": "layer",
+      "name": "29",
+      "title": "Gebäude (LoD1) Oberösterreich",
+      "description": "Gebäude (LoD1) Oberösterreich"
+    }
+  ]
+}
