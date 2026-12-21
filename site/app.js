@@ -282,6 +282,7 @@ function render() {
   box.hidden = !total;
   if (!total) drawEmpty();
   sort.value = state.sort;
+  box.dataset.sort = state.sort;
   sort.options[0].textContent = result.terms.some((t) => !t.neg) ? 'Beste Treffer' : 'Empfohlen';
 }
 

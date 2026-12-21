@@ -169,6 +169,32 @@
     ctx.font = (weight || '600') + ' ' + sizePx + FONT; ctx.fillStyle = color; ctx.fillText(text, x, y);
   }
 
+  // Labels that must stay readable at any zoom: a dark rim lifts them off the marks, and a label that would run into
+  // one already set is left out. Call them in order of importance. Returns whether the label was drawn.
+  var taken = [];
+  function clearLabels() { taken = []; }
+  function reserve(x, y, w, h) {
+    for (var i = 0; i < taken.length; i++) { var t = taken[i]; if (x < t[0] + t[2] && x + w > t[0] && y < t[1] + t[3] && y + h > t[1]) return false; }
+    taken.push([x, y, w, h]); return true;
+  }
+  function tag(lines, x, y, px, k, color, weight, force) {
+    if (typeof lines === 'string') lines = [lines];
+    // Drawn in screen pixels: a tiny font enlarged by the camera would lose its letter spacing.
+    var c = cam(), sx = x * k + c.x, sy = y * k + c.y, step = px * 1.18, drawn = false;
+    ctx.save(); ctx.setTransform(size.dpr, 0, 0, size.dpr, 0, 0);
+    ctx.font = (weight || '600') + ' ' + px + FONT;
+    var w = lines.reduce(function (m, l) { return Math.max(m, ctx.measureText(l).width); }, 0);
+    var left = ctx.textAlign === 'center' ? sx - w / 2 : sx;
+    // y is the middle of the last line; further lines stand above it.
+    if (reserve(left - 2, sy - (lines.length - 1) * step - step / 2, w + 4, lines.length * step) || force) {
+      ctx.lineJoin = 'round'; ctx.lineWidth = 4; ctx.strokeStyle = 'rgba(11,16,32,0.88)'; ctx.fillStyle = color;
+      lines.forEach(function (l, i) { var ly = sy - (lines.length - 1 - i) * step; ctx.strokeText(l, sx, ly); ctx.fillText(l, sx, ly); });
+      drawn = true;
+    }
+    ctx.restore();
+    return drawn;
+  }
+
   function ribbon(c, alpha) {
     var s = c.source, n = visibleCount(c);
     if (!s || !n) return;
@@ -202,11 +228,6 @@
   function drawFlow(k, box) {
     var hl = S.sel ? related(S.sel) : null, filt = filtering();
     ctx.textBaseline = 'middle';
-    groups.forEach(function (g) {
-      ctx.globalAlpha = 1;
-      label(g.label, g.x, g.y + LANEHEAD / 2 - 4, Math.min(40, Math.max(20, 13 / k)), GROUP);
-    });
-
     clusters.forEach(function (c) {
       var on = !filt || (c.source && isOn(c.source, hl)) || c.list.some(function (p) { return isOn(p, hl); });
       ribbon(c, on ? (S.sel && c.source === S.sel ? 0.62 : filt ? 0.42 : S.portrait ? 0.2 : 0.3) : 0.05);
@@ -228,7 +249,7 @@
       ctx.strokeRect(n.x, n.y, n.w, n.h);
       ctx.fillStyle = color; ctx.fillRect(n.x, n.y, 4, HEAD);
       var nameSize = Math.min(30, Math.max(13, 11 / k));
-      if (k * nameSize >= 5) {
+      if (k * nameSize >= 9.5) {
         ctx.font = '600 ' + nameSize + FONT;
         var total = n.rows.length > n.shown.length && k * 11 >= 6.5 ? String(n.rows.length) : '';
         ctx.fillStyle = INK;
@@ -263,7 +284,7 @@
       var labelOn = !filt || (c.source && isOn(c.source, hl)) || c.list.some(function (p) { return isOn(p, hl); });
       ctx.globalAlpha = !shownCount ? 0.25 : labelOn ? 1 : 0.2;
       var fs = Math.min(30, Math.max(14, 11 / k));
-      if (k * fs >= 5) label(fitText((c.source ? c.source.name : 'Ohne Verknüpfung zu einer Quelle') + '  ' + shownCount, c.cols * PITCH), c.x, c.y + CLABEL / 2 - 2, fs, color);
+      if (k * fs >= 9.5) label(fitText((c.source ? c.source.name : 'Ohne Verknüpfung zu einer Quelle') + '  ' + shownCount, c.cols * PITCH), c.x, c.y + CLABEL / 2 - 2, fs, color);
       for (var i = 0; i < c.list.length; i++) {
         var p = c.list[i];
         if (!inTime(p)) continue;
@@ -284,7 +305,30 @@
         ctx.textAlign = 'left';
       }
     });
+    flowLabels(k, hl, filt);
     ctx.globalAlpha = 1;
+  }
+
+  function short(name) { return name.length > 27 ? name.slice(0, 26).trim() + '…' : name; }
+  // Seen from afar no name fits into its box. The most used sources and the largest groups get theirs at reading size.
+  function flowLabels(k, hl, filt) {
+    ctx.globalAlpha = 1; ctx.textAlign = 'left';
+    var small = size.w < 700;
+    groups.forEach(function (g) { tag(g.label, g.x, g.y + LANEHEAD - 8 / k - 6, small ? 12 : 13, k, '#ffffff', '650', true); });
+    if (k * Math.min(30, Math.max(14, 11 / k)) < 9.5) {
+      clusters.slice().sort(function (a, b) { return b.list.length - a.list.length; }).forEach(function (c) {
+        var n = visibleCount(c);
+        if (!n || (filt && !((c.source && isOn(c.source, hl)) || c.list.some(function (p) { return isOn(p, hl); })))) return;
+        tag(short(c.source ? c.source.name : 'Ohne Verknüpfung') + '  ' + n, c.x, c.y + CLABEL - 8 / k, 11.5, k, c.source ? themeById[c.source.theme].color : GROUP);
+      });
+    }
+    if (k * Math.min(30, Math.max(13, 11 / k)) < 9.5) {
+      sources.slice().sort(function (a, b) { return b.used.length - a.used.length || b.rows.length - a.rows.length; }).forEach(function (n) {
+        if (n.used.length < 5 && n.rows.length < 300 && !filt) return;
+        if (filt && !isOn(n, hl)) return;
+        tag(short(n.name), n.x, n.y + 8 / k, 11, k, INK);
+      });
+    }
   }
 
   function pickFlow(p, k) {
@@ -309,13 +353,16 @@
   // ---------- Landkarte ----------
   function project(lon, lat) { return [(lon - LON0) * COS * MAPK, (LAT1 - lat) * MAPK]; }
 
+  var LABELOFF = { Wien: [0, -70], Oberösterreich: [-60, 70], Tirol: [-60, 60], Salzburg: [30, 60], Niederösterreich: [-40, -110], Steiermark: [-120, -20], Kärnten: [-60, -20], Burgenland: [30, 40], Vorarlberg: [0, 60] };
   function layoutMap() {
     var maxX = 0, maxY = 0;
     landLabels = Object.keys(laender).map(function (name) {
       var ring = laender[name].reduce(function (a, b) { return b.length > a.length ? b : a; });
       var sx = 0, sy = 0;
       ring.forEach(function (pt) { var xy = project(pt[0], pt[1]); sx += xy[0]; sy += xy[1]; maxX = Math.max(maxX, xy[0]); maxY = Math.max(maxY, xy[1]); });
-      return { name: name, x: sx / ring.length, y: sy / ring.length };
+      // A little off the middle where a capital and its entries would lie under the name.
+      var off = LABELOFF[name] || [0, 0];
+      return { name: name, x: sx / ring.length + off[0], y: sy / ring.length + off[1] };
     });
     pubs.forEach(function (p) { var xy = project(p.lon, p.lat); p.x = xy[0]; p.y = xy[1]; p.r = 1.2 + Math.sqrt(p.count) * 0.34; });
     pubs.sort(function (a, b) { return a.count - b.count; });
@@ -336,7 +383,7 @@
         n.mx = c[0] + radius * Math.cos(angle); n.my = c[1] + radius * Math.sin(angle);
       });
     });
-    var pitch = 12, top = maxY + 110;
+    var pitch = 12, top = maxY + (S.portrait ? 210 : 110);
     if (S.portrait) {
       // On a tall screen the nationwide entries become a field that fills the space under the map.
       var rect = canvas.getBoundingClientRect(), room = maxX * (rect.height / Math.max(1, rect.width)) - top - 30;
@@ -345,7 +392,7 @@
     var cols = Math.floor(maxX / pitch);
     national.sort(function (a, b) { return (b.source ? 1 : 0) - (a.source ? 1 : 0) || themeOrder[a.theme] - themeOrder[b.theme] || b.score - a.score; });
     national.forEach(function (n, i) { n.mx = (i % cols) * pitch + pitch / 2; n.my = top + Math.floor(i / cols) * pitch + pitch / 2; n.ms = Math.max(1, pitch / 19); });
-    strip = { y: top - 34, count: national.length };
+    strip = { y: top - (S.portrait ? 60 : 34), count: national.length };
     worlds.map.w = maxX; worlds.map.h = top + Math.ceil(national.length / cols) * pitch + 10;
   }
 
@@ -402,17 +449,20 @@
     }
 
     ctx.globalAlpha = 1;
-    if (k < 1.5) landLabels.forEach(function (l) { ctx.textAlign = 'center'; label(l.name, l.x, l.y, Math.min(30, Math.max(11, 13 / k)), '#7f8aa3', '600'); });
-    ctx.textAlign = 'left';
     // Place names appear as you zoom in: first the most active municipalities, then all.
     var minCount = k >= 4.2 ? 0 : k >= 2.2 ? 45 : k >= 1.2 ? 140 : 100000;
-    var ps = 11 / k;
-    pubs.forEach(function (p) {
-      if (p.count < minCount && !p.hit && S.pub !== p) return;
-      if (p.x < box.l || p.x > box.r || p.y < box.t || p.y > box.b) return;
-      label(p.name, p.x + p.r * s + 5 / k, p.y, ps, p.hit || S.pub === p ? '#ffffff' : '#c9d1e2', p.hit || S.pub === p ? '600' : '400');
-    });
-    if (strip) label('Österreichweit: ' + strip.count + ' Einträge ohne festen Ort', 0, strip.y, Math.min(30, Math.max(15, 13 / k)), GROUP);
+    if (strip) tag('Österreichweit: ' + strip.count + ' Einträge ohne festen Ort', 0, strip.y, 13, k, INK, '600', true);
+    if (k < 1.5) {
+      ctx.textAlign = 'center';
+      landLabels.forEach(function (l) { tag(l.name, l.x, l.y, size.w < 700 ? 11 : 14, k, '#ffffff'); });
+      ctx.textAlign = 'left';
+    }
+    for (var i = pubs.length - 1; i >= 0; i--) {
+      var p = pubs[i], chosen = p.hit || S.pub === p;
+      if (p.count < minCount && !chosen) continue;
+      if (p.x < box.l || p.x > box.r || p.y < box.t || p.y > box.b) continue;
+      tag(p.name, p.x + p.r * s + 5 / k, p.y, 11.5, k, chosen ? '#ffffff' : '#d5dbe8', chosen ? '600' : '500', S.pub === p);
+    }
   }
 
   function pickMap(p, k) {
@@ -619,14 +669,16 @@
         pl.forEach(function (text, i) { ctx.fillText(text, n.px, n.py + (i - (pl.length - 1) / 2) * ps * 1.15); });
       }
     });
-    gclusters.forEach(function (c) {
-      var fs = Math.max(10.5 / k, Math.min(30, c.r * 0.12));
-      if (fs * k < 9.5 || k > 2.6) return;
+    // A name never covers one of the larger clusters.
+    if (k <= 2.6) gclusters.forEach(function (c) { if (c.r * k > 16) taken.push([(c.x - c.r * 0.75) * k + cam().x, (c.y - c.r * 0.75) * k + cam().y, c.r * 1.5 * k, c.r * 1.5 * k]); });
+    // Largest clusters first: where space runs out, the small ones wait until someone zooms in.
+    if (k <= 2.6) gclusters.forEach(function (c) {
+      var px = Math.max(11, Math.min(30, c.r * 0.12) * k), fs = px / k;
       ctx.font = '600 ' + fs + FONT;
       // Up to two lines, a little wider than the cluster, sitting just above it.
       var lines = wrap(c.label, Math.max(c.r * 2.6, 84 / k), 2);
-      ctx.globalAlpha = 0.92 * settle; ctx.fillStyle = c.color === MUTED ? GROUP : c.color;
-      lines.forEach(function (text, i) { ctx.fillText(text, c.x, c.y - c.r - fs * 0.45 - (lines.length - 1 - i) * fs * 1.15); });
+      ctx.globalAlpha = settle;
+      tag(lines, c.x, c.y - c.r - fs * 0.45, px, k, c.color === MUTED ? GROUP : c.color);
     });
     ctx.textAlign = 'left'; ctx.globalAlpha = 1;
   }
@@ -645,27 +697,29 @@
     var c = cam(), k = c.k, dpr = size.dpr;
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     ctx.globalAlpha = 1; ctx.globalCompositeOperation = 'source-over'; ctx.textAlign = 'left';
-    ctx.fillStyle = BG; ctx.fillRect(0, 0, size.w, size.h);
+    ctx.fillStyle = BG; ctx.fillRect(0, 0, size.w, size.h); clearLabels();
     ctx.setTransform(dpr * k, 0, 0, dpr * k, dpr * c.x, dpr * c.y);
     var box = { l: -c.x / k, t: -c.y / k, r: (size.w - c.x) / k, b: (size.h - c.y) / k };
     if (S.view === 'map') drawMap(k, box); else if (S.view === 'galaxy') drawGalaxy(k, box); else drawFlow(k, box);
     ctx.globalAlpha = 1;
   }
 
-  function fitTo(x, y, w, h, margin) {
+  function fitTo(x, y, w, h, margin, right) {
     var c = cam(), m = margin === undefined ? 24 : margin;
+    right = right || 0;
     // The top strip stays free for the status line and the zoom buttons.
-    var top = 38;
-    c.k = Math.min(12, Math.min((size.w - m * 2) / w, (size.h - top - m * 2) / h));
-    c.x = (size.w - w * c.k) / 2 - x * c.k;
-    c.y = top + (size.h - top - h * c.k) / 2 - y * c.k;
+    var top = 44, below = !groupbar.hidden || !timebar.hidden ? 52 : 0;
+    c.k = Math.min(12, Math.min((size.w - right - m * 2) / w, (size.h - top - below - m * 2) / h));
+    c.x = (size.w - right - w * c.k) / 2 - x * c.k;
+    c.y = top + (size.h - top - below - h * c.k) / 2 - y * c.k;
     draw();
   }
   function fit() {
     var w = world(), c = cam();
     // The portrait Geflecht is a tall page: fit its width and start at the top, the rest is one swipe away.
-    if (S.portrait && S.view !== 'map' && S.view !== 'galaxy') { c.k = (size.w - 24) / w.w; c.x = 12; c.y = 48; draw(); return; }
-    fitTo(w.x || 0, w.y || 0, w.w, w.h);
+    if (S.portrait && S.view !== 'map' && S.view !== 'galaxy') { c.k = (size.w - 24) / w.w; c.x = 12; c.y = 64; draw(); return; }
+    // The names beside the project groups in the Geflecht run wider than the groups.
+    fitTo(w.x || 0, w.y || 0, w.w, w.h, undefined, camKey() === 'flow' ? 130 : 0);
   }
   function zoomAt(sx, sy, factor) {
     var c = cam(), k = Math.min(S.view === 'map' ? 30 : 12, Math.max(0.04, c.k * factor));
@@ -697,9 +751,8 @@
     var close = el('button', 'Schließen', 'aclose'); close.type = 'button';
     close.addEventListener('click', function () { select(null); });
     panel.appendChild(close);
-    var c = cam(), sx;
     if (S.pub) {
-      var p = S.pub; sx = p.x * c.k + c.x;
+      var p = S.pub;
       panel.appendChild(el('p', 'Gemeinde in ' + p.land, 'ameta'));
       panel.appendChild(el('h2', p.name));
       panel.appendChild(el('p', p.count + (p.count === 1 ? ' Datensatz' : ' Datensätze') + ' auf data.gv.at. Bei den meisten Gemeinden sind das vor allem Budgetdaten, bei aktiven kommen eigene Daten dazu.'));
@@ -711,7 +764,7 @@
       ext.href = 'https://www.data.gv.at/datasets?locale=de&query=' + encodeURIComponent(p.name); ext.rel = 'noopener';
       panel.appendChild(ext);
     } else {
-      var n = S.sel; sx = (S.view === 'map' ? n.mx : S.view === 'galaxy' ? n.px : n.x) * c.k + c.x;
+      var n = S.sel;
       panel.appendChild(el('p', themeById[n.theme].label + ', ' + TYPE[n.type] + (n.year ? ', seit ' + n.year : '') + ', ' + n.provider, 'ameta'));
       panel.appendChild(el('h2', n.name));
       if (S.row) panel.appendChild(el('p', S.row.label + (S.row.weight ? ', ' + S.row.weight + ' Datensätze' : ''), 'arow'));
@@ -726,8 +779,7 @@
       link.href = '../e/' + n.id + '/' + (query && n.rows.length ? '?q=' + encodeURIComponent(query) : '');
       panel.appendChild(link);
     }
-    // The card goes to the side away from what was selected.
-    panel.classList.toggle('right', sx < size.w / 2);
+    panel.parentNode.scrollTop = 0;
   }
 
   function select(node, row, pub) { S.sel = node || null; S.row = row || null; S.pub = pub || null; showPanel(); draw(); }
@@ -735,10 +787,10 @@
   function updateStatus(extra) {
     var text;
     if (extra) text = extra;
-    else if (S.view === 'map') text = pubs.length + ' Gemeinden mit offenen Daten, ' + nodes.length + ' Einträge';
+    else if (S.view === 'map') text = pubs.length.toLocaleString('de-AT') + ' Gemeinden mit offenen Daten, ' + nodes.length + ' Einträge';
     else if (S.view === 'time') text = projects.filter(inTime).length + ' Projekte bis ' + S.year;
     else if (S.view === 'galaxy') text = nodes.length + ' Einträge in ' + gclusters.length + ' Gruppen';
-    else text = sources.length + ' Quellen, ' + projects.length + ' Projekte, ' + counts.resources + ' Inhalte';
+    else text = sources.length + ' Quellen, ' + projects.length + ' Projekte, ' + counts.resources.toLocaleString('de-AT') + ' Inhalte';
     status.textContent = text;
   }
 
@@ -786,12 +838,13 @@
     if (view === 'time') { S.year = S.maxYear; yearInput.value = String(S.year); yearLabel.textContent = String(S.year); }
     showPanel();
     resize();
-    var first = !cam().fitted;
+    // Geflecht and Zeitreise share a camera, but the year control takes room at the bottom.
+    var first = !cam().fitted || (camKey() === 'flow' && !S.sel);
     if (first) { cam().fitted = true; fit(); }
     // The first visit to the galaxy lets everything fly out from the middle into its place.
     if (view === 'galaxy' && first) { nodes.forEach(function (n) { n.px = 0; n.py = 0; }); layoutGalaxy(gmode, true); }
     // On a tall screen the projects sit below the sources. The time view starts there, because that is where things appear.
-    if (view === 'time' && S.portrait && clusters.length) { cam().y = 48 - (clusters[0].y - 200) * cam().k; }
+    if (view === 'time' && S.portrait && clusters.length) { cam().y = 64 - clusters[0].y * cam().k; }
     if (S.words.length) search(); else { updateStatus(); draw(); }
   }
 
@@ -818,13 +871,22 @@
       var w = block ? o.w : 16, h = block ? o.h : 16;
       l = Math.min(l, x); t = Math.min(t, y); r = Math.max(r, x + w); b = Math.max(b, y + h);
     });
-    fitTo(l, t, r - l, b - t, 50);
+    fitTo(l, t, r - l, b - t, 50, map ? 0 : 130);
+  }
+
+  // On a phone the themes are a sheet; the button that opens it shows which one is chosen.
+  var guide = $('aguide'), guideButton = document.querySelector('.athemes');
+  function closeGuide() { if (guide.hidePopover && guide.matches(':popover-open')) guide.hidePopover(); }
+  function markTheme() {
+    Array.prototype.forEach.call(legend.children, function (c) { c.setAttribute('aria-pressed', String(c.dataset.theme === S.theme)); });
+    guideButton.classList.toggle('on', !!S.theme);
+    if (S.theme) guideButton.style.setProperty('--c', themeById[S.theme].color);
   }
 
   function preset(name) {
     presets.forEach(function (b) { b.setAttribute('aria-pressed', 'false'); });
     S.ai = false; S.theme = ''; q.value = ''; S.words = [];
-    Array.prototype.forEach.call(legend.children, function (c) { c.setAttribute('aria-pressed', 'false'); });
+    markTheme(); closeGuide();
     if (name === 'wien' && byId['wien-ogd']) { setView('flow'); search(); S.sel = byId['wien-ogd']; showPanel(); focusOn(S.sel); }
     else if (name === 'ki') {
       setView('flow'); S.ai = true; search(); fit();
@@ -914,13 +976,14 @@
   }).then(function (data) {
     build(data[0], data[1]);
     THEMES.forEach(function (t) {
-      if (!nodes.some(function (n) { return n.theme === t.id; })) return;
+      var count = nodes.filter(function (n) { return n.theme === t.id; }).length;
+      if (!count) return;
       var b = el('button', t.label, 'atheme'); b.type = 'button';
+      b.appendChild(el('span', String(count)));
       b.style.setProperty('--c', t.color); b.setAttribute('aria-pressed', 'false'); b.dataset.theme = t.id;
       b.addEventListener('click', function () {
         S.theme = S.theme === t.id ? '' : t.id;
-        Array.prototype.forEach.call(legend.children, function (c) { c.setAttribute('aria-pressed', String(c.dataset.theme === S.theme)); });
-        draw();
+        markTheme(); closeGuide(); draw();
       });
       legend.appendChild(b);
     });

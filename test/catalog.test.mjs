@@ -5,7 +5,7 @@ import { classify, nextState } from '../scripts/check.mjs';
 import { gate, proveApi, afterFailure, ServiceError, modelServiceFault } from '../scripts/enrich.mjs';
 import { excerpt } from '../scripts/samples.mjs';
 import { extractUrl, decide } from '../scripts/submit.mjs';
-import { assemble, score, themeOf, locate, fateOf, survival, badgeSvg } from '../scripts/build.mjs';
+import { assemble, score, themeOf, locate, fateOf, survival, badgeSvg, nightSvg, viewOf } from '../scripts/build.mjs';
 import { diffDetails, recordChange, complete } from '../scripts/changes.mjs';
 import worker, { handleRpc, search, searchResources } from '../mcp/worker.mjs';
 import { toEntry, dueForCheck, facts } from '../scripts/import-apps.mjs';
@@ -458,4 +458,21 @@ test('Abzeichen: gültiges SVG mit Zahl und ohne fremdes Markup', () => {
   assert.match(svg, /^<svg [^>]*role="img"/);
   assert.match(svg, /202 Projekte bauen darauf/);
   assert.match(badgeSvg(1), /1 Projekt baut darauf/);
+});
+
+test('the night picture draws every light and every state', () => {
+  const svg = nightSvg({ width: 10, height: 5, lands: ['M0 0h9z', 'M1 1h2z'], lights: [[1, 2, 1], [3, 4, 1], [5, 1, 400]] });
+  assert.equal(svg.match(/fill-rule/g).length, 1);
+  assert.equal(svg.match(/<path d=/g).length, 2);
+  // Each light twice: once as halo, once as core.
+  for (const at of ['M1 2h0', 'M3 4h0', 'M5 1h0']) assert.equal(svg.split(at).length - 1, 2);
+});
+
+test('the header band shows the place, then the state, otherwise the whole country', () => {
+  const linz = viewOf({ land: 'Oberösterreich', place: 'Linz' });
+  assert.equal(linz.label, 'Linz');
+  assert.ok(linz.x > 0.5 && linz.x < 0.8 && linz.y > 0.1 && linz.y < 0.5);
+  assert.equal(viewOf({ land: 'Tirol' }).label, 'Tirol');
+  assert.ok(viewOf({ land: 'Tirol' }).x < viewOf({ land: 'Wien' }).x);
+  assert.equal(viewOf({ land: 'AT' }).label, undefined);
 });
