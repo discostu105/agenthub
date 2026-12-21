@@ -1,0 +1,24 @@
+id: tiss-api
+name: TISS-API der TU Wien
+type: api
+summary: Öffentliche Schnittstelle des Informationssystems der TU Wien, die Lehrveranstaltungsdaten ohne Anmeldung als XML liefert. Community-Werkzeuge bauen darauf Kalender und Kommandozeilen-Clients.
+provider:
+  name: TU Wien
+  level: forschung
+commercial: false
+urls:
+  home: https://tiss.tuwien.ac.at/
+  probe: https://tiss.tuwien.ac.at/api/course/185A91-2024W
+access:
+  auth: none
+  formats:
+    - XML
+region: Wien
+tags:
+  - bildung
+  - hochschulen
+  - lehrveranstaltungen
+provenance:
+  source: seed
+  generated: llm
+  added: 2026-12-21

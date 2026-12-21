@@ -1,0 +1,27 @@
+id: wien-wmts
+name: Kartenkacheln der Stadt Wien (WMTS)
+type: api
+summary: Stadtplan, Orthofotos und Basiskarte der Stadt Wien als Kacheldienst. Eignet sich als Hintergrundkarte für Web- und App-Karten von Wien.
+provider:
+  name: Stadt Wien
+  level: gemeinde
+commercial: false
+urls:
+  home: https://maps.wien.gv.at/
+  probe: https://maps.wien.gv.at/wmts/1.0.0/WMTSCapabilities.xml
+access:
+  auth: none
+  formats:
+    - WMTS
+region: Wien
+tags:
+  - karten
+  - geodaten
+  - orthofoto
+describe:
+  - kind: wmts
+    url: https://maps.wien.gv.at/wmts/1.0.0/WMTSCapabilities.xml
+provenance:
+  source: seed
+  generated: llm
+  added: 2026-12-21

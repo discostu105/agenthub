@@ -1,0 +1,25 @@
+id: firmenbuchsuche-mcp
+name: Firmenbuchsuche MCP
+type: project
+ai: true
+summary: Suche im österreichischen Firmenbuch mit frei zugänglichem MCP-Server ohne Schlüssel. Spiegelt die Firmenbuchdaten aus der offenen Schnittstelle der Justiz.
+provider:
+  name: firmenbuchsuche.at
+  level: community
+commercial: false
+urls:
+  home: https://firmenbuchsuche.at/
+access:
+  auth: none
+  license: MIT
+region: AT
+tags:
+  - mcp
+  - firmenbuch
+  - unternehmen
+builds_on:
+  - firmenbuch-hvd
+provenance:
+  source: seed
+  generated: llm
+  added: 2026-12-21

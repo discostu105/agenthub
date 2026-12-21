@@ -1,0 +1,23 @@
+id: wiener-netze-smartmeter
+name: WienerNetzeSmartmeter
+type: project
+summary: Home-Assistant-Integration, die Verbrauchsdaten von Smart Metern der Wiener Netze mit dem Kundenkonto ausliest. Nutzt eine inoffizielle Schnittstelle des Kundenportals.
+provider:
+  name: DarwinsBuddy
+  level: community
+commercial: false
+urls:
+  home: https://github.com/DarwinsBuddy/WienerNetzeSmartmeter
+  repo: https://github.com/DarwinsBuddy/WienerNetzeSmartmeter
+access:
+  auth: registration
+  license: MIT
+region: Wien
+tags:
+  - energie
+  - smart-meter
+  - home-assistant
+provenance:
+  source: seed
+  generated: llm
+  added: 2026-12-21

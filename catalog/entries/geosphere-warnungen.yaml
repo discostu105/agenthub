@@ -1,0 +1,24 @@
+id: geosphere-warnungen
+name: GeoSphere Wetterwarnungen
+type: api
+summary: Unwetterwarnungen von GeoSphere Austria pro Koordinate oder als Übersicht im GeoJSON-Format. Wird von Hausautomations-Projekten genutzt, ist aber nicht offiziell dokumentiert.
+provider:
+  name: GeoSphere Austria
+  level: bund
+commercial: false
+urls:
+  home: https://warnungen.zamg.at/
+  probe: https://warnungen.zamg.at/wsapp/api/getWarnstatus
+access:
+  auth: none
+  formats:
+    - GeoJSON
+region: AT
+tags:
+  - warnungen
+  - wetter
+example: curl "https://warnungen.zamg.at/wsapp/api/getWarningsForCoords?lon=16.37&lat=48.21&lang=de"
+provenance:
+  source: seed
+  generated: llm
+  added: 2026-12-21

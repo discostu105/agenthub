@@ -1,0 +1,28 @@
+id: vogis-geoserver
+name: VoGIS Geodienste Vorarlberg
+type: api
+summary: Geodaten des Vorarlberger Geografischen Informationssystems mit Hunderten Ebenen als WFS und WMS. Grundlage für Karten, Raumplanung und Umweltanwendungen in Vorarlberg.
+provider:
+  name: Land Vorarlberg
+  level: land
+commercial: false
+urls:
+  home: https://vorarlberg.at/-/geodaten-des-vorarlberger-geografischen-informationssystems-vogis-nutzen?article_id=327499
+  probe: https://vogis.cnv.at/geoserver/ows?service=WFS&request=GetCapabilities
+access:
+  auth: none
+  formats:
+    - WFS
+    - WMS
+region: Vorarlberg
+tags:
+  - geodaten
+  - karten
+  - raumordnung
+describe:
+  - kind: wfs
+    url: https://vogis.cnv.at/geoserver/ows?service=WFS&request=GetCapabilities
+provenance:
+  source: seed
+  generated: llm
+  added: 2026-12-21

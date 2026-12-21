@@ -1,0 +1,78 @@
+{
+  "fetched": "2026-12-21T19:27:53.598Z",
+  "sources": [
+    {
+      "kind": "wms",
+      "url": "https://gis.stmk.gv.at/arcgis/services/OGD/OrthophotosSteiermark_Metadaten/MapServer/WMSServer?service=WMS&request=GetCapabilities",
+      "ok": true,
+      "count": 13
+    }
+  ],
+  "resources": [
+    {
+      "kind": "layer",
+      "name": "Windwurf_Paula_2008",
+      "title": "Windwurf Paula 2008"
+    },
+    {
+      "kind": "layer",
+      "name": "Windwurf_Murtal_2015",
+      "title": "Windwurf Murtal 2015"
+    },
+    {
+      "kind": "layer",
+      "name": "Windwurf_Vaia_2018",
+      "title": "Windwurf Vaia 2018"
+    },
+    {
+      "kind": "layer",
+      "name": "Borkenkaefer_Gesaesue_2018",
+      "title": "Borkenkaefer Gesaesue 2018"
+    },
+    {
+      "kind": "layer",
+      "name": "Windwurf_Murtal_2022",
+      "title": "Windwurf Murtal 2022"
+    },
+    {
+      "kind": "layer",
+      "name": "Flug_2003-2007",
+      "title": "Flug 2003-2007"
+    },
+    {
+      "kind": "layer",
+      "name": "Flug_2008-2011",
+      "title": "Flug 2008-2011"
+    },
+    {
+      "kind": "layer",
+      "name": "Flug_2011-2013",
+      "title": "Flug 2011-2013"
+    },
+    {
+      "kind": "layer",
+      "name": "Flug_2013-2015",
+      "title": "Flug 2013-2015"
+    },
+    {
+      "kind": "layer",
+      "name": "Flug_2016-2018",
+      "title": "Flug 2016-2018"
+    },
+    {
+      "kind": "layer",
+      "name": "Flug_2019-2021",
+      "title": "Flug 2019-2021"
+    },
+    {
+      "kind": "layer",
+      "name": "Flug_2022-2024",
+      "title": "Flug 2022-2024"
+    },
+    {
+      "kind": "layer",
+      "name": "Flug_aktuell",
+      "title": "Flug aktuell"
+    }
+  ]
+}

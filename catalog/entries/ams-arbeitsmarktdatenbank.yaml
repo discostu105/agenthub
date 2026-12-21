@@ -1,0 +1,25 @@
+id: ams-arbeitsmarktdatenbank
+name: AMS Arbeitsmarktdatenbank Open Data
+type: data-service
+summary: Monatliche Daten des Arbeitsmarktservice als CSV, darunter offene Lehrstellen, Lehrstellensuchende und Schulungsteilnahmen nach Beruf und Region. Grundlage für Analysen zu Arbeitsmarkt und Lehrlingsausbildung.
+provider:
+  name: Arbeitsmarktservice Österreich
+  level: bund
+commercial: false
+urls:
+  home: https://www.data.gv.at/datasets/cfe2ff7e9ad53c1ee053c630070ab121
+  docs: https://arbeitsmarktdatenbank.at/opendata/
+access:
+  auth: none
+  formats:
+    - CSV
+region: AT
+tags:
+  - arbeitsmarkt
+  - lehre
+  - bildung
+  - statistik
+provenance:
+  source: seed
+  generated: llm
+  added: 2026-12-21

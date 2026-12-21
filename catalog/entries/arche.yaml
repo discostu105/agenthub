@@ -1,0 +1,27 @@
+id: arche
+name: ARCHE Forschungsdatenrepositorium
+type: data-service
+summary: Repositorium des Austrian Centre for Digital Humanities an der Akademie der Wissenschaften für geisteswissenschaftliche Forschungsdaten. Abrufbar über REST, OAI-PMH, IIIF und RDF.
+provider:
+  name: ACDH-CH, Österreichische Akademie der Wissenschaften
+  level: forschung
+commercial: false
+urls:
+  home: https://arche.acdh.oeaw.ac.at/
+  probe: https://arche.acdh.oeaw.ac.at/api/describe
+access:
+  auth: none
+  formats:
+    - REST
+    - OAI-PMH
+    - IIIF
+    - RDF
+region: AT
+tags:
+  - forschungsdaten
+  - kulturerbe
+  - digital-humanities
+provenance:
+  source: seed
+  generated: llm
+  added: 2026-12-21

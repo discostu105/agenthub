@@ -1,0 +1,27 @@
+id: noe-geoserver
+name: Geodienste Land Niederösterreich
+type: api
+summary: Offene Geodaten des Landes Niederösterreich als WFS und WMS. Lassen sich direkt in GIS-Programme und Web-Karten einbinden.
+provider:
+  name: Land Niederösterreich
+  level: land
+commercial: false
+urls:
+  home: https://atlas.noe.gv.at/webgisatlas/
+  probe: https://sdi.noe.gv.at/at.gv.noe.geoserver/OGD/wfs?service=WFS&request=GetCapabilities
+access:
+  auth: none
+  formats:
+    - WFS
+    - WMS
+region: Niederösterreich
+tags:
+  - geodaten
+  - karten
+describe:
+  - kind: wfs
+    url: https://sdi.noe.gv.at/at.gv.noe.geoserver/OGD/wfs?service=WFS&request=GetCapabilities
+provenance:
+  source: seed
+  generated: llm
+  added: 2026-12-21

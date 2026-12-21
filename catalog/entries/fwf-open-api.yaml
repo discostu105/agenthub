@@ -1,0 +1,25 @@
+id: fwf-open-api
+name: FWF Open API
+type: api
+summary: Alle vom Wissenschaftsfonds FWF geförderten Projekte und Ergebnisse seit 1995, täglich aktualisiert und unter CC0. Der Lese-Schlüssel ist öffentlich dokumentiert.
+provider:
+  name: FWF Der Wissenschaftsfonds
+  level: bund
+commercial: false
+urls:
+  home: https://www.fwf.ac.at/en/discover/open-api
+  probe: https://openapi.fwf.ac.at/
+access:
+  auth: api-key
+  license: CC0
+  formats:
+    - JSON
+region: AT
+tags:
+  - forschung
+  - wissenschaft
+  - förderungen
+provenance:
+  source: seed
+  generated: llm
+  added: 2026-12-21

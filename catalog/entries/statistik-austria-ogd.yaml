@@ -1,7 +1,7 @@
 id: statistik-austria-ogd
 name: Statistik Austria Open Data
 type: data-service
-summary: Offene Datensätze der amtlichen Statistik zu Bevölkerung, Wirtschaft, Preisen und Gesellschaft. Die Daten sind maschinenlesbar und für eigene Analysen und Visualisierungen frei nutzbar.
+summary: Offene Datensätze der amtlichen Statistik zu Bevölkerung, Wirtschaft, Bildung, Preisen und Gesellschaft. Die Daten sind maschinenlesbar und für eigene Analysen und Visualisierungen frei nutzbar.
 provider:
   name: Statistik Austria
   level: bund
@@ -19,6 +19,10 @@ tags:
   - statistik
   - bevölkerung
   - wirtschaft
+  - bildung
+describe:
+  - kind: datagvat
+    url: https://www.data.gv.at/api/hub/search/search?filter=dataset&facets=%7B%22publisher%22%3A%5B%22Statistik%20Austria%22%5D%7D
 provenance:
   source: seed
   generated: llm

@@ -1,0 +1,28 @@
+id: gis-steiermark-ogd
+name: GIS-Steiermark OGD-Dienste
+type: api
+summary: Offene Kartendienste des Landes Steiermark, darunter Orthofotos, Klimakarten und Solarpotenzial. Lassen sich als WMS und über die ArcGIS-REST-Schnittstelle einbinden.
+provider:
+  name: Land Steiermark
+  level: land
+commercial: false
+urls:
+  home: https://gis.stmk.gv.at/arcgis/rest/services/OGD?f=json
+  probe: https://gis.stmk.gv.at/arcgis/services/OGD/OrthophotosSteiermark_Metadaten/MapServer/WMSServer?service=WMS&request=GetCapabilities
+access:
+  auth: none
+  formats:
+    - WMS
+    - ArcGIS REST
+region: Steiermark
+tags:
+  - geodaten
+  - karten
+  - orthofoto
+describe:
+  - kind: wms
+    url: https://gis.stmk.gv.at/arcgis/services/OGD/OrthophotosSteiermark_Metadaten/MapServer/WMSServer?service=WMS&request=GetCapabilities
+provenance:
+  source: seed
+  generated: llm
+  added: 2026-12-21

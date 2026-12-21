@@ -1,0 +1,23 @@
+id: webuntis
+name: WebUntis
+type: api
+commercial: true
+summary: Stundenplan- und Schulverwaltungssystem der Untis GmbH aus Stockerau, das viele österreichische Schulen nutzen. Mit einem Schulkonto lassen sich Stundenpläne lesend abfragen, worauf zahlreiche offene Clients aufbauen.
+provider:
+  name: Untis GmbH
+  level: unternehmen
+urls:
+  home: https://www.untis.com/
+access:
+  auth: registration
+  formats:
+    - JSON-RPC
+region: AT
+tags:
+  - bildung
+  - schulen
+  - stundenplan
+provenance:
+  source: seed
+  generated: llm
+  added: 2026-12-21

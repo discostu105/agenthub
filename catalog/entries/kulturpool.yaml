@@ -1,0 +1,27 @@
+id: kulturpool
+name: Kulturpool API
+type: api
+summary: Gemeinsame Schnittstelle zu den Sammlungen österreichischer Museen und Kultureinrichtungen, darunter Albertina, Belvedere, MAK und Wien Museum. Metadaten unter CC0 über REST, OAI-PMH und SPARQL.
+provider:
+  name: Kulturpool
+  level: bund
+commercial: false
+urls:
+  home: https://kulturpool.at/
+  docs: https://api.kulturpool.at/reference/
+access:
+  auth: none
+  license: CC0
+  formats:
+    - JSON
+    - OAI-PMH
+    - SPARQL
+region: AT
+tags:
+  - kultur
+  - museen
+  - kulturerbe
+provenance:
+  source: seed
+  generated: llm
+  added: 2026-12-21

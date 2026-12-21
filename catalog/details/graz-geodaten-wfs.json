@@ -1,0 +1,288 @@
+{
+  "fetched": "2026-12-21T19:27:53.598Z",
+  "sources": [
+    {
+      "kind": "wfs",
+      "url": "https://geodaten.graz.at/mapping/services/OGD_WFS/MapServer/WFSServer?service=WFS&request=GetCapabilities",
+      "ok": true,
+      "count": 55
+    }
+  ],
+  "resources": [
+    {
+      "kind": "layer",
+      "name": "OGD_WFS:Bohrpunkte",
+      "title": "Bohrpunkte"
+    },
+    {
+      "kind": "layer",
+      "name": "OGD_WFS:Baumkataster",
+      "title": "Baumkataster"
+    },
+    {
+      "kind": "layer",
+      "name": "OGD_WFS:Einsatzdienste",
+      "title": "Einsatzdienste"
+    },
+    {
+      "kind": "layer",
+      "name": "OGD_WFS:Krankenanstalten",
+      "title": "Krankenanstalten"
+    },
+    {
+      "kind": "layer",
+      "name": "OGD_WFS:SeniorInnen-_und_Pflegeheime",
+      "title": "SeniorInnen- und Pflegeheime"
+    },
+    {
+      "kind": "layer",
+      "name": "OGD_WFS:Apotheken",
+      "title": "Apotheken"
+    },
+    {
+      "kind": "layer",
+      "name": "OGD_WFS:Bibliotheken",
+      "title": "Bibliotheken"
+    },
+    {
+      "kind": "layer",
+      "name": "OGD_WFS:Bezirkssportplätze",
+      "title": "Bezirkssportplätze"
+    },
+    {
+      "kind": "layer",
+      "name": "OGD_WFS:Friedhoefe",
+      "title": "Friedhoefe"
+    },
+    {
+      "kind": "layer",
+      "name": "OGD_WFS:Kirchen_und_anerkannte_Religionsgemeinschaften",
+      "title": "Kirchen und anerkannte Religionsgemeinschaften"
+    },
+    {
+      "kind": "layer",
+      "name": "OGD_WFS:Oeffentliche_Brunnen",
+      "title": "Oeffentliche Brunnen"
+    },
+    {
+      "kind": "layer",
+      "name": "OGD_WFS:Oeffentliche_WC-Anlagen",
+      "title": "Oeffentliche WC-Anlagen"
+    },
+    {
+      "kind": "layer",
+      "name": "OGD_WFS:Servicestellen_und_Verwaltungseinheiten",
+      "title": "Servicestellen und Verwaltungseinheiten"
+    },
+    {
+      "kind": "layer",
+      "name": "OGD_WFS:Zivilschutzsirenen",
+      "title": "Zivilschutzsirenen"
+    },
+    {
+      "kind": "layer",
+      "name": "OGD_WFS:Erwachsenenbildung",
+      "title": "Erwachsenenbildung"
+    },
+    {
+      "kind": "layer",
+      "name": "OGD_WFS:Hoehere_und_Berufsbildende_Schulen",
+      "title": "Hoehere und Berufsbildende Schulen"
+    },
+    {
+      "kind": "layer",
+      "name": "OGD_WFS:Kindergaerten",
+      "title": "Kindergaerten"
+    },
+    {
+      "kind": "layer",
+      "name": "OGD_WFS:Kinderhorte",
+      "title": "Kinderhorte"
+    },
+    {
+      "kind": "layer",
+      "name": "OGD_WFS:Kinderkrippen",
+      "title": "Kinderkrippen"
+    },
+    {
+      "kind": "layer",
+      "name": "OGD_WFS:Jugendzentren",
+      "title": "Jugendzentren"
+    },
+    {
+      "kind": "layer",
+      "name": "OGD_WFS:Pflichtschulen",
+      "title": "Pflichtschulen"
+    },
+    {
+      "kind": "layer",
+      "name": "OGD_WFS:Universitaeten_und_Fachhochschulen",
+      "title": "Universitaeten und Fachhochschulen"
+    },
+    {
+      "kind": "layer",
+      "name": "OGD_WFS:Altstadtschutzzonen_-_GAEG",
+      "title": "Altstadtschutzzonen - GAEG"
+    },
+    {
+      "kind": "layer",
+      "name": "OGD_WFS:Naturdenkmale",
+      "title": "Naturdenkmale"
+    },
+    {
+      "kind": "layer",
+      "name": "OGD_WFS:UNESCO_Weltkulturerbezonen",
+      "title": "UNESCO Weltkulturerbezonen"
+    },
+    {
+      "kind": "layer",
+      "name": "OGD_WFS:Altkleidersammelstellen",
+      "title": "Altkleidersammelstellen"
+    },
+    {
+      "kind": "layer",
+      "name": "OGD_WFS:Christbaum_Sammelstellen",
+      "title": "Christbaum Sammelstellen"
+    },
+    {
+      "kind": "layer",
+      "name": "OGD_WFS:Getrennte_Abfallsammelstellen",
+      "title": "Getrennte Abfallsammelstellen"
+    },
+    {
+      "kind": "layer",
+      "name": "OGD_WFS:Giftmuellexpress_Standorte",
+      "title": "Giftmuellexpress Standorte"
+    },
+    {
+      "kind": "layer",
+      "name": "OGD_WFS:Problemstoff_Sammelstellen",
+      "title": "Problemstoff Sammelstellen"
+    },
+    {
+      "kind": "layer",
+      "name": "OGD_WFS:Behindertenparkplaetze",
+      "title": "Behindertenparkplaetze"
+    },
+    {
+      "kind": "layer",
+      "name": "OGD_WFS:E-Ladestellen",
+      "title": "E-Ladestellen"
+    },
+    {
+      "kind": "layer",
+      "name": "OGD_WFS:Parkgaragen",
+      "title": "Parkgaragen"
+    },
+    {
+      "kind": "layer",
+      "name": "OGD_WFS:Park___Ride",
+      "title": "Park   Ride"
+    },
+    {
+      "kind": "layer",
+      "name": "OGD_WFS:TIM-Standorte",
+      "title": "TIM-Standorte"
+    },
+    {
+      "kind": "layer",
+      "name": "OGD_WFS:Bezirksgrenzen",
+      "title": "Bezirksgrenzen"
+    },
+    {
+      "kind": "layer",
+      "name": "OGD_WFS:Stadtgrenze",
+      "title": "Stadtgrenze"
+    },
+    {
+      "kind": "layer",
+      "name": "OGD_WFS:Zaehlsprengel",
+      "title": "Zaehlsprengel"
+    },
+    {
+      "kind": "layer",
+      "name": "OGD_WFS:Wahlsprengel_2003",
+      "title": "Wahlsprengel 2003"
+    },
+    {
+      "kind": "layer",
+      "name": "OGD_WFS:Wahlsprengel_2004",
+      "title": "Wahlsprengel 2004"
+    },
+    {
+      "kind": "layer",
+      "name": "OGD_WFS:Wahlsprengel_2005",
+      "title": "Wahlsprengel 2005"
+    },
+    {
+      "kind": "layer",
+      "name": "OGD_WFS:Wahlsprengel_2006",
+      "title": "Wahlsprengel 2006"
+    },
+    {
+      "kind": "layer",
+      "name": "OGD_WFS:Wahlsprengel_2009",
+      "title": "Wahlsprengel 2009"
+    },
+    {
+      "kind": "layer",
+      "name": "OGD_WFS:Wahlsprengel_GR_Wahl_2012",
+      "title": "Wahlsprengel GR Wahl 2012"
+    },
+    {
+      "kind": "layer",
+      "name": "OGD_WFS:Wahlsprengel_EU_Wahl_2014",
+      "title": "Wahlsprengel EU Wahl 2014"
+    },
+    {
+      "kind": "layer",
+      "name": "OGD_WFS:Wahlsprengel_NR_Wahl_2017",
+      "title": "Wahlsprengel NR Wahl 2017"
+    },
+    {
+      "kind": "layer",
+      "name": "OGD_WFS:Wahlsprengel_EU_Wahl_2019",
+      "title": "Wahlsprengel EU Wahl 2019"
+    },
+    {
+      "kind": "layer",
+      "name": "OGD_WFS:Wahlsprengel_NR_Wahl_2019",
+      "title": "Wahlsprengel NR Wahl 2019"
+    },
+    {
+      "kind": "layer",
+      "name": "OGD_WFS:Wahlsprengel_LT_Wahl_2019",
+      "title": "Wahlsprengel LT Wahl 2019"
+    },
+    {
+      "kind": "layer",
+      "name": "OGD_WFS:Wahlsprengel_GR_Wahl_2021",
+      "title": "Wahlsprengel GR Wahl 2021"
+    },
+    {
+      "kind": "layer",
+      "name": "OGD_WFS:Wahlsprengel_BP_Wahl_2022",
+      "title": "Wahlsprengel BP Wahl 2022"
+    },
+    {
+      "kind": "layer",
+      "name": "OGD_WFS:Wahlsprengel_EU_Wahl_2024",
+      "title": "Wahlsprengel EU Wahl 2024"
+    },
+    {
+      "kind": "layer",
+      "name": "OGD_WFS:Wahlsprengel_NR_Wahl_2024",
+      "title": "Wahlsprengel NR Wahl 2024"
+    },
+    {
+      "kind": "layer",
+      "name": "OGD_WFS:Wahlsprengel_GR_Wahl_2026",
+      "title": "Wahlsprengel GR Wahl 2026"
+    },
+    {
+      "kind": "layer",
+      "name": "OGD_WFS:Wahlsprengel_aktuell",
+      "title": "Wahlsprengel aktuell"
+    }
+  ]
+}

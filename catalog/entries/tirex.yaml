@@ -1,0 +1,25 @@
+id: tirex
+name: TiRex
+type: project
+ai: true
+summary: Vortrainiertes Modell von NXAI in Linz für Zeitreihenprognosen ohne eigenes Training. Baut auf der xLSTM-Architektur auf.
+provider:
+  name: NXAI
+  level: unternehmen
+commercial: false
+urls:
+  home: https://nx-ai.github.io/tirex/
+  repo: https://github.com/NX-AI/tirex
+access:
+  auth: none
+region: Linz
+tags:
+  - ki
+  - zeitreihen
+  - forschung
+builds_on:
+  - xlstm
+provenance:
+  source: seed
+  generated: llm
+  added: 2026-12-21

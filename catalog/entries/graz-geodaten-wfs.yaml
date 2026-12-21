@@ -1,0 +1,26 @@
+id: graz-geodaten-wfs
+name: Geodaten Graz (WFS)
+type: api
+summary: Offene Geodaten der Stadt Graz als WFS mit Dutzenden Ebenen. Lassen sich direkt in GIS-Programme und Web-Karten einbinden.
+provider:
+  name: Stadt Graz
+  level: gemeinde
+commercial: false
+urls:
+  home: https://geodaten.graz.at/webshare/OGD/
+  probe: https://geodaten.graz.at/mapping/services/OGD_WFS/MapServer/WFSServer?service=WFS&request=GetCapabilities
+access:
+  auth: none
+  formats:
+    - WFS
+region: Graz
+tags:
+  - geodaten
+  - karten
+describe:
+  - kind: wfs
+    url: https://geodaten.graz.at/mapping/services/OGD_WFS/MapServer/WFSServer?service=WFS&request=GetCapabilities
+provenance:
+  source: seed
+  generated: llm
+  added: 2026-12-21

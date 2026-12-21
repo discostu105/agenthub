@@ -1,0 +1,26 @@
+id: austria-parliament-mcp-server
+name: austria-parliament-mcp-server
+type: project
+ai: true
+summary: MCP-Server, der KI-Agenten Zugriff auf die offenen Daten des österreichischen Parlaments gibt. Im offiziellen MCP-Verzeichnis gelistet.
+provider:
+  name: cyanheads
+  level: community
+commercial: false
+urls:
+  home: https://github.com/cyanheads/austria-parliament-mcp-server
+  repo: https://github.com/cyanheads/austria-parliament-mcp-server
+access:
+  auth: none
+  license: Apache-2.0
+region: AT
+tags:
+  - mcp
+  - parlament
+  - politik
+builds_on:
+  - parlament-open-data
+provenance:
+  source: seed
+  generated: llm
+  added: 2026-12-21

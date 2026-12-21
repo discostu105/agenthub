@@ -1,0 +1,55 @@
+{
+  "fetched": "2026-12-21T19:27:53.598Z",
+  "sources": [
+    {
+      "kind": "wms",
+      "url": "https://gis.lfrz.gv.at/api/geodata/i000501/wms?service=WMS&request=GetCapabilities",
+      "ok": true,
+      "count": 7
+    }
+  ],
+  "resources": [
+    {
+      "kind": "layer",
+      "name": "i000501:grundwasser_aktuell",
+      "title": "Grundwasser Aktuell",
+      "description": "Die Daten geben einen Überblick über die aktuelle Grundwassersituation an Messstellen in Österreich, die mit einer Datenfernübertragung ausgestattet sind."
+    },
+    {
+      "kind": "layer",
+      "name": "i000501:messstellen_gw",
+      "title": "Grundwasser Messstellen",
+      "description": "Hydrographische Grundwasser Messstellen Österreichs"
+    },
+    {
+      "kind": "layer",
+      "name": "i000501:messstellen_nlv",
+      "title": "Atmosphäre Messstellen",
+      "description": "Hydrographische Atmosphäre Messstellen Österreichs"
+    },
+    {
+      "kind": "layer",
+      "name": "i000501:messstellen_owf",
+      "title": "Oberflächengewässer Messstellen",
+      "description": "Hydrographische Oberflächengewässer Messstellen Österreichs"
+    },
+    {
+      "kind": "layer",
+      "name": "i000501:messstellen_qu",
+      "title": "Quellen Messstellen",
+      "description": "Hydrographische Quellen Messstellen Österreichs"
+    },
+    {
+      "kind": "layer",
+      "name": "i000501:niederschlag_aktuell",
+      "title": "Niederschlag Aktuell",
+      "description": "Infor­mationen zum aktuell gefallenen Nieder­schlag sind eine Grund­voraus­setzung, um den Abfluss der unmittel­baren Zukunft berechnen zu können. Aus diesem Grund werden immer mehr Mess­stellen mit Datenfernübertragungseinrichtungen ausge­stattet, die die Mess­ergebnisse an die hydro­graphischen L…"
+    },
+    {
+      "kind": "layer",
+      "name": "i000501:pegel_aktuell",
+      "title": "Pegel Aktuell",
+      "description": "Online übertragene Daten sind von großer Bedeutung für die Abflussvorhersage und die Hochwasserwarnung. Die Daten geben einen österreichweiten Überblick der aktuellen Situation an unseren Oberflächengewässern und führen weiter zu den hydrographischen Landesdiensten."
+    }
+  ]
+}

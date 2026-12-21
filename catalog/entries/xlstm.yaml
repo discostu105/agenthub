@@ -1,0 +1,24 @@
+id: xlstm
+name: xLSTM
+type: project
+ai: true
+summary: Sprachmodell-Architektur von NXAI in Linz und Sepp Hochreiter, mit offenem Code und einem 7-Milliarden-Parameter-Modell. Der Code steht unter Apache-2.0, die Modellgewichte unter einer eigenen Lizenz.
+provider:
+  name: NXAI
+  level: unternehmen
+commercial: false
+urls:
+  home: https://github.com/NX-AI/xlstm
+  repo: https://github.com/NX-AI/xlstm
+access:
+  auth: none
+  license: Apache-2.0
+region: Linz
+tags:
+  - ki
+  - sprachmodell
+  - forschung
+provenance:
+  source: seed
+  generated: llm
+  added: 2026-12-21

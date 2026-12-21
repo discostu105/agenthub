@@ -1,0 +1,2815 @@
+{
+  "fetched": "2026-12-21T19:27:53.598Z",
+  "sources": [
+    {
+      "kind": "wfs",
+      "url": "https://vogis.cnv.at/geoserver/ows?service=WFS&request=GetCapabilities",
+      "ok": true,
+      "count": 467
+    }
+  ],
+  "resources": [
+    {
+      "kind": "layer",
+      "name": "vogis:it2011_05m",
+      "title": "5m-Hoehenschintenlinien aus dem Laserhoehenmodell 2011",
+      "description": "5m-Hoehenschintenlinien (Isohypsen) Vorarlberg aus dem Laserhoehenmodell 2011 Aufgrund der Dateiengroesse koennen diese ueber einen direkten Zugang zur Datenstruktur des Landesamtes fuer Vermessung und Geoinformation (Cloud) auf der Landeshomepage bezogen werden. Der Dateiname beinhaltet die Jahres…"
+    },
+    {
+      "kind": "layer",
+      "name": "vogis:it2017_05m",
+      "title": "5m-Hoehenschintenlinien aus dem Laserhoehenmodell 2017",
+      "description": "5m-Hoehenschintenlinien (Isohypsen) Vorarlberg aus dem Laserhoehenmodell 2017 Wichtige Felder und Datentypen der Attributtabelle: HOEHE, Real, Real, 11,0 Datenquelle: it2017_05m.shp"
+    },
+    {
+      "kind": "layer",
+      "name": "vogis:abflussregulierung",
+      "title": "Abflussregulierung",
+      "description": "n.a."
+    },
+    {
+      "kind": "layer",
+      "name": "vogis:strasse_km_1km_autobahn",
+      "title": "Autobahn Kilometrierung 1km",
+      "description": "Alle 100 Meter sowie Anfangs und Endkilometerpunkte der Landesstrassen. Die Informationen sind Teil der GIP. Str_nr, String, String, 6 label, double, Real, 23 hm, int, Integer, 9 angle, double, Real, 23 typ, String, String, 10 Datenquelle: strasse_km_100m.shp"
+    },
+    {
+      "kind": "layer",
+      "name": "vogis:strasse_km_500m_autobahn",
+      "title": "Autobahn Kilometrierung 500m",
+      "description": "Alle 100 Meter sowie Anfangs und Endkilometerpunkte der Landesstrassen. Die Informationen sind Teil der GIP. Str_nr, String, String, 6 label, double, Real, 23 hm, int, Integer, 9 angle, double, Real, 23 typ, String, String, 10 Datenquelle: strasse_km_100m.shp"
+    },
+    {
+      "kind": "layer",
+      "name": "vogis:strasse_km_100m_autobahn",
+      "title": "Autobahn Kiometrierung 100m",
+      "description": "Alle 100 Meter sowie Anfangs und Endkilometerpunkte der Landesstrassen. Die Informationen sind Teil der GIP. Str_nr, String, String, 6 label, double, Real, 23 hm, int, Integer, 9 angle, double, Real, 23 typ, String, String, 10 Datenquelle: strasse_km_100m.shp"
+    },
+    {
+      "kind": "layer",
+      "name": "vogis:bahnlinie",
+      "title": "Bahnlinien",
+      "description": "Oeffentliche Bahnstrecken in Vorarlberg, welche sich in Besitz der OeBB und der Montafonerbahn AG befinden. Die Bahnlinien wurde auf Basis des Luftbilds 2012 digitalisiert. Nicht enthalten sind die Privatbahnen \\Rheinbaehnle\\ und die \\Waelderbahn\\. Die Informationen sind Teil der GIP. Wichtige Feld…"
+    },
+    {
+      "kind": "layer",
+      "name": "vogis:verkehrsinfo_beschraenkungen",
+      "title": "Beschraenkungen",
+      "description": "Dieser Datensatz beinhaltet verschiedene StVO-Massnahmen welche in der GIP bislang eingetragen sind. Diese haben vor allem fuer das Routing Auswirkungen. Konkret werden Informationen zu folgenden StVO-Massnahmen gesammelt: Geschwindigkeitsbeschraenkungen, Fahrverbote (aller Art), Gesperrter Durchzu…"
+    },
+    {
+      "kind": "layer",
+      "name": "vogis:boden_mit_besonderer_Bedeutung",
+      "title": "Boden mit besonderer Bedeutung",
+      "description": "n.a."
+    },
+    {
+      "kind": "layer",
+      "name": "vogis:bodentypen_auf_grundlage_der_finanzbodenschaetzung",
+      "title": "Bodentypen auf Grundlage der Finanzbodenschätzung",
+      "description": "n.a."
+    },
+    {
+      "kind": "layer",
+      "name": "vogis:verkehrsinfo_fahrverbote",
+      "title": "Fahrverbote",
+      "description": "Dieser Datensatz beinhaltet verschiedene StVO-Massnahmen welche in der GIP bislang eingetragen sind. Diese haben vor allem fuer das Routing Auswirkungen. Konkret werden Informationen zu folgenden StVO-Massnahmen gesammelt: Geschwindigkeitsbeschraenkungen, Fahrverbote (aller Art), Gesperrter Durchzu…"
+    },
+    {
+      "kind": "layer",
+      "name": "vogis:filterfunktion",
+      "title": "Filterfunktion",
+      "description": "n.a."
+    },
+    {
+      "kind": "layer",
+      "name": "vogis:forstwege_gesverkehr",
+      "title": "Forstwege-Gesamtverkehrsnetz",
+      "description": "Das Gesamtverkehrsnetz beinhaltet alle Strassenkante aus der GIP, welche einen REGIONALCODE AT8* aufweisen. Jede Kante hat ausserdem jeden der ihr zugeordneten Namen beigefuegt. Zusaetzlich wurden die Kanten an den Fahrbahnenden gesplittet, so dass jedes Feature alle den Typ und die Breite der ihm …"
+    },
+    {
+      "kind": "layer",
+      "name": "vogis:verkehrsinfo_geschwindigkeit",
+      "title": "Geschwindigkeit",
+      "description": "Dieser Datensatz beinhaltet verschiedene StVO-Massnahmen welche in der GIP bislang eingetragen sind. Diese haben vor allem fuer das Routing Auswirkungen. Konkret werden Informationen zu folgenden StVO-Massnahmen gesammelt: Geschwindigkeitsbeschraenkungen, Fahrverbote (aller Art), Gesperrter Durchzu…"
+    },
+    {
+      "kind": "layer",
+      "name": "vogis:verkehrsinfo_geschwindigkeit_landesstrasse",
+      "title": "Geschwindigkeit Landesstrasse",
+      "description": "Dieser Datensatz beinhaltet verschiedene StVO-Massnahmen welche in der GIP bislang eingetragen sind. Diese haben vor allem fuer das Routing Auswirkungen. Konkret werden Informationen zu folgenden StVO-Massnahmen gesammelt: Geschwindigkeitsbeschraenkungen, Fahrverbote (aller Art), Gesperrter Durchzu…"
+    },
+    {
+      "kind": "layer",
+      "name": "vogis:verkehrsinfo_geschwindigkeitsbeschraenkungen",
+      "title": "Geschwindigkeitsbeschraenkungen",
+      "description": "Dieser Datensatz beinhaltet verschiedene StVO-Massnahmen welche in der GIP bislang eingetragen sind. Diese haben vor allem fuer das Routing Auswirkungen. Konkret werden Informationen zu folgenden StVO-Massnahmen gesammelt: Geschwindigkeitsbeschraenkungen, Fahrverbote (aller Art), Gesperrter Durchzu…"
+    },
+    {
+      "kind": "layer",
+      "name": "vogis:verkehrsinfo_gesperrter_durchzugsverkehr",
+      "title": "Gesperrter Durchzugsverkehr",
+      "description": "Dieser Datensatz beinhaltet verschiedene StVO-Massnahmen welche in der GIP bislang eingetragen sind. Diese haben vor allem fuer das Routing Auswirkungen. Konkret werden Informationen zu folgenden StVO-Massnahmen gesammelt: Geschwindigkeitsbeschraenkungen, Fahrverbote (aller Art), Gesperrter Durchzu…"
+    },
+    {
+      "kind": "layer",
+      "name": "vogis:grundstueck-flaechen-gelb",
+      "title": "Grundstueck-Flächen-Gelb",
+      "description": "Grundstuecke - Information der DKM; Elementtyp: Polygon DKM-Stichtagsdaten Bundesamt fuer Eich- und Vermessungswesen (BEV) Wichtige Felder und Datentypen der Attributtabelle: Datenquelle: gst.shp"
+    },
+    {
+      "kind": "layer",
+      "name": "vogis:grundstueck-flaechen-schwarz",
+      "title": "Grundstueck-Flächen-Schwarz",
+      "description": "Grundstuecke - Information der DKM; Elementtyp: Polygon&#13; DKM-Stichtagsdaten Bundesamt fuer Eich- und Vermessungswesen (BEV)&#13; &#13; Wichtige Felder und Datentypen der Attributtabelle:&#13; &#13; &#13; Datenquelle: gst.shp"
+    },
+    {
+      "kind": "layer",
+      "name": "vogis:grundstueck_nummern",
+      "title": "Grundstück-Nummern",
+      "description": "Grundstuecksnummern - Information der DKM&#13; DKM-Stichtagsdaten Bundesamt fuer Eich- und Vermessungswesen (BEV)&#13; &#13; Wichtige Felder und Datentypen der Attributtabelle:&#13; &#13; &#13; Datenquelle: grundstueck_nummern.shp"
+    },
+    {
+      "kind": "layer",
+      "name": "vogis:grundstueck_nummern_gelb",
+      "title": "Grundstück-Nummern-Gelb",
+      "description": "Grundstuecksnummern - Information der DKM&#13; DKM-Stichtagsdaten Bundesamt fuer Eich- und Vermessungswesen (BEV)&#13; &#13; Wichtige Felder und Datentypen der Attributtabelle:&#13; &#13; &#13; Datenquelle: grundstueck_nummern.shp"
+    },
+    {
+      "kind": "layer",
+      "name": "vogis:grundstueck_nummern_gross",
+      "title": "Grundstück-Nummern-Groß",
+      "description": "Grundstuecksnummern - Information der DKM&#13; DKM-Stichtagsdaten Bundesamt fuer Eich- und Vermessungswesen (BEV)&#13; &#13; Wichtige Felder und Datentypen der Attributtabelle:&#13; &#13; &#13; Datenquelle: grundstueck_nummern_gross.shp"
+    },
+    {
+      "kind": "layer",
+      "name": "vogis:grundstueck_nummern_gross_gelb",
+      "title": "Grundstück-Nummern-Groß-Gelb",
+      "description": "Grundstuecksnummern - Information der DKM&#13; DKM-Stichtagsdaten Bundesamt fuer Eich- und Vermessungswesen (BEV)&#13; &#13; Wichtige Felder und Datentypen der Attributtabelle:&#13; &#13; &#13; Datenquelle: grundstueck_nummern_gross.shp"
+    },
+    {
+      "kind": "layer",
+      "name": "vogis:grundstueck_nummern_mittelgross",
+      "title": "Grundstück-Nummern-Mittelgroß",
+      "description": "Grundstuecksnummern mittelgross - Information der DKM DKM-Stichtagsdaten Bundesamt fuer Eich- und Vermessungswesen (BEV) Wichtige Felder und Datentypen der Attributtabelle: Datenquelle: grundstueck_nummern_mittelgross.shp"
+    },
+    {
+      "kind": "layer",
+      "name": "vogis:grundstueck_nummern_mittelgross_gelb",
+      "title": "Grundstück-Nummern-Mittelgroß-Gelb",
+      "description": "Grundstuecksnummern mittelgross - Information der DKM DKM-Stichtagsdaten Bundesamt fuer Eich- und Vermessungswesen (BEV) Wichtige Felder und Datentypen der Attributtabelle: Datenquelle: grundstueck_nummern_mittelgross.shp"
+    },
+    {
+      "kind": "layer",
+      "name": "vogis:gueterwege_gesverkehr",
+      "title": "Güterwege-Gesamtverkehrsnetz",
+      "description": "Das Gesamtverkehrsnetz beinhaltet alle Strassenkante aus der GIP, welche einen REGIONALCODE AT8* aufweisen. Jede Kante hat ausserdem jeden der ihr zugeordneten Namen beigefuegt. Zusaetzlich wurden die Kanten an den Fahrbahnenden gesplittet, so dass jedes Feature alle den Typ und die Breite der ihm …"
+    },
+    {
+      "kind": "layer",
+      "name": "vogis:strasse_km_100m",
+      "title": "Kilometrierung 100m",
+      "description": "Alle 100 Meter sowie Anfangs und Endkilometerpunkte der Landesstrassen. Die Informationen sind Teil der GIP. Str_nr, String, String, 6 label, double, Real, 23 hm, int, Integer, 9 angle, double, Real, 23 typ, String, String, 10 Datenquelle: strasse_km_100m.shp"
+    },
+    {
+      "kind": "layer",
+      "name": "vogis:strasse_km_1km",
+      "title": "Kilometrierung 1km",
+      "description": "Alle 100 Meter sowie Anfangs und Endkilometerpunkte der Landesstrassen. Die Informationen sind Teil der GIP. Str_nr, String, String, 6 label, double, Real, 23 hm, int, Integer, 9 angle, double, Real, 23 typ, String, String, 10 Datenquelle: strasse_km_100m.shp"
+    },
+    {
+      "kind": "layer",
+      "name": "vogis:strasse_km_500m",
+      "title": "Kilometrierung 500m",
+      "description": "Alle 100 Meter sowie Anfangs und Endkilometerpunkte der Landesstrassen. Die Informationen sind Teil der GIP. Str_nr, String, String, 6 label, double, Real, 23 hm, int, Integer, 9 angle, double, Real, 23 typ, String, String, 10 Datenquelle: strasse_km_100m.shp"
+    },
+    {
+      "kind": "layer",
+      "name": "vogis:strasse_km_100m_landstrasse",
+      "title": "Landstrasse Kilometrierung 100m",
+      "description": "Alle 100 Meter sowie Anfangs und Endkilometerpunkte der Landesstrassen. Die Informationen sind Teil der GIP. Str_nr, String, String, 6 label, double, Real, 23 hm, int, Integer, 9 angle, double, Real, 23 typ, String, String, 10 Datenquelle: strasse_km_100m.shp"
+    },
+    {
+      "kind": "layer",
+      "name": "vogis:strasse_km_500m_landstrasse",
+      "title": "Landstrasse Kilometrierung 500m",
+      "description": "Alle 100 Meter sowie Anfangs und Endkilometerpunkte der Landesstrassen. Die Informationen sind Teil der GIP. Str_nr, String, String, 6 label, double, Real, 23 hm, int, Integer, 9 angle, double, Real, 23 typ, String, String, 10 Datenquelle: strasse_km_100m.shp"
+    },
+    {
+      "kind": "layer",
+      "name": "vogis:strasse_km_1km_landstrasse",
+      "title": "Landstrasse Kiometrierung 1km",
+      "description": "Alle 100 Meter sowie Anfangs und Endkilometerpunkte der Landesstrassen. Die Informationen sind Teil der GIP. Str_nr, String, String, 6 label, double, Real, 23 hm, int, Integer, 9 angle, double, Real, 23 typ, String, String, 10 Datenquelle: strasse_km_100m.shp"
+    },
+    {
+      "kind": "layer",
+      "name": "vogis:verkehrsinfo_langsamverkehr",
+      "title": "Langsamverkehr",
+      "description": "Dieser Datensatz beinhaltet verschiedene StVO-Massnahmen welche in der GIP bislang eingetragen sind. Diese haben vor allem fuer das Routing Auswirkungen. Konkret werden Informationen zu folgenden StVO-Massnahmen gesammelt: Geschwindigkeitsbeschraenkungen, Fahrverbote (aller Art), Gesperrter Durchzu…"
+    },
+    {
+      "kind": "layer",
+      "name": "vogis:lebensraumfunktion",
+      "title": "Lebensraumfunktion",
+      "description": "n.a."
+    },
+    {
+      "kind": "layer",
+      "name": "vogis:lden",
+      "title": "Lärmindex LDEN",
+      "description": "Strategische Umgebungslaermkarte LDEN Vorarlberg. Sie stellt den Strassenverkehrslaerm fuer den Tag-Abend- Nachtzeitraum (Lden-Laermindex) dar. Weitere Informationen:&#13; https://vogis.cnv.at/Umgebungslaerm_wichtiger_Hinweis.pdf&#13; &#13; Wichtige Felder und Datentypen der Attributtabelle:&#13; D…"
+    },
+    {
+      "kind": "layer",
+      "name": "vogis:lnight",
+      "title": "Lärmindex LNIGHT",
+      "description": "Strategische Umgebungslaermkarte LNIGHT Vorarlberg. Sie stellt den Strassenverkehrslaerm fuer den Nachtzeitraum (Lnight-Laermindex) dar. Weitere Informationen:&#13; https://vogis.cnv.at/Umgebungslaerm_wichtiger_Hinweis.pdf&#13; &#13; Wichtige Felder und Datentypen der Attributtabelle:&#13; DB_LO (i…"
+    },
+    {
+      "kind": "layer",
+      "name": "vogis:produktionsfunktion",
+      "title": "Produktionsfunktion",
+      "description": "n.a."
+    },
+    {
+      "kind": "layer",
+      "name": "vogis:seilbahn",
+      "title": "Seilbahnen",
+      "description": "Linienshapefile der Skilifte, Personen- und Materialseilbahnen Vorarlbergs. Wichtige Felder und Datentypen der Attributtabelle: NAME, Str, String, 50 TYP, Str, String, 20 SUBTYP, Str, String 37 SOMMERBETR, String, Spalte enthaelt \\ja\\, wenn die Bahn auch Sommerbetrieb hat Lift Lifte Seilbahn Seilba…"
+    },
+    {
+      "kind": "layer",
+      "name": "vogis:standortfunktion",
+      "title": "Standortfunktion",
+      "description": "n.a."
+    },
+    {
+      "kind": "layer",
+      "name": "vogis:landstrasse_namen",
+      "title": "Strassen-Namen",
+      "description": "Strassenachsen der Landesstrassen. Die Informationen sind Teil der GIP. Wichtige Felder und Datentypen der Attributtabelle: STR_Key (String), STR_NR (String), STR_NAME (String), STR_BEZ (String), STR_VON_KM (Integer), STR_BIS_KM (Integer) Datenquelle: landstrasse.shp"
+    },
+    {
+      "kind": "layer",
+      "name": "vogis:landstrasse",
+      "title": "Strassenachsen",
+      "description": "Strassenachsen der Landesstrassen. Die Informationen sind Teil der GIP. Wichtige Felder und Datentypen der Attributtabelle: STR_Key (String), STR_NR (String), STR_NAME (String), STR_BEZ (String), STR_VON_KM (Integer), STR_BIS_KM (Integer) Datenquelle: landstrasse.shp"
+    },
+    {
+      "kind": "layer",
+      "name": "vogis:adressen",
+      "title": "adressen",
+      "description": "Adressen Vorarlbergs.&#13; Dieser Datenbestand umfasst die Gebaeudeadressen Vorarlbergs. Quelle der Daten ist das Adressregister des Bundesamtes fuer Eich- und Vermessungswesen (BEV).&#13; Das Adressregister entsteht aus dem Gebaeude- und Wohnungsregister, welches von den Gemeinden ueber das AGWRII…"
+    },
+    {
+      "kind": "layer",
+      "name": "vogis:alpen_vorsaess_maisaess",
+      "title": "alpen vorsaess maisaess",
+      "description": "Alpflaechen, Maisaesse und Vorsaesse Grundlage: Urmappe, Grundbuch und Alpdatenbank Abbildung der Flaechen durch Digitalisierung oder durch Zusammenfassen von Grundstuecken einzelner Alpflaechen. Ist fuer INSPIRE gemeldet. Wichtige Felder und Datentypen der Attributtabelle (jene, die inhaltliche In…"
+    },
+    {
+      "kind": "layer",
+      "name": "vogis:amphibienzugstellen_2018",
+      "title": "amphibienzugstellen 2018",
+      "description": "Bekannte Amphibienwanderstrecken in Vorarlberg.Grundlage ist der Bericht \\Ermittlung von Amphibienzugstellen in Vorarlberg Gemeindeumfrage 2018 / Empfehlungen\\ im Auftrag des Landes Vorarlberg (2018) keine direkte gesetzliche Grundlage Felder und Datentypen der Attributtabelle: Strasse (String) Art…"
+    },
+    {
+      "kind": "layer",
+      "name": "vogis:ausloesepunkte",
+      "title": "ausloesepunkte",
+      "description": "Punktshapefile mit allen bekannten Ausloesepunkten (Bildhauptpunkten) der Befliegungen in Raum Vorarlberg 1900-2050&#13; &#13; Wichtige Felder und Datentypen der Attributtabelle:&#13; Name, Typ, Typname, Laenge&#13; OPERAT, Str, String, 60&#13; FLUGDATUM, Int, Integer, 10&#13; STREIFEN, Str, String…"
+    },
+    {
+      "kind": "layer",
+      "name": "vogis:auwald",
+      "title": "auwald",
+      "description": "Grundlagenstudie \\Waelder an Fliessgewaessern im Talraum Vorarlbergs\\ (Auwaldstudie).&#13; Ist fuer INSPIRE gemeldet.&#13; &#13; Die Attributtabelle weist folgende Felder (mit Definition) auf:&#13; typ (string)&#13; bemerkung (string) &#13; talschaft (string)&#13; &#13; Datenquelle: auwald.shp"
+    },
+    {
+      "kind": "layer",
+      "name": "vogis:ax_gebiet_bundesland",
+      "title": "ax gebiet bundesland",
+      "description": "Gebiet des Bundeslandes Baden-Wuerttemberg.&#13; OGD-Datensatz Verwaltungsgrenzen des Landesamtes fuer Geoinformation und Landentwicklung&#13; https://www.lgl-bw.de/lgl-internet/opencms/de/07_Produkte_und_Dienstleistungen/Open_Data_Initiative/&#13; &#13; Wichtige Felder und Datentypen der Attributt…"
+    },
+    {
+      "kind": "layer",
+      "name": "vogis:ax_gebiet_kreis",
+      "title": "ax gebiet kreis",
+      "description": "Landkreise des Bundeslandes Baden-Wuerttemberg.&#13; OGD-Datensatz Verwaltungsgrenzen des Landesamtes fuer Geoinformation und Landentwicklung&#13; https://www.lgl-bw.de/lgl-internet/opencms/de/07_Produkte_und_Dienstleistungen/Open_Data_Initiative/&#13; &#13; Wichtige Felder und Datentypen der Attri…"
+    },
+    {
+      "kind": "layer",
+      "name": "vogis:ax_gebiet_regierungsbezirk",
+      "title": "ax gebiet regierungsbezirk",
+      "description": "Regierungsbezirke des Bundeslandes Baden-Wuerttemberg. OGD-Datensatz Verwaltungsgrenzen des Landesamtes fuer Geoinformation und Landentwicklung https://www.lgl-bw.de/lgl-internet/opencms/de/07_Produkte_und_Dienstleistungen/Open_Data_Initiative/ Wichtige Felder und Datentypen der Attributtabelle: SC…"
+    },
+    {
+      "kind": "layer",
+      "name": "vogis:ax_kommunalesgebiet",
+      "title": "ax kommunalesgebiet",
+      "description": "Gemeinden des Bundeslandes Baden-Wuerttemberg. OGD-Datensatz Verwaltungsgrenzen des Landesamtes fuer Geoinformation und Landentwicklung https://www.lgl-bw.de/lgl-internet/opencms/de/07_Produkte_und_Dienstleistungen/Open_Data_Initiative/ Wichtige Felder und Datentypen der Attributtabelle: SCHLUESSEL…"
+    },
+    {
+      "kind": "layer",
+      "name": "vogis:ax_region",
+      "title": "ax region",
+      "description": "Regionen des Bundeslandes Baden-Wuerttemberg.&#13; OGD-Datensatz Verwaltungsgrenzen des Landesamtes fuer Geoinformation und Landentwicklung&#13; https://www.lgl-bw.de/lgl-internet/opencms/de/07_Produkte_und_Dienstleistungen/Open_Data_Initiative/&#13; &#13; Wichtige Felder und Datentypen der Attribu…"
+    },
+    {
+      "kind": "layer",
+      "name": "vogis:bauflaechennutzung_2001",
+      "title": "bauflaechennutzung 2001",
+      "description": "Die Bauflaechennutzung 2001 Vorarlbergs stellt den tatsaechlich bebauten Teil eines Grundstuecks dar, welches als Bauflaeche (BK, BW, BM, BB) gewidmet wurde. Dieser Teil ergibt sich aus der Differenz von Grundstuecksflaeche minus ungenutzter Flaeche und wurde anhand des Orthofotos 2001 per Hand her…"
+    },
+    {
+      "kind": "layer",
+      "name": "vogis:bauflaechennutzung_2006",
+      "title": "bauflaechennutzung 2006",
+      "description": "Die Bauflaechennutzung 2006 Vorarlbergs stellt den tatsaechlich bebauten Teil eines Grundstuecks dar, welches als Bauflaeche (BK, BW, BM, BB) gewidmet wurde. Dieser Teil ergibt sich aus der Differenz von Grundstuecksflaeche minus ungenutzter Flaeche und wurde anhand des Orthofotos 2006 per Hand her…"
+    },
+    {
+      "kind": "layer",
+      "name": "vogis:bauflaechennutzung_2009",
+      "title": "bauflaechennutzung 2009",
+      "description": "Die Bauflaechennutzung 2009 Vorarlbergs stellt den tatsaechlich bebauten Teil eines Grundstuecks dar, welches als Bauflaeche (BK, BW, BM, BB) gewidmet wurde. Dieser Teil ergibt sich aus der Differenz von Grundstuecksflaeche minus ungenutzter Flaeche und wurde anhand des Orthofotos 2009 per Hand her…"
+    },
+    {
+      "kind": "layer",
+      "name": "vogis:bauflaechennutzung_2012",
+      "title": "bauflaechennutzung 2012",
+      "description": "Die Bauflaechennutzung 2012 Vorarlbergs stellt den tatsaechlich bebauten Teil eines Grundstuecks dar, welches als Bauflaeche (BK, BW, BM, BB) gewidmet wurde. Dieser Teil ergibt sich aus der Differenz von Grundstuecksflaeche minus ungenutzter Flaeche und wurde anhand des Orthofotos 2012 per Hand her…"
+    },
+    {
+      "kind": "layer",
+      "name": "vogis:bauflaechennutzung_2015",
+      "title": "bauflaechennutzung 2015",
+      "description": "Die Bauflaechennutzung 2015 Vorarlbergs stellt den tatsaechlich bebauten Teil eines Grundstuecks dar, welches als Bauflaeche (BK, BW, BM, BB) gewidmet wurde. Dieser Teil ergibt sich aus der Differenz von Grundstuecksflaeche minus ungenutzter Flaeche und wurde anhand des Orthofotos 2015 per Hand her…"
+    },
+    {
+      "kind": "layer",
+      "name": "vogis:bauflaechennutzung_2018",
+      "title": "bauflaechennutzung 2018",
+      "description": "Die Bauflaechennutzung (2018) Vorarlbergs stellt den tatsaechlich bebauten Teil eines Grundstuecks dar, welches als Bauflaeche (BK, BW, BM, BB) gewidmet wurde. Dieser Teil ergibt sich aus der Differenz von Grundstuecksflaeche minus ungenutzter Flaeche und wurde anhand des Orthofotos (2018) per Hand…"
+    },
+    {
+      "kind": "layer",
+      "name": "vogis:bauflaechennutzung_2020",
+      "title": "bauflaechennutzung 2020",
+      "description": "Die Bauflaechennutzung (2020) Vorarlbergs stellt den tatsaechlich bebauten Teil eines Grundstuecks dar, welches als Bauflaeche (BK, BW, BM, BB) gewidmet wurde. Dieser Teil ergibt sich aus der Differenz von Grundstuecksflaeche minus ungenutzter Flaeche und wurde anhand des Orthofotos (2020) per Hand…"
+    },
+    {
+      "kind": "layer",
+      "name": "vogis:bauflaechennutzung_2022",
+      "title": "bauflaechennutzung 2022",
+      "description": "Die Bauflaechennutzung (2022) Vorarlbergs stellt den tatsaechlich bebauten Teil eines Grundstuecks dar, welches als Bauflaeche (BK, BW, BM, BB) gewidmet wurde. Dieser Teil ergibt sich aus der Differenz von Grundstuecksflaeche minus ungenutzter Flaeche und wurde anhand des Orthofotos (2022) per Hand…"
+    },
+    {
+      "kind": "layer",
+      "name": "vogis:bauflaechenwidmung",
+      "title": "bauflaechenwidmung",
+      "description": "Die Bauflaechenwidmung Vorarlbergs zeigt alle Flaechen an, die laut Raumplanungsgesetz als Bauflaechen (Definition Bauflaechen: Paragraph 13 RPG) gewidmet wurden. Dazu zaehlen Bauflaeche-Kerngebiet (BK), Bauflaeche-Wohngebiet (BW), Bauflaeche-Mischgebiet (BM) und Bauflaeche-Betriebsgebiet (BB). Die…"
+    },
+    {
+      "kind": "layer",
+      "name": "vogis:bayern_ex",
+      "title": "bayern ex",
+      "description": "Gebiet des Bundeslandes Bayern OGD-Datensatz Verwaltungsgebiete des Landesamtes fuer Digitalisierung, Breitband und Vermessung https://opendata.bayern.de/detailansicht/datensatz/verwaltungsgebiete?0 Wichtige Felder und Datentypen der Attributtabelle: SCH(TEXT) = Nummer des Bundeslandes BEZ_LAN(TEXT…"
+    },
+    {
+      "kind": "layer",
+      "name": "vogis:belag",
+      "title": "belag",
+      "description": "Dieser Datensatz beinhaltet Informationen zum Strassenbelag welcher in der GIP bislang eingetragen ist. Die Informationen haben vor allem fuer das Radrouting Auswirkungen. Es besteht kein Anspruch auf Vollstaendigkeit. Der Belag ist in der GIP als Nutzungsbedingung eingetragen. Fuer weitere Informa…"
+    },
+    {
+      "kind": "layer",
+      "name": "vogis:berggebiet_1995",
+      "title": "berggebiet 1995",
+      "description": "Die Betriebe in diesen Regionen sind mit denen in sogenannten Gunstlagen nicht wettbewerbsfaehig und erhalten daher zum Ausgleich der schlechteren natuerlichen Standortbedingungen eine Ausgleichszulage. Damit soll die Fortfuehrung der Landwirtschaft bzw. die Erhaltung der Kulturlandschaft und damit…"
+    },
+    {
+      "kind": "layer",
+      "name": "vogis:berggebiet_1997",
+      "title": "berggebiet 1997",
+      "description": "Die Betriebe in diesen Regionen sind mit denen in sogenannten Gunstlagen nicht wettbewerbsfaehig und erhalten daher zum Ausgleich der schlechteren natuerlichen Standortbedingungen eine Ausgleichszulage. Damit soll die Fortfuehrung der Landwirtschaft bzw. die Erhaltung der Kulturlandschaft und damit…"
+    },
+    {
+      "kind": "layer",
+      "name": "vogis:beschreibungseinheiten",
+      "title": "beschreibungseinheiten",
+      "description": "Unter den Begriff Weisszonen versteht man wenig erschlossene Gebiete in Vorarlberg. Diese Gebiete werden als Beschreibungseinheiten zusammengefasst und dargestellt. Wichtige Felder und Datentypen der Attributtabelle: flaeche_km (float) Flaeche der Beschreibungseinheit in km BE_Name (string) Name de…"
+    },
+    {
+      "kind": "layer",
+      "name": "vogis:beschreibungseinheiten_entwicklungszone",
+      "title": "beschreibungseinheiten entwicklungszone",
+      "description": "Beschreibungseinheiten werden mittels der Kategorien \\Kernzone\\, \\Pufferzone\\ und \\Entwicklungszone\\ genauer klassifiziert und dargestellt.&#13; &#13; Wichtige Felder und Datentypen der Attributtabelle:&#13; CODE (string) Identifikator fuer die dazugehoerige Landschaftskammer&#13; flaeche_km (float…"
+    },
+    {
+      "kind": "layer",
+      "name": "vogis:beschreibungseinheiten_kategorien",
+      "title": "beschreibungseinheiten kategorien",
+      "description": "Beschreibungseinheiten werden mittels der Kategorien \\Kernzone\\, \\Pufferzone\\ und \\Entwicklungszone\\ genauer klassifiziert und dargestellt.&#13; &#13; Wichtige Felder und Datentypen der Attributtabelle:&#13; CODE (string) Identifikator fuer die dazugehoerige Landschaftskammer&#13; flaeche_km (float…"
+    },
+    {
+      "kind": "layer",
+      "name": "vogis:beschreibungseinheiten_kernzone",
+      "title": "beschreibungseinheiten kernzone",
+      "description": "Beschreibungseinheiten werden mittels der Kategorien \\Kernzone\\, \\Pufferzone\\ und \\Entwicklungszone\\ genauer klassifiziert und dargestellt.&#13; &#13; Wichtige Felder und Datentypen der Attributtabelle:&#13; CODE (string) Identifikator fuer die dazugehoerige Landschaftskammer&#13; flaeche_km (float…"
+    },
+    {
+      "kind": "layer",
+      "name": "vogis:beschreibungseinheiten_pufferzone",
+      "title": "beschreibungseinheiten pufferzone",
+      "description": "Beschreibungseinheiten werden mittels der Kategorien \\Kernzone\\, \\Pufferzone\\ und \\Entwicklungszone\\ genauer klassifiziert und dargestellt.&#13; &#13; Wichtige Felder und Datentypen der Attributtabelle:&#13; CODE (string) Identifikator fuer die dazugehoerige Landschaftskammer&#13; flaeche_km (float…"
+    },
+    {
+      "kind": "layer",
+      "name": "vogis:beschreibungseinheiten_statistik",
+      "title": "beschreibungseinheiten statistik",
+      "description": "Unter den Begriff Weisszonen versteht man wenig erschlossene Gebiete in Vorarlberg. Diese Gebiete werden als Beschreibungseinheiten zusammengefasst und dargestellt.&#13; &#13; Wichtige Felder und Datentypen der Attributtabelle:&#13; flaeche_km (float) Flaeche der Beschreibungseinheit in km&#13; BE_…"
+    },
+    {
+      "kind": "layer",
+      "name": "vogis:bezirke_aut",
+      "title": "bezirke aut",
+      "description": "Geometrische Darstellung der politischen Bezirke (Polygone). Der Datensatz wird von den OGD-Daten des BEVs abgeleitet (Bodenseegrenze laut 25m-Tiefenlinie veraendert ). Aktualisierung jaehrlich.&#13; &#13; Wichtige Felder und Datentypen der Attributtabelle:&#13; pb(String) - Name des politischen Be…"
+    },
+    {
+      "kind": "layer",
+      "name": "vogis:biotope",
+      "title": "biotope",
+      "description": "Das Vorarlberger Biotopinventar erfasst und beschreibt die besonders wertvollen Lebensraeume (Biotope) Vorarlbergs.&#13; Folgende Kriterien sind fuer die Aufnahme in das Biotopinventar entscheidend: Natuerlichkeitsgrad, Seltenheit, Vorkommen geschuetzter Arten (Tier- und Pflanzenarten), Vorkommen g…"
+    },
+    {
+      "kind": "layer",
+      "name": "vogis:biotopverbund",
+      "title": "biotopverbund",
+      "description": "Der langfristige Erhalt der Funktionsfaehigkeit von Oekosystemen und ihrer biologischen Vielfalt benoetigt (grossraeumig) zusammenhaengende Lebensraumnetze. Tiere benoetigen fuer ihre taeglichen, jahreszeitlichen oder aufgrund von schwankenden Umweltbedingungen ausgeloester Wanderungen ungehinderte…"
+    },
+    {
+      "kind": "layer",
+      "name": "vogis:biotopverbund_verbundachsen",
+      "title": "biotopverbund verbundachsen",
+      "description": "Der langfristige Erhalt der Funktionsfaehigkeit von Oekosystemen und ihrer biologischen Vielfalt benoetigt (grossraeumig) zusammenhaengende Lebensraumnetze. Tiere benoetigen fuer ihre taeglichen, jahreszeitlichen oder aufgrund von schwankenden Umweltbedingungen ausgeloester Wanderungen ungehinderte…"
+    },
+    {
+      "kind": "layer",
+      "name": "vogis:blattschnitt_1000",
+      "title": "blattschnitt 1000",
+      "description": "Polygonkarte mit 1.000er Blattschnitt (500m x 500m) mit Blattnummer als Attribut Datenquelle: blattschnitt_1000.shp"
+    },
+    {
+      "kind": "layer",
+      "name": "vogis:blattschnitt_10000",
+      "title": "blattschnitt 10000",
+      "description": "Polygonkarte mit 10.000er Blattschnitt (5000m x 5000m) mit Blattnummer als Attribut Datenquelle: Blattschnitt_10000.shp"
+    },
+    {
+      "kind": "layer",
+      "name": "vogis:blattschnitt_10000_nr",
+      "title": "blattschnitt 10000 nr",
+      "description": "Blattnummern des 10.000er Blattschnitts als Multi-Polygon-Shapes. Beschriftung in allen Programmen moeglich, die das Shape-Format unterstuetzen. Datenquelle: Blattschnitt_10000_Nr.shp"
+    },
+    {
+      "kind": "layer",
+      "name": "vogis:blattschnitt_1000_nr",
+      "title": "blattschnitt 1000 nr",
+      "description": "Blattnummern des 1.000er Blattschnitts als Multi-Polygon-Shapes. Beschriftung in allen Programmen moeglich, die das Shape-Format unterstuetzen. Datenquelle: Blattschnitt_1000_Nr.shp"
+    },
+    {
+      "kind": "layer",
+      "name": "vogis:blattschnitt_2000",
+      "title": "blattschnitt 2000",
+      "description": "Polygonkarte mit 2000er Blattschnitt (1250m x 1000m) mit Blattnummer als Attribut, Anlege-Blattschnitt der Katastralmappenblaetter (in wenig verbauten Gebiet) Datenquelle: Blattschnitt_2000.shp"
+    },
+    {
+      "kind": "layer",
+      "name": "vogis:blattschnitt_20000",
+      "title": "blattschnitt 20000",
+      "description": "Polygonkarte mit 20.000er Blattschnitt (10km x 10km) mit Blattnummer als Attribut Datenquelle: Blattschnitt_20000.shp"
+    },
+    {
+      "kind": "layer",
+      "name": "vogis:blattschnitt_20000_nr",
+      "title": "blattschnitt 20000 nr",
+      "description": "Blattnummern des 20.000er Blattschnitts als Multi-Polygon-Shapes. Beschriftung in allen Programmen moeglich, die das Shape-Format unterstuetzen. Datenquelle: Blattschnitt_20000_Nr.shp"
+    },
+    {
+      "kind": "layer",
+      "name": "vogis:blattschnitt_2000_nr",
+      "title": "blattschnitt 2000 nr",
+      "description": "Blattnummern des 2.000er Blattschnitts als Multi-Polygon-Shapes. Beschriftung in allen Programmen moeglich, die das Shape-Format unterstuetzen. Datenquelle: Blattschnitt_2000_Nr.shp"
+    },
+    {
+      "kind": "layer",
+      "name": "vogis:blattschnitt_2500",
+      "title": "blattschnitt 2500",
+      "description": "Polygonkarte mit 2500er Blattschnitt (15km x 12.5km) mit Blattnummer als Attribut Datenquelle: Blattschnitt_2500.shp"
+    },
+    {
+      "kind": "layer",
+      "name": "vogis:blattschnitt_25000",
+      "title": "blattschnitt 25000",
+      "description": "Polygonkarte mit 25.000er Blattschnitt (15km x 12.5km) mit Blattnummer als Attribut Datenquelle: Blattschnitt_25000.shp"
+    },
+    {
+      "kind": "layer",
+      "name": "vogis:blattschnitt_25000_nr",
+      "title": "blattschnitt 25000 nr",
+      "description": "Blattnummern des 25.000er Blattschnitts als Multi-Polygon-Shapes. Beschriftung in allen Programmen moeglich, die das Shape-Format unterstuetzen. Datenquelle: Blattschnitt_25000_Nr.shp"
+    },
+    {
+      "kind": "layer",
+      "name": "vogis:blattschnitt_2500_nr",
+      "title": "blattschnitt 2500 nr",
+      "description": "Blattnummern des 2.500er Blattschnitts als Multi-Polygon-Shapes. Beschriftung in allen Programmen moeglich, die das Shape-Format unterstuetzen. Datenquelle: blattschnitt_2500_nr.shp"
+    },
+    {
+      "kind": "layer",
+      "name": "vogis:blattschnitt_500",
+      "title": "blattschnitt 500",
+      "description": "Polygonkarte mit 500er Blattschnitt (250m x 250m) mit Blattnummer als Attribut Datenquelle: Blattschnitt_500.shp"
+    },
+    {
+      "kind": "layer",
+      "name": "vogis:blattschnitt_5000",
+      "title": "blattschnitt 5000",
+      "description": "Polygonkarte mit 5.000er Blattschnitt (2500m x 2500m) mit Blattnummer als Attribut, Anlege-Blattschnitt der Katastralmappenblaetter (fuer unbesiedeltes Gebiet, zB Alpen) Datenquelle: Blattschnitt_5000.shp"
+    },
+    {
+      "kind": "layer",
+      "name": "vogis:blattschnitt_50000",
+      "title": "blattschnitt 50000",
+      "description": "Polygonkarte mit 50.000er Blattschnitt (30km x 25km) mit Blattnummer als Attribut Datenquelle: Blattschnitt_50000.shp"
+    },
+    {
+      "kind": "layer",
+      "name": "vogis:blattschnitt_50000_nr",
+      "title": "blattschnitt 50000 nr",
+      "description": "Blattnummern des 50.000er Blattschnitts als Multi-Polygon-Shapes. Beschriftung in allen Programmen moeglich, die das Shape-Format unterstuetzen. Datenquelle: Blattschnitt_50000_Nr.shp"
+    },
+    {
+      "kind": "layer",
+      "name": "vogis:blattschnitt_5000_kl",
+      "title": "blattschnitt 5000 kl",
+      "description": "Polygonkarte mit 5.000er Blattschnitt (2500m x 2500m) mit Blattnummer als Attribut - nur Blaetter die innerhalb oder in unmitelbarer Naehe der Landesflaeche liegen. Wichtige Felder und Datentypen der Attributtabelle: V5_NR = Blattnummer (Int) V5_X_LU = Rechtswert linke untere Blattecke (double) V5_…"
+    },
+    {
+      "kind": "layer",
+      "name": "vogis:blattschnitt_5000_kl_nr",
+      "title": "blattschnitt 5000 kl nr",
+      "description": "Blattnummern des 5.000er Blattschnitts als Multi-Polygon-Shapes - nur jener Blaetter die innerhalb oder in unmitelbarer Naehe der Landesflaeche liegen. Beschriftung in allen Programmen moeglich, die das Shape-Format unterstuetzen. Datenquelle: Blattschnitt_5000_kl_Nr.shp"
+    },
+    {
+      "kind": "layer",
+      "name": "vogis:blattschnitt_5000_nr",
+      "title": "blattschnitt 5000 nr",
+      "description": "Blattnummern des 5.000er Blattschnitts als Multi-Polygon-Shapes. Beschriftung in allen Programmen moeglich, die das Shape-Format unterstuetzen. Datenquelle: Blattschnitt_5000_Nr.shp"
+    },
+    {
+      "kind": "layer",
+      "name": "vogis:blattschnitt_hist_dla",
+      "title": "blattschnitt hist dla",
+      "description": "Blattschnitt der 3 Landesaufnahme 1871/72 und der reambulierten 3. Landesaufnahme 1887 als Multi-Polygon-Shapes. Wichtige Felder und Datentypen der Attributtabelle: DLA_NR: Blattschnitt-Nummer, String, 6 Zeichen Lang Datenquelle: blattschnitt_hist_dla.shp"
+    },
+    {
+      "kind": "layer",
+      "name": "vogis:blattschnitt_hist_dla_nr",
+      "title": "blattschnitt hist dla nr",
+      "description": "Blattschnittnummern der 3 Landesaufnahme 1871/72 und der reambulierten 3. Landesaufnahme 1887 als Multi-Polygon-Shapes. Wichtige Felder und Datentypen der Attributtabelle: DLA_NR: Blattschnitt-Nummer, String, 6 Zeichen Lang Datenquelle: blattschnitt_hist_dla_nr.shp"
+    },
+    {
+      "kind": "layer",
+      "name": "vogis:blattschnitt_hist_prov_oek",
+      "title": "blattschnitt hist prov oek",
+      "description": "Blattschnitt der provisorischen OeK 1:50.000 1946/47 als Multi-Polygon-Shapes. Wichtige Felder und Datentypen der Attributtabelle: PROVOEK_NR: Blattschnitt-Nummer, String, 3 Zeichen Lang Datenquelle: blattschnitt_hist_prov_oek.shp"
+    },
+    {
+      "kind": "layer",
+      "name": "vogis:blattschnitt_hist_prov_oek_nr",
+      "title": "blattschnitt hist prov oek nr",
+      "description": "Blattschnittnummern der provisorischen OeK 1:50.000 1946/47 als Multi-Polygon-Shapes. Wichtige Felder und Datentypen der Attributtabelle: PROVOEK_NR: Blattschnitt-Nummer, String, 3 Zeichen Lang Datenquelle: blattschnitt_hist_prov_oek_nr.shp"
+    },
+    {
+      "kind": "layer",
+      "name": "vogis:blattschnitt_hist_spezialk",
+      "title": "blattschnitt hist spezialk",
+      "description": "Blattschnitt der historischen Spezialkarte 1:50.000 1908-1915 bzw 1934-1937 als Multi-Polygon-Shapes. Wichtige Felder und Datentypen der Attributtabelle: SPZ_NR: Blattschnitt-Nummer, String, 4 Zeichen Lang Datenquelle: blattschnitt_hist_spezialk.shp"
+    },
+    {
+      "kind": "layer",
+      "name": "vogis:blattschnitt_hist_spezialk_nr",
+      "title": "blattschnitt hist spezialk nr",
+      "description": "Blattschnittnummern der historischen Spezialkarte 1:50.000 1908-1915 bzw 1934-1937 als Multi-Polygon-Shapes. Wichtige Felder und Datentypen der Attributtabelle: SPZ_NR: Blattschnitt-Nummer, String, 4 Zeichen Lang Datenquelle: blattschnitt_hist_spezialk_nr.shp"
+    },
+    {
+      "kind": "layer",
+      "name": "vogis:blattschnitt_oek",
+      "title": "blattschnitt oek",
+      "description": "Polygonkarte mit dem Blattschnitt / Kartenschnitt / Blatteinteilung der Oesterreichkarte OeK50 mit Blattnummer als Attribut&#13; &#13; Datenquelle: Blattschnitt_oek.shp"
+    },
+    {
+      "kind": "layer",
+      "name": "vogis:blattschnitt_oek_neu",
+      "title": "blattschnitt oek neu",
+      "description": "Polygonkarte mit dem UTM Blattschnitt / Kartenschnitt / Blatteinteilung der Oesterreichkarte OeK50 mit Blattnummern und Blattname als Attribut.&#13; &#13; Wichtige Felder und Datentypen der Attributtabelle:&#13; MIL_BLATTN(Text) = militaer. Blattnummer &#13; ZIV_BLATTN(Text) = zivile Blattnummer &#…"
+    },
+    {
+      "kind": "layer",
+      "name": "vogis:blattschnitt_oek_nr",
+      "title": "blattschnitt oek nr",
+      "description": "Blattnummern der Oesterreichkarte OeK50 als Multi-Polygon-Shapes. Beschriftung in allen Programmen moeglich, die das Shape-Format unterstuetzen.&#13; &#13; Wichtige Felder und Datentypen der Attributtabelle:&#13; keine Attribute&#13; &#13; Datenquelle: Blattschnitt_oek_Nr.shp"
+    },
+    {
+      "kind": "layer",
+      "name": "vogis:blattschnitt_schweiz_25000",
+      "title": "blattschnitt schweiz 25000",
+      "description": "Polygonkarte mit dem Blattschnitt / Kartenschnitt / Blatteinteilung der Schweizer Landeskarte 1:25.000 das Vorarlberger Landesgebiet betreffend, mit Blattnummer und Blattname als Attribut.&#13; &#13; Wichtige Felder und Datentypen der Attributtabelle:&#13; BLS_25T_ID = Blattnummer (Int)&#13; BLATT_…"
+    },
+    {
+      "kind": "layer",
+      "name": "vogis:blattschnitt_urmappe",
+      "title": "blattschnitt urmappe",
+      "description": "Polygonkarte mit 5.000er Blattschnitt (2500m x 2500m) mit Blattnummer als Attribut, Anlege-Blattschnitt der Katastralmappenblaetter (fuer unbesiedeltes Gebiet, zB Alpen) Datenquelle: blattschnitt_urmappe.shp"
+    },
+    {
+      "kind": "layer",
+      "name": "vogis:blattschnitt_urmappe_nr",
+      "title": "blattschnitt urmappe nr",
+      "description": "Blattnummern des Blattschnitts der Urmappe als Multi-Polygon-Shapes. Beschriftung in allen Programmen moeglich, die das Shape-Format unterstuetzen.&#13; &#13; Wichtige Felder und Datentypen der Attributtabelle:&#13; keine Attribute&#13; &#13; Datenquelle: Blattschnitt_Urmappe_Nr.shp"
+    },
+    {
+      "kind": "layer",
+      "name": "vogis:blauzone_protokoll",
+      "title": "blauzone protokoll",
+      "description": "Dieser Datensatz beinhaltet alle Aenderungen der Blauzone.&#13; &#13; Wichtige Felder und Datentypen der Attributtabelle:&#13; LRP (string) Landesraumplan&#13; STATUS (string) Status der Blauzone (Herausnahme, Hereinnahme)&#13; STAND (string) Datum der letzten Aenderung&#13; beschART (string) Besch…"
+    },
+    {
+      "kind": "layer",
+      "name": "vogis:blauzone_protokoll_erweiterung",
+      "title": "blauzone protokoll erweiterung",
+      "description": "Dieser Datensatz beinhaltet alle Aenderungen der Blauzone.&#13; &#13; Wichtige Felder und Datentypen der Attributtabelle:&#13; LRP (string) Landesraumplan&#13; STATUS (string) Status der Blauzone (Herausnahme, Hereinnahme)&#13; STAND (string) Datum der letzten Aenderung&#13; beschART (string) Besch…"
+    },
+    {
+      "kind": "layer",
+      "name": "vogis:blauzone_protokoll_herausnahme",
+      "title": "blauzone protokoll herausnahme",
+      "description": "Dieser Datensatz beinhaltet alle Aenderungen der Blauzone.&#13; &#13; Wichtige Felder und Datentypen der Attributtabelle:&#13; LRP (string) Landesraumplan&#13; STATUS (string) Status der Blauzone (Herausnahme, Hereinnahme)&#13; STAND (string) Datum der letzten Aenderung&#13; beschART (string) Besch…"
+    },
+    {
+      "kind": "layer",
+      "name": "vogis:bls_1x1_utm",
+      "title": "bls 1x1 utm",
+      "description": "Polygonkarte mit Blattschnitt (1x1km) im UTM-Koordinatensystem (EPSG:25832).&#13; &#13; Wichtige Felder und Datentypen der Attributtabelle:&#13; NAME = Blattnummer&#13; &#13; Datenquelle: bls_1x1_utm.shp"
+    },
+    {
+      "kind": "layer",
+      "name": "vogis:bls_2x2_utm",
+      "title": "bls 2x2 utm",
+      "description": "Polygonkarte mit Blattschnitt (2x2km) im UTM-Koordinatensystem (EPSG:25832).&#13; &#13; Wichtige Felder und Datentypen der Attributtabelle:&#13; NAME = Blattnummer&#13; &#13; Datenquelle: bls_2x2_utm.shp"
+    },
+    {
+      "kind": "layer",
+      "name": "vogis:bodensee_gesperrte_wasserflaechen",
+      "title": "bodensee gesperrte wasserflaechen",
+      "description": "Polygonshapefile der gesperrten Wasserflaechen am Bodensee. Diese Wasserlaechen duerfen nicht befahren werden. Datenquelle: bodensee_gesperrte_wasserflaechen.shp"
+    },
+    {
+      "kind": "layer",
+      "name": "vogis:bodensee_haefen_2012",
+      "title": "bodensee haefen 2012",
+      "description": "Punktshapefile aller Haefen am Vorarlberger Bodenseeufer Wichtige Felder und Datentypen der Attributtabelle: Text, str, String, 80 Datenquelle: bodensee_haefen_2012.shp"
+    },
+    {
+      "kind": "layer",
+      "name": "vogis:bodensee_schifffahrtszeichen",
+      "title": "bodensee schifffahrtszeichen",
+      "description": "Punktshapefile mit allen Seezeichen am Vorarlberger Bodenseeufer. Zu fast allen Zeichen gibt es auch ein Foto (Bildnummer in der Attributtabelle) Wichtige Felder und Datentypen der Attributtabelle: zeichen1_name, String - Name des Schifffahrtszeichen zusatzinfo1, Str, String - z.B. Geschwindigkeits…"
+    },
+    {
+      "kind": "layer",
+      "name": "vogis:bodensee_steganlagen_2012",
+      "title": "bodensee steganlagen 2012",
+      "description": "Polygonshapefile mit den Steganlagen am Vorarlberger Bodenseeufer Wichtige Felder und Datentypen der Attributtabelle: keine Datenquelle: bodensee_steganlagen_2012.shp"
+    },
+    {
+      "kind": "layer",
+      "name": "vogis:bodensee_tiefenlinien_1m_2014",
+      "title": "bodensee tiefenlinien 1m 2014",
+      "description": "Linienshapefile mit den 1m-Tiefenlinien (Isobathen) des Bodensees im Bereich Vorarlberg Stand 2014 (Faecherecholotvermessung der IBK)&#13; &#13; Wichtige Felder und Datentypen der Attributtabelle:&#13; TIEFE, Real, Real, 9,2&#13; HOEHE, Real, Real, 9,2&#13; &#13; Datenquelle: bodensee_tiefenlinien_…"
+    },
+    {
+      "kind": "layer",
+      "name": "vogis:bodensee_tiefenlinien_5m_1990",
+      "title": "bodensee tiefenlinien 5m 1990",
+      "description": "Linienshapefile mit den 5m-Tiefenlinien (Isobathen) des gesamten Bodensees Stand 1990 Wichtige Felder und Datentypen der Attributtabelle: TIEFE, Real, Real, 9,2 HOEHE, Real, Real, 9,2 Datenquelle: bodensee_tiefenlinien_5m_1990.shp"
+    },
+    {
+      "kind": "layer",
+      "name": "vogis:bodensee_tiefenlinien_5m_1999",
+      "title": "bodensee tiefenlinien 5m 1999",
+      "description": "Linienshapefile mit den 5m-Tiefenlinien (Isobathen) des Bodensees oestlich des Schertlerhafens Stand 1999 Wichtige Felder und Datentypen der Attributtabelle: TIEFE, Real, Real, 9,2 HOEHE, Real, Real, 9,2 Datenquelle: bodensee_tiefenlinien_5m_1999.shp"
+    },
+    {
+      "kind": "layer",
+      "name": "vogis:bodensee_tiefenlinien_5m_2008",
+      "title": "bodensee tiefenlinien 5m 2008",
+      "description": "Linienshapefile mit den 5m-Tiefenlinien (Isobathen) des Bodensees oestlich der Muendung des altern Rheins Stand 2008 Wichtige Felder und Datentypen der Attributtabelle: TIEFE, Real, Real, 9,2 HOEHE, Real, Real, 9,2 Datenquelle: bodensee_tiefenlinien_5m_2008.shp"
+    },
+    {
+      "kind": "layer",
+      "name": "vogis:bodensee_tiefenlinien_5m_2014",
+      "title": "bodensee tiefenlinien 5m 2014",
+      "description": "Linienshapefile mit den 5m-Tiefenlinien (Isobathen) des Bodensees im Bereich Vorarlberg Stand 2014 (Faecherecholotvermessung der IBK) Wichtige Felder und Datentypen der Attributtabelle: TIEFE, Real, Real, 9,2 HOEHE, Real, Real, 9,2 Datenquelle: bodensee_tiefenlinien_5m_2014.shp"
+    },
+    {
+      "kind": "layer",
+      "name": "vogis:bodensee_uferlinie_2012",
+      "title": "bodensee uferlinie 2012",
+      "description": "Bodenseeuferlinie. Datenquelle: bodensee_uferlinie_2012.shp"
+    },
+    {
+      "kind": "layer",
+      "name": "vogis:bodensee_uferlinie_2012_km_100m",
+      "title": "bodensee uferlinie 2012 km 100m",
+      "description": "Kurzbeschreibung: Darstellung der Kilometerbeschriftung (Hatches + Masszahlen) der Bodenseeuferlinie von der Leiblachmuendung (0-Punkt) bis zur Muendung des Alten Rheins als Polygongeometrien. Optimal geeignet fuer Darstellungsmassstaebe von 1:4000 bis 1:7000. Datenquelle: bodensee_uferlinie_2012_k…"
+    },
+    {
+      "kind": "layer",
+      "name": "vogis:bodensee_uferlinie_2012_km_200m",
+      "title": "bodensee uferlinie 2012 km 200m",
+      "description": "Kurzbeschreibung: Darstellung der Kilometerbeschriftung (Hatches + Masszahlen) der Bodenseeuferlinie von der Leiblachmuendung (0-Punkt) bis zur Muendung des Alten Rheins als Polygongeometrien. Optimal geeignet fuer Darstellungsmassstaebe von 1:7000 bis 1:12000. Datenquelle: bodensee_uferlinie_2012_…"
+    },
+    {
+      "kind": "layer",
+      "name": "vogis:bodensee_uferlinie_2012_km_25m",
+      "title": "bodensee uferlinie 2012 km 25m",
+      "description": "Kurzbeschreibung: Darstellung der Kilometerbeschriftung (Hatches + Masszahlen) der Bodenseeuferlinie von der Leiblachmuendung (0-Punkt) bis zur Muendung des Alten Rheins als Polygongeometrien. Optimal geeignet fuer Darstellungsmassstaebe von 1:500 bis 1:2000. Datenquelle: bodensee_uferlinie_2012_km…"
+    },
+    {
+      "kind": "layer",
+      "name": "vogis:bodensee_uferlinie_2012_km_50m",
+      "title": "bodensee uferlinie 2012 km 50m",
+      "description": "Kurzbeschreibung: Darstellung der Kilometerbeschriftung (Hatches + Masszahlen) der Bodenseeuferlinie von der Leiblachmuendung (0-Punkt) bis zur Muendung des Alten Rheins als Polygongeometrien. Optimal geeignet fuer Darstellungsmassstaebe von 1:2000 bis 1:4000. Datenquelle: bodensee_uferlinie_2012_k…"
+    },
+    {
+      "kind": "layer",
+      "name": "vogis:bodensee_uferlinie_2012_route",
+      "title": "bodensee uferlinie 2012 route",
+      "description": "Kurzbeschreibung: Geroutete Bodenseeuferlinie. Dieser Datensatz beinhaltet die offizielle Kilometrierung des Vorarlberger Bodenseeufers. Beginnend bei der Leiblachmuendung (km 0) und endend bei der Muendung des Alten Rheins ca. bei km 65,546 Datenquelle: bodensee_uferlinie_2012_route.shp"
+    },
+    {
+      "kind": "layer",
+      "name": "vogis:bodensee_uferlinie_2022_km",
+      "title": "bodensee uferlinie 2022 km",
+      "description": "Darstellung der Kilometerbeschriftung der Bodenseeuferlinienroute 2022 von der Leiblachmuendung (0-Punkt) bis zur Muendung des Alten Rheins als Polygongeometrien. Wichtige Felder und Datentypen der Attributtabelle: Name, Typ, Feldlaenge, Beschreibung scale, Integer, 10, Werte von 1000 bis 15000 fue…"
+    },
+    {
+      "kind": "layer",
+      "name": "vogis:bodensee_uferlinie_2022_route",
+      "title": "bodensee uferlinie 2022 route",
+      "description": "Geroutete Bodenseeuferlinie der Abteilung Wasserwirtschaft hinsichtlich der Verortung von schutzwasserbaulichen Projekten am Bodenseeufer in Vorarlberg. Beginnend bei der Leiblachmuendung (km 0) und endend bei der Muendung des Alten Rheins. Wichtige Felder und Datentypen der Attributtabelle: Name, …"
+    },
+    {
+      "kind": "layer",
+      "name": "vogis:bodensee_wasserflaeche_2012",
+      "title": "bodensee wasserflaeche 2012",
+      "description": "Darstellung der Wasserflaeche des Bodensees im Jahr 2012 Datenquelle: Bodensee_Wasserflaeche_2012.shp"
+    },
+    {
+      "kind": "layer",
+      "name": "vogis:bruecke",
+      "title": "bruecke",
+      "description": "Bruecken des hoeherrangigen Strassennetzes ohne Autobahnen und Schnellstrassen Wichtige Felder und Datentypen der Attributtabelle: StrKey (String), StrBez (String), Richtung (String), bei_km (Integer), von_km (Integer), bis_km (Integer), Laenge (Integer), BW_Bez (String), BW_Nr (String), Baujahr (S…"
+    },
+    {
+      "kind": "layer",
+      "name": "vogis:burgen",
+      "title": "burgen",
+      "description": "Darstellung der Burgen und Schloesser in Vorarlberg erstellt in Zusammenarbeit mit dem Bundesdenkmalamt/Abteilung Vorarlberg Datenquelle: Burgen.shp"
+    },
+    {
+      "kind": "layer",
+      "name": "vogis:ef2005_luftbildmittelpunkte",
+      "title": "ef2005 luftbildmittelpunkte",
+      "description": "Punktdatensatz mit den Ausloesepunkten der Luftbilder der Befliegung Hochwasser Vorarlberg 2005. Wichtige Felder und Datentypen der Attributtabelle: DATUM, Real, Real, 16 BILDNUMMER, Real, Real, 11 STREIFENNU, Str, String, 254 Datenquelle: ef2005_luftbildmittelpunkte.shp"
+    },
+    {
+      "kind": "layer",
+      "name": "vogis:ef2005_seamlines",
+      "title": "ef2005 seamlines",
+      "description": "Polygondatensatz mit den Schnittlinien der im Orthofotomosaik ef2005_25cm.ecw verwendeten Luftbilder der Befliegung Hochwasser Vorarlberg 2005. Wichtige Felder und Datentypen der Attributtabelle: DATUM, Real, Real, 16 OPERAT, Str, String, 40 STREIFEN, Str, String, 20 BILD, Str, String, 20 UTC, Str,…"
+    },
+    {
+      "kind": "layer",
+      "name": "vogis:ef2006_seamlines",
+      "title": "ef2006 seamlines",
+      "description": "Polygondatensatz mit den Schnittlinien der im Orthofotomosaik ef2006_12cm.ecw verwendeten Luftbilder der Befliegung Vorarlberg 2006. Wichtige Felder und Datentypen der Attributtabelle: DATUM, Real, Real, 16 OPERAT, Str, String, 40 STREIFEN, Str, String, 20 BILD, Str, String, 20 UTC, Str, String, 16…"
+    },
+    {
+      "kind": "layer",
+      "name": "vogis:ef2009_seamlines",
+      "title": "ef2009 seamlines",
+      "description": "Polygondatensatz mit den Schnittlinien der im Orthofotomosaik ef2009_12cm.ecw verwendeten Luftbilder der Befliegung Vorarlberg 2009. Wichtige Felder und Datentypen der Attributtabelle: DATUM, Str, String, 8 OPERAT, Str, String, 50 STREIFEN, Str, String, 4 BILD, Str, String, 4 UTC, Str, String, 6 Da…"
+    },
+    {
+      "kind": "layer",
+      "name": "vogis:ef2010_luftbildmittelpunkte",
+      "title": "ef2010 luftbildmittelpunkte",
+      "description": "Punktdatensatz mit den Ausloesepunkten der Luftbilder der Befliegung Vorarlberg 2010.&#13; &#13; Wichtige Felder und Datentypen der Attributtabelle:&#13; DATUM, Real, Real, 15&#13; BILD, Str, String, 254&#13; STREIFEN, Str, String, 254&#13; BLOCK, Str, String, 254&#13; UTC, Str, String, 254&#13; &#…"
+    },
+    {
+      "kind": "layer",
+      "name": "vogis:ef2010_seamlines",
+      "title": "ef2010 seamlines",
+      "description": "Polygondatensatz mit den Schnittlinien der im Orthofotomosaik ef2010_20cm.ecw verwendeten Luftbilder der Befliegung Vorarlberg 2010. Wichtige Felder und Datentypen der Attributtabelle: DATUM, Int, Integer, 9 OPERAT, Str, String, 50 STREIFEN, Str, String, 107 BILD, Str, String, 4 UTC, Str, String, 6…"
+    },
+    {
+      "kind": "layer",
+      "name": "vogis:ef2012_luftbildmittelpunkte",
+      "title": "ef2012 luftbildmittelpunkte",
+      "description": "Punktdatensatz mit den Ausloesepunkten der Luftbilder der Befliegung Vorarlberg 2012. Wichtige Felder und Datentypen der Attributtabelle: Datum, Int, Integer, 6 Bildnummer, Str, String, 19 UTC_ZEIT, Int, Integer, 6 Datenquelle: ef2012_luftbildmittelpunkte.shp"
+    },
+    {
+      "kind": "layer",
+      "name": "vogis:ef2012_seamlines",
+      "title": "ef2012 seamlines",
+      "description": "Polygondatensatz mit den Schnittlinien der im Orthofotomosaik ef2012_12cm.ecw verwendeten Luftbilder der Befliegung Vorarlberg 2012. Wichtige Felder und Datentypen der Attributtabelle: Datum, Str, String, 8 Operat, Str, String, 50 Streifen, Str, String, 5 Bild, Str, String, 4 UTC, Str, String, 6 Da…"
+    },
+    {
+      "kind": "layer",
+      "name": "vogis:ef2014_luftbildmittelpunkte",
+      "title": "ef2014 luftbildmittelpunkte",
+      "description": "Punktdatensatz mit den Ausloesepunkten der Luftbilder der Befliegung Vorarlberg 2014. Wichtige Felder und Datentypen der Attributtabelle: FLUGDATUM, Int, Integer, 10 OPERAT, Str, String, 254 STREIFEN, Str, String, 254 BILD, Str, String, 254 UTC_ZEIT, Str, String, 254 Datenquelle: ef2014_luftbildmit…"
+    },
+    {
+      "kind": "layer",
+      "name": "vogis:ef2014_seamlines",
+      "title": "ef2014 seamlines",
+      "description": "Polygondatensatz mit den Schnittlinien der im Orthofotomosaik ef2014_20cm.ecw verwendeten Luftbilder der Befliegung Vorarlberg 2014. Wichtige Felder und Datentypen der Attributtabelle: FLUGDATUM, Int, Integer, 10 OPERAT, Str, String, 254 STREIFEN, Str, String, 254 BILDNR, Str, String, 10 UTC_ZEIT, …"
+    },
+    {
+      "kind": "layer",
+      "name": "vogis:ef2015_luftbildmittelpunkte",
+      "title": "ef2015 luftbildmittelpunkte",
+      "description": "Punktdatensatz mit den Ausloesepunkten der Luftbilder der Befliegung Vorarlberg 2015.&#13; &#13; Wichtige Felder und Datentypen der Attributtabelle:&#13; FLUGDATUM, Int, Integer, 10&#13; OPERAT, Str, String, 254&#13; STREIFEN, Str, String, 254&#13; BILD, Str, String, 254&#13; UTC_ZEIT, Str, String,…"
+    },
+    {
+      "kind": "layer",
+      "name": "vogis:ef2015_seamlines",
+      "title": "ef2015 seamlines",
+      "description": "Polygondatensatz mit den Schnittlinien der im Orthofotomosaik ef2015_10cm.ecw verwendeten Luftbilder der Befliegung Vorarlberg 2015.&#13; &#13; Wichtige Felder und Datentypen der Attributtabelle:&#13; DATUM, Str, String, 8&#13; OPERAT, Str, String, 50&#13; STREIFEN, Str, String, 4&#13; BILD, Str, S…"
+    },
+    {
+      "kind": "layer",
+      "name": "vogis:ef2017t_luftbildmittelpunkte",
+      "title": "ef2017t luftbildmittelpunkte",
+      "description": "Punktdatensatz mit den Ausloesepunkten der im Orthofotomosaik ef2017_10cm_t.ecw verwendeten Luftbilder der Luftbild-Begleitdokumentation Laserscanning Vorarlberg 2017&#13; &#13; Wichtige Felder und Datentypen der Attributtabelle:&#13; FLUGDATUM, Int, Integer, 10&#13; OPERAT, Str, String, 60&#13; ST…"
+    },
+    {
+      "kind": "layer",
+      "name": "vogis:ef2017t_seamlines",
+      "title": "ef2017t seamlines",
+      "description": "Polygondatensatz mit den Schnittlinien der im Orthofotomosaik ef2017_10cm_t.ecw verwendeten Luftbilder der Luftbild-Begleitdokumentation Laserscanning Vorarlberg 2017.&#13; &#13; Wichtige Felder und Datentypen der Attributtabelle:&#13; Flugdatum, Int, Int, 10&#13; Operat, Str, String, 60&#13; Strei…"
+    },
+    {
+      "kind": "layer",
+      "name": "vogis:ef2018_luftbildmittelpunkte",
+      "title": "ef2018 luftbildmittelpunkte",
+      "description": "Punktdatensatz mit den Ausloesepunkten der Luftbilder der Befliegung Vorarlberg 2018.&#13; &#13; Wichtige Felder und Datentypen der Attributtabelle:&#13; Flugdatum, Int, Integer, 10&#13; Bildnummer, Str, String, 20&#13; UTC_ZEIT, Str, String, 8&#13; &#13; Datenquelle: ef2018_luftbildmittelpunkte.shp"
+    },
+    {
+      "kind": "layer",
+      "name": "vogis:ef2018_seamlines",
+      "title": "ef2018 seamlines",
+      "description": "Polygondatensatz mit den Schnittlinien der im Orthofotomosaik ef2018_10cm.ecw verwendeten Luftbilder der Befliegung Vorarlberg 2018. Wichtige Felder und Datentypen der Attributtabelle: Flugdatum, Int, Integer, 10 Bildnummer, Str, String, 20 UTC_ZEIT, Str, String, 8 Datenquelle: ef2018_seamlines.shp"
+    },
+    {
+      "kind": "layer",
+      "name": "vogis:ef2020_luftbildmittelpunkte",
+      "title": "ef2020 luftbildmittelpunkte",
+      "description": "Punktdatensatz mit den Ausloesepunkten der Luftbilder der Befliegung Vorarlberg 2020.&#13; &#13; Wichtige Felder und Datentypen der Attributtabelle:&#13; Flugdatum, Int, Integer, 10&#13; Bildnummer, Str, String, 20&#13; UTC_ZEIT, Str, String, 8&#13; &#13; Datenquelle: ef2020_luftbildmittelpunkte.shp"
+    },
+    {
+      "kind": "layer",
+      "name": "vogis:ef2020_seamlines",
+      "title": "ef2020 seamlines",
+      "description": "Polygondatensatz mit den Schnittlinien der im Orthofotomosaik ef2020_10cm.ecw verwendeten Luftbilder der Befliegung Vorarlberg 2020.&#13; &#13; Wichtige Felder und Datentypen der Attributtabelle:&#13; Flugdatum, Int, Integer, 10&#13; Bildnummer, Str, String, 20&#13; UTC_ZEIT, Str, String, 8&#13; &#…"
+    },
+    {
+      "kind": "layer",
+      "name": "vogis:ef2022_luftbildmittelpunkte",
+      "title": "ef2022 luftbildmittelpunkte",
+      "description": "Punktdatensatz mit den Ausloesepunkten der Luftbilder der Befliegung Vorarlberg 2022. Wichtige Felder und Datentypen der Attributtabelle: Flugdatum, Int, Integer, 10 Bildnummer, Str, String, 20 UTC_ZEIT, Str, String, 8 Datenquelle: ef2022_luftbildmittelpunkte.shp"
+    },
+    {
+      "kind": "layer",
+      "name": "vogis:ef2022_seamlines",
+      "title": "ef2022 seamlines",
+      "description": "Polygondatensatz mit den Schnittlinien der im Orthofotomosaik ef2022_10cm.ecw verwendeten Luftbilder der Befliegung Vorarlberg 2022. Wichtige Felder und Datentypen der Attributtabelle: Flugdatum, Int, Integer, 10 Bildnummer, Str, String, 20 UTC_ZEIT, Str, String, 8 Datenquelle: ef2022_seamlines.shp"
+    },
+    {
+      "kind": "layer",
+      "name": "vogis:ef2023_bev_luftbildmittelpunkte",
+      "title": "ef2023 bev luftbildmittelpunkte",
+      "description": "Punktdatensatz mit den Ausloesepunkten der Luftbilder der BEV-Befliegungen im Bereich Vorarlberg 2023 (2023160, 2023260, 2023270)&#13; &#13; Wichtige Felder und Datentypen der Attributtabelle:&#13; Flugdatum, Int, Integer, 10&#13; Bildnummer, Str, String, 20&#13; UTC_ZEIT, Str, String, 8&#13; &#13;…"
+    },
+    {
+      "kind": "layer",
+      "name": "vogis:ef2023_bev_seamlines",
+      "title": "ef2023 bev seamlines",
+      "description": "Polygondatensatz mit den Schnittlinien der im Orthofotomosaik ef2023_20cm_bev.ecw verwendeten Luftbilder der BEV-Befliegungen im Bereich Vorarlberg 2023 (2023160, 2023260, 2023270&#13; &#13; Wichtige Felder und Datentypen der Attributtabelle:&#13; Flugdatum, Int, Integer, 10&#13; Bildnummer, Str, S…"
+    },
+    {
+      "kind": "layer",
+      "name": "vogis:ef2023t_luftbildmittelpunkte",
+      "title": "ef2023t luftbildmittelpunkte",
+      "description": "Punktdatensatz mit den Ausloesepunkten der im Orthofotomosaik ef2023_10cm_t.ecw verwendeten Luftbilder der Luftbild-Begleitdokumentation Laserscanning Vorarlberg 2023.&#13; &#13; Wichtige Felder und Datentypen der Attributtabelle:&#13; Flugdatum, Int, Integer, 10&#13; Bildnummer, Str, String, 20&#1…"
+    },
+    {
+      "kind": "layer",
+      "name": "vogis:ef2023t_seamlines",
+      "title": "ef2023t seamlines",
+      "description": "Polygondatensatz mit den Schnittlinien der im Orthofotomosaik ef2023_10cm_t.ecw verwendeten Luftbilder der Luftbild-Begleitdokumentation Laserscanning Vorarlberg 2023. Wichtige Felder und Datentypen der Attributtabelle: Flugdatum, Int, Integer, 10 Bildnummer, Str, String, 20 UTC_ZEIT, Str, String, …"
+    },
+    {
+      "kind": "layer",
+      "name": "vogis:ef2024_luftbildmittelpunkte",
+      "title": "ef2024 luftbildmittelpunkte",
+      "description": "Punktdatensatz mit den Ausloesepunkten der Luftbilder der Befliegung Vorarlberg 2024. Diese deckt nur einen kleinen Bereich Vorarlbergs im Westlichen Rheintal ab.&#13; &#13; Wichtige Felder und Datentypen der Attributtabelle:&#13; Flugdatum, Int, Integer, 10&#13; Bildnummer, Str, String, 20&#13; UT…"
+    },
+    {
+      "kind": "layer",
+      "name": "vogis:ef2024_seamlines",
+      "title": "ef2024 seamlines",
+      "description": "Polygondatensatz mit den Schnittlinien der im Orthofotomosaik ef2024_10cm.ecw verwendeten Luftbilder der Befliegung Vorarlberg 2024. Diese deckt nur einen kleinen Bereich Vorarlbergs im Westlichen Rheintal ab.&#13; &#13; Wichtige Felder und Datentypen der Attributtabelle:&#13; Flugdatum, Int, Integ…"
+    },
+    {
+      "kind": "layer",
+      "name": "vogis:ef2025_luftbildmittelpunkte",
+      "title": "ef2025 luftbildmittelpunkte",
+      "description": "Punktdatensatz mit den Ausloesepunkten der im Orthofotomosaik ef2025_10cm.ecw verwendeten Luftbilder der Befliegung Sommerflug 2025 Vorarlberg Wichtige Felder und Datentypen der Attributtabelle: flugdatum, Str, String, 8 operat, Str, String, 50 streifen, Str, String, 4 bild, Str, String, 4 Datenque…"
+    },
+    {
+      "kind": "layer",
+      "name": "vogis:ef2025_seamlines",
+      "title": "ef2025 seamlines",
+      "description": "Polygondatensatz mit den Schnittlinien der im Orthofotomosaik ef2025_10cm.ecw verwendeten Luftbilder der Befliegung Sommerflug 2025 Vorarlberg Wichtige Felder und Datentypen der Attributtabelle: flugdatum, Str, String, 8 operat, Str, String, 50 streifen, Str, String, 4 bild, Str, String, 4 Datenque…"
+    },
+    {
+      "kind": "layer",
+      "name": "vogis:einkaufszentrum",
+      "title": "einkaufszentrum",
+      "description": "Dieser Layer listet alle Flaechen des Flaechenwidmungsplans auf die laut Paragraph 15 des RPG als Einkaufszentren gewidmet wurden. Wichtige Felder und Datentypen der Attributtabelle: FLAECHE (double) Flaeche der Parzelle WI_EM_SIG (string) Flaechenwidmung - Signatur WI_EM_TXT (string) Flaechenwidmu…"
+    },
+    {
+      "kind": "layer",
+      "name": "vogis:einsatzgebiet",
+      "title": "einsatzgebiet",
+      "description": "In Vorarlberg gibt es 8 Waldregionen, die in 40 Einsatzgebiete, die der Waldaufsicht dienen, unterteilt sind. Ist fuer INSPIRE gemeldet. Die Attributtabelle weist folgende Felder (mit Definition) auf: einsatzgeb - String waldaufseh - String Bezirk - String handy_nr - String e_mail - String wa_id - …"
+    },
+    {
+      "kind": "layer",
+      "name": "vogis:einsatzgebiete_wdb",
+      "title": "einsatzgebiete wdb",
+      "description": "In Vorarlberg gibt es 8 Waldregionen, die in 40 Einsatzgebiete, die der Waldaufsicht dienen, unterteilt sind. &#13; Ist fuer INSPIRE gemeldet.&#13; &#13; Die Attributtabelle weist folgende Felder (mit Definition) auf:&#13; einsatzgeb - String&#13; waldaufseh - String&#13; Bezirk - String&#13; handy…"
+    },
+    {
+      "kind": "layer",
+      "name": "vogis:ekz_eignungszone",
+      "title": "ekz eignungszone",
+      "description": "Es wurden in regional bedeutsamen Ortszentren Eignungszonen ausgewiesen, um die Ansiedlung von Einkaufszentren zu erleichtern. In diesen Bereich ist kuenftig als Verfahrensvereinfachung eine Widmung fuer einzelne Einkaufszentren ohne eigenen standortspezifischen EKZ-Landesraumplan moeglich. Derzeit…"
+    },
+    {
+      "kind": "layer",
+      "name": "vogis:ekz_landesraumplan",
+      "title": "ekz landesraumplan",
+      "description": "EKZ Landesraumplaene die durch die Vorarlberger Landesregierung verordnet wurden.&#13; &#13; Wichtige Felder und Datentypen der Attributtabelle:&#13; Name, Typ, Typname, Laenge&#13; Quelle, str, String, 254&#13; STOName, Str, String, 254&#13; Datenquelle: EKZ_Landesraumplan.shp"
+    },
+    {
+      "kind": "layer",
+      "name": "vogis:ezg_gesamt_vbg_umg",
+      "title": "ezg gesamt vbg umg",
+      "description": "Dieser Datensatz beinhaltet fast alle Einzugsgebiete aller in unserem digitalen Fliessgewaessernetz vorhandenen Fluesse, Baeche, Graeben und Toebel.&#13; Als Einzugsgebiet am Muendungspunkt eines Fliessgewaessers gilt dasjenige Gebiet, das bei kompletter Versiegelung der Gelaendeoberflaeche nach de…"
+    },
+    {
+      "kind": "layer",
+      "name": "vogis:ezg_rhein_donau_vlbg",
+      "title": "ezg rhein donau vlbg",
+      "description": "dieser Datensatz beinhaltet die beiden Flaechen von Vorarlberg, die entweder in die Donau (Schwarzes Meer) oder in den Rhein (Nordsee) entwaessern. Wichtige Felder und Datentypen der Attributtabelle (jene, die inhaltliche Informationen enthalten): FLAECHE ... Flaecheninhalt in km2 EZGgebiet ... Zuo…"
+    },
+    {
+      "kind": "layer",
+      "name": "vogis:festpunkt_symbole",
+      "title": "festpunkt symbole",
+      "description": "Festpunktsymbole - Information der DKM&#13; DKM-Stichtagsdaten Bundesamt fuer Eich- und Vermessungswesen (BEV)&#13; &#13; Wichtige Felder und Datentypen der Attributtabelle:&#13; &#13; &#13; Datenquelle: festpunkt_symbole.shp"
+    },
+    {
+      "kind": "layer",
+      "name": "vogis:fischereireviere",
+      "title": "fischereireviere",
+      "description": "02.07.2019&#13; Dieser Datensatz beinhaltet alle Geometrien der Vorarlberger Fischereireviere und der dazugehoerenden Fischereireviernummern. &#13; Ist fuer INSPIRE gemeldet.&#13; Wichtige Felder und Datentypen der Attributtabelle (jene, die inhaltliche Informationen enthalten):&#13; REVIER ... Num…"
+    },
+    {
+      "kind": "layer",
+      "name": "vogis:fluesse_fl",
+      "title": "fluesse fl",
+      "description": "Eine Auswahl von wichtigen Gewaessern wurde flaechenmaessig erfasst. Der Polygondatensatz dient hauptsaechlich der kartografischen Darstellung der Fliessgewaesser. Wichtige Felder und Datentypen der Attributtabelle: FGW_ID (String)(= eindeutige, hierarchisch aufgebaute Fliessgewaesserkennung, entsp…"
+    },
+    {
+      "kind": "layer",
+      "name": "vogis:flughindernis_linien",
+      "title": "flughindernis linien",
+      "description": "Grafische Darstellung der linearen Flughindernisse wie Hochspannungsleitungen, Luftkabel, Seilbahnen etc. Felder: p85a1lfg {Text}: Luftfahrthindernis nach Paragraph 85 Abs 1 (LFG) [ja/nein] p85a2z1lfg {Text}: Luftfahrthindernis nach Paragraph 85 Abs 2 Z 1 (LFG) [ja/nein] p85a2z2lfg {Text}: Luftfahr…"
+    },
+    {
+      "kind": "layer",
+      "name": "vogis:flughindernis_punktfoermig",
+      "title": "flughindernis punktfoermig",
+      "description": "Grafische Darstellung der punktfoermigen Flughindernisse wie Hochspannungsleitungen, Luftkabel, Seilbahnen etc. Felder: p85a1lfg {Text}: Luftfahrthindernis nach Paragraph 85 Abs 1 (LFG) [ja/nein] p85a2z1lfg {Text}: Luftfahrthindernis nach Paragraph 85 Abs 2 Z 1 (LFG) [ja/nein] p85a2z2lfg {Text}: Lu…"
+    },
+    {
+      "kind": "layer",
+      "name": "vogis:flurnamen_vogt_oek",
+      "title": "flurnamen vogt oek",
+      "description": "Der Datensatz besteht aus den Daten des Namengut welche von Werner Vogt gesammelt und kartografisch erfasst wurden und den Daten aus geonam welche aus der OEK kommen. Diese Daten wurden zur Darstellung und Suche im Vorarlbergatlas zusammengespielt. Wichtige Felder und Datentypen der Attributtabelle…"
+    },
+    {
+      "kind": "layer",
+      "name": "vogis:forstregionen",
+      "title": "forstregionen",
+      "description": "Darstellung der Forstregionen in Vorarlberg&#13; Vorarlberg wird in die Forstregion Nord und Sued eingeteilt&#13; &#13; Wichtige Felder und Datentypen der Attributtabelle (jene, die inhaltliche Informationen enthalten):&#13; &#13; &#13; Datenquelle: forstregionen.shp"
+    },
+    {
+      "kind": "layer",
+      "name": "vogis:forstweg",
+      "title": "forstweg",
+      "description": "Darstellung der Forstwege in Vorarlberg&#13; Mindestlaenge 50m, Mindestbreite 2,30m, mit befestigter Oberflaeche (keine Erdwege). Die Informationen sind Teil der GIP.&#13; &#13; Wichtige Felder und Datentypen der Attributtabelle (jene, die inhaltliche Informationen enthalten):&#13; wegnummer (float…"
+    },
+    {
+      "kind": "layer",
+      "name": "vogis:forstwege_wdb",
+      "title": "forstwege wdb",
+      "description": "Darstellung der Forstwege in Vorarlberg&#13; Mindestlaenge 50m, Mindestbreite 2,30m, mit befestigter Oberflaeche (keine Erdwege). Die Informationen sind Teil der GIP.&#13; &#13; Wichtige Felder und Datentypen der Attributtabelle (jene, die inhaltliche Informationen enthalten):&#13; wegnummer (float…"
+    },
+    {
+      "kind": "layer",
+      "name": "vogis:fpt",
+      "title": "fpt",
+      "description": "Festpunkte - Information der DKM&#13; &#13; Wichtige Felder und Datentypen der Attributtabelle:&#13; &#13; &#13; Datenquelle: fpt.shp"
+    },
+    {
+      "kind": "layer",
+      "name": "vogis:fwp_em",
+      "title": "fwp em",
+      "description": "Umfasst alle Ersichtlichmachungen der jeweiligen Gemeinde.&#13; &#13; Wichtige Felder und Datentypen der Attributtabelle:&#13; GEMEINDE (string) Gemeindename&#13; STAND (string) offizielles Datum&#13; FLAECHE (double) Flaeche des Grundstuecks&#13; WI_EM_SIG (string) Widmung - Signatur&#13; WI_EM_TX…"
+    },
+    {
+      "kind": "layer",
+      "name": "vogis:fwp_flaeche",
+      "title": "fwp flaeche",
+      "description": "Umfasst alle Grundstuecke Vorarlbergs und deren Widmungen und Ersichtlichmachungen.&#13; Ist fuer INSPIRE gemeldet.&#13; &#13; Wichtige Felder und Datentypen der Attributtabelle:&#13; GEMEINDE (string) Gemeindename&#13; STAND (string) offizielles Datum&#13; FLAECHE (double) Flaeche des Grundstuecks…"
+    },
+    {
+      "kind": "layer",
+      "name": "vogis:fwp_flaeche_opacity",
+      "title": "fwp flaeche opacity",
+      "description": "Umfasst alle Grundstuecke Vorarlbergs und deren Widmungen und Ersichtlichmachungen.&#13; Ist fuer INSPIRE gemeldet.&#13; &#13; Wichtige Felder und Datentypen der Attributtabelle:&#13; GEMEINDE (string) Gemeindename&#13; STAND (string) offizielles Datum&#13; FLAECHE (double) Flaeche des Grundstuecks…"
+    },
+    {
+      "kind": "layer",
+      "name": "vogis:fwp_linie",
+      "title": "fwp linie",
+      "description": "Das FWP Vorarlberg - Linien - Shapefile listet Ersichtlichmachungen von Fuss- und Radwegen sowie Planungen von Verkehrsflaechen auf [fw, (fw) und (vs)].&#13; Wichtige Felder und Datentypen der Attributtabelle:&#13; GEMEINDE (string) Gemeindename&#13; STAND (string) offizielles Datum&#13; LAENGE (do…"
+    },
+    {
+      "kind": "layer",
+      "name": "vogis:fwp_protokoll_flaeche",
+      "title": "fwp protokoll flaeche",
+      "description": "Dieser Layer umfasst alle Umwidmungen seit 1997. Die Attributtabelle listet die jeweiligen Veraenderungen bei der Umwidmung auf. Wichtige Felder und Datentypen der Attributtabelle: GEMEINDE (string) Gemeindename STAND (string) offizielles Datum FLAECHE (double) Flaeche des Grundstuecks GSTNR (strin…"
+    },
+    {
+      "kind": "layer",
+      "name": "vogis:fwp_signatur",
+      "title": "fwp signatur",
+      "description": "Polygondaten der FWP-Signaturen zur Darstellung im Flaechenwidmungsplan bei einem Massstab von 1:5000 und bei einem kleineren Massstab als 1:2.500. Umfasst zwei Shape Dateien.&#13; &#13; Wichtige Felder und Datentypen der Attributtabelle:&#13; GEMEINDE (string) Gemeindename&#13; TEXT (string) Signa…"
+    },
+    {
+      "kind": "layer",
+      "name": "vogis:fwp_signatur_1000",
+      "title": "fwp signatur 1000",
+      "description": "Polygondaten der FWP-Signaturen zur Darstellung im Flaechenwidmungsplan bei einem Massstab von 1:1000. &#13; &#13; Wichtige Felder und Datentypen der Attributtabelle:&#13; GEMEINDE (string) Gemeindename&#13; TEXT (string) Signatur&#13; &#13; Datenquelle: fwp_signatur_1000.shp"
+    },
+    {
+      "kind": "layer",
+      "name": "vogis:galerie",
+      "title": "galerie",
+      "description": "Galerien des hoeherrangigen Strassennetzes ohne Autobahnen und Schnellstrassen Wichtige Felder und Datentypen der Attributtabelle: StrKey (String), StrBez (String), Richtung (String), von_km (Integer), bis_km (Integer), Laenge (Integer), BW_Bez (String), BW_Nr (String), Baujahr (String) Datenquelle…"
+    },
+    {
+      "kind": "layer",
+      "name": "vogis:gamswildzone",
+      "title": "gamswildzone",
+      "description": "Einteilung des Landes in Gamswildzonen fuer die Gamswildbewirtschaftung Wichtige Felder und Datentypen der Attributtabelle (jene, die inhaltliche Informationen enthalten): gebiet (string) Datenquelle: gamswildzone.shp"
+    },
+    {
+      "kind": "layer",
+      "name": "vogis:gebaeudeflaechen",
+      "title": "gebaeudeflaechen",
+      "description": "Gebaeudeflaechen - Information der DKM&#13; DKM-Stichtagsdaten Bundesamt fuer Eich- und Vermessungswesen (BEV)&#13; &#13; Wichtige Felder und Datentypen der Attributtabelle:&#13; &#13; &#13; Datenquelle: gebaeudeflaechen.shp"
+    },
+    {
+      "kind": "layer",
+      "name": "vogis:gefahrenzonenplaene",
+      "title": "gefahrenzonenplaene",
+      "description": "Gefahrenzonenplaene sind Fachgutachten, welche die Art und das Ausmass von Gefahren durch Hochwasserereignisse &#13; mit der Eintrittswahrscheinlichkeit eines 30-jaehrlichen (HQ30) und 100-jaehrlichen (HQ100) Bemessungshochwasser &#13; darstellen. Darueber hinaus wird auch das verbleibende Risiko b…"
+    },
+    {
+      "kind": "layer",
+      "name": "vogis:gefahrenzonenplaene_wasserbuch",
+      "title": "gefahrenzonenplaene wasserbuch",
+      "description": "Gefahrenzonenplaene sind Fachgutachten, welche die Art und das Ausmass von Gefahren durch Hochwasserereignisse &#13; mit der Eintrittswahrscheinlichkeit eines 30-jaehrlichen (HQ30) und 100-jaehrlichen (HQ100) Bemessungshochwasser &#13; darstellen. Darueber hinaus wird auch das verbleibende Risiko b…"
+    },
+    {
+      "kind": "layer",
+      "name": "vogis:gelbe-zonen",
+      "title": "gelbe zonen",
+      "description": "Gefahrenzonenplaene sind Fachgutachten, welche die Art und das Ausmass von Gefahren durch Hochwasserereignisse &#13; mit der Eintrittswahrscheinlichkeit eines 30-jaehrlichen (HQ30) und 100-jaehrlichen (HQ100) Bemessungshochwasser &#13; darstellen. Darueber hinaus wird auch das verbleibende Risiko b…"
+    },
+    {
+      "kind": "layer",
+      "name": "vogis:gemeinden",
+      "title": "gemeinden",
+      "description": "Grafische Darstellung der Politischen Gemeindegrenzen. Eine Gemeinde ist die unterste Ebene der Verwaltungsgliederung und kann aus mehreren Katastralgemeinden bestehen. &#13; &#13; Wichtige Felder und Datentypen der Attributtabelle:&#13; ID (Integer,10) fortlaufende Nummer &#13; AREA (Real,19) &#13…"
+    },
+    {
+      "kind": "layer",
+      "name": "vogis:gemeinden_aut",
+      "title": "gemeinden aut",
+      "description": "Geometrische Darstellung der Politischen Gemeindegrenzen (Polygone). Eine Gemeinde ist die unterste Ebene der Verwaltungsgliederung und kann aus mehreren Katastralgemeinden bestehen. Der Datensatz wird von den OGD-Daten des BEVs abgeleitet (Bodenseegrenze laut 25m-Tiefenlinie veraendert ). Aktualis…"
+    },
+    {
+      "kind": "layer",
+      "name": "vogis:gemeinden_beschriftung",
+      "title": "gemeinden beschriftung",
+      "description": "Grafische Darstellung der Politischen Gemeindegrenzen. Eine Gemeinde ist die unterste Ebene der Verwaltungsgliederung und kann aus mehreren Katastralgemeinden bestehen. &#13; &#13; Wichtige Felder und Datentypen der Attributtabelle:&#13; ID (Integer,10) fortlaufende Nummer &#13; AREA (Real,19) &#13…"
+    },
+    {
+      "kind": "layer",
+      "name": "vogis:gemeinden_wdb",
+      "title": "gemeinden wdb",
+      "description": "Grafische Darstellung der Politischen Gemeindegrenzen. Eine Gemeinde ist die unterste Ebene der Verwaltungsgliederung und kann aus mehreren Katastralgemeinden bestehen. &#13; &#13; Wichtige Felder und Datentypen der Attributtabelle:&#13; ID (Integer,10) fortlaufende Nummer &#13; AREA (Real,19) &#13…"
+    },
+    {
+      "kind": "layer",
+      "name": "vogis:gemeindenamen",
+      "title": "gemeindenamen",
+      "description": "Namen der politischen Gemeinden als Multi-Polygon-Shapes. Abgeleitet aus den den politischen Gemeinden (gemeinden.shp).Beschriftung in allen Programmen moeglich, die das Shape-Format unterstuetzen.Keine Attribute Wichtige Felder und Datentypen der Attributtabelle: Datenquelle: gemeindenamen.shp"
+    },
+    {
+      "kind": "layer",
+      "name": "vogis:geonam",
+      "title": "geonam",
+      "description": "Punktdatensatz mit den Geonamen aus den Topographischen Karten des BEV&#13; &#13; Wichtige Felder und Datentypen der Attributtabelle:&#13; Name, Str, String, 60&#13; &#13; Datenquelle: geonam.shp"
+    },
+    {
+      "kind": "layer",
+      "name": "vogis:geonam_text",
+      "title": "geonam text",
+      "description": "Polygondatensatz mit den Beschriftungen zu den Geonamen aus den Topographischen Karten des BEV&#13; &#13; Wichtige Felder und Datentypen der Attributtabelle:&#13; &#13; &#13; Datenquelle: geonam_text.shp"
+    },
+    {
+      "kind": "layer",
+      "name": "vogis:gerichtsbezirke",
+      "title": "gerichtsbezirke",
+      "description": "Grafische Darstellung der Gerichtsbezirke Vorarlbergs. Abgeleitet aus den den politischen Gemeinden (gemeinden.shp). Wichtige Felder und Datentypen der Attributtabelle: GBEZ_NAME(TEXT) = Name des Gerichtsbezirks Datenquelle: gerichtsbezirke.shp"
+    },
+    {
+      "kind": "layer",
+      "name": "vogis:geschw",
+      "title": "geschw",
+      "description": "Enthaelt alle in der GIP erfassten Geschwindigkeitsbeschraenkungen auf allen Subnetzen. Wichtige Felder und Datentypen der Attributtabelle: VALUE (Double): Wert der Geschwindigkeitsbeschraenkung Datenquelle: geschw.shp"
+    },
+    {
+      "kind": "layer",
+      "name": "vogis:gesverkehr",
+      "title": "gesverkehr",
+      "description": "Das Gesamtverkehrsnetz beinhaltet alle Strassenkante aus der GIP, welche einen REGIONALCODE AT8* aufweisen. Jede Kante hat ausserdem jeden der ihr zugeordneten Namen beigefuegt.&#13; Zusaetzlich wurden die Kanten an den Fahrbahnenden gesplittet, so dass jedes Feature alle den Typ und die Breite der…"
+    },
+    {
+      "kind": "layer",
+      "name": "vogis:gesverkehr_beschriftung",
+      "title": "gesverkehr beschriftung",
+      "description": "Das Gesamtverkehrsnetz beinhaltet alle Strassenkante aus der GIP, welche einen REGIONALCODE AT8* aufweisen. Jede Kante hat ausserdem jeden der ihr zugeordneten Namen beigefuegt.&#13; Zusaetzlich wurden die Kanten an den Fahrbahnenden gesplittet, so dass jedes Feature alle den Typ und die Breite der…"
+    },
+    {
+      "kind": "layer",
+      "name": "vogis:gesverkehr_erhalter",
+      "title": "gesverkehr erhalter",
+      "description": "Das Gesamtverkehrsnetz beinhaltet alle Strassenkante aus der GIP, welche einen REGIONALCODE AT8* aufweisen. Jede Kante hat ausserdem jeden der ihr zugeordneten Namen beigefuegt.&#13; Zusaetzlich wurden die Kanten an den Fahrbahnenden gesplittet, so dass jedes Feature alle den Typ und die Breite der…"
+    },
+    {
+      "kind": "layer",
+      "name": "vogis:gesverkehr_frc",
+      "title": "gesverkehr frc",
+      "description": "Das Gesamtverkehrsnetz beinhaltet alle Strassenkante aus der GIP, welche einen REGIONALCODE AT8* aufweisen. Jede Kante hat ausserdem jeden der ihr zugeordneten Namen beigefuegt.&#13; Zusaetzlich wurden die Kanten an den Fahrbahnenden gesplittet, so dass jedes Feature alle den Typ und die Breite der…"
+    },
+    {
+      "kind": "layer",
+      "name": "vogis:gesverkehr_strassenkategorie",
+      "title": "gesverkehr strassenkategorie",
+      "description": "Das Gesamtverkehrsnetz beinhaltet alle Strassenkante aus der GIP, welche einen REGIONALCODE AT8* aufweisen. Jede Kante hat ausserdem jeden der ihr zugeordneten Namen beigefuegt.&#13; Zusaetzlich wurden die Kanten an den Fahrbahnenden gesplittet, so dass jedes Feature alle den Typ und die Breite der…"
+    },
+    {
+      "kind": "layer",
+      "name": "vogis:gesverkehr_trasse",
+      "title": "gesverkehr trasse",
+      "description": "Das Gesamtverkehrsnetz beinhaltet alle Strassenkante aus der GIP, welche einen REGIONALCODE AT8* aufweisen. Jede Kante hat ausserdem jeden der ihr zugeordneten Namen beigefuegt.&#13; Zusaetzlich wurden die Kanten an den Fahrbahnenden gesplittet, so dass jedes Feature alle den Typ und die Breite der…"
+    },
+    {
+      "kind": "layer",
+      "name": "vogis:gewaessernetz2017_km",
+      "title": "gewaessernetz2017 km",
+      "description": "Darstellung der Kilometerbeschriftung (Hatches + Masszahlen) der Fliessgewaesser in Vorarlberg und Umgebung als Polygongeometrien. Es gibt Beschriftungsdaten fuer fuenf Massstabsbereiche. Sie lassen sich mittels des Attributs \\Scale\\ selektieren: 1000 ... M 1:250 bis 1:2000 3000 ... M 1:2000 bis 1:…"
+    },
+    {
+      "kind": "layer",
+      "name": "vogis:gewaessernetz2017_km_enden",
+      "title": "gewaessernetz2017 km enden",
+      "description": "Darstellung der Kilometerbeschriftung (Hatches + Masszahlen) am Beginn und Ende jedes Fliessgewaessers in Vorarlberg und Umgebung als Polygongeometrien.&#13; &#13; Es gibt Beschriftungsdaten fuer drei Massstabsbereiche. Sie lassen sich mittels des Attributs \\Scale\\ selektieren:&#13; 1000 ... M 1:25…"
+    },
+    {
+      "kind": "layer",
+      "name": "vogis:gewaessernetz2017_name",
+      "title": "gewaessernetz2017 name",
+      "description": "Darstellung der Fliessgewaessernamen entlang der Fliessgewaesser in Vorarlberg und Umgebung als Polygongeometrien. Es gibt Beschriftungsdaten fuer fuenf Massstabsbereiche. Sie lassen sich mittels des Attributs \\Scale\\ selektieren: 1000 ... M 1:250 bis 1:2000 3000 ... M 1:2000 bis 1:4000 5000 ... M …"
+    },
+    {
+      "kind": "layer",
+      "name": "vogis:gewaessernetz2017_name_routen",
+      "title": "gewaessernetz2017 name routen",
+      "description": "Geroutetes Fliessgewaessernetz. Fuer alle Abschnitte mit dem selben Fliessgewaessernamen wurde jeweils eine Route erstellt. Zur frei konfigurierbaren Darstellung des Attributes \\NAME\\ entlang der Fliessgewaessergeometrie mittels z.B. ArcGIS. Darf nicht zur Darstellung der Kilometrierung und von Eve…"
+    },
+    {
+      "kind": "layer",
+      "name": "vogis:gewaessernetz2017_name_routen_nur_vorarlberg",
+      "title": "gewaessernetz2017 name routen nur vorarlberg",
+      "description": "Geroutetes Fliessgewaessernetz aller Gewaesser innerhalb von Vorarlberg, aller Grenzgewaesser und der Rhein beim Rheindurchstich. Fuer alle Abschnitte mit dem selben Fliessgewaessernamen wurde jeweils eine Route erstellt. Zur frei konfigurierbaren Darstellung des Attributes \\NAME\\ entlang der Flies…"
+    },
+    {
+      "kind": "layer",
+      "name": "vogis:gewaessernetz2017_routen",
+      "title": "gewaessernetz2017 routen",
+      "description": "Geroutetes Fliessgewaessernetz. Dieser Datensatz beinhaltet die offizielle Kilometrierung.&#13; &#13; Wichtige Felder und Datentypen der Attributtabelle (jene, die inhaltliche Informationen enthalten):&#13; siehe https://vogis.cnv.at/Gewaessernetz2017.pdf&#13; &#13; &#13; Datenquelle: gewaessernetz…"
+    },
+    {
+      "kind": "layer",
+      "name": "vogis:gewaessernetz2017_routen_nur_vorarlberg",
+      "title": "gewaessernetz2017 routen nur vorarlberg",
+      "description": "Geroutetes Fliessgewaessernetz aller Gewaesser innerhalb von Vorarlberg, aller Grenzgewaesser und der Rhein beim Rheindurchstich. Dieser Datensatz beinhaltet die offizielle Kilometrierung.&#13; &#13; Wichtige Felder und Datentypen der Attributtabelle (jene, die inhaltliche Informationen enthalten):…"
+    },
+    {
+      "kind": "layer",
+      "name": "vogis:gewaessernetz2017_segmente",
+      "title": "gewaessernetz2017 segmente",
+      "description": "dieser Datensatz beinhaltet alle Geometrien (Mittelachsen) der Vorarlberger Fliessgewaesser. Des weiteren enthaelt er auch grenznahe Fliessgewaesser von Tirol, Deutschland, Schweiz und Liechtenstein; besonders dann, wenn ein Vorarlberger Gewaesser im Ausland entspringt oder dieses passiert.&#13; &#…"
+    },
+    {
+      "kind": "layer",
+      "name": "vogis:gewaessernetz2017_stationsinfo_viid",
+      "title": "gewaessernetz2017 stationsinfo viid",
+      "description": "dieser Datensatz beinhaltet alle Geometrien (Mittelachsen) der Vorarlberger Fliessgewaesser. Des weiteren enthaelt er auch grenznahe Fliessgewaesser von Tirol, Deutschland, Schweiz und Liechtenstein; besonders dann, wenn ein Vorarlberger Gewaesser im Ausland entspringt oder dieses passiert.&#13; &#…"
+    },
+    {
+      "kind": "layer",
+      "name": "vogis:gletscher",
+      "title": "gletscher",
+      "description": "Flaechenhafte Darstellung der Gletscherflaechen fuer die Zeitpunkte 195x, 196x, 197x, 198x, 199x, 2015, 2020, 2022 Wichtige Felder und Datentypen der Attributtabelle: Name, Typ, Feldlaenge, Beschreibung name, string, 254, Name des Gletschers area, string, 254, Berechnete Flaeche timestamp, string, …"
+    },
+    {
+      "kind": "layer",
+      "name": "vogis:gletscherflaechen_195x",
+      "title": "gletscherflaechen 195x",
+      "description": "Flaechenhafte Darstellung der Gletscherflaechen fuer die Zeitpunkte 195x, 196x, 197x, 198x, 199x, 2015, 2020, 2022 Wichtige Felder und Datentypen der Attributtabelle: Name, Typ, Feldlaenge, Beschreibung name, string, 254, Name des Gletschers area, string, 254, Berechnete Flaeche timestamp, string, …"
+    },
+    {
+      "kind": "layer",
+      "name": "vogis:gletscherflaechen_196x",
+      "title": "gletscherflaechen 196x",
+      "description": "Flaechenhafte Darstellung der Gletscherflaechen fuer die Zeitpunkte 195x, 196x, 197x, 198x, 199x, 2015, 2020, 2022 Wichtige Felder und Datentypen der Attributtabelle: Name, Typ, Feldlaenge, Beschreibung name, string, 254, Name des Gletschers area, string, 254, Berechnete Flaeche timestamp, string, …"
+    },
+    {
+      "kind": "layer",
+      "name": "vogis:gletscherflaechen_197x",
+      "title": "gletscherflaechen 197x",
+      "description": "Flaechenhafte Darstellung der Gletscherflaechen fuer die Zeitpunkte 195x, 196x, 197x, 198x, 199x, 2015, 2020, 2022 Wichtige Felder und Datentypen der Attributtabelle: Name, Typ, Feldlaenge, Beschreibung name, string, 254, Name des Gletschers area, string, 254, Berechnete Flaeche timestamp, string, …"
+    },
+    {
+      "kind": "layer",
+      "name": "vogis:gletscherflaechen_198x",
+      "title": "gletscherflaechen 198x",
+      "description": "Flaechenhafte Darstellung der Gletscherflaechen fuer die Zeitpunkte 195x, 196x, 197x, 198x, 199x, 2015, 2020, 2022 Wichtige Felder und Datentypen der Attributtabelle: Name, Typ, Feldlaenge, Beschreibung name, string, 254, Name des Gletschers area, string, 254, Berechnete Flaeche timestamp, string, …"
+    },
+    {
+      "kind": "layer",
+      "name": "vogis:gletscherflaechen_199x",
+      "title": "gletscherflaechen 199x",
+      "description": "Flaechenhafte Darstellung der Gletscherflaechen fuer die Zeitpunkte 195x, 196x, 197x, 198x, 199x, 2015, 2020, 2022 Wichtige Felder und Datentypen der Attributtabelle: Name, Typ, Feldlaenge, Beschreibung name, string, 254, Name des Gletschers area, string, 254, Berechnete Flaeche timestamp, string, …"
+    },
+    {
+      "kind": "layer",
+      "name": "vogis:gletscherflaechen_2006",
+      "title": "gletscherflaechen 2006",
+      "description": "Flaechenhafte Darstellung der Gletscherflaechen fuer die Zeitpunkte 195x, 196x, 197x, 198x, 199x, 2015, 2020, 2022 Wichtige Felder und Datentypen der Attributtabelle: Name, Typ, Feldlaenge, Beschreibung name, string, 254, Name des Gletschers area, string, 254, Berechnete Flaeche timestamp, string, …"
+    },
+    {
+      "kind": "layer",
+      "name": "vogis:gletscherflaechen_2009",
+      "title": "gletscherflaechen 2009",
+      "description": "Flaechenhafte Darstellung der Gletscherflaechen fuer die Zeitpunkte 195x, 196x, 197x, 198x, 199x, 2015, 2020, 2022 Wichtige Felder und Datentypen der Attributtabelle: Name, Typ, Feldlaenge, Beschreibung name, string, 254, Name des Gletschers area, string, 254, Berechnete Flaeche timestamp, string, …"
+    },
+    {
+      "kind": "layer",
+      "name": "vogis:gletscherflaechen_2012",
+      "title": "gletscherflaechen 2012",
+      "description": "Flaechenhafte Darstellung der Gletscherflaechen fuer die Zeitpunkte 195x, 196x, 197x, 198x, 199x, 2015, 2020, 2022 Wichtige Felder und Datentypen der Attributtabelle: Name, Typ, Feldlaenge, Beschreibung name, string, 254, Name des Gletschers area, string, 254, Berechnete Flaeche timestamp, string, …"
+    },
+    {
+      "kind": "layer",
+      "name": "vogis:gletscherflaechen_2015",
+      "title": "gletscherflaechen 2015",
+      "description": "Flaechenhafte Darstellung der Gletscherflaechen fuer die Zeitpunkte 195x, 196x, 197x, 198x, 199x, 2015, 2020, 2022 Wichtige Felder und Datentypen der Attributtabelle: Name, Typ, Feldlaenge, Beschreibung name, string, 254, Name des Gletschers area, string, 254, Berechnete Flaeche timestamp, string, …"
+    },
+    {
+      "kind": "layer",
+      "name": "vogis:gletscherflaechen_2020",
+      "title": "gletscherflaechen 2020",
+      "description": "Flaechenhafte Darstellung der Gletscherflaechen fuer die Zeitpunkte 195x, 196x, 197x, 198x, 199x, 2015, 2020, 2022 Wichtige Felder und Datentypen der Attributtabelle: Name, Typ, Feldlaenge, Beschreibung name, string, 254, Name des Gletschers area, string, 254, Berechnete Flaeche timestamp, string, …"
+    },
+    {
+      "kind": "layer",
+      "name": "vogis:gletscherflaechen_2022",
+      "title": "gletscherflaechen 2022",
+      "description": "Flaechenhafte Darstellung der Gletscherflaechen fuer die Zeitpunkte 195x, 196x, 197x, 198x, 199x, 2015, 2020, 2022 Wichtige Felder und Datentypen der Attributtabelle: Name, Typ, Feldlaenge, Beschreibung name, string, 254, Name des Gletschers area, string, 254, Berechnete Flaeche timestamp, string, …"
+    },
+    {
+      "kind": "layer",
+      "name": "vogis:gletscherflaechen_andere",
+      "title": "gletscherflaechen andere",
+      "description": "Flaechenhafte Darstellung der Gletscherflaechen fuer die Zeitpunkte 195x, 196x, 197x, 198x, 199x, 2015, 2020, 2022 Wichtige Felder und Datentypen der Attributtabelle: Name, Typ, Feldlaenge, Beschreibung name, string, 254, Name des Gletschers area, string, 254, Berechnete Flaeche timestamp, string, …"
+    },
+    {
+      "kind": "layer",
+      "name": "vogis:gmd_ex",
+      "title": "gmd ex",
+      "description": "Gemeinden des Bundeslandes Bayern OGD-Datensatz Verwaltungsgebiete des Landesamtes fuer Digitalisierung, Breitband und Vermessung https://opendata.bayern.de/detailansicht/datensatz/verwaltungsgebiete?0 Wichtige Felder und Datentypen der Attributtabelle: SCH(TEXT) = Nummer der Gemeinde BEZ_GEM(TEXT)…"
+    },
+    {
+      "kind": "layer",
+      "name": "vogis:gnr",
+      "title": "gnr",
+      "description": "Grundstuecksnummern - Information der DKM&#13; &#13; Wichtige Felder und Datentypen der Attributtabelle:&#13; &#13; &#13; Datenquelle: gnr.shp"
+    },
+    {
+      "kind": "layer",
+      "name": "vogis:grenzen",
+      "title": "grenzen",
+      "description": "Grafische Darstellung der Grenzlinien der Verwaltungseinheiten Vorarlbergs. Unterscheidung von Landesgrenzen(LGR), Bezirksgrenzen(BGR), Gemeindegrenzen(GGR), Seegrenzen(SGR). Wichtige Felder und Datentypen der Attributtabelle: GRENZE(TEXT) = Grenztyp Datenquelle: grenzen.shp"
+    },
+    {
+      "kind": "layer",
+      "name": "vogis:grenzpunkt_nummern",
+      "title": "grenzpunkt nummern",
+      "description": "Grenzpunktnummern - Informationen der DKM&#13; DKM-Stichtagsdaten Bundesamt fuer Eich- und Vermessungswesen (BEV)&#13; &#13; Wichtige Felder und Datentypen der Attributtabelle:&#13; &#13; &#13; Datenquelle: grenzpunkt_nummern.shp"
+    },
+    {
+      "kind": "layer",
+      "name": "vogis:grenzpunkt_symbole",
+      "title": "grenzpunkt symbole",
+      "description": "Grenzpunktsymbole - Information der DKM&#13; DKM-Stichtagsdaten Bundesamt fuer Eich- und Vermessungswesen (BEV)&#13; &#13; Wichtige Felder und Datentypen der Attributtabelle:&#13; &#13; &#13; Datenquelle: grenzpunkt_symbole.shp"
+    },
+    {
+      "kind": "layer",
+      "name": "vogis:grossraumbiotope",
+      "title": "grossraumbiotope",
+      "description": "Das Vorarlberger Biotopinventar erfasst und beschreibt die besonders wertvollen Lebensraeume (Biotope) Vorarlbergs. Folgende Kriterien sind fuer die Aufnahme in das Biotopinventar entscheidend: Natuerlichkeitsgrad, Seltenheit, Vorkommen geschuetzter Arten (Tier- und Pflanzenarten), Vorkommen gefaeh…"
+    },
+    {
+      "kind": "layer",
+      "name": "vogis:gruendaecher_2018",
+      "title": "gruendaecher 2018",
+      "description": "Erhebung begruenter Dachflaechen, basierend auf einer visuellen Analyse von Orthofotos ab dem Jahr 2018 Wichtige Felder und Datentypen der Attributtabelle: Name, Typ, Feldlaenge, Beschreibung Erhebung (integer) Erhebung basierend auf Orthofoto (Jahr) Gemeinde (string) Standortgemeinde des Gebaeudes…"
+    },
+    {
+      "kind": "layer",
+      "name": "vogis:gruendaecher_2020",
+      "title": "gruendaecher 2020",
+      "description": "Erhebung begruenter Dachflaechen, basierend auf einer visuellen Analyse von Orthofotos ab dem Jahr 2018 Wichtige Felder und Datentypen der Attributtabelle: Name, Typ, Feldlaenge, Beschreibung Erhebung (integer) Erhebung basierend auf Orthofoto (Jahr) Gemeinde (string) Standortgemeinde des Gebaeudes…"
+    },
+    {
+      "kind": "layer",
+      "name": "vogis:gruendaecher_2022",
+      "title": "gruendaecher 2022",
+      "description": "Erhebung begruenter Dachflaechen, basierend auf einer visuellen Analyse von Orthofotos ab dem Jahr 2018 Wichtige Felder und Datentypen der Attributtabelle: Name, Typ, Feldlaenge, Beschreibung Erhebung (integer) Erhebung basierend auf Orthofoto (Jahr) Gemeinde (string) Standortgemeinde des Gebaeudes…"
+    },
+    {
+      "kind": "layer",
+      "name": "vogis:gruendaecher_nativ",
+      "title": "gruendaecher nativ",
+      "description": "Erhebung begruenter Dachflaechen, basierend auf einer visuellen Analyse von Orthofotos ab dem Jahr 2018&#13; &#13; Wichtige Felder und Datentypen der Attributtabelle:&#13; Name, Typ, Feldlaenge, Beschreibung&#13; &#13; Erhebung (integer) Erhebung basierend auf Orthofoto (Jahr)&#13; Gemeinde (string…"
+    },
+    {
+      "kind": "layer",
+      "name": "vogis:gruenzone_protokoll",
+      "title": "gruenzone protokoll",
+      "description": "Dieser Datensatz beinhaltet alle Aenderungen der Gruenzone.&#13; &#13; Wichtige Felder und Datentypen der Attributtabelle:&#13; AREA (double) Flaeche der Gruenzone&#13; STATUS (string) Status der Gruenzone (Bestand, Erweiterung, Erweiterung mit Bescheid, Herausnahme)&#13; LGBL_NR (string) Landesges…"
+    },
+    {
+      "kind": "layer",
+      "name": "vogis:gruenzone_protokoll_erweiterung",
+      "title": "gruenzone protokoll erweiterung",
+      "description": "Dieser Datensatz beinhaltet alle Aenderungen der Gruenzone.&#13; &#13; Wichtige Felder und Datentypen der Attributtabelle:&#13; AREA (double) Flaeche der Gruenzone&#13; STATUS (string) Status der Gruenzone (Bestand, Erweiterung, Erweiterung mit Bescheid, Herausnahme)&#13; LGBL_NR (string) Landesges…"
+    },
+    {
+      "kind": "layer",
+      "name": "vogis:gruenzone_protokoll_herausnahme",
+      "title": "gruenzone protokoll herausnahme",
+      "description": "Dieser Datensatz beinhaltet alle Aenderungen der Gruenzone.&#13; &#13; Wichtige Felder und Datentypen der Attributtabelle:&#13; AREA (double) Flaeche der Gruenzone&#13; STATUS (string) Status der Gruenzone (Bestand, Erweiterung, Erweiterung mit Bescheid, Herausnahme)&#13; LGBL_NR (string) Landesges…"
+    },
+    {
+      "kind": "layer",
+      "name": "vogis:grundstueck_nummern_gross_mask",
+      "title": "grundstueck nummern gross mask",
+      "description": "Grundstuecksnummern - Information der DKM&#13; DKM-Stichtagsdaten Bundesamt fuer Eich- und Vermessungswesen (BEV)&#13; &#13; Wichtige Felder und Datentypen der Attributtabelle:&#13; &#13; &#13; Datenquelle: grundstueck_nummern_gross.shp"
+    },
+    {
+      "kind": "layer",
+      "name": "vogis:grundstueck_nummern_mask",
+      "title": "grundstueck nummern mask",
+      "description": "Grundstuecksnummern - Information der DKM&#13; DKM-Stichtagsdaten Bundesamt fuer Eich- und Vermessungswesen (BEV)&#13; &#13; Wichtige Felder und Datentypen der Attributtabelle:&#13; &#13; &#13; Datenquelle: grundstueck_nummern.shp"
+    },
+    {
+      "kind": "layer",
+      "name": "vogis:grundstueck_nummern_mittelgross_mask",
+      "title": "grundstueck nummern mittelgross mask",
+      "description": "Grundstuecksnummern mittelgross - Information der DKM DKM-Stichtagsdaten Bundesamt fuer Eich- und Vermessungswesen (BEV) Wichtige Felder und Datentypen der Attributtabelle: Datenquelle: grundstueck_nummern_mittelgross.shp"
+    },
+    {
+      "kind": "layer",
+      "name": "vogis:grundwasserfelder",
+      "title": "grundwasserfelder",
+      "description": "Grundwasserfelder beschreiben Gebiete mit grossen zusammenhaengenden Grundwasservorkommen.&#13; Ist fuer INSPIRE gemeldet.&#13; &#13; Wichtige Felder und Datentypen der Attributtabelle (jene, die inhaltliche Informationen enthalten):&#13; ANLAGENNAM (String) = Name des Grundwasserfeldes im Wasserin…"
+    },
+    {
+      "kind": "layer",
+      "name": "vogis:grundwasserkoerper",
+      "title": "grundwasserkoerper",
+      "description": "Ein Grundwasserkoerper (GWK) ist ein abgegrenztes Grundwasservolumen innerhalb eines oder mehrerer Grundwasserleiter (Paragraph 30c Abs. 3 Z 1 WRG 1959). Der Unterteilung liegen die geologischen und hydrogeologischen Karten der Geologischen Bundesanstalt sowie die Ergebnisse der Messnetze zur Erfas…"
+    },
+    {
+      "kind": "layer",
+      "name": "vogis:grundwasserschongebiet_wdb",
+      "title": "grundwasserschongebiet wdb",
+      "description": "Grundwasserbrunnen in Vorarlberg.&#13; Schutz- und Schongebiete fuer Trinkwasservorkommen in Vorarlberg.&#13; Schutzgebiete (Schutzzonen) sind in Bescheiden der Wasserrechtsbehoerde bewilligte Schutzzonen (ausgewiesene Flaechen) fuer Trinkwasservorkommen (Brunnen und Quellen).&#13; Die rechtsverbin…"
+    },
+    {
+      "kind": "layer",
+      "name": "vogis:gst",
+      "title": "gst",
+      "description": "Grundstuecke - Information der DKM; Elementtyp: Polygon&#13; DKM-Stichtagsdaten Bundesamt fuer Eich- und Vermessungswesen (BEV)&#13; &#13; Wichtige Felder und Datentypen der Attributtabelle:&#13; &#13; &#13; Datenquelle: gst.shp"
+    },
+    {
+      "kind": "layer",
+      "name": "vogis:gst_mask",
+      "title": "gst mask",
+      "description": "Grundstuecke - Information der DKM; Elementtyp: Polygon&#13; DKM-Stichtagsdaten Bundesamt fuer Eich- und Vermessungswesen (BEV)&#13; &#13; Wichtige Felder und Datentypen der Attributtabelle:&#13; &#13; &#13; Datenquelle: gst.shp"
+    },
+    {
+      "kind": "layer",
+      "name": "vogis:gueterwege",
+      "title": "gueterwege",
+      "description": "Strassen und Wege sind unverzichtbare Lebensadern fuer die extensive Bewirtschaftung der Berggebiete Vorarlbergs. Zwei Drittel der fuer Vorarlberg so typischen Kulturlandschaft liegt ueber 1000 m Seehoehe. Etwa ein Viertel der Bevoelkerung lebt im laendlichen Raum, also abseits der Ballungsgebiete …"
+    },
+    {
+      "kind": "layer",
+      "name": "vogis:gueterwege_wdb",
+      "title": "gueterwege wdb",
+      "description": "Strassen und Wege sind unverzichtbare Lebensadern fuer die extensive Bewirtschaftung der Berggebiete Vorarlbergs. Zwei Drittel der fuer Vorarlberg so typischen Kulturlandschaft liegt ueber 1000 m Seehoehe. Etwa ein Viertel der Bevoelkerung lebt im laendlichen Raum, also abseits der Ballungsgebiete …"
+    },
+    {
+      "kind": "layer",
+      "name": "vogis:hinweiskarte_schutzwald",
+      "title": "hinweiskarte schutzwald",
+      "description": "Die Hinweiskarte Schutzwald basiert auf flaechenhaften Geodaten, die Naturgefahrenprozesse wie Steinschlag, Lawinen und oberflaechennahe Rutschungen mittels Dispositions- und Reichweitenmodellierungen in einem Geoinformationssystem automatisiert ausweist. Diese Information verschnitten mit dem Wald…"
+    },
+    {
+      "kind": "layer",
+      "name": "vogis:historische_wege",
+      "title": "historische wege",
+      "description": "digitales Wegenetz historischer Verkehrswege in Vorarlberg. Besteht aus Linien und hat eine Kategorisierung nach Wegefunktion.&#13; &#13; id (long integer, 10) unique value, jede Linie hat einen Wert&#13; streckennr (string, 15) Nummer des Streckenabschnittes, auch Mehrfachnennung&#13; prj_gem (str…"
+    },
+    {
+      "kind": "layer",
+      "name": "vogis:historische_wege_detail",
+      "title": "historische wege detail",
+      "description": "Punkthafte Detailaufnahmen zu den historischen Verkehrswegen in Vorarlberg.&#13; &#13; a_nr (string, 15) unique value, jeder Punkt hat einen Wert&#13; streckennr (string, 15) Zuordnung der Detailaufnahme zu einem historischen Wegabschnitt&#13; a_datum (date) Aufnahmedatum&#13; wegname (string, 50) …"
+    },
+    {
+      "kind": "layer",
+      "name": "vogis:hq100_gesamt",
+      "title": "hq100 gesamt",
+      "description": "Ueberflutete Flaechen durch Ueberborden von Fliessgewaessern in Hochwasserfaellen. Die Flaechen befinden sich in den Gebieten des Betreuungsbereiches der Bundeswasserbauverwaltung in Vorarlberg. Der Datensatz HQ100 beinhaltet jene Flaechen, welche bei einem 100-jaehrigen Hochwasserereignis ueberflu…"
+    },
+    {
+      "kind": "layer",
+      "name": "vogis:hq300_abflusszonen",
+      "title": "hq300 abflusszonen",
+      "description": "Gefahrenzonenplaene sind Fachgutachten, welche die Art und das Ausmass von Gefahren durch Hochwasserereignisse &#13; mit der Eintrittswahrscheinlichkeit eines 30-jaehrlichen (HQ30) und 100-jaehrlichen (HQ100) Bemessungshochwasser &#13; darstellen. Darueber hinaus wird auch das verbleibende Risiko b…"
+    },
+    {
+      "kind": "layer",
+      "name": "vogis:hq300_gesamt",
+      "title": "hq300 gesamt",
+      "description": "Ueberflutete Flaechen durch Ueberborden von Fliessgewaessern in Hochwasserfaellen.&#13; Die Flaechen befinden sich in den Gebieten des Betreuungsbereiches der Bundeswasserbauverwaltung in Vorarlberg.&#13; Der Datensatz HQ300 beinhaltet jene Flaechen, welche bei einem 300-jaehrigen Hochwasserereigni…"
+    },
+    {
+      "kind": "layer",
+      "name": "vogis:hq30_abflusszonen",
+      "title": "hq30 abflusszonen",
+      "description": "Gefahrenzonenplaene sind Fachgutachten, welche die Art und das Ausmass von Gefahren durch Hochwasserereignisse &#13; mit der Eintrittswahrscheinlichkeit eines 30-jaehrlichen (HQ30) und 100-jaehrlichen (HQ100) Bemessungshochwasser &#13; darstellen. Darueber hinaus wird auch das verbleibende Risiko b…"
+    },
+    {
+      "kind": "layer",
+      "name": "vogis:hq30_gesamt",
+      "title": "hq30 gesamt",
+      "description": "Ueberflutete Flaechen durch Ueberborden von Fliessgewaessern in Hochwasserfaellen. Die Flaechen befinden sich in den Gebieten des Betreuungsbereiches der Bundeswasserbauverwaltung in Vorarlberg. Der Datensatz HQ30 beinhaltet jene Flaechen, welche bei einem 30-jaehrigen Hochwasserereignis ueberflute…"
+    },
+    {
+      "kind": "layer",
+      "name": "vogis:hs_beschraenkungsbereich",
+      "title": "hs beschraenkungsbereich",
+      "description": "Korridor links und rechts der Hochspannungsleitung.&#13; &#13; Wichtige Felder und Datentypen der Attributtabelle:&#13; Name, Typ, Typname, Laenge&#13; BEZEICHNUN, str, String, 80&#13; EIGNER, str, String, 20&#13; LTG_TYP, str, String, 4&#13; &#13; Datenquelle: hs_beschraenkungsbereich.shp"
+    },
+    {
+      "kind": "layer",
+      "name": "vogis:hs_freileitungen",
+      "title": "hs freileitungen",
+      "description": "Line-Layer mit Informationen zu den Hochspannungsleitungen in Vorarlberg. Diese Daten wurden von der VKW zur Verfuegung gestellt. Wichtige Felder und Datentypen der Attributtabelle: LENGTH (double) Laenge der Leitung BEZEICHNUN (string) Name/Bezeichnung EIGNER (string) Eigentuemer/Betreiber LTG_TYP…"
+    },
+    {
+      "kind": "layer",
+      "name": "vogis:hs_kabel",
+      "title": "hs kabel",
+      "description": "Line-Layer mit Informationen zu den Hochspannungsleitungen in Vorarlberg. Diese Daten wurden von der VKW zur Verfuegung gestellt. Wichtige Felder und Datentypen der Attributtabelle: LENGTH (double) Laenge der Leitung BEZEICHNUN (string) Name/Bezeichnung EIGNER (string) Eigentuemer/Betreiber LTG_TYP…"
+    },
+    {
+      "kind": "layer",
+      "name": "vogis:hs_leitungen",
+      "title": "hs leitungen",
+      "description": "Line-Layer mit Informationen zu den Hochspannungsleitungen in Vorarlberg. Diese Daten wurden von der VKW zur Verfuegung gestellt. Wichtige Felder und Datentypen der Attributtabelle: LENGTH (double) Laenge der Leitung BEZEICHNUN (string) Name/Bezeichnung EIGNER (string) Eigentuemer/Betreiber LTG_TYP…"
+    },
+    {
+      "kind": "layer",
+      "name": "vogis:hs_masten",
+      "title": "hs masten",
+      "description": "Masten der Hochspannungsleitungen&#13; &#13; Wichtige Felder und Datentypen der Attributtabelle:&#13; Name, Typ, Typname, Laenge&#13; BEZEICHNUN, str, String, 80&#13; EIGNER, str, String, 20&#13; HOEHE_BODE, float&#13; HOEHE_MAST, float &#13; &#13; Datenquelle: hs_masten.shp"
+    },
+    {
+      "kind": "layer",
+      "name": "vogis:hs_versorgungsgebiet",
+      "title": "hs versorgungsgebiet",
+      "description": "Einteilung der Stromversorgung nach Zustaendigkeiten.&#13; &#13; Wichtige Felder und Datentypen der Attributtabelle:&#13; Name, Typ, Typname, Laenge&#13; BAHNHOF, STRING, 20, Stationsname&#13; &#13; Aktualitaet: 2011&#13; &#13; Datenquelle: hs_versorgungsgebiet.shp"
+    },
+    {
+      "kind": "layer",
+      "name": "vogis:ir198x_luftbildmittelpunkte",
+      "title": "ir198x luftbildmittelpunkte",
+      "description": "Punktdatensatz mit den Ausloesepunkten der Luftbilder der Befliegung Vorarlberg 198x mit Flugdaten von 1984 bis 1996. Wichtige Felder und Datentypen der Attributtabelle: DATUM, Real, Real, 15,6 OPERAT, Str, String, 254 STREIFEN, Str, String, 254 BILD, Str, String, 254 Datenquelle: ir198x_luftbildmi…"
+    },
+    {
+      "kind": "layer",
+      "name": "vogis:ir198x_seamlines",
+      "title": "ir198x seamlines",
+      "description": "Polygondatensatz mit den rekonstruierten Schnittlinien der im Orthofotomosaik ir198x_20cm.ecw verwendeten Luftbilder der Befliegungen 1984-1996. Wichtige Felder und Datentypen der Attributtabelle: DATUM, Real, Real, 15,6 OPERAT, Str, String, 254 STREIFEN, Str, String, 254 BILD, Str, String, 254 Dat…"
+    },
+    {
+      "kind": "layer",
+      "name": "vogis:ir199x_luftbildmittelpunkte",
+      "title": "ir199x luftbildmittelpunkte",
+      "description": "Punktdatensatz mit den Ausloesepunkten der Luftbilder der Befliegung Vorarlberg 199x mit Flugdaten von 1989 bis 1999. Wichtige Felder und Datentypen der Attributtabelle: FLUGDATUM, Integer, Integer, 10 OPERAT, Str, String, 254 STREIFEN, Str, String, 254 BILD, Str, String, 254 Datenquelle: ir199x_lu…"
+    },
+    {
+      "kind": "layer",
+      "name": "vogis:ir199x_seamlines",
+      "title": "ir199x seamlines",
+      "description": "Polygondatensatz mit den rekonstruierten Schnittlinien der im Orthofotomosaik ir199x_20cm.ecw verwendeten Luftbilder der Befliegungen 1989-1999.&#13; &#13; Wichtige Felder und Datentypen der Attributtabelle:&#13; FLUGDATUM, Integer, Integer, 10&#13; OPERAT, Str, String, 254&#13; STREIFEN, Str, Stri…"
+    },
+    {
+      "kind": "layer",
+      "name": "vogis:ir2001_luftbildmittelpunkte",
+      "title": "ir2001 luftbildmittelpunkte",
+      "description": "Punktdatensatz mit den Ausloesepunkten der Luftbilder der Befliegung Vorarlberg 2001 aus den Jahren 2001 und 2002 Wichtige Felder und Datentypen der Attributtabelle: DATUM, Real, Real, 16 OPERAT, Str, String, 40 STREIFEN, Str, String, 7 BILD, Int, Integer, 16 BLOCK, Str, String, 10 Datenquelle: ir2…"
+    },
+    {
+      "kind": "layer",
+      "name": "vogis:ir2001_seamlines",
+      "title": "ir2001 seamlines",
+      "description": "Polygondatensatz mit den rekonstruierten Schnittlinien der im Orthofotomosaik ir2001_25cm.ecw verwendeten Luftbilder der Befliegungen 2001 und 2002. Wichtige Felder und Datentypen der Attributtabelle: DATUM, Real, Real, 16 OPERAT, Str, String, 40 STREIFEN, Str, String, 20 BILD, Str, String, 20 UTC,…"
+    },
+    {
+      "kind": "layer",
+      "name": "vogis:it2004_01m",
+      "title": "it2004 01m",
+      "description": "1m-Hoehenschintenlinien (Isohypsen) Vorarlberg aus dem Laserhoehenmodell 2002-04 Wichtige Felder und Datentypen der Attributtabelle: HOEHE, Real, Real, 11,0 Datenquelle: 146 10.000er-Kacheln mit den Bezeichnungen it2004_01m_xxxxxxx.shp, zusammengefasst in vogis.vorarlberg.it2004_01m"
+    },
+    {
+      "kind": "layer",
+      "name": "vogis:it2004_05m",
+      "title": "it2004 05m",
+      "description": "5m-Hoehenschintenlinien (Isohypsen) Vorarlberg aus dem Laserhoehenmodell 2002-04&#13; &#13; Wichtige Felder und Datentypen der Attributtabelle:&#13; HOEHE, Real, Real, 11,0&#13; &#13; Datenquelle: it2004_05m.shp"
+    },
+    {
+      "kind": "layer",
+      "name": "vogis:it2023_05m",
+      "title": "it2023 05m",
+      "description": "5m-Hoehenschintenlinien (Isohypsen) Vorarlberg aus dem Laserhoehenmodell 2023 Wichtige Felder und Datentypen der Attributtabelle: HOEHE, Real, Real, 11,0 Datenquelle: it2023_05m.shp"
+    },
+    {
+      "kind": "layer",
+      "name": "vogis:it2023_50cm",
+      "title": "it2023 50cm",
+      "description": "50cm-Hoehenschintenlinien (Isohypsen) Vorarlberg aus dem Laserhoehenmodell 2023 ACHTUNG: Die Transfomation der den hoehenschichtenlinien zugrundeliegenden urspruenglichen EPSG:25832+4258 Streifen nach EPSG:31254+5778 erfolgt seit der 4. Laserscanning-Aufnahme 2023 mit den BEV-Transformationsgrids \\…"
+    },
+    {
+      "kind": "layer",
+      "name": "vogis:it2023_50cm_gelb",
+      "title": "it2023 50cm gelb",
+      "description": "50cm-Hoehenschintenlinien (Isohypsen) Vorarlberg aus dem Laserhoehenmodell 2023 ACHTUNG: Die Transfomation der den hoehenschichtenlinien zugrundeliegenden urspruenglichen EPSG:25832+4258 Streifen nach EPSG:31254+5778 erfolgt seit der 4. Laserscanning-Aufnahme 2023 mit den BEV-Transformationsgrids \\…"
+    },
+    {
+      "kind": "layer",
+      "name": "vogis:it_oek",
+      "title": "it oek",
+      "description": "Isolinien der OeK 1:50.000 Stand 2004&#13; &#13; Wichtige Felder und Datentypen der Attributtabelle:&#13; Name, Typ, Typname, Laenge&#13; HOEHE, double, Real, 2004&#13; STUFE, int, Integer, 10&#13; LABEL, string, String, 10&#13; &#13; Datenquelle: it_oek.shp"
+    },
+    {
+      "kind": "layer",
+      "name": "vogis:itxxxx_50m",
+      "title": "itxxxx 50m",
+      "description": "50m-Hoehenschintenlinien (Isohypsen) der Region Vorarlberg und die angrenzenden Laender Wichtige Felder und Datentypen der Attributtabelle: HOEHE, Int, Integer, 8 Datenquelle: itxxxx_50m.shp"
+    },
+    {
+      "kind": "layer",
+      "name": "vogis:kat_gem",
+      "title": "kat gem",
+      "description": "Grafische Darstellung der Katastralgemeindegrenzen. Sie entsprechen dem jeweiligen oertlichen Grundbuch. Aus dem shape koennen auch die Vermessungsbezirke abgeleitet werden.&#13; DKM-Stichtagsdaten Bundesamt fuer Eich- und Vermessungswesen (BEV)&#13; &#13; Wichtige Felder und Datentypen der Attribu…"
+    },
+    {
+      "kind": "layer",
+      "name": "vogis:katastergrenze_vorarlberg",
+      "title": "katastergrenze vorarlberg",
+      "description": "Grafische Darstellung der Katasterflaeche Vorarlbergs, abgeleitet aus den Katastralgemeindegrenzen (kgflaeche.shp). Wichtige Felder und Datentypen der Attributtabelle: Keine Attribute Datenquelle: katastergrenze_vorarlberg.shp"
+    },
+    {
+      "kind": "layer",
+      "name": "vogis:kg_namen",
+      "title": "kg namen",
+      "description": "Namen der Katastralgemeinden als Multi-Polygon-Shapes. Abgeleitet aus den Katastralgemeindeflaechen (kgflaeche.shp).Beschriftung in allen Programmen moeglich, die das Shape-Format unterstuetzen. Wichtige Felder und Datentypen der Attributtabelle: Keine Attribute Datenquelle: kg_namen.shp"
+    },
+    {
+      "kind": "layer",
+      "name": "vogis:kgflaeche",
+      "title": "kgflaeche",
+      "description": "Umrisspolygon der Vorarlberger Katastralgemeinden. Besteht eine politische Gemeinde aus mehreren Katastralgemeinden, sind mehrere Objekte im Shape enthalten. &#13; Der Grenzverlauf stammt aus den DKM-Stichtagsdaten. Der Datensatz gehoert zur jeweiligen DKM-Lieferung und wird zweimal jaehrlich aktua…"
+    },
+    {
+      "kind": "layer",
+      "name": "vogis:kirchen",
+      "title": "kirchen",
+      "description": "Darstellung der Religioesen Baudenkmaeler in Vorarlberg erstellt in Zusammenarbeit mit dem Bundesdenkmalamt/Abteilung Vorarlberg Datenquelle: kirchen.shp"
+    },
+    {
+      "kind": "layer",
+      "name": "vogis:klaeranlagen",
+      "title": "klaeranlagen",
+      "description": "Anlagen zur Reinigung von Abwasser in Vorarlberg.&#13; Es handelt sich hierbei um Kommunale Anlagen (ARAs), betriebliche Anlagen, und Kleinklaeranlagen.&#13; &#13; Wichtige Felder und Datentypen der Attributtabelle (jene, die inhaltliche Informationen enthalten):&#13; ANLAGENNAM (String) = Name der…"
+    },
+    {
+      "kind": "layer",
+      "name": "vogis:kleines_gebiet_2000",
+      "title": "kleines gebiet 2000",
+      "description": "Die Betriebe in diesen Regionen sind mit denen in sogenannten Gunstlagen nicht wettbewerbsfaehig und erhalten daher zum Ausgleich der schlechteren natuerlichen Standortbedingungen eine Ausgleichszulage. Damit soll die Fortfuehrung der Landwirtschaft bzw. die Erhaltung der Kulturlandschaft und damit…"
+    },
+    {
+      "kind": "layer",
+      "name": "vogis:klima_aufenthaltsqualitaet_und_erreichbarkeit_gruen_und_freiflaechen",
+      "title": "klima aufenthaltsqualitaet und erreichbarkeit gruen und freiflaechen",
+      "description": "Teil des Datenpakets der modellgestuetzten Klimaanalyse fuer Ostschweiz, Rheintal und Walgau, durchgefuehrt von der Meteotest AG (2023). Dieser Datensatz wurde aus den modellierten Rasterdaten (10 x 10m) abgeleitet und enthaelt auf Katasterebene Informationen zu folgenden Parametern: Aufenthaltsqua…"
+    },
+    {
+      "kind": "layer",
+      "name": "vogis:klima_bedeutung_der_gruen_und_freiflaechen_f_naechtliches_stadtklima",
+      "title": "klima bedeutung der gruen und freiflaechen f naechtliches stadtklima",
+      "description": "Teil des Datenpakets der modellgestuetzten Klimaanalyse fuer Ostschweiz, Rheintal und Walgau, durchgefuehrt von der Meteotest AG (2023). Dieser Datensatz wurde aus den modellierten Rasterdaten (10 x 10m) abgeleitet und enthaelt auf Katasterebene Informationen zu folgenden Parametern: Aufenthaltsqua…"
+    },
+    {
+      "kind": "layer",
+      "name": "vogis:klima_gruenflaechen",
+      "title": "klima gruenflaechen",
+      "description": "Teil des Datenpakets der modellgestuetzten Klimaanalyse fuer Ostschweiz, Rheintal und Walgau, durchgefuehrt von der Meteotest AG (2023). Dieser Datensatz wurde aus den modellierten Rasterdaten (10 x 10m) abgeleitet und enthaelt auf Katasterebene Informationen zu folgenden Parametern:&#13; &#13; Auf…"
+    },
+    {
+      "kind": "layer",
+      "name": "vogis:klima_kaltlufteinwirkgebiet_gruen_und_freiflaechen",
+      "title": "klima kaltlufteinwirkgebiet gruen und freiflaechen",
+      "description": "Teil des Datenpakets der modellgestuetzten Klimaanalyse fuer Ostschweiz, Rheintal und Walgau, durchgefuehrt von der Meteotest AG (2023). Dieser Datensatz wurde aus den modellierten Rasterdaten (10 x 10m) abgeleitet und enthaelt auf Katasterebene Informationen zu folgenden Parametern: Aufenthaltsqua…"
+    },
+    {
+      "kind": "layer",
+      "name": "vogis:klima_kaltlufteinwirkgebiet_siedlungs_und_verkehrsflaechen",
+      "title": "klima kaltlufteinwirkgebiet siedlungs und verkehrsflaechen",
+      "description": "Teil des Datenpakets der modellgestuetzten Klimaanalyse fuer Ostschweiz, Rheintal und Walgau, durchgefuehrt von der Meteotest AG (2023). Dieser Datensatz wurde aus den modellierten Rasterdaten (10 x 10m) abgeleitet und enthaelt auf Katasterebene Informationen zu folgenden Parametern: Waermebelastun…"
+    },
+    {
+      "kind": "layer",
+      "name": "vogis:klima_kaltluftleitbahnen_nacht",
+      "title": "klima kaltluftleitbahnen nacht",
+      "description": "Teil des Datenpakets der modellgestuetzten Klimaanalyse fuer Ostschweiz, Rheintal und Walgau, durchgefuehrt von der Meteotest AG (2023). Dieser Datensatz enthaelt Kaltluftleitbahnen der modellierten naechtlichen Windstroemung (4 Uhr nach Hitzetag). Als Kaltluftleitbahnen werden Kaltluftstroemungen …"
+    },
+    {
+      "kind": "layer",
+      "name": "vogis:klima_kaltluftproduktionsgebiet",
+      "title": "klima kaltluftproduktionsgebiet",
+      "description": "Teil des Datenpakets der modellgestuetzten Klimaanalyse fuer Ostschweiz, Rheintal und Walgau, durchgefuehrt von der Meteotest AG (2023). Dieser Datensatz wurde aus den modellierten Rasterdaten (10 x 10m) abgeleitet und enthaelt auf Katasterebene Informationen zu folgenden Parametern: Aufenthaltsqua…"
+    },
+    {
+      "kind": "layer",
+      "name": "vogis:klima_naechtliche_ueberwaermung_siedlungs_und_verkehrsflaechen",
+      "title": "klima naechtliche ueberwaermung siedlungs und verkehrsflaechen",
+      "description": "Teil des Datenpakets der modellgestuetzten Klimaanalyse fuer Ostschweiz, Rheintal und Walgau, durchgefuehrt von der Meteotest AG (2023). Dieser Datensatz wurde aus den modellierten Rasterdaten (10 x 10m) abgeleitet und enthaelt auf Katasterebene Informationen zu folgenden Parametern: Waermebelastun…"
+    },
+    {
+      "kind": "layer",
+      "name": "vogis:klima_siedlungsgebiet",
+      "title": "klima siedlungsgebiet",
+      "description": "Teil des Datenpakets der modellgestuetzten Klimaanalyse fuer Ostschweiz, Rheintal und Walgau, durchgefuehrt von der Meteotest AG (2023). Dieser Datensatz wurde aus den modellierten Rasterdaten (10 x 10m) abgeleitet und enthaelt auf Katasterebene Informationen zu folgenden Parametern:&#13; &#13; Wae…"
+    },
+    {
+      "kind": "layer",
+      "name": "vogis:klima_waermebelastung_auf_siedlungs_und_verkehrsflaechen",
+      "title": "klima waermebelastung auf siedlungs und verkehrsflaechen",
+      "description": "Teil des Datenpakets der modellgestuetzten Klimaanalyse fuer Ostschweiz, Rheintal und Walgau, durchgefuehrt von der Meteotest AG (2023). Dieser Datensatz wurde aus den modellierten Rasterdaten (10 x 10m) abgeleitet und enthaelt auf Katasterebene Informationen zu folgenden Parametern: Waermebelastun…"
+    },
+    {
+      "kind": "layer",
+      "name": "vogis:klimapass_spartacus_zellen",
+      "title": "klimapass spartacus zellen",
+      "description": "Aus den Rasterpunkten fuer die Spartacus-Klimadaten werden die Rechteck-Geometrien errechnet damit man den Geltungsbereich einer Zelle gut erkennen kann. Datenquelle: vogis.klimapass_spartacus_zellen"
+    },
+    {
+      "kind": "layer",
+      "name": "vogis:kompetenzgrenzen_Wasserwirtschaft",
+      "title": "kompetenzgrenzen Wasserwirtschaft",
+      "description": "dieser Datensatz beinhaltet alle Geometrien (Mittelachsen) der Vorarlberger Fliessgewaesser. Des weiteren enthaelt er auch grenznahe Fliessgewaesser von Tirol, Deutschland, Schweiz und Liechtenstein; besonders dann, wenn ein Vorarlberger Gewaesser im Ausland entspringt oder dieses passiert. Wichtig…"
+    },
+    {
+      "kind": "layer",
+      "name": "vogis:kompetenzgrenzen_Wildbach_und_Lawinenverbauung",
+      "title": "kompetenzgrenzen Wildbach und Lawinenverbauung",
+      "description": "dieser Datensatz beinhaltet alle Geometrien (Mittelachsen) der Vorarlberger Fliessgewaesser. Des weiteren enthaelt er auch grenznahe Fliessgewaesser von Tirol, Deutschland, Schweiz und Liechtenstein; besonders dann, wenn ein Vorarlberger Gewaesser im Ausland entspringt oder dieses passiert. Wichtig…"
+    },
+    {
+      "kind": "layer",
+      "name": "vogis:kompetenzgrenzen_internationale_Rheinregulierung",
+      "title": "kompetenzgrenzen internationale Rheinregulierung",
+      "description": "dieser Datensatz beinhaltet alle Geometrien (Mittelachsen) der Vorarlberger Fliessgewaesser. Des weiteren enthaelt er auch grenznahe Fliessgewaesser von Tirol, Deutschland, Schweiz und Liechtenstein; besonders dann, wenn ein Vorarlberger Gewaesser im Ausland entspringt oder dieses passiert. Wichtig…"
+    },
+    {
+      "kind": "layer",
+      "name": "vogis:koordinatennetz",
+      "title": "koordinatennetz",
+      "description": "Linienshapefile 100m-Koordinatennetz Vorarlberg, zum generieren eines Koordinatenrasters fuer die Kartendarstellung&#13; &#13; Wichtige Felder und Datentypen der Attributtabelle:&#13; Name, Typ, Typname, Laenge&#13; INTERVALL, int, Integer, 5&#13; &#13; Datenquelle: koordinatennetz.shp"
+    },
+    {
+      "kind": "layer",
+      "name": "vogis:kraftwerksbereich",
+      "title": "kraftwerksbereich",
+      "description": "Vom Engergieversorger abgegrenzter Bereich um ein Kraft- oder Umspannwerk&#13; &#13; Wichtige Felder und Datentypen der Attributtabelle:&#13; Name, Typ, Typname, Laenge&#13; Anlagen, str, String, 50&#13; &#13; Datenquelle: kraftwerksbereich.shp"
+    },
+    {
+      "kind": "layer",
+      "name": "vogis:laender_aut",
+      "title": "laender aut",
+      "description": "Geometrische Darstellung der neun Laender Oesterreichs (Polygone). Der Datensatz und wird von den OGD-Daten des BEVs abgeleitet (Bodenseegrenze laut 25m-Tiefenlinie veraendert ). Aktualisierung jaehrlich.&#13; &#13; Wichtige Felder und Datentypen der Attributtabelle:&#13; lkz (Integer) - Landeskenn…"
+    },
+    {
+      "kind": "layer",
+      "name": "vogis:laendergebiete",
+      "title": "laendergebiete",
+      "description": "Der Polygondatensatz enthaelt Vorarlberg und Teilflaechen der angrenzenden Staaten (Schweiz, Deutschland, Liechtenstein, Italien), Tirol und den Bodensee. Die Bodenseewasserflaeche stammt von 2012, die Landesgrenze von Vorarlberg wird gleichzeitig mit den Gemeindegrenzen halbjaehrlich aktualisiert.…"
+    },
+    {
+      "kind": "layer",
+      "name": "vogis:landesradrouten_beschildert",
+      "title": "landesradrouten beschildert",
+      "description": "Landesradrouten, welche mit der landesweit einheitlichen Radverkehrswegweisung ausgeschildert sind. Wichtige Felder und Datentypen der Attributtabelle: Wegweisung (String), RouteName (String), Wegweisun2 (String), RouteName2 (String) Datenquelle: landesradrouten_beschildert.shp"
+    },
+    {
+      "kind": "layer",
+      "name": "vogis:landesradrouten_masterplan",
+      "title": "landesradrouten masterplan",
+      "description": "Im Masterplan der Landesradrouten werden bestehende und geplante Radrouten dargestellt. Aufgrund von technischen Problemen beim Erfassungsclient (GIP) kann der Datensatz im Moment nicht aktualisiert werden. Wir arbeiten an der Behebung. Fuer weitere Information und aktuelle Informationen wenden sie…"
+    },
+    {
+      "kind": "layer",
+      "name": "vogis:landesradrouten_wegweiser",
+      "title": "landesradrouten wegweiser",
+      "description": "Standortpunkte der Wegweiser der landesweit einheitlichen Radverkehrswegweisung Wichtige Felder und Datentypen der Attributtabelle: X_Koordina (Real), Y_Koordina (Real), Standortnu (String), Gemeinde (String), Zustaendig (String), Datenblatt (String), DOKU_Pfad (String) Datenquelle: landesradrouten…"
+    },
+    {
+      "kind": "layer",
+      "name": "vogis:laser_2002_04_dominos",
+      "title": "laser 2002 04 dominos",
+      "description": "Polygonshapefile mit der Blockgliederung der Laserscannbefliegungen 2002-04 Wichtige Felder und Datentypen der Attributtabelle: Name, Typ, Typname, Laenge DOMINO, Str, String, 3 Datenquelle: laser_2002_04_dominos.shp"
+    },
+    {
+      "kind": "layer",
+      "name": "vogis:laser_2002_04_flaeche",
+      "title": "laser 2002 04 flaeche",
+      "description": "Polygonshapefile mit der Blockgliederung und den Aufnahmedaten der Laserscannbefliegungen 2002-04 Wichtige Felder und Datentypen der Attributtabelle: Name, Typ, Typname, Laenge DATUM, Str, String, 50 JAHR, Int, Integer, 4 DOMINO, str, String 3 Datenquelle: laser_2002_04_flaeche.shp"
+    },
+    {
+      "kind": "layer",
+      "name": "vogis:laser_2002_04_punkte",
+      "title": "laser 2002 04 punkte",
+      "description": "Punktshapefile der Trajektlagen (Sekundenpunkte) der Laserscannbefliegungen 2002-04 Wichtige Felder und Datentypen der Attributtabelle: Name, Typ, Typname, Laenge Datenquelle: laser_2002_04_punkte.shp"
+    },
+    {
+      "kind": "layer",
+      "name": "vogis:laser_2011_flaeche",
+      "title": "laser 2011 flaeche",
+      "description": "Polygonshapefile mit den Aufnahmedaten der Laserscannbefliegungen 2011 Wichtige Felder und Datentypen der Attributtabelle: Name, Typ, Typname, Laenge DATUM, Str, String, 8 Datenquelle: laser_2011_flaeche.shp"
+    },
+    {
+      "kind": "layer",
+      "name": "vogis:laser_2017_flaeche",
+      "title": "laser 2017 flaeche",
+      "description": "Polygonshapefile mit den Aufnahmedaten der 3. Laserscanning-Aufnahme Vorarlberg 2017&#13; &#13; Wichtige Felder und Datentypen der Attributtabelle:&#13; Name, Typ, Typname, Laenge&#13; DATUM, Str, String, 50&#13; &#13; Datenquelle: laser_2017_flaeche.shp"
+    },
+    {
+      "kind": "layer",
+      "name": "vogis:laser_2023_flaeche",
+      "title": "laser 2023 flaeche",
+      "description": "Polygonshapefile mit den Aufnahmedaten der 4. Laserscanning-Aufnahme Vorarlberg 2023&#13; &#13; Wichtige Felder und Datentypen der Attributtabelle:&#13; Name, Typ, Typname, Laenge&#13; datum, Str, String, 50: Aufnahmedatum des Scanstreifens&#13; streifen, Str, String, 10: Bezeichnung des Scanstreif…"
+    },
+    {
+      "kind": "layer",
+      "name": "vogis:leader_2007_2013",
+      "title": "leader 2007 2013",
+      "description": "Die Betriebe in diesen Regionen sind mit denen in sogenannten Gunstlagen nicht wettbewerbsfaehig und erhalten daher zum Ausgleich der schlechteren natuerlichen Standortbedingungen eine Ausgleichszulage. Damit soll die Fortfuehrung der Landwirtschaft bzw. die Erhaltung der Kulturlandschaft und damit…"
+    },
+    {
+      "kind": "layer",
+      "name": "vogis:leader_region_vorderland_walgau_bludenz",
+      "title": "leader region vorderland walgau bludenz",
+      "description": "Die Leadergebiete in Vorarlberg sind in 2 Lokale Aktionsgruppen organisiert, Regionalentwicklung Vorarlberg eGen und die Leaderregion Vorderland Walgau Bludenz. Gemeinden die in diesem Gebiet liegen sind berechtigt eine Leaderfoerderung zu beantragen.&#13; &#13; Wichtige Felder und Datentypen der A…"
+    },
+    {
+      "kind": "layer",
+      "name": "vogis:lkr_ex",
+      "title": "lkr ex",
+      "description": "Landkreise des Bundeslandes Bayern OGD-Datensatz Verwaltungsgebiete des Landesamtes fuer Digitalisierung, Breitband und Vermessung https://opendata.bayern.de/detailansicht/datensatz/verwaltungsgebiete?0 Wichtige Felder und Datentypen der Attributtabelle: SCH(TEXT) = Nummer des Landkreises BEZ_GEM(T…"
+    },
+    {
+      "kind": "layer",
+      "name": "vogis:maisaessgebietsausweisung",
+      "title": "maisaessgebietsausweisung",
+      "description": "Gemaess Paragraph 16 Abs. 4 lit. d Raumplanungsgesetz ausgewiesene Maisaessgebiete. &#13; Die Gemeindevertretung kann die Nutzung des Wohnteils eines Maisaessgebaeudes auf Antrag eines Eigentuemers per Bescheid bewilligen, wenn das Gebaeude in einem mit Verordnung der Gemeindevertretung ausgewiesen…"
+    },
+    {
+      "kind": "layer",
+      "name": "vogis:materialseilbahn",
+      "title": "materialseilbahn",
+      "description": "Linienshapefile der Skilifte, Personen- und Materialseilbahnen Vorarlbergs. Wichtige Felder und Datentypen der Attributtabelle: NAME, Str, String, 50 TYP, Str, String, 20 SUBTYP, Str, String 37 SOMMERBETR, String, Spalte enthaelt \\ja\\, wenn die Bahn auch Sommerbetrieb hat Lift Lifte Seilbahn Seilba…"
+    },
+    {
+      "kind": "layer",
+      "name": "vogis:mauerinventar",
+      "title": "mauerinventar",
+      "description": "In Zusammenarbeit mit der Universitaet fuer Bodenkultur in Wien, Institut fuer Ingenieurbiologie und Landschaftsbau, erfasstes und stetig erweitertes Inventar an historischen (Naturstein-)mauern in Vorarlberg. Die Mauern sind als Linien eingezeichnet.. Wichtige Felder und Datentypen der Attributtab…"
+    },
+    {
+      "kind": "layer",
+      "name": "vogis:mauerinventar_sanierungen",
+      "title": "mauerinventar sanierungen",
+      "description": "In Zusammenarbeit mit der Universitaet fuer Bodenkultur in Wien, Institut fuer Ingenieurbiologie und Landschaftsbau, erfasstes und stetig erweitertes Inventar an jenen Mauern in Vorarlberg an welchen Sanierungsmassnahmen durchgefuehrt wurden. Die Mauern sind als Linien eingezeichnet.. Wichtige Feld…"
+    },
+    {
+      "kind": "layer",
+      "name": "vogis:messstellen",
+      "title": "messstellen",
+      "description": "Hydrographische Messstellen in Vorarlberg.&#13; &#13; Es sind dies Messstellen zur Messung des Grundwasserstandes, der Abfluesse an Fliessgewaessern und der Niederschlagsmengen.&#13; Etliche Messstellen werden auch zur Messung der Temperatur (Grundwasser-, Fliegewaesser-, Lufttemperatur) verwendet.…"
+    },
+    {
+      "kind": "layer",
+      "name": "vogis:mountainbike_strecken",
+      "title": "mountainbike strecken",
+      "description": "Digitales Mountainbike-Wegenetz MTB des Landes Vorarlberg. Besteht aus Linien und umfasst eine Kategorisierung in sechs Kategorien. Weiters sind Faktoren wie Steigung und Weglaenge erfasst. Jeder Wegabschnitt sollte von einer Wegweisertafel zur naechsten fuehren. Das Mountainbikewegenetz wurde auf …"
+    },
+    {
+      "kind": "layer",
+      "name": "vogis:mountainbike_tafel_nr",
+      "title": "mountainbike tafel nr",
+      "description": "Gibt die Standorte der Mountainbike-Wegweiser wieder. Polygondaten, welche als eigene Polygone aus Labels erstellt wurden um im Vorarlberg Atlas dargestellt zu werden. Die Tafelnummer setzt sich aus einer Zahl fuer die Gemeinde (nach dem Alphabet gereiht), einem Punkt, einer fortlaufenden Nummer un…"
+    },
+    {
+      "kind": "layer",
+      "name": "vogis:mountainbike_tafeln",
+      "title": "mountainbike tafeln",
+      "description": "Punktdaten, welche den Standort fuer die ca. 1500 MTB-Wegweiser fuer alle Mountainbike-Strecken in Vorarlberg darstellt. Die Tafelnummer setzt sich aus einer Zahl fuer die Gemeinde (nach dem Alphabet gereiht), einem Punkt, einer fortlaufenden Nummer und dem Kuerzel M (fuer Mountainbike) zusammen (z…"
+    },
+    {
+      "kind": "layer",
+      "name": "vogis:mountainbike_weglaenge",
+      "title": "mountainbike weglaenge",
+      "description": "Polygon-Layer, der die berechnete Weglaenge zwischen den einzelnen Wegabschnitten angibt. Wichtige Felder und Datentypen der Attributtabelle: Text (string) Weglaenge in m Datenquelle: mountainbike_weglaenge.shp"
+    },
+    {
+      "kind": "layer",
+      "name": "vogis:museen",
+      "title": "museen",
+      "description": "Darstellung der Museen in Vorarlberg Datenquelle: museen.shp"
+    },
+    {
+      "kind": "layer",
+      "name": "vogis:nachhaltigkeitskarte_waldflaeche",
+      "title": "nachhaltigkeitskarte waldflaeche",
+      "description": "n.a."
+    },
+    {
+      "kind": "layer",
+      "name": "vogis:namengut",
+      "title": "namengut",
+      "description": "Die ca. 44000 Flurnamen Vorarlbergs wurden von Werner Vogt gesammelt und kartografisch erfasst. Das Land Vorarlberg hat diese Namen als Punkte verortet und in Zusammenarbeit mit Werner Vogt 2014 einer Aktualisierung unterzogen. Weitere Informationen sind in der Attributtabelle gespeichert. Dazu zae…"
+    },
+    {
+      "kind": "layer",
+      "name": "vogis:namengut_text",
+      "title": "namengut text",
+      "description": "Polygon-Layer. Beschriftung des namengut.shp-Layers, welche als Polygone exportiert wurden. Gibt die tatsaechlichen Flurnamen nach Vogt wieder. Wichtige Felder und Datentypen der Attributtabelle: Text (string) Flurname typ (string) Art des Flurnamens (Berg, Gewaesser, Flurname, Gebaeude) Datenquell…"
+    },
+    {
+      "kind": "layer",
+      "name": "vogis:natura_2000",
+      "title": "natura 2000",
+      "description": "Schutzgebiete nach dem Gesetz ueber Naturschutz und Landschaftsentwicklung (Paragraph 26) auf Basis der Flora-Fauna-Habitat-Richtlinie (FFH) und der Vogelschutzrichtlinie der EU. Schutzziele und Auflagen einzelner Schutzgebiete sind dem Vorarlberger Rechtsinformationssystem (Voris) bzw den Manageme…"
+    },
+    {
+      "kind": "layer",
+      "name": "vogis:naturdenkmale",
+      "title": "naturdenkmale",
+      "description": "Naturdenkmale nach Paragraph 28 (ueberoertlicher Bedeutung) und Paragraph 29 (oertlicher Bedeutung) des Gesetzes ueber Naturschutz und Landschaftsentwicklung. Naturdenkmale sind kleinraeumige Landschaftselemente, deren Erhaltung wegen ihrer Eigenart, Schoenheit, Seltenheit, wegen ihres besonderen G…"
+    },
+    {
+      "kind": "layer",
+      "name": "vogis:nfl",
+      "title": "nfl",
+      "description": "Nutzungsflaechen - Information der DKM; Elemnttyp: Polygon&#13; DKM-Stichtagsdaten Bundesamt fuer Eich- und Vermessungswesen (BEV)&#13; &#13; Wichtige Felder und Datentypen der Attributtabelle:&#13; &#13; &#13; Datenquelle: nfl.shp"
+    },
+    {
+      "kind": "layer",
+      "name": "vogis:nsl",
+      "title": "nsl",
+      "description": "Nutzungsgrenzen und sonstige Linien - Information der DKM; Elemnttyp: Polylinie&#13; &#13; Wichtige Felder und Datentypen der Attributtabelle:&#13; &#13; &#13; Datenquelle: nsl.shp"
+    },
+    {
+      "kind": "layer",
+      "name": "vogis:nsy",
+      "title": "nsy",
+      "description": "Nutzungs- und Rechtssymbole - Information der DKM; Elemnttyp: Punkt&#13; &#13; Wichtige Felder und Datentypen der Attributtabelle:&#13; &#13; &#13; Datenquelle: nsy.shp"
+    },
+    {
+      "kind": "layer",
+      "name": "vogis:nuts3",
+      "title": "nuts3",
+      "description": "NUTS ist die Abkuerzung fuer \"Nomenclature des unites territoriales statistiques\". Dies ist eine hierarchisch gegliederte Systematik der Gebietseinheiten fuer die Statistik, die das Gebiet der EU auf 3 Ebenen in Gebietseinheiten unterteilt. Sie ist die Grundlage zur regionalen statistischen Auswert…"
+    },
+    {
+      "kind": "layer",
+      "name": "vogis:nutzungs_symbole",
+      "title": "nutzungs symbole",
+      "description": "Nutzungssymbole - Information der DKM; Elementtyp: Punkt&#13; DKM-Stichtagsdaten Bundesamt fuer Eich- und Vermessungswesen (BEV)&#13; &#13; Wichtige Felder und Datentypen der Attributtabelle:&#13; &#13; &#13; Datenquelle: nutzungs_symbole.shp"
+    },
+    {
+      "kind": "layer",
+      "name": "vogis:nutzungsflaechen",
+      "title": "nutzungsflaechen",
+      "description": "Nutzungsflaechen - Information der DKM; Elemnttyp: Polygon&#13; DKM-Stichtagsdaten Bundesamt fuer Eich- und Vermessungswesen (BEV)&#13; &#13; Wichtige Felder und Datentypen der Attributtabelle:&#13; &#13; &#13; Datenquelle: nfl.shp"
+    },
+    {
+      "kind": "layer",
+      "name": "vogis:nutzungsflaechen_gruen",
+      "title": "nutzungsflaechen gruen",
+      "description": "Nutzungsflaechen - Information der DKM; Elemnttyp: Polygon DKM-Stichtagsdaten Bundesamt fuer Eich- und Vermessungswesen (BEV) Wichtige Felder und Datentypen der Attributtabelle: Datenquelle: nfl.shp"
+    },
+    {
+      "kind": "layer",
+      "name": "vogis:oev_gueteklassen_haltestellen",
+      "title": "oev gueteklassen haltestellen",
+      "description": "Punktdatensatz der klassifizierten OeV-Haltestellen mit der Bedienqualitaet, kategorisiert nach aus Art des angebotenen Verkehrsmittels und Bedienintervall der Haltestelle. Stichtag ist seit 2021 ein Tag in den Herbstferien bzw. Werktag in der Vorwoche: 24.10 und 31.10.2023. Daten werden von der Oe…"
+    },
+    {
+      "kind": "layer",
+      "name": "vogis:oev_gueteklassen_polygone",
+      "title": "oev gueteklassen polygone",
+      "description": "Polygondatensatz der OeV-Gueteklassen, berechnet aus fusslaeufiger Entfernung zur naechsten Haltestelle und dessen Bedienqualitaet. Stichtag ist seit 2021 ein Tag in den Herbstferien bzw. Werktag in der Vorwoche: 24.10 und 31.10.2023. Daten werden von der Oesterreichischen Raumordnungskonferenz (Oe…"
+    },
+    {
+      "kind": "layer",
+      "name": "vogis:ortsgebiete_oek",
+      "title": "ortsgebiete oek",
+      "description": "Ortsgebiete in Vorarlberg auf Basis der OeK.&#13; &#13; Wichtige Felder und Datentypen der Attributtabelle:&#13; Name, Typ, Feldlaenge, Beschreibung&#13; PGEM_NAME, STRING, 16, Gemeindenamen&#13; &#13; Datenquelle: Ortsgebiete_OEK.shp&#13; Aktualitaet: Historischer Stand"
+    },
+    {
+      "kind": "layer",
+      "name": "vogis:ortsmittelpunkte",
+      "title": "ortsmittelpunkte",
+      "description": "Ortsmittelpunkte in Vorarlberg. Digitalisiert auf Basis vom Orthofoto.&#13; &#13; Wichtige Felder und Datentypen der Attributtabelle:&#13; Name, Typ, Feldlaenge, Beschreibung&#13; PGEM_NAME, STRING, 16, Gemeindenamen&#13; PGEM_GESNR, INTEGER, 5, Gemeindekennzahl&#13; &#13; Datenquelle: Ortsmittelpu…"
+    },
+    {
+      "kind": "layer",
+      "name": "vogis:ortsstrassen",
+      "title": "ortsstrassen",
+      "description": "Die Ortsstrassen von Vorarlberg beinhalten alle Strassen, die laut Strassenverzeichnis der Statistik Austria eine Strassenkennzahl (SKZ) verfuegen und infolgedessen einen Strassennamen besitzen. Saemtliche Strassen Vorarlbergs werden in der GIP (Graphenintegrationsplattform) bearbeitet und als shap…"
+    },
+    {
+      "kind": "layer",
+      "name": "vogis:pistenachsen_2015",
+      "title": "pistenachsen 2015",
+      "description": "Linienshapefile der Pistenachsen, Skirouten und Rodelbahnen der Vorarlberger Skigebiete auf Basis einer Winterorthofotoauswertung 2015&#13; &#13; Wichtige Felder und Datentypen der Attributtabelle:&#13; Name, Typ, Typname, Laenge&#13; NAME, Str, String, 62&#13; SKIGEBIET, Str, String, 31&#13; SCHWI…"
+    },
+    {
+      "kind": "layer",
+      "name": "vogis:pistenflaechen_2015",
+      "title": "pistenflaechen 2015",
+      "description": "Polygonshapefile der Pistenflaechen der Vorarlberger Skigebiete auf Basis einer Winterorthofotoauswertung 2015&#13; &#13; Wichtige Felder und Datentypen der Attributtabelle:&#13; Name, Typ, Typname, Laenge&#13; &#13; &#13; Datenquelle: pistenflaechen_2015.shp"
+    },
+    {
+      "kind": "layer",
+      "name": "vogis:politisch_vlbg",
+      "title": "politisch vlbg",
+      "description": "Grafische Darstellung der Landesflaeche Vorarlbergs abgeleitet aus den Gemeinden Vorarlbergs (gemeinden.shp). Die Flaeche entspricht im Wesentlichen dem Hoheitsgebiet des Landes Vorarlbergs, das im Bodensee durch die 25m-Tiefenlinie begrenzt ist. Wichtige Felder und Datentypen der Attributtabelle: …"
+    },
+    {
+      "kind": "layer",
+      "name": "vogis:politische_bezirke",
+      "title": "politische bezirke",
+      "description": "Grafische Darstellung der politischen Bezirke Vorarlbergs abgeleitet aus den Gemeinden Vorarlbergs (gemeinden.shp). Das Land Vorarlberg ist in vier politische Bezirke unterteilt. Wichtige Felder und Datentypen der Attributtabelle: PBEZ_NR(TEXT) = Nummer des politischen Bezirks PBEZ_NAME(TEXT) = Nam…"
+    },
+    {
+      "kind": "layer",
+      "name": "vogis:radzaehlstellen",
+      "title": "radzaehlstellen",
+      "description": "Saemtliche Verkehrsstellen auf Landesstrassen und Landesradrouten ZST_Nummer, string, String, 9 Str_Key, string, String, 8 Str_Bez, string, String, 43 bei km, string, String, 7 Standort, string, String, 71 Zst_Bez, string, String, 49 Datenquelle: zaehlstellen.shp"
+    },
+    {
+      "kind": "layer",
+      "name": "vogis:rdg_tourenplanung",
+      "title": "rdg tourenplanung",
+      "description": "Darstellung von Schutz- und Sperrgebieten (Naturschutz, Jagd) in Vorarlberg mit allen relevanten Bestimmungen (Ge- und Verbote) fuer eine naturvertraegliche Tourenplanung. Es finden sich Informationen zu den einzelnen Bestimmungen sowie den gesetzlichen Grundlagen.&#13; &#13; Aktualisierung zweimal…"
+    },
+    {
+      "kind": "layer",
+      "name": "vogis:regbez_ex",
+      "title": "regbez ex",
+      "description": "Regierungsbezirke des Bundeslandes Bayern OGD-Datensatz Verwaltungsgebiete des Landesamtes fuer Digitalisierung, Breitband und Vermessung https://opendata.bayern.de/detailansicht/datensatz/verwaltungsgebiete?0 Wichtige Felder und Datentypen der Attributtabelle: SCH(TEXT) = Nummer des Regierungsbezi…"
+    },
+    {
+      "kind": "layer",
+      "name": "vogis:regionalentwicklung_vorarlberg_e_gen",
+      "title": "regionalentwicklung vorarlberg e gen",
+      "description": "Die Leadergebiete in Vorarlberg sind in 2 Lokale Aktionsgruppen organisiert, Regionalentwicklung Vorarlberg eGen (eingetragene Genossenschaft) und die Leaderregion Vorderland Walgau Bludenz. Gemeinden die in diesem Gebiet liegen sind berechtigt eine Leaderfoerderung zu beantragen.&#13; &#13; Wichti…"
+    },
+    {
+      "kind": "layer",
+      "name": "vogis:reviere",
+      "title": "reviere",
+      "description": "Katastergenaue Abgrenzung der Jagdreviere von Vorarlberg. Ist fuer INSPIRE gemeldet. Wichtige Felder und Datentypen der Attributtabelle (jene, die inhaltliche Informationen enthalten): art_neu (string), gemeinde (string) Datenquelle: reviere.shp"
+    },
+    {
+      "kind": "layer",
+      "name": "vogis:reviere_wdb",
+      "title": "reviere wdb",
+      "description": "Katastergenaue Abgrenzung der Jagdreviere von Vorarlberg.&#13; Ist fuer INSPIRE gemeldet.&#13; &#13; Wichtige Felder und Datentypen der Attributtabelle (jene, die inhaltliche Informationen enthalten):&#13; art_neu (string), gemeinde (string)&#13; &#13; Datenquelle: reviere.shp"
+    },
+    {
+      "kind": "layer",
+      "name": "vogis:rollstuhl_routen",
+      "title": "rollstuhl routen",
+      "description": "Line-Layer. Die Rollstuhl-Routen umfassen Routen aus dem Rollstuhl-Routen-Fuehrer \\Barrierefrei wandern in Vorarlberg\\ des OeZIV (Zivil-Invalidenverband Vorarlberg) Wichtige Felder und Datentypen der Attributtabelle: ROUTE_NR (integer) Fortlaufende Nummerierung der Routen ROUTE_TEXT (string) Beschr…"
+    },
+    {
+      "kind": "layer",
+      "name": "vogis:rollstuhl_strecken",
+      "title": "rollstuhl strecken",
+      "description": "Digitales Rollstuhl-Wegenetz des Landes Vorarlberg. Besteht aus Linien und umfasst eine Kategorisierung in zwei Kategorien (Asphalt- und Schotterstrecken) und eine Beschreibung der Laenge der einzelnen Abschnitte Wichtige Felder und Datentypen der Attributtabelle: WEG_ART (integer) Wegkategorie - (…"
+    },
+    {
+      "kind": "layer",
+      "name": "vogis:rollstuhl_weglaenge",
+      "title": "rollstuhl weglaenge",
+      "description": "Polygon-Layer, der die berechnete Weglaenge zwischen den einzelnen Wegabschnitten angibt. Wichtige Felder und Datentypen der Attributtabelle: Text (string) Weglaenge in m Datenquelle: rollstuhl_weglaenge.shp"
+    },
+    {
+      "kind": "layer",
+      "name": "vogis:rot-gelbe-zonen",
+      "title": "rot-gelbe-zonen",
+      "description": "Gefahrenzonenplaene sind Fachgutachten, welche die Art und das Ausmass von Gefahren durch Hochwasserereignisse &#13; mit der Eintrittswahrscheinlichkeit eines 30-jaehrlichen (HQ30) und 100-jaehrlichen (HQ100) Bemessungshochwasser &#13; darstellen. Darueber hinaus wird auch das verbleibende Risiko b…"
+    },
+    {
+      "kind": "layer",
+      "name": "vogis:rote-zonen",
+      "title": "rote zonen",
+      "description": "Gefahrenzonenplaene sind Fachgutachten, welche die Art und das Ausmass von Gefahren durch Hochwasserereignisse &#13; mit der Eintrittswahrscheinlichkeit eines 30-jaehrlichen (HQ30) und 100-jaehrlichen (HQ100) Bemessungshochwasser &#13; darstellen. Darueber hinaus wird auch das verbleibende Risiko b…"
+    },
+    {
+      "kind": "layer",
+      "name": "vogis:saatgut",
+      "title": "saatgut",
+      "description": "Anerkannte Saatgutbestaende nach dem forstlichen Vermehrungsgutgesetz. Ist fuer INSPIRE gemeldet. Wichtige Felder und Datentypen der Attributtabelle (jene, die inhaltliche Informationen enthalten): zeichen (string), bescheid (string) Datenquelle: saatgut.shp"
+    },
+    {
+      "kind": "layer",
+      "name": "vogis:saatgut_typ_b",
+      "title": "saatgut typ b",
+      "description": "Anerkannte Saatgutbestaende nach dem forstlichen Vermehrungsgutgesetz. Wichtige Felder und Datentypen der Attributtabelle (jene, die inhaltliche Informationen enthalten): zeichen (string), bescheid (string) Datenquelle: saatgut_typ_b.shp"
+    },
+    {
+      "kind": "layer",
+      "name": "vogis:schlechtwetterflugweg",
+      "title": "schlechtwetterflugweg",
+      "description": "Linienshapefile der Raender der Schlechtwetterflugwege westlich von Innsbruck&#13; &#13; Datenquelle: schlechtwetterflugweg.shp"
+    },
+    {
+      "kind": "layer",
+      "name": "vogis:schlechtwetterflugweg_flaeche",
+      "title": "schlechtwetterflugweg flaeche",
+      "description": "Polygonshapefile des Schlechtwetterflugwegs in Vorarlberg&#13; &#13; Datenquelle: schlechtwetterflugweg_flaeche.shp"
+    },
+    {
+      "kind": "layer",
+      "name": "vogis:schlechtwetterflugweg_rand",
+      "title": "schlechtwetterflugweg rand",
+      "description": "Linienshapefile des Randes des Schlechtwetterflugwegs in Vorarlberg&#13; &#13; Datenquelle: schlechtwetterflugweg_rand.shp"
+    },
+    {
+      "kind": "layer",
+      "name": "vogis:schraegluftbilder_raumplanung_flugpfade",
+      "title": "schraegluftbilder raumplanung flugpfade",
+      "description": "Flugpfade der Schraegluftbildbefliegungen der Raumplanung und Baurecht Der Datensatz enthaelt die Flugpfade der von der Abteilung Raumplanung und Baurecht ab dem Jahr 2017 zyklisch durchgefuehrten Helikopter-Fotofluege. Der Datensatz dient der leichteren Zuordnung der aufgenommenen Bilder. Wichtige…"
+    },
+    {
+      "kind": "layer",
+      "name": "vogis:schulen_vorarlberg",
+      "title": "schulen vorarlberg",
+      "description": "Schulen Vorarlbergs ueber Adressen verortet. Ist fuer INSPIRE gemeldet. Datenquelle: schulen_vorarlberg.shp"
+    },
+    {
+      "kind": "layer",
+      "name": "vogis:schutz_zusaetzlich_zu_par25_gnl",
+      "title": "schutz zusaetzlich zu par25 gnl",
+      "description": "In der Vegetationsperiode 2014 wurden saemtliche Streuwiesen in den Talebenen von Rheintal und Walgau kartiert, um den aktuellen Streuwiesenbestand und die Flaechenentwicklung seit 1989 darzustellen. Vergleichsdaten beziehen sich auf das Erhaltungskonzept der Flach- und Zwischenmoore im Talraum des…"
+    },
+    {
+      "kind": "layer",
+      "name": "vogis:schutzgebiete_natur_nutzung",
+      "title": "schutzgebiete natur nutzung",
+      "description": "Nutzungskategorisierung verordnungsrelevanter Flaechen in Schutzgebieten nach dem Naturschutzgesetz.&#13; Ein Link zur aktuellen Schutzgebietsverordnung findet sich in der Attributtabelle. &#13; &#13; Aktualitaet:&#13; anlassbezogene Aktualisierung&#13; &#13; gesetzliche Grundlage: allgemeine geset…"
+    },
+    {
+      "kind": "layer",
+      "name": "vogis:schutzgebiete_natur_zonierung",
+      "title": "schutzgebiete natur zonierung",
+      "description": "Zonierung verordnungsrelevanter Flaechen in Schutzgebieten nach dem Naturschutzgesetz.&#13; Ein Link zur aktuellen Schutzgebietsverordnung findet sich in der Attributtabelle.&#13; &#13; Aktualitaet:&#13; anlassbezogene Aktualisierung&#13; &#13; gesetzliche Grundlage: allgemeine gesetzliche Grundlag…"
+    },
+    {
+      "kind": "layer",
+      "name": "vogis:schutzgebiete_natur_zonierung_pufferzone",
+      "title": "schutzgebiete natur zonierung pufferzone",
+      "description": "Zonierung verordnungsrelevanter Flaechen in Schutzgebieten nach dem Naturschutzgesetz.&#13; Ein Link zur aktuellen Schutzgebietsverordnung findet sich in der Attributtabelle.&#13; &#13; Aktualitaet:&#13; anlassbezogene Aktualisierung&#13; &#13; gesetzliche Grundlage: allgemeine gesetzliche Grundlag…"
+    },
+    {
+      "kind": "layer",
+      "name": "vogis:schutzgebiete_naturschutz",
+      "title": "schutzgebiete naturschutz",
+      "description": "Schutzgebiete nach dem Gesetz ueber Naturschutz und Landschaftsentwicklung (Paragraph 26) - Dieser Datensatz enthaelt folgende Schutzgebietskategorieren: Naturschutzgebiet, Geschuetzter Landschaftsteil, Landschaftsschutzgebiet, Pflanzenschutzgebiet, Ruhezone, Biosphaerenpark, Naturpark, Pufferzone …"
+    },
+    {
+      "kind": "layer",
+      "name": "vogis:schutzgebiete_streuewiesenbiotopverbund",
+      "title": "schutzgebiete streuewiesenbiotopverbund",
+      "description": "Schutzgebiete nach dem Gesetz ueber Naturschutz und Landschaftsentwicklung (Paragraph 26) - Dieser Datensatz enthaelt folgende Schutzgebietskategorieren: Naturschutzgebiet, Geschuetzter Landschaftsteil, Landschaftsschutzgebiet, Pflanzenschutzgebiet, Ruhezone, Biosphaerenpark, Naturpark, Pufferzone …"
+    },
+    {
+      "kind": "layer",
+      "name": "vogis:schutzundschongebiete",
+      "title": "schutzundschongebiete",
+      "description": "Grundwasserbrunnen in Vorarlberg. Schutz- und Schongebiete fuer Trinkwasservorkommen in Vorarlberg. Schutzgebiete (Schutzzonen) sind in Bescheiden der Wasserrechtsbehoerde bewilligte Schutzzonen (ausgewiesene Flaechen) fuer Trinkwasservorkommen (Brunnen und Quellen). Die rechtsverbindlichen Grenzen…"
+    },
+    {
+      "kind": "layer",
+      "name": "vogis:schutzzone_wdb",
+      "title": "schutzzone wdb",
+      "description": "Grundwasserbrunnen in Vorarlberg.&#13; Schutz- und Schongebiete fuer Trinkwasservorkommen in Vorarlberg.&#13; Schutzgebiete (Schutzzonen) sind in Bescheiden der Wasserrechtsbehoerde bewilligte Schutzzonen (ausgewiesene Flaechen) fuer Trinkwasservorkommen (Brunnen und Quellen).&#13; Die rechtsverbin…"
+    },
+    {
+      "kind": "layer",
+      "name": "vogis:seen",
+      "title": "seen",
+      "description": "Darstellung aller Seen Vorarlbergs inkl. Stauseen Hydrosphaere, Natuerliche Lebensraeume, Landschaft, Oekosysteme, Wasser Datenquelle: seen.shp"
+    },
+    {
+      "kind": "layer",
+      "name": "vogis:seveso_ii_betriebe",
+      "title": "seveso ii betriebe",
+      "description": "Uebersicht ueber bestehende Seveso-II Betriebe (nach Richtlinie 96/82/EG) in Vorarlberg. Wichtige Felder und Datentypen der Attributtabelle: BETRIEB (string) Name des Seveso-II Betriebs Datenquelle: seveso_ii_betriebe.shp"
+    },
+    {
+      "kind": "layer",
+      "name": "vogis:seveso_ii_schutzabstand",
+      "title": "seveso ii schutzabstand",
+      "description": "Schutzabstaende zu Seveso-II Betriebe (nach Richtlinie 96/82/EG) in Vorarlberg. Diese sind laut Planzeichen-VO als Ersichtlichmachungen (als Flaechen mit Nutzungsbeschraenkungen) im Flaechenwidmungsplan ersichtlich gemacht. Wichtige Felder und Datentypen der Attributtabelle: BETRIEB (string) Name d…"
+    },
+    {
+      "kind": "layer",
+      "name": "vogis:sgg",
+      "title": "sgg",
+      "description": "Staats- und Grenzpunkte - Information der DKM&#13; DKM-Stichtagsdaten Bundesamt fuer Eich- und Vermessungswesen (BEV)&#13; &#13; Wichtige Felder und Datentypen der Attributtabelle:&#13; &#13; &#13; Datenquelle: sgg.shp"
+    },
+    {
+      "kind": "layer",
+      "name": "vogis:siedlung_orthofoto_2001",
+      "title": "siedlung orthofoto 2001",
+      "description": "Siedlungsgebiet 2001 in Vorarlberg. Polygon auf Basis vom Luftbild.&#13; &#13; Wichtige Felder und Datentypen der Attributtabelle:&#13; Name, Typ, Feldlaenge, Beschreibung&#13; ORTHO_F_JAH, Integer, 4, Erfassungsjahr&#13; &#13; Datenquelle: siedlung_orthofoto_2001.shp"
+    },
+    {
+      "kind": "layer",
+      "name": "vogis:siedlung_widmung",
+      "title": "siedlung widmung",
+      "description": "Bauflaechen in Vorarlberg laut Flaechenwidmungsplan. Dazu zaehlen Bauflaechenwohngebiet, Bauflaechenmischgebiet, Bauflaechenkerngebiet, Bauflaechenbetriebsgebiet&#13; &#13; Wichtige Felder und Datentypen der Attributtabelle:&#13; GEMEINDE, STRING, 16, Gemeindenamen&#13; &#13; Aktualitaet:&#13; tage…"
+    },
+    {
+      "kind": "layer",
+      "name": "vogis:siedlung_widmung_50m",
+      "title": "siedlung widmung 50m",
+      "description": "Bauflaeche Wohngebiet, Bauflaeche Betriebsgebiet , Bauflaeche Mischgebiet, Bauflaeche Kerngebiet und Vorbehaltswidmungen wurden aus dem Flaechenwidmungsplan extrahiert &#13; und mit einem 50m Puffer versehen.&#13; &#13; Wichtige Felder und Datentypen der Attributtabelle:&#13; keine&#13; &#13; Daten…"
+    },
+    {
+      "kind": "layer",
+      "name": "vogis:siedlungsgebiet_1857",
+      "title": "siedlungsgebiet 1857",
+      "description": "Siedlungsgebiet 1857 im Rheintal. Polygon auf Basis vom Luftbild.&#13; &#13; Wichtige Felder und Datentypen der Attributtabelle:&#13; Name, Typ, Feldlaenge, Beschreibung&#13; JAHR, Integer, 4, Erfassungsjahr&#13; &#13; Datenquelle: siedlungsgebiet_1857.shp&#13; &#13; Aktualitaet: Historischer Stand"
+    },
+    {
+      "kind": "layer",
+      "name": "vogis:siedlungsgebiet_1910",
+      "title": "siedlungsgebiet 1910",
+      "description": "Siedlungsgebiet 1910 im Rheintal. Polygon auf Basis vom Luftbild.&#13; &#13; Wichtige Felder und Datentypen der Attributtabelle:&#13; Name, Typ, Feldlaenge, Beschreibung&#13; JAHR, Integer, 4, Erfassungsjahr&#13; &#13; Datenquelle: siedlungsgebiet_1910.shp&#13; &#13; Aktualitaet: Historischer Stand"
+    },
+    {
+      "kind": "layer",
+      "name": "vogis:siedlungsgebiet_1950",
+      "title": "siedlungsgebiet 1950",
+      "description": "Siedlungsgebiet 1950 im Rheintal. Polygon auf Basis vom Luftbild.&#13; &#13; Wichtige Felder und Datentypen der Attributtabelle:&#13; Name, Typ, Feldlaenge, Beschreibung&#13; JAHR, Integer, 4, Erfassungsjahr&#13; &#13; Datenquelle: siedlungsgebiet_1950.shp&#13; &#13; Aktualitaet: Historischer Stand"
+    },
+    {
+      "kind": "layer",
+      "name": "vogis:siedlungsgebiet_1990",
+      "title": "siedlungsgebiet 1990",
+      "description": "Siedlungsgebiet 1990 im Rheintal. Polygon auf Basis vom Luftbild.&#13; &#13; Wichtige Felder und Datentypen der Attributtabelle:&#13; Name, Typ, Feldlaenge, Beschreibung&#13; JAHR, Integer, 4, Erfassungsjahr&#13; &#13; Datenquelle: siedlungsgebiet_1990.shp&#13; &#13; Aktualitaet: Historischer Stand"
+    },
+    {
+      "kind": "layer",
+      "name": "vogis:siedlungsgebiet_2001",
+      "title": "siedlungsgebiet 2001",
+      "description": "Siedlungsgebiet 2001 im Rheintal. Polygon auf Basis vom Luftbild.&#13; &#13; Wichtige Felder und Datentypen der Attributtabelle:&#13; Name, Typ, Feldlaenge, Beschreibung&#13; JAHR, Integer, 4, Erfassungsjahr&#13; &#13; Datenquelle: siedlungsgebiet_2001.shp&#13; &#13; Aktualitaet: Historischer Stand"
+    },
+    {
+      "kind": "layer",
+      "name": "vogis:solardaecher",
+      "title": "solardaecher",
+      "description": "Die Nutzung der Sonnenenergie durch Photovoltaik (PV)- und Solarthermieanlagen in Vorarlberg ist seit dem Jahr 2020 deutlich angestiegen. Zur Validierung von Foerdermassnahmen und Erkennung weiterer Potentialgebiete wurde eine flaechendeckende Erhebung aller PV- und Solarmodulflaechen beauftragt. D…"
+    },
+    {
+      "kind": "layer",
+      "name": "vogis:solarpotential_2017",
+      "title": "solarpotential 2017",
+      "description": "Der Datensatz enthaelt auf Einzeldachflaechen (Paragraph gt;4m2) aggregierte Kennwerte zum Solarpotential&#13; Insbesondere &#13; Sonnenscheindauer an Tag 111 (21.April)&#13; Jahresertrag auf der Teilflaeche&#13; Jahresertrag pro m2 (auf der Teilflaeche)&#13; Gemeindeweise aggregierte Solarertraege…"
+    },
+    {
+      "kind": "layer",
+      "name": "vogis:solarpotential_2023",
+      "title": "solarpotential 2023",
+      "description": "Der Datensatz enthaelt auf Einzeldachflaechen (Paragraph gt;4m2) aggregierte Kennwerte zum Solarpotential&#13; Insbesondere &#13; Sonnenscheindauer an Tag 111 (21.April). Dieser Wert wurde aus der Berechnung 2017 uebernommen&#13; Jahresertrag auf der Teilflaeche&#13; Jahresertrag pro m2 (auf der Te…"
+    },
+    {
+      "kind": "layer",
+      "name": "vogis:sonstige_grenzen",
+      "title": "sonstige grenzen",
+      "description": "Sonstige Grenzen - Information der DKM&#13; &#13; Wichtige Felder und Datentypen der Attributtabelle:&#13; &#13; &#13; Datenquelle: sonstige_grenzen.shp"
+    },
+    {
+      "kind": "layer",
+      "name": "vogis:sonstige_symbole",
+      "title": "sonstige symbole",
+      "description": "Sonstige Symbole - Information der DKM&#13; DKM-Stichtagsdaten Bundesamt fuer Eich- und Vermessungswesen (BEV)&#13; &#13; Wichtige Felder und Datentypen der Attributtabelle:&#13; &#13; &#13; Datenquelle: sonstige_symbole.shp"
+    },
+    {
+      "kind": "layer",
+      "name": "vogis:sonstige_texte",
+      "title": "sonstige texte",
+      "description": "Sonstige Texte - Information der DKM&#13; DKM-Stichtagsdaten Bundesamt fuer Eich- und Vermessungswesen (BEV)&#13; &#13; Wichtige Felder und Datentypen der Attributtabelle:&#13; &#13; &#13; Datenquelle: sonstige_texte.shp"
+    },
+    {
+      "kind": "layer",
+      "name": "vogis:ssb",
+      "title": "ssb",
+      "description": "Sonstige Symbole und Beschriftungen - Information der DKM&#13; &#13; Wichtige Felder und Datentypen der Attributtabelle:&#13; &#13; &#13; Datenquelle: ssb.shp"
+    },
+    {
+      "kind": "layer",
+      "name": "vogis:staedte_dreilaendereck",
+      "title": "staedte dreilaendereck",
+      "description": "Darstellung der Kreisstaedte, Kantonsstaedte und Bezirkshauptstaedte Vorarlbergs und der angrenzenden Laender Schweiz, Deutschland und Lichtenstein. Shape dient hauptsaechlich zu Darstellung in Karten und als Uebersichtskarte im Atlas.&#13; &#13; Wichtige Felder und Datentypen der Attributtabelle:&…"
+    },
+    {
+      "kind": "layer",
+      "name": "vogis:stauseen",
+      "title": "stauseen",
+      "description": "Darstellung aller Staussen in Vorarlberg Datenquelle: stauseen.shp Die Attributtabelle weist folgende Felder (mit Definition) auf: Name, Typ, Typname, Laenge AREA, double, Real, 19 PERIMETER, double, real, 19 FGW_ID, QString, String, 25 WIS_ID, QString, String, 9 BEZIRK, QString, String, 9 GEMEINDE…"
+    },
+    {
+      "kind": "layer",
+      "name": "vogis:strassenquerschnitt",
+      "title": "strassenquerschnitt",
+      "description": "Die Informationen wie Breite, seitlicher Versatz und Nutzugsstreifentyp werden aus der GIP bezogen und dargestellt. Mit Hilfe dieser Daten kann also der Strassenquerschnitt abgebildet werden. Um eine moeglichst lueckenlose Darstellung zu erreichen werden auch die Turnuses unter bestimmten Umstaende…"
+    },
+    {
+      "kind": "layer",
+      "name": "vogis:streuwiesenevaluierung_2000",
+      "title": "streuwiesenevaluierung 2000",
+      "description": "1999 wurden die Streuwiesen in Rheintal und Walgau quantitativ und qualitativ bewertet. Grundlagen hierfuer waren das \"Erhaltungskonzept Flach- und Zwischenmoore im Talraum des Rheintals und Walgaus\" (Broggi Paragraph amp; Grabherr 1989) sowie die Verordnung der Landesregierung ueber den Streuewies…"
+    },
+    {
+      "kind": "layer",
+      "name": "vogis:streuwiesenevaluierung_2014",
+      "title": "streuwiesenevaluierung 2014",
+      "description": "In der Vegetationsperiode 2014 wurden saemtliche Streuwiesen in den Talebenen von Rheintal und Walgau kartiert, um den aktuellen Streuwiesenbestand und die Flaechenentwicklung seit 1989 darzustellen. Vergleichsdaten beziehen sich auf das Erhaltungskonzept der Flach- und Zwischenmoore im Talraum des…"
+    },
+    {
+      "kind": "layer",
+      "name": "vogis:strmeister",
+      "title": "strmeister",
+      "description": "Einteilung der Strassenmeistereibezirke in Vorarlberg Wichtige Felder und Datentypen der Attributtabelle: strmeister, int, Integer, 9 strmeist_1, int, Integer, 9 telefon1, string, String, 20 Datenquelle: strmeister.shp"
+    },
+    {
+      "kind": "layer",
+      "name": "vogis:sw195x_seamlines",
+      "title": "sw195x seamlines",
+      "description": "Polygondatensatz mit den Schnittlinien der im Orthofotomosaik sw195x_25cm.ecw verwendeten Luftbilder der Befliegungen 1945-1972. Wichtige Felder und Datentypen der Attributtabelle: DATUM, Real, Real, 11 OPERAT, Str, String, 40 STREIFEN, Str, String, 20 BILD, Str, String, 20 Datenquelle: sw195x_seam…"
+    },
+    {
+      "kind": "layer",
+      "name": "vogis:sw196x_luftbildmittelpunkte",
+      "title": "sw196x luftbildmittelpunkte",
+      "description": "Punktdatensatz mit den Ausloesepunkten der Luftbilder der Befliegung Vorarlberg 196x Wichtige Felder und Datentypen der Attributtabelle: Flugdatum, Int, Integer, 10 Bildnummer, Str, String, 20 UTC_ZEIT, Str, String, 8 Datenquelle: sw196x_luftbildmittelpunkte.shp"
+    },
+    {
+      "kind": "layer",
+      "name": "vogis:sw196x_seamlines",
+      "title": "sw196x seamlines",
+      "description": "Polygondatensatz mit den Schnittlinien der im Orthofotomosaik sw196x_25cm.ecw verwendeten Luftbilder der Befliegungen von Vorarlberg in den 1960er-Jahren. Wichtige Felder und Datentypen der Attributtabelle: Flugdatum, Int, Integer, 10 Bildnummer, Str, String, 20 UTC_ZEIT, Str, String, 8 Datenquelle…"
+    },
+    {
+      "kind": "layer",
+      "name": "vogis:sw197x_seamlines",
+      "title": "sw197x seamlines",
+      "description": "Polygondatensatz mit den Schnittlinien der im Orthofotomosaik sw197x_25cm.ecw verwendeten Luftbilder der Befliegungen 1950-1973. Wichtige Felder und Datentypen der Attributtabelle: DATUM, Real, Real, 11 OPERAT, Str, String, 60 STREIFEN, Str, String, 16 BILD, Str, String, 254 Datenquelle: sw197x_sea…"
+    },
+    {
+      "kind": "layer",
+      "name": "vogis:sw199x_seamlines",
+      "title": "sw199x seamlines",
+      "description": "Polygondatensatz mit Blattschnitt-Kacheln der im Orthofotomosaik sw199x_50cm.ecw verwendeten Orthofotos der Befliegungen 1987-1995.&#13; &#13; Wichtige Felder und Datentypen der Attributtabelle:&#13; DATUM, Real, Real, 16&#13; BILD_NR, Str, String, 16&#13; &#13; Datenquelle: sw199x_seamlines.shp"
+    },
+    {
+      "kind": "layer",
+      "name": "vogis:swissboundaries3d_1_3_tlm_bezirksgebiet",
+      "title": "swissboundaries3d 1 3 tlm bezirksgebiet",
+      "description": "Bezirke der Schweiz OGD-Datensatz Administrative Einheiten der Schweiz des Bundesamtes fuer Landestopografie swisstopo https://shop.swisstopo.admin.ch/de/products/landscape/boundaries3D Wichtige Felder und Datentypen der Attributtabelle: Datenquelle: swissboundaries3d_1_3_tlm_bezirksgebiet.shp"
+    },
+    {
+      "kind": "layer",
+      "name": "vogis:swissboundaries3d_1_3_tlm_hoheitsgebiet",
+      "title": "swissboundaries3d 1 3 tlm hoheitsgebiet",
+      "description": "Gemeinden der Schweiz und des Fuerstentum Liechtenstein OGD-Datensatz Administrative Einheiten der Schweiz des Bundesamtes fuer Landestopografie swisstopo https://shop.swisstopo.admin.ch/de/products/landscape/boundaries3D Wichtige Felder und Datentypen der Attributtabelle: Datenquelle: swissboundar…"
+    },
+    {
+      "kind": "layer",
+      "name": "vogis:swissboundaries3d_1_3_tlm_hoheitsgrenze",
+      "title": "swissboundaries3d 1 3 tlm hoheitsgrenze",
+      "description": "Gemeindegrenzen der Schweiz und des Fuerstentum Liechtenstein OGD-Datensatz Administrative Einheiten der Schweiz des Bundesamtes fuer Landestopografie swisstopo https://shop.swisstopo.admin.ch/de/products/landscape/boundaries3D Wichtige Felder und Datentypen der Attributtabelle: Datenquelle: swissb…"
+    },
+    {
+      "kind": "layer",
+      "name": "vogis:swissboundaries3d_1_3_tlm_kantonsgebiet",
+      "title": "swissboundaries3d 1 3 tlm kantonsgebiet",
+      "description": "Kantone der Schweiz OGD-Datensatz Administrative Einheiten der Schweiz des Bundesamtes fuer Landestopografie swisstopo https://shop.swisstopo.admin.ch/de/products/landscape/boundaries3D Wichtige Felder und Datentypen der Attributtabelle: Datenquelle: swissboundaries3d_1_3_tlm_kantonsgebiet.shp"
+    },
+    {
+      "kind": "layer",
+      "name": "vogis:swissboundaries3d_1_3_tlm_landesgebiet",
+      "title": "swissboundaries3d 1 3 tlm landesgebiet",
+      "description": "Landesgebiet der Schweiz und des Fuerstentum Liechtenstein OGD-Datensatz Administrative Einheiten der Schweiz des Bundesamtes fuer Landestopografie swisstopo https://shop.swisstopo.admin.ch/de/products/landscape/boundaries3D Wichtige Felder und Datentypen der Attributtabelle: Datenquelle: swissboun…"
+    },
+    {
+      "kind": "layer",
+      "name": "vogis:talschaften",
+      "title": "talschaften",
+      "description": "Grafische Darstellung der Gesamtheit eines Tales, d.h. das Haupttal mit seinen Nebentaelern. Wichtige Felder und Datentypen der Attributtabelle: FID (Integer) fortlaufende Nummer AREA (Real) PERIMETER (Real) TALSCHAFT (String) = Name der Talschaft Datenquelle: talschaften.shp"
+    },
+    {
+      "kind": "layer",
+      "name": "vogis:topo_text_wege",
+      "title": "topo text wege",
+      "description": "Dieser Layer besteht aus Beschriftungen fuer die erfassten Wegbezeichnungen.&#13; &#13; Wichtige Felder und Datentypen der Attributtabelle:&#13; TEXT (string) Name der Beschriftung&#13; &#13; Datenquelle: topo_text_wege.shp"
+    },
+    {
+      "kind": "layer",
+      "name": "vogis:topo_textlinien",
+      "title": "topo textlinien",
+      "description": "Dieser Layer besteht aus Linien fuer die Verortung der Beschriftung.&#13; &#13; Wichtige Felder und Datentypen der Attributtabelle:&#13; TEXT (string) Name der Beschriftung&#13; Texthoehe (string) Info ueber die Groesse der Beschriftung (Gross, Mittel, Klein)&#13; Kategorie (string) Info ueber die …"
+    },
+    {
+      "kind": "layer",
+      "name": "vogis:tunnel",
+      "title": "tunnel",
+      "description": "Unterfuehrungen des hoeherrangigen Strassennetzes ohne Autobahnen und Schnellstrassen&#13; &#13; Wichtige Felder und Datentypen der Attributtabelle:&#13; StrKey (String), &#13; StrBez (String), &#13; Richtung (String), &#13; bei_km (Integer), &#13; von_km (Integer), &#13; bis_km (Integer), &#13; La…"
+    },
+    {
+      "kind": "layer",
+      "name": "vogis:ufergehoelz",
+      "title": "ufergehoelz",
+      "description": "Grundlagenstudie \"Waelder an Fliessgewaessern im Talraum Vorarlbergs\" (Auwaldstudie). Ist fuer INSPIRE gemeldet. Die Attributtabelle weist folgende Felder (mit Definition) auf: typ (string) talschaft (string) Datenquelle: ufergehoelz.shp"
+    },
+    {
+      "kind": "layer",
+      "name": "vogis:umleitungsstrecken",
+      "title": "umleitungsstrecken",
+      "description": "Dies sind die Umleitungsstrecken, welche bei Sperren von Autobahnabfahrten bzw. Grenzuebergaengen von der ASFINAG verwendet werden. Gepflegt und gewartet werden diese Daten in der GIP und verlaufen Grossteils auf dem hoeherrangigen Strassennetz.&#13; Die Daten stammen aus einer Erhebung eines Innsb…"
+    },
+    {
+      "kind": "layer",
+      "name": "vogis:unterfuehrung",
+      "title": "unterfuehrung",
+      "description": "Unterfuehrungen des hoeherrangigen Strassennetzes ohne Autobahnen und Schnellstrassen Wichtige Felder und Datentypen der Attributtabelle: StrKey (String), StrBez (String), Richtung (String), bei_km (Integer), von_km (Integer), bis_km (Integer), Laenge (Integer), BW_Bez (String), BW_Nr (String), Bau…"
+    },
+    {
+      "kind": "layer",
+      "name": "vogis:vbg_umg",
+      "title": "vbg umg",
+      "description": "Der Datensatz enthaelt Teilflaechen der angrenzenden Staaten (Schweiz, Deutschland, Liechtenstein, Italien), Tirol und den Bodensee. Vorarlberg ist mit einem Pufferabstand von 300 Metern ausgeschnitten. &#13; Das Shape wird als Maskierungslayer im Vorarlberg Atlas verwendet. Die Landesgrenze von Vo…"
+    },
+    {
+      "kind": "layer",
+      "name": "vogis:velotal_rheintal_binnenkanal_tour",
+      "title": "velotal rheintal binnenkanal tour",
+      "description": "Im Zuge des grenzueberschreitenden Projektes \\Velotal Rheintal\\ wurden sechs Radtourenempfehlungen &#13; ausgearbeitet. Diese wurden in einer Radkarte veroeffentlicht und sind auch online abrufbar &#13; http://velotal-rheintal.com&#13; Wichtige Felder und Datentypen der Attributtabelle:&#13; Route,…"
+    },
+    {
+      "kind": "layer",
+      "name": "vogis:velotal_rheintal_fuenf_seen_tour",
+      "title": "velotal rheintal fuenf seen tour",
+      "description": "Im Zuge des grenzueberschreitenden Projektes \\Velotal Rheintal\\ wurden sechs Radtourenempfehlungen &#13; ausgearbeitet. Diese wurden in einer Radkarte veroeffentlicht und sind auch online abrufbar &#13; http://velotal-rheintal.com&#13; Wichtige Felder und Datentypen der Attributtabelle:&#13; Route,…"
+    },
+    {
+      "kind": "layer",
+      "name": "vogis:velotal_rheintal_gruene_insel_tour",
+      "title": "velotal rheintal gruene insel tour",
+      "description": "Im Zuge des grenzueberschreitenden Projektes \\Velotal Rheintal\\ wurden sechs Radtourenempfehlungen &#13; ausgearbeitet. Diese wurden in einer Radkarte veroeffentlicht und sind auch online abrufbar &#13; http://velotal-rheintal.com&#13; Wichtige Felder und Datentypen der Attributtabelle:&#13; Route,…"
+    },
+    {
+      "kind": "layer",
+      "name": "vogis:velotal_rheintal_rhein_rueckenwind_tour",
+      "title": "velotal rheintal rhein rueckenwind tour",
+      "description": "Im Zuge des grenzueberschreitenden Projektes \\Velotal Rheintal\\ wurden sechs Radtourenempfehlungen &#13; ausgearbeitet. Diese wurden in einer Radkarte veroeffentlicht und sind auch online abrufbar &#13; http://velotal-rheintal.com&#13; Wichtige Felder und Datentypen der Attributtabelle:&#13; Route,…"
+    },
+    {
+      "kind": "layer",
+      "name": "vogis:velotal_rheintal_routen",
+      "title": "velotal rheintal routen",
+      "description": "Im Zuge des grenzueberschreitenden Projektes \\Velotal Rheintal\\ wurden sechs Radtourenempfehlungen &#13; ausgearbeitet. Diese wurden in einer Radkarte veroeffentlicht und sind auch online abrufbar &#13; http://velotal-rheintal.com&#13; Wichtige Felder und Datentypen der Attributtabelle:&#13; Route,…"
+    },
+    {
+      "kind": "layer",
+      "name": "vogis:velotal_rheintal_schloesser_ried_reben_tour",
+      "title": "velotal rheintal schloesser ried reben tour",
+      "description": "Im Zuge des grenzueberschreitenden Projektes \\Velotal Rheintal\\ wurden sechs Radtourenempfehlungen &#13; ausgearbeitet. Diese wurden in einer Radkarte veroeffentlicht und sind auch online abrufbar &#13; http://velotal-rheintal.com&#13; Wichtige Felder und Datentypen der Attributtabelle:&#13; Route,…"
+    },
+    {
+      "kind": "layer",
+      "name": "vogis:velotal_rheintal_walzenhausen_rheindelta_tour",
+      "title": "velotal rheintal walzenhausen rheindelta tour",
+      "description": "Im Zuge des grenzueberschreitenden Projektes \\Velotal Rheintal\\ wurden sechs Radtourenempfehlungen &#13; ausgearbeitet. Diese wurden in einer Radkarte veroeffentlicht und sind auch online abrufbar &#13; http://velotal-rheintal.com&#13; Wichtige Felder und Datentypen der Attributtabelle:&#13; Route,…"
+    },
+    {
+      "kind": "layer",
+      "name": "vogis:verkehrsinfo",
+      "title": "verkehrsinfo",
+      "description": "Dieser Datensatz beinhaltet verschiedene StVO-Massnahmen welche in der GIP bislang eingetragen sind. Diese haben vor allem fuer das Routing Auswirkungen. Konkret werden Informationen zu folgenden StVO-Massnahmen gesammelt: Geschwindigkeitsbeschraenkungen, Fahrverbote (aller Art), Gesperrter Durchzu…"
+    },
+    {
+      "kind": "layer",
+      "name": "vogis:verkehrszaehlstellen",
+      "title": "verkehrszaehlstellen",
+      "description": "Saemtliche Verkehrsstellen auf Landesstrassen und Landesradrouten ZST_Nummer, string, String, 9 Str_Key, string, String, 8 Str_Bez, string, String, 43 bei km, string, String, 7 Standort, string, String, 71 Zst_Bez, string, String, 49 Datenquelle: zaehlstellen.shp"
+    },
+    {
+      "kind": "layer",
+      "name": "vogis:vermessungsbezirk",
+      "title": "vermessungsbezirk",
+      "description": "Grafische Darstellung der Vermessungsbezirke Vorarlbergs, abgeleitet aus den Katastralgemeindegrenzen (kgflaeche.shp). Wichtige Felder und Datentypen der Attributtabelle: KBEZ_NAME(TEXT) = Name des Vermessungsbezirks KBEZ_NR(INT) = Nummer des Vermessungsbezirks Datenquelle: vermessungsbezirk.shp"
+    },
+    {
+      "kind": "layer",
+      "name": "vogis:vg_ex",
+      "title": "vg ex",
+      "description": "Verwaltungsgemeinschaften des Bundeslandes Bayern OGD-Datensatz Verwaltungsgebiete des Landesamtes fuer Digitalisierung, Breitband und Vermessung https://opendata.bayern.de/detailansicht/datensatz/verwaltungsgebiete?0 Wichtige Felder und Datentypen der Attributtabelle: SCH(TEXT) = Nummer der Verwal…"
+    },
+    {
+      "kind": "layer",
+      "name": "vogis:vgg",
+      "title": "vgg",
+      "description": "Verwaltungs- und Grundstuecksgrenzenn der DKM&#13; &#13; Wichtige Felder und Datentypen der Attributtabelle:&#13; &#13; &#13; Datenquelle: vgg.shp"
+    },
+    {
+      "kind": "layer",
+      "name": "vogis:vlbg_1500m",
+      "title": "vlbg 1500m",
+      "description": "Polygonshapefile Maske Landesflaeche Vorarlberg +1500m. Wird verwendet zum maskieren von Rasterthemen Wichtige Felder und Datentypen der Attributtabelle: Keine Attribute Datenquelle: vlbg_1500m.shp"
+    },
+    {
+      "kind": "layer",
+      "name": "vogis:vlbg_300m",
+      "title": "vlbg 300m",
+      "description": "Polygonshapefile Maske Landesflaeche Vorarlberg +300m. Wird verwendet zum maskieren von Rasterthemen&#13; &#13; Wichtige Felder und Datentypen der Attributtabelle:&#13; Keine Attribute&#13; &#13; Datenquelle: vlbg_300m.shp"
+    },
+    {
+      "kind": "layer",
+      "name": "vogis:vowis_adressen",
+      "title": "vowis adressen",
+      "description": "Adressen Vorarlbergs. Dieser Datenbestand umfasst die Gebaeudeadressen Vorarlbergs. Quelle der Daten ist das Adressregister des Bundesamtes fuer Eich- und Vermessungswesen (BEV). Das Adressregister entsteht aus dem Gebaeude- und Wohnungsregister, welches von den Gemeinden ueber das AGWRII befuellt …"
+    },
+    {
+      "kind": "layer",
+      "name": "vogis:waelderbahn_stationen",
+      "title": "waelderbahn stationen",
+      "description": "Bestehende und ehemalige Stationen der Waelderbahn.&#13; &#13; Wichtige Felder und Datentypen der Attributtabelle:&#13; Name, Typ, Feldlaenge, Beschreibung&#13; BAHNHOF, STRING, 20, Stationsname&#13; &#13; &#13; Datenquelle: waelderbahn_stationen.shp&#13; &#13; Aktualitaet: 2009"
+    },
+    {
+      "kind": "layer",
+      "name": "vogis:waelderbahn_trasse",
+      "title": "waelderbahn trasse",
+      "description": "Bestehende und ehemalige Trasse der Waelderbahn.&#13; &#13; Wichtige Felder und Datentypen der Attributtabelle:&#13; Name, Typ, Feldlaenge, Beschreibung&#13; &#13; Datenquelle: waelderbahn_trasse.shp&#13; &#13; Aktualitaet: 2009"
+    },
+    {
+      "kind": "layer",
+      "name": "vogis:waldkarte",
+      "title": "waldkarte",
+      "description": "Kartierung der potentiell natuerlichen Waldgesellschaften auf Grundlage der pflanzensoziologischen Methodik. Ist fuer INSPIRE gemeldet. Die Attributtabelle weist folgende Felder (mit Definition) auf: waldcode (double) name (sting) beschreibu (string) deutsch (string), Datenquelle: waldkarte.shp"
+    },
+    {
+      "kind": "layer",
+      "name": "vogis:waldkarte_wdb",
+      "title": "waldkarte wdb",
+      "description": "Kartierung der potentiell natuerlichen Waldgesellschaften auf Grundlage der pflanzensoziologischen Methodik.&#13; Ist fuer INSPIRE gemeldet.&#13; &#13; Die Attributtabelle weist folgende Felder (mit Definition) auf:&#13; waldcode (double)&#13; name (sting)&#13; beschreibu (string)&#13; deutsch (str…"
+    },
+    {
+      "kind": "layer",
+      "name": "vogis:waldregion",
+      "title": "waldregion",
+      "description": "Einteilung des Landes - Bezirke - in Waldregionen. Ist fuer INSPIRE gemeldet. Die Attributtabelle weist folgende Felder (mit Definition) auf: waldregion (string) Datenquelle: waldregion.shp"
+    },
+    {
+      "kind": "layer",
+      "name": "vogis:wander_gehzeit",
+      "title": "wander gehzeit",
+      "description": "Polygon-Layer. Die Gehzeit jedes einzelnen Wegsegments wird von den Wanderwegwarten der jeweiligen Gemeinde nach Begehung gemessen bzw. abgeschaetzt. Wichtige Felder und Datentypen der Attributtabelle: Text (string) geschaetzte Gehzeit in min Datenquelle: wander_gehzeit.shp"
+    },
+    {
+      "kind": "layer",
+      "name": "vogis:wander_gehzeit_cal",
+      "title": "wander gehzeit cal",
+      "description": "Polygon-Layer. Die Gehzeit jedes einzelnen Wegsegments wird dabei berechnet. Hier fliessen Faktoren wie Laenge, Steigung (Hoehenmodell - 5m Raster), Kurven, Gehtempo und ein Hoehenzuschlag mit ein. Dabei ergeben sich fuer jedes Segment zwei Werte (da zwei Richtungen). Wichtige Felder und Datentypen…"
+    },
+    {
+      "kind": "layer",
+      "name": "vogis:wander_routen",
+      "title": "wander routen",
+      "description": "Line-Layer. Die Wanderrouten liegen topologisch ueber dem normalen Wanderwegenetz und umfasst Weitwanderwege (wie via alpina oder Jakobswegs-Passagen), ausgewaehlte Routen aus Wanderfuehrern, thematische Routenvorschlaege (z.B. Wasser) sowie oertliche und Gemeinde-Wanderrouten. Die Informationen si…"
+    },
+    {
+      "kind": "layer",
+      "name": "vogis:wander_tafel_nr",
+      "title": "wander tafel nr",
+      "description": "Gibt die ueber 6000 Standorte der Wanderwegweiser wieder. Polygondaten, welche als eigene Polygone aus Labels erstellt wurden um im Vorarlberg Atlas dargestellt zu werden. Die Tafelnummer setzt sich aus einer Zahl fuer die Gemeinde (nach dem Alphabet gereiht), einem Punkt und einer fortlaufenden Nu…"
+    },
+    {
+      "kind": "layer",
+      "name": "vogis:wander_tafeln",
+      "title": "wander tafeln",
+      "description": "Gibt die ueber 6000 Standorte der Wanderwegweiser wieder. Punkt-Layer. Die Tafelnummer setzt sich aus einer Zahl fuer die Gemeinde (nach dem Alphabet gereiht), einem Punkt und einer fortlaufenden Nummer zusammen (z.B. 61.080). Weitere Informationen ueber Tafelhoehe und Verzeichnis des zugehoerigen …"
+    },
+    {
+      "kind": "layer",
+      "name": "vogis:wander_wege",
+      "title": "wander wege",
+      "description": "Digitales Wanderwegenetz des Landes Vorarlberg. Besteht aus Linien und umfasst eine Kategorisierung in vier Kategorien (1-4), eine vom jeweiligen Wanderwegwart geschaetzte Gehzeit, eine berechnete Gehzeit (richtet sich nach Weglaenge und Steigung) und eine Zuteilung nach Gemeinden. Weiters sind Fak…"
+    },
+    {
+      "kind": "layer",
+      "name": "vogis:wep09_fun",
+      "title": "wep09 fun",
+      "description": "Der Waldentwicklungsplan ist ein Fachgutachten ueber die Funktionen des gesamten oesterreichischen Waldes auf forstgesetzlicher Basis. Dieses Fachgutachten ueber die Funktionen des Waldes stellt flaechendeckend forstlich-oekologische, oekonomische und soziale Grundlagen fuer forstpolitische und lan…"
+    },
+    {
+      "kind": "layer",
+      "name": "vogis:wep09_fun_wdb",
+      "title": "wep09 fun wdb",
+      "description": "Der Waldentwicklungsplan ist ein Fachgutachten ueber die Funktionen des gesamten oesterreichischen Waldes auf forstgesetzlicher Basis. Dieses Fachgutachten ueber die Funktionen des Waldes stellt flaechendeckend forstlich-oekologische, oekonomische und soziale Grundlagen fuer forstpolitische und lan…"
+    },
+    {
+      "kind": "layer",
+      "name": "vogis:wep09_kreis",
+      "title": "wep09 kreis",
+      "description": "Der Waldentwicklungsplan ist ein Fachgutachten ueber die Funktionen des gesamten oesterreichischen Waldes auf forstgesetzlicher Basis. Dieses Fachgutachten ueber die Funktionen des Waldes stellt flaechendeckend forstlich-oekologische, oekonomische und soziale Grundlagen fuer forstpolitische und lan…"
+    },
+    {
+      "kind": "layer",
+      "name": "vogis:wep09_wind",
+      "title": "wep09 wind",
+      "description": "Der Waldentwicklungsplan ist ein Fachgutachten ueber die Funktionen des gesamten oesterreichischen Waldes auf forstgesetzlicher Basis. Dieses Fachgutachten ueber die Funktionen des Waldes stellt flaechendeckend forstlich-oekologische, oekonomische und soziale Grundlagen fuer forstpolitische und lan…"
+    },
+    {
+      "kind": "layer",
+      "name": "vogis:wep09_zeiger",
+      "title": "wep09 zeiger",
+      "description": "Der Waldentwicklungsplan ist ein Fachgutachten ueber die Funktionen des gesamten oesterreichischen Waldes auf forstgesetzlicher Basis. Dieses Fachgutachten ueber die Funktionen des Waldes stellt flaechendeckend forstlich-oekologische, oekonomische und soziale Grundlagen fuer forstpolitische und lan…"
+    },
+    {
+      "kind": "layer",
+      "name": "vogis:wi2005_seamlines",
+      "title": "wi2005 seamlines",
+      "description": "Polygondatensatz mit den Schnittlinien der verwendeten Luftbilder der Befliegung Winterflug Voarlberg 2005.. Wichtige Felder und Datentypen der Attributtabelle: DATUM, Int, Integer, 8 OPERAT, Str, String, 16 BLOCK, Str, String, 16 STREIFEN, Str, String, 16 BILD, Str, String, 5 UTC, Str, String, 6 D…"
+    },
+    {
+      "kind": "layer",
+      "name": "vogis:wi2009_seamlines",
+      "title": "wi2009 seamlines",
+      "description": "Polygondatensatz mit den Schnittlinien der verwendeten Luftbilder der Befliegung Winterflug Voarlberg 2009. Wichtige Felder und Datentypen der Attributtabelle: DATUM, Real, Real, 16,0 OPERAT, Str, String, 40 BLOCK, Str, String, 16 STREIFEN, Str, String, 16 BILD, Str, String, 16 Datenquelle: wi2009_…"
+    },
+    {
+      "kind": "layer",
+      "name": "vogis:wi2010_seamlines",
+      "title": "wi2010 seamlines",
+      "description": "Polygondatensatz mit den Schnittlinien der verwendeten Luftbilder der Befliegung Winterflug Voarlberg 2010. Wichtige Felder und Datentypen der Attributtabelle: DATUM, Int, Integer, 9 OPERAT, Str, String, 50 BLOCK, Str, String, 10 STREIFEN, Str, String, 107 BILD, Str, String, 4 UTC, Str, String, 6 D…"
+    },
+    {
+      "kind": "layer",
+      "name": "vogis:wi2011_luftbildmittelpunkte",
+      "title": "wi2011 luftbildmittelpunkte",
+      "description": "Punktdatensatz mit den Ausloesepunkten der Luftbilder der Befliegung Winterflug Vorarlberg 2011. Wichtige Felder und Datentypen der Attributtabelle: DATUM, Int, Integer, 9 OPERAT, Str, String, 254 STREIFEN, Str, String, 10 BILDNUMMER, Int, Integer, 10 Datenquelle: wi2011_luftbildmittelpunkte.shp"
+    },
+    {
+      "kind": "layer",
+      "name": "vogis:wi2011_seamlines",
+      "title": "wi2011 seamlines",
+      "description": "Polygondatensatz mit den Schnittlinien der verwendeten Luftbilder der Befliegung Winterflug Voarlberg 2011. Wichtige Felder und Datentypen der Attributtabelle: DATUM, Int, Integer, 9 OPERAT, Str, String, 254 STREIFEN, Int, Integer, 10 BILDNUMMER, Int, Integer, 10 Datenquelle: wi2011_seamlines.shp"
+    },
+    {
+      "kind": "layer",
+      "name": "vogis:wi2015_luftbildmittelpunkte",
+      "title": "wi2015 luftbildmittelpunkte",
+      "description": "Punktdatensatz mit den Ausloesepunkten der Luftbilder der Befliegung Winterflug Vorarlberg 2015.&#13; Luftbild Metadaten&#13; &#13; Wichtige Felder und Datentypen der Attributtabelle:&#13; FLUGDATUM, Int, Integer, 10&#13; OPERAT, Str, String, 60&#13; STREIFEN, Str, String, 20&#13; BILD, Str, String…"
+    },
+    {
+      "kind": "layer",
+      "name": "vogis:wi2015_seamlines",
+      "title": "wi2015 seamlines",
+      "description": "Polygondatensatz mit den Schnittlinien der verwendeten Luftbilder der Befliegung Winterflug Voarlberg 2015. Wichtige Felder und Datentypen der Attributtabelle: Datum, Str, String, 8 Operat, Str, String, 50 Block, Str, String, 10 Streifen, Str, String, 4 Bild, Str, String, 4 UTC, Str, String, 6 Date…"
+    },
+    {
+      "kind": "layer",
+      "name": "vogis:wi2024_25_luftbildmittelpunkte",
+      "title": "wi2024 25 luftbildmittelpunkte",
+      "description": "Punktdatensatz mit den Ausloesepunkten der im Orthofotomosaik wi2024-25_20cm.ecw verwendeten Luftbilder der Befliegung Winterflug Vorarlberg 2024-25. Wichtige Felder und Datentypen der Attributtabelle: flugdatum, Str, String, 8 operat, Str, String, 50 streifen, Str, String, 4 bild, Str, String, 4 D…"
+    },
+    {
+      "kind": "layer",
+      "name": "vogis:wi2024_25_seamlines",
+      "title": "wi2024 25 seamlines",
+      "description": "Polygondatensatz mit den Schnittlinien der im Orthofotomosaik wi2024-25_20cm.ecw verwendeten Luftbilder der Befliegung Winterflug Vorarlberg 2024-25. Wichtige Felder und Datentypen der Attributtabelle: flugdatum, Str, String, 8 operat, Str, String, 50 streifen, Str, String, 4 bild, Str, String, 4 D…"
+    },
+    {
+      "kind": "layer",
+      "name": "vogis:wi20xx_seamlines",
+      "title": "wi20xx seamlines",
+      "description": "Polygondatensatz mit den Schnittlinien der im Orthofotomosaik wi20xx_20cm.ecw verwendeten Luftbilder der Befliegungen 2005-2011. Wichtige Felder und Datentypen der Attributtabelle: DATUM, Int, Integer, 9 OPERAT, Str, String, 80 BLOCK, Str, String, 7 STREIFEN, Str, String, 10 BILD, Str, String, 5 UT…"
+    },
+    {
+      "kind": "layer",
+      "name": "vogis:wildbehandlung",
+      "title": "wildbehandlung",
+      "description": "Einteilung des Landes fuer die Rotwildbewirtschaftung - Freizone, Randzone und Kernzone Wichtige Felder und Datentypen der Attributtabelle (jene, die inhaltliche Informationen enthalten): text (string) Datenquelle: wildbehandlung.shp"
+    },
+    {
+      "kind": "layer",
+      "name": "vogis:wildfreihaltung",
+      "title": "wildfreihaltung",
+      "description": "Wildfreihaltungen wegen ueberhoehter Wildschaeden an der Waldverjuengung Wichtige Felder und Datentypen der Attributtabelle (jene, die inhaltliche Informationen enthalten): wildart (string) befristet_ (string) bescheid_d (string) zahl (string) name (string) Datenquelle: wildfreihaltung.shp"
+    },
+    {
+      "kind": "layer",
+      "name": "vogis:wildraum",
+      "title": "wildraum",
+      "description": "Einteilung des Landes in Rotwildraeume fuer die Rotwildbewirtschaftung Wichtige Felder und Datentypen der Attributtabelle (jene, die inhaltliche Informationen enthalten): nummer (string) text (string) Datenquelle: wildraum.shp"
+    },
+    {
+      "kind": "layer",
+      "name": "vogis:wildregion",
+      "title": "wildregion",
+      "description": "Unterteilung der Rotwildraeume in Rotwildregionen Wichtige Felder und Datentypen der Attributtabelle (jene, die inhaltliche Informationen enthalten): nummer (string) name (string) Datenquelle: wildregion.shp"
+    },
+    {
+      "kind": "layer",
+      "name": "vogis:wildruhezone",
+      "title": "wildruhezone",
+      "description": "Darstellung der Wildruhezonen in Vorarlberg Wichtige Felder und Datentypen der Attributtabelle (jene, die inhaltliche Informationen enthalten): befristet_ (string) [befristet von] befristet1 (string) [befrsitet bis] bescheid_d (string) [Bescheiddatum) zahl (string) [Bescheidzahl] name (string) [Nam…"
+    },
+    {
+      "kind": "layer",
+      "name": "vogis:winterwander_gehzeit",
+      "title": "winterwander gehzeit",
+      "description": "Polygon-Layer. Die Gehzeit jedes einzelnen Wegsegments wird von den Wanderwegwarten der jeweiligen Gemeinde nach Begehung gemessen bzw. abgeschaetzt. Wichtige Felder und Datentypen der Attributtabelle: Text (string) geschaetzte Gehzeit in min Datenquelle: winterwander_gehzeit.shp"
+    },
+    {
+      "kind": "layer",
+      "name": "vogis:winterwander_routen",
+      "title": "winterwander routen",
+      "description": "Line-Layer. Die Wanderrouten liegen topologisch ueber dem normalen Wanderwegenetz und umfasst ausgewaehlte Routen aus Wanderfuehrern und oertliche Wanderrouten. Wichtige Felder und Datentypen der Attributtabelle: ROUTE_NR (integer) Fortlaufende Nummerierung der Routen ROUTE_TEXT (string) Routenname…"
+    },
+    {
+      "kind": "layer",
+      "name": "vogis:winterwander_strecken",
+      "title": "winterwander strecken",
+      "description": "Digitales Winterwanderwegenetz des Landes Vorarlberg. Besteht aus Linien und umfasst eine Kategorisierung in fuenf Kategorien (1-7), eine vom jeweiligen Wanderwegwart geschaetzte Gehzeit, eine berechnete Gehzeit (richtet sich nach Weglaenge und Steigung) und eine Zuteilung nach Gemeinden. Weiters s…"
+    },
+    {
+      "kind": "layer",
+      "name": "vogis:winterwander_tafel_nr",
+      "title": "winterwander tafel nr",
+      "description": "Gibt die Standorte der Winterwanderwegweiser wieder. Polygondaten, welche als eigene Polygone aus Labels erstellt wurden um im Vorarlberg Atlas dargestellt zu werden. Die Tafelnummer setzt sich aus einer Zahl fuer die Gemeinde (nach dem Alphabet gereiht), einem Punkt, einer fortlaufenden Nummer und…"
+    },
+    {
+      "kind": "layer",
+      "name": "vogis:winterwander_tafeln",
+      "title": "winterwander tafeln",
+      "description": "Punktdaten, welche den Standort fuer die Wegweiser fuer alle Winterwanderwege in Vorarlberg darstellt. Die Tafelnummer setzt sich aus einer Zahl fuer die Gemeinde (nach dem Alphabet gereiht), einem Punkt, einer fortlaufenden Nummer und dem Kuerzel W (fuer Winter)zusammen (z.B. 77.44W). Wichtige Fel…"
+    },
+    {
+      "kind": "layer",
+      "name": "vogis:zaehlsprengel",
+      "title": "zaehlsprengel",
+      "description": "Grafische Darstellung der Zaehlsprengel. Diese werden von der Statistik Austria verwaltet und dienen dazu vergleichbare Erhebungs- und Auswertungseinheiten zu schaffen. Ein Zaehlsprengel ist das kleinste Gebiet fuer das statistische Daten gesondert erhoben werden. Zaehlsprengel sind Teilflaechen ei…"
+    },
+    {
+      "kind": "layer",
+      "name": "vogis:oepnv_haltestellen",
+      "title": "ÖPNV-Haltestellen",
+      "description": "Die ueber die Datenbereitstellungsplattform bereitgestellten Haltestelleninformationen stammen aus den Fahrplandaten, die von den Verbuenden und Partnern geliefert und von der Mobilitaetsverbuende Oesterreich OG gesammelt werden. Die zeitliche Ausdehnung der Fahrplandaten bezieht sich immer auf das…"
+    },
+    {
+      "kind": "layer",
+      "name": "vogis:oepnv_linien_single",
+      "title": "ÖPNV-Linien",
+      "description": "Kurzbeschreibung (Inhalt, Entstehung, ...): &#13; Die ueber die Datenbereitstellungsplattform bereitgestellten Liniennetzinformationen stammen aus den Fahrplandaten, die von den Verbuenden und Partnern geliefert und von der Mobilitaetsverbuende Oesterreich OG gesammelt werden. Die zeitliche Ausdehn…"
+    },
+    {
+      "kind": "layer",
+      "name": "vogis:oepnv_steige",
+      "title": "ÖPNV-Steige",
+      "description": "Die ueber die Datenbereitstellungsplattform bereitgestellten Haltestelleninformationen stammen aus den Fahrplandaten, die von den Verbuenden und Partnern geliefert und von der Mobilitaetsverbuende Oesterreich OG gesammelt werden. Die zeitliche Ausdehnung der Fahrplandaten bezieht sich immer auf das…"
+    }
+  ]
+}
