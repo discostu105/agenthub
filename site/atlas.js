@@ -9,6 +9,7 @@
   var ctx = canvas.getContext('2d');
   var $ = function (id) { return document.getElementById(id); };
   var q = $('aq'), status = $('astatus'), panel = $('apanel'), legend = $('alegend'), tip = $('atip');
+  var groupbar = $('agroup'), groupButtons = Array.prototype.slice.call(document.querySelectorAll('#agroup button'));
   var timebar = $('atime'), playButton = $('aplay'), yearInput = $('ayear'), yearLabel = $('ayearlabel');
   var tabs = Array.prototype.slice.call(document.querySelectorAll('.atabs button'));
   var presets = Array.prototype.slice.call(document.querySelectorAll('.apresets button'));
@@ -26,13 +27,14 @@
   var THEMES = [], themeById = {}, themeOrder = {};
   var nodes = [], byId = {}, sources = [], projects = [], pubs = [], laender = {}, places = {}, capitals = {};
   var groups = [], clusters = [], landLabels = [], strip = null;
-  var worlds = { flow: { w: 1, h: 1 }, map: { w: 1, h: 1 } };
-  var cams = { flow: { x: 0, y: 0, k: 1 }, map: { x: 0, y: 0, k: 1 } };
+  var worlds = { flow: { w: 1, h: 1 }, map: { w: 1, h: 1 }, galaxy: { x: 0, y: 0, w: 1, h: 1 } };
+  var cams = { flow: { x: 0, y: 0, k: 1 }, map: { x: 0, y: 0, k: 1 }, galaxy: { x: 0, y: 0, k: 1 } };
+  var gclusters = [], ganim = null, gmode = 'thema';
   var size = { w: 1, h: 1, dpr: 1 };
   var S = { view: 'flow', sel: null, row: null, pub: null, words: [], theme: '', ai: false, year: 9999, minYear: 2012, maxYear: 2026, portrait: false };
   var timer = null, counts = { resources: 0, links: 0 };
 
-  function camKey() { return S.view === 'map' ? 'map' : 'flow'; }
+  function camKey() { return S.view === 'map' ? 'map' : S.view === 'galaxy' ? 'galaxy' : 'flow'; }
   function cam() { return cams[camKey()]; }
   function world() { return worlds[camKey()]; }
   function inTime(n) { return n.source || S.view !== 'time' || (n.year || S.minYear) <= S.year; }
@@ -422,6 +424,165 @@
     return best;
   }
 
+
+  // ---------- Galaxie ----------
+  // Every entry is a circle. Its size says how much is built on it, its colour is its theme.
+  // Circles are packed into clusters, either by theme or around the source they build on.
+  var GOLDEN = 2.39996;
+  function pack(items, slack, fixFirst) {
+    var cum = 0;
+    items.forEach(function (it, i) {
+      var area = Math.PI * it.r * it.r * slack, R = i ? Math.sqrt((cum + area / 2) / Math.PI) : 0;
+      cum += area;
+      it.x = R * Math.cos(i * GOLDEN); it.y = R * Math.sin(i * GOLDEN);
+    });
+    return items;
+  }
+  function relax(items, gap, rounds, fixFirst, pull) {
+    for (var round = 0; round < rounds; round++) {
+      for (var i = 0; i < items.length; i++) {
+        var a = items[i];
+        for (var j = i + 1; j < items.length; j++) {
+          var b = items[j], dx = b.x - a.x, dy = b.y - a.y, min = a.r + b.r + gap;
+          if (Math.abs(dx) >= min || Math.abs(dy) >= min) continue;
+          var d = Math.sqrt(dx * dx + dy * dy) || 0.01;
+          if (d >= min) continue;
+          var push = (min - d) / d, share = fixFirst && i === 0 ? 0 : 0.5;
+          a.x -= dx * push * share; a.y -= dy * push * share;
+          b.x += dx * push * (1 - share); b.y += dy * push * (1 - share);
+        }
+      }
+      if (pull) items.forEach(function (it, i) { if (!(fixFirst && i === 0)) { it.x *= pull; it.y *= pull; } });
+    }
+  }
+
+  function layoutGalaxy(mode, animate) {
+    gmode = mode;
+    var byKey = {}, order = [];
+    var add = function (key, label, color, n, first) {
+      if (!byKey[key]) { byKey[key] = { key: key, label: label, color: color, list: [] }; order.push(byKey[key]); }
+      if (first) byKey[key].list.unshift(n); else byKey[key].list.push(n);
+    };
+    nodes.forEach(function (n) {
+      n.gr = n.source ? 7 + 3.4 * Math.sqrt(n.used.length) : 4 + n.score / 22;
+      if (mode === 'thema') return add(n.theme, themeById[n.theme].label, themeById[n.theme].color, n);
+      if (n.source && n.used.length) return add(n.id, n.name, themeById[n.theme].color, n, true);
+      var first = n.source ? null : n.builds.filter(function (id) { return byId[id].source; })[0];
+      if (first) add(first, byId[first].name, themeById[byId[first].theme].color, n);
+      else if (n.source) add('_quellen', 'Quellen, auf denen noch nichts aufbaut', MUTED, n);
+      else add('_frei', 'Ohne Verknüpfung zu einer Quelle', MUTED, n);
+    });
+    order.forEach(function (c) {
+      // The source a cluster is named after stays in the middle; everything else is sorted by size.
+      var head = mode === 'quelle' && byId[c.key] ? c.list.shift() : null;
+      c.list.sort(function (a, b) { return b.gr - a.gr || b.score - a.score; });
+      if (head) c.list.unshift(head);
+      var items = c.list.map(function (n) { return { n: n, r: n.gr, x: 0, y: 0 }; });
+      pack(items, 1.45);
+      relax(items, 1.6, 36, !!head, 0.992);
+      c.r = items.reduce(function (m, it) { return Math.max(m, Math.sqrt(it.x * it.x + it.y * it.y) + it.r); }, 0) + 14;
+      c.items = items;
+    });
+    order.sort(function (a, b) { return b.r - a.r; });
+    pack(order, 1.5);
+    // Stretch the arrangement towards the shape of the screen, then push overlapping clusters apart.
+    var rect = canvas.getBoundingClientRect(), stretch = Math.sqrt(Math.max(0.5, Math.min(2.2, (rect.width || 1) / Math.max(1, rect.height))));
+    order.forEach(function (c) { c.x *= stretch; c.y /= stretch; });
+    relax(order, 26, 80, false, 0);
+    var l = 1e9, tp = 1e9, r = -1e9, b = -1e9;
+    order.forEach(function (c) {
+      c.items.forEach(function (it) { it.n.tx = c.x + it.x; it.n.ty = c.y + it.y; });
+      l = Math.min(l, c.x - c.r); r = Math.max(r, c.x + c.r); tp = Math.min(tp, c.y - c.r - 30); b = Math.max(b, c.y + c.r);
+      delete c.items;
+    });
+    gclusters = order;
+    worlds.galaxy = { x: l, y: tp, w: r - l, h: b - tp };
+    var still = !animate || /[?&]motion=0/.test(location.search) || (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+    nodes.forEach(function (n) { n.fx = n.px === undefined ? 0 : n.px; n.fy = n.py === undefined ? 0 : n.py; if (still) { n.px = n.tx; n.py = n.ty; } });
+    if (ganim) cancelAnimationFrame(ganim.id);
+    ganim = null;
+    if (still) return;
+    ganim = { start: performance.now(), id: 0 };
+    var step = function (now) {
+      var t = Math.min(1, (now - ganim.start) / 900), e = 1 - Math.pow(1 - t, 3);
+      nodes.forEach(function (n) { n.px = n.fx + (n.tx - n.fx) * e; n.py = n.fy + (n.ty - n.fy) * e; });
+      ganim.t = e;
+      if (S.view === 'galaxy') draw();
+      if (t < 1) ganim.id = requestAnimationFrame(step); else ganim = null;
+    };
+    ganim.id = requestAnimationFrame(step);
+  }
+
+  function drawGalaxy(k, box) {
+    var hl = S.sel ? related(S.sel) : null, filt = filtering(), settle = ganim ? ganim.t || 0 : 1;
+    ctx.textBaseline = 'middle'; ctx.textAlign = 'center';
+    gclusters.forEach(function (c) {
+      ctx.globalAlpha = 0.05 * settle; ctx.fillStyle = c.color;
+      ctx.beginPath(); ctx.arc(c.x, c.y, c.r, 0, 6.2832); ctx.fill();
+    });
+    if (S.sel) {
+      ctx.lineWidth = Math.max(1, 1 / k); ctx.strokeStyle = themeById[S.sel.theme].color; ctx.globalAlpha = 0.55;
+      S.sel.builds.concat(S.sel.used).forEach(function (id) {
+        var o = byId[id];
+        ctx.beginPath(); ctx.moveTo(S.sel.px, S.sel.py); ctx.lineTo(o.px, o.py); ctx.stroke();
+      });
+    }
+    // Halo first, so that large sources glow behind their neighbours.
+    ctx.globalCompositeOperation = 'lighter';
+    nodes.forEach(function (n) {
+      if (!n.source || !n.used.length || (filt && !isOn(n, hl))) return;
+      if (n.px + n.gr * 2 < box.l || n.px - n.gr * 2 > box.r || n.py + n.gr * 2 < box.t || n.py - n.gr * 2 > box.b) return;
+      ctx.globalAlpha = 0.16; ctx.fillStyle = themeById[n.theme].color;
+      ctx.beginPath(); ctx.arc(n.px, n.py, n.gr * 1.55, 0, 6.2832); ctx.fill();
+    });
+    ctx.globalCompositeOperation = 'source-over';
+    nodes.forEach(function (n) {
+      if (n.px + n.gr < box.l || n.px - n.gr > box.r || n.py + n.gr < box.t || n.py - n.gr > box.b) return;
+      var on = !filt || isOn(n, hl), hit = S.words.length && n.hit;
+      ctx.globalAlpha = on ? (n.source ? 1 : 0.86) : 0.1;
+      ctx.fillStyle = themeById[n.theme].color;
+      ctx.beginPath(); ctx.arc(n.px, n.py, n.gr, 0, 6.2832); ctx.fill();
+      if (n.source) { ctx.globalAlpha = on ? 0.9 : 0.1; ctx.strokeStyle = '#ffffff'; ctx.lineWidth = Math.max(0.8, 1 / k); ctx.stroke(); }
+      if (S.sel === n || hit) {
+        ctx.globalAlpha = 1; ctx.strokeStyle = '#ffffff'; ctx.lineWidth = Math.max(2.2, 2.2 / k);
+        ctx.beginPath(); ctx.arc(n.px, n.py, n.gr + 2.5 / Math.min(k, 2), 0, 6.2832); ctx.stroke();
+      }
+      // Names appear inside a circle as soon as it is large enough on screen to hold them.
+      if (on && n.gr * k >= 19) {
+        var fs = Math.min(n.gr * 0.36, 12.5 / k);
+        ctx.globalAlpha = 1; ctx.font = '600 ' + fs + FONT; ctx.fillStyle = '#0b1020';
+        var words = n.name.split(/\s+/), lines = [''], width = n.gr * 1.7;
+        words.forEach(function (w) {
+          var trial = lines[lines.length - 1] ? lines[lines.length - 1] + ' ' + w : w;
+          if (ctx.measureText(trial).width <= width || !lines[lines.length - 1]) lines[lines.length - 1] = trial; else lines.push(w);
+        });
+        var max = Math.max(1, Math.floor((n.gr * 1.3) / (fs * 1.15)));
+        if (lines.length > max) { lines = lines.slice(0, max); lines[max - 1] = lines[max - 1] + '…'; }
+        lines.forEach(function (line, i) { ctx.fillText(fitText(line, width), n.px, n.py + (i - (lines.length - 1) / 2) * fs * 1.15); });
+      }
+    });
+    gclusters.forEach(function (c) {
+      var fs = Math.max(11 / k, Math.min(40, c.r * 0.13));
+      if (fs * k < 9.5 || k > 3.2) return;
+      ctx.globalAlpha = settle; ctx.font = '600 ' + fs + FONT;
+      // A label may be a little wider than its cluster. If barely anything of it fits, the cluster stays unlabelled until zoomed in.
+      var text = fitText(c.label, c.r * 2.7);
+      if (text !== c.label && text.length < 9) return;
+      ctx.fillStyle = c.color === MUTED ? GROUP : c.color;
+      ctx.fillText(text, c.x, c.y - c.r - fs * 0.75);
+    });
+    ctx.textAlign = 'left'; ctx.globalAlpha = 1;
+  }
+
+  function pickGalaxy(p, k) {
+    var best = null, bestD = 1e9;
+    nodes.forEach(function (n) {
+      var d = Math.hypot(n.px - p.x, n.py - p.y) - Math.max(n.gr, 9 / k);
+      if (d < 0 && d < bestD) { bestD = d; best = { node: n }; }
+    });
+    return best;
+  }
+
   // ---------- shared drawing, camera ----------
   function draw() {
     var c = cam(), k = c.k, dpr = size.dpr;
@@ -430,7 +591,7 @@
     ctx.fillStyle = BG; ctx.fillRect(0, 0, size.w, size.h);
     ctx.setTransform(dpr * k, 0, 0, dpr * k, dpr * c.x, dpr * c.y);
     var box = { l: -c.x / k, t: -c.y / k, r: (size.w - c.x) / k, b: (size.h - c.y) / k };
-    if (S.view === 'map') drawMap(k, box); else drawFlow(k, box);
+    if (S.view === 'map') drawMap(k, box); else if (S.view === 'galaxy') drawGalaxy(k, box); else drawFlow(k, box);
     ctx.globalAlpha = 1;
   }
 
@@ -446,8 +607,8 @@
   function fit() {
     var w = world(), c = cam();
     // The portrait Geflecht is a tall page: fit its width and start at the top, the rest is one swipe away.
-    if (S.portrait && S.view !== 'map') { c.k = (size.w - 24) / w.w; c.x = 12; c.y = 48; draw(); return; }
-    fitTo(0, 0, w.w, w.h);
+    if (S.portrait && S.view !== 'map' && S.view !== 'galaxy') { c.k = (size.w - 24) / w.w; c.x = 12; c.y = 48; draw(); return; }
+    fitTo(w.x || 0, w.y || 0, w.w, w.h);
   }
   function zoomAt(sx, sy, factor) {
     var c = cam(), k = Math.min(S.view === 'map' ? 30 : 12, Math.max(0.04, c.k * factor));
@@ -459,7 +620,7 @@
     size.dpr = Math.min(window.devicePixelRatio || 1, 2); size.w = rect.width; size.h = rect.height;
     canvas.width = Math.round(rect.width * size.dpr); canvas.height = Math.round(rect.height * size.dpr);
     var portrait = rect.width < 700 || rect.width < rect.height * 0.95;
-    if (portrait !== S.portrait && nodes.length) { S.portrait = portrait; layoutFlow(); layoutMap(); fit(); return; }
+    if (portrait !== S.portrait && nodes.length) { S.portrait = portrait; layoutFlow(); layoutMap(); layoutGalaxy(gmode, false); fit(); return; }
     draw();
   }
 
@@ -493,7 +654,7 @@
       ext.href = 'https://www.data.gv.at/datasets?locale=de&query=' + encodeURIComponent(p.name); ext.rel = 'noopener';
       panel.appendChild(ext);
     } else {
-      var n = S.sel; sx = (S.view === 'map' ? n.mx : n.x) * c.k + c.x;
+      var n = S.sel; sx = (S.view === 'map' ? n.mx : S.view === 'galaxy' ? n.px : n.x) * c.k + c.x;
       panel.appendChild(el('p', themeById[n.theme].label + ', ' + TYPE[n.type] + (n.year ? ', seit ' + n.year : '') + ', ' + n.provider, 'ameta'));
       panel.appendChild(el('h2', n.name));
       if (S.row) panel.appendChild(el('p', S.row.label + (S.row.weight ? ', ' + S.row.weight + ' Datensätze' : ''), 'arow'));
@@ -519,6 +680,7 @@
     if (extra) text = extra;
     else if (S.view === 'map') text = pubs.length + ' Gemeinden mit offenen Daten, ' + nodes.length + ' Einträge';
     else if (S.view === 'time') text = projects.filter(inTime).length + ' Projekte bis ' + S.year;
+    else if (S.view === 'galaxy') text = nodes.length + ' Einträge in ' + gclusters.length + ' Gruppen. Größe zeigt, wie viel darauf aufbaut';
     else text = sources.length + ' Quellen, ' + projects.length + ' Projekte, ' + counts.resources + ' Inhalte';
     status.textContent = text;
   }
@@ -560,13 +722,17 @@
     S.view = view;
     tabs.forEach(function (t) { t.setAttribute('aria-pressed', String(t.dataset.view === view)); });
     timebar.hidden = view !== 'time';
+    groupbar.hidden = view !== 'galaxy';
     q.placeholder = view === 'map' ? 'Gemeinde oder Eintrag suchen' : 'Suchen lässt Treffer aufleuchten';
     if (!keepSelection) { S.sel = null; S.row = null; }
     S.pub = null;
     if (view === 'time') { S.year = S.maxYear; yearInput.value = String(S.year); yearLabel.textContent = String(S.year); }
     showPanel();
     resize();
-    if (!cam().fitted) { cam().fitted = true; fit(); }
+    var first = !cam().fitted;
+    if (first) { cam().fitted = true; fit(); }
+    // The first visit to the galaxy lets everything fly out from the middle into its place.
+    if (view === 'galaxy' && first) { nodes.forEach(function (n) { n.px = 0; n.py = 0; }); layoutGalaxy(gmode, true); }
     // On a tall screen the projects sit below the sources. The time view starts there, because that is where things appear.
     if (view === 'time' && S.portrait && clusters.length) { cam().y = 48 - (clusters[0].y - 200) * cam().k; }
     if (S.words.length) search(); else { updateStatus(); draw(); }
@@ -574,6 +740,11 @@
 
   function focusOn(n) {
     // On a tall screen everything connected never fits legibly. Show the selected block at reading size instead.
+    if (S.view === 'galaxy') {
+      var gl = 1e9, gt = 1e9, gr = -1e9, gb = -1e9;
+      Object.keys(related(n)).forEach(function (id) { var o = byId[id]; gl = Math.min(gl, o.tx - o.gr); gt = Math.min(gt, o.ty - o.gr); gr = Math.max(gr, o.tx + o.gr); gb = Math.max(gb, o.ty + o.gr); });
+      return fitTo(gl, gt, gr - gl, gb - gt, 60);
+    }
     if (S.portrait && S.view !== 'map') {
       var c = cam();
       c.k = (size.w - 24) / world().w; c.x = 12; c.y = 60 - n.y * c.k;
@@ -607,7 +778,7 @@
   function pos(e) { var r = canvas.getBoundingClientRect(); return { x: e.clientX - r.left, y: e.clientY - r.top }; }
   function pick(sx, sy) {
     var c = cam(), p = { x: (sx - c.x) / c.k, y: (sy - c.y) / c.k };
-    return S.view === 'map' ? pickMap(p, c.k) : pickFlow(p, c.k);
+    return S.view === 'map' ? pickMap(p, c.k) : S.view === 'galaxy' ? pickGalaxy(p, c.k) : pickFlow(p, c.k);
   }
   canvas.addEventListener('pointerdown', function (e) { canvas.setPointerCapture(e.pointerId); pointers[e.pointerId] = pos(e); moved = 0; pinch = 0; tip.hidden = true; });
   canvas.addEventListener('pointermove', function (e) {
@@ -664,6 +835,12 @@
       if (b.getAttribute('aria-pressed') === 'true') { S.ai = false; b.setAttribute('aria-pressed', 'false'); updateStatus(); draw(); } else preset(b.dataset.preset);
     });
   });
+  function setGroup(mode, animate) {
+    groupButtons.forEach(function (b) { b.setAttribute('aria-pressed', String(b.dataset.group === mode)); });
+    layoutGalaxy(mode, animate);
+    if (S.view === 'galaxy') { fit(); updateStatus(); }
+  }
+  groupButtons.forEach(function (b) { b.addEventListener('click', function () { if (b.dataset.group !== gmode) setGroup(b.dataset.group, true); }); });
   yearInput.addEventListener('input', function () { stop(); setYear(Number(yearInput.value)); });
   playButton.addEventListener('click', function () {
     if (timer) return stop();
@@ -693,8 +870,11 @@
     layoutFlow(); layoutMap();
     var params = new URLSearchParams(location.search);
     var view = params.get('view');
+    gmode = params.get('group') === 'quelle' ? 'quelle' : 'thema';
+    groupButtons.forEach(function (b) { b.setAttribute('aria-pressed', String(b.dataset.group === gmode)); });
+    layoutGalaxy(gmode, false);
     // The map is the start view. A link to one entry opens the Geflecht, where its connections are easier to follow.
-    setView(view === 'flow' || view === 'time' || view === 'map' ? view : byId[params.get('e')] ? 'flow' : 'map');
+    setView(view === 'flow' || view === 'time' || view === 'map' || view === 'galaxy' ? view : byId[params.get('e')] ? 'flow' : 'map');
     if (params.get('year')) setYear(Number(params.get('year')));
     if (params.get('q')) { q.value = params.get('q'); search(); }
     var pre = byId[params.get('e')];

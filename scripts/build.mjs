@@ -457,7 +457,7 @@ export function atlasData(items) {
 function atlasPage(items, resourceCount) {
   return page({
     title: `Karte | ${config.title}`,
-    description: 'Drei Ansichten auf den Katalog: wer worauf aufbaut, wo in Österreich offene Daten entstehen, und wie alles seit 2012 gewachsen ist.',
+    description: 'Vier Ansichten auf den Katalog: wo in Österreich offene Daten entstehen, was es zu welchem Thema gibt, wer worauf aufbaut und wie alles seit 2012 gewachsen ist.',
     root: '../',
     bodyClass: 'atlas-page',
     active: 'karte',
@@ -466,6 +466,7 @@ function atlasPage(items, resourceCount) {
 <div class="abar">
   <div class="atabs" role="group" aria-label="Ansicht wählen">
     <button type="button" data-view="map" aria-pressed="true">Landkarte</button>
+    <button type="button" data-view="galaxy" aria-pressed="false">Galaxie</button>
     <button type="button" data-view="flow" aria-pressed="false">Geflecht</button>
     <button type="button" data-view="time" aria-pressed="false">Zeitreise</button>
   </div>
@@ -483,12 +484,16 @@ function atlasPage(items, resourceCount) {
 </div>
 <div class="astage">
   <canvas id="atlas" tabindex="0"
-    aria-label="Karte mit ${items.length} Einträgen und ${resourceCount} Inhalten in drei Ansichten: Landkarte zeigt jede Gemeinde mit offenen Daten. Geflecht zeigt Quellen und die Projekte, die darauf aufbauen. Zeitreise zeigt das Wachstum über die Jahre. Dieselben Daten stehen als Liste im Katalog."></canvas>
+    aria-label="Karte mit ${items.length} Einträgen und ${resourceCount} Inhalten in vier Ansichten: Landkarte zeigt jede Gemeinde mit offenen Daten. Galaxie zeigt jeden Eintrag als Kreis, gruppiert nach Thema oder Quelle. Geflecht zeigt Quellen und die Projekte, die darauf aufbauen. Zeitreise zeigt das Wachstum über die Jahre. Dieselben Daten stehen als Liste im Katalog."></canvas>
   <p id="astatus" class="astatus" aria-live="polite">Karte wird geladen</p>
   <div class="azoom" role="group" aria-label="Ausschnitt">
     <button type="button" id="azin" aria-label="Vergrößern">+</button>
     <button type="button" id="azout" aria-label="Verkleinern">−</button>
     <button type="button" id="afit" aria-label="Alles zeigen" title="Alles zeigen">⤢</button>
+  </div>
+  <div id="agroup" class="agroup" role="group" aria-label="Gruppieren" hidden>
+    <button type="button" data-group="thema" aria-pressed="true">Nach Thema</button>
+    <button type="button" data-group="quelle" aria-pressed="false">Nach Quelle</button>
   </div>
   <div id="atime" class="atime" hidden>
     <button type="button" id="aplay">Abspielen</button>

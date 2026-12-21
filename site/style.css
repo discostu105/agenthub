@@ -284,6 +284,10 @@ code { font-family: ui-monospace, "Cascadia Mono", Menlo, monospace; font-size: 
 .apresets { display: flex; gap: 0.35rem; }
 .apresets button { border-style: dashed; }
 .apresets button[aria-pressed="true"] { border-style: solid; border-color: #ffffff; background: #1b2340; }
+.agroup { position: absolute; left: 50%; bottom: 0.75rem; transform: translateX(-50%); display: flex; background: #131a2e; }
+.agroup button { padding: 0.45rem 0.9rem; border: 1px solid #47526d; background: transparent; color: #e9edf5; font: inherit; font-size: 0.9375rem; font-weight: 600; cursor: pointer; white-space: nowrap; }
+.agroup button + button { border-left: 0; }
+.agroup button[aria-pressed="true"] { background: #e9edf5; border-color: #e9edf5; color: #0b1020; }
 .atime { position: absolute; left: 50%; bottom: 0.75rem; transform: translateX(-50%); display: flex; align-items: center; gap: 0.75rem; width: min(34rem, calc(100% - 1rem)); padding: 0.5rem 0.75rem; background: #131a2e; border: 1px solid #47526d; }
 .atime label { flex: 1; display: flex; }
 .atime input { width: 100%; accent-color: #e9edf5; }
@@ -310,7 +314,7 @@ code { font-family: ui-monospace, "Cascadia Mono", Menlo, monospace; font-size: 
 @media (max-width: 60rem) {
   .abar { padding: 0.5rem 0.75rem; gap: 0.45rem 0.6rem; }
   .atabs { flex: 1 1 100%; }
-  .atabs button { flex: 1; }
+  .atabs button { flex: 1; padding-inline: 0.3rem; }
   .asearch { flex: 1 1 100%; max-width: none; }
   .ascroll { display: flex; flex-basis: 100%; gap: 0.35rem 0.75rem; min-width: 0; overflow-x: auto; scrollbar-width: none; }
   .alegend { flex-wrap: nowrap; flex-basis: auto; }
