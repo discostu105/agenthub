@@ -95,23 +95,44 @@ const GEMEINDEN = readJson(join(ROOT, 'geo', 'gemeinden.json'), { gemeinden: {} 
 const LAENDER = ['Burgenland', 'Kärnten', 'Niederösterreich', 'Oberösterreich', 'Salzburg', 'Steiermark', 'Tirol', 'Vorarlberg', 'Wien'];
 const BUND = /^(Bundes|BM[A-ZÖ]|BKA\b|BEV\b|Parlament|Statistik Austria|Umweltbundesamt|FMA\b|AMS\b|Rechnungshof|ASFINAG|ÖBB|RTR|AGES\b|AMA\b|GeoSphere|ZAMG|E-Control|Austro Control|Österreichische Nationalbibliothek|Volksanwaltschaft|Verfassungsgerichtshof|Verwaltungsgerichtshof)/;
 
-// data.gv.at lists the same publisher under several spellings, often with a postal address attached.
+const GEMEINDE_BY_LOWER = new Map(Object.keys(GEMEINDEN).map((key) => [key.toLowerCase(), key]));
+
+// Finds the official municipality behind a loosely written place name: "St.Pölten", "Graz - Stadtbaudirektion",
+// "80239 Warth (Vbg.)", "Saalfelden" (officially "Saalfelden am Steinernen Meer"). Returns the official name or null.
+export function resolvePlace(text, loose = true) {
+  const base = String(text).replace(/^\d+\s+/, '').replace(/\s*\([^)]*\)\s*$/, '').replace(/St\.(?=\S)/g, 'St. ').replace(/-NÖ$/, '').trim();
+  const exact = GEMEINDE_BY_LOWER.get(base.toLowerCase());
+  if (exact || !loose) return exact ?? null;
+  const beforeDash = GEMEINDE_BY_LOWER.get(base.split(' - ')[0].trim().toLowerCase());
+  if (beforeDash) return beforeDash;
+  const words = base.split(/\s+/);
+  for (let n = words.length - 1; n >= 1; n--) {
+    const shorter = GEMEINDE_BY_LOWER.get(words.slice(0, n).join(' ').toLowerCase());
+    if (shorter) return shorter;
+  }
+  const longer = [...GEMEINDE_BY_LOWER.keys()].filter((key) => key.startsWith(`${base.toLowerCase()} `));
+  return longer.length === 1 ? GEMEINDE_BY_LOWER.get(longer[0]) : null;
+}
+
+// data.gv.at lists the same publisher under several spellings, often with a postal address or a department attached.
 // This reduces a raw name to one form and says on which level of government it sits and, for municipalities, where.
 export function normalizePublisher(raw) {
   let name = clean(String(raw ?? '').split(',')[0], 120).replace(/\s*\(IFG\)\s*$/, '').trim();
-  const magistrat = /^Magistrat der (?:Landeshaupt)?[Ss]tadt (.+)$/.exec(name);
+  const magistrat = /^Magistrat(?:sdirektion)? (?:der )?(?:Landeshaupt)?[Ss]tadt (.+)$/.exec(name);
   if (magistrat) name = `Stadt ${magistrat[1]}`;
   if (!name) return null;
   const land = /^Land (.+)$/.exec(name);
   if (land && LAENDER.includes(land[1])) return { name, level: 'land', land: land[1] };
-  const local = /^(?:Stadtgemeinde|Marktgemeinde|Statutarstadt|Landeshauptstadt|Gemeinde|Stadt|Bezirkshauptmannschaft) (.+)$/.exec(name);
+  const municipality = (key, title = key) => ({ name: title, level: 'gemeinde', place: title, land: GEMEINDEN[key][0], lon: GEMEINDEN[key][1], lat: GEMEINDEN[key][2] });
+  const local = /^(Stadtgemeinde|Marktgemeinde|Statutarstadt|Landeshauptstadt|Gemeinde|Stadt|Bezirkshauptmannschaft) (.+)$/.exec(name);
   if (local) {
-    const place = local[1].trim();
-    const found = GEMEINDEN[place];
-    const title = name.startsWith('Bezirkshauptmannschaft') ? `BH ${place}` : place;
-    return found ? { name, level: 'gemeinde', place: title, land: found[0], lon: found[1], lat: found[2] } : { name, level: 'gemeinde', place: title };
+    const key = resolvePlace(local[2]);
+    if (local[1] === 'Bezirkshauptmannschaft') return key ? municipality(key, `BH ${key}`) : { name, level: 'gemeinde', place: name };
+    return key ? municipality(key) : { name, level: 'gemeinde', place: local[2].trim() };
   }
   if (BUND.test(name)) return { name, level: 'bund' };
+  const bare = resolvePlace(name, false);
+  if (bare) return municipality(bare);
   return { name, level: 'weitere' };
 }
 

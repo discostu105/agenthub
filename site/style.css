@@ -90,7 +90,8 @@ h1 {
 .land.has { fill: var(--line); cursor: pointer; }
 .land.has:hover { fill: var(--muted); }
 .land.on, .land.on:hover { fill: var(--ink); }
-.pub { fill: var(--ink); opacity: 0.55; pointer-events: none; }
+.pub { fill: var(--ink); opacity: 0.28; pointer-events: none; }
+.pub.active { opacity: 0.8; }
 .place { fill: var(--red); stroke: var(--sheet); stroke-width: 1.5; pointer-events: none; }
 .regions { display: flex; flex-wrap: wrap; gap: 0.5rem; align-content: center; }
 .credit { flex-basis: 100%; margin: 0.75rem 0 0; color: var(--muted); font-size: 0.8125rem; }

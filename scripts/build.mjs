@@ -58,8 +58,9 @@ function mapSection(items) {
   // Small dots: every municipality that publishes open data on data.gv.at, sized by how much. Large dots: places with entries of their own.
   const publishing = readJson(join(CATALOG, 'publishers.json'), []).filter((p) => p.level === 'gemeinde' && p.lon).map((p) => {
     const [x, y] = project([p.lon, p.lat]);
-    const r = Math.min(4, 1.2 + Math.log10(p.count + 1)).toFixed(1);
-    return `<circle class="pub" cx="${x}" cy="${y}" r="${r}"><title>${esc(p.place)}: ${p.count} ${p.count === 1 ? 'Datensatz' : 'Datensätze'}</title></circle>`;
+    // Nearly every municipality has a few dozen budget datasets; larger dots mark those that publish clearly more.
+    const r = p.count >= 100 ? 4 : p.count >= 45 ? 2.4 : 1;
+    return `<circle class="pub${p.count >= 45 ? ' active' : ''}" cx="${x}" cy="${y}" r="${r}"><title>${esc(p.place)}: ${p.count} ${p.count === 1 ? 'Datensatz' : 'Datensätze'}</title></circle>`;
   }).join('');
   const dots = publishing + [...new Set(items.map((e) => e.place).filter(Boolean))].map((place) => {
     const [x, y] = project([PLACES[place].lon, PLACES[place].lat]);
@@ -73,7 +74,7 @@ function mapSection(items) {
     ${button('', 'Alle Regionen', null, true)}
     ${button('AT', 'Österreichweit', counts.AT ?? 0)}
     ${Object.keys(GEO).map((name) => button(name, name, counts[name] ?? 0)).join('\n    ')}
-    <p class="credit">Kleine Punkte zeigen Gemeinden, die offene Daten veröffentlichen, rote Punkte Orte mit eigenen Einträgen. Grenzen: Statistik Austria, vereinfacht von Flooh Perlot, CC BY 4.0.</p>
+    <p class="credit">Graue Punkte zeigen Gemeinden mit offenen Daten auf data.gv.at, größere jene mit besonders vielen Datensätzen. Rote Punkte sind Orte mit eigenen Einträgen. Grenzen: Statistik Austria, vereinfacht von Flooh Perlot, CC BY 4.0.</p>
   </div>
 </section>`;
 }

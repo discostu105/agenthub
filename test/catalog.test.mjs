@@ -210,19 +210,24 @@ test('import: a registered application becomes an entry, with its sources linked
 test('publishers: spellings are merged and placed on a level of government', () => {
   assert.deepEqual(normalizePublisher('Land Steiermark, Hofgasse 15, 8011 Graz'), { name: 'Land Steiermark', level: 'land', land: 'Steiermark' });
   assert.equal(normalizePublisher('Land Vorarlberg (IFG), ').name, 'Land Vorarlberg');
-  assert.equal(normalizePublisher('Magistrat der Landeshauptstadt Linz, Hauptstraße 1-5, 4041 Linz').name, 'Stadt Linz');
+  assert.equal(normalizePublisher('Magistrat der Landeshauptstadt Linz, Hauptstraße 1-5, 4041 Linz').name, 'Linz');
   const galli = normalizePublisher('Stadtgemeinde Gallneukirchen');
-  assert.equal(galli.level, 'gemeinde');
-  assert.equal(galli.land, 'Oberösterreich');
-  assert.equal(galli.place, 'Gallneukirchen');
+  assert.deepEqual([galli.name, galli.level, galli.land, galli.place], ['Gallneukirchen', 'gemeinde', 'Oberösterreich', 'Gallneukirchen']);
+  assert.equal(normalizePublisher('Stadt Graz - Stadtbaudirektion').name, 'Graz');
+  assert.equal(normalizePublisher('Stadt Graz Bürger:innenamt').name, 'Graz');
+  assert.equal(normalizePublisher('Stadt St.Pölten').name, 'St. Pölten');
+  assert.equal(normalizePublisher('Stadtgemeinde Saalfelden').name, 'Saalfelden am Steinernen Meer');
+  assert.equal(normalizePublisher('Hohenems').level, 'gemeinde');
+  assert.equal(normalizePublisher('Bezirkshauptmannschaft Gänserndorf, Schönkirchner Straße 1').place, 'BH Gänserndorf');
   assert.equal(normalizePublisher('Bundesministerium für Finanzen').level, 'bund');
   assert.equal(normalizePublisher('Nationalparks Austria').level, 'weitere');
+  assert.equal(normalizePublisher('Wirtschaftskammer Österreich').level, 'weitere');
   assert.equal(normalizePublisher('Gemeinde Nirgendwo im Nichts').land, undefined);
   assert.equal(normalizePublisher(''), null);
 
-  const merged = mergePublishers([{ id: 'Land Steiermark, Hofgasse 15, 8011 Graz', count: 491 }, { id: 'Land Steiermark', count: 204 }, { id: 'Gemeinde Engerwitzdorf', count: 562 }, { id: 'Stadtgemeinde Gallneukirchen', count: 66 }, { id: 'x', count: 0 }]);
-  assert.deepEqual(merged.map((p) => [p.name, p.count]), [['Land Steiermark', 695], ['Gemeinde Engerwitzdorf', 562], ['Stadtgemeinde Gallneukirchen', 66]]);
+  const merged = mergePublishers([{ id: 'Land Steiermark, Hofgasse 15, 8011 Graz', count: 491 }, { id: 'Land Steiermark', count: 204 }, { id: 'Gemeinde Engerwitzdorf', count: 562 }, { id: 'Engerwitzdorf', count: 23 }, { id: 'Stadtgemeinde Gallneukirchen', count: 66 }, { id: 'x', count: 0 }]);
+  assert.deepEqual(merged.map((p) => [p.name, p.count]), [['Land Steiermark', 695], ['Engerwitzdorf', 585], ['Gallneukirchen', 66]]);
   const rows = publisherResources(merged, { level: 'gemeinde', land: 'Oberösterreich' });
-  assert.deepEqual(rows.map((r) => [r.title, r.count]), [['Engerwitzdorf', 562], ['Gallneukirchen', 66]]);
+  assert.deepEqual(rows.map((r) => [r.title, r.count]), [['Engerwitzdorf', 585], ['Gallneukirchen', 66]]);
   assert.equal(rows[1].description, '66 Datensätze auf data.gv.at');
 });
