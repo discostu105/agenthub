@@ -1,5 +1,10 @@
 [
   {
+    "url": "https://github.com/earthobservations/wetterdienst",
+    "source": "github",
+    "found": "2026-12-21"
+  },
+  {
     "url": "https://github.com/seevee/weather_alerts_card",
     "source": "github",
     "found": "2026-12-21"

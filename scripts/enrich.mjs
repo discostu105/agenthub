@@ -13,7 +13,8 @@ import { loadSample } from './samples.mjs';
 const QUEUE_FILE = join(CATALOG, 'candidates.json');
 const REJECTED_FILE = join(CATALOG, 'rejected.json');
 const MAX_PER_RUN = Number(process.env.ENRICH_MAX ?? 5);
-const SOURCE_LIMIT = 12000;
+// Long READMEs often name the Austrian part late, in a table of supported services.
+const SOURCE_LIMIT = 40000;
 // Covers the model's thinking as well as the answer. The answer alone needs about 600.
 const MAX_TOKENS = 8000;
 const MAX_QUEUE = 200;

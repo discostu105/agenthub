@@ -62,9 +62,5 @@
   "https://github.com/monheritier/vienna-city-in-motion": {
     "reason": "Modell: Research atlas and scenario study (PDF plus supporting QGIS files); it is not primarily a software project, API or data service",
     "date": "2026-12-21"
-  },
-  "https://github.com/earthobservations/wetterdienst": {
-    "reason": "Modell: No clear Austria relation: the source covers German (DWD) and other European weather services, and does not name Austria or an Austrian provider in the visible text.",
-    "date": "2026-12-21"
   }
 }
