@@ -5,9 +5,39 @@
     "archived": false,
     "license": "MIT"
   },
+  "antville": {
+    "stars": 90,
+    "pushed": "2026-12-20T10:02:50Z",
+    "archived": false,
+    "license": "NOASSERTION"
+  },
+  "askviennamap": {
+    "stars": 0,
+    "pushed": "2026-07-06T19:19:35Z",
+    "archived": false,
+    "license": "MIT"
+  },
   "at-ris-mcp": {
     "stars": 2,
     "pushed": "2026-07-25T07:08:24Z",
+    "archived": false,
+    "license": "Apache-2.0"
+  },
+  "austria-post-and-area-code": {
+    "stars": 8,
+    "pushed": "2026-04-09T13:31:19Z",
+    "archived": false,
+    "license": null
+  },
+  "austria-public-transport-fuer-home-assistant": {
+    "stars": 3,
+    "pushed": "2026-12-21T01:55:38Z",
+    "archived": false,
+    "license": "MIT"
+  },
+  "austrian-law-lean": {
+    "stars": 9,
+    "pushed": "2026-12-21T11:41:34Z",
     "archived": false,
     "license": "Apache-2.0"
   },
@@ -34,6 +64,24 @@
     "pushed": "2026-03-28T04:02:11Z",
     "archived": false,
     "license": null
+  },
+  "ebinterface-standards": {
+    "stars": 19,
+    "pushed": "2026-12-12T21:27:23Z",
+    "archived": false,
+    "license": null
+  },
+  "energy-monitor-explore": {
+    "stars": 7,
+    "pushed": "2026-12-20T00:52:08Z",
+    "archived": false,
+    "license": null
+  },
+  "erpnext-austria": {
+    "stars": 15,
+    "pushed": "2026-12-08T17:06:24Z",
+    "archived": false,
+    "license": "NOASSERTION"
   },
   "feiertage": {
     "stars": 55,
@@ -71,11 +119,41 @@
     "archived": false,
     "license": "GPL-3.0"
   },
+  "gladys-wiener-linien": {
+    "stars": 0,
+    "pushed": "2026-12-21T05:45:55Z",
+    "archived": false,
+    "license": "Apache-2.0"
+  },
+  "iobroker-weather-warnings": {
+    "stars": 8,
+    "pushed": "2026-12-16T03:20:02Z",
+    "archived": false,
+    "license": "MIT"
+  },
+  "kfz-kennzeichen": {
+    "stars": 14,
+    "pushed": "2026-12-14T21:28:22Z",
+    "archived": false,
+    "license": "ODbL-1.0"
+  },
   "legalize-at": {
     "stars": 12,
     "pushed": "2026-12-19T15:29:20Z",
     "archived": false,
     "license": "NOASSERTION"
+  },
+  "made-in-austria": {
+    "stars": 19,
+    "pushed": "2026-12-08T19:35:25Z",
+    "archived": false,
+    "license": "MIT"
+  },
+  "make-vienna-cool": {
+    "stars": 12,
+    "pushed": "2026-12-21T11:52:36Z",
+    "archived": false,
+    "license": "MIT"
   },
   "matsim-model-vienna": {
     "stars": 36,
@@ -131,9 +209,27 @@
     "archived": false,
     "license": "CC0-1.0"
   },
+  "pdf-over": {
+    "stars": 68,
+    "pushed": "2026-10-28T08:44:22Z",
+    "archived": false,
+    "license": "EUPL-1.2"
+  },
+  "postal-codes-json-xml-csv": {
+    "stars": 423,
+    "pushed": "2026-11-10T20:45:41Z",
+    "archived": false,
+    "license": "CC-BY-4.0"
+  },
   "python-zamg": {
     "stars": 12,
     "pushed": "2026-12-21T02:21:57Z",
+    "archived": false,
+    "license": "MIT"
+  },
+  "remote-sensing-crop-forecast": {
+    "stars": 11,
+    "pushed": "2026-12-01T05:35:05Z",
     "archived": false,
     "license": "MIT"
   },
@@ -179,9 +275,27 @@
     "archived": false,
     "license": "MIT"
   },
+  "subregion-derivation": {
+    "stars": 5,
+    "pushed": "2026-03-28T11:50:16Z",
+    "archived": false,
+    "license": "Apache-2.0"
+  },
+  "sv-und-steuer-rechner": {
+    "stars": 19,
+    "pushed": "2026-10-27T13:16:01Z",
+    "archived": false,
+    "license": "AGPL-3.0"
+  },
   "tankstellen-austria-fuer-home-assistant": {
     "stars": 18,
     "pushed": "2026-12-01T13:50:37Z",
+    "archived": false,
+    "license": "MIT"
+  },
+  "time-to-leave": {
+    "stars": 0,
+    "pushed": "2026-12-21T11:11:13Z",
     "archived": false,
     "license": "MIT"
   },
@@ -190,6 +304,12 @@
     "pushed": "2026-12-18T16:50:53Z",
     "archived": false,
     "license": "NOASSERTION"
+  },
+  "vienna-mobility-map": {
+    "stars": 0,
+    "pushed": "2026-09-27T18:17:02Z",
+    "archived": false,
+    "license": "MIT"
   },
   "wiener-linien-api": {
     "stars": 11,
@@ -212,6 +332,18 @@
   "wiener-linien-ha-dashboard": {
     "stars": 10,
     "pushed": "2026-10-14T09:02:06Z",
+    "archived": false,
+    "license": "MIT"
+  },
+  "wiener-luft-fuer-home-assistant": {
+    "stars": 0,
+    "pushed": "2026-11-14T07:09:53Z",
+    "archived": false,
+    "license": "MIT"
+  },
+  "wlcli": {
+    "stars": 0,
+    "pushed": "2026-11-21T21:11:39Z",
     "archived": false,
     "license": "MIT"
   },

@@ -138,5 +138,15 @@
     "url": "https://github.com/dandjo/openhab-widgets",
     "source": "github",
     "found": "2026-12-21"
+  },
+  {
+    "url": "https://github.com/coding-pagro/GeoSphere-Austria-Plus",
+    "source": "github",
+    "found": "2026-12-21"
+  },
+  {
+    "url": "https://github.com/Ziykuna/ha-geosphere-austria-forecast",
+    "source": "github",
+    "found": "2026-12-21"
   }
 ]
