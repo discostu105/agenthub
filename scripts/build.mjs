@@ -87,7 +87,8 @@ export function assemble(entries, statusMap, metricsMap) {
   return entries
     .map((e) => {
       const s = statusMap[e.id];
-      const status = s?.status ?? 'unverified';
+      // GitHub sometimes rate-limits the page check. If its API has just confirmed the repository, the entry exists.
+      const status = s?.status === 'blocked' && metricsMap[e.id] && !metricsMap[e.id].archived ? 'live' : s?.status ?? 'unverified';
       return {
         ...e,
         ...locate(e.region),
