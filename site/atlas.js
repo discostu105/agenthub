@@ -448,7 +448,7 @@
     var rect = canvas.getBoundingClientRect();
     size.dpr = Math.min(window.devicePixelRatio || 1, 2); size.w = rect.width; size.h = rect.height;
     canvas.width = Math.round(rect.width * size.dpr); canvas.height = Math.round(rect.height * size.dpr);
-    var portrait = rect.width < rect.height * 0.95;
+    var portrait = rect.width < 700 || rect.width < rect.height * 0.95;
     if (portrait !== S.portrait && nodes.length) { S.portrait = portrait; layoutFlow(); layoutMap(); fit(); return; }
     draw();
   }
@@ -525,10 +525,10 @@
     pubs.forEach(function (p) { p.hit = all(p.text); if (p.hit) pubHits.push(p); });
     if (!w.length) updateStatus();
     else if (S.view === 'map') {
-      updateStatus(pubHits.length ? pubHits.length + (pubHits.length === 1 ? ' Gemeinde' : ' Gemeinden') + ' und ' + entryTotal + ' Einträge gefunden' : entryTotal ? entryTotal + ' Einträge gefunden' : 'Keine Gemeinde und kein Eintrag mit diesem Namen.');
+      updateStatus(pubHits.length ? pubHits.length + (pubHits.length === 1 ? ' Gemeinde' : ' Gemeinden') + ' und ' + entryTotal + (entryTotal === 1 ? ' Eintrag' : ' Einträge') + ' gefunden' : entryTotal ? entryTotal + (entryTotal === 1 ? ' Eintrag' : ' Einträge') + ' gefunden' : 'Keine Gemeinde und kein Eintrag mit diesem Namen.');
       // A clear winner is brought into view: an exact name, or the only match.
       var exact = pubHits.filter(function (p) { return p.text === w.join(' '); })[0] || (pubHits.length === 1 ? pubHits[0] : null);
-      if (exact) { S.pub = exact; S.sel = null; showPanel(); fitTo(exact.x - 130, exact.y - 80, 260, 160, 0); return; }
+      if (exact) { S.pub = exact; S.sel = null; showPanel(); fitTo(exact.x - 130, exact.y - 80, 260, 160, 0); if (size.w < 700) { cam().y -= size.h * 0.22; draw(); } return; }
     } else updateStatus(entryTotal ? entryTotal + (entryTotal === 1 ? ' Eintrag' : ' Einträge') + ' und ' + rowTotal + ' Inhalte leuchten auf' : 'Nichts gefunden. Die Suche prüft Namen, Beschreibungen und alle Inhalte.');
     if (S.sel) showPanel();
     draw();
@@ -670,7 +670,7 @@
     });
     yearInput.min = String(S.minYear); yearInput.max = String(S.maxYear); yearInput.value = String(S.maxYear); yearLabel.textContent = String(S.maxYear);
     var rect = canvas.getBoundingClientRect();
-    S.portrait = rect.width < rect.height * 0.95;
+    S.portrait = rect.width < 700 || rect.width < rect.height * 0.95;
     layoutFlow(); layoutMap();
     var params = new URLSearchParams(location.search);
     var view = params.get('view');
