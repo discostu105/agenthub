@@ -1,0 +1,14 @@
+calls:
+  - name: Alle Warnungen für Österreich
+    url: https://feeds.meteoalarm.org/api/v1/warnings/feeds-austria
+    params: {}
+    returns:
+      warnings[].alert.info[].event: Art der Warnung
+      warnings[].alert.info[].severity: Schwere
+      warnings[].alert.info[].onset: Beginn
+      warnings[].alert.info[].expires: Ende
+      warnings[].alert.info[].area[].areaDesc: Bezirk
+    expect: [warnings]
+pitfalls:
+  - Der Feed enthält auch abgelaufene Warnungen. Immer expires mit der aktuellen Zeit vergleichen.
+  - Jede Warnung steht mehrfach darin, info enthält eine Fassung je Sprache.

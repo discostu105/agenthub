@@ -1,0 +1,20 @@
+calls:
+  - name: Verhandlungsgegenstände filtern
+    method: POST
+    url: https://www.parlament.gv.at/Filter/api/filter/data/101?js=eval
+    body: '{"GP_CODE":["{periode}"],"NRBR":["{gremium}"],"VHG":["{art}"]}'
+    params:
+      periode: { hint: Gesetzgebungsperiode in römischen Ziffern., example: XXVIII }
+      gremium: { hint: NR für Nationalrat oder BR für Bundesrat., values: [NR, BR], example: NR }
+      art: { hint: "Art des Gegenstands, zum Beispiel ANTR für Anträge oder J_JPR_M für Anfragen.", example: ANTR }
+    returns:
+      count: Zahl aller Treffer
+      pages: Zahl der Seiten
+      header[]: Spalten, label ist der Name
+      rows[]: Treffer als Listen, in der Reihenfolge von header
+    expect: [count, header.0.label, rows.0.0]
+pitfalls:
+  - Mit showAll=true kommen alle Treffer auf einmal, das sind rasch mehrere MB. Ohne diesen Zusatz kommt nur die erste Seite.
+  - Ohne Filter liefert die Liste fast 400.000 Zeilen. Immer mindestens die Gesetzgebungsperiode mitschicken.
+  - Mehrere Felder im Filter gelten gemeinsam, mehrere Werte in einem Feld wahlweise.
+  - Die Adressen in den Zeilen sind relativ zu https://www.parlament.gv.at

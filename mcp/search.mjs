@@ -27,7 +27,7 @@ const RESOURCE_WEIGHT = 1.6;
 export const brief = (e) => ({
   id: e.id, name: e.name, type: e.type, summary: e.summary, provider: e.provider.name, home: e.urls.home,
   docs: e.urls.docs ?? e.urls.spec, endpoint: e.api?.endpoint ?? e.urls.spec, auth: e.access.auth, license: e.access.license,
-  status: e.status.state, score: e.score,
+  status: e.status.state, score: e.score, tested_calls: e.calls?.filter((c) => c.works !== false).map((c) => c.name),
 });
 
 export function buildIndex(items, resources, places) {

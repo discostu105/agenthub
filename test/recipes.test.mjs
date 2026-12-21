@@ -1,0 +1,43 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { loadEntries } from '../scripts/lib.mjs';
+import { loadRecipes, recipeErrors, exampleCall, judge, publishedCalls } from '../scripts/recipes.mjs';
+
+const call = { name: 'x', url: 'https://a.at/{art}?q={wort}', params: { art: { hint: 'h', example: 'ä b' }, wort: { hint: 'h', example: "n='1'&x" } }, returns: { a: 'b' }, expect: ['a.0.b'] };
+
+test('all recipes are complete and belong to an entry', () => {
+  assert.deepEqual(recipeErrors(loadRecipes(), new Set(loadEntries().map((l) => l.entry.id))), []);
+});
+
+test('mistakes in a recipe are named', () => {
+  const errors = (c, id = 'x') => recipeErrors({ [id]: { calls: [{ ...call, ...c }] } }, new Set(['x'])).join('; ');
+  assert.equal(errors({}), '');
+  assert.match(errors({}, 'y'), /kein Eintrag/);
+  assert.match(errors({ params: {} }), /\{art\} braucht/);
+  assert.match(errors({ url: 'https://a.at/{art}' }), /wort kommt in der Adresse nicht vor/);
+  assert.match(errors({ url: 'http://a.at/{art}{wort}' }), /keine öffentliche/);
+  assert.match(errors({ expect: undefined }), /expect/);
+  assert.match(errors({ params: { ...call.params, art: { hint: 'h', example: 'a', values: ['b'] } } }), /nicht in values/);
+});
+
+test('example values are encoded, also inside a JSON body', () => {
+  assert.equal(exampleCall(call).url, "https://a.at/%C3%A4%20b?q=n%3D'1'%26x");
+  const post = exampleCall({ method: 'POST', url: 'https://a.at/', body: '{"q":["{wort}"]}', params: { wort: { example: 'a"b' } } });
+  assert.deepEqual(JSON.parse(post.body), { q: ['a"b'] });
+});
+
+test('an answer is judged by its content', () => {
+  const ok = { status: 200, type: 'application/json', body: '{"a":[{"b":null}]}' };
+  assert.equal(judge(call, ok), null);
+  assert.equal(judge(call, { ...ok, status: 503 }), 'HTTP 503');
+  assert.equal(judge(call, { ...ok, body: '{"a":[]}' }), 'Feld fehlt: a.0.b');
+  assert.equal(judge(call, { ...ok, body: '<html>' }), 'Antwort ist kein JSON');
+  assert.equal(judge({ expect: [] }, { ...ok, body: '{"error":{"code":400}}' }), 'Antwort meldet einen Fehler');
+  assert.equal(judge({ expect_text: '<obs' }, { ...ok, body: '<obs v="1"/>' }), null);
+  assert.equal(judge({ expect_type: 'image/' }, { ...ok, type: 'text/html' }), 'Inhaltstyp text/html');
+});
+
+test('a failed test is published as such', () => {
+  const [c] = publishedCalls({ calls: [call] }, { x: { ok: false, checked: '2026-12-21', problem: 'HTTP 500' } });
+  assert.deepEqual([c.works, c.problem, c.method], [false, 'HTTP 500', 'GET']);
+});

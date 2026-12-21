@@ -1,0 +1,21 @@
+calls:
+  - name: Liste der Dienste
+    url: https://gis.stmk.gv.at/arcgis/rest/services/OGD?f=json
+    params: {}
+    returns:
+      services[].name: Name des Dienstes
+      services[].type: Art des Dienstes
+    expect: [services.0.name]
+  - name: Verkehrsstörungen auf Straßen in der Steiermark
+    url: https://gis.stmk.gv.at/arcgis/rest/services/OGD/Verkehrsstoerung/MapServer/0/query?where=1%3D1&outFields=*&returnGeometry=true&outSR=4326&resultRecordCount={anzahl}&f=geojson
+    params:
+      anzahl: { hint: Höchstzahl der Meldungen., example: 3 }
+    returns:
+      features[].properties.Title: Kurztext
+      features[].properties.Message: Beschreibung
+      features[].properties.StartTime: Beginn in Millisekunden seit 1970
+      features[].properties.EndTime: Ende in Millisekunden seit 1970
+    expect: [features]
+pitfalls:
+  - Andere Ebenen gehen genauso mit {Dienst}/MapServer/{Ebene}/query. Die Nummern der Ebenen zeigt {Dienst}/MapServer?f=json.
+  - Fehler kommen mit HTTP 200 und einem Feld error in der Antwort.

@@ -1,0 +1,22 @@
+calls:
+  - name: Kachel der Straßenkarte
+    url: https://mapsneu.wien.gv.at/basemap/geolandbasemap/normal/google3857/{z}/{y}/{x}.png
+    params:
+      z: { hint: "Zoomstufe, 0 bis 20.", example: 14 }
+      y: { hint: "Zeile der Kachel.", example: 5677 }
+      x: { hint: "Spalte der Kachel.", example: 8936 }
+    returns:
+      Bild: PNG mit der Kachel
+    expect_type: image/png
+  - name: Kachel des Luftbilds
+    url: https://mapsneu.wien.gv.at/basemap/bmaporthofoto30cm/normal/google3857/{z}/{y}/{x}.jpeg
+    params:
+      z: { hint: "Zoomstufe, 0 bis 20.", example: 14 }
+      y: { hint: "Zeile der Kachel.", example: 5677 }
+      x: { hint: "Spalte der Kachel.", example: 8936 }
+    returns:
+      Bild: JPEG mit der Kachel
+    expect_type: image/jpeg
+pitfalls:
+  - Die Zeile y steht vor der Spalte x. Die meisten anderen Kartendienste machen es umgekehrt.
+  - Die Straßenkarte kommt als png, das Luftbild als jpeg. Die falsche Endung führt ins Leere.

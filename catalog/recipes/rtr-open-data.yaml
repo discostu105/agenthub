@@ -1,0 +1,26 @@
+calls:
+  - name: Liste der Tabellen
+    url: https://data.rtr.at/api/v1/tables.json
+    params: {}
+    returns:
+      data[]: Namen der Tabellen
+    expect: [data.0]
+  - name: Zeilen einer Tabelle
+    url: https://data.rtr.at/api/v1/tables/{tabelle}.json?size={anzahl}&page={seite}
+    params:
+      tabelle: { hint: "Name aus der Liste, zum Beispiel MedienFrequenzbuch oder TelekomAGG.", example: MedienFrequenzbuch }
+      anzahl: { hint: Zeilen je Seite., example: 2 }
+      seite: { hint: Beginnt bei 0., example: 0 }
+    returns:
+      data[]: Zeilen, je Tabelle andere Felder
+    expect: [data.0.programm_liste, data.0.funkst_bundesland]
+  - name: Zeilen nach einem Feld filtern
+    url: https://data.rtr.at/api/v1/tables/MedienFrequenzbuch.json?size={anzahl}&funkst_bundesland={land}
+    params:
+      anzahl: { hint: Zeilen je Seite., example: 2 }
+      land: { hint: Name des Bundeslandes., example: Wien }
+    returns:
+      data[]: Zeilen des Bundeslandes
+    expect: [data.0.funkst_bundesland]
+pitfalls:
+  - Jedes Feld einer Tabelle lässt sich als Filter in die Adresse schreiben, mit dem genauen Wert.

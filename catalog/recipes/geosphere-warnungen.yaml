@@ -1,0 +1,22 @@
+calls:
+  - name: Wetterwarnungen für einen Ort
+    url: https://warnungen.zamg.at/wsapp/api/getWarningsForCoords?lon={laenge}&lat={breite}&lang={sprache}
+    params:
+      laenge: { hint: Länge in Grad., example: 16.37 }
+      breite: { hint: Breite in Grad., example: 48.21 }
+      sprache: { hint: Sprache der Texte., values: [de, en], example: de }
+    returns:
+      properties.location.properties.name: Gemeinde
+      properties.location.properties.gemeindenr: Gemeindekennziffer
+      properties.warnings[]: Amtliche Warnungen, leer heißt keine Warnung
+    expect: [properties.location.properties.name, properties.warnings]
+  - name: Warnlage in ganz Österreich
+    url: https://warnungen.zamg.at/wsapp/api/getWarnstatus?lang={sprache}
+    params:
+      sprache: { hint: Sprache der Texte., values: [de, en], example: de }
+    returns:
+      features[]: Warnungen mit den betroffenen Gemeinden, leer heißt keine Warnung
+    expect: [features]
+pitfalls:
+  - Punkte außerhalb Österreichs liefern Fehler 404.
+  - Die Warnungen reichen höchstens vier Tage voraus.

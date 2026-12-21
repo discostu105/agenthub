@@ -1,0 +1,24 @@
+calls:
+  - name: Haltestelle suchen
+    url: https://www.linzag.at/linz2/XML_STOPFINDER_REQUEST?name_sf={name}&type_sf=any&outputFormat=JSON
+    params:
+      name: { hint: Name der Haltestelle., example: Taubenmarkt }
+    returns:
+      stopFinder.points[].name: Name der Haltestelle
+      stopFinder.points[].ref.id: Nummer für die Abfahrten
+    expect: [stopFinder.points.0.name, stopFinder.points.0.ref.id]
+  - name: Nächste Abfahrten
+    url: https://www.linzag.at/linz2/XML_DM_REQUEST?name_dm={haltestelle}&type_dm=any&mode=direct&limit={anzahl}&outputFormat=JSON
+    params:
+      haltestelle: { hint: Nummer aus der Haltestellensuche (ref.id)., example: 60501160 }
+      anzahl: { hint: Höchstzahl der Abfahrten., example: 3 }
+    returns:
+      departureList[].servingLine.number: Linie
+      departureList[].servingLine.direction: Ziel
+      departureList[].countdown: Minuten bis zur Abfahrt
+      departureList[].realDateTime: Echtzeit, falls vorhanden
+    expect: [dm.points]
+pitfalls:
+  - Die Antwort ist JSON, wird aber als text/html ausgeliefert.
+  - Zahlen kommen als Text, auch countdown.
+  - Fährt gerade nichts, kann departureList leer sein oder fehlen.

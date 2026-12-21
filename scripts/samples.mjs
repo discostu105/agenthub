@@ -62,12 +62,15 @@ export async function loadSample(url) {
 if (import.meta.url === `file://${process.argv[1]}`) {
   const previous = readJson(SAMPLES_FILE, {});
   const now = new Date();
+  // An entry reported by agents is fetched again before the week is over.
+  const reports = readJson(join(CATALOG, 'reports.json'), {});
   const withTest = loadEntries().map((l) => l.entry).filter((e) => e.api?.test);
   const samples = {};
   let fetched = 0;
   await mapLimit(withTest, 6, async ({ id, api }) => {
     const old = previous[id]?.url === api.test ? previous[id] : null;
-    if (old && now - Date.parse(old.fetched) < MAX_AGE_DAYS * 86400000) { samples[id] = old; return; }
+    const reported = reports[id] && Date.parse(reports[id].last) + 86400000 > Date.parse(old?.fetched);
+    if (old && !reported && now - Date.parse(old.fetched) < MAX_AGE_DAYS * 86400000) { samples[id] = old; return; }
     const sample = await loadSample(api.test);
     if (sample) { samples[id] = { url: api.test, fetched: now.toISOString(), ...sample }; fetched++; }
     else {

@@ -1,0 +1,19 @@
+calls:
+  - name: Wildbach- und Lawinenereignisse in einem Ausschnitt
+    url: https://gis.lfrz.gv.at/api/geodata/i000901/ogc/features/v1/collections/i000901:wlv_ereignisse/items?f=application/json&limit={anzahl}&bbox={ausschnitt}
+    params:
+      anzahl: { hint: Höchstzahl der Ereignisse., example: 3 }
+      ausschnitt: { hint: "West,Süd,Ost,Nord in Grad.", example: "11,47,12,47.5" }
+    returns:
+      features[].properties.locationstring: Einzugsgebiet und Gemeinde
+      features[].geometry: Ort
+    expect: [features.0.geometry, features.0.properties.locationstring]
+  - name: Liste der Ebenen
+    url: https://gis.lfrz.gv.at/api/geodata/i000901/ogc/features/v1/collections?f=application/json
+    params: {}
+    returns:
+      collections[].id: Kennung für die Adresse
+      collections[].title: Name
+    expect: [collections.0.id, collections.0.title]
+pitfalls:
+  - Die Liste der Ebenen ist rund 400 KB groß.

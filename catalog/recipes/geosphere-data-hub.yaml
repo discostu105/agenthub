@@ -1,0 +1,24 @@
+calls:
+  - name: Tageswerte einer Station aus der Vergangenheit
+    url: https://dataset.api.hub.geosphere.at/v1/station/historical/klima-v2-1d?parameters={werte}&station_ids={station}&start={von}&end={bis}
+    params:
+      werte: { hint: "tlmin und tlmax für Tiefst- und Höchsttemperatur, rr für Niederschlag, ffx für die stärkste Böe. Mit Komma getrennt.", example: "tlmin,tlmax,rr" }
+      station: { hint: "Nummer der Station, etwa 5925 für Wien Innere Stadt. Alle stehen in der Stationsliste.", example: 5925 }
+      von: { hint: Erster Tag., example: "2026-12-01" }
+      bis: { hint: Letzter Tag., example: "2026-12-03" }
+    returns:
+      timestamps[]: Tage
+      features[].properties.parameters.{wert}.data[]: Messwerte in der Reihenfolge der Tage
+      features[].properties.parameters.{wert}.unit: Einheit
+    expect: [timestamps.0, features.0.properties.parameters.tlmax.data.0, features.0.properties.parameters.rr.unit]
+  - name: Liste der Stationen und Messgrößen
+    url: https://dataset.api.hub.geosphere.at/v1/station/historical/klima-v2-1d/metadata
+    params: {}
+    returns:
+      stations[]: Nummer, Name, Lage, Seehöhe und Zeitraum
+      parameters[]: Kürzel, Beschreibung und Einheit
+    expect: [stations.0.id, stations.0.valid_from, parameters.0.name]
+pitfalls:
+  - Beim Tagesniederschlag rr heißt -1 kein Niederschlag und 0 weniger als 0,1 mm.
+  - Die Stationsnummern der Tageswerte sind andere als die der aktuellen Messwerte.
+  - Für aktuelles Wetter und Vorhersage gibt es hier die Werkzeuge geosphere_current und geosphere_forecast.

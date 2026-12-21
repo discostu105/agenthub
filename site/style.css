@@ -733,3 +733,8 @@ code { font-family: ui-monospace, "Cascadia Mono", Menlo, monospace; font-size: 
   .azoom { right: 0.75rem; }
   .agroup, .atime { bottom: 0.5rem; }
 }
+
+/* Parameters and answer fields of a call: long names, so the explanation goes below. */
+.facts.fields > div { display: block; }
+.facts.fields dt { overflow-wrap: anywhere; }
+.facts.fields dd { margin: .15rem 0 0; }

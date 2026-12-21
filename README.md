@@ -66,7 +66,7 @@ Die Suche im Katalog läuft vollständig im Browser. `site/search.js` enthält d
 ## Einrichten
 
 1. **Veröffentlichung auf Cloudflare:** Website und MCP-Server laufen als ein Worker (`wrangler.toml`, Code in
-   `mcp/worker.mjs`). Statische Dateien kommen direkt aus `dist/`, nur `/mcp` und `/api/v1/search` laufen durch den Worker. Der Free-Plan reicht.
+   `mcp/worker.mjs`). Statische Dateien kommen direkt aus `dist/`, nur `/mcp`, `/api/v1/search` und `/api/v1/feedback` laufen durch den Worker. Der Free-Plan reicht.
    - Unter Settings > Secrets and variables > Actions die Secrets `CLOUDFLARE_API_TOKEN` (Vorlage „Edit Cloudflare Workers“)
      und `CLOUDFLARE_ACCOUNT_ID` anlegen. Ab dann veröffentlicht die Pipeline auf Cloudflare statt auf GitHub Pages.
    - Solange es keine eigene Domain gibt: die Variable `SITE_URL` auf die workers.dev-Adresse setzen,
@@ -118,6 +118,19 @@ Regeln für Live-Tools:
 Der Zwischenspeicher lebt nur im Speicher einer Worker-Instanz. Live-Abfragen sind je Adresse auf 120 pro Minute begrenzt (`LIVE_LIMIT` in `wrangler.toml`).
 
 `test/runtime.test.mjs` führt den Server in der echten Workers-Laufzeit aus (Miniflare), mit nachgestellten Antworten der Dienste. Node allein verdeckt Unterschiede, etwa bei `fetch`.
+
+**Aufrufanleitungen** (`catalog/recipes/<kennung>.yaml`): fertige Abfragen für eine API, mit Parametern, Beispielwerten, den Feldern der Antwort und den Fallen, die beim Ausprobieren aufgefallen sind.
+
+- `npm run recipes` ruft täglich jedes Beispiel auf und prüft, ob die versprochenen Felder noch da sind. Das Ergebnis steht in `catalog/recipe-status.json`.
+- `get_entry` liefert sie in den Feldern `calls` und `pitfalls`, die Eintragsseite zeigt sie unter „Fertige Abfragen“.
+- In `pitfalls` gehört nur, was jemand an der echten API nachgeprüft hat.
+
+**Rückmeldungen** (`mcp/feedback.mjs`): `report_problem` und `suggest_entry` schreiben in einen kleinen Speicher (Durable Object), den die tägliche Pipeline über `GET /api/v1/feedback` liest (`scripts/feedback.mjs`).
+
+- Vorschläge kommen in dieselbe Warteschlange wie Einreichungen, höchstens 30 gleichzeitig. Die Prüfregeln entscheiden.
+- Meldungen landen in `catalog/reports.json`. Für gemeldete Einträge wird die Beispielantwort neu geholt.
+- Von Suchen ohne Treffer werden nur einzelne Wörter gezählt.
+- Alles im Speicher ist öffentlich und wird nach 30 Tagen gelöscht. Es gibt keinen Freitext, keine Absenderadresse und keine Uhrzeit. Das muss so bleiben, sonst braucht `/api/v1/feedback` einen Schutz.
 
 ## Lokal
 

@@ -1,0 +1,19 @@
+calls:
+  - name: Laufende Feuerwehreinsätze
+    url: https://cf-einsaetze.ooelfv.at/webext2/rss/json_laufend.txt
+    params: {}
+    returns:
+      cnt_einsaetze: Zahl der laufenden Einsätze
+      einsaetze.{n}.einsatz: Ort, Beginn, Alarmstufe und Art. Fehlt, wenn gerade nichts läuft
+    expect: [pubDate, cnt_einsaetze]
+  - name: Einsätze der letzten zwei Tage
+    url: https://cf-einsaetze.ooelfv.at/webext2/rss/json_2tage.txt
+    params: {}
+    returns:
+      einsaetze.{n}.einsatz.einsatzort: Ort
+      einsaetze.{n}.einsatz.startzeit: Beginn
+      einsaetze.{n}.einsatz.einsatztyp.text: Art des Einsatzes
+    expect: [einsaetze.0.einsatz.einsatzort, einsaetze.0.einsatz.startzeit, einsaetze.0.einsatz.einsatztyp.text]
+pitfalls:
+  - einsaetze ist ein Objekt mit den Schlüsseln 0, 1, 2 und so weiter, keine Liste.
+  - Die Dateien kommen als text/plain, enthalten aber JSON.

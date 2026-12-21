@@ -1,0 +1,24 @@
+calls:
+  - name: Objekte einer Ebene in einem Ausschnitt
+    url: https://data.wien.gv.at/daten/geo?service=WFS&version=1.1.0&request=GetFeature&typeName=ogdwien:{ebene}&srsName=EPSG:4326&outputFormat=json&bbox={ausschnitt}&maxFeatures={anzahl}
+    params:
+      ebene: { hint: "Kennung der Ebene, zum Beispiel TRINKBRUNNENOGD oder UBAHNHALTOGD. Alle Ebenen findet search_resources mit entry_id wien-ogd.", example: TRINKBRUNNENOGD }
+      ausschnitt: { hint: "West,Süd,Ost,Nord in Grad, dahinter EPSG:4326.", example: "16.36,48.20,16.38,48.21,EPSG:4326" }
+      anzahl: { hint: Höchstzahl der Objekte., example: 5 }
+    returns:
+      features[].geometry: Punkt, Linie oder Fläche, Länge vor Breite
+      features[].properties: Eigenschaften, je Ebene andere Felder
+      numberMatched: Zahl aller Treffer
+    expect: [features.0.geometry.coordinates, features.0.properties.BASIS_TYP_TXT, numberMatched]
+  - name: Objekte nach einer Eigenschaft
+    url: https://data.wien.gv.at/daten/geo?service=WFS&version=1.1.0&request=GetFeature&typeName=ogdwien:{ebene}&srsName=EPSG:4326&outputFormat=json&cql_filter={bedingung}
+    params:
+      ebene: { hint: Kennung der Ebene., example: UBAHNHALTOGD }
+      bedingung: { hint: "Feld und Wert in CQL. Die Feldnamen zeigt ein Abruf mit maxFeatures=1.", example: "HTXT='Karlsplatz'" }
+    returns:
+      features[].properties: Eigenschaften, je Ebene andere Felder
+    expect: [features.0.properties.HTXT]
+pitfalls:
+  - Ohne srsName=EPSG:4326 kommen die Koordinaten in einem österreichischen Meternetz statt in Grad.
+  - bbox und cql_filter schließen einander aus. Nur eines von beiden mitschicken.
+  - Eine unbekannte Ebene liefert XML mit einer Fehlermeldung, auch wenn JSON verlangt war.

@@ -12,6 +12,8 @@
     "metrics": "node scripts/metrics.mjs",
     "discover": "node scripts/discover.mjs",
     "enrich": "node scripts/enrich.mjs",
+    "recipes": "node scripts/recipes.mjs",
+    "feedback": "node scripts/feedback.mjs",
     "samples": "node scripts/samples.mjs",
     "describe": "node scripts/describe.mjs",
     "import-apps": "node scripts/import-apps.mjs",

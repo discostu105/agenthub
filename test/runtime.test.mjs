@@ -66,3 +66,37 @@ test('Workers runtime: the search answers over plain HTTP', async (t) => {
   assert.equal(res.headers.get('access-control-allow-origin'), '*');
   assert.equal((await res.json()).results[0].id, 'a');
 });
+
+test('Workers runtime: feedback is stored without data about the sender', async (t) => {
+  const docs = [{ id: 'a', name: 'Wetter', type: 'api', summary: 'x', provider: { name: 'p' }, tags: ['wetter'], urls: { home: 'https://known.at/' }, access: { auth: 'none' }, status: { state: 'live' }, score: 1, land: 'AT' }];
+  const files = { 'search-index.json': { index: buildIndex(docs, [], {}) }, 'resources.json': { resources: [] } };
+  const mf = new Miniflare(convertV4MiniflareOptions({
+    modulesRoot: '.', modules: MODULES, compatibilityDate: '2026-01-01', bindings: { CATALOG_URL: 'https://catalog.test/catalog.json' },
+    outboundService: (request) => Response.json(files[new URL(request.url).pathname.slice(1)]),
+    durableObjects: { FEEDBACK: { className: 'Feedback', useSQLite: true } }, ratelimits: { FEEDBACK_LIMIT: { namespace_id: '2', simple: { limit: 9, period: 60 } } },
+  }));
+  t.after(() => mf.dispose());
+  const call = async (name, args) => {
+    const res = await mf.dispatchFetch('https://x/mcp', { method: 'POST', headers: { 'cf-connecting-ip': '203.0.113.7' }, body: JSON.stringify({ jsonrpc: '2.0', id: 1, method: 'tools/call', params: { name, arguments: args } }) });
+    const { content, isError } = (await res.json()).result;
+    return isError ? content[0].text : JSON.parse(content[0].text);
+  };
+  assert.equal((await call('report_problem', { entry_id: 'a', problem: 'unreachable' })).stored, true);
+  await call('report_problem', { entry_id: 'a', problem: 'unreachable' });
+  assert.match(await call('report_problem', { entry_id: 'nope', problem: 'unreachable' }), /Unknown entry/);
+  assert.match(await call('report_problem', { entry_id: 'a', problem: 'free text' }), /must be one of/);
+  assert.equal((await call('suggest_entry', { url: 'https://new.at/api?key=1' })).stored, true);
+  assert.equal((await call('suggest_entry', { url: 'https://new.at/api' })).reason, 'already suggested');
+  assert.equal((await call('suggest_entry', { url: 'https://known.at' })).entry_id, 'a');
+  assert.match((await call('search_catalog', { query: 'Angelkarten Muster' })).hint, /were counted/);
+  const res = await mf.dispatchFetch('https://x/api/v1/feedback');
+  const stored = await res.json();
+  assert.deepEqual(stored.reports.map(({ entry, problem, count }) => [entry, problem, count]), [['a', 'unreachable', 2]]);
+  assert.deepEqual(stored.suggestions.map((s) => s.url), ['https://new.at/api']);
+  // Searched only once, so it stays hidden.
+  assert.deepEqual(stored.missing_words, []);
+  assert.doesNotMatch(JSON.stringify(stored), /203\.0\.113/);
+  await call('suggest_entry', { url: 'https://b.at/' });
+  assert.match(await call('suggest_entry', { url: 'https://c.at/' }), /Too many messages/);
+  assert.equal((await mf.dispatchFetch('https://x/api/v1/feedback', { method: 'POST' })).status, 405);
+});

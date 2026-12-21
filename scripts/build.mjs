@@ -7,6 +7,7 @@ import { ROOT, CATALOG, loadEntries, catalogErrors, readJson, writeJson, slugify
 import { readChanges } from './changes.mjs';
 import { buildIndex } from '../mcp/search.mjs';
 import { LIVE_FOR } from '../mcp/live.mjs';
+import { loadRecipes, publishedCalls } from './recipes.mjs';
 
 const DIST = join(ROOT, 'dist');
 const config = readJson(join(ROOT, 'site.config.json'));
@@ -440,6 +441,25 @@ ${e.sample ? `${codeBox(`Echte Antwort${e.sample.cut ? ' (Anfang)' : ''}`, `${e.
 </section>`;
 }
 
+// Tested calls with their parameters and the traps, from catalog/recipes/.
+function recipesSection(e) {
+  if (!e.calls?.length) return '';
+  const day = (iso) => new Date(iso).toLocaleDateString('de-AT', { timeZone: 'Europe/Vienna' });
+  const list = (rows) => `<dl class="facts plain fields">${rows.map(([k, v]) => `<div><dt><code>${esc(k)}</code></dt><dd>${esc(v)}</dd></div>`).join('')}</dl>`;
+  const tested = (c) => (c.works === undefined ? '' : `<p class="stamp">${c.works ? `Funktioniert, zuletzt getestet am ${day(c.tested)}.` : `Beim letzten Test am ${day(c.tested)} fehlgeschlagen: ${esc(c.problem)}.`}</p>`);
+  return `<section class="call" id="abfragen"><h2>Fertige Abfragen</h2>
+${e.calls.map((c) => {
+    const params = Object.entries(c.params ?? {}).map(([k, p]) => [k, `${p.hint}${p.values ? ` Möglich: ${p.values.join(', ')}.` : ''}`]);
+    return `<h3>${esc(c.name)}</h3>
+${codeBox('Aufruf', c.method === 'POST' ? `curl -X POST -H "content-type: application/json" "${c.example_url}" -d '${c.example_body}'` : `curl "${c.example_url}"`)}
+${params.length ? `<h4>Angaben</h4>${list(params)}` : ''}
+<h4>Antwort</h4>${list(Object.entries(c.returns))}
+${tested(c)}`;
+  }).join('\n')}
+${e.pitfalls.length ? `<h3>Worauf man achten muss</h3><ul>${e.pitfalls.map((p) => `<li>${esc(p)}</li>`).join('')}</ul>` : ''}
+</section>`;
+}
+
 // What an entry builds on (left) and what builds on it (right), joined by lines in the colour of the source.
 const ROW = 3.75;
 function relations(e, byId) {
@@ -516,6 +536,7 @@ function entryPage(e, byId, items, changeLog) {
 ${e.api ? apiSection(e) : ''}
 <div class="dmain">
 ${!e.api && e.example ? codeBox('Beispielaufruf', e.example) : ''}
+${recipesSection(e)}
 ${relations(e, byId)}
 ${resourcesSection(e)}
 ${changesSection(e, byId, changeLog.events)}
@@ -552,9 +573,11 @@ ${MCP_URL ? `${codeBox('Claude Code', `claude mcp add --transport http ${key} ${
 ${codeBox('Konfiguration als JSON', JSON.stringify({ mcpServers: { [key]: { type: 'http', url: MCP_URL } } }, null, 2))}` : `<p>Der Server liegt im <a href="${esc(config.repo)}/tree/main/mcp">Repository</a> und lässt sich selbst betreiben.</p>`}`)}
 ${MCP_URL ? section('suche', 'Suche ohne MCP', `<p>Dieselbe Suche als einfacher Aufruf. Neben <code>q</code> gibt es <code>type</code>, <code>auth</code> und <code>limit</code>.</p>
 ${codeBox('Shell', `curl -s "${new URL('/api/v1/search', MCP_URL)}?q=Wettervorhersage+Graz&auth=none"`)}`) : ''}
+${section('rueckmeldung', 'Rückmeldungen von Agenten', `<p>Mit <code>report_problem</code> meldet ein Agent, dass bei einem Eintrag etwas nicht stimmt, mit <code>suggest_entry</code> schlägt er eine fehlende Adresse vor. Beides ändert den Katalog nicht direkt: Vorschläge durchlaufen dieselbe Prüfung wie alle anderen.</p>
+<p>Gespeichert wird nur, was hier steht, höchstens 30 Tage lang und ohne Angaben zum Absender: der gemeldete Eintrag mit Art des Problems und Tag, die vorgeschlagene Adresse mit Tag. Findet eine Suche gar nichts, werden ihre einzelnen Wörter gezählt, nie die ganze Frage. Alles davon ist unter <code>/api/v1/feedback</code> öffentlich, ein Suchwort aber erst, wenn es an mindestens zwei Tagen und insgesamt dreimal vorkam.</p>`)}
 ${section('api', 'JSON-API', `<dl class="paths">
 ${row('api/v1/catalog.json', `Alle ${num(items.length)} Einträge mit Beschreibung, Adressen, Zugang, Status, Reihung und Verknüpfungen (<code>builds_on</code>, <code>used_by</code>)`)}
-${row(`api/v1/entries/${sample.id}.json`, 'Ein einzelner Eintrag samt seiner Inhalte im Feld <code>resources</code>. Die Kennung steht in der Adresse jeder Eintragsseite')}
+${row(`api/v1/entries/${sample.id}.json`, 'Ein einzelner Eintrag samt seiner Inhalte im Feld <code>resources</code> und fertiger Abfragen im Feld <code>calls</code>, falls es welche gibt. Die Kennung steht in der Adresse jeder Eintragsseite')}
 ${row('api/v1/resources.json', `Alle ${num(resourceCount)} Endpunkte, Kartenebenen und Datensätze der Quellen als kompakte Liste`)}
 ${row('api/v1/atlas.json', 'Die Daten hinter der Karte: Einträge, Themen, Gemeinden mit Koordinaten und Datensatzzahl')}
 ${row('api/v1/schema.json', 'JSON Schema eines Eintrags')}
@@ -993,7 +1016,7 @@ function llmsTxt(items, full) {
 
 ## How to use it
 ${ask}
-- One entry with address pattern, tested example, access, licence and contents: ${SITE_URL}/api/v1/entries/{id}.json
+- One entry with address pattern, access, licence, contents and, for many APIs, tested calls with pitfalls: ${SITE_URL}/api/v1/entries/{id}.json
 - Everything at once: ${SITE_URL}/api/v1/catalog.json (about 1 MB, too large for most contexts; prefer the search). Schema: ${SITE_URL}/api/v1/schema.json
 - All ${num(items.reduce((n, e) => n + e.resources.length, 0))} endpoints, map layers and datasets of the sources: ${SITE_URL}/api/v1/resources.json
 
@@ -1013,6 +1036,8 @@ if (import.meta.url === `file://${process.argv[1]}`) {
   if (problems.length) { console.error(problems.join('\n')); process.exit(1); }
 
   const samples = readJson(join(CATALOG, 'samples.json'), {});
+  const recipes = loadRecipes();
+  const recipeStatus = readJson(join(CATALOG, 'recipe-status.json'), {});
   const all = assemble(loaded.map((l) => l.entry), readJson(join(CATALOG, 'status.json'), {}), readJson(join(CATALOG, 'metrics.json'), {}));
   const items = all.filter((e) => !e.status.archived);
   const byId = new Map(all.map((e) => [e.id, e]));
@@ -1028,6 +1053,10 @@ if (import.meta.url === `file://${process.argv[1]}`) {
     if (details) e.resources_fetched = details.fetched;
     delete e.describe;
     if (e.api?.test && samples[e.id]?.url === e.api.test) e.sample = samples[e.id];
+    if (recipes[e.id]) {
+      e.calls = publishedCalls(recipes[e.id], recipeStatus[e.id]);
+      e.pitfalls = recipes[e.id].pitfalls ?? [];
+    }
   }
 
   const changeLog = readChanges();

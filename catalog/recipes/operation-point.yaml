@@ -1,0 +1,22 @@
+calls:
+  - name: Feuerwehr suchen
+    url: https://api.operation-point.jpromi.com/firedepartment/list?q={name}&limit={anzahl}
+    params:
+      name: { hint: Ort oder Name., example: Linz }
+      anzahl: { hint: Höchstzahl der Treffer., example: 3 }
+    returns:
+      content[].uuid: Kennung
+      content[].name: Name der Feuerwehr
+      content[].address.federalState: Bundesland auf Englisch
+    expect: [content.0.uuid, content.0.name, content.0.address.federalState]
+  - name: Einsätze eines Bundeslandes
+    url: https://api.operation-point.jpromi.com/operation/list/{land}?limit={anzahl}
+    params:
+      land: { hint: "Bundesland auf Englisch.", values: [Lower Austria, Styria, Tyrol, Upper Austria], example: Upper Austria }
+      anzahl: { hint: Höchstzahl der Einsätze., example: 3 }
+    returns:
+      "[].alarm.message": Alarmtext
+      "[].address.location": Ort
+    expect: []
+pitfalls:
+  - Privates Projekt, das öffentliche Einsatzdaten sammelt. Nicht für Entscheidungen im Notfall verwenden.

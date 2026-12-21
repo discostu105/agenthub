@@ -1,0 +1,13 @@
+calls:
+  - name: Objekte einer Ebene
+    url: https://sdi.noe.gv.at/at.gv.noe.geoserver/OGD/wfs?service=WFS&version=2.0.0&request=GetFeature&typeNames=OGD:{ebene}&count={anzahl}&outputFormat=application/json&srsName=EPSG:4326
+    params:
+      ebene: { hint: "Zum Beispiel HYD_WATERSHED_100K, KAT_GEM_200, GERICHTSBEZIRKE_200, HAUPTREGIONEN_200 oder IST_GIP_HAUPTRADROUTEN.", example: HAUPTREGIONEN_200 }
+      anzahl: { hint: Höchstzahl der Objekte., example: 1 }
+    returns:
+      features[].properties: Eigenschaften, je Ebene andere Felder
+      features[].geometry: Geometrie in Grad
+      numberMatched: Zahl aller Treffer
+    expect: [features.0.geometry.coordinates, numberMatched]
+pitfalls:
+  - Bei Grenzen gibt es vereinfachte Fassungen mit der Endung _200. Die Fassungen ohne Endung sind viel größer.

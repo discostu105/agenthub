@@ -1,0 +1,21 @@
+calls:
+  - name: Lehrveranstaltung abrufen
+    url: https://tiss.tuwien.ac.at/api/course/{nummer}-{semester}
+    params:
+      nummer: { hint: Nummer ohne Punkt., example: 185A91 }
+      semester: { hint: "Jahr und S oder W.", example: 2026W }
+    returns:
+      courseType: Art der Lehrveranstaltung
+      title: Titel auf Deutsch und Englisch
+    expect_text: "<courseNumber>"
+  - name: Lehrveranstaltungen suchen
+    url: https://tiss.tuwien.ac.at/api/search/course/v1.0/quickSearch?searchterm={suchwort}
+    params:
+      suchwort: { hint: Wort aus dem Titel., example: robotics }
+    returns:
+      total_results: Zahl der Treffer
+      results[].title: Nummer, Titel und Semester
+      results[].detail_url: Seite der Lehrveranstaltung
+    expect: [total_results, results.0.title, results.0.detail_url]
+pitfalls:
+  - Die Einzelabfrage antwortet mit XML, die Suche mit JSON.

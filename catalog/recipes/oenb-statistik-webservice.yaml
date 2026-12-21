@@ -1,0 +1,24 @@
+calls:
+  - name: Zeitreihe abrufen
+    url: https://www.oenb.at/isadataservice/data?lang=DE&hierid={hierarchie}&pos={position}&starttime={ab}
+    params:
+      hierarchie: { hint: Nummer der Tabelle., example: 11 }
+      position: { hint: Kennung der Zeitreihe., example: VDBFKBSC217000 }
+      ab: { hint: Erstes Jahr., example: 2024 }
+    returns:
+      dataSet@posTitle: Name der Reihe
+      dataSet@unitText: Einheit
+      obs@periode: Zeitraum
+      obs@value: Wert
+    expect_text: "<obs value="
+  - name: Zeitreihen einer Tabelle auflisten
+    url: https://www.oenb.at/isadataservice/content?lang=DE&hierid={hierarchie}
+    params:
+      hierarchie: { hint: Nummer der Tabelle., example: 11 }
+    returns:
+      position@id: Kennung für pos
+      position/text: Name der Reihe
+    expect_text: "<position id="
+pitfalls:
+  - Die Antwort ist XML. Eine Reihe kommt mehrfach vor, einmal je Häufigkeit (freq) und Untergliederung (attr1 bis attr4).
+  - Ohne starttime kommt die ganze Reihe ab Beginn.

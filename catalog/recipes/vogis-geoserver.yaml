@@ -1,0 +1,11 @@
+calls:
+  - name: Gemeinde an einem Punkt in Vorarlberg
+    url: https://vogis.cnv.at/geoserver/ows?service=WFS&version=2.0.0&request=GetFeature&typeNames=vogis:gemeinden&outputFormat=application/json&propertyName=pgem_name,pgem_gesnr&cql_filter={bedingung}
+    params:
+      bedingung: { hint: "Punkt mit Länge vor Breite, oder ein Name wie pgem_name='Bregenz'.", example: "INTERSECTS(the_geom,SRID=4326;POINT(9.747 47.503))" }
+    returns:
+      features[].properties.pgem_name: Name der Gemeinde
+      features[].properties.pgem_gesnr: Gemeindekennziffer
+    expect: [features.0.properties.pgem_name, features.0.properties.pgem_gesnr]
+pitfalls:
+  - Mit propertyName bleiben die Grenzen weg und die Antwort klein. Wer sie braucht, lässt propertyName aus und setzt srsName=EPSG:4326.

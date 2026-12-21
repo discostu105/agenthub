@@ -1,0 +1,20 @@
+calls:
+  - name: Kennungen aller Datensätze
+    url: https://e-gov.ooe.gv.at/at.gv.ooe.ogd2-ckan/api/?since_time={seit}
+    params:
+      seit: { hint: Nur Datensätze mit Änderungen seit diesem Tag., example: "2026-01-01" }
+    returns:
+      "[]": Kennungen der Datensätze
+    expect: ["0"]
+  - name: Einen Datensatz abrufen
+    url: https://e-gov.ooe.gv.at/at.gv.ooe.ogd2-ckan/api/{id}
+    params:
+      id: { hint: Kennung aus der Liste., example: 35b4cd72-9479-49f4-a56e-ce6f8eccd4c7 }
+    returns:
+      title: Titel
+      notes: Beschreibung
+      resources[].url: Adressen der Dateien und Dienste
+      resources[].format: Dateiformat
+    expect: [title, notes, resources.0.url]
+pitfalls:
+  - Die Schnittstelle hat keine Suche. Zum Finden eignet sich data.gv.at, dort sind die Datensätze des Landes enthalten.

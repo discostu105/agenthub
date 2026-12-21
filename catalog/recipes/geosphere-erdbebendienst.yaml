@@ -1,0 +1,13 @@
+calls:
+  - name: Letzte Erdbeben
+    url: https://geoweb.geosphere.at/fdsnws/event/1/query?format=text&limit={anzahl}&starttime={seit}
+    params:
+      anzahl: { hint: Höchstzahl der Beben., example: 10 }
+      seit: { hint: Beginn in UTC., example: "2026-12-01T00:00:00" }
+    returns:
+      Zeile: "Ein Beben je Zeile, neueste zuerst, Felder mit | getrennt: Kennung, Zeit in UTC, Breite, Länge, Tiefe in km, Verfasser, Katalog, Beitragende, Beitrags-ID, Art der Magnitude, Magnitude, deren Verfasser, Region"
+    expect_text: "|"
+pitfalls:
+  - Der Dienst enthält Beben aus der ganzen Welt. Für Österreich selbst nach Breite 46,3 bis 49,1 und Länge 9,5 bis 17,2 filtern.
+  - Die Filter minlatitude, maxlatitude, minlongitude und maxlongitude führen zu Fehler 500.
+  - Mit minmagnitude kommen vereinzelt auch schwächere Beben mit. Die Magnitude im Ergebnis noch einmal prüfen.

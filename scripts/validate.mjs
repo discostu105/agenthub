@@ -1,10 +1,12 @@
 import { loadEntries, catalogErrors } from './lib.mjs';
+import { loadRecipes, recipeErrors } from './recipes.mjs';
 
 const loaded = loadEntries();
-const problems = catalogErrors(loaded);
+const recipes = loadRecipes();
+const problems = [...catalogErrors(loaded), ...recipeErrors(recipes, new Set(loaded.map((l) => l.entry?.id)))];
 if (problems.length) {
   console.error(problems.join('\n'));
   console.error(`\n${problems.length} Problem(e) in ${loaded.length} Einträgen.`);
   process.exit(1);
 }
-console.log(`${loaded.length} Einträge gültig.`);
+console.log(`${loaded.length} Einträge gültig, ${Object.keys(recipes).length} APIs mit Aufrufanleitung.`);

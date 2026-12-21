@@ -1,0 +1,25 @@
+calls:
+  - name: Datensätze suchen
+    url: https://www.data.gv.at/api/hub/search/search?q={suchwort}&filter=dataset&limit={anzahl}&page={seite}&includes=id,title,description,distributions.access_url,distributions.format
+    params:
+      suchwort: { hint: Ein oder mehrere Wörter auf Deutsch., example: baumkataster graz }
+      anzahl: { hint: Treffer je Seite., example: 3 }
+      seite: { hint: Beginnt bei 0., example: 0 }
+    returns:
+      result.count: Zahl aller Treffer
+      result.results[].id: Kennung für den Abruf der Einzelheiten
+      result.results[].title.de: Titel
+      result.results[].distributions[].access_url: Adressen der Dateien oder Dienste, als Liste
+      result.results[].distributions[].format.label: Dateiformat
+    expect: [result.count, result.results.0.id, result.results.0.title.de, result.results.0.distributions.0.access_url.0]
+  - name: Einen Datensatz abrufen
+    url: https://www.data.gv.at/api/hub/search/datasets/{id}
+    params:
+      id: { hint: Kennung aus der Suche., example: e91bd464-be86-453c-b693-2ab818e11df2 }
+    returns:
+      result.title.de: Titel
+      result.distributions[]: Dateien und Dienste mit Adresse, Format und Lizenz
+    expect: [result.title.de, result.distributions.0.access_url]
+pitfalls:
+  - Mit includes bleibt die Antwort klein. Die lange Liste facets kommt trotzdem mit und kann ignoriert werden.
+  - Das Portal verlinkt nur. Die Daten liegen bei den Stellen, die sie anbieten, und manche Links sind veraltet.

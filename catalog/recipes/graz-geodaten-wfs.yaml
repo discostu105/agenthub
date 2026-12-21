@@ -1,0 +1,13 @@
+calls:
+  - name: Objekte einer Ebene
+    url: https://geodaten.graz.at/mapping/services/OGD_WFS/MapServer/WFSServer?service=WFS&version=2.0.0&request=GetFeature&typeNames=OGD_WFS:{ebene}&count={anzahl}&outputFormat=GEOJSON&srsName=EPSG:4326
+    params:
+      ebene: { hint: "Zum Beispiel Oeffentliche_WC-Anlagen, Baumkataster, Apotheken, Kindergaerten, E-Ladestellen, Parkgaragen oder Bezirksgrenzen.", example: Oeffentliche_WC-Anlagen }
+      anzahl: { hint: Höchstzahl der Objekte., example: 3 }
+    returns:
+      features[].properties: Eigenschaften, je Ebene andere Felder
+      features[].geometry.coordinates: Länge und Breite
+    expect: [features.0.properties.NAME, features.0.properties.ADRESSE, features.0.geometry.coordinates]
+pitfalls:
+  - Ohne outputFormat=GEOJSON kommt XML (GML).
+  - Der Baumkataster ist groß. Immer count setzen oder die Datei von data.gv.at laden.

@@ -1,0 +1,26 @@
+calls:
+  - name: Kulturobjekte suchen
+    url: https://api.kulturpool.at/search/?q={suchwort}&per_page={anzahl}&page={seite}
+    params:
+      suchwort: { hint: "Person, Werk, Ort oder Thema.", example: klimt }
+      anzahl: { hint: Treffer je Seite., example: 3 }
+      seite: { hint: Beginnt bei 1., example: 1 }
+    returns:
+      found: Zahl aller Treffer
+      hits[].document.title: Titel
+      hits[].document.dataProvider: Museum, Archiv oder Bibliothek
+      hits[].document.edmRightsName: Lizenz des Bildes
+      hits[].document.isShownAt: Seite des Objekts
+      hits[].document.object: Vorschaubild
+    expect: [found, hits.0.document.title, hits.0.document.dataProvider, hits.0.document.edmRightsName, hits.0.document.isShownAt]
+  - name: Nur frei verwendbare Objekte
+    url: https://api.kulturpool.at/search/?q={suchwort}&per_page={anzahl}&filter_by=edmRightsReusePolicy:=OPEN
+    params:
+      suchwort: { hint: "Person, Werk, Ort oder Thema.", example: klimt }
+      anzahl: { hint: Treffer je Seite., example: 3 }
+    returns:
+      hits[].document: Felder wie bei der Suche
+    expect: [hits.0.document.edmRightsReusePolicy]
+pitfalls:
+  - Jedes Objekt hat eine eigene Lizenz. Vor dem Verwenden eines Bildes edmRightsName prüfen.
+  - Die Antwort enthält lange Zähllisten in facet_counts, die man meist nicht braucht.

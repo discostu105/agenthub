@@ -1,0 +1,114 @@
+// Call recipes: tested calls for an API, one file per entry under catalog/recipes/.
+// Run daily, this calls every example and writes to catalog/recipe-status.json whether the answer still has the promised fields.
+import { existsSync, readFileSync, readdirSync } from 'node:fs';
+import { join } from 'node:path';
+import YAML from 'yaml';
+import { CATALOG, readJson, writeJson, fetchWithTimeout, mapLimit, isPublicHttpsUrl } from './lib.mjs';
+
+const DIR = join(CATALOG, 'recipes');
+const STATUS_FILE = join(CATALOG, 'recipe-status.json');
+const MAX_BYTES = 5_000_000;
+
+export function loadRecipes() {
+  if (!existsSync(DIR)) return {};
+  return Object.fromEntries(readdirSync(DIR).filter((f) => f.endsWith('.yaml')).sort()
+    .map((f) => [f.slice(0, -5), YAML.parse(readFileSync(join(DIR, f), 'utf8'))]));
+}
+
+const names = (template) => [...String(template ?? '').matchAll(/\{(\w+)\}/g)].map((m) => m[1]);
+
+// The call with the example values filled in.
+export function exampleCall({ method = 'GET', url, body, params = {} }) {
+  const value = (name) => String(params[name].example);
+  return {
+    method,
+    url: url.replace(/\{(\w+)\}/g, (_, n) => encodeURIComponent(value(n))),
+    ...(body ? { body: body.replace(/\{(\w+)\}/g, (_, n) => JSON.stringify(value(n)).slice(1, -1)) } : {}),
+  };
+}
+
+// Returns human-readable problems with the recipes themselves, without calling anything.
+export function recipeErrors(recipes, ids) {
+  const problems = [];
+  for (const [id, recipe] of Object.entries(recipes)) {
+    const say = (text) => problems.push(`recipes/${id}.yaml: ${text}`);
+    if (!ids.has(id)) say('kein Eintrag mit dieser Kennung');
+    if (!recipe?.calls?.length) { say('calls fehlt'); continue; }
+    if (new Set(recipe.calls.map((c) => c.name)).size !== recipe.calls.length) say('zwei Aufrufe heißen gleich');
+    for (const c of recipe.calls) {
+      const used = new Set([...names(c.url), ...names(c.body)]);
+      const params = c.params ?? {};
+      for (const n of used) if (params[n]?.example === undefined || !params[n]?.hint) say(`${c.name}: {${n}} braucht hint und example`);
+      for (const [n, p] of Object.entries(params)) {
+        if (!used.has(n)) say(`${c.name}: ${n} kommt in der Adresse nicht vor`);
+        if (p.values && !p.values.includes(p.example)) say(`${c.name}: example von ${n} steht nicht in values`);
+      }
+      if (!c.name || !c.returns) say('name und returns sind Pflicht');
+      if (![undefined, 'GET', 'POST'].includes(c.method)) say(`${c.name}: method muss GET oder POST sein`);
+      if (!c.expect && !c.expect_text && !c.expect_type) say(`${c.name}: expect, expect_text oder expect_type fehlt`);
+      if (!isPublicHttpsUrl(String(c.url).replace(/\{\w+\}/g, 'x'))) say(`${c.name}: keine öffentliche https-Adresse`);
+    }
+  }
+  return problems;
+}
+
+// What the site and the MCP server publish: every call with a filled-in example and the result of the last test.
+export function publishedCalls({ calls }, status = {}) {
+  return calls.map((c) => {
+    const { url, body } = exampleCall(c);
+    const last = status[c.name];
+    return {
+      name: c.name, method: c.method ?? 'GET', url: c.url, body: c.body, params: c.params, example_url: url, example_body: body, returns: c.returns,
+      works: last?.ok, tested: last?.checked, problem: last?.problem,
+    };
+  });
+}
+
+const at = (data, path) => path.split('.').reduce((v, key) => v?.[key], data);
+
+// Compares an answer with what the recipe promises. Returns null or what is wrong.
+export function judge(call, { status, type, body }) {
+  if (status < 200 || status > 299) return `HTTP ${status}`;
+  if (call.expect_type) return type.startsWith(call.expect_type) ? null : `Inhaltstyp ${type || 'fehlt'}`;
+  if (call.expect_text) return body.includes(call.expect_text) ? null : `Antwort ohne ${call.expect_text}`;
+  let data;
+  try { data = JSON.parse(body); } catch { return 'Antwort ist kein JSON'; }
+  if (data?.error && !call.expect.length) return 'Antwort meldet einen Fehler';
+  const missing = call.expect.filter((path) => at(data, path) === undefined);
+  return missing.length ? `Feld fehlt: ${missing.join(', ')}` : null;
+}
+
+async function tryCall(call) {
+  const { method, url, body } = exampleCall(call);
+  try {
+    const res = await fetchWithTimeout(url, { method, body, headers: { accept: 'application/json, */*;q=0.8', ...(body ? { 'content-type': 'application/json' } : {}) } }, 30000);
+    const size = Number(res.headers.get('content-length') ?? 0);
+    if (size > MAX_BYTES) { await res.body?.cancel(); return 'Antwort ist zu groß'; }
+    const text = await res.text();
+    return judge(call, { status: res.status, type: res.headers.get('content-type') ?? '', body: text });
+  } catch (err) {
+    return err.name === 'AbortError' || err.name === 'TimeoutError' ? 'Zeitüberschreitung' : 'nicht erreichbar';
+  }
+}
+
+if (import.meta.url === `file://${process.argv[1]}`) {
+  const previous = readJson(STATUS_FILE, {});
+  const now = new Date().toISOString();
+  // One API after the other gets its calls in sequence, so no service sees a burst.
+  const done = await mapLimit(Object.entries(loadRecipes()), 6, async ([id, { calls }]) => {
+    const results = {};
+    for (const call of calls) {
+      let problem = await tryCall(call);
+      if (problem) { await new Promise((r) => setTimeout(r, 2000)); problem = await tryCall(call); }
+      const before = previous[id]?.[call.name];
+      results[call.name] = problem
+        ? { ok: false, checked: now, problem, last_ok: before?.ok ? before.checked : before?.last_ok ?? null }
+        : { ok: true, checked: now };
+      if (problem) console.log(`  ${id}: ${call.name}: ${problem}`);
+    }
+    return [id, results];
+  });
+  writeJson(STATUS_FILE, Object.fromEntries(done.sort(([a], [b]) => a.localeCompare(b))));
+  const all = done.flatMap(([, r]) => Object.values(r));
+  console.log(`${all.filter((r) => r.ok).length} von ${all.length} Aufrufen funktionieren.`);
+}

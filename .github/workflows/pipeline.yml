@@ -39,14 +39,17 @@ jobs:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
           ENRICH_MAX: ${{ vars.ENRICH_MAX || 5 }}
+          SITE_URL_VAR: ${{ vars.SITE_URL }}
         run: |
           npm run check
           npm run metrics
           npm run describe
           npm run discover
           npm run import-apps
+          npm run feedback
           npm run enrich
           npm run samples
+          npm run recipes
           npm run validate
 
       - name: Änderungen committen

@@ -1,0 +1,16 @@
+calls:
+  - name: Schulen einer Gemeinde
+    url: https://www.statistik.at/gs-open/ATLAS_SCHULE_OPEN/ows?service=WFS&version=2.0.0&request=GetFeature&typeNames=ATLAS_SCHULE_OPEN:{jahrgang}&outputFormat=application/json&srsName=EPSG:4326&count={anzahl}&cql_filter={bedingung}
+    params:
+      jahrgang: { hint: "Schuljahr, von SCHULEN_2019_20 bis SCHULEN_2024_25.", example: SCHULEN_2024_25 }
+      anzahl: { hint: Höchstzahl der Schulen., example: 5 }
+      bedingung: { hint: "GEMNAME ist die Gemeinde, GMNR die Gemeindekennziffer, TYP die Schulart wie VS, AHS oder GKS.", example: "GEMNAME='Linz' AND TYP='AHS'" }
+    returns:
+      features[].properties.BEZEICHNUNG: Name der Schule
+      features[].properties.SKZ: Schulkennzahl
+      features[].properties.TYP: Schulart
+      features[].geometry.coordinates: Länge und Breite
+      numberMatched: Zahl aller Treffer
+    expect: [features.0.properties.BEZEICHNUNG, features.0.properties.SKZ, features.0.geometry.coordinates, numberMatched]
+pitfalls:
+  - Wien steht nach Bezirken darin, etwa als Wien-Innere Stadt. Ganz Wien findet GMNR LIKE '9%'.
