@@ -1,9 +1,12 @@
-// Live tools: fixed, read-only calls to three public Austrian APIs (Wiener Linien, GeoSphere Austria, RIS).
+// Live tools: fixed, read-only calls to public APIs with Austrian data (see CREDIT for the services).
 // The upstream hosts are hard-coded; no tool fetches a caller-supplied host. Answers are cached briefly and capped in size.
 const WL = 'https://www.wienerlinien.at/ogd_realtime';
 const GEO = 'https://dataset.api.hub.geosphere.at/v1';
 const RIS = 'https://data.bka.gv.at/ris/api/v2.6';
 const RIS_DOCS = 'https://ogd.ris.bka.gv.at/Dokumente/';
+const PRICES = 'https://api.energy-charts.info/price';
+const FUEL = 'https://api.e-control.at/sprit/1.0/search/gas-stations/by-address';
+const LEI = 'https://api.gleif.org/api/v1/lei-records';
 const TIMEOUT_MS = 12000;
 const MAX_BYTES = 3 * 1024 * 1024;
 const MINUTE = 60 * 1000;
@@ -12,6 +15,9 @@ const CREDIT = {
   wl: { source: 'Wiener Linien, Open Data', license: 'CC BY 4.0' },
   geo: { source: 'GeoSphere Austria, Data Hub', license: 'CC BY 4.0' },
   ris: { source: 'Rechtsinformationssystem des Bundes (RIS), Bundeskanzleramt', license: 'CC BY 4.0' },
+  prices: { source: 'Bundesnetzagentur | SMARD.de, via Energy-Charts (Fraunhofer ISE)', license: 'CC BY 4.0' },
+  fuel: { source: 'E-Control, Spritpreisrechner', license: 'not stated by E-Control' },
+  lei: { source: 'GLEIF, Global LEI Index', license: 'CC0 1.0' },
 };
 
 export const LIVE_TOOLS = [
@@ -110,6 +116,43 @@ export const LIVE_TOOLS = [
       required: ['url'],
     },
   },
+  {
+    name: 'electricity_prices',
+    description: 'Day-ahead wholesale electricity prices for Austria (EPEX spot, bidding zone AT) per hour for today, tomorrow or a past date, with the cheapest consecutive hours for charging or heating. In ct/kWh without grid fees, taxes and supplier margin. Tomorrow is published in the early afternoon.',
+    inputSchema: {
+      type: 'object',
+      properties: {
+        day: { type: 'string', description: '"today", "tomorrow" or a date such as "2026-12-01".', default: 'today' },
+        window_hours: { type: 'integer', minimum: 1, maximum: 12, default: 3, description: 'Length of the cheapest consecutive period to find.' },
+      },
+    },
+  },
+  {
+    name: 'fuel_prices',
+    description: 'Current fuel prices at the filling stations nearest to a point in Austria, cheapest first (E-Control). E-Control publishes prices only for the cheapest few stations nearby; the others come without a price.',
+    inputSchema: {
+      type: 'object',
+      properties: {
+        lat: { type: 'number', description: 'Latitude (WGS84), e.g. 47.0707.' },
+        lon: { type: 'number', description: 'Longitude (WGS84), e.g. 15.4395.' },
+        fuel: { type: 'string', enum: ['diesel', 'super95', 'cng'], default: 'diesel' },
+        include_closed: { type: 'boolean', default: false, description: 'Also list stations that are closed right now.' },
+      },
+      required: ['lat', 'lon'],
+    },
+  },
+  {
+    name: 'company_lookup',
+    description: 'Look up an Austrian company by name or company register number (Firmenbuchnummer): legal form, address, register number, LEI, status. Covers only companies with an LEI (about 50,000, mostly those active on financial markets), so no hit does not mean that the company does not exist. No owners, managers or accounts.',
+    inputSchema: {
+      type: 'object',
+      properties: {
+        name: { type: 'string', description: 'Company name or part of it, e.g. "voestalpine".' },
+        register_number: { type: 'string', description: 'Firmenbuchnummer, e.g. "FN 66209t". Takes precedence over name.' },
+        limit: { type: 'integer', minimum: 1, maximum: 20, default: 5 },
+      },
+    },
+  },
 ];
 
 // Which tools ask which catalogued service, so that a search hit can point to them.
@@ -117,6 +160,9 @@ export const LIVE_FOR = {
   'wiener-linien-echtzeit': ['wiener_linien_departures', 'wiener_linien_disruptions', 'wiener_linien_stops'],
   'geosphere-data-hub': ['geosphere_current', 'geosphere_forecast'],
   'ris-ogd': ['ris_search', 'ris_document'],
+  'energy-charts': ['electricity_prices'],
+  'e-control-spritpreisrechner': ['fuel_prices'],
+  'gleif-lei': ['company_lookup'],
 };
 
 export const isLiveTool = (name) => LIVE_TOOLS.some((t) => t.name === name);
@@ -141,7 +187,7 @@ async function load(url, { ttl, as = 'json', fetchImpl, what }) {
     // Pass on a short JSON error message (GeoSphere explains bad parameters that way), never an HTML error page.
     const raw = (await res.text().catch(() => '')).trim();
     const detail = raw.startsWith('{') ? raw.replace(/\s+/g, ' ').slice(0, 200) : '';
-    throw new Error(`${what} answered HTTP ${res.status}${detail ? `: ${detail}` : ''}`);
+    throw Object.assign(new Error(`${what} answered HTTP ${res.status}${detail ? `: ${detail}` : ''}`), { status: res.status });
   }
   const text = await res.text();
   if (text.length > MAX_BYTES) throw new Error(`${what} answered with more data than this server passes on.`);
@@ -155,6 +201,8 @@ async function load(url, { ttl, as = 'json', fetchImpl, what }) {
 }
 
 const clampInt = (v, min, max, dflt) => Math.min(Math.max(Math.trunc(Number(v)) || dflt, min), max);
+// The date in Vienna, as YYYY-MM-DD.
+const viennaDay = (at = new Date()) => at.toLocaleDateString('sv-SE', { timeZone: 'Europe/Vienna' });
 const list = (v) => (v == null ? [] : Array.isArray(v) ? v : [v]);
 const fold = (s) => String(s ?? '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/ß/g, 'ss');
 
@@ -445,7 +493,7 @@ async function risSearch(args, ctx) {
   const params = new URLSearchParams({ Applikation: area.app, Suchworte: query, DokumenteProSeite: PAGE_SIZE[limit], Seitennummer: String(page) });
   if (area.law) {
     // Only the version in force today; without it every historic version of a paragraph is a separate hit.
-    params.set('Fassung.FassungVom', (ctx.today ?? new Date()).toLocaleDateString('sv-SE', { timeZone: 'Europe/Vienna' }));
+    params.set('Fassung.FassungVom', viennaDay(ctx.today));
     if (args?.title) params.set('Titel', String(args.title).trim().slice(0, 200));
   }
   const body = await load(`${RIS}/${area.path}?${params}`, { ...ctx, ttl: 10 * MINUTE, what: 'RIS' });
@@ -497,6 +545,123 @@ async function risDocument(args, ctx) {
   };
 }
 
+// --- electricity, fuel, companies ----------------------------------------------------------------------------------
+
+const viennaTime = (seconds) => new Date(seconds * 1000).toLocaleTimeString('de-AT', { timeZone: 'Europe/Vienna', hour: '2-digit', minute: '2-digit' });
+const mean = (values) => values.reduce((a, b) => a + b, 0) / values.length;
+
+// Prices come per quarter of an hour in EUR/MWh; a tenth of that is ct/kWh.
+export function shapePrices(body, windowHours) {
+  const points = list(body.unix_seconds).map((t, i) => ({ t, ct: body.price?.[i] })).filter((p) => typeof p.ct === 'number').map((p) => ({ t: p.t, ct: p.ct / 10 }));
+  const byHour = new Map();
+  for (const p of points) {
+    const hour = Math.floor(p.t / 3600) * 3600;
+    (byHour.get(hour) ?? byHour.set(hour, []).get(hour)).push(p.ct);
+  }
+  const hours = [...byHour].sort((a, b) => a[0] - b[0]).map(([t, cts]) => ({ t, ct: mean(cts) }));
+  if (!hours.length) return null;
+  let best;
+  for (let i = 0; i + windowHours <= hours.length; i++) {
+    const part = hours.slice(i, i + windowHours);
+    if (part.at(-1).t - part[0].t !== (windowHours - 1) * 3600) continue;
+    const ct = mean(part.map((h) => h.ct));
+    if (!best || ct < best.ct) best = { from: viennaTime(part[0].t), to: viennaTime(part.at(-1).t + 3600), ct };
+  }
+  const all = hours.map((h) => h.ct);
+  return {
+    average: round(mean(all), 2), lowest: round(Math.min(...all), 2), highest: round(Math.max(...all), 2),
+    cheapest_window: best && { from: best.from, to: best.to, average: round(best.ct, 2) },
+    hours: hours.map((h) => ({ from: viennaTime(h.t), price: round(h.ct, 2) })),
+  };
+}
+
+async function electricityPrices(args, ctx) {
+  const today = viennaDay(ctx.today);
+  const next = new Date(`${today}T12:00:00Z`);
+  next.setUTCDate(next.getUTCDate() + 1);
+  const tomorrow = next.toISOString().slice(0, 10);
+  const asked = String(args?.day ?? 'today').trim().toLowerCase();
+  const date = asked === 'today' ? today : asked === 'tomorrow' ? tomorrow : asked;
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(date) || Number.isNaN(Date.parse(date))) throw new Error('day must be "today", "tomorrow" or a date such as "2026-12-01".');
+  const missing = date >= tomorrow ? `Prices for ${date} are not published yet. Those for the next day appear in the early afternoon (Vienna time).` : `No prices found for ${date}.`;
+  if (date > tomorrow) throw new Error(missing);
+  let body;
+  try {
+    body = await load(`${PRICES}?bzn=AT&start=${date}&end=${date}`, { ...ctx, ttl: 15 * MINUTE, what: 'Energy-Charts' });
+  } catch (err) {
+    throw err.status === 404 ? new Error(missing) : err;
+  }
+  const shaped = shapePrices(body, clampInt(args?.window_hours, 1, 12, 3));
+  if (!shaped) throw new Error(missing);
+  return { date, unit: 'ct/kWh', note: 'Wholesale price without grid fees, taxes and supplier margin. Times are Vienna time.', ...shaped, ...CREDIT.prices };
+}
+
+const FUELS = { diesel: 'DIE', super95: 'SUP', cng: 'GAS' };
+
+async function fuelPrices(args, ctx) {
+  const { lat, lon } = coords(args);
+  const fuel = args?.fuel ?? 'diesel';
+  if (!Object.hasOwn(FUELS, fuel)) throw new Error(`fuel must be one of ${Object.keys(FUELS).join(', ')}.`);
+  // Three decimals are about 100 m: close enough, and neighbours share a cached answer.
+  const params = new URLSearchParams({ latitude: lat.toFixed(3), longitude: lon.toFixed(3), fuelType: FUELS[fuel], includeClosed: String(args?.include_closed === true) });
+  const found = list(await load(`${FUEL}?${params}`, { ...ctx, ttl: 10 * MINUTE, what: 'E-Control' }));
+  const stations = found.map((s) => ({
+    name: s.name, price: s.prices?.find((p) => p.fuelType === FUELS[fuel])?.amount,
+    address: [s.location?.address, [s.location?.postalCode, s.location?.city].filter(Boolean).join(' ')].filter(Boolean).join(', '),
+    distance_km: round(s.distance), open: s.open, lat: s.location?.latitude, lon: s.location?.longitude,
+  })).sort((a, b) => (a.price ?? Infinity) - (b.price ?? Infinity) || (a.distance_km ?? 0) - (b.distance_km ?? 0));
+  return {
+    fuel, unit: fuel === 'cng' ? 'EUR/kg' : 'EUR/l', stations,
+    note: stations.length ? 'E-Control gives prices only for the cheapest stations nearby. A station without price is not among them.' : 'No station found here. Try include_closed or another point.',
+    ...CREDIT.fuel,
+  };
+}
+
+// Codes of the ISO 20275 list for legal forms in Austria.
+const LEGAL_FORMS = {
+  AXSB: 'Gesellschaft mit beschränkter Haftung', EQOV: 'Aktiengesellschaft', ONF1: 'Kommanditgesellschaft', JTAV: 'Offene Gesellschaft', BCSV: 'Flexible Kapitalgesellschaft',
+  ECWU: 'Einzelunternehmer', G3R6: 'Einzelkaufmann', '5WWO': 'Privatstiftung', DX6Z: 'Verein', JJYT: 'Körperschaft öffentlichen Rechts',
+  NIJH: 'Erwerbs- und Wirtschaftsgenossenschaft', O65B: 'Europäische Gesellschaft (SE)', UI81: 'Gesellschaft des bürgerlichen Rechts',
+};
+
+// "FN 066209 t" becomes both spellings found in the data: 66209t and 066209t.
+export function registerNumbers(input) {
+  const m = /^(?:fn)?0*(\d{1,6})([a-z])$/.exec(String(input).toLowerCase().replace(/[\s.-]/g, ''));
+  return m ? [...new Set([m[1] + m[2], m[1].padStart(6, '0') + m[2]])] : null;
+}
+
+async function companyLookup(args, ctx) {
+  const number = String(args?.register_number ?? '').trim();
+  const name = String(args?.name ?? '').trim().slice(0, 100);
+  const limit = clampInt(args?.limit, 1, 20, 5);
+  const ask = (filter, value) => load(`${LEI}?${new URLSearchParams({ 'filter[entity.legalAddress.country]': 'AT', [filter]: value, 'page[size]': String(limit) })}`, { ...ctx, ttl: 60 * MINUTE, what: 'GLEIF' });
+  let body;
+  if (number) {
+    const spellings = registerNumbers(number);
+    if (!spellings) throw new Error('register_number must be up to six digits and a letter, e.g. "FN 66209t".');
+    body = await ask('filter[entity.registeredAs]', spellings.join(','));
+  } else {
+    if (name.length < 2) throw new Error('name or register_number is required.');
+    body = await ask('filter[entity.legalName]', name);
+    // The full text also covers former and trading names.
+    if (!list(body.data).length) body = await ask('filter[fulltext]', name);
+  }
+  const companies = list(body.data).map(({ attributes: { lei, entity, registration } }) => {
+    const { addressLines, postalCode, city } = entity.legalAddress ?? {};
+    const form = entity.legalForm ?? {};
+    return {
+      name: entity.legalName?.name, legal_form: LEGAL_FORMS[form.id] ?? form.other ?? undefined, register_number: entity.registeredAs ?? undefined, lei,
+      status: entity.status, address: [...list(addressLines), [postalCode, city].filter(Boolean).join(' ')].filter(Boolean).join(', '),
+      founded: entity.creationDate ? viennaDay(new Date(entity.creationDate)) : undefined, checked: registration?.lastUpdateDate?.slice(0, 10),
+    };
+  });
+  return {
+    total: body.meta?.pagination?.total ?? companies.length, companies,
+    hint: companies.length ? undefined : 'No company with an LEI matches. Many Austrian companies have none; the full register is the Firmenbuch (catalog entry firmenbuch-hvd, needs a key).',
+    ...CREDIT.lei,
+  };
+}
+
 // --- dispatch -----------------------------------------------------------------------------------------------------
 
 const HANDLERS = {
@@ -507,6 +672,9 @@ const HANDLERS = {
   geosphere_forecast: geoForecast,
   ris_search: risSearch,
   ris_document: risDocument,
+  electricity_prices: electricityPrices,
+  fuel_prices: fuelPrices,
+  company_lookup: companyLookup,
 };
 
 export function callLive(name, args, { fetchImpl = fetch, today } = {}) {

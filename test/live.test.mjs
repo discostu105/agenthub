@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { handleRpc } from '../mcp/worker.mjs';
-import { LIVE_TOOLS, clearLiveCache, parseCsv, matchStations, nearestStation, shapeForecast, shapeRisHit, htmlToText } from '../mcp/live.mjs';
+import { LIVE_TOOLS, clearLiveCache, parseCsv, matchStations, nearestStation, shapeForecast, shapeRisHit, htmlToText, shapePrices, registerNumbers } from '../mcp/live.mjs';
 
 // Shortened copies of real answers from the three services.
 const STATIONS_CSV = '\uFEFFDIVA;PlatformText;Municipality;MunicipalityID;Longitude;Latitude\r\n60200196;Bösendorfer Str., Karlsplatz;Wien;49000001;16.3705923;48.2012967\r\n60200657;Karlsplatz;Wien;49000001;16.3689484;48.2009554\r\n60201184;Schottentor;Wien;49000001;16.3620;48.2140\r\n';
@@ -210,4 +210,59 @@ test('answers are cached per address', async () => {
   await call();
   await call();
   assert.equal(net.seen.length, 1);
+});
+
+// --- electricity, fuel, companies: shortened copies of real answers ---
+
+const quarters = (from, prices) => ({ unix_seconds: prices.flatMap((_, h) => [0, 1, 2, 3].map((q) => Date.parse(from) / 1000 + h * 3600 + q * 900)), price: prices.flatMap((p) => [p - 10, p, p, p + 10]), unit: 'EUR / MWh' });
+const ask = async (name, args, answer, today = new Date('2026-12-21T12:00:00Z')) => {
+  clearLiveCache();
+  const urls = [];
+  const fetchImpl = async (url) => { urls.push(new URL(url)); return answer(new URL(url)); };
+  const res = await handleRpc({ jsonrpc: '2.0', id: 1, method: 'tools/call', params: { name, arguments: args } }, { live: { fetchImpl, today } });
+  const text = res.result.content[0].text;
+  return { urls, error: res.result.isError ? text : undefined, body: res.result.isError ? undefined : JSON.parse(text) };
+};
+
+test('electricity_prices: hourly means, cheapest window, Vienna days', async () => {
+  const prices = await ask('electricity_prices', { window_hours: 2 }, () => Response.json(quarters('2026-12-20T23:00:00Z', [160, 120, 100, -20, 200])));
+  assert.equal(prices.urls[0].search, '?bzn=AT&start=2026-12-21&end=2026-12-21');
+  assert.deepEqual(prices.body.cheapest_window, { from: '02:00', to: '04:00', average: 4 });
+  assert.deepEqual(prices.body.hours[3], { from: '03:00', price: -2 });
+  assert.equal(prices.body.highest, 20);
+  assert.match(prices.body.source, /SMARD/);
+  // 23:30 UTC is already the next day in Vienna.
+  const late = await ask('electricity_prices', { day: 'tomorrow' }, () => new Response('{"detail":"no"}', { status: 404 }), new Date('2026-12-21T23:30:00Z'));
+  assert.equal(late.urls[0].searchParams.get('start'), '2026-12-23');
+  assert.match(late.error, /2026-12-23 are not published yet/);
+  assert.match((await ask('electricity_prices', {}, () => new Response('', { status: 500 }))).error, /HTTP 500/);
+  for (const day of ['2027-01-01', 'gestern', '2026-13-01', '2026-12-01&x=1']) assert.equal((await ask('electricity_prices', { day }, () => assert.fail('no request'))).urls.length, 0, day);
+  assert.equal(shapePrices({ unix_seconds: [], price: [] }, 3), null);
+  // A gap must not be bridged.
+  assert.equal(shapePrices({ unix_seconds: [0, 7200], price: [1, 1] }, 2).cheapest_window, undefined);
+});
+
+test('fuel_prices: cheapest first, stations without price last', async () => {
+  const station = (name, amount, distance) => ({ name, open: true, distance, location: { address: 'Weg 1', postalCode: '8020', city: 'Graz', latitude: 47, longitude: 15 }, prices: amount ? [{ fuelType: 'SUP', amount, label: 'Super 95' }] : [] });
+  const { urls, body } = await ask('fuel_prices', { lat: 47.07071, lon: 15.4395, fuel: 'super95' }, () => Response.json([station('ohne', 0, 0.2), station('teuer', 1.6, 1), station('billig', 1.55, 2)]));
+  assert.equal(urls[0].search, '?latitude=47.071&longitude=15.440&fuelType=SUP&includeClosed=false');
+  assert.deepEqual(body.stations.map((s) => [s.name, s.price]), [['billig', 1.55], ['teuer', 1.6], ['ohne', undefined]]);
+  assert.equal(body.stations[0].address, 'Weg 1, 8020 Graz');
+  assert.match((await ask('fuel_prices', { lat: 47, lon: 15, fuel: 'kerosin' }, () => assert.fail())).error, /fuel must be one of/);
+  assert.match((await ask('fuel_prices', { lat: 52.5, lon: 13.4 }, () => assert.fail())).error, /outside Austria/);
+});
+
+test('company_lookup: register numbers, names, no hit', async () => {
+  assert.deepEqual(registerNumbers('FN 66209 t'), ['66209t', '066209t']);
+  assert.deepEqual(registerNumbers('091482H'), ['91482h', '091482h']);
+  assert.equal(registerNumbers('66209'), null);
+  const record = { attributes: { lei: '529900ZAXBMQDIWPNB72', entity: { legalName: { name: 'voestalpine AG' }, legalAddress: { addressLines: ['voestalpine-Str. 1'], city: 'Linz', postalCode: '4020' }, registeredAs: '66209t', legalForm: { id: 'EQOV' }, status: 'ACTIVE', creationDate: '1993-11-21T23:00:00Z' }, registration: { lastUpdateDate: '2026-07-14T10:00:00Z' } } };
+  const hit = await ask('company_lookup', { register_number: 'FN 66209t' }, () => Response.json({ meta: { pagination: { total: 1 } }, data: [record] }));
+  assert.equal(hit.urls[0].searchParams.get('filter[entity.registeredAs]'), '66209t,066209t');
+  assert.deepEqual(hit.body.companies, [{ name: 'voestalpine AG', legal_form: 'Aktiengesellschaft', register_number: '66209t', lei: '529900ZAXBMQDIWPNB72', status: 'ACTIVE', address: 'voestalpine-Str. 1, 4020 Linz', founded: '1993-11-22', checked: '2026-07-14' }]);
+  const none = await ask('company_lookup', { name: 'Tischlerei Muster' }, () => Response.json({ data: [] }));
+  assert.equal(none.urls.length, 2);
+  assert.match(none.body.hint, /Firmenbuch/);
+  assert.match((await ask('company_lookup', {}, () => assert.fail())).error, /required/);
+  assert.match((await ask('company_lookup', { register_number: 'abc' }, () => assert.fail())).error, /six digits/);
 });

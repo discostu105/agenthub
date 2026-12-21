@@ -1,0 +1,44 @@
+id: energy-charts
+name: Energy-Charts API
+type: api
+summary: Börsenstrompreise, Stromerzeugung, Last und Stromflüsse für Österreich und andere Länder Europas. Die Preise für den nächsten Tag kommen im Viertelstundentakt.
+provider:
+  name: Fraunhofer ISE
+  level: forschung
+commercial: false
+urls:
+  home: https://www.energy-charts.info/?l=de&c=AT
+  probe: https://api.energy-charts.info/price?bzn=AT
+  docs: https://api.energy-charts.info/
+  spec: https://api.energy-charts.info/openapi.json
+api:
+  endpoint: https://api.energy-charts.info/price?bzn=AT&start={JJJJ-MM-TT}&end={JJJJ-MM-TT}
+  test: https://api.energy-charts.info/price?bzn=AT
+  note: Ohne Datum kommen die Preise von heute. price steht in EUR je MWh, unix_seconds ist der Beginn der Viertelstunde. Preise für morgen gibt es ab dem frühen Nachmittag, davor antwortet die API mit 404.
+  evidence:
+    kind: official
+    url: https://api.energy-charts.info/openapi.json
+access:
+  auth: none
+  license: CC BY 4.0 (Strompreise AT)
+  formats:
+    - JSON
+region: AT
+tags:
+  - energie
+  - strompreis
+  - stromerzeugung
+keywords:
+  - electricity price
+  - spot price
+  - day-ahead
+  - power generation
+  - renewable share
+  - börsenstrompreis
+  - spotpreis
+  - strommix
+example: curl "https://api.energy-charts.info/price?bzn=AT"
+provenance:
+  source: seed
+  generated: llm
+  added: 2026-12-21

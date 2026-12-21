@@ -1,0 +1,41 @@
+id: gleif-lei
+name: GLEIF LEI-Register API
+type: api
+summary: Stammdaten von Unternehmen mit LEI-Kennung, darunter rund 50.000 aus Österreich. Name, Rechtsform, Adresse, Firmenbuchnummer und Mutterunternehmen, soweit gemeldet.
+provider:
+  name: Global Legal Entity Identifier Foundation
+  level: community
+commercial: false
+urls:
+  home: https://www.gleif.org/en/lei-data/gleif-api
+  probe: https://api.gleif.org/api/v1/lei-records?filter%5Bentity.legalAddress.country%5D=AT&page%5Bsize%5D=1
+  docs: https://www.gleif.org/en/lei-data/gleif-api
+api:
+  endpoint: https://api.gleif.org/api/v1/lei-records?filter[entity.legalAddress.country]=AT&filter[entity.legalName]={Name}
+  test: https://api.gleif.org/api/v1/lei-records?filter%5Bentity.legalAddress.country%5D=AT&filter%5Bentity.registeredAs%5D=66209t
+  note: filter[entity.registeredAs] sucht nach der Firmenbuchnummer ohne FN, zum Beispiel 66209t. Firmen ohne LEI fehlen, das vollständige Register ist das Firmenbuch.
+  evidence:
+    kind: official
+    url: https://www.gleif.org/en/lei-data/gleif-api
+access:
+  auth: none
+  license: CC0 1.0
+  formats:
+    - JSON
+region: AT
+tags:
+  - firmen
+  - unternehmen
+  - register
+keywords:
+  - company data
+  - company register
+  - legal entity identifier
+  - firmenbuchnummer
+  - firmendaten
+  - corporate ownership
+example: curl -g "https://api.gleif.org/api/v1/lei-records?filter[entity.legalAddress.country]=AT&filter[entity.registeredAs]=66209t"
+provenance:
+  source: seed
+  generated: llm
+  added: 2026-12-21

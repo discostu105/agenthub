@@ -983,7 +983,7 @@ function llmsTxt(items, full) {
   const projects = items.filter((e) => !sources.includes(e));
   const ask = MCP_URL ? `
 - MCP server (best way, no key): ${MCP_URL}
-  Search, details of every entry, and live answers from Wiener Linien, GeoSphere Austria and RIS.
+  Search, details of every entry, and live answers: Vienna departures, weather, Austrian law, electricity and fuel prices, companies.
 - Without MCP: GET ${new URL('/api/v1/search', MCP_URL)}?q=weather+forecast+vienna
   Whole questions in German or English. Optional: type (api, data-service, project), auth (none, api-key, registration), limit.` : '';
   return `# ${config.title}
