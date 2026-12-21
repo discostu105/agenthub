@@ -2,115 +2,163 @@
   "awattar-at": {
     "status": "live",
     "http": 200,
-    "ms": 440,
-    "checked": "2026-12-21T11:39:50.668Z"
+    "ms": 489,
+    "checked": "2026-12-21T11:47:38.189Z"
   },
   "basemap-at": {
     "status": "live",
     "http": 200,
-    "ms": 1375,
-    "checked": "2026-12-21T11:39:50.668Z"
+    "ms": 1640,
+    "checked": "2026-12-21T11:47:38.189Z"
+  },
+  "bev-katasterservice": {
+    "status": "live",
+    "http": 200,
+    "ms": 1146,
+    "checked": "2026-12-21T11:47:38.189Z"
+  },
+  "bev-stichtagsdaten": {
+    "status": "live",
+    "http": 200,
+    "ms": 2187,
+    "checked": "2026-12-21T11:47:38.189Z"
   },
   "data-gv-at": {
     "status": "live",
     "http": 200,
-    "ms": 867,
-    "checked": "2026-12-21T11:39:50.668Z"
+    "ms": 1201,
+    "checked": "2026-12-21T11:47:38.189Z"
   },
   "datagvat-mcp": {
     "status": "live",
     "http": 200,
-    "ms": 1376,
-    "checked": "2026-12-21T11:39:50.668Z"
+    "ms": 2889,
+    "checked": "2026-12-21T11:47:38.189Z"
+  },
+  "doris-geodienste": {
+    "status": "live",
+    "http": 200,
+    "ms": 1226,
+    "checked": "2026-12-21T11:47:38.189Z"
   },
   "e-control-ladestellen": {
     "status": "live",
     "http": 200,
-    "ms": 1359,
-    "checked": "2026-12-21T11:39:50.668Z"
+    "ms": 1285,
+    "checked": "2026-12-21T11:47:38.189Z"
   },
   "e-control-spritpreisrechner": {
     "status": "live",
     "http": 200,
-    "ms": 960,
-    "checked": "2026-12-21T11:39:50.668Z"
+    "ms": 969,
+    "checked": "2026-12-21T11:47:38.189Z"
   },
   "ehyd": {
     "status": "live",
     "http": 200,
-    "ms": 1088,
-    "checked": "2026-12-21T11:39:50.668Z"
+    "ms": 1458,
+    "checked": "2026-12-21T11:47:38.189Z"
+  },
+  "engerwitzdorf-open-data": {
+    "status": "degraded",
+    "http": 404,
+    "ms": 172,
+    "checked": "2026-12-21T11:47:38.189Z"
   },
   "geosphere-data-hub": {
     "status": "live",
     "http": 200,
-    "ms": 816,
-    "checked": "2026-12-21T11:39:50.668Z"
+    "ms": 1402,
+    "checked": "2026-12-21T11:47:38.189Z"
+  },
+  "hydro-ooe": {
+    "status": "live",
+    "http": 200,
+    "ms": 1440,
+    "checked": "2026-12-21T11:47:38.189Z"
+  },
+  "land-ooe-open-data": {
+    "status": "live",
+    "http": 200,
+    "ms": 1308,
+    "checked": "2026-12-21T11:47:38.189Z"
+  },
+  "linz-ag-linien-efa": {
+    "status": "live",
+    "http": 200,
+    "ms": 1850,
+    "checked": "2026-12-21T11:47:38.189Z"
+  },
+  "linz-open-data": {
+    "status": "live",
+    "http": 200,
+    "ms": 844,
+    "checked": "2026-12-21T11:47:38.189Z"
   },
   "mobilitaetsverbuende-fahrplandaten": {
     "status": "live",
     "http": 200,
-    "ms": 1564,
-    "checked": "2026-12-21T11:39:50.668Z"
+    "ms": 1203,
+    "checked": "2026-12-21T11:47:38.189Z"
   },
   "offenerhaushalt": {
     "status": "live",
     "http": 403,
-    "ms": 686,
-    "checked": "2026-12-21T11:39:50.668Z"
+    "ms": 207,
+    "checked": "2026-12-21T11:47:38.189Z"
   },
   "open-spending-austria": {
     "status": "live",
     "http": 200,
-    "ms": 1597,
-    "checked": "2026-12-21T11:39:50.668Z"
+    "ms": 1278,
+    "checked": "2026-12-21T11:47:38.189Z"
   },
   "parlament-open-data": {
     "status": "live",
     "http": 200,
-    "ms": 1485,
-    "checked": "2026-12-21T11:39:50.668Z"
+    "ms": 1178,
+    "checked": "2026-12-21T11:47:38.189Z"
   },
   "ris-ogd": {
     "status": "live",
     "http": 200,
-    "ms": 1157,
-    "checked": "2026-12-21T11:39:50.668Z"
+    "ms": 933,
+    "checked": "2026-12-21T11:47:38.189Z"
   },
   "statcuber": {
     "status": "live",
     "http": 200,
-    "ms": 2417,
-    "checked": "2026-12-21T11:39:50.668Z"
+    "ms": 1661,
+    "checked": "2026-12-21T11:47:38.189Z"
   },
   "statistik-austria-mcp": {
     "status": "live",
     "http": 200,
-    "ms": 1845,
-    "checked": "2026-12-21T11:39:50.668Z"
+    "ms": 1733,
+    "checked": "2026-12-21T11:47:38.189Z"
   },
   "statistik-austria-ogd": {
     "status": "live",
     "http": 200,
-    "ms": 1294,
-    "checked": "2026-12-21T11:39:50.668Z"
+    "ms": 1290,
+    "checked": "2026-12-21T11:47:38.189Z"
   },
   "wien-ogd": {
     "status": "live",
     "http": 200,
-    "ms": 1064,
-    "checked": "2026-12-21T11:39:50.668Z"
+    "ms": 1020,
+    "checked": "2026-12-21T11:47:38.189Z"
   },
   "wiener-linien-echtzeit": {
     "status": "live",
     "http": 200,
-    "ms": 1111,
-    "checked": "2026-12-21T11:39:50.668Z"
+    "ms": 1261,
+    "checked": "2026-12-21T11:47:38.189Z"
   },
   "zuugle": {
     "status": "live",
     "http": 200,
-    "ms": 787,
-    "checked": "2026-12-21T11:39:50.668Z"
+    "ms": 779,
+    "checked": "2026-12-21T11:47:38.189Z"
   }
 }
