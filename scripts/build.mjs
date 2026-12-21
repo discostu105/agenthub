@@ -45,75 +45,39 @@ export function locate(region) {
 }
 
 const MAP = { k: 146, lon0: 9.45, lat1: 49.07, cos: Math.cos((47.7 * Math.PI) / 180), width: 765, height: 395 };
-const project = ([lon, lat]) => [((lon - MAP.lon0) * MAP.cos * MAP.k).toFixed(1), ((MAP.lat1 - lat) * MAP.k).toFixed(1)];
-const plural = (n) => `${n} ${n === 1 ? 'Eintrag' : 'Einträge'}`;
+const project = ([lon, lat]) => [Number(((lon - MAP.lon0) * MAP.cos * MAP.k).toFixed(1)), Number(((MAP.lat1 - lat) * MAP.k).toFixed(1))];
+const num = (n) => n.toLocaleString('de-AT');
 
-function mapSection(items) {
-  const counts = {};
-  for (const e of items) counts[e.land] = (counts[e.land] ?? 0) + 1;
-  const lands = Object.entries(GEO).map(([name, rings]) => {
-    const d = rings.map((ring) => `M${ring.map((p) => project(p).join(' ')).join('L')}Z`).join('');
-    return `<path class="land${counts[name] ? ' has' : ''}" data-land="${esc(name)}" fill-rule="evenodd" d="${d}"><title>${esc(name)}: ${plural(counts[name] ?? 0)}</title></path>`;
-  }).join('');
-  // Small dots: every municipality that publishes open data on data.gv.at, sized by how much. Large dots: places with entries of their own.
-  const publishing = readJson(join(CATALOG, 'publishers.json'), []).filter((p) => p.level === 'gemeinde' && p.lon).map((p) => {
-    const [x, y] = project([p.lon, p.lat]);
-    // Nearly every municipality has a few dozen budget datasets; larger dots mark those that publish clearly more.
-    const r = p.count >= 100 ? 4 : p.count >= 45 ? 2.4 : 1;
-    return `<circle class="pub${p.count >= 45 ? ' active' : ''}" cx="${x}" cy="${y}" r="${r}"><title>${esc(p.place)}: ${p.count} ${p.count === 1 ? 'Datensatz' : 'Datensätze'}</title></circle>`;
-  }).join('');
-  const dots = publishing + [...new Set(items.map((e) => e.place).filter(Boolean))].map((place) => {
-    const [x, y] = project([PLACES[place].lon, PLACES[place].lat]);
-    return `<circle class="place" cx="${x}" cy="${y}" r="4.5"><title>${esc(place)}</title></circle>`;
-  }).join('');
-  const button = (land, label, n, pressed = false) =>
-    `<button type="button" class="chip" data-land="${esc(land)}" aria-pressed="${pressed}"${n === 0 ? ' disabled' : ''}>${esc(label)}${n === null ? '' : ` <span class="n">${n}</span>`}</button>`;
-  return `<section class="where" aria-label="Nach Region filtern">
-  <svg class="map" viewBox="0 0 ${MAP.width} ${MAP.height}" role="img" aria-label="Karte der österreichischen Bundesländer. Die Auswahl geht auch über die Schaltflächen daneben.">${lands}${dots}</svg>
-  <div class="regions" role="group" aria-label="Region">
-    ${button('', 'Alle Regionen', null, true)}
-    ${button('AT', 'Österreichweit', counts.AT ?? 0)}
-    ${Object.keys(GEO).map((name) => button(name, name, counts[name] ?? 0)).join('\n    ')}
-    <p class="credit">Graue Punkte zeigen Gemeinden mit offenen Daten auf data.gv.at, größere jene mit besonders vielen Datensätzen. Rote Punkte sind Orte mit eigenen Einträgen. Grenzen: Statistik Austria, vereinfacht von Flooh Perlot, CC BY 4.0.</p>
-  </div>
-</section>`;
+// The small night map on the start page: state outlines and one light per municipality that publishes open data.
+export function lightsData() {
+  const lands = Object.values(GEO).map((rings) => rings.map((ring) => `M${ring.map((p) => project(p).join(' ')).join('L')}Z`).join(''));
+  const lights = readJson(join(CATALOG, 'publishers.json'), []).filter((p) => p.level === 'gemeinde' && p.lon).map((p) => [...project([p.lon, p.lat]), p.count]);
+  return { width: MAP.width, height: MAP.height, lands, lights };
 }
 
-// Small diagram of the direct neighbours of an entry: what it builds on (left) and what builds on it (right).
-function neighbourSvg(e, byId) {
-  const left = e.builds_on ?? [];
-  const right = e.used_by;
-  if (!left.length && !right.length) return '';
-  const rows = Math.max(left.length, right.length, 1);
-  const boxW = 210, boxH = 38, gap = 14, width = 760, height = rows * (boxH + gap) + gap;
-  const short = (text) => (text.length > 25 ? `${text.slice(0, 24)}…` : text);
-  const yFor = (i, n) => gap + ((rows - n) * (boxH + gap)) / 2 + i * (boxH + gap);
-  const cx = (width - boxW) / 2, cy = (height - boxH) / 2;
-  const box = (x, y, name, cls) => `<rect class="${cls}" x="${x}" y="${y}" width="${boxW}" height="${boxH}"/><text x="${x + boxW / 2}" y="${y + boxH / 2}" class="${cls}">${esc(short(name))}</text>`;
-  const side = (ids, x, fromLeft) => ids.map((id, i) => {
-    const y = yFor(i, ids.length);
-    const line = fromLeft
-      ? `<line x1="${x + boxW}" y1="${y + boxH / 2}" x2="${cx - 7}" y2="${cy + boxH / 2}" marker-end="url(#tip)"/>`
-      : `<line x1="${cx + boxW}" y1="${cy + boxH / 2}" x2="${x - 7}" y2="${y + boxH / 2}" marker-end="url(#tip)"/>`;
-    return `${line}<a href="../${id}/">${box(x, y, byId.get(id).name, 'other')}</a>`;
-  }).join('');
-  return `<svg class="neighbours" viewBox="0 0 ${width} ${height}" aria-hidden="true">
-<defs><marker id="tip" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="8" markerHeight="8" orient="auto"><path d="M0 0L8 4L0 8Z"/></marker></defs>
-${side(left, 0, true)}${side(right, width - boxW, false)}${box(cx, cy, e.name, 'self')}
-</svg>`;
-}
-
+// Ranking. Availability scales everything; on top come reuse by other entries, how well the entry documents itself,
+// how recent it is and, for repositories, GitHub stars. Explained for readers on the page "Über".
 export function score(entry, status, metrics, dependents) {
-  const availability = { live: 40, unverified: 20, degraded: 10, down: 0 }[status];
-  let sum = availability + Math.min(dependents, 2) * 15;
+  const available = { live: 1, unverified: 0.7, degraded: 0.5, down: 0 }[status];
+  const reuse = 30 * Math.min(1, Math.log2(1 + dependents) / Math.log2(1 + 200));
+  const substance = (entry.urls.docs || entry.urls.spec ? 6 : 0) + (entry.example ? 4 : 0) + (entry.access?.license || metrics?.license ? 4 : 0) + (entry.access?.auth && entry.access.auth !== 'unknown' ? 6 : 0);
+  let fresh;
+  let sum = 0;
   let max = 70;
   if (metrics) {
-    max += 30;
-    sum += 20 * Math.min(1, Math.log10((metrics.stars ?? 0) + 1) / 3.5);
     const age = (Date.now() - Date.parse(metrics.pushed ?? 0)) / 86400000;
-    sum += age < 90 ? 10 : age < 365 ? 5 : 0;
+    fresh = age < 90 ? 20 : age < 365 ? 12 : age < 1095 ? 5 : 0;
+    max += 20;
+    sum += 20 * Math.min(1, Math.log10((metrics.stars ?? 0) + 1) / 3.5);
+  } else if (entry.since) {
+    const age = new Date().getFullYear() - entry.since;
+    fresh = age <= 0 ? 20 : age === 1 ? 14 : age <= 3 ? 8 : age <= 6 ? 3 : 0;
+  } else {
+    // Sources without a date are judged by being reachable: a live API is current by definition.
+    fresh = entry.type === 'api' || entry.type === 'data-service' ? 14 : 0;
   }
-  return Math.round((100 * sum) / max);
+  sum += reuse + substance + fresh;
+  return Math.round((100 * available * sum) / max);
 }
 
 export function assemble(entries, statusMap, metricsMap) {
@@ -146,7 +110,10 @@ function asset(root, name) {
 
 const esc = (v) => String(v ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 
-function page({ title, description, root, body, bodyClass = '' }) {
+const NAV = [['karte', 'Karte', 'atlas/'], ['katalog', 'Katalog', '#katalog'], ['entwickler', 'Für Entwickler', 'entwickler/'], ['ueber', 'Über', 'ueber/']];
+
+function page({ title, description, root, body, bodyClass = '', active = '' }) {
+  const nav = NAV.map(([id, label, href]) => `<a href="${root}${href === '#katalog' && active === 'katalog' ? '#katalog' : href}"${id === active ? ' aria-current="page"' : ''}>${label}</a>`).join('\n    ');
   return `<!doctype html>
 <html lang="de">
 <head>
@@ -154,24 +121,26 @@ function page({ title, description, root, body, bodyClass = '' }) {
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>${esc(title)}</title>
 <meta name="description" content="${esc(description)}">
+<meta name="theme-color" content="#0b1020">
 <link rel="stylesheet" href="${asset(root, 'style.css')}">
 <link rel="alternate" type="application/json" href="${root}api/v1/catalog.json" title="Katalog als JSON">
 </head>
 <body${bodyClass ? ` class="${bodyClass}"` : ''}>
+<a class="skip" href="#inhalt">Zum Inhalt springen</a>
 <header class="top">
+  <div class="topin">
   <a class="brand" href="${root || './'}"><span class="flag" aria-hidden="true"></span>${esc(config.title)}</a>
   <nav aria-label="Hauptnavigation">
-    <a href="${root}atlas/">Atlas</a>
-    <a href="${root}api/v1/catalog.json">JSON-API</a>
-    <a href="${root}llms.txt">llms.txt</a>
-    <a href="${esc(config.repo)}/issues/new?template=eintrag.yml">Eintrag vorschlagen</a>
+    ${nav}
   </nav>
+  </div>
 </header>
 ${body}
 <footer class="foot">
-  <p>Einträge werden automatisch gefunden, beschrieben und täglich geprüft. Beschreibungen können Fehler enthalten.
-  <a href="${esc(config.repo)}/issues/new">Fehler melden</a></p>
-  <p><a href="${esc(config.repo)}">Quellcode und Daten auf GitHub</a>${config.imprint_html ? ` <a href="${root}impressum/">Impressum</a>` : ''}</p>
+  <div class="footin">
+  <p>Einträge werden automatisch gefunden und täglich geprüft. Beschreibungen können Fehler enthalten.</p>
+  <p><a href="${esc(config.repo)}/issues/new?template=eintrag.yml">Eintrag vorschlagen</a> <a href="${esc(config.repo)}/issues/new">Fehler melden</a> <a href="${esc(config.repo)}">Quellcode auf GitHub</a>${config.imprint_html ? ` <a href="${root}impressum/">Impressum</a>` : ''}</p>
+  </div>
 </footer>
 </body>
 </html>
@@ -182,94 +151,252 @@ function statusBadge(e) {
   return `<span class="status status-${e.status.state}">${STATUS_LABEL[e.status.state]}</span>`;
 }
 
-function indexPage(items) {
-  const rows = items.map((e, i) => `
-    <li class="row" data-id="${e.id}" data-level="${e.provider.level}" data-type="${e.type}" data-land="${esc(e.land)}" data-ai="${e.ai ? 1 : 0}" data-commercial="${e.commercial ? 1 : 0}"
-        data-text="${esc([e.name, e.summary, e.provider.name, e.tags.join(' '), e.region ?? ''].join(' ').toLowerCase())}">
-      <span class="rank">${i + 1}</span>
+const themeColor = (id) => THEMES.find((t) => t.id === id).color;
+const themeLabel = (id) => THEMES.find((t) => t.id === id).label;
+const mark = (e) => `<span class="tmark" style="--c:${themeColor(e.theme)}" title="${esc(themeLabel(e.theme))}"></span>`;
+const builders = (n) => (n === 1 ? '1 Eintrag baut darauf' : `${n} Einträge bauen darauf`);
+
+// Three short ways into the catalog, shown above the full list.
+function starts(items) {
+  const top = (list) => list.slice(0, 5);
+  const newest = Math.max(...items.map((e) => e.year ?? 0));
+  const blocks = [
+    { title: 'Meistgenutzte Quellen', more: ['?sort=nutzung#katalog', 'Alle nach Nutzung'], list: top([...items].filter((e) => e.used_by.length).sort((a, b) => b.used_by.length - a.used_by.length)), meta: (e) => `${e.used_by.length} Projekte` },
+    { title: `Neu im Jahr ${newest}`, more: ['?sort=neu#katalog', 'Alle nach Jahr'], list: top(items.filter((e) => e.year === newest)), meta: (e) => e.provider.name },
+    { title: 'Mit KI-Bezug', more: ['?ki=1#katalog', 'Alle mit KI-Bezug'], list: top(items.filter((e) => e.ai)), meta: (e) => TYPE_LABEL[e.type] },
+  ].filter((b) => b.list.length);
+  return `<section class="starts" id="starts" aria-label="Einstiege">
+${blocks.map((b) => `  <div class="start">
+    <h2>${esc(b.title)}</h2>
+    <ol>${b.list.map((e) => `<li>${mark(e)}<a href="e/${e.id}/">${esc(e.name)}</a><span>${esc(b.meta(e))}</span></li>`).join('')}</ol>
+    <a class="startmore" href="${b.more[0]}">${b.more[1]}</a>
+  </div>`).join('\n')}
+</section>`;
+}
+
+function indexPage(items, resourceCount) {
+  const rows = items.map((e) => `
+    <li class="row" data-id="${e.id}" data-level="${e.provider.level}" data-type="${e.type}" data-theme="${e.theme}" data-land="${esc(e.land)}" data-ai="${e.ai ? 1 : 0}" data-commercial="${e.commercial ? 1 : 0}" data-score="${e.score}" data-year="${e.year ?? 0}" data-used="${e.used_by.length}" data-tags="${esc([...e.tags, e.region ?? ''].join(' ').toLowerCase())}">
+      ${mark(e)}
       <div class="main">
-        <a class="name" href="e/${e.id}/">${esc(e.name)}</a>
-        ${e.commercial ? '<span class="mark">kommerziell</span>' : ''}${e.ai ? '<span class="mark">KI</span>' : ''}
+        <a class="name" href="e/${e.id}/">${esc(e.name)}</a>${e.commercial ? '<span class="mark">kommerziell</span>' : ''}${e.ai ? '<span class="mark">KI</span>' : ''}
         <p class="summary">${esc(e.summary)}</p>
+        <p class="meta">${esc(e.provider.name)}, ${TYPE_LABEL[e.type]}${e.year ? `, seit ${e.year}` : ''}${e.status.state === 'live' ? '' : ` ${statusBadge(e)}`}</p>
       </div>
-      <span class="provider">${esc(e.provider.name)}</span>
-      <span class="type">${TYPE_LABEL[e.type]}</span>
-      ${statusBadge(e)}
-      <span class="score" title="Bewertung aus Verfügbarkeit, GitHub-Aktivität und Zahl der darauf aufbauenden Einträge"><span class="bar"><i style="width:${e.score}%"></i></span>${e.score}</span>
+      ${e.used_by.length ? `<p class="use"><b>${e.used_by.length}</b> ${e.used_by.length === 1 ? 'Eintrag baut darauf' : 'bauen darauf'}</p>` : ''}
     </li>`).join('');
   const types = Object.entries(TYPE_LABEL).filter(([t]) => items.some((e) => e.type === t));
+  const levels = Object.entries(LEVEL_LABEL).filter(([l]) => items.some((e) => e.provider.level === l));
+  const lands = ['AT', ...Object.keys(GEO)].filter((l) => items.some((e) => e.land === l));
+  const themes = THEMES.filter((t) => items.some((e) => e.theme === t.id));
+  const publishers = readJson(join(CATALOG, 'publishers.json'), []).filter((p) => p.level === 'gemeinde' && p.lon).length;
   return page({
     title: `${config.title}: APIs, Daten und Projekte aus Österreich`,
     description: 'Offener, automatisch gepflegter Katalog für APIs, Datendienste und Projekte mit Österreich-Bezug. Für Menschen durchsuchbar, für Agenten per JSON und MCP abrufbar.',
     root: '',
-    body: `<main>
+    active: 'katalog',
+    bodyClass: 'home',
+    body: `<main id="inhalt">
 <section class="hero">
-  <h1>Womit man in Österreich bauen kann</h1>
-  <p class="lede">Öffentliche APIs, offene Daten und die Projekte, die daraus entstehen. Täglich automatisch geprüft, nach Nutzen gereiht.</p>
-  <label class="search"><span class="sr">Katalog durchsuchen</span>
-    <input id="q" type="search" placeholder="Suchen: Wetter, Öffi, Recht, MCP" autocomplete="off">
-  </label>
-  <div class="filters" role="group" aria-label="Filter">
-    <button type="button" class="chip" data-type="" aria-pressed="true">Alle</button>
-    ${types.map(([t, label]) => `<button type="button" class="chip" data-type="${t}" aria-pressed="false">${label === 'API' ? 'APIs' : label + 'e'}</button>`).join('\n    ')}
-    <label class="check"><input type="checkbox" id="ai"> nur mit KI-Bezug</label>
-    <label class="check"><input type="checkbox" id="free"> ohne kommerzielle Angebote</label>
-  </div>
-  <div class="filters levels" role="group" aria-label="Ebene">
-    <button type="button" class="chip" data-level="" aria-pressed="true">Alle Ebenen</button>
-    ${Object.entries(LEVEL_LABEL).filter(([l]) => items.some((e) => e.provider.level === l)).map(([l, label]) => `<button type="button" class="chip" data-level="${l}" aria-pressed="false">${label === 'Gemeinde' ? 'Städte und Gemeinden' : label}</button>`).join('\n    ')}
+  <div class="heroin">
+    <div class="herotext">
+      <h1>Womit man in Österreich bauen kann</h1>
+      <p class="lede">Öffentliche APIs, offene Daten und die Projekte, die daraus entstehen. Täglich automatisch geprüft.</p>
+      <label class="search"><span class="sr">Katalog durchsuchen</span>
+        <input id="q" type="search" placeholder="Suchen: Wetter, Öffi, Flächenwidmung, MCP" autocomplete="off">
+      </label>
+      <p class="figures"><a href="#katalog"><b>${num(items.length)}</b> Einträge</a><a href="atlas/"><b>${num(publishers)}</b> Gemeinden mit offenen Daten</a><a href="#katalog"><b>${num(resourceCount)}</b> durchsuchbare Inhalte</a></p>
+    </div>
+    <a class="heromap" href="atlas/" aria-label="Karte öffnen: jede Gemeinde mit offenen Daten als Lichtpunkt">
+      <canvas id="lights" width="${MAP.width}" height="${MAP.height}"></canvas>
+      <span class="heromapcta">Karte öffnen</span>
+    </a>
   </div>
 </section>
-${mapSection(items)}
-<section aria-label="Katalog">
-  <p class="count" id="count" aria-live="polite">${items.length} Einträge</p>
+${starts(items)}
+<section class="catalog" id="katalog" aria-label="Katalog">
+  <div class="toolbar">
+    <p class="count" id="count" aria-live="polite">${items.length} Einträge</p>
+    <button type="button" class="chip ftoggle" id="ftoggle" aria-expanded="false" aria-controls="fbox">Filter</button>
+    <label class="pick sortpick">Reihung
+      <select id="sort"><option value="">Empfohlen</option><option value="nutzung">Meistgenutzt</option><option value="neu">Neueste</option><option value="name">Name</option></select>
+    </label>
+  </div>
+  <div class="fbox" id="fbox">
+    <div class="filters" role="group" aria-label="Art">
+      <button type="button" class="chip" data-type="" aria-pressed="true">Alle Arten</button>
+      ${types.map(([t, label]) => `<button type="button" class="chip" data-type="${t}" aria-pressed="false">${label === 'API' ? 'APIs' : label + 'e'}</button>`).join('\n      ')}
+    </div>
+    <div class="filters" role="group" aria-label="Thema">
+      <button type="button" class="chip" data-theme="" aria-pressed="true">Alle Themen</button>
+      ${themes.map((t) => `<button type="button" class="chip tchip" data-theme="${t.id}" style="--c:${t.color}" aria-pressed="false">${t.label}</button>`).join('\n      ')}
+    </div>
+    <div class="filters">
+      <label class="pick">Ebene
+        <select id="level"><option value="">Alle</option>${levels.map(([l, label]) => `<option value="${l}">${label === 'Gemeinde' ? 'Städte und Gemeinden' : label}</option>`).join('')}</select>
+      </label>
+      <label class="pick">Region
+        <select id="land"><option value="">Alle</option>${lands.map((l) => `<option value="${esc(l)}">${l === 'AT' ? 'Österreichweit' : esc(l)}</option>`).join('')}</select>
+      </label>
+      <label class="check"><input type="checkbox" id="ai"> nur mit KI-Bezug</label>
+      <label class="check"><input type="checkbox" id="free"> ohne kommerzielle Angebote</label>
+      <button type="button" class="chip reset" id="reset" hidden>Filter zurücksetzen</button>
+    </div>
+  </div>
   <ol class="list" id="list">${rows}
   </ol>
   <p class="more"><button type="button" class="chip" id="more" hidden>Mehr anzeigen</button></p>
   <p class="empty" id="empty" hidden>Kein Eintrag passt zu dieser Suche. Fehlt etwas? <a href="${esc(config.repo)}/issues/new?template=eintrag.yml">Eintrag vorschlagen</a></p>
 </section>
 </main>
+<script src="${asset('', 'hero.js')}" defer></script>
 <script src="${asset('', 'app.js')}" defer></script>`,
   });
 }
 
-function entryPage(e, byId) {
-  const link = (id) => `<li><a href="../${id}/">${esc(byId.get(id).name)}</a></li>`;
+function entryPage(e, byId, items) {
+  const card = (id) => {
+    const o = byId.get(id);
+    return `<li><a href="../${id}/">${mark(o)}<b>${esc(o.name)}</b><span>${TYPE_LABEL[o.type]}, ${esc(o.provider.name)}</span></a></li>`;
+  };
+  const cards = (ids) => {
+    const sorted = [...ids].sort((a, b) => byId.get(b).score - byId.get(a).score);
+    const first = sorted.slice(0, 12), rest = sorted.slice(12);
+    return `<ul class="cards">${first.map(card).join('')}</ul>${rest.length ? `<details class="allrel"><summary>Alle ${ids.length} zeigen</summary><ul class="cards">${rest.map(card).join('')}</ul></details>` : ''}`;
+  };
   const fact = (label, value) => (value ? `<div><dt>${label}</dt><dd>${value}</dd></div>` : '');
   const links = [['Website', e.urls.home], ['Dokumentation', e.urls.docs], ['Spezifikation', e.urls.spec], ['Quellcode', e.urls.repo]]
     .filter(([, url]) => url)
-    .map(([label, url]) => `<li><a href="${esc(url)}" rel="noopener">${label}</a></li>`).join('');
+    .map(([label, url], i) => `<li><a${i === 0 ? ' class="primary"' : ''} href="${esc(url)}" rel="noopener">${label}</a></li>`).join('');
   const checked = e.status.checked ? `, geprüft am ${new Date(e.status.checked).toLocaleDateString('de-AT', { timeZone: 'Europe/Vienna' })}` : '';
+  const related = new Set([e.id, ...(e.builds_on ?? []), ...e.used_by]);
+  const base = e.builds_on?.[0];
+  const similar = items.filter((o) => !related.has(o.id) && o.theme === e.theme && o.type === e.type)
+    .sort((a, b) => (b.builds_on?.[0] === base && base ? 1 : 0) - (a.builds_on?.[0] === base && base ? 1 : 0) || b.score - a.score).slice(0, 4);
+  const LEVEL_ONE = { bund: 'Bund', land: 'Land', gemeinde: 'Stadt oder Gemeinde', forschung: 'Forschung', community: 'Community', unternehmen: 'Unternehmen' };
   return page({
     title: `${e.name} | ${config.title}`,
     description: e.summary,
     root: '../../',
-    body: `<main class="entry">
-<p class="back"><a href="../../">Zurück zum Katalog</a></p>
+    body: `<main class="entry" id="inhalt">
+<p class="crumbs"><a href="../../#katalog">Katalog</a> <a href="../../?thema=${e.theme}#katalog">${mark(e)}${esc(themeLabel(e.theme))}</a></p>
 <h1>${esc(e.name)}</h1>
 <p class="lede">${esc(e.summary)}</p>
-<ul class="links">${links}</ul>
+<ul class="links">${links}<li><a href="../../atlas/?e=${e.id}&amp;focus=1">Verknüpfungen im Atlas</a></li></ul>
 <dl class="facts">
-  ${fact('Anbieter', `${esc(e.provider.name)} (${LEVEL_LABEL[e.provider.level]})`)}
-  ${fact('Art', TYPE_LABEL[e.type] + (e.commercial ? ', kommerzielles Angebot' : ''))}
-  ${fact('Zugang', AUTH_LABEL[e.access.auth])}
+  ${fact('Anbieter', esc(e.provider.name))}
+  ${fact('Ebene', LEVEL_ONE[e.provider.level])}
+  ${fact('Art', TYPE_LABEL[e.type] + (e.commercial ? ', kommerzielles Angebot' : '') + (e.ai ? ', mit KI-Bezug' : ''))}
+  ${fact('Zugang', e.access.auth === 'unknown' ? '' : AUTH_LABEL[e.access.auth])}
   ${fact('Lizenz', esc(e.access.license ?? e.metrics?.license ?? ''))}
   ${fact('Formate', esc((e.access.formats ?? []).join(', ')))}
-  ${fact('Region', esc(e.region))}
+  ${fact('Region', esc(e.region === 'AT' ? 'Österreichweit' : e.region))}
+  ${fact('Seit', e.year ?? '')}
   ${fact('Status', `${statusBadge(e)}${checked}`)}
-  ${fact('GitHub', e.metrics ? `${e.metrics.stars} Sterne` : '')}
-  ${fact('Bewertung', `${e.score} von 100`)}
+  ${fact('GitHub', e.metrics ? `${num(e.metrics.stars)} Sterne` : '')}
+  ${fact('Reihung', `${e.score} von 100 <a class="why" href="../../ueber/#reihung">Wie das entsteht</a>`)}
   ${fact('Schlagwörter', esc(e.tags.join(', ')))}
   ${fact('Inhalte', e.resources.length ? `<a href="#inhalte">${kindSummary(e.resources)}</a>` : '')}
 </dl>
 ${e.example ? `<h2>Beispielaufruf</h2><pre><code>${esc(e.example)}</code></pre>` : ''}
+${e.builds_on?.length ? `<h2>Baut auf</h2>${cards(e.builds_on)}` : ''}
+${e.used_by.length ? `<h2>${builders(e.used_by.length)}</h2>${cards(e.used_by)}` : ''}
 ${resourcesSection(e)}
-${neighbourSvg(e, byId)}
-${e.builds_on?.length ? `<h2>Baut auf</h2><ul class="rel">${e.builds_on.map(link).join('')}</ul>` : ''}
-${e.used_by.length ? `<h2>Wird genutzt von</h2><ul class="rel">${e.used_by.map(link).join('')}</ul>` : ''}
-<p class="note">${e.provenance.generated === 'llm' ? 'Diese Beschreibung wurde automatisch erstellt.' : ''}${e.provenance.source === 'datagvat' ? 'Beschreibung übernommen aus der Meldung auf data.gv.at.' : ''}
-Aufgenommen am ${new Date(e.provenance.added).toLocaleDateString('de-AT')}.
-<a href="../../api/v1/entries/${e.id}.json">Eintrag als JSON</a> <a href="../../atlas/?e=${e.id}">Im Atlas zeigen</a></p>
+${similar.length ? `<h2>Ähnliche Einträge</h2><ul class="cards">${similar.map((o) => card(o.id)).join('')}</ul>` : ''}
+<p class="note">${e.provenance.generated === 'llm' ? 'Diese Beschreibung wurde automatisch erstellt. ' : ''}${e.provenance.source === 'datagvat' ? 'Beschreibung übernommen aus der Meldung auf data.gv.at. ' : ''}Aufgenommen am ${new Date(e.provenance.added).toLocaleDateString('de-AT')}.
+<a href="../../api/v1/entries/${e.id}.json">Eintrag als JSON</a> <a href="${esc(config.repo)}/issues/new">Fehler melden</a></p>
+</main>
+${e.resources.length ? `<script src="${asset('../../', 'detail.js')}" defer></script>` : ''}`,
+  });
+}
+
+function developersPage(items, resourceCount) {
+  const sample = items.find((e) => e.id === 'wiener-linien-echtzeit') ?? items[0];
+  const row = (path, what) => `<tr><td><a href="../${path}"><code>/${path}</code></a></td><td>${what}</td></tr>`;
+  return page({
+    title: `Für Entwickler | ${config.title}`,
+    description: 'Der ganze Katalog als JSON, als llms.txt und als MCP-Server. Ohne Anmeldung, ohne Schlüssel.',
+    root: '../',
+    active: 'entwickler',
+    body: `<main class="entry prose" id="inhalt">
+<h1>Für Entwickler und Agenten</h1>
+<p class="lede">Alles, was diese Seite zeigt, gibt es auch maschinenlesbar. Ohne Anmeldung, ohne Schlüssel, als statische Dateien, die einmal täglich neu gebaut werden.</p>
+
+<h2 id="api">JSON-API</h2>
+<table class="tbl">
+<thead><tr><th>Adresse</th><th>Inhalt</th></tr></thead>
+<tbody>
+${row('api/v1/catalog.json', `Alle ${num(items.length)} Einträge mit Beschreibung, Adressen, Zugang, Status, Reihung und Verknüpfungen (<code>builds_on</code>, <code>used_by</code>)`)}
+${row(`api/v1/entries/${sample.id}.json`, 'Ein einzelner Eintrag samt seiner Inhalte im Feld <code>resources</code>. Die Kennung steht in der Adresse jeder Eintragsseite')}
+${row('api/v1/resources.json', `Alle ${num(resourceCount)} Endpunkte, Kartenebenen und Datensätze der Quellen als kompakte Liste`)}
+${row('api/v1/atlas.json', 'Die Daten hinter der Karte: Einträge, Themen, Gemeinden mit Koordinaten und Datensatzzahl')}
+${row('api/v1/schema.json', 'JSON Schema eines Eintrags')}
+</tbody>
+</table>
+<pre><code>curl -s ${SITE_URL}/api/v1/catalog.json | jq '.entries[] | select(.type == "api") | .name'</code></pre>
+<p>Die Adressen unter <code>/api/v1/</code> bleiben stabil. Neue Felder können dazukommen, bestehende werden nicht umbenannt.</p>
+
+<h2 id="llms">llms.txt</h2>
+<p>Unter <a href="../llms.txt"><code>/llms.txt</code></a> steht der Katalog als eine Textdatei: je Eintrag eine Zeile mit Name, Art, Anbieter, Beschreibung und der Adresse des JSON. Gedacht für Sprachmodelle, die sich schnell einen Überblick holen.</p>
+
+<h2 id="mcp">MCP-Server</h2>
+${config.mcp_url
+    ? `<p>Der MCP-Server läuft unter <code>${esc(config.mcp_url)}</code> und bietet vier Werkzeuge: <code>search_catalog</code>, <code>search_resources</code>, <code>get_entry</code> und <code>list_related</code>.</p>`
+    : `<p>Ein MCP-Server mit vier Werkzeugen (<code>search_catalog</code>, <code>search_resources</code>, <code>get_entry</code>, <code>list_related</code>) liegt fertig im Repository unter <a href="${esc(config.repo)}/tree/main/mcp"><code>mcp/</code></a>. Er ist noch nicht öffentlich gehostet. Wer ihn selbst betreiben will, braucht ein Cloudflare-Konto und <code>npx wrangler deploy</code> im Ordner <code>mcp</code>.</p>`}
+
+<h2 id="daten">Die Rohdaten</h2>
+<p>Quelle der Wahrheit ist das <a href="${esc(config.repo)}">Git-Repository</a>: eine YAML-Datei je Eintrag unter <code>catalog/entries/</code>, dazu Prüfstatus, GitHub-Kennzahlen und die ausgelesenen Inhalte der Quellen. Jede Änderung ist dort nachvollziehbar.</p>
+<p>Die beschriebenen APIs und Datensätze selbst gehören ihren Anbietern und stehen unter deren Lizenzen. Die Lizenz steht, wo bekannt, beim Eintrag.</p>
+</main>`,
+  });
+}
+
+function aboutPage(items) {
+  const n = (f) => num(items.filter(f).length);
+  return page({
+    title: `Über | ${config.title}`,
+    description: 'Was der AI Hub Austria ist, wie Einträge hineinkommen, wie geprüft und wie gereiht wird.',
+    root: '../',
+    active: 'ueber',
+    body: `<main class="entry prose" id="inhalt">
+<h1>Was das hier ist</h1>
+<p class="lede">Ein offener Katalog dafür, womit man in Österreich Software bauen kann: öffentliche APIs und Daten von Bund, Ländern und Gemeinden, und die Projekte, die daraus entstanden sind.</p>
+<p>Zwei Dinge soll er leisten. Zeigen, was es gibt, damit niemand eine Schnittstelle zum dritten Mal sucht. Und zeigen, was andere schon daraus gebaut haben, damit man darauf aufsetzen kann, statt von vorn zu beginnen.</p>
+<p>Der Katalog ist ein privates Hobbyprojekt ohne kommerzielles Interesse. Er pflegt sich weitgehend selbst.</p>
+
+<h2 id="quellen">Woher die Einträge kommen</h2>
+<ul>
+<li><strong>${n((e) => e.provenance.source === 'seed')} Quellen von Hand angelegt:</strong> die APIs und Datenportale von Bund, Ländern und Städten, jeweils mit geprüfter Adresse.</li>
+<li><strong>${n((e) => e.provenance.source === 'datagvat')} Anwendungen von data.gv.at:</strong> dort melden Entwickler, was sie aus offenen Daten gebaut haben. Übernommen wird nur, was eine eigene, erreichbare Adresse hat.</li>
+<li><strong>${n((e) => e.provenance.source === 'github')} Projekte von GitHub:</strong> eine tägliche Suche findet Repositories mit Österreich-Bezug. Aufgenommen wird ein Fund erst, wenn der Bezug wörtlich in seiner eigenen Beschreibung steht.</li>
+<li><strong>Vorschläge:</strong> Jede und jeder kann einen <a href="${esc(config.repo)}/issues/new?template=eintrag.yml">Eintrag vorschlagen</a>. Es genügt eine Adresse.</li>
+</ul>
+<p>Was die Quellen im Einzelnen anbieten, liest der Katalog aus deren Selbstbeschreibung: OpenAPI-Dokumente, die Verzeichnisse von Geodiensten und die Datensatzlisten von data.gv.at. So werden auch einzelne Endpunkte, Kartenebenen und Datensätze durchsuchbar.</p>
+
+<h2 id="pruefung">Wie geprüft wird</h2>
+<p>Einmal täglich ruft eine automatische Prüfung jede Adresse auf. Antwortet sie, gilt der Eintrag als erreichbar. Antwortet sie 30 Tage lang nicht, wird der Eintrag archiviert und verschwindet aus der Liste. Aktuell sind ${n((e) => e.status.state === 'live')} von ${num(items.length)} Einträgen erreichbar.</p>
+
+<h2 id="reihung">Wie gereiht wird</h2>
+<p>Die Reihung ist eine Zahl von 0 bis 100 und entsteht ohne menschliches Zutun aus vier Dingen:</p>
+<ul>
+<li><strong>Wiederverwendung:</strong> Wie viele andere Einträge bauen darauf auf? Das zählt am meisten.</li>
+<li><strong>Auskunft:</strong> Gibt es Dokumentation, einen Beispielaufruf, eine bekannte Lizenz, klaren Zugang?</li>
+<li><strong>Aktualität:</strong> Bei Repositories der letzte Commit, bei gemeldeten Anwendungen das Meldejahr.</li>
+<li><strong>Zuspruch:</strong> Bei Repositories die GitHub-Sterne.</li>
+</ul>
+<p>Ist ein Eintrag nicht erreichbar, fällt die Zahl auf null. Zugriffszahlen dieser Seite fließen nicht ein, sie werden nicht erhoben.</p>
+
+<h2 id="grenzen">Was der Katalog nicht kann</h2>
+<ul>
+<li>Beschreibungen stammen aus den Quellen selbst oder wurden automatisch erstellt. Sie können Fehler enthalten.</li>
+<li>Die Markierung „KI-Bezug“ beruht auf Stichwörtern in der Beschreibung und ist unvollständig.</li>
+<li>Erreichbar heißt, dass die Adresse antwortet. Ob ein Dienst inhaltlich noch gepflegt wird, prüft niemand.</li>
+<li>Die meisten Gemeinden veröffentlichen vor allem ihre Budgetdaten. Viele Lichtpunkte auf der Karte bedeuten also nicht viele verschiedene Datenarten.</li>
+</ul>
+<p>Etwas stimmt nicht? <a href="${esc(config.repo)}/issues/new">Fehler melden</a>.</p>
+
+<h2 id="dank">Daten und Dank</h2>
+<p>Datensatzzahlen und Anwendungen: <a href="https://www.data.gv.at" rel="noopener">data.gv.at</a>. Grenzen der Bundesländer und Lage der Gemeinden: Statistik Austria, vereinfacht von Flooh Perlot, CC BY 4.0. Schrift: Archivo.</p>
 </main>`,
   });
 }
@@ -300,8 +427,7 @@ function resourcesSection(e) {
 <p class="rcount"><span id="rcount">${kindSummary(rs)}</span>, automatisch aus der Selbstbeschreibung der Quelle gelesen am ${new Date(e.resources_fetched).toLocaleDateString('de-AT', { timeZone: 'Europe/Vienna' })}.</p>
 ${rs.length > 12 ? '<label class="search small"><span class="sr">Inhalte durchsuchen</span><input id="rq" type="search" placeholder="Inhalte durchsuchen" autocomplete="off"></label>' : ''}
 <ul class="resources" id="resources">${items}</ul>
-<p class="empty" id="rempty" hidden>Kein Inhalt passt zu dieser Suche.</p>
-<script src="${asset('../../', 'detail.js')}" defer></script>`;
+<p class="empty" id="rempty" hidden>Kein Inhalt passt zu dieser Suche.</p>`;
 }
 
 // State capitals: entries that belong to a whole state are drawn around its capital on the night map.
@@ -326,33 +452,36 @@ function atlasPage(items, resourceCount) {
     description: 'Drei Ansichten auf den Katalog: wer worauf aufbaut, wo in Österreich offene Daten entstehen, und wie alles seit 2012 gewachsen ist.',
     root: '../',
     bodyClass: 'atlas-page',
-    body: `<main class="atlas">
-<h1 class="sr">Atlas der Quellen und Projekte</h1>
+    active: 'karte',
+    body: `<main class="atlas" id="inhalt">
+<h1 class="sr">Karte und Atlas der Quellen und Projekte</h1>
 <div class="abar">
   <div class="atabs" role="group" aria-label="Ansicht wählen">
     <button type="button" data-view="map" aria-pressed="true">Landkarte</button>
     <button type="button" data-view="flow" aria-pressed="false">Geflecht</button>
     <button type="button" data-view="time" aria-pressed="false">Zeitreise</button>
   </div>
-  <label class="asearch"><span class="sr">Im Atlas suchen</span>
-    <input id="aq" type="search" placeholder="Suchen lässt Treffer aufleuchten" autocomplete="off">
+  <label class="asearch"><span class="sr">In der Karte suchen</span>
+    <input id="aq" type="search" placeholder="Gemeinde oder Eintrag suchen" autocomplete="off">
   </label>
-  <div class="azoom" role="group" aria-label="Ausschnitt">
-    <button type="button" id="azout" aria-label="Verkleinern">−</button>
-    <button type="button" id="azin" aria-label="Vergrößern">+</button>
-    <button type="button" id="afit">Alles zeigen</button>
+  <div class="ascroll">
+    <div class="apresets" role="group" aria-label="Einstiege">
+      <button type="button" data-preset="gemeinde" aria-pressed="false">Meine Gemeinde</button>
+      <button type="button" data-preset="wien" aria-pressed="false">Wer nutzt Wiener Daten?</button>
+      <button type="button" data-preset="ki" aria-pressed="false">KI-Projekte</button>
+    </div>
+    <div id="alegend" class="alegend" role="group" aria-label="Thema hervorheben"></div>
   </div>
-  <div class="apresets" role="group" aria-label="Einstiege">
-    <button type="button" data-preset="wien" aria-pressed="false">Wer nutzt Wiener Daten?</button>
-    <button type="button" data-preset="ki" aria-pressed="false">KI-Projekte</button>
-    <button type="button" data-preset="gemeinde" aria-pressed="false">Meine Gemeinde</button>
-  </div>
-  <div id="alegend" class="alegend" role="group" aria-label="Thema hervorheben"></div>
-  <p id="astatus" class="astatus" aria-live="polite">Atlas wird geladen</p>
 </div>
 <div class="astage">
   <canvas id="atlas" tabindex="0"
-    aria-label="Atlas mit ${items.length} Einträgen und ${resourceCount} Inhalten in drei Ansichten: Geflecht zeigt Quellen und die Projekte, die darauf aufbauen. Landkarte zeigt jede Gemeinde mit offenen Daten. Zeitreise zeigt das Wachstum über die Jahre. Dieselben Daten stehen als Liste auf der Startseite."></canvas>
+    aria-label="Karte mit ${items.length} Einträgen und ${resourceCount} Inhalten in drei Ansichten: Landkarte zeigt jede Gemeinde mit offenen Daten. Geflecht zeigt Quellen und die Projekte, die darauf aufbauen. Zeitreise zeigt das Wachstum über die Jahre. Dieselben Daten stehen als Liste im Katalog."></canvas>
+  <p id="astatus" class="astatus" aria-live="polite">Karte wird geladen</p>
+  <div class="azoom" role="group" aria-label="Ausschnitt">
+    <button type="button" id="azin" aria-label="Vergrößern">+</button>
+    <button type="button" id="azout" aria-label="Verkleinern">−</button>
+    <button type="button" id="afit" aria-label="Alles zeigen" title="Alles zeigen">⤢</button>
+  </div>
   <div id="atime" class="atime" hidden>
     <button type="button" id="aplay">Abspielen</button>
     <label><span class="sr">Jahr</span><input id="ayear" type="range" step="1"></label>
@@ -361,7 +490,6 @@ function atlasPage(items, resourceCount) {
   <p id="atip" class="atip" hidden></p>
   <aside id="apanel" class="apanel" hidden></aside>
 </div>
-<p class="ahint">Ziehen verschiebt, Mausrad oder zwei Finger zoomen, Antippen zeigt Details. Je näher, desto mehr steht da. Dieselben Daten gibt es als <a href="../">Liste</a>.</p>
 </main>
 <script src="${asset('../', 'atlas.js')}" defer></script>`,
   });
@@ -411,11 +539,11 @@ if (import.meta.url === `file://${process.argv[1]}`) {
   const font = existsSync(fontDir) && readdirSync(fontDir).find((f) => /^archivo-latin-wdth-normal\.woff2$/.test(f));
   if (font) cpSync(join(fontDir, font), join(DIST, 'assets', 'archivo.woff2'));
 
-  writeFileSync(join(DIST, 'index.html'), indexPage(items));
+  
   writeFileSync(join(DIST, '.nojekyll'), '');
   for (const e of items) {
     mkdirSync(join(DIST, 'e', e.id), { recursive: true });
-    writeFileSync(join(DIST, 'e', e.id, 'index.html'), entryPage(e, byId));
+    writeFileSync(join(DIST, 'e', e.id, 'index.html'), entryPage(e, byId, items));
     writeJson(join(DIST, 'api', 'v1', 'entries', `${e.id}.json`), e);
   }
   const slim = items.map(({ resources, ...rest }) => rest);
@@ -426,11 +554,17 @@ if (import.meta.url === `file://${process.argv[1]}`) {
   cpSync(join(CATALOG, 'schema.json'), join(DIST, 'api', 'v1', 'schema.json'));
   writeFileSync(join(DIST, 'llms.txt'), llmsTxt(items));
   writeFileSync(join(DIST, 'api', 'v1', 'atlas.json'), JSON.stringify(atlasData(items)));
+  writeFileSync(join(DIST, 'api', 'v1', 'lights.json'), JSON.stringify(lightsData()));
+  writeFileSync(join(DIST, 'index.html'), indexPage(items, index.length));
+  for (const [dir, html] of [['entwickler', developersPage(items, index.length)], ['ueber', aboutPage(items)]]) {
+    mkdirSync(join(DIST, dir), { recursive: true });
+    writeFileSync(join(DIST, dir, 'index.html'), html);
+  }
   mkdirSync(join(DIST, 'atlas'), { recursive: true });
   writeFileSync(join(DIST, 'atlas', 'index.html'), atlasPage(items, index.length));
   if (config.imprint_html) {
     mkdirSync(join(DIST, 'impressum'), { recursive: true });
-    writeFileSync(join(DIST, 'impressum', 'index.html'), page({ title: `Impressum | ${config.title}`, description: 'Impressum', root: '../', body: `<main class="entry"><h1>Impressum</h1>${config.imprint_html}</main>` }));
+    writeFileSync(join(DIST, 'impressum', 'index.html'), page({ title: `Impressum | ${config.title}`, description: 'Impressum', root: '../', body: `<main class="entry prose" id="inhalt"><h1>Impressum</h1>${config.imprint_html}</main>` }));
   }
   console.log(`${items.length} Einträge mit ${index.length} Inhalten gebaut${all.length > items.length ? `, ${all.length - items.length} archiviert` : ''}.`);
 }

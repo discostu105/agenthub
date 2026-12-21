@@ -84,8 +84,12 @@ test('score rewards availability and dependents', () => {
   const e = entries[0];
   assert.ok(score(e, 'live', null, 0) > score(e, 'unverified', null, 0));
   assert.ok(score(e, 'live', null, 2) > score(e, 'live', null, 0));
-  assert.equal(score(e, 'live', null, 2), 100);
-  assert.equal(score(e, 'down', null, 0), 0);
+  assert.ok(score(e, 'live', null, 200) > score(e, 'live', null, 20));
+  assert.ok(score(e, 'live', null, 5000) <= 100);
+  assert.equal(score(e, 'down', null, 50), 0);
+  const bare = { type: 'project', urls: { home: 'https://example.at' }, access: { auth: 'unknown' } };
+  assert.ok(score({ ...bare, since: new Date().getFullYear() }, 'live', null, 0) > score({ ...bare, since: 2013 }, 'live', null, 0));
+  assert.ok(score({ ...bare, urls: { ...bare.urls, docs: 'https://example.at/docs' } }, 'live', null, 0) > score(bare, 'live', null, 0));
 });
 
 const assembled = assemble(entries, {}, {});

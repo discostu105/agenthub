@@ -1,31 +1,22 @@
-// Filters the server-rendered list. Without JavaScript the full list stays visible.
+// Filters, sorts and pages the server-rendered list. Without JavaScript the full list stays visible.
+// Every setting is mirrored in the address, so a filtered list can be linked.
 (function () {
-  var q = document.getElementById('q');
-  var ai = document.getElementById('ai');
-  var free = document.getElementById('free');
-  var count = document.getElementById('count');
-  var empty = document.getElementById('empty');
-  var rows = Array.prototype.slice.call(document.querySelectorAll('#list .row'));
-  var chips = Array.prototype.slice.call(document.querySelectorAll('.filters .chip[data-type]'));
-  var levelChips = Array.prototype.slice.call(document.querySelectorAll('.levels .chip'));
-  var more = document.getElementById('more');
-  var PAGE = 40, limit = PAGE, level = '';
-  var regions = Array.prototype.slice.call(document.querySelectorAll('.regions .chip'));
-  var lands = Array.prototype.slice.call(document.querySelectorAll('.map .land'));
-  var type = '';
-  var land = '';
+  var $ = function (id) { return document.getElementById(id); };
+  var q = $('q'), ai = $('ai'), free = $('free'), count = $('count'), empty = $('empty'), more = $('more');
+  var levelPick = $('level'), landPick = $('land'), sortPick = $('sort'), reset = $('reset'), toggle = $('ftoggle'), box = $('fbox'), list = $('list'), starts = $('starts');
+  var rows = Array.prototype.slice.call(list.querySelectorAll('.row'));
+  var typeChips = Array.prototype.slice.call(document.querySelectorAll('.chip[data-type]'));
+  var themeChips = Array.prototype.slice.call(document.querySelectorAll('.chip[data-theme]'));
+  var PAGE = 40, limit = PAGE, type = '', theme = '';
+  var original = rows.slice();
 
-  function setLand(value) {
-    land = value;
-    limit = PAGE;
-    regions.forEach(function (b) { b.setAttribute('aria-pressed', String(b.dataset.land === land)); });
-    lands.forEach(function (p) { p.classList.toggle('on', p.dataset.land === land); });
-    apply();
-  }
+  rows.forEach(function (row) {
+    row._name = row.querySelector('.name').textContent.toLowerCase();
+    row._text = row.querySelector('.main').textContent.toLowerCase() + ' ' + row.dataset.tags;
+  });
 
   // Endpoints, layers and datasets of all sources, loaded once when the first search starts.
-  var resources = null;
-  var loading = false;
+  var resources = null, loading = false;
   function loadResources() {
     if (resources || loading) return;
     loading = true;
@@ -34,7 +25,6 @@
       apply();
     }).catch(function () { loading = false; });
   }
-
   function hitsFor(words) {
     var byEntry = {};
     if (!resources || !words.length) return byEntry;
@@ -43,7 +33,6 @@
     });
     return byEntry;
   }
-
   function showHits(row, labels, query) {
     var old = row.querySelector('.hits');
     if (old) old.remove();
@@ -58,58 +47,89 @@
     row.querySelector('.main').appendChild(p);
   }
 
+  function sortRows() {
+    var mode = sortPick.value, order;
+    if (!mode) order = original;
+    else {
+      order = original.slice().sort(function (a, b) {
+        if (mode === 'name') return a._name.localeCompare(b._name, 'de');
+        if (mode === 'neu') return b.dataset.year - a.dataset.year || b.dataset.score - a.dataset.score;
+        return b.dataset.used - a.dataset.used || b.dataset.score - a.dataset.score;
+      });
+    }
+    rows = order;
+    var frag = document.createDocumentFragment();
+    order.forEach(function (row) { frag.appendChild(row); });
+    list.appendChild(frag);
+  }
+
+  function state() {
+    return { q: q.value.trim(), art: type, thema: theme, ebene: levelPick.value, region: landPick.value, ki: ai.checked ? '1' : '', frei: free.checked ? '1' : '', sort: sortPick.value };
+  }
+  function writeAddress(s) {
+    var params = new URLSearchParams();
+    Object.keys(s).forEach(function (k) { if (s[k]) params.set(k, s[k]); });
+    var text = params.toString();
+    history.replaceState(null, '', location.pathname + (text ? '?' + text : '') + location.hash);
+  }
+
   function apply() {
-    var query = q.value.trim();
-    var words = query.toLowerCase().split(/\s+/).filter(Boolean);
+    var s = state();
+    var words = s.q.toLowerCase().split(/\s+/).filter(Boolean);
     var hits = hitsFor(words);
     var shown = 0;
     rows.forEach(function (row) {
       var d = row.dataset;
-      var inRow = words.every(function (w) { return d.text.indexOf(w) !== -1; });
-      var ok = (!type || d.type === type) && (!level || d.level === level) && (!land || d.land === land) && (!ai.checked || d.ai === '1') && (!free.checked || d.commercial === '0') &&
-        (inRow || !!hits[d.id]);
+      var ok = (!type || d.type === type) && (!theme || d.theme === theme) && (!s.ebene || d.level === s.ebene) && (!s.region || d.land === s.region) &&
+        (!ai.checked || d.ai === '1') && (!free.checked || d.commercial === '0') &&
+        (words.every(function (w) { return row._text.indexOf(w) !== -1; }) || !!hits[d.id]);
       if (ok) shown++;
       // Only the first pages are laid out; the button below reveals the next ones.
       row.hidden = !ok || shown > limit;
-      showHits(row, ok && shown <= limit ? hits[d.id] : null, query);
+      showHits(row, ok && shown <= limit ? hits[d.id] : null, s.q);
     });
+    var filters = [type, theme, s.ebene, s.region, s.ki, s.frei].filter(Boolean).length;
     more.hidden = shown <= limit;
     more.textContent = 'Mehr anzeigen (' + (shown - limit) + ' weitere)';
     count.textContent = shown === rows.length ? rows.length + ' Einträge' : shown + ' von ' + rows.length + ' Einträgen';
     empty.hidden = shown !== 0;
+    reset.hidden = !filters;
+    toggle.textContent = filters ? 'Filter (' + filters + ')' : 'Filter';
+    // While someone searches or filters, the results move up directly under the search field.
+    if (starts) starts.hidden = !!(s.q || filters || s.sort);
+    document.body.classList.toggle('searching', !!s.q);
+    writeAddress(s);
   }
 
-  chips.forEach(function (chip) {
-    chip.addEventListener('click', function () {
-      type = chip.dataset.type;
-      chips.forEach(function (c) { c.setAttribute('aria-pressed', String(c === chip)); });
-      limit = PAGE;
-      apply();
-    });
-  });
-  levelChips.forEach(function (chip) {
-    chip.addEventListener('click', function () {
-      level = chip.dataset.level;
-      levelChips.forEach(function (c) { c.setAttribute('aria-pressed', String(c === chip)); });
-      limit = PAGE;
-      apply();
-    });
-  });
-  more.addEventListener('click', function () { limit += PAGE; apply(); });
-  regions.forEach(function (b) {
-    b.addEventListener('click', function () { setLand(b.dataset.land); });
-  });
-  lands.forEach(function (p) {
-    if (!p.classList.contains('has')) return;
-    p.addEventListener('click', function () { setLand(land === p.dataset.land ? '' : p.dataset.land); });
-  });
-  q.addEventListener('input', function () { limit = PAGE; loadResources(); apply(); });
-  ai.addEventListener('change', function () { limit = PAGE; });
-  free.addEventListener('change', function () { limit = PAGE; });
-  ai.addEventListener('change', apply);
-  free.addEventListener('change', apply);
+  function press(chips, key, value) { chips.forEach(function (c) { c.setAttribute('aria-pressed', String(c.dataset[key] === value)); }); }
+  function changed() { limit = PAGE; apply(); }
 
-  var initial = new URLSearchParams(location.search).get('q');
-  if (initial) { q.value = initial; loadResources(); }
+  typeChips.forEach(function (chip) { chip.addEventListener('click', function () { type = chip.dataset.type; press(typeChips, 'type', type); changed(); }); });
+  themeChips.forEach(function (chip) { chip.addEventListener('click', function () { theme = chip.dataset.theme; press(themeChips, 'theme', theme); changed(); }); });
+  [levelPick, landPick, ai, free].forEach(function (control) { control.addEventListener('change', changed); });
+  sortPick.addEventListener('change', function () { sortRows(); changed(); });
+  more.addEventListener('click', function () { limit += PAGE; apply(); });
+  q.addEventListener('input', function () { loadResources(); changed(); });
+  toggle.addEventListener('click', function () {
+    var open = box.classList.toggle('open');
+    toggle.setAttribute('aria-expanded', String(open));
+  });
+  reset.addEventListener('click', function () {
+    type = ''; theme = ''; levelPick.value = ''; landPick.value = ''; ai.checked = false; free.checked = false;
+    press(typeChips, 'type', ''); press(themeChips, 'theme', '');
+    changed();
+  });
+
+  var params = new URLSearchParams(location.search);
+  var has = function (pick, value) { return Array.prototype.some.call(pick.options, function (o) { return o.value === value; }); };
+  if (params.get('q')) { q.value = params.get('q'); loadResources(); }
+  if (typeChips.some(function (c) { return c.dataset.type === params.get('art'); })) { type = params.get('art'); press(typeChips, 'type', type); }
+  if (themeChips.some(function (c) { return c.dataset.theme === params.get('thema'); })) { theme = params.get('thema'); press(themeChips, 'theme', theme); }
+  if (has(levelPick, params.get('ebene'))) levelPick.value = params.get('ebene');
+  if (has(landPick, params.get('region'))) landPick.value = params.get('region');
+  if (has(sortPick, params.get('sort'))) { sortPick.value = params.get('sort'); sortRows(); }
+  ai.checked = params.get('ki') === '1';
+  free.checked = params.get('frei') === '1';
+  if (type || theme || levelPick.value || landPick.value || ai.checked || free.checked) { box.classList.add('open'); toggle.setAttribute('aria-expanded', 'true'); }
   apply();
 })();

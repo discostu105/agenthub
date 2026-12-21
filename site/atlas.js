@@ -333,9 +333,15 @@
         n.mx = c[0] + radius * Math.cos(angle); n.my = c[1] + radius * Math.sin(angle);
       });
     });
-    var pitch = S.portrait ? 19 : 12, cols = Math.floor(maxX / pitch), top = maxY + 110;
+    var pitch = 12, top = maxY + 110;
+    if (S.portrait) {
+      // On a tall screen the nationwide entries become a field that fills the space under the map.
+      var rect = canvas.getBoundingClientRect(), room = maxX * (rect.height / Math.max(1, rect.width)) - top - 30;
+      pitch = Math.max(19, Math.min(64, Math.floor(Math.sqrt((maxX * Math.max(room, 1)) / Math.max(1, national.length)) * 0.97)));
+    }
+    var cols = Math.floor(maxX / pitch);
     national.sort(function (a, b) { return (b.source ? 1 : 0) - (a.source ? 1 : 0) || themeOrder[a.theme] - themeOrder[b.theme] || b.score - a.score; });
-    national.forEach(function (n, i) { n.mx = (i % cols) * pitch + pitch / 2; n.my = top + Math.floor(i / cols) * pitch + pitch / 2; });
+    national.forEach(function (n, i) { n.mx = (i % cols) * pitch + pitch / 2; n.my = top + Math.floor(i / cols) * pitch + pitch / 2; n.ms = Math.max(1, pitch / 19); });
     strip = { y: top - 34, count: national.length };
     worlds.map.w = maxX; worlds.map.h = top + Math.ceil(national.length / cols) * pitch + 10;
   }
@@ -374,11 +380,12 @@
       if (n.mx < box.l || n.mx > box.r || n.my < box.t || n.my > box.b) return;
       var on = !filt || isOn(n, hl);
       ctx.globalAlpha = on ? 1 : 0.14; ctx.fillStyle = themeById[n.theme].color;
-      if (n.source) ctx.fillRect(n.mx - 4 * s, n.my - 4 * s, 8 * s, 8 * s);
-      else { ctx.beginPath(); ctx.arc(n.mx, n.my, 3.3 * s, 0, 6.2832); ctx.fill(); }
+      var z = s * (n.ms || 1);
+      if (n.source) ctx.fillRect(n.mx - 4 * z, n.my - 4 * z, 8 * z, 8 * z);
+      else { ctx.beginPath(); ctx.arc(n.mx, n.my, 3.3 * z, 0, 6.2832); ctx.fill(); }
       if (S.sel === n || (S.words.length && n.hit)) {
         ctx.globalAlpha = 1; ctx.strokeStyle = '#ffffff'; ctx.lineWidth = Math.max(1.4, 1.4 / k);
-        ctx.beginPath(); ctx.arc(n.mx, n.my, 7 * s, 0, 6.2832); ctx.stroke();
+        ctx.beginPath(); ctx.arc(n.mx, n.my, 7 * z, 0, 6.2832); ctx.stroke();
       }
     });
     if (S.sel) {
@@ -407,7 +414,7 @@
 
   function pickMap(p, k) {
     var best = null, bestD = 10 / k + (k > 1 ? 1 : 3);
-    nodes.forEach(function (n) { var d = Math.hypot(n.mx - p.x, n.my - p.y); if (d < bestD) { bestD = d; best = { node: n }; } });
+    nodes.forEach(function (n) { var d = Math.hypot(n.mx - p.x, n.my - p.y) / (n.ms || 1); if (d < bestD) { bestD = d; best = { node: n }; } });
     if (best) return best;
     bestD = 1e9;
     pubs.forEach(function (pub) { var d = Math.hypot(pub.x - p.x, pub.y - p.y); if (d < pub.r * (k > 1 ? Math.pow(k, -0.7) : 1) + 8 / k && d < bestD) { bestD = d; best = { pub: pub }; } });
