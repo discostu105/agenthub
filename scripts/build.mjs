@@ -127,6 +127,7 @@ export function assemble(entries, statusMap, metricsMap) {
         ...e,
         ...locate(e.region),
         theme: themeOf(e.tags),
+        year: e.since ?? (Number(String(metricsMap[e.id]?.created ?? '').slice(0, 4)) || null),
         status: { state: status, checked: s?.checked ?? null, archived: s?.archived === true },
         metrics: metricsMap[e.id] ?? null,
         used_by: usedBy.get(e.id),
@@ -303,33 +304,64 @@ ${rs.length > 12 ? '<label class="search small"><span class="sr">Inhalte durchsu
 <script src="${asset('../../', 'detail.js')}" defer></script>`;
 }
 
+// State capitals: entries that belong to a whole state are drawn around its capital on the night map.
+const CAPITALS = { Wien: 'Wien', Niederösterreich: 'St. Pölten', Oberösterreich: 'Linz', Salzburg: 'Salzburg (Stadt)', Tirol: 'Innsbruck', Vorarlberg: 'Bregenz', Kärnten: 'Klagenfurt', Steiermark: 'Graz', Burgenland: 'Eisenstadt' };
+
+// Everything the atlas draws, in one compact file.
+export function atlasData(items) {
+  const publishers = readJson(join(CATALOG, 'publishers.json'), []).filter((p) => p.level === 'gemeinde' && p.lon).map((p) => [p.name, p.land, p.lon, p.lat, p.count]);
+  return {
+    themes: THEMES.map(({ id, label, color }) => ({ id, label, color })),
+    laender: GEO,
+    places: PLACES,
+    capitals: Object.fromEntries(Object.entries(CAPITALS).filter(([, place]) => PLACES[place])),
+    publishers,
+    entries: items.map((e) => ({ id: e.id, name: e.name, type: e.type, theme: e.theme, level: e.provider.level, provider: e.provider.name, land: e.land, place: e.place ?? null, ai: e.ai === true, score: e.score, year: e.year, summary: e.summary, builds_on: e.builds_on ?? [], used_by: e.used_by })),
+  };
+}
+
 function atlasPage(items, resourceCount) {
-  const themes = THEMES.map(({ id, label, color }) => ({ id, label, color }));
   return page({
     title: `Atlas | ${config.title}`,
-    description: 'Alle Quellen mit ihren Endpunkten, Kartenebenen und Datensätzen und die Projekte, die darauf aufbauen, in einem Bild.',
+    description: 'Drei Ansichten auf den Katalog: wer worauf aufbaut, wo in Österreich offene Daten entstehen, und wie alles seit 2012 gewachsen ist.',
     root: '../',
     bodyClass: 'atlas-page',
     body: `<main class="atlas">
 <h1 class="sr">Atlas der Quellen und Projekte</h1>
 <div class="abar">
+  <div class="atabs" role="group" aria-label="Ansicht wählen">
+    <button type="button" data-view="flow" aria-pressed="true">Geflecht</button>
+    <button type="button" data-view="map" aria-pressed="false">Landkarte</button>
+    <button type="button" data-view="time" aria-pressed="false">Zeitreise</button>
+  </div>
   <label class="asearch"><span class="sr">Im Atlas suchen</span>
     <input id="aq" type="search" placeholder="Suchen lässt Treffer aufleuchten" autocomplete="off">
   </label>
-  <div class="azoom" role="group" aria-label="Ansicht">
+  <div class="azoom" role="group" aria-label="Ausschnitt">
     <button type="button" id="azout" aria-label="Verkleinern">−</button>
     <button type="button" id="azin" aria-label="Vergrößern">+</button>
     <button type="button" id="afit">Alles zeigen</button>
   </div>
-  <p id="astatus" class="astatus" aria-live="polite">Atlas wird geladen</p>
+  <div class="apresets" role="group" aria-label="Einstiege">
+    <button type="button" data-preset="wien" aria-pressed="false">Wer nutzt Wiener Daten?</button>
+    <button type="button" data-preset="ki" aria-pressed="false">KI-Projekte</button>
+    <button type="button" data-preset="gemeinde" aria-pressed="false">Meine Gemeinde</button>
+  </div>
   <div id="alegend" class="alegend" role="group" aria-label="Thema hervorheben"></div>
+  <p id="astatus" class="astatus" aria-live="polite">Atlas wird geladen</p>
 </div>
 <div class="astage">
-  <canvas id="atlas" tabindex="0" data-themes="${esc(JSON.stringify(themes))}"
-    aria-label="Atlas mit ${items.length} Einträgen und ${resourceCount} Inhalten. Jede Zeile in einem Block ist ein Endpunkt, eine Kartenebene oder ein Datensatz, Linien zeigen, was worauf aufbaut. Dieselben Daten stehen als Liste auf der Startseite."></canvas>
+  <canvas id="atlas" tabindex="0"
+    aria-label="Atlas mit ${items.length} Einträgen und ${resourceCount} Inhalten in drei Ansichten: Geflecht zeigt Quellen und die Projekte, die darauf aufbauen. Landkarte zeigt jede Gemeinde mit offenen Daten. Zeitreise zeigt das Wachstum über die Jahre. Dieselben Daten stehen als Liste auf der Startseite."></canvas>
+  <div id="atime" class="atime" hidden>
+    <button type="button" id="aplay">Abspielen</button>
+    <label><span class="sr">Jahr</span><input id="ayear" type="range" step="1"></label>
+    <output id="ayearlabel" for="ayear"></output>
+  </div>
+  <p id="atip" class="atip" hidden></p>
   <aside id="apanel" class="apanel" hidden></aside>
 </div>
-<p class="ahint">Ziehen verschiebt, Mausrad oder zwei Finger zoomen, Antippen zeigt Details und Verknüpfungen. Dieselben Daten gibt es als <a href="../">Liste</a>.</p>
+<p class="ahint">Ziehen verschiebt, Mausrad oder zwei Finger zoomen, Antippen zeigt Details. Je näher, desto mehr steht da. Dieselben Daten gibt es als <a href="../">Liste</a>.</p>
 </main>
 <script src="${asset('../', 'atlas.js')}" defer></script>`,
   });
@@ -393,6 +425,7 @@ if (import.meta.url === `file://${process.argv[1]}`) {
   writeFileSync(join(DIST, 'api', 'v1', 'resources.json'), JSON.stringify({ generated: new Date().toISOString(), count: index.length, fields: ['entry', 'kind', 'name', 'title', 'count'], resources: index }));
   cpSync(join(CATALOG, 'schema.json'), join(DIST, 'api', 'v1', 'schema.json'));
   writeFileSync(join(DIST, 'llms.txt'), llmsTxt(items));
+  writeFileSync(join(DIST, 'api', 'v1', 'atlas.json'), JSON.stringify(atlasData(items)));
   mkdirSync(join(DIST, 'atlas'), { recursive: true });
   writeFileSync(join(DIST, 'atlas', 'index.html'), atlasPage(items, index.length));
   if (config.imprint_html) {

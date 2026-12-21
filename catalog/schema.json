@@ -223,6 +223,12 @@
           }
         }
       }
+    },
+    "since": {
+      "type": "integer",
+      "minimum": 1990,
+      "maximum": 2100,
+      "description": "Jahr, in dem das Projekt erstmals veröffentlicht oder gemeldet wurde."
     }
   },
   "$defs": {

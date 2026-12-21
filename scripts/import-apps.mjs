@@ -68,6 +68,12 @@ function summarize(title, description) {
   return end > 120 ? cut.slice(0, end + 1) : `${cut.slice(0, cut.lastIndexOf(' '))}…`;
 }
 
+// The year an application was registered on data.gv.at, if the record carries a plausible date.
+export function yearOf(app) {
+  const year = Number(/^(\d{4})-/.exec(String(app?.created ?? app?.issued ?? ''))?.[1]);
+  return year >= 2005 && year <= new Date().getFullYear() ? year : null;
+}
+
 // Turns one registered application into a catalog entry, or says why not. `taken` holds ids and addresses already in use.
 export function toEntry(app, taken) {
   const title = clean(pick(app.title), 80);
@@ -106,6 +112,7 @@ export function toEntry(app, taken) {
     region,
     tags: tags.length ? tags : ['anwendung'],
     ...(buildsOn.length ? { builds_on: buildsOn } : taken.ids.has('data-gv-at') ? { builds_on: ['data-gv-at'] } : {}),
+    ...(yearOf(app) ? { since: yearOf(app) } : {}),
     provenance: { source: 'datagvat', generated: 'human', added: today() },
   };
   const errors = entryErrors(entry);
@@ -173,6 +180,18 @@ if (import.meta.url === `file://${process.argv[1]}`) {
       reasons[outcome.skip.replace(/^Schema:.*/, 'Schema')] = (reasons[outcome.skip.replace(/^Schema:.*/, 'Schema')] ?? 0) + 1;
     }
   });
+  // Entries imported before the year was recorded get it now.
+  const byEntry = new Map(loadEntries().map((l) => [l.entry.id, l.entry]));
+  let dated = 0;
+  for (const app of apps) {
+    const entry = byEntry.get(seen[app?.id]?.entry);
+    const year = yearOf(app);
+    if (!entry || entry.since || !year || entry.provenance.source !== 'datagvat') continue;
+    const { provenance, ...rest } = entry;
+    writeEntry({ ...rest, since: year, provenance });
+    dated++;
+  }
+  if (dated) console.log(`  ${dated} Einträge um das Meldejahr ergänzt.`);
   writeJson(SEEN_FILE, Object.fromEntries(Object.entries(seen).sort(([a], [b]) => a.localeCompare(b))));
   console.log(`${apps.length} Anwendungen auf data.gv.at, ${fresh.length} neu geprüft, ${added} aufgenommen.`);
   for (const [reason, n] of Object.entries(reasons).sort((a, b) => b[1] - a[1])) console.log(`  ${n} übersprungen: ${reason}`);

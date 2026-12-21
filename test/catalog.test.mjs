@@ -231,3 +231,23 @@ test('publishers: spellings are merged and placed on a level of government', () 
   assert.deepEqual(rows.map((r) => [r.title, r.count]), [['Engerwitzdorf', 585], ['Gallneukirchen', 66]]);
   assert.equal(rows[1].description, '66 Datensätze auf data.gv.at');
 });
+
+test('Meldejahr einer Anwendung wird nur aus plausiblen Datumsangaben gelesen', async () => {
+  const { yearOf } = await import('../scripts/import-apps.mjs');
+  assert.equal(yearOf({ created: '2014-03-02T10:00:00Z' }), 2014);
+  assert.equal(yearOf({ created: 'irgendwann' }), null);
+  assert.equal(yearOf({ created: '1970-01-01' }), null);
+  assert.equal(yearOf({}), null);
+});
+
+test('Atlas-Daten enthalten jeden Eintrag und nur bekannte Verknüpfungen', async () => {
+  const { atlasData } = await import('../scripts/build.mjs');
+  const items = assemble(loadEntries().map((l) => l.entry), {}, { 'data-gv-at': { created: '2011-05-01T00:00:00Z' } });
+  const atlas = atlasData(items);
+  assert.equal(atlas.entries.length, items.length);
+  const ids = new Set(atlas.entries.map((e) => e.id));
+  for (const e of atlas.entries) for (const ref of [...e.builds_on, ...e.used_by]) assert.ok(ids.has(ref), `${e.id} -> ${ref}`);
+  for (const place of Object.values(atlas.capitals)) assert.ok(atlas.places[place], place);
+  assert.equal(Object.keys(atlas.capitals).length, 9);
+  assert.equal(atlas.entries.find((e) => e.id === 'data-gv-at').year, 2011);
+});
