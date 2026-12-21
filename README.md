@@ -55,6 +55,34 @@ Projekten mit Repository aus GitHub-Sternen und Aktivität. Details in `score()`
 3. **Impressum:** In `site.config.json` das Feld `imprint_html` befüllen. Dann erscheint der Link im Seitenfuß.
 4. **MCP-Server:** `cd mcp && npx wrangler deploy` mit einem Cloudflare-Konto. Die Adresse danach in `site.config.json` unter `mcp_url` eintragen.
 
+## MCP-Server
+
+Der Server in `mcp/` läuft als Cloudflare Worker, braucht keinen Schlüssel und hat zwei Arten von Tools.
+
+**Katalog** (`mcp/worker.mjs`): `search_catalog`, `search_resources`, `get_entry`, `list_related` lesen die veröffentlichte JSON-API.
+
+**Live-Abfragen** (`mcp/live.mjs`): Der Server fragt drei katalogisierte Dienste selbst ab und gibt gekürzte, einheitliche Antworten zurück.
+
+| Tool | Dienst | Ergebnis |
+| --- | --- | --- |
+| `wiener_linien_stops` | Wiener Linien | Haltestellen nach Namen suchen |
+| `wiener_linien_departures` | Wiener Linien | Abfahrten in Echtzeit an einer Haltestelle, wahlweise für eine Linie |
+| `wiener_linien_disruptions` | Wiener Linien | aktuelle Störungen, wahlweise mit Aufzugsausfällen |
+| `geosphere_current` | GeoSphere Austria | letzte Messwerte der nächstgelegenen Wetterstation |
+| `geosphere_forecast` | GeoSphere Austria | stündliche Vorhersage für einen Punkt, bis 60 Stunden |
+| `ris_search` | RIS | Bundesrecht, Landesrecht und Judikatur (Justiz, VfGH, VwGH) durchsuchen |
+| `ris_document` | RIS | Text eines Paragraphen oder einer Entscheidung lesen |
+
+Regeln für Live-Tools:
+
+- Die Zieladressen stehen fest im Code. Kein Tool ruft eine Adresse auf, die der Aufrufer vorgibt; `ris_document` nimmt nur Adressen unter `https://ogd.ris.bka.gv.at/Dokumente/`.
+- Antworten werden kurz zwischengespeichert (Abfahrten 20 Sekunden, Störungen 1 Minute, Messwerte 5 Minuten, Vorhersage 30 Minuten, RIS 10 bis 60 Minuten), damit viele gleiche Fragen die Dienste nicht belasten.
+- Jede Antwort nennt Quelle und Lizenz (alle drei CC BY 4.0). Wer die Inhalte weitergibt, muss die Quelle nennen.
+- Fehler der Dienste kommen als Tool-Fehler zurück, nicht als leere Ergebnisse.
+- Ein weiterer Dienst ist ein Eintrag in `LIVE_TOOLS` und `HANDLERS` plus ein Test mit einer echten, gekürzten Antwort in `test/live.test.mjs`.
+
+Der Zwischenspeicher lebt nur im Speicher einer Worker-Instanz. Eine Begrenzung der Aufrufe je Client gibt es im Code nicht; dafür ist eine Rate-Limiting-Regel in Cloudflare vorgesehen.
+
 ## Lokal
 
 ```sh

@@ -1,0 +1,209 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { handleRpc } from '../mcp/worker.mjs';
+import { LIVE_TOOLS, clearLiveCache, parseCsv, matchStations, nearestStation, shapeForecast, shapeRisHit, htmlToText } from '../mcp/live.mjs';
+
+// Shortened copies of real answers from the three services.
+const STATIONS_CSV = '\uFEFFDIVA;PlatformText;Municipality;MunicipalityID;Longitude;Latitude\r\n60200196;Bösendorfer Str., Karlsplatz;Wien;49000001;16.3705923;48.2012967\r\n60200657;Karlsplatz;Wien;49000001;16.3689484;48.2009554\r\n60201184;Schottentor;Wien;49000001;16.3620;48.2140\r\n';
+const dep = (countdown) => ({ departureTime: { timePlanned: '2026-12-21T15:53:00.000+0100', timeReal: '2026-12-21T15:53:10.000+0100', countdown } });
+const MONITOR = {
+  data: {
+    monitors: [
+      { locationStop: { properties: { name: '60200657', title: 'Karlsplatz' } }, lines: [{ name: 'U4', towards: 'Hütteldorf ', type: 'ptMetro', barrierFree: true, realtimeSupported: true, trafficjam: false, departures: { departure: [dep(1), dep(6), dep(10), dep(14)] } }] },
+      { locationStop: { properties: { name: '60200657', title: 'Karlsplatz U' } }, lines: [{ name: '1', towards: 'Prater Hauptallee', type: 'ptTram', barrierFree: true, realtimeSupported: true, trafficjam: false, departures: { departure: [dep(2)] } }] },
+    ],
+    trafficInfos: [{ refTrafficInfoCategoryId: 2, name: 'I1', title: 'U1: Betriebsstörung', description: '<p>Linie U1:<br>Unregelmäßige Intervalle.</p>', relatedLines: ['U1'], time: { start: '2026-12-21T15:05:00.000+0100' } }],
+    trafficInfoCategories: [{ id: 2, name: 'stoerunglang' }],
+  },
+  message: { value: 'OK', messageCode: 1, serverTime: '2026-12-21T15:50:22.000+0100' },
+};
+const GEO_META = {
+  parameters: [{ name: 'TL' }, { name: 'RF' }, { name: 'RR' }],
+  stations: [
+    { id: '11034', name: 'WIEN-INNERE STADT', state: 'Wien', lat: 48.1983, lon: 16.3669, altitude: 177, is_active: true },
+    { id: '11035', name: 'WIEN/HOHE WARTE', state: 'Wien', lat: 48.2486, lon: 16.3564, altitude: 198, is_active: true },
+    { id: '1', name: 'STILLGELEGT', state: 'Wien', lat: 48.2082, lon: 16.3738, altitude: 170, is_active: false },
+  ],
+};
+const GEO_CURRENT = { timestamps: ['2026-12-21T14:40+00:00'], features: [{ properties: { station: '11034', parameters: { TL: { name: 'Lufttemperatur', unit: '°C', data: [9.6] }, RR: { name: 'Niederschlag', unit: 'mm', data: [null] } } } }] };
+const GEO_FORECAST = {
+  reference_time: '2026-12-21T09:00+00:00',
+  timestamps: ['2026-12-21T10:00+00:00', '2026-12-21T16:00+00:00', '2026-12-21T17:00+00:00'],
+  features: [{ properties: { parameters: { '2t': { data: [3, 4.64, 4.2] }, tp: { data: [0, 0, 0.52] }, sf: { data: [0, 0, 0] }, '10u': { data: [0, 3, 0] }, '10v': { data: [0, 4, 1] }, '10fg': { data: [1, 10, 2] }, '2r': { data: [80, 88.4, 91] }, tcc: { data: [100, 100, 40] } } } }],
+};
+const RIS_LAW = {
+  OgdSearchResult: {
+    OgdDocumentResults: {
+      Hits: { '@pageNumber': '1', '@pageSize': '10', '#text': '4' },
+      OgdDocumentReference: {
+        Data: {
+          Metadaten: {
+            Allgemein: { DokumentUrl: 'https://ogd.ris.bka.gv.at/eli/bgbl/1981/520/P29/NOR40273695' },
+            Bundesrecht: { Kurztitel: 'Mietrechtsgesetz', BrKons: { Dokumenttyp: 'Paragraph', ArtikelParagraphAnlage: '§ 29', Inkrafttretensdatum: '2026-01-01', Abkuerzung: 'MRG', GesamteRechtsvorschriftUrl: 'https://ogd.ris.bka.gv.at/GeltendeFassung.wxe?Abfrage=Bundesnormen&Gesetzesnummer=10002531' } },
+          },
+          Dokumentliste: { ContentReference: { Urls: { ContentUrl: [{ DataType: 'Xml', Url: 'https://ogd.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40273695/NOR40273695.xml' }, { DataType: 'Html', Url: 'https://ogd.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40273695/NOR40273695.html' }] } } },
+        },
+      },
+    },
+  },
+};
+const RIS_DECISION = {
+  Data: {
+    Metadaten: {
+      Technisch: { Organ: 'OGH' },
+      Judikatur: {
+        Dokumenttyp: 'Rechtssatz', Geschaeftszahl: { item: '5Ob77/73; 2Ob31/26m' }, Normen: { item: ['ZPO §273', 'ZPO §503 E4c3'] }, Entscheidungsdatum: '2026-10-21',
+        Justiz: {
+          Gericht: 'OGH',
+          Entscheidungstexte: { item: [
+            { Geschaeftszahl: '5 Ob 77/73', Entscheidungsdatum: '1973-06-13' },
+            { Geschaeftszahl: '2 Ob 31/26m', Entscheidungsdatum: '2026-10-21', DokumentUrl: 'https://ogd.ris.bka.gv.at/Dokument.wxe?Abfrage=Justiz&Dokumentnummer=JJT_20261021_OGH0002_0020OB00031_26M0000_000' },
+          ] },
+        },
+      },
+    },
+  },
+};
+const RIS_HTML = '<html><head><title>x</title><style>p{}</style></head><body><h3><span aria-hidden="true">§ 29.</span><span class="sr-only">Paragraph 29,</span></h3><p>(1) Der Mietvertrag wird aufgel&ouml;st &amp; endet&#160;(&sect; 7).</p><script>alert(1)</script></body></html>';
+
+function fakeFetch(routes) {
+  const seen = [];
+  const impl = async (url) => {
+    seen.push(url);
+    const hit = routes.find(([part]) => url.includes(part));
+    if (!hit) return new Response('<html>nope</html>', { status: 404 });
+    const [, body, status = 200] = hit;
+    return new Response(typeof body === 'string' ? body : JSON.stringify(body), { status });
+  };
+  return { impl, seen };
+}
+
+const ROUTES = [
+  ['haltestellen.csv', STATIONS_CSV],
+  ['/monitor?', MONITOR],
+  ['/trafficInfoList?', { data: { trafficInfos: [] }, message: { value: 'OK', messageCode: 1 } }],
+  ['tawes-v1-10min/metadata', GEO_META],
+  ['tawes-v1-10min?', GEO_CURRENT],
+  ['nwp-v2-1h-1km?', GEO_FORECAST],
+  ['/ris/api/', RIS_LAW],
+  ['ogd.ris.bka.gv.at/Dokumente/', RIS_HTML],
+];
+
+async function run(name, args, routes = ROUTES) {
+  clearLiveCache();
+  const net = fakeFetch(routes);
+  const noCatalog = async () => { throw new Error('catalog down'); };
+  const res = await handleRpc({ jsonrpc: '2.0', id: 1, method: 'tools/call', params: { name, arguments: args } }, noCatalog, noCatalog, { fetchImpl: net.impl, today: new Date('2026-12-21T12:00:00Z') });
+  const body = res.result.content[0].text;
+  return { error: res.result.isError ? body : null, data: res.result.isError ? null : JSON.parse(body), seen: net.seen };
+}
+
+test('live tools are listed with a schema each', async () => {
+  const list = await handleRpc({ jsonrpc: '2.0', id: 1, method: 'tools/list' }, async () => []);
+  const names = list.result.tools.map((t) => t.name);
+  for (const t of LIVE_TOOLS) {
+    assert.ok(names.includes(t.name), t.name);
+    assert.equal(t.inputSchema.type, 'object');
+  }
+  assert.equal(new Set(names).size, names.length);
+});
+
+test('Wiener Linien: station list and name matching', () => {
+  const rows = parseCsv(STATIONS_CSV);
+  assert.equal(rows[1].diva, '60200657');
+  const all = rows.map((r) => ({ diva: r.diva, name: r.platformtext }));
+  assert.deepEqual(matchStations(all, 'karlsplatz').map((s) => s.diva), ['60200657', '60200196']);
+  assert.equal(matchStations(all, 'bosendorfer')[0].diva, '60200196');
+  assert.throws(() => matchStations(all, '  '));
+});
+
+test('Wiener Linien: departures by name, filtered by line, without needing the catalog', async () => {
+  const { data, seen } = await run('wiener_linien_departures', { station: 'karlsplatz', line: 'u4', departures_per_line: 2 });
+  assert.equal(data.diva, '60200657');
+  assert.ok(seen[1].includes('monitor?diva=60200657'));
+  assert.deepEqual(data.lines.map((l) => [l.line, l.towards, l.departures.map((d) => d.in_min)]), [['U4', 'Hütteldorf', [1, 6]]]);
+  assert.deepEqual(data.disruptions[0], { category: 'stoerunglang', title: 'U1: Betriebsstörung', description: 'Linie U1: Unregelmäßige Intervalle.', lines: ['U1'], from: '2026-12-21T15:05:00.000+0100' });
+  assert.equal(data.license, 'CC BY 4.0');
+});
+
+test('Wiener Linien: bad input and upstream errors come back as tool errors', async () => {
+  assert.match((await run('wiener_linien_departures', {})).error, /station .* or diva/);
+  assert.match((await run('wiener_linien_departures', { diva: '1; drop' })).error, /diva must be a number/);
+  assert.match((await run('wiener_linien_departures', { station: 'gibtsnicht' })).error, /No Wiener Linien station/);
+  const gone = [['/monitor?', { message: { value: 'Haltepunkt existiert nicht!', messageCode: 320 } }]];
+  assert.equal((await run('wiener_linien_departures', { diva: '99999999' }, gone)).error, 'Wiener Linien: Haltepunkt existiert nicht!');
+  assert.match((await run('wiener_linien_disruptions', { line: 'U4&x=1' })).error, /line must be/);
+  const quiet = await run('wiener_linien_disruptions', { line: 'u4', elevators: true });
+  assert.equal(quiet.data.count, 0);
+  assert.ok(quiet.seen[0].endsWith('name=stoerunglang&name=stoerungkurz&name=aufzugsinfo&relatedLine=U4'));
+  assert.match((await run('wiener_linien_disruptions', {}, [['/trafficInfoList?', '<html>busy</html>', 503]])).error, /^Wiener Linien answered HTTP 503$/);
+});
+
+test('GeoSphere: nearest active station and its latest values', async () => {
+  assert.equal(nearestStation(GEO_META.stations, 48.2082, 16.3738).s.id, '11034');
+  const { data, seen } = await run('geosphere_current', { lat: 48.2082, lon: 16.3738 });
+  assert.equal(data.station.name, 'WIEN-INNERE STADT');
+  assert.ok(data.station.distance_km > 1 && data.station.distance_km < 1.5);
+  assert.ok(seen[1].endsWith('parameters=TL,RF,RR&station_ids=11034'));
+  assert.deepEqual(data.values.TL, { name: 'Lufttemperatur', value: 9.6, unit: '°C' });
+  assert.equal(data.values.RR.value, null);
+  assert.equal((await run('geosphere_current', { station_id: '11035' })).data.station.distance_km, undefined);
+  assert.match((await run('geosphere_current', { station_id: 'x' })).error, /Unknown GeoSphere station/);
+  assert.match((await run('geosphere_current', { lat: 52.5, lon: 13.4 })).error, /outside Austria/);
+  assert.match((await run('geosphere_current', {})).error, /lat and lon are required/);
+});
+
+test('GeoSphere: forecast skips past hours and converts units', async () => {
+  const rows = shapeForecast(GEO_FORECAST, 24, Date.parse('2026-12-21T16:10:00Z'));
+  assert.deepEqual(rows, [
+    { time: '2026-12-21T16:00+00:00', temp_c: 4.6, precip_mm: 0, snow_mm: 0, wind_kmh: 18, gust_kmh: 36, humidity_pct: 88, cloud_pct: 100 },
+    { time: '2026-12-21T17:00+00:00', temp_c: 4.2, precip_mm: 0.5, snow_mm: 0, wind_kmh: 4, gust_kmh: 7, humidity_pct: 91, cloud_pct: 40 },
+  ]);
+  assert.equal(shapeForecast(GEO_FORECAST, 1, 0).length, 1);
+  const bad = [['nwp-v2-1h-1km?', { detail: "Parameters {'x'} do not exist" }, 400]];
+  assert.match((await run('geosphere_forecast', { lat: 47.27, lon: 11.4 }, bad)).error, /HTTP 400: \{"detail"/);
+});
+
+test('RIS: search asks for the version in force and shapes laws and decisions', async () => {
+  const { data, seen } = await run('ris_search', { query: 'Befristung', title: 'Mietrechtsgesetz', limit: 20 });
+  const asked = new URL(seen[0]);
+  assert.equal(asked.pathname, '/ris/api/v2.6/Bundesrecht');
+  assert.deepEqual(Object.fromEntries(asked.searchParams), { Applikation: 'BrKons', Suchworte: 'Befristung', DokumenteProSeite: 'Twenty', Seitennummer: '1', 'Fassung.FassungVom': '2026-12-21', Titel: 'Mietrechtsgesetz' });
+  assert.equal(data.total, 4);
+  assert.deepEqual(data.hits[0], {
+    title: 'Mietrechtsgesetz', abbreviation: 'MRG', reference: '§ 29', kind: 'Paragraph', in_force_since: '2026-01-01',
+    document_url: 'https://ogd.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40273695/NOR40273695.html',
+    page_url: 'https://ogd.ris.bka.gv.at/eli/bgbl/1981/520/P29/NOR40273695',
+    law_url: 'https://ogd.ris.bka.gv.at/GeltendeFassung.wxe?Abfrage=Bundesnormen&Gesetzesnummer=10002531',
+  });
+  const courts = await run('ris_search', { query: 'Miete', area: 'vfgh' });
+  assert.ok(courts.seen[0].includes('/Judikatur?Applikation=Vfgh') && !courts.seen[0].includes('Fassung'));
+  assert.deepEqual(shapeRisHit(RIS_DECISION), {
+    reference: '5Ob77/73; 2Ob31/26m', kind: 'Rechtssatz', court: 'OGH', date: '2026-10-21', norms: 'ZPO §273, ZPO §503 E4c3',
+    decision_texts: [{ reference: '2 Ob 31/26m', date: '2026-10-21', document_url: 'https://ogd.ris.bka.gv.at/Dokumente/Justiz/JJT_20261021_OGH0002_0020OB00031_26M0000_000/JJT_20261021_OGH0002_0020OB00031_26M0000_000.html' }],
+  });
+  assert.match((await run('ris_search', { query: '' })).error, /query must not be empty/);
+  assert.match((await run('ris_search', { query: 'x', area: 'eu' })).error, /Unknown area/);
+});
+
+test('RIS: documents only from the RIS document host, as plain text in pieces', async () => {
+  assert.equal(htmlToText(RIS_HTML), '§ 29.\n(1) Der Mietvertrag wird aufgelöst & endet (§ 7).');
+  const url = 'https://ogd.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40273695/NOR40273695.html';
+  const { data } = await run('ris_document', { url, max_chars: 500 });
+  assert.equal(data.text, '§ 29.\n(1) Der Mietvertrag wird aufgelöst & endet (§ 7).');
+  assert.equal(data.next_offset, undefined);
+  for (const bad of ['https://example.com/Dokumente/x.html', 'http://ogd.ris.bka.gv.at/Dokumente/x', 'https://ogd.ris.bka.gv.at.evil.example/Dokumente/x', 'https://ogd.ris.bka.gv.at/Dokumente/../../etc', 'https://user@ogd.ris.bka.gv.at/Dokumente/x', 'nope']) {
+    const res = await run('ris_document', { url: bad });
+    assert.ok(res.error, bad);
+    assert.equal(res.seen.length, 0, bad);
+  }
+});
+
+test('answers are cached per address', async () => {
+  clearLiveCache();
+  const net = fakeFetch(ROUTES);
+  const call = () => handleRpc({ jsonrpc: '2.0', id: 1, method: 'tools/call', params: { name: 'wiener_linien_stops', arguments: { query: 'schottentor' } } }, async () => [], async () => [], { fetchImpl: net.impl });
+  await call();
+  await call();
+  assert.equal(net.seen.length, 1);
+});
