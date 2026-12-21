@@ -15,6 +15,25 @@ const STATUS_LABEL = { live: 'erreichbar', degraded: 'gestört', down: 'nicht er
 const GEO = readJson(join(ROOT, 'geo', 'laender.json')).laender;
 const PLACES = readJson(join(ROOT, 'geo', 'places.json'));
 
+// Themes group entries in the atlas. An entry takes the theme of its first tag that belongs to one.
+export const THEMES = [
+  { id: 'mobilitaet', label: 'Mobilität', color: '#5cc8ff', tags: ['öffi', 'bahn', 'mobilität', 'verkehr', 'treibstoff', 'fahrplan', 'e-mobilität', 'laden', 'abfahrtstafel', 'infoscreen'] },
+  { id: 'recht', label: 'Recht und Politik', color: '#c79bff', tags: ['recht', 'gesetze', 'judikatur', 'parlament', 'politik', 'gesetzgebung', 'transparenz', 'civic-tech', 'formalisierung'] },
+  { id: 'umwelt', label: 'Wetter und Umwelt', color: '#5ee0a0', tags: ['wetter', 'klima', 'wasser', 'pegel', 'umwelt', 'hochwasser', 'luftgüte', 'warnungen', 'hitze', 'landwirtschaft', 'fernerkundung'] },
+  { id: 'geo', label: 'Karten und Geodaten', color: '#ffb454', tags: ['geodaten', 'karten', 'kataster', 'grundstücke', 'grenzen', 'adressen', 'verwaltungsgrenzen', 'flächenwidmung', 'raumordnung', 'postleitzahlen', 'vorwahlen'] },
+  { id: 'energie', label: 'Energie', color: '#ffe66b', tags: ['energie', 'strompreis'] },
+  { id: 'verwaltung', label: 'Verwaltung und Finanzen', color: '#ff8fa3', tags: ['open-data', 'katalog', 'statistik', 'gemeinde', 'gemeinden', 'finanzen', 'budget', 'gemeindefinanzen', 'steuern', 'finanzonline', 'e-government', 'e-rechnung', 'signatur', 'stammdaten', 'bevölkerung', 'erp', 'buchhaltung', 'verwaltung', 'metadaten'] },
+  { id: 'weiteres', label: 'Weiteres', color: '#9aa7bd', tags: [] },
+];
+
+export function themeOf(tags) {
+  for (const tag of tags) {
+    const theme = THEMES.find((t) => t.tags.includes(tag));
+    if (theme) return theme.id;
+  }
+  return 'weiteres';
+}
+
 // Maps the free-text region of an entry to a federal state, or to 'AT' for everything nationwide or unknown.
 export function locate(region) {
   if (GEO[region]) return { land: region };
@@ -97,6 +116,7 @@ export function assemble(entries, statusMap, metricsMap) {
       return {
         ...e,
         ...locate(e.region),
+        theme: themeOf(e.tags),
         status: { state: status, checked: s?.checked ?? null, archived: s?.archived === true },
         metrics: metricsMap[e.id] ?? null,
         used_by: usedBy.get(e.id),
@@ -108,7 +128,7 @@ export function assemble(entries, statusMap, metricsMap) {
 
 const esc = (v) => String(v ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 
-function page({ title, description, root, body }) {
+function page({ title, description, root, body, bodyClass = '' }) {
   return `<!doctype html>
 <html lang="de">
 <head>
@@ -119,10 +139,11 @@ function page({ title, description, root, body }) {
 <link rel="stylesheet" href="${root}assets/style.css">
 <link rel="alternate" type="application/json" href="${root}api/v1/catalog.json" title="Katalog als JSON">
 </head>
-<body>
+<body${bodyClass ? ` class="${bodyClass}"` : ''}>
 <header class="top">
   <a class="brand" href="${root || './'}"><span class="flag" aria-hidden="true"></span>${esc(config.title)}</a>
   <nav aria-label="Hauptnavigation">
+    <a href="${root}atlas/">Atlas</a>
     <a href="${root}api/v1/catalog.json">JSON-API</a>
     <a href="${root}llms.txt">llms.txt</a>
     <a href="${esc(config.repo)}/issues/new?template=eintrag.yml">Eintrag vorschlagen</a>
@@ -225,7 +246,7 @@ ${e.builds_on?.length ? `<h2>Baut auf</h2><ul class="rel">${e.builds_on.map(link
 ${e.used_by.length ? `<h2>Wird genutzt von</h2><ul class="rel">${e.used_by.map(link).join('')}</ul>` : ''}
 <p class="note">${e.provenance.generated === 'llm' ? 'Diese Beschreibung wurde automatisch erstellt.' : ''}
 Aufgenommen am ${new Date(e.provenance.added).toLocaleDateString('de-AT')}.
-<a href="../../api/v1/entries/${e.id}.json">Eintrag als JSON</a></p>
+<a href="../../api/v1/entries/${e.id}.json">Eintrag als JSON</a> <a href="../../atlas/?e=${e.id}">Im Atlas zeigen</a></p>
 </main>`,
   });
 }
@@ -258,6 +279,38 @@ ${rs.length > 12 ? '<label class="search small"><span class="sr">Inhalte durchsu
 <ul class="resources" id="resources">${items}</ul>
 <p class="empty" id="rempty" hidden>Kein Inhalt passt zu dieser Suche.</p>
 <script src="../../assets/detail.js" defer></script>`;
+}
+
+function atlasPage(items, resourceCount) {
+  const themes = THEMES.map(({ id, label, color }) => ({ id, label, color }));
+  return page({
+    title: `Atlas | ${config.title}`,
+    description: 'Alle Quellen mit ihren Endpunkten, Kartenebenen und Datensätzen und die Projekte, die darauf aufbauen, in einem Bild.',
+    root: '../',
+    bodyClass: 'atlas-page',
+    body: `<main class="atlas">
+<h1 class="sr">Atlas der Quellen und Projekte</h1>
+<div class="abar">
+  <label class="asearch"><span class="sr">Im Atlas suchen</span>
+    <input id="aq" type="search" placeholder="Suchen lässt Treffer aufleuchten" autocomplete="off">
+  </label>
+  <div class="azoom" role="group" aria-label="Ansicht">
+    <button type="button" id="azout" aria-label="Verkleinern">−</button>
+    <button type="button" id="azin" aria-label="Vergrößern">+</button>
+    <button type="button" id="afit">Alles zeigen</button>
+  </div>
+  <p id="astatus" class="astatus" aria-live="polite">Atlas wird geladen</p>
+  <div id="alegend" class="alegend" role="group" aria-label="Thema hervorheben"></div>
+</div>
+<div class="astage">
+  <canvas id="atlas" tabindex="0" data-themes="${esc(JSON.stringify(themes))}"
+    aria-label="Atlas mit ${items.length} Einträgen und ${resourceCount} Inhalten. Jede Zeile in einem Block ist ein Endpunkt, eine Kartenebene oder ein Datensatz, Linien zeigen, was worauf aufbaut. Dieselben Daten stehen als Liste auf der Startseite."></canvas>
+  <aside id="apanel" class="apanel" hidden></aside>
+</div>
+<p class="ahint">Ziehen verschiebt, Mausrad oder zwei Finger zoomen, Antippen zeigt Details und Verknüpfungen. Dieselben Daten gibt es als <a href="../">Liste</a>.</p>
+</main>
+<script src="../assets/atlas.js" defer></script>`,
+  });
 }
 
 function llmsTxt(items) {
@@ -318,6 +371,8 @@ if (import.meta.url === `file://${process.argv[1]}`) {
   writeFileSync(join(DIST, 'api', 'v1', 'resources.json'), JSON.stringify({ generated: new Date().toISOString(), count: index.length, fields: ['entry', 'kind', 'name', 'title'], resources: index }));
   cpSync(join(CATALOG, 'schema.json'), join(DIST, 'api', 'v1', 'schema.json'));
   writeFileSync(join(DIST, 'llms.txt'), llmsTxt(items));
+  mkdirSync(join(DIST, 'atlas'), { recursive: true });
+  writeFileSync(join(DIST, 'atlas', 'index.html'), atlasPage(items, index.length));
   if (config.imprint_html) {
     mkdirSync(join(DIST, 'impressum'), { recursive: true });
     writeFileSync(join(DIST, 'impressum', 'index.html'), page({ title: `Impressum | ${config.title}`, description: 'Impressum', root: '../', body: `<main class="entry"><h1>Impressum</h1>${config.imprint_html}</main>` }));

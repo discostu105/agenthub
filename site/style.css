@@ -165,6 +165,7 @@ code { font-family: ui-monospace, "Cascadia Mono", Menlo, monospace; }
 .rel { margin: 0; padding-left: 1.1rem; }
 .rel li { margin-block: 0.2rem; }
 .note { max-width: var(--measure); margin-top: 2.5rem; color: var(--muted); font-size: 0.9375rem; }
+.note a + a { margin-left: 1rem; }
 
 .foot { padding-block: 2.5rem; color: var(--muted); font-size: 0.9375rem; }
 .foot p { max-width: var(--measure); margin: 0 0 0.5rem; }
@@ -187,4 +188,39 @@ code { font-family: ui-monospace, "Cascadia Mono", Menlo, monospace; }
   :root { --paper: #10141b; --sheet: #171c25; --ink: #eef0f4; --muted: #9aa3b2; --line: #2c3340; --red: #ff5a6e; --green: #4cc79a; --amber: #e6a23c; }
   pre { background: #0a0d12; }
   .flag { background: linear-gradient(#c8102e 0 33.4%, #fff 33.4% 66.6%, #c8102e 66.6%); }
+}
+
+/* Atlas: a dark stage of its own, independent of the light or dark page theme. */
+.atlas-page main.atlas { max-width: none; padding: 0; background: #0b1020; color: #e9edf5; }
+.abar { display: flex; flex-wrap: wrap; align-items: center; gap: 0.6rem 1rem; padding: 0.75rem 1.25rem; border-bottom: 1px solid #232b40; }
+.asearch { flex: 1 1 16rem; max-width: 26rem; }
+.asearch input { width: 100%; padding: 0.55rem 0.8rem; border: 1px solid #47526d; border-radius: 0; background: #131a2e; color: #e9edf5; font: inherit; }
+.asearch input::placeholder { color: #8e99b0; }
+.azoom { display: flex; gap: 0.35rem; }
+.azoom button, .atheme, .aclose { padding: 0.4rem 0.75rem; border: 1px solid #47526d; border-radius: 0; background: transparent; color: #e9edf5; font: inherit; font-size: 0.9375rem; cursor: pointer; }
+.azoom button:hover, .atheme:hover, .aclose:hover { background: #1b2340; }
+.astatus { margin: 0; color: #8e99b0; font-size: 0.9375rem; }
+.alegend { display: flex; flex-wrap: wrap; gap: 0.35rem; flex-basis: 100%; }
+.atheme { display: inline-flex; align-items: center; gap: 0.45rem; }
+.atheme::before { content: ""; width: 0.7rem; height: 0.7rem; background: var(--c); }
+.atheme[aria-pressed="true"] { border-color: var(--c); background: #1b2340; }
+.astage { position: relative; height: calc(100vh - 13.5rem); height: calc(100dvh - 13.5rem); min-height: 22rem; }
+#atlas { display: block; width: 100%; height: 100%; touch-action: none; cursor: grab; }
+#atlas:active { cursor: grabbing; }
+#atlas:focus-visible, .atlas :focus-visible { outline: 2px solid #ffffff; outline-offset: -2px; }
+.apanel { position: absolute; left: 1.25rem; bottom: 1.25rem; width: min(26rem, calc(100% - 2.5rem)); max-height: 70%; overflow: auto; padding: 1rem 1.1rem; background: #131a2e; border: 1px solid #47526d; }
+.apanel h2 { margin: 0.1rem 0 0.4rem; font-size: 1.25rem; font-weight: 700; font-stretch: 85%; color: #ffffff; }
+.apanel p { margin: 0 0 0.5rem; font-size: 0.9375rem; color: #c9d1e2; }
+.apanel .ameta, .apanel .afact { color: #8e99b0; }
+.apanel .arow { color: #ffffff; font-weight: 600; }
+.aclose { float: right; margin: 0 0 0.5rem 0.75rem; padding: 0.2rem 0.55rem; font-size: 0.875rem; }
+.aopen { display: inline-block; margin-top: 0.25rem; padding: 0.45rem 0.85rem; border: 2px solid #e9edf5; color: #ffffff; font-weight: 600; text-decoration: none; }
+.aopen:hover { background: #e9edf5; color: #0b1020; }
+.ahint { margin: 0; padding: 0.6rem 1.25rem; border-top: 1px solid #232b40; color: #8e99b0; font-size: 0.875rem; }
+.ahint a:hover { color: #ffffff; }
+@media (max-width: 60rem) {
+  .astage { height: 68vh; height: 68dvh; }
+  .alegend { flex-wrap: nowrap; overflow-x: auto; padding-bottom: 0.25rem; }
+  .atheme { flex: none; }
+  .apanel { left: 0.5rem; right: 0.5rem; bottom: 0.5rem; width: auto; max-height: 55%; }
 }

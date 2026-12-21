@@ -4,7 +4,7 @@ import { loadEntries, catalogErrors, isPublicHttpsUrl, slugify } from '../script
 import { classify, nextState } from '../scripts/check.mjs';
 import { gate } from '../scripts/enrich.mjs';
 import { extractUrl } from '../scripts/submit.mjs';
-import { assemble, score } from '../scripts/build.mjs';
+import { assemble, score, themeOf, locate } from '../scripts/build.mjs';
 import worker, { handleRpc, search, searchResources } from '../mcp/worker.mjs';
 import { parseOpenApi, parseWfs, parseWms, parseWmts, parseDataGvAt, clean } from '../scripts/describe.mjs';
 
@@ -162,4 +162,13 @@ test('MCP: search_resources', async () => {
   assert.equal(JSON.parse(res.result.content[0].text)[0].entry_id, 'engerwitzdorf-open-data');
   const empty = await handleRpc({ jsonrpc: '2.0', id: 2, method: 'tools/call', params: { name: 'search_resources', arguments: { query: ' ' } } }, async () => assembled, async () => resources);
   assert.equal(empty.result.isError, true);
+});
+
+test('themes and regions are derived from tags and region text', () => {
+  assert.equal(themeOf(['öffi', 'wien']), 'mobilitaet');
+  assert.equal(themeOf(['mcp', 'recht']), 'recht');
+  assert.equal(themeOf(['irgendwas']), 'weiteres');
+  assert.deepEqual(locate('Engerwitzdorf'), { land: 'Oberösterreich', place: 'Engerwitzdorf' });
+  assert.deepEqual(locate('Mars'), { land: 'AT' });
+  assert.ok(assembled.every((e) => e.theme && e.land));
 });
