@@ -1,0 +1,462 @@
+{
+  "fetched": "2026-12-21T14:20:19.453Z",
+  "sources": [
+    {
+      "kind": "datagvat-publishers",
+      "url": "https://www.data.gv.at/api/hub/search/search?filter=dataset",
+      "level": "bund",
+      "ok": true,
+      "count": 56
+    }
+  ],
+  "resources": [
+    {
+      "kind": "publisher",
+      "name": "Umweltbundesamt GmbH",
+      "title": "Umweltbundesamt GmbH",
+      "description": "1017 Datensätze auf data.gv.at",
+      "url": "https://www.data.gv.at/datasets?locale=de&query=Umweltbundesamt%20GmbH",
+      "count": 1017
+    },
+    {
+      "kind": "publisher",
+      "name": "Statistik Austria",
+      "title": "Statistik Austria",
+      "description": "581 Datensätze auf data.gv.at",
+      "url": "https://www.data.gv.at/datasets?locale=de&query=Statistik%20Austria",
+      "count": 581
+    },
+    {
+      "kind": "publisher",
+      "name": "BEV",
+      "title": "BEV",
+      "description": "568 Datensätze auf data.gv.at",
+      "url": "https://www.data.gv.at/datasets?locale=de&query=BEV",
+      "count": 568
+    },
+    {
+      "kind": "publisher",
+      "name": "Parlamentsdirektion",
+      "title": "Parlamentsdirektion",
+      "description": "555 Datensätze auf data.gv.at",
+      "url": "https://www.data.gv.at/datasets?locale=de&query=Parlamentsdirektion",
+      "count": 555
+    },
+    {
+      "kind": "publisher",
+      "name": "FMA Österreich",
+      "title": "FMA Österreich",
+      "description": "411 Datensätze auf data.gv.at",
+      "url": "https://www.data.gv.at/datasets?locale=de&query=FMA%20%C3%96sterreich",
+      "count": 411
+    },
+    {
+      "kind": "publisher",
+      "name": "Bundesministerium für Finanzen",
+      "title": "Bundesministerium für Finanzen",
+      "description": "400 Datensätze auf data.gv.at",
+      "url": "https://www.data.gv.at/datasets?locale=de&query=Bundesministerium%20f%C3%BCr%20Finanzen",
+      "count": 400
+    },
+    {
+      "kind": "publisher",
+      "name": "Bundesbeschaffung GmbH",
+      "title": "Bundesbeschaffung GmbH",
+      "description": "270 Datensätze auf data.gv.at",
+      "url": "https://www.data.gv.at/datasets?locale=de&query=Bundesbeschaffung%20GmbH",
+      "count": 270
+    },
+    {
+      "kind": "publisher",
+      "name": "Bundesministerium für Inneres",
+      "title": "Bundesministerium für Inneres",
+      "description": "236 Datensätze auf data.gv.at",
+      "url": "https://www.data.gv.at/datasets?locale=de&query=Bundesministerium%20f%C3%BCr%20Inneres",
+      "count": 236
+    },
+    {
+      "kind": "publisher",
+      "name": "AMS Österreich",
+      "title": "AMS Österreich",
+      "description": "152 Datensätze auf data.gv.at",
+      "url": "https://www.data.gv.at/datasets?locale=de&query=AMS%20%C3%96sterreich",
+      "count": 152
+    },
+    {
+      "kind": "publisher",
+      "name": "BMASGPK",
+      "title": "BMASGPK",
+      "description": "133 Datensätze auf data.gv.at",
+      "url": "https://www.data.gv.at/datasets?locale=de&query=BMASGPK",
+      "count": 133
+    },
+    {
+      "kind": "publisher",
+      "name": "Bundesministerium für Landesverteidigung",
+      "title": "Bundesministerium für Landesverteidigung",
+      "description": "132 Datensätze auf data.gv.at",
+      "url": "https://www.data.gv.at/datasets?locale=de&query=Bundesministerium%20f%C3%BCr%20Landesverteidigung",
+      "count": 132
+    },
+    {
+      "kind": "publisher",
+      "name": "Bundesministerium für Justiz",
+      "title": "Bundesministerium für Justiz",
+      "description": "125 Datensätze auf data.gv.at",
+      "url": "https://www.data.gv.at/datasets?locale=de&query=Bundesministerium%20f%C3%BCr%20Justiz",
+      "count": 125
+    },
+    {
+      "kind": "publisher",
+      "name": "Bundesministerium für Innovation",
+      "title": "Bundesministerium für Innovation",
+      "description": "113 Datensätze auf data.gv.at",
+      "url": "https://www.data.gv.at/datasets?locale=de&query=Bundesministerium%20f%C3%BCr%20Innovation",
+      "count": 113
+    },
+    {
+      "kind": "publisher",
+      "name": "Bundesamt für Fremdenwesen und Asyl",
+      "title": "Bundesamt für Fremdenwesen und Asyl",
+      "description": "91 Datensätze auf data.gv.at",
+      "url": "https://www.data.gv.at/datasets?locale=de&query=Bundesamt%20f%C3%BCr%20Fremdenwesen%20und%20Asyl",
+      "count": 91
+    },
+    {
+      "kind": "publisher",
+      "name": "AMA",
+      "title": "AMA",
+      "description": "76 Datensätze auf data.gv.at",
+      "url": "https://www.data.gv.at/datasets?locale=de&query=AMA",
+      "count": 76
+    },
+    {
+      "kind": "publisher",
+      "name": "Bundeskanzleramt",
+      "title": "Bundeskanzleramt",
+      "description": "71 Datensätze auf data.gv.at",
+      "url": "https://www.data.gv.at/datasets?locale=de&query=Bundeskanzleramt",
+      "count": 71
+    },
+    {
+      "kind": "publisher",
+      "name": "BMLUK",
+      "title": "BMLUK",
+      "description": "56 Datensätze auf data.gv.at",
+      "url": "https://www.data.gv.at/datasets?locale=de&query=BMLUK",
+      "count": 56
+    },
+    {
+      "kind": "publisher",
+      "name": "Bundesministerium für Wirtschaft",
+      "title": "Bundesministerium für Wirtschaft",
+      "description": "45 Datensätze auf data.gv.at",
+      "url": "https://www.data.gv.at/datasets?locale=de&query=Bundesministerium%20f%C3%BCr%20Wirtschaft",
+      "count": 45
+    },
+    {
+      "kind": "publisher",
+      "name": "RTR-GmbH",
+      "title": "RTR-GmbH",
+      "description": "45 Datensätze auf data.gv.at",
+      "url": "https://www.data.gv.at/datasets?locale=de&query=RTR-GmbH",
+      "count": 45
+    },
+    {
+      "kind": "publisher",
+      "name": "Bundesministerium für europäische und internationale Angelegenheiten",
+      "title": "Bundesministerium für europäische und internationale Angelegenheiten",
+      "description": "42 Datensätze auf data.gv.at",
+      "url": "https://www.data.gv.at/datasets?locale=de&query=Bundesministerium%20f%C3%BCr%20europ%C3%A4ische%20und%20internationale%20Angelegenheiten",
+      "count": 42
+    },
+    {
+      "kind": "publisher",
+      "name": "BKA",
+      "title": "BKA",
+      "description": "26 Datensätze auf data.gv.at",
+      "url": "https://www.data.gv.at/datasets?locale=de&query=BKA",
+      "count": 26
+    },
+    {
+      "kind": "publisher",
+      "name": "Rechnungshof",
+      "title": "Rechnungshof",
+      "description": "24 Datensätze auf data.gv.at",
+      "url": "https://www.data.gv.at/datasets?locale=de&query=Rechnungshof",
+      "count": 24
+    },
+    {
+      "kind": "publisher",
+      "name": "Parlament",
+      "title": "Parlament",
+      "description": "20 Datensätze auf data.gv.at",
+      "url": "https://www.data.gv.at/datasets?locale=de&query=Parlament",
+      "count": 20
+    },
+    {
+      "kind": "publisher",
+      "name": "Bundesministerium für Bildung",
+      "title": "Bundesministerium für Bildung",
+      "description": "19 Datensätze auf data.gv.at",
+      "url": "https://www.data.gv.at/datasets?locale=de&query=Bundesministerium%20f%C3%BCr%20Bildung",
+      "count": 19
+    },
+    {
+      "kind": "publisher",
+      "name": "Bundesforschungs- und Ausbildungszentrum für Wald",
+      "title": "Bundesforschungs- und Ausbildungszentrum für Wald",
+      "description": "18 Datensätze auf data.gv.at",
+      "url": "https://www.data.gv.at/datasets?locale=de&query=Bundesforschungs-%20und%20Ausbildungszentrum%20f%C3%BCr%20Wald",
+      "count": 18
+    },
+    {
+      "kind": "publisher",
+      "name": "Bundesbeschaffung GmbH - IFG",
+      "title": "Bundesbeschaffung GmbH - IFG",
+      "description": "16 Datensätze auf data.gv.at",
+      "url": "https://www.data.gv.at/datasets?locale=de&query=Bundesbeschaffung%20GmbH%20-%20IFG",
+      "count": 16
+    },
+    {
+      "kind": "publisher",
+      "name": "ZAMG",
+      "title": "ZAMG",
+      "description": "16 Datensätze auf data.gv.at",
+      "url": "https://www.data.gv.at/datasets?locale=de&query=ZAMG",
+      "count": 16
+    },
+    {
+      "kind": "publisher",
+      "name": "BMWKMS",
+      "title": "BMWKMS",
+      "description": "15 Datensätze auf data.gv.at",
+      "url": "https://www.data.gv.at/datasets?locale=de&query=BMWKMS",
+      "count": 15
+    },
+    {
+      "kind": "publisher",
+      "name": "AMS Burgenland",
+      "title": "AMS Burgenland",
+      "description": "12 Datensätze auf data.gv.at",
+      "url": "https://www.data.gv.at/datasets?locale=de&query=AMS%20Burgenland",
+      "count": 12
+    },
+    {
+      "kind": "publisher",
+      "name": "BMAW",
+      "title": "BMAW",
+      "description": "12 Datensätze auf data.gv.at",
+      "url": "https://www.data.gv.at/datasets?locale=de&query=BMAW",
+      "count": 12
+    },
+    {
+      "kind": "publisher",
+      "name": "Bundesministerium für Frauen",
+      "title": "Bundesministerium für Frauen",
+      "description": "10 Datensätze auf data.gv.at",
+      "url": "https://www.data.gv.at/datasets?locale=de&query=Bundesministerium%20f%C3%BCr%20Frauen",
+      "count": 10
+    },
+    {
+      "kind": "publisher",
+      "name": "BMFWF",
+      "title": "BMFWF",
+      "description": "8 Datensätze auf data.gv.at",
+      "url": "https://www.data.gv.at/datasets?locale=de&query=BMFWF",
+      "count": 8
+    },
+    {
+      "kind": "publisher",
+      "name": "Bundesagentur für Betreuungs- und Unterstützungsleistungen Gesellschaft mit beschränkter Haftung",
+      "title": "Bundesagentur für Betreuungs- und Unterstützungsleistungen Gesellschaft mit beschränkter Haftung",
+      "description": "8 Datensätze auf data.gv.at",
+      "url": "https://www.data.gv.at/datasets?locale=de&query=Bundesagentur%20f%C3%BCr%20Betreuungs-%20und%20Unterst%C3%BCtzungsleistungen%20Gesellschaft%20mit%20beschr%C3%A4nkter%20Haftung",
+      "count": 8
+    },
+    {
+      "kind": "publisher",
+      "name": "Bundesdenkmalamt",
+      "title": "Bundesdenkmalamt",
+      "description": "8 Datensätze auf data.gv.at",
+      "url": "https://www.data.gv.at/datasets?locale=de&query=Bundesdenkmalamt",
+      "count": 8
+    },
+    {
+      "kind": "publisher",
+      "name": "BMI",
+      "title": "BMI",
+      "description": "7 Datensätze auf data.gv.at",
+      "url": "https://www.data.gv.at/datasets?locale=de&query=BMI",
+      "count": 7
+    },
+    {
+      "kind": "publisher",
+      "name": "BMF",
+      "title": "BMF",
+      "description": "6 Datensätze auf data.gv.at",
+      "url": "https://www.data.gv.at/datasets?locale=de&query=BMF",
+      "count": 6
+    },
+    {
+      "kind": "publisher",
+      "name": "BMK",
+      "title": "BMK",
+      "description": "5 Datensätze auf data.gv.at",
+      "url": "https://www.data.gv.at/datasets?locale=de&query=BMK",
+      "count": 5
+    },
+    {
+      "kind": "publisher",
+      "name": "Verfassungsgerichtshof Österreich",
+      "title": "Verfassungsgerichtshof Österreich",
+      "description": "5 Datensätze auf data.gv.at",
+      "url": "https://www.data.gv.at/datasets?locale=de&query=Verfassungsgerichtshof%20%C3%96sterreich",
+      "count": 5
+    },
+    {
+      "kind": "publisher",
+      "name": "Bundesministerium für Land- und Forstwirtschaft",
+      "title": "Bundesministerium für Land- und Forstwirtschaft",
+      "description": "4 Datensätze auf data.gv.at",
+      "url": "https://www.data.gv.at/datasets?locale=de&query=Bundesministerium%20f%C3%BCr%20Land-%20und%20Forstwirtschaft",
+      "count": 4
+    },
+    {
+      "kind": "publisher",
+      "name": "ÖBB",
+      "title": "ÖBB",
+      "description": "3 Datensätze auf data.gv.at",
+      "url": "https://www.data.gv.at/datasets?locale=de&query=%C3%96BB",
+      "count": 3
+    },
+    {
+      "kind": "publisher",
+      "name": "Verwaltungsgerichtshof",
+      "title": "Verwaltungsgerichtshof",
+      "description": "3 Datensätze auf data.gv.at",
+      "url": "https://www.data.gv.at/datasets?locale=de&query=Verwaltungsgerichtshof",
+      "count": 3
+    },
+    {
+      "kind": "publisher",
+      "name": "ASFINAG",
+      "title": "ASFINAG",
+      "description": "2 Datensätze auf data.gv.at",
+      "url": "https://www.data.gv.at/datasets?locale=de&query=ASFINAG",
+      "count": 2
+    },
+    {
+      "kind": "publisher",
+      "name": "BMEIA",
+      "title": "BMEIA",
+      "description": "2 Datensätze auf data.gv.at",
+      "url": "https://www.data.gv.at/datasets?locale=de&query=BMEIA",
+      "count": 2
+    },
+    {
+      "kind": "publisher",
+      "name": "Bundesamt für Ernährungssicherheit",
+      "title": "Bundesamt für Ernährungssicherheit",
+      "description": "2 Datensätze auf data.gv.at",
+      "url": "https://www.data.gv.at/datasets?locale=de&query=Bundesamt%20f%C3%BCr%20Ern%C3%A4hrungssicherheit",
+      "count": 2
+    },
+    {
+      "kind": "publisher",
+      "name": "Bundesfinanzgericht",
+      "title": "Bundesfinanzgericht",
+      "description": "2 Datensätze auf data.gv.at",
+      "url": "https://www.data.gv.at/datasets?locale=de&query=Bundesfinanzgericht",
+      "count": 2
+    },
+    {
+      "kind": "publisher",
+      "name": "AGES",
+      "title": "AGES",
+      "description": "1 Datensatz auf data.gv.at",
+      "url": "https://www.data.gv.at/datasets?locale=de&query=AGES",
+      "count": 1
+    },
+    {
+      "kind": "publisher",
+      "name": "AGES GmbH",
+      "title": "AGES GmbH",
+      "description": "1 Datensatz auf data.gv.at",
+      "url": "https://www.data.gv.at/datasets?locale=de&query=AGES%20GmbH",
+      "count": 1
+    },
+    {
+      "kind": "publisher",
+      "name": "BMB",
+      "title": "BMB",
+      "description": "1 Datensatz auf data.gv.at",
+      "url": "https://www.data.gv.at/datasets?locale=de&query=BMB",
+      "count": 1
+    },
+    {
+      "kind": "publisher",
+      "name": "Bundesamt für Cybersicherheit",
+      "title": "Bundesamt für Cybersicherheit",
+      "description": "1 Datensatz auf data.gv.at",
+      "url": "https://www.data.gv.at/datasets?locale=de&query=Bundesamt%20f%C3%BCr%20Cybersicherheit",
+      "count": 1
+    },
+    {
+      "kind": "publisher",
+      "name": "Bundesamt für Eich- und Vermessungswesen",
+      "title": "Bundesamt für Eich- und Vermessungswesen",
+      "description": "1 Datensatz auf data.gv.at",
+      "url": "https://www.data.gv.at/datasets?locale=de&query=Bundesamt%20f%C3%BCr%20Eich-%20und%20Vermessungswesen",
+      "count": 1
+    },
+    {
+      "kind": "publisher",
+      "name": "Bundesbeschaffung Ges.m.b.H",
+      "title": "Bundesbeschaffung Ges.m.b.H",
+      "description": "1 Datensatz auf data.gv.at",
+      "url": "https://www.data.gv.at/datasets?locale=de&query=Bundesbeschaffung%20Ges.m.b.H",
+      "count": 1
+    },
+    {
+      "kind": "publisher",
+      "name": "Bundesdenkmalamt - Abteilung Digitalisierung und Wissensmanagement",
+      "title": "Bundesdenkmalamt - Abteilung Digitalisierung und Wissensmanagement",
+      "description": "1 Datensatz auf data.gv.at",
+      "url": "https://www.data.gv.at/datasets?locale=de&query=Bundesdenkmalamt%20-%20Abteilung%20Digitalisierung%20und%20Wissensmanagement",
+      "count": 1
+    },
+    {
+      "kind": "publisher",
+      "name": "Bundesministerium für Kunst",
+      "title": "Bundesministerium für Kunst",
+      "description": "1 Datensatz auf data.gv.at",
+      "url": "https://www.data.gv.at/datasets?locale=de&query=Bundesministerium%20f%C3%BCr%20Kunst",
+      "count": 1
+    },
+    {
+      "kind": "publisher",
+      "name": "Bundeswettbewerbsbehörde",
+      "title": "Bundeswettbewerbsbehörde",
+      "description": "1 Datensatz auf data.gv.at",
+      "url": "https://www.data.gv.at/datasets?locale=de&query=Bundeswettbewerbsbeh%C3%B6rde",
+      "count": 1
+    },
+    {
+      "kind": "publisher",
+      "name": "ÖBB-Business Competence Center GmbH",
+      "title": "ÖBB-Business Competence Center GmbH",
+      "description": "1 Datensatz auf data.gv.at",
+      "url": "https://www.data.gv.at/datasets?locale=de&query=%C3%96BB-Business%20Competence%20Center%20GmbH",
+      "count": 1
+    },
+    {
+      "kind": "publisher",
+      "name": "Parlamentarisches Datenschutzkomitee",
+      "title": "Parlamentarisches Datenschutzkomitee",
+      "description": "1 Datensatz auf data.gv.at",
+      "url": "https://www.data.gv.at/datasets?locale=de&query=Parlamentarisches%20Datenschutzkomitee",
+      "count": 1
+    }
+  ]
+}

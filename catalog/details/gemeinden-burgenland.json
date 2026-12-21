@@ -1,0 +1,1159 @@
+{
+  "fetched": "2026-12-21T14:20:19.453Z",
+  "sources": [
+    {
+      "kind": "datagvat-publishers",
+      "url": "https://www.data.gv.at/api/hub/search/search?filter=dataset",
+      "level": "gemeinde",
+      "land": "Burgenland",
+      "ok": true,
+      "count": 143
+    }
+  ],
+  "resources": [
+    {
+      "kind": "publisher",
+      "name": "Gemeinde Lutzmannsburg",
+      "title": "Lutzmannsburg",
+      "description": "45 Datensätze auf data.gv.at",
+      "url": "https://www.data.gv.at/datasets?locale=de&query=Lutzmannsburg",
+      "count": 45
+    },
+    {
+      "kind": "publisher",
+      "name": "Stadtgemeinde Mattersburg",
+      "title": "Mattersburg",
+      "description": "45 Datensätze auf data.gv.at",
+      "url": "https://www.data.gv.at/datasets?locale=de&query=Mattersburg",
+      "count": 45
+    },
+    {
+      "kind": "publisher",
+      "name": "Gemeinde Marz",
+      "title": "Marz",
+      "description": "43 Datensätze auf data.gv.at",
+      "url": "https://www.data.gv.at/datasets?locale=de&query=Marz",
+      "count": 43
+    },
+    {
+      "kind": "publisher",
+      "name": "Stadtgemeinde Neusiedl am See",
+      "title": "Neusiedl am See",
+      "description": "43 Datensätze auf data.gv.at",
+      "url": "https://www.data.gv.at/datasets?locale=de&query=Neusiedl%20am%20See",
+      "count": 43
+    },
+    {
+      "kind": "publisher",
+      "name": "Stadtgemeinde Pinkafeld",
+      "title": "Pinkafeld",
+      "description": "43 Datensätze auf data.gv.at",
+      "url": "https://www.data.gv.at/datasets?locale=de&query=Pinkafeld",
+      "count": 43
+    },
+    {
+      "kind": "publisher",
+      "name": "Gemeinde Breitenbrunn am Neusiedler See",
+      "title": "Breitenbrunn am Neusiedler See",
+      "description": "42 Datensätze auf data.gv.at",
+      "url": "https://www.data.gv.at/datasets?locale=de&query=Breitenbrunn%20am%20Neusiedler%20See",
+      "count": 42
+    },
+    {
+      "kind": "publisher",
+      "name": "Gemeinde Kleinmürbisch",
+      "title": "Kleinmürbisch",
+      "description": "41 Datensätze auf data.gv.at",
+      "url": "https://www.data.gv.at/datasets?locale=de&query=Kleinm%C3%BCrbisch",
+      "count": 41
+    },
+    {
+      "kind": "publisher",
+      "name": "Gemeinde Stoob",
+      "title": "Stoob",
+      "description": "41 Datensätze auf data.gv.at",
+      "url": "https://www.data.gv.at/datasets?locale=de&query=Stoob",
+      "count": 41
+    },
+    {
+      "kind": "publisher",
+      "name": "Gemeinde Strem",
+      "title": "Strem",
+      "description": "41 Datensätze auf data.gv.at",
+      "url": "https://www.data.gv.at/datasets?locale=de&query=Strem",
+      "count": 41
+    },
+    {
+      "kind": "publisher",
+      "name": "Gemeinde Lockenhaus",
+      "title": "Lockenhaus",
+      "description": "40 Datensätze auf data.gv.at",
+      "url": "https://www.data.gv.at/datasets?locale=de&query=Lockenhaus",
+      "count": 40
+    },
+    {
+      "kind": "publisher",
+      "name": "Gemeinde Unterrabnitz-Schwendgraben",
+      "title": "Unterrabnitz-Schwendgraben",
+      "description": "40 Datensätze auf data.gv.at",
+      "url": "https://www.data.gv.at/datasets?locale=de&query=Unterrabnitz-Schwendgraben",
+      "count": 40
+    },
+    {
+      "kind": "publisher",
+      "name": "Gemeinde Zemendorf-Stöttera",
+      "title": "Zemendorf-Stöttera",
+      "description": "40 Datensätze auf data.gv.at",
+      "url": "https://www.data.gv.at/datasets?locale=de&query=Zemendorf-St%C3%B6ttera",
+      "count": 40
+    },
+    {
+      "kind": "publisher",
+      "name": "Stadtgemeinde Güssing",
+      "title": "Güssing",
+      "description": "40 Datensätze auf data.gv.at",
+      "url": "https://www.data.gv.at/datasets?locale=de&query=G%C3%BCssing",
+      "count": 40
+    },
+    {
+      "kind": "publisher",
+      "name": "Gemeinde Großmürbisch",
+      "title": "Großmürbisch",
+      "description": "39 Datensätze auf data.gv.at",
+      "url": "https://www.data.gv.at/datasets?locale=de&query=Gro%C3%9Fm%C3%BCrbisch",
+      "count": 39
+    },
+    {
+      "kind": "publisher",
+      "name": "Gemeinde Antau",
+      "title": "Antau",
+      "description": "38 Datensätze auf data.gv.at",
+      "url": "https://www.data.gv.at/datasets?locale=de&query=Antau",
+      "count": 38
+    },
+    {
+      "kind": "publisher",
+      "name": "Gemeinde Frankenau-Unterpullendorf",
+      "title": "Frankenau-Unterpullendorf",
+      "description": "38 Datensätze auf data.gv.at",
+      "url": "https://www.data.gv.at/datasets?locale=de&query=Frankenau-Unterpullendorf",
+      "count": 38
+    },
+    {
+      "kind": "publisher",
+      "name": "Gemeinde Kaisersdorf",
+      "title": "Kaisersdorf",
+      "description": "38 Datensätze auf data.gv.at",
+      "url": "https://www.data.gv.at/datasets?locale=de&query=Kaisersdorf",
+      "count": 38
+    },
+    {
+      "kind": "publisher",
+      "name": "Gemeinde Weiden bei Rechnitz",
+      "title": "Weiden bei Rechnitz",
+      "description": "38 Datensätze auf data.gv.at",
+      "url": "https://www.data.gv.at/datasets?locale=de&query=Weiden%20bei%20Rechnitz",
+      "count": 38
+    },
+    {
+      "kind": "publisher",
+      "name": "Stadt Eisenstadt",
+      "title": "Eisenstadt",
+      "description": "38 Datensätze auf data.gv.at",
+      "url": "https://www.data.gv.at/datasets?locale=de&query=Eisenstadt",
+      "count": 38
+    },
+    {
+      "kind": "publisher",
+      "name": "Gemeinde Draßmarkt",
+      "title": "Draßmarkt",
+      "description": "37 Datensätze auf data.gv.at",
+      "url": "https://www.data.gv.at/datasets?locale=de&query=Dra%C3%9Fmarkt",
+      "count": 37
+    },
+    {
+      "kind": "publisher",
+      "name": "Gemeinde Horitschon",
+      "title": "Horitschon",
+      "description": "37 Datensätze auf data.gv.at",
+      "url": "https://www.data.gv.at/datasets?locale=de&query=Horitschon",
+      "count": 37
+    },
+    {
+      "kind": "publisher",
+      "name": "Gemeinde Jennersdorf",
+      "title": "Jennersdorf",
+      "description": "37 Datensätze auf data.gv.at",
+      "url": "https://www.data.gv.at/datasets?locale=de&query=Jennersdorf",
+      "count": 37
+    },
+    {
+      "kind": "publisher",
+      "name": "Gemeinde Mischendorf",
+      "title": "Mischendorf",
+      "description": "37 Datensätze auf data.gv.at",
+      "url": "https://www.data.gv.at/datasets?locale=de&query=Mischendorf",
+      "count": 37
+    },
+    {
+      "kind": "publisher",
+      "name": "Gemeinde Pöttsching",
+      "title": "Pöttsching",
+      "description": "37 Datensätze auf data.gv.at",
+      "url": "https://www.data.gv.at/datasets?locale=de&query=P%C3%B6ttsching",
+      "count": 37
+    },
+    {
+      "kind": "publisher",
+      "name": "Gemeinde Rechnitz",
+      "title": "Rechnitz",
+      "description": "37 Datensätze auf data.gv.at",
+      "url": "https://www.data.gv.at/datasets?locale=de&query=Rechnitz",
+      "count": 37
+    },
+    {
+      "kind": "publisher",
+      "name": "Gemeinde Rust",
+      "title": "Rust",
+      "description": "37 Datensätze auf data.gv.at",
+      "url": "https://www.data.gv.at/datasets?locale=de&query=Rust",
+      "count": 37
+    },
+    {
+      "kind": "publisher",
+      "name": "Gemeinde Andau",
+      "title": "Andau",
+      "description": "36 Datensätze auf data.gv.at",
+      "url": "https://www.data.gv.at/datasets?locale=de&query=Andau",
+      "count": 36
+    },
+    {
+      "kind": "publisher",
+      "name": "Gemeinde Großhöflein",
+      "title": "Großhöflein",
+      "description": "36 Datensätze auf data.gv.at",
+      "url": "https://www.data.gv.at/datasets?locale=de&query=Gro%C3%9Fh%C3%B6flein",
+      "count": 36
+    },
+    {
+      "kind": "publisher",
+      "name": "Gemeinde Hornstein",
+      "title": "Hornstein",
+      "description": "36 Datensätze auf data.gv.at",
+      "url": "https://www.data.gv.at/datasets?locale=de&query=Hornstein",
+      "count": 36
+    },
+    {
+      "kind": "publisher",
+      "name": "Gemeinde Jabing",
+      "title": "Jabing",
+      "description": "36 Datensätze auf data.gv.at",
+      "url": "https://www.data.gv.at/datasets?locale=de&query=Jabing",
+      "count": 36
+    },
+    {
+      "kind": "publisher",
+      "name": "Gemeinde Kobersdorf",
+      "title": "Kobersdorf",
+      "description": "36 Datensätze auf data.gv.at",
+      "url": "https://www.data.gv.at/datasets?locale=de&query=Kobersdorf",
+      "count": 36
+    },
+    {
+      "kind": "publisher",
+      "name": "Gemeinde Oberwart",
+      "title": "Oberwart",
+      "description": "36 Datensätze auf data.gv.at",
+      "url": "https://www.data.gv.at/datasets?locale=de&query=Oberwart",
+      "count": 36
+    },
+    {
+      "kind": "publisher",
+      "name": "Gemeinde Pamhagen",
+      "title": "Pamhagen",
+      "description": "36 Datensätze auf data.gv.at",
+      "url": "https://www.data.gv.at/datasets?locale=de&query=Pamhagen",
+      "count": 36
+    },
+    {
+      "kind": "publisher",
+      "name": "Gemeinde Steinbrunn",
+      "title": "Steinbrunn",
+      "description": "36 Datensätze auf data.gv.at",
+      "url": "https://www.data.gv.at/datasets?locale=de&query=Steinbrunn",
+      "count": 36
+    },
+    {
+      "kind": "publisher",
+      "name": "Gemeinde Grafenschachen",
+      "title": "Grafenschachen",
+      "description": "35 Datensätze auf data.gv.at",
+      "url": "https://www.data.gv.at/datasets?locale=de&query=Grafenschachen",
+      "count": 35
+    },
+    {
+      "kind": "publisher",
+      "name": "Gemeinde Königsdorf",
+      "title": "Königsdorf",
+      "description": "35 Datensätze auf data.gv.at",
+      "url": "https://www.data.gv.at/datasets?locale=de&query=K%C3%B6nigsdorf",
+      "count": 35
+    },
+    {
+      "kind": "publisher",
+      "name": "Gemeinde Mariasdorf",
+      "title": "Mariasdorf",
+      "description": "35 Datensätze auf data.gv.at",
+      "url": "https://www.data.gv.at/datasets?locale=de&query=Mariasdorf",
+      "count": 35
+    },
+    {
+      "kind": "publisher",
+      "name": "Gemeinde Neutal",
+      "title": "Neutal",
+      "description": "35 Datensätze auf data.gv.at",
+      "url": "https://www.data.gv.at/datasets?locale=de&query=Neutal",
+      "count": 35
+    },
+    {
+      "kind": "publisher",
+      "name": "Gemeinde Pilgersdorf",
+      "title": "Pilgersdorf",
+      "description": "35 Datensätze auf data.gv.at",
+      "url": "https://www.data.gv.at/datasets?locale=de&query=Pilgersdorf",
+      "count": 35
+    },
+    {
+      "kind": "publisher",
+      "name": "Gemeinde Rudersdorf",
+      "title": "Rudersdorf",
+      "description": "35 Datensätze auf data.gv.at",
+      "url": "https://www.data.gv.at/datasets?locale=de&query=Rudersdorf",
+      "count": 35
+    },
+    {
+      "kind": "publisher",
+      "name": "Gemeinde Stotzing",
+      "title": "Stotzing",
+      "description": "35 Datensätze auf data.gv.at",
+      "url": "https://www.data.gv.at/datasets?locale=de&query=Stotzing",
+      "count": 35
+    },
+    {
+      "kind": "publisher",
+      "name": "Gemeinde Weppersdorf",
+      "title": "Weppersdorf",
+      "description": "35 Datensätze auf data.gv.at",
+      "url": "https://www.data.gv.at/datasets?locale=de&query=Weppersdorf",
+      "count": 35
+    },
+    {
+      "kind": "publisher",
+      "name": "Gemeinde Zagersdorf",
+      "title": "Zagersdorf",
+      "description": "35 Datensätze auf data.gv.at",
+      "url": "https://www.data.gv.at/datasets?locale=de&query=Zagersdorf",
+      "count": 35
+    },
+    {
+      "kind": "publisher",
+      "name": "Gemeinde Riedlingsdorf",
+      "title": "Riedlingsdorf",
+      "description": "34 Datensätze auf data.gv.at",
+      "url": "https://www.data.gv.at/datasets?locale=de&query=Riedlingsdorf",
+      "count": 34
+    },
+    {
+      "kind": "publisher",
+      "name": "Gemeinde Bad Tatzmannsdorf",
+      "title": "Bad Tatzmannsdorf",
+      "description": "33 Datensätze auf data.gv.at",
+      "url": "https://www.data.gv.at/datasets?locale=de&query=Bad%20Tatzmannsdorf",
+      "count": 33
+    },
+    {
+      "kind": "publisher",
+      "name": "Gemeinde Heiligenkreuz im Lafnitztal",
+      "title": "Heiligenkreuz im Lafnitztal",
+      "description": "33 Datensätze auf data.gv.at",
+      "url": "https://www.data.gv.at/datasets?locale=de&query=Heiligenkreuz%20im%20Lafnitztal",
+      "count": 33
+    },
+    {
+      "kind": "publisher",
+      "name": "Gemeinde Inzenhof",
+      "title": "Inzenhof",
+      "description": "33 Datensätze auf data.gv.at",
+      "url": "https://www.data.gv.at/datasets?locale=de&query=Inzenhof",
+      "count": 33
+    },
+    {
+      "kind": "publisher",
+      "name": "Gemeinde Loretto",
+      "title": "Loretto",
+      "description": "33 Datensätze auf data.gv.at",
+      "url": "https://www.data.gv.at/datasets?locale=de&query=Loretto",
+      "count": 33
+    },
+    {
+      "kind": "publisher",
+      "name": "Gemeinde Nickelsdorf",
+      "title": "Nickelsdorf",
+      "description": "33 Datensätze auf data.gv.at",
+      "url": "https://www.data.gv.at/datasets?locale=de&query=Nickelsdorf",
+      "count": 33
+    },
+    {
+      "kind": "publisher",
+      "name": "Gemeinde Rohrbach bei Mattersburg",
+      "title": "Rohrbach bei Mattersburg",
+      "description": "33 Datensätze auf data.gv.at",
+      "url": "https://www.data.gv.at/datasets?locale=de&query=Rohrbach%20bei%20Mattersburg",
+      "count": 33
+    },
+    {
+      "kind": "publisher",
+      "name": "Gemeinde Sankt Andrä am Zicksee",
+      "title": "Sankt Andrä am Zicksee",
+      "description": "33 Datensätze auf data.gv.at",
+      "url": "https://www.data.gv.at/datasets?locale=de&query=Sankt%20Andr%C3%A4%20am%20Zicksee",
+      "count": 33
+    },
+    {
+      "kind": "publisher",
+      "name": "Gemeinde Schattendorf",
+      "title": "Schattendorf",
+      "description": "33 Datensätze auf data.gv.at",
+      "url": "https://www.data.gv.at/datasets?locale=de&query=Schattendorf",
+      "count": 33
+    },
+    {
+      "kind": "publisher",
+      "name": "Gemeinde Tschanigraben",
+      "title": "Tschanigraben",
+      "description": "33 Datensätze auf data.gv.at",
+      "url": "https://www.data.gv.at/datasets?locale=de&query=Tschanigraben",
+      "count": 33
+    },
+    {
+      "kind": "publisher",
+      "name": "Gemeinde Unterwart",
+      "title": "Unterwart",
+      "description": "33 Datensätze auf data.gv.at",
+      "url": "https://www.data.gv.at/datasets?locale=de&query=Unterwart",
+      "count": 33
+    },
+    {
+      "kind": "publisher",
+      "name": "Gemeinde Weiden am See",
+      "title": "Weiden am See",
+      "description": "33 Datensätze auf data.gv.at",
+      "url": "https://www.data.gv.at/datasets?locale=de&query=Weiden%20am%20See",
+      "count": 33
+    },
+    {
+      "kind": "publisher",
+      "name": "Stadtgemeinde Purbach am Neusiedler See",
+      "title": "Purbach am Neusiedler See",
+      "description": "33 Datensätze auf data.gv.at",
+      "url": "https://www.data.gv.at/datasets?locale=de&query=Purbach%20am%20Neusiedler%20See",
+      "count": 33
+    },
+    {
+      "kind": "publisher",
+      "name": "Gemeinde Bocksdorf",
+      "title": "Bocksdorf",
+      "description": "32 Datensätze auf data.gv.at",
+      "url": "https://www.data.gv.at/datasets?locale=de&query=Bocksdorf",
+      "count": 32
+    },
+    {
+      "kind": "publisher",
+      "name": "Gemeinde Heiligenbrunn",
+      "title": "Heiligenbrunn",
+      "description": "32 Datensätze auf data.gv.at",
+      "url": "https://www.data.gv.at/datasets?locale=de&query=Heiligenbrunn",
+      "count": 32
+    },
+    {
+      "kind": "publisher",
+      "name": "Gemeinde Heugraben",
+      "title": "Heugraben",
+      "description": "32 Datensätze auf data.gv.at",
+      "url": "https://www.data.gv.at/datasets?locale=de&query=Heugraben",
+      "count": 32
+    },
+    {
+      "kind": "publisher",
+      "name": "Gemeinde Illmitz",
+      "title": "Illmitz",
+      "description": "32 Datensätze auf data.gv.at",
+      "url": "https://www.data.gv.at/datasets?locale=de&query=Illmitz",
+      "count": 32
+    },
+    {
+      "kind": "publisher",
+      "name": "Gemeinde Minihof-Liebau",
+      "title": "Minihof-Liebau",
+      "description": "32 Datensätze auf data.gv.at",
+      "url": "https://www.data.gv.at/datasets?locale=de&query=Minihof-Liebau",
+      "count": 32
+    },
+    {
+      "kind": "publisher",
+      "name": "Gemeinde Rohr im Burgenland",
+      "title": "Rohr im Burgenland",
+      "description": "32 Datensätze auf data.gv.at",
+      "url": "https://www.data.gv.at/datasets?locale=de&query=Rohr%20im%20Burgenland",
+      "count": 32
+    },
+    {
+      "kind": "publisher",
+      "name": "Gemeinde Schützen am Gebirge",
+      "title": "Schützen am Gebirge",
+      "description": "32 Datensätze auf data.gv.at",
+      "url": "https://www.data.gv.at/datasets?locale=de&query=Sch%C3%BCtzen%20am%20Gebirge",
+      "count": 32
+    },
+    {
+      "kind": "publisher",
+      "name": "Gemeinde Badersdorf",
+      "title": "Badersdorf",
+      "description": "31 Datensätze auf data.gv.at",
+      "url": "https://www.data.gv.at/datasets?locale=de&query=Badersdorf",
+      "count": 31
+    },
+    {
+      "kind": "publisher",
+      "name": "Gemeinde Bernstein",
+      "title": "Bernstein",
+      "description": "31 Datensätze auf data.gv.at",
+      "url": "https://www.data.gv.at/datasets?locale=de&query=Bernstein",
+      "count": 31
+    },
+    {
+      "kind": "publisher",
+      "name": "Gemeinde Deutsch Schützen-Eisenberg",
+      "title": "Deutsch Schützen-Eisenberg",
+      "description": "31 Datensätze auf data.gv.at",
+      "url": "https://www.data.gv.at/datasets?locale=de&query=Deutsch%20Sch%C3%BCtzen-Eisenberg",
+      "count": 31
+    },
+    {
+      "kind": "publisher",
+      "name": "Gemeinde Gattendorf",
+      "title": "Gattendorf",
+      "description": "31 Datensätze auf data.gv.at",
+      "url": "https://www.data.gv.at/datasets?locale=de&query=Gattendorf",
+      "count": 31
+    },
+    {
+      "kind": "publisher",
+      "name": "Gemeinde Loipersdorf-Kitzladen",
+      "title": "Loipersdorf-Kitzladen",
+      "description": "31 Datensätze auf data.gv.at",
+      "url": "https://www.data.gv.at/datasets?locale=de&query=Loipersdorf-Kitzladen",
+      "count": 31
+    },
+    {
+      "kind": "publisher",
+      "name": "Gemeinde Neudörfl",
+      "title": "Neudörfl",
+      "description": "31 Datensätze auf data.gv.at",
+      "url": "https://www.data.gv.at/datasets?locale=de&query=Neud%C3%B6rfl",
+      "count": 31
+    },
+    {
+      "kind": "publisher",
+      "name": "Gemeinde Tadten",
+      "title": "Tadten",
+      "description": "31 Datensätze auf data.gv.at",
+      "url": "https://www.data.gv.at/datasets?locale=de&query=Tadten",
+      "count": 31
+    },
+    {
+      "kind": "publisher",
+      "name": "Gemeinde Wiesfleck",
+      "title": "Wiesfleck",
+      "description": "31 Datensätze auf data.gv.at",
+      "url": "https://www.data.gv.at/datasets?locale=de&query=Wiesfleck",
+      "count": 31
+    },
+    {
+      "kind": "publisher",
+      "name": "Gemeinde Draßburg",
+      "title": "Draßburg",
+      "description": "30 Datensätze auf data.gv.at",
+      "url": "https://www.data.gv.at/datasets?locale=de&query=Dra%C3%9Fburg",
+      "count": 30
+    },
+    {
+      "kind": "publisher",
+      "name": "Gemeinde Eltendorf",
+      "title": "Eltendorf",
+      "description": "30 Datensätze auf data.gv.at",
+      "url": "https://www.data.gv.at/datasets?locale=de&query=Eltendorf",
+      "count": 30
+    },
+    {
+      "kind": "publisher",
+      "name": "Gemeinde Markt Allhau",
+      "title": "Markt Allhau",
+      "description": "30 Datensätze auf data.gv.at",
+      "url": "https://www.data.gv.at/datasets?locale=de&query=Markt%20Allhau",
+      "count": 30
+    },
+    {
+      "kind": "publisher",
+      "name": "Gemeinde Frauenkirchen",
+      "title": "Frauenkirchen",
+      "description": "29 Datensätze auf data.gv.at",
+      "url": "https://www.data.gv.at/datasets?locale=de&query=Frauenkirchen",
+      "count": 29
+    },
+    {
+      "kind": "publisher",
+      "name": "Gemeinde Lackendorf",
+      "title": "Lackendorf",
+      "description": "29 Datensätze auf data.gv.at",
+      "url": "https://www.data.gv.at/datasets?locale=de&query=Lackendorf",
+      "count": 29
+    },
+    {
+      "kind": "publisher",
+      "name": "Gemeinde Mörbisch am See",
+      "title": "Mörbisch am See",
+      "description": "29 Datensätze auf data.gv.at",
+      "url": "https://www.data.gv.at/datasets?locale=de&query=M%C3%B6rbisch%20am%20See",
+      "count": 29
+    },
+    {
+      "kind": "publisher",
+      "name": "Gemeinde Mühlgraben",
+      "title": "Mühlgraben",
+      "description": "29 Datensätze auf data.gv.at",
+      "url": "https://www.data.gv.at/datasets?locale=de&query=M%C3%BChlgraben",
+      "count": 29
+    },
+    {
+      "kind": "publisher",
+      "name": "Gemeinde Neustift bei Güssing",
+      "title": "Neustift bei Güssing",
+      "description": "29 Datensätze auf data.gv.at",
+      "url": "https://www.data.gv.at/datasets?locale=de&query=Neustift%20bei%20G%C3%BCssing",
+      "count": 29
+    },
+    {
+      "kind": "publisher",
+      "name": "Gemeinde Sankt Martin an der Raab",
+      "title": "Sankt Martin an der Raab",
+      "description": "29 Datensätze auf data.gv.at",
+      "url": "https://www.data.gv.at/datasets?locale=de&query=Sankt%20Martin%20an%20der%20Raab",
+      "count": 29
+    },
+    {
+      "kind": "publisher",
+      "name": "Gemeinde Unterfrauenhaid",
+      "title": "Unterfrauenhaid",
+      "description": "29 Datensätze auf data.gv.at",
+      "url": "https://www.data.gv.at/datasets?locale=de&query=Unterfrauenhaid",
+      "count": 29
+    },
+    {
+      "kind": "publisher",
+      "name": "Gemeinde Litzelsdorf",
+      "title": "Litzelsdorf",
+      "description": "28 Datensätze auf data.gv.at",
+      "url": "https://www.data.gv.at/datasets?locale=de&query=Litzelsdorf",
+      "count": 28
+    },
+    {
+      "kind": "publisher",
+      "name": "Stadtgemeinde Oberpullendorf",
+      "title": "Oberpullendorf",
+      "description": "28 Datensätze auf data.gv.at",
+      "url": "https://www.data.gv.at/datasets?locale=de&query=Oberpullendorf",
+      "count": 28
+    },
+    {
+      "kind": "publisher",
+      "name": "Gemeinde Loipersbach im Burgenland",
+      "title": "Loipersbach im Burgenland",
+      "description": "27 Datensätze auf data.gv.at",
+      "url": "https://www.data.gv.at/datasets?locale=de&query=Loipersbach%20im%20Burgenland",
+      "count": 27
+    },
+    {
+      "kind": "publisher",
+      "name": "Gemeinde Mogersdorf",
+      "title": "Mogersdorf",
+      "description": "27 Datensätze auf data.gv.at",
+      "url": "https://www.data.gv.at/datasets?locale=de&query=Mogersdorf",
+      "count": 27
+    },
+    {
+      "kind": "publisher",
+      "name": "Gemeinde Neuhaus am Klausenbach",
+      "title": "Neuhaus am Klausenbach",
+      "description": "27 Datensätze auf data.gv.at",
+      "url": "https://www.data.gv.at/datasets?locale=de&query=Neuhaus%20am%20Klausenbach",
+      "count": 27
+    },
+    {
+      "kind": "publisher",
+      "name": "Gemeinde Oberdorf im Burgenland",
+      "title": "Oberdorf im Burgenland",
+      "description": "27 Datensätze auf data.gv.at",
+      "url": "https://www.data.gv.at/datasets?locale=de&query=Oberdorf%20im%20Burgenland",
+      "count": 27
+    },
+    {
+      "kind": "publisher",
+      "name": "Gemeinde Wimpassing an der Leitha",
+      "title": "Wimpassing an der Leitha",
+      "description": "27 Datensätze auf data.gv.at",
+      "url": "https://www.data.gv.at/datasets?locale=de&query=Wimpassing%20an%20der%20Leitha",
+      "count": 27
+    },
+    {
+      "kind": "publisher",
+      "name": "Gemeinde Neuberg im Burgenland",
+      "title": "Neuberg im Burgenland",
+      "description": "26 Datensätze auf data.gv.at",
+      "url": "https://www.data.gv.at/datasets?locale=de&query=Neuberg%20im%20Burgenland",
+      "count": 26
+    },
+    {
+      "kind": "publisher",
+      "name": "Gemeinde Oberschützen",
+      "title": "Oberschützen",
+      "description": "26 Datensätze auf data.gv.at",
+      "url": "https://www.data.gv.at/datasets?locale=de&query=Obersch%C3%BCtzen",
+      "count": 26
+    },
+    {
+      "kind": "publisher",
+      "name": "Gemeinde Winden am See",
+      "title": "Winden am See",
+      "description": "26 Datensätze auf data.gv.at",
+      "url": "https://www.data.gv.at/datasets?locale=de&query=Winden%20am%20See",
+      "count": 26
+    },
+    {
+      "kind": "publisher",
+      "name": "Gemeinde Sankt Margarethen im Burgenland",
+      "title": "Sankt Margarethen im Burgenland",
+      "description": "25 Datensätze auf data.gv.at",
+      "url": "https://www.data.gv.at/datasets?locale=de&query=Sankt%20Margarethen%20im%20Burgenland",
+      "count": 25
+    },
+    {
+      "kind": "publisher",
+      "name": "Gemeinde Siegendorf",
+      "title": "Siegendorf",
+      "description": "25 Datensätze auf data.gv.at",
+      "url": "https://www.data.gv.at/datasets?locale=de&query=Siegendorf",
+      "count": 25
+    },
+    {
+      "kind": "publisher",
+      "name": "Gemeinde Wolfau",
+      "title": "Wolfau",
+      "description": "25 Datensätze auf data.gv.at",
+      "url": "https://www.data.gv.at/datasets?locale=de&query=Wolfau",
+      "count": 25
+    },
+    {
+      "kind": "publisher",
+      "name": "Gemeinde Pöttelsdorf",
+      "title": "Pöttelsdorf",
+      "description": "24 Datensätze auf data.gv.at",
+      "url": "https://www.data.gv.at/datasets?locale=de&query=P%C3%B6ttelsdorf",
+      "count": 24
+    },
+    {
+      "kind": "publisher",
+      "name": "Gemeinde Stinatz",
+      "title": "Stinatz",
+      "description": "24 Datensätze auf data.gv.at",
+      "url": "https://www.data.gv.at/datasets?locale=de&query=Stinatz",
+      "count": 24
+    },
+    {
+      "kind": "publisher",
+      "name": "Gemeinde Baumgarten",
+      "title": "Baumgarten",
+      "description": "22 Datensätze auf data.gv.at",
+      "url": "https://www.data.gv.at/datasets?locale=de&query=Baumgarten",
+      "count": 22
+    },
+    {
+      "kind": "publisher",
+      "name": "Gemeinde Bruckneudorf",
+      "title": "Bruckneudorf",
+      "description": "22 Datensätze auf data.gv.at",
+      "url": "https://www.data.gv.at/datasets?locale=de&query=Bruckneudorf",
+      "count": 22
+    },
+    {
+      "kind": "publisher",
+      "name": "Gemeinde Oslip",
+      "title": "Oslip",
+      "description": "22 Datensätze auf data.gv.at",
+      "url": "https://www.data.gv.at/datasets?locale=de&query=Oslip",
+      "count": 22
+    },
+    {
+      "kind": "publisher",
+      "name": "Gemeinde Wallern im Burgenland",
+      "title": "Wallern im Burgenland",
+      "description": "22 Datensätze auf data.gv.at",
+      "url": "https://www.data.gv.at/datasets?locale=de&query=Wallern%20im%20Burgenland",
+      "count": 22
+    },
+    {
+      "kind": "publisher",
+      "name": "Gemeinde Deutsch Kaltenbrunn",
+      "title": "Deutsch Kaltenbrunn",
+      "description": "21 Datensätze auf data.gv.at",
+      "url": "https://www.data.gv.at/datasets?locale=de&query=Deutsch%20Kaltenbrunn",
+      "count": 21
+    },
+    {
+      "kind": "publisher",
+      "name": "Gemeinde Olbendorf",
+      "title": "Olbendorf",
+      "description": "20 Datensätze auf data.gv.at",
+      "url": "https://www.data.gv.at/datasets?locale=de&query=Olbendorf",
+      "count": 20
+    },
+    {
+      "kind": "publisher",
+      "name": "Stadtgemeinde Stadtschlaining",
+      "title": "Stadtschlaining",
+      "description": "19 Datensätze auf data.gv.at",
+      "url": "https://www.data.gv.at/datasets?locale=de&query=Stadtschlaining",
+      "count": 19
+    },
+    {
+      "kind": "publisher",
+      "name": "Gemeinde Müllendorf",
+      "title": "Müllendorf",
+      "description": "17 Datensätze auf data.gv.at",
+      "url": "https://www.data.gv.at/datasets?locale=de&query=M%C3%BCllendorf",
+      "count": 17
+    },
+    {
+      "kind": "publisher",
+      "name": "Gemeinde Pama",
+      "title": "Pama",
+      "description": "16 Datensätze auf data.gv.at",
+      "url": "https://www.data.gv.at/datasets?locale=de&query=Pama",
+      "count": 16
+    },
+    {
+      "kind": "publisher",
+      "name": "Gemeinde Parndorf",
+      "title": "Parndorf",
+      "description": "16 Datensätze auf data.gv.at",
+      "url": "https://www.data.gv.at/datasets?locale=de&query=Parndorf",
+      "count": 16
+    },
+    {
+      "kind": "publisher",
+      "name": "Gemeinde Edelstal",
+      "title": "Edelstal",
+      "description": "15 Datensätze auf data.gv.at",
+      "url": "https://www.data.gv.at/datasets?locale=de&query=Edelstal",
+      "count": 15
+    },
+    {
+      "kind": "publisher",
+      "name": "Gemeinde Klingenbach",
+      "title": "Klingenbach",
+      "description": "15 Datensätze auf data.gv.at",
+      "url": "https://www.data.gv.at/datasets?locale=de&query=Klingenbach",
+      "count": 15
+    },
+    {
+      "kind": "publisher",
+      "name": "Gemeinde Mannersdorf an der Rabnitz",
+      "title": "Mannersdorf an der Rabnitz",
+      "description": "15 Datensätze auf data.gv.at",
+      "url": "https://www.data.gv.at/datasets?locale=de&query=Mannersdorf%20an%20der%20Rabnitz",
+      "count": 15
+    },
+    {
+      "kind": "publisher",
+      "name": "Gemeinde Gols",
+      "title": "Gols",
+      "description": "14 Datensätze auf data.gv.at",
+      "url": "https://www.data.gv.at/datasets?locale=de&query=Gols",
+      "count": 14
+    },
+    {
+      "kind": "publisher",
+      "name": "Gemeinde Hackerberg",
+      "title": "Hackerberg",
+      "description": "14 Datensätze auf data.gv.at",
+      "url": "https://www.data.gv.at/datasets?locale=de&query=Hackerberg",
+      "count": 14
+    },
+    {
+      "kind": "publisher",
+      "name": "Gemeinde Kohfidisch",
+      "title": "Kohfidisch",
+      "description": "13 Datensätze auf data.gv.at",
+      "url": "https://www.data.gv.at/datasets?locale=de&query=Kohfidisch",
+      "count": 13
+    },
+    {
+      "kind": "publisher",
+      "name": "Gemeinde Leithaprodersdorf",
+      "title": "Leithaprodersdorf",
+      "description": "13 Datensätze auf data.gv.at",
+      "url": "https://www.data.gv.at/datasets?locale=de&query=Leithaprodersdorf",
+      "count": 13
+    },
+    {
+      "kind": "publisher",
+      "name": "Gemeinde Rotenturm an der Pinka",
+      "title": "Rotenturm an der Pinka",
+      "description": "13 Datensätze auf data.gv.at",
+      "url": "https://www.data.gv.at/datasets?locale=de&query=Rotenturm%20an%20der%20Pinka",
+      "count": 13
+    },
+    {
+      "kind": "publisher",
+      "name": "Gemeinde Apetlon",
+      "title": "Apetlon",
+      "description": "12 Datensätze auf data.gv.at",
+      "url": "https://www.data.gv.at/datasets?locale=de&query=Apetlon",
+      "count": 12
+    },
+    {
+      "kind": "publisher",
+      "name": "Gemeinde Gerersdorf-Sulz",
+      "title": "Gerersdorf-Sulz",
+      "description": "12 Datensätze auf data.gv.at",
+      "url": "https://www.data.gv.at/datasets?locale=de&query=Gerersdorf-Sulz",
+      "count": 12
+    },
+    {
+      "kind": "publisher",
+      "name": "Gemeinde Kemeten",
+      "title": "Kemeten",
+      "description": "12 Datensätze auf data.gv.at",
+      "url": "https://www.data.gv.at/datasets?locale=de&query=Kemeten",
+      "count": 12
+    },
+    {
+      "kind": "publisher",
+      "name": "Gemeinde Halbturn",
+      "title": "Halbturn",
+      "description": "11 Datensätze auf data.gv.at",
+      "url": "https://www.data.gv.at/datasets?locale=de&query=Halbturn",
+      "count": 11
+    },
+    {
+      "kind": "publisher",
+      "name": "Gemeinde Hannersdorf",
+      "title": "Hannersdorf",
+      "description": "11 Datensätze auf data.gv.at",
+      "url": "https://www.data.gv.at/datasets?locale=de&query=Hannersdorf",
+      "count": 11
+    },
+    {
+      "kind": "publisher",
+      "name": "Gemeinde Kukmirn",
+      "title": "Kukmirn",
+      "description": "11 Datensätze auf data.gv.at",
+      "url": "https://www.data.gv.at/datasets?locale=de&query=Kukmirn",
+      "count": 11
+    },
+    {
+      "kind": "publisher",
+      "name": "Gemeinde Kittsee",
+      "title": "Kittsee",
+      "description": "10 Datensätze auf data.gv.at",
+      "url": "https://www.data.gv.at/datasets?locale=de&query=Kittsee",
+      "count": 10
+    },
+    {
+      "kind": "publisher",
+      "name": "Gemeinde Markt Sankt Martin",
+      "title": "Markt Sankt Martin",
+      "description": "10 Datensätze auf data.gv.at",
+      "url": "https://www.data.gv.at/datasets?locale=de&query=Markt%20Sankt%20Martin",
+      "count": 10
+    },
+    {
+      "kind": "publisher",
+      "name": "Gemeinde Moschendorf",
+      "title": "Moschendorf",
+      "description": "10 Datensätze auf data.gv.at",
+      "url": "https://www.data.gv.at/datasets?locale=de&query=Moschendorf",
+      "count": 10
+    },
+    {
+      "kind": "publisher",
+      "name": "Gemeinde Neudorf",
+      "title": "Neudorf",
+      "description": "10 Datensätze auf data.gv.at",
+      "url": "https://www.data.gv.at/datasets?locale=de&query=Neudorf",
+      "count": 10
+    },
+    {
+      "kind": "publisher",
+      "name": "Gemeinde Oberloisdorf",
+      "title": "Oberloisdorf",
+      "description": "10 Datensätze auf data.gv.at",
+      "url": "https://www.data.gv.at/datasets?locale=de&query=Oberloisdorf",
+      "count": 10
+    },
+    {
+      "kind": "publisher",
+      "name": "Gemeinde Piringsdorf",
+      "title": "Piringsdorf",
+      "description": "10 Datensätze auf data.gv.at",
+      "url": "https://www.data.gv.at/datasets?locale=de&query=Piringsdorf",
+      "count": 10
+    },
+    {
+      "kind": "publisher",
+      "name": "Gemeinde Sieggraben",
+      "title": "Sieggraben",
+      "description": "10 Datensätze auf data.gv.at",
+      "url": "https://www.data.gv.at/datasets?locale=de&query=Sieggraben",
+      "count": 10
+    },
+    {
+      "kind": "publisher",
+      "name": "Gemeinde Sigleß",
+      "title": "Sigleß",
+      "description": "10 Datensätze auf data.gv.at",
+      "url": "https://www.data.gv.at/datasets?locale=de&query=Sigle%C3%9F",
+      "count": 10
+    },
+    {
+      "kind": "publisher",
+      "name": "Gemeinde Steinberg-Dörfl",
+      "title": "Steinberg-Dörfl",
+      "description": "10 Datensätze auf data.gv.at",
+      "url": "https://www.data.gv.at/datasets?locale=de&query=Steinberg-D%C3%B6rfl",
+      "count": 10
+    },
+    {
+      "kind": "publisher",
+      "name": "Gemeinde Weichselbaum",
+      "title": "Weichselbaum",
+      "description": "10 Datensätze auf data.gv.at",
+      "url": "https://www.data.gv.at/datasets?locale=de&query=Weichselbaum",
+      "count": 10
+    },
+    {
+      "kind": "publisher",
+      "name": "Gemeinde Podersdorf am See",
+      "title": "Podersdorf am See",
+      "description": "9 Datensätze auf data.gv.at",
+      "url": "https://www.data.gv.at/datasets?locale=de&query=Podersdorf%20am%20See",
+      "count": 9
+    },
+    {
+      "kind": "publisher",
+      "name": "Gemeinde Potzneusiedl",
+      "title": "Potzneusiedl",
+      "description": "9 Datensätze auf data.gv.at",
+      "url": "https://www.data.gv.at/datasets?locale=de&query=Potzneusiedl",
+      "count": 9
+    },
+    {
+      "kind": "publisher",
+      "name": "Gemeinde Jois",
+      "title": "Jois",
+      "description": "8 Datensätze auf data.gv.at",
+      "url": "https://www.data.gv.at/datasets?locale=de&query=Jois",
+      "count": 8
+    },
+    {
+      "kind": "publisher",
+      "name": "Gemeinde Ritzing",
+      "title": "Ritzing",
+      "description": "8 Datensätze auf data.gv.at",
+      "url": "https://www.data.gv.at/datasets?locale=de&query=Ritzing",
+      "count": 8
+    },
+    {
+      "kind": "publisher",
+      "name": "Gemeinde Zillingtal",
+      "title": "Zillingtal",
+      "description": "8 Datensätze auf data.gv.at",
+      "url": "https://www.data.gv.at/datasets?locale=de&query=Zillingtal",
+      "count": 8
+    },
+    {
+      "kind": "publisher",
+      "name": "Gemeinde Großpetersdorf",
+      "title": "Großpetersdorf",
+      "description": "7 Datensätze auf data.gv.at",
+      "url": "https://www.data.gv.at/datasets?locale=de&query=Gro%C3%9Fpetersdorf",
+      "count": 7
+    },
+    {
+      "kind": "publisher",
+      "name": "Gemeinde Rauchwart",
+      "title": "Rauchwart",
+      "description": "7 Datensätze auf data.gv.at",
+      "url": "https://www.data.gv.at/datasets?locale=de&query=Rauchwart",
+      "count": 7
+    },
+    {
+      "kind": "publisher",
+      "name": "Gemeinde Sankt Michael im Burgenland",
+      "title": "Sankt Michael im Burgenland",
+      "description": "7 Datensätze auf data.gv.at",
+      "url": "https://www.data.gv.at/datasets?locale=de&query=Sankt%20Michael%20im%20Burgenland",
+      "count": 7
+    },
+    {
+      "kind": "publisher",
+      "name": "Gemeinde Schachendorf",
+      "title": "Schachendorf",
+      "description": "7 Datensätze auf data.gv.at",
+      "url": "https://www.data.gv.at/datasets?locale=de&query=Schachendorf",
+      "count": 7
+    },
+    {
+      "kind": "publisher",
+      "name": "Gemeinde Stegersbach",
+      "title": "Stegersbach",
+      "description": "7 Datensätze auf data.gv.at",
+      "url": "https://www.data.gv.at/datasets?locale=de&query=Stegersbach",
+      "count": 7
+    },
+    {
+      "kind": "publisher",
+      "name": "Gemeinde Wiesen",
+      "title": "Wiesen",
+      "description": "7 Datensätze auf data.gv.at",
+      "url": "https://www.data.gv.at/datasets?locale=de&query=Wiesen",
+      "count": 7
+    },
+    {
+      "kind": "publisher",
+      "name": "Gemeinde Donnerskirchen",
+      "title": "Donnerskirchen",
+      "description": "6 Datensätze auf data.gv.at",
+      "url": "https://www.data.gv.at/datasets?locale=de&query=Donnerskirchen",
+      "count": 6
+    },
+    {
+      "kind": "publisher",
+      "name": "Stadtgemeinde Neufeld an der Leitha",
+      "title": "Neufeld an der Leitha",
+      "description": "6 Datensätze auf data.gv.at",
+      "url": "https://www.data.gv.at/datasets?locale=de&query=Neufeld%20an%20der%20Leitha",
+      "count": 6
+    }
+  ]
+}
