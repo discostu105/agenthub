@@ -4,7 +4,7 @@
 // catalog/imported.json remembers every application that was looked at, so each one is probed only once.
 import { join } from 'node:path';
 import {
-  CATALOG, loadEntries, readJson, writeJson, writeEntry, entryErrors, fetchWithTimeout, isPublicHttpsUrl, slugify, mapLimit, today,
+  CATALOG, loadEntries, readJson, writeJson, writeEntry, entryErrors, fetchWithTimeout, isPublicHttpsUrl, slugify, mapLimit, today, githubRepo,
 } from './lib.mjs';
 import { clean } from './describe.mjs';
 
@@ -43,8 +43,24 @@ const TYPE_TAGS = new Set(['visualisierung', 'web-app', 'mobile-app', 'datenaufb
 
 const pick = (value) => (value && typeof value === 'object' && !Array.isArray(value) ? value.de ?? value.en ?? Object.values(value)[0] : value);
 
+// Platforms that host many applications: the host name says nothing about who made the application.
+const PLATFORMS = new Set(['github.com', 'play.google.com', 'apps.apple.com', 'itunes.apple.com', 'public.tableau.com', 'youtube.com', 'chrome.google.com', 'addons.mozilla.org', 'microsoft.com', 'apps.microsoft.com']);
+// Addresses that cannot show whether the application itself still exists.
+const UNVERIFIABLE = new Set(['web.archive.org', 'twitter.com', 'x.com', 'facebook.com', 'm.facebook.com', 't.me']);
+
+// Registrations use http for many sites that have long moved to https; the liveness check decides whether the upgrade works.
+export function endpointOf(app) {
+  return (Array.isArray(app.endpoint_url) ? app.endpoint_url : [app.endpoint_url])
+    .map((u) => String(u ?? '').trim().replace(/^http:\/\//i, 'https://'))
+    .find(isPublicHttpsUrl);
+}
+
 function summarize(title, description) {
-  const text = clean(String(description ?? '').replace(/https?:\/\/\S+/g, ' ').replace(/www\.\S+/g, ' '), 2000);
+  const plain = String(description ?? '')
+    .replace(/!?\[([^\]]*)\]\([^)]*\)/g, '$1')
+    .replace(/https?:\/\/\S+/g, ' ').replace(/www\.\S+/g, ' ')
+    .replace(/\\([_*\[\]()#-])/g, '$1').replace(/[*#`]{1,3}/g, ' ').replace(/(^|\W)_+|_+(?=\W|$)/g, '$1').replace(/[\[\]]/g, ' ');
+  const text = clean(plain, 2000);
   if (text.length < 20) return `${title}: eine auf data.gv.at gemeldete Anwendung auf Basis offener Daten.`.slice(0, 320);
   if (text.length <= 320) return text;
   const cut = text.slice(0, 319);
@@ -55,13 +71,14 @@ function summarize(title, description) {
 // Turns one registered application into a catalog entry, or says why not. `taken` holds ids and addresses already in use.
 export function toEntry(app, taken) {
   const title = clean(pick(app.title), 80);
-  const home = (Array.isArray(app.endpoint_url) ? app.endpoint_url : [app.endpoint_url]).map((u) => String(u ?? '').trim()).find(isPublicHttpsUrl);
+  const home = endpointOf(app);
   const appId = clean(app.id, 80);
   if (!title || title.length < 2) return { skip: 'kein Titel' };
   if (!/^[\w-]+$/.test(appId)) return { skip: 'keine gültige Kennung' };
   if (!home || home.length > 300) return { skip: 'keine öffentliche https-Adresse' };
   const host = new URL(home).hostname.replace(/^www\./, '');
   if (host === 'data.gv.at') return { skip: 'kein eigener Auftritt' };
+  if (UNVERIFIABLE.has(host)) return { skip: 'nur Archivkopie oder Social-Media-Konto' };
   const address = home.replace(/\/+$/, '').toLowerCase();
   if (taken.addresses.has(address)) return { skip: 'Adresse bereits im Katalog' };
 
@@ -81,10 +98,10 @@ export function toEntry(app, taken) {
     name: title,
     type: 'project',
     summary,
-    provider: { name: host.slice(0, 100), level: 'community' },
+    provider: { name: PLATFORMS.has(host) ? 'auf data.gv.at gemeldet' : host.slice(0, 100), level: 'community' },
     commercial: false,
     ...(/\b(ki|ai|llm|gpt)\b|künstliche intelligenz|machine learning|chatbot|sprachmodell/i.test(`${title} ${summary}`) ? { ai: true } : {}),
-    urls: { home, docs: `https://www.data.gv.at/applications/${appId}` },
+    urls: { home, docs: `https://www.data.gv.at/applications/${appId}`, ...(githubRepo(home.replace(/\/+$/, '')) ? { repo: home.replace(/\/+$/, '') } : {}) },
     access: { auth: 'unknown' },
     region,
     tags: tags.length ? tags : ['anwendung'],
@@ -136,7 +153,7 @@ if (import.meta.url === `file://${process.argv[1]}`) {
   }
   const fresh = apps.filter((a) => a?.id && !seen[a.id]).slice(0, MAX_NEW_PER_RUN);
   const live = await mapLimit(fresh, 12, async (app) => {
-    const url = (Array.isArray(app.endpoint_url) ? app.endpoint_url : [app.endpoint_url]).map((u) => String(u ?? '').trim()).find(isPublicHttpsUrl);
+    const url = endpointOf(app);
     return url ? isLive(url) : false;
   });
 

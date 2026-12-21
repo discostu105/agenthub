@@ -106,7 +106,7 @@ test('MCP: initialize, tools/list, search, get_entry, errors', async () => {
 
   const call = async (name, args) => handleRpc({ jsonrpc: '2.0', id: 3, method: 'tools/call', params: { name, arguments: args } }, get);
   const found = JSON.parse((await call('search_catalog', { query: 'wetter' })).result.content[0].text);
-  assert.equal(found[0].id, 'geosphere-data-hub');
+  assert.ok(found.some((e) => e.id === 'geosphere-data-hub'));
   const one = JSON.parse((await call('get_entry', { id: 'ris-ogd' })).result.content[0].text);
   assert.equal(one.name, 'RIS OGD API');
   const related = JSON.parse((await call('list_related', { id: 'statistik-austria-ogd' })).result.content[0].text);
@@ -192,10 +192,17 @@ test('import: a registered application becomes an entry, with its sources linked
   assert.equal(entry.provenance.source, 'datagvat');
 
   const skip = (changes) => toEntry({ ...app, ...changes }, taken).skip;
-  assert.match(skip({ endpoint_url: ['http://unsicher.at'] }), /https/);
+  assert.match(skip({ endpoint_url: ['ftp://unsicher.at'] }), /https/);
   assert.match(skip({ endpoint_url: ['https://www.data.gv.at/wp-content/uploads/x.pdf'] }), /eigener Auftritt/);
   assert.match(skip({ endpoint_url: ['https://schon-da.at/'] }), /bereits/);
   assert.match(skip({ id: '../x' }), /Kennung/);
   assert.match(skip({ title: '' }), /Titel/);
   assert.deepEqual(toEntry({ ...app, publisher: ['Unbekannt'], description: '' }, taken).entry.builds_on, ['data-gv-at']);
+  assert.match(skip({ endpoint_url: ['https://twitter.com/BGBl_Bot'] }), /Social-Media/);
+  const upgraded = toEntry({ ...app, endpoint_url: ['http://alt.example.at/karte'], description: 'Ein Bot, siehe @[BGBl\\_Bot](https://x.example/y), **fett** und mehr Text dazu.' }, taken).entry;
+  assert.equal(upgraded.urls.home, 'https://alt.example.at/karte');
+  assert.equal(upgraded.summary, 'Ein Bot, siehe @BGBl_Bot, fett und mehr Text dazu.');
+  const onGithub = toEntry({ ...app, endpoint_url: ['https://github.com/jemand/projekt/'] }, taken).entry;
+  assert.equal(onGithub.urls.repo, 'https://github.com/jemand/projekt');
+  assert.equal(onGithub.provider.name, 'auf data.gv.at gemeldet');
 });

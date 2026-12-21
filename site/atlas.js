@@ -87,24 +87,25 @@
     });
     var sourcesH = y0 + rowH;
 
-    var px = sourcesW + 560, py = 0, col = 0, projectsH = 0;
-    var limit = Math.max(sourcesH, 900);
+    // Projects flow into columns of the same height as the sources, theme after theme, breaking into a new column when full.
+    var px = sourcesW + 620, colW = CHIPW + 46, step = CHIPH + 7;
+    var limit = Math.max(sourcesH, 1400);
+    var col = 0, py = 0;
     THEMES.forEach(function (theme) {
       var projects = nodes.filter(function (n) { return n.theme === theme.id && !n.source; }).sort(function (a, b) { return b.score - a.score; });
       if (!projects.length) return;
-      var needed = LANEHEAD + projects.length * (CHIPH + 7);
-      if (py > 0 && py + needed > limit) { col++; py = 0; }
-      lanes.push({ theme: theme, x: px + col * (CHIPW + 60), y: py, small: true });
-      projects.forEach(function (n, i) {
-        n.x = px + col * (CHIPW + 60);
-        n.y = py + LANEHEAD + i * (CHIPH + 7);
-        n.w = CHIPW; n.h = CHIPH;
+      if (py > 0 && py + LANEHEAD + step * 3 > limit) { col++; py = 0; }
+      lanes.push({ theme: theme, x: px + col * colW, y: py, small: true });
+      py += LANEHEAD;
+      projects.forEach(function (n) {
+        if (py + CHIPH > limit) { col++; py = 0; }
+        n.x = px + col * colW; n.y = py; n.w = CHIPW; n.h = CHIPH;
+        py += step;
       });
-      py += needed + 34;
-      projectsH = Math.max(projectsH, py);
+      py += 30;
     });
-    world.w = px + (col + 1) * (CHIPW + 60) - 60;
-    world.h = Math.max(sourcesH, projectsH - 34);
+    world.w = px + (col + 1) * colW - 46;
+    world.h = limit;
   }
 
   function resize() {
@@ -176,6 +177,8 @@
     });
 
     ctx.lineCap = 'round';
+    // With hundreds of links each one is drawn fainter, so bundles read as density instead of a solid mass.
+    var baseAlpha = filtering ? 0.6 : Math.max(0.16, Math.min(0.5, 60 / links.length));
     links.forEach(function (l) {
       var on = !filtering || (isActive(l.from, hl) && isActive(l.to, hl));
       var strong = hl && on;
@@ -194,7 +197,7 @@
         var dy = Math.max(40, Math.abs(y2 - y1) * 0.5) * (down ? 1 : -1);
         c1x = x1; c1y = y1 + dy; c2x = x2; c2y = y2 - dy;
       }
-      ctx.globalAlpha = on ? (strong ? 0.95 : 0.5) : 0.05;
+      ctx.globalAlpha = on ? (strong ? 0.95 : baseAlpha) : 0.04;
       ctx.strokeStyle = themeById[l.from.theme].color;
       ctx.lineWidth = Math.max(strong ? 2.4 : 1.3, (strong ? 2 : 1.1) / k);
       ctx.beginPath();
