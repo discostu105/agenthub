@@ -1,0 +1,165 @@
+// Reads what each source says about itself (API endpoints, map layers, datasets) and stores it in catalog/details/<id>.json.
+// Only structured, machine-readable descriptions are used here. No language model is involved.
+// An entry opts in with a `describe` list; each item names a kind and the address to read.
+import { join } from 'node:path';
+import { XMLParser } from 'fast-xml-parser';
+import { CATALOG, loadEntries, readJson, writeJson, fetchWithTimeout, isPublicHttpsUrl } from './lib.mjs';
+
+export const DETAILS_DIR = join(CATALOG, 'details');
+const MAX_AGE_DAYS = 7;
+const MAX_BODY = 8_000_000;
+const DEFAULT_LIMIT = 1500;
+
+const xml = new XMLParser({
+  ignoreAttributes: true,
+  removeNSPrefix: true,
+  isArray: (name) => name === 'FeatureType' || name === 'Layer',
+});
+
+// Everything read from a remote description is untrusted text: strip markup, collapse whitespace, cap the length.
+export function clean(value, max = 300) {
+  if (value === null || value === undefined || typeof value === 'object') return '';
+  const text = String(value).replace(/<[^>]*>/g, ' ').replace(/\s+/g, ' ').trim();
+  return text.length > max ? `${text.slice(0, max - 1)}…` : text;
+}
+
+function resource(kind, fields) {
+  const out = { kind };
+  for (const [key, value] of Object.entries(fields)) {
+    if (Array.isArray(value) ? value.length : value) out[key] = value;
+  }
+  return out.name || out.title ? out : null;
+}
+
+export function parseOpenApi(spec) {
+  const out = [];
+  for (const [path, item] of Object.entries(spec?.paths ?? {})) {
+    if (!item || typeof item !== 'object') continue;
+    for (const method of ['get', 'post', 'put', 'patch', 'delete']) {
+      const op = item[method];
+      if (!op || typeof op !== 'object') continue;
+      const params = [...(item.parameters ?? []), ...(op.parameters ?? [])].map((p) => clean(p?.name, 40)).filter(Boolean);
+      const description = [clean(op.description), params.length ? `Parameter: ${[...new Set(params)].join(', ')}` : ''].filter(Boolean).join(' ');
+      out.push(resource('endpoint', { name: `${method.toUpperCase()} ${clean(path, 160)}`, title: clean(op.summary, 160), description: clean(description, 400) }));
+    }
+  }
+  return out.filter(Boolean);
+}
+
+export function parseWfs(text) {
+  const doc = xml.parse(text);
+  const types = doc?.WFS_Capabilities?.FeatureTypeList?.FeatureType ?? [];
+  return types.map((t) => resource('layer', { name: clean(t.Name, 160), title: clean(t.Title, 160), description: clean(t.Abstract) })).filter(Boolean);
+}
+
+export function parseWms(text) {
+  const doc = xml.parse(text);
+  const out = [];
+  const walk = (layers) => {
+    for (const layer of layers ?? []) {
+      if (layer.Name) out.push(resource('layer', { name: clean(layer.Name, 160), title: clean(layer.Title, 160), description: clean(layer.Abstract) }));
+      walk(layer.Layer);
+    }
+  };
+  walk((doc?.WMS_Capabilities ?? doc?.WMT_MS_Capabilities)?.Capability?.Layer);
+  return out.filter(Boolean);
+}
+
+export function parseWmts(text) {
+  const doc = xml.parse(text);
+  const layers = doc?.Capabilities?.Contents?.Layer ?? [];
+  return layers.map((l) => resource('layer', { name: clean(l.Identifier, 160), title: clean(l.Title, 160), description: clean(l.Abstract) })).filter(Boolean);
+}
+
+const pickLanguage = (value) => (value && typeof value === 'object' ? value.de ?? value.en ?? Object.values(value)[0] : value);
+
+export function parseDataGvAt(body) {
+  return (body?.result?.results ?? []).map((item) => {
+    const formats = [...new Set((item.distributions ?? []).map((d) => clean(d?.format?.label ?? d?.format?.id, 20)).filter(Boolean))].slice(0, 6);
+    const id = clean(item.id, 80);
+    return resource('dataset', {
+      name: id,
+      title: clean(pickLanguage(item.title), 200),
+      description: clean(pickLanguage(item.description)),
+      url: /^[\w-]+$/.test(id) ? `https://www.data.gv.at/datasets/${id}` : '',
+      updated: /^\d{4}-\d{2}-\d{2}/.test(String(item.modified ?? '')) ? String(item.modified).slice(0, 10) : '',
+      formats,
+    });
+  }).filter(Boolean);
+}
+
+async function fetchText(url, accept) {
+  if (!isPublicHttpsUrl(url)) throw new Error('keine öffentliche https-Adresse');
+  const res = await fetchWithTimeout(url, { redirect: 'follow', headers: { accept } }, 45000);
+  if (!res.ok) throw new Error(`HTTP ${res.status}`);
+  const text = await res.text();
+  if (text.length > MAX_BODY) throw new Error('Antwort zu groß');
+  return text;
+}
+
+async function readSource(source) {
+  const limit = Math.min(source.limit ?? DEFAULT_LIMIT, 3000);
+  switch (source.kind) {
+    case 'openapi': return parseOpenApi(JSON.parse(await fetchText(source.url, 'application/json'))).slice(0, limit);
+    case 'wfs': return parseWfs(await fetchText(source.url, 'application/xml')).slice(0, limit);
+    case 'wms': return parseWms(await fetchText(source.url, 'application/xml')).slice(0, limit);
+    case 'wmts': return parseWmts(await fetchText(source.url, 'application/xml')).slice(0, limit);
+    case 'datagvat': {
+      const out = [];
+      for (let page = 0; out.length < limit && page < 40; page++) {
+        const url = new URL(source.url);
+        url.searchParams.set('limit', '100');
+        url.searchParams.set('page', String(page));
+        const body = JSON.parse(await fetchText(url.href, 'application/json'));
+        const items = parseDataGvAt(body);
+        out.push(...items);
+        if (items.length < 100 || out.length >= (body?.result?.count ?? 0)) break;
+        await new Promise((r) => setTimeout(r, 500));
+      }
+      return out.slice(0, limit);
+    }
+    default: throw new Error(`unbekannte Art "${source.kind}"`);
+  }
+}
+
+if (import.meta.url === `file://${process.argv[1]}`) {
+  const force = process.argv.includes('--force');
+  const entries = loadEntries().map((l) => l.entry).filter((e) => e.describe?.length);
+  const now = Date.now();
+  let refreshed = 0;
+  for (const entry of entries) {
+    const file = join(DETAILS_DIR, `${entry.id}.json`);
+    const previous = readJson(file, null);
+    const sameSources = previous && JSON.stringify(previous.sources.map((s) => [s.kind, s.url])) === JSON.stringify(entry.describe.map((s) => [s.kind, s.url]));
+    if (!force && sameSources && now - Date.parse(previous.fetched) < MAX_AGE_DAYS * 86400000) continue;
+
+    const sources = [];
+    const resources = [];
+    const seen = new Set();
+    for (const source of entry.describe) {
+      try {
+        const found = await readSource(source);
+        let added = 0;
+        for (const r of found) {
+          const key = `${r.kind}|${r.name ?? r.title}`;
+          if (seen.has(key)) continue;
+          seen.add(key);
+          resources.push(r);
+          added++;
+        }
+        sources.push({ kind: source.kind, url: source.url, ok: true, count: added });
+      } catch (err) {
+        sources.push({ kind: source.kind, url: source.url, ok: false, error: clean(err.message, 120) });
+      }
+    }
+    // A source that fails keeps the last good list instead of wiping it.
+    if (!resources.length && previous?.resources?.length) {
+      console.log(`  ${entry.id}: Abruf fehlgeschlagen, alter Stand bleibt (${sources.map((s) => s.error).filter(Boolean).join('; ')})`);
+      continue;
+    }
+    writeJson(file, { fetched: new Date(now).toISOString(), sources, resources });
+    refreshed++;
+    console.log(`  ${entry.id}: ${resources.length} Einzelposten${sources.some((s) => !s.ok) ? ` (Fehler: ${sources.filter((s) => !s.ok).map((s) => `${s.kind} ${s.error}`).join('; ')})` : ''}`);
+  }
+  console.log(`${refreshed} von ${entries.length} Beschreibungen aktualisiert.`);
+}

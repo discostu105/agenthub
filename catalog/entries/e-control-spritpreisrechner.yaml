@@ -8,7 +8,6 @@ provider:
 commercial: false
 urls:
   home: https://www.spritpreisrechner.at/
-  docs: https://api.e-control.at/sprit/1.0/doc/
   probe: https://api.e-control.at/sprit/1.0/regions
 access:
   auth: none

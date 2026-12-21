@@ -8,7 +8,8 @@ for (const url of (process.env.PROBE_URLS ?? '').split(/\s+/).filter(Boolean)) {
     const res = await fetchWithTimeout(url, { redirect: 'follow', headers: { accept: 'application/json, application/xml;q=0.9, */*;q=0.8' } }, 30000);
     const body = await res.text();
     console.log(`\n== ${url}\n   ${res.status} ${res.headers.get('content-type')} ${body.length} Zeichen${res.url !== url ? ` -> ${res.url}` : ''}`);
-    console.log(`   ${body.slice(0, head).replace(/\s+/g, ' ')}`);
+    const at = process.env.PROBE_FIND ? Math.max(0, body.indexOf(process.env.PROBE_FIND)) : 0;
+    console.log(`   ${body.slice(at, at + head).replace(/\s+/g, ' ')}`);
   } catch (err) {
     console.log(`\n== ${url}\n   Fehler: ${err.message}`);
   }

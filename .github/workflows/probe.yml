@@ -6,6 +6,9 @@ on:
       urls:
         description: Adressen, durch Leerzeichen getrennt
         required: true
+      find:
+        description: Ab dieser Zeichenfolge ausgeben
+        default: ""
       head:
         description: Zeichen pro Antwort
         default: "400"
@@ -28,3 +31,4 @@ jobs:
         env:
           PROBE_URLS: ${{ inputs.urls }}
           PROBE_HEAD: ${{ inputs.head }}
+          PROBE_FIND: ${{ inputs.find }}

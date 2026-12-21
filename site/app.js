@@ -19,14 +19,53 @@
     apply();
   }
 
+  // Endpoints, layers and datasets of all sources, loaded once when the first search starts.
+  var resources = null;
+  var loading = false;
+  function loadResources() {
+    if (resources || loading) return;
+    loading = true;
+    fetch('api/v1/resources.json').then(function (r) { return r.json(); }).then(function (data) {
+      resources = data.resources.map(function (r) { return { entry: r[0], label: r[3] || r[2], text: (r[2] + ' ' + r[3]).toLowerCase() }; });
+      apply();
+    }).catch(function () { loading = false; });
+  }
+
+  function hitsFor(words) {
+    var byEntry = {};
+    if (!resources || !words.length) return byEntry;
+    resources.forEach(function (r) {
+      if (words.every(function (w) { return r.text.indexOf(w) !== -1; })) (byEntry[r.entry] = byEntry[r.entry] || []).push(r.label);
+    });
+    return byEntry;
+  }
+
+  function showHits(row, labels, query) {
+    var old = row.querySelector('.hits');
+    if (old) old.remove();
+    if (!labels) return;
+    var p = document.createElement('p');
+    p.className = 'hits';
+    var a = document.createElement('a');
+    a.href = 'e/' + row.dataset.id + '/?q=' + encodeURIComponent(query);
+    a.textContent = labels.length === 1 ? '1 Treffer in den Inhalten' : labels.length + ' Treffer in den Inhalten';
+    p.appendChild(a);
+    p.appendChild(document.createTextNode(': ' + labels.slice(0, 3).join(', ') + (labels.length > 3 ? ' und weitere' : '')));
+    row.querySelector('.main').appendChild(p);
+  }
+
   function apply() {
-    var words = q.value.toLowerCase().split(/\s+/).filter(Boolean);
+    var query = q.value.trim();
+    var words = query.toLowerCase().split(/\s+/).filter(Boolean);
+    var hits = hitsFor(words);
     var shown = 0;
     rows.forEach(function (row) {
       var d = row.dataset;
-      var ok = (!type || d.type === type) && (!land || d.land === land) &&(!ai.checked || d.ai === '1') && (!free.checked || d.commercial === '0') &&
-        words.every(function (w) { return d.text.indexOf(w) !== -1; });
+      var inRow = words.every(function (w) { return d.text.indexOf(w) !== -1; });
+      var ok = (!type || d.type === type) && (!land || d.land === land) && (!ai.checked || d.ai === '1') && (!free.checked || d.commercial === '0') &&
+        (inRow || !!hits[d.id]);
       row.hidden = !ok;
+      showHits(row, ok ? hits[d.id] : null, query);
       if (ok) shown++;
     });
     count.textContent = shown === rows.length ? rows.length + ' Einträge' : shown + ' von ' + rows.length + ' Einträgen';
@@ -47,10 +86,10 @@
     if (!p.classList.contains('has')) return;
     p.addEventListener('click', function () { setLand(land === p.dataset.land ? '' : p.dataset.land); });
   });
-  q.addEventListener('input', apply);
+  q.addEventListener('input', function () { loadResources(); apply(); });
   ai.addEventListener('change', apply);
   free.addEventListener('change', apply);
 
   var initial = new URLSearchParams(location.search).get('q');
-  if (initial) { q.value = initial; apply(); }
+  if (initial) { q.value = initial; loadResources(); apply(); }
 })();

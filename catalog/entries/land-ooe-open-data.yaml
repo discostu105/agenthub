@@ -20,6 +20,9 @@ tags:
   - open-data
   - katalog
   - metadaten
+describe:
+  - kind: openapi
+    url: https://e-gov.ooe.gv.at/at.gv.ooe.ogd2-ckan/v3/api-docs
 provenance:
   source: seed
   generated: llm

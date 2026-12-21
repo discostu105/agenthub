@@ -5,7 +5,8 @@ import { classify, nextState } from '../scripts/check.mjs';
 import { gate } from '../scripts/enrich.mjs';
 import { extractUrl } from '../scripts/submit.mjs';
 import { assemble, score } from '../scripts/build.mjs';
-import worker, { handleRpc, search } from '../mcp/worker.mjs';
+import worker, { handleRpc, search, searchResources } from '../mcp/worker.mjs';
+import { parseOpenApi, parseWfs, parseWms, parseWmts, parseDataGvAt, clean } from '../scripts/describe.mjs';
 
 const entries = loadEntries().map((l) => l.entry);
 
@@ -100,7 +101,7 @@ test('MCP: initialize, tools/list, search, get_entry, errors', async () => {
   assert.equal(init.result.protocolVersion, '2025-03-26');
   assert.equal(await handleRpc({ jsonrpc: '2.0', method: 'notifications/initialized' }, get), null);
   const list = await handleRpc({ jsonrpc: '2.0', id: 2, method: 'tools/list' }, get);
-  assert.deepEqual(list.result.tools.map((t) => t.name), ['search_catalog', 'get_entry', 'list_related']);
+  assert.deepEqual(list.result.tools.map((t) => t.name), ['search_catalog', 'search_resources', 'get_entry', 'list_related']);
 
   const call = async (name, args) => handleRpc({ jsonrpc: '2.0', id: 3, method: 'tools/call', params: { name, arguments: args } }, get);
   const found = JSON.parse((await call('search_catalog', { query: 'wetter' })).result.content[0].text);
@@ -121,4 +122,44 @@ test('MCP worker speaks HTTP', async () => {
   assert.deepEqual(await res.json(), { jsonrpc: '2.0', id: 1, result: {} });
   const note = await worker.fetch(new Request('https://x/mcp', { method: 'POST', body: JSON.stringify({ jsonrpc: '2.0', method: 'notifications/initialized' }) }), {});
   assert.equal(note.status, 202);
+});
+
+test('describe: OpenAPI endpoints with parameters', () => {
+  const found = parseOpenApi({ paths: { '/datasets': { get: { summary: 'List <b>datasets</b>', parameters: [{ name: 'type' }, { name: 'mode' }] } }, '/x': 'broken', '/y': { post: { description: 'Create' } } } });
+  assert.deepEqual(found, [
+    { kind: 'endpoint', name: 'GET /datasets', title: 'List datasets', description: 'Parameter: type, mode' },
+    { kind: 'endpoint', name: 'POST /y', description: 'Create' },
+  ]);
+});
+
+test('describe: WFS, WMS and WMTS layers', () => {
+  const wfs = '<wfs:WFS_Capabilities xmlns:wfs="w"><wfs:FeatureTypeList><wfs:FeatureType><wfs:Name>HVD:Schulen</wfs:Name><wfs:Title>Schulen Punkte</wfs:Title><ows:Abstract xmlns:ows="o">Alle  Schulen</ows:Abstract></wfs:FeatureType></wfs:FeatureTypeList></wfs:WFS_Capabilities>';
+  assert.deepEqual(parseWfs(wfs), [{ kind: 'layer', name: 'HVD:Schulen', title: 'Schulen Punkte', description: 'Alle Schulen' }]);
+  const wms = '<WMS_Capabilities><Capability><Layer><Title>Root</Title><Layer><Name>1</Name><Title>Almen</Title><Layer><Name>2</Name><Title>Naturdenkmäler</Title></Layer></Layer></Layer></Capability></WMS_Capabilities>';
+  assert.deepEqual(parseWms(wms).map((l) => l.title), ['Almen', 'Naturdenkmäler']);
+  const wmts = '<Capabilities><Contents><Layer><ows:Title xmlns:ows="o">Geoland Basemap</ows:Title><ows:Identifier xmlns:ows="o">geolandbasemap</ows:Identifier></Layer></Contents></Capabilities>';
+  assert.deepEqual(parseWmts(wmts), [{ kind: 'layer', name: 'geolandbasemap', title: 'Geoland Basemap' }]);
+});
+
+test('describe: data.gv.at datasets, with untrusted fields cleaned', () => {
+  const body = { result: { count: 2, results: [
+    { id: 'a5a6ebcd-122d', title: { de: 'Rechnungsabschluss 2023' }, description: { de: '<script>x</script>Einnahmen' }, modified: '2025-09-10T08:00:00Z', distributions: [{ format: { label: 'CSV' } }, { format: { id: 'CSV' } }] },
+    { id: 'bad id/../x', title: 'Ohne Sprache' },
+  ] } };
+  assert.deepEqual(parseDataGvAt(body), [
+    { kind: 'dataset', name: 'a5a6ebcd-122d', title: 'Rechnungsabschluss 2023', description: 'x Einnahmen', url: 'https://www.data.gv.at/datasets/a5a6ebcd-122d', updated: '2025-09-10', formats: ['CSV'] },
+    { kind: 'dataset', name: 'bad id/../x', title: 'Ohne Sprache' },
+  ]);
+  assert.equal(clean({ a: 1 }), '');
+  assert.equal(clean('x'.repeat(400)).length, 300);
+});
+
+test('MCP: search_resources', async () => {
+  const resources = [['doris-geodienste', 'layer', 'HVD:FLWI', 'Flächenwidmung Widmungen'], ['engerwitzdorf-open-data', 'dataset', 'abc', 'Rechnungsabschluss 2024']];
+  assert.deepEqual(searchResources(resources, assembled, { query: 'flächenwidmung' }), [{ entry_id: 'doris-geodienste', entry_name: 'DORIS Geodienste', kind: 'layer', name: 'HVD:FLWI', title: 'Flächenwidmung Widmungen' }]);
+  assert.equal(searchResources(resources, assembled, { query: 'rechnungsabschluss', entry_id: 'doris-geodienste' }).length, 0);
+  const res = await handleRpc({ jsonrpc: '2.0', id: 1, method: 'tools/call', params: { name: 'search_resources', arguments: { query: '2024' } } }, async () => assembled, async () => resources);
+  assert.equal(JSON.parse(res.result.content[0].text)[0].entry_id, 'engerwitzdorf-open-data');
+  const empty = await handleRpc({ jsonrpc: '2.0', id: 2, method: 'tools/call', params: { name: 'search_resources', arguments: { query: ' ' } } }, async () => assembled, async () => resources);
+  assert.equal(empty.result.isError, true);
 });

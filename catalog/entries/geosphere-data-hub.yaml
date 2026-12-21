@@ -25,6 +25,9 @@ tags:
   - klima
   - geodaten
 example: curl "https://dataset.api.hub.geosphere.at/v1/datasets"
+describe:
+  - kind: openapi
+    url: https://dataset.api.hub.geosphere.at/v1/openapi.json
 provenance:
   source: seed
   generated: llm

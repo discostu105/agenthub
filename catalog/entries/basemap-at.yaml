@@ -18,6 +18,9 @@ region: AT
 tags:
   - karten
   - geodaten
+describe:
+  - kind: wmts
+    url: https://basemap.at/wmts/1.0.0/WMTSCapabilities.xml
 provenance:
   source: seed
   generated: llm

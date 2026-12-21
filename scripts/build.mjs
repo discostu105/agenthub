@@ -145,7 +145,7 @@ function statusBadge(e) {
 
 function indexPage(items) {
   const rows = items.map((e, i) => `
-    <li class="row" data-type="${e.type}" data-land="${esc(e.land)}" data-ai="${e.ai ? 1 : 0}" data-commercial="${e.commercial ? 1 : 0}"
+    <li class="row" data-id="${e.id}" data-type="${e.type}" data-land="${esc(e.land)}" data-ai="${e.ai ? 1 : 0}" data-commercial="${e.commercial ? 1 : 0}"
         data-text="${esc([e.name, e.summary, e.provider.name, e.tags.join(' '), e.region ?? ''].join(' ').toLowerCase())}">
       <span class="rank">${i + 1}</span>
       <div class="main">
@@ -216,8 +216,10 @@ function entryPage(e, byId) {
   ${fact('GitHub', e.metrics ? `${e.metrics.stars} Sterne` : '')}
   ${fact('Bewertung', `${e.score} von 100`)}
   ${fact('Schlagwörter', esc(e.tags.join(', ')))}
+  ${fact('Inhalte', e.resources.length ? `<a href="#inhalte">${kindSummary(e.resources)}</a>` : '')}
 </dl>
 ${e.example ? `<h2>Beispielaufruf</h2><pre><code>${esc(e.example)}</code></pre>` : ''}
+${resourcesSection(e)}
 ${neighbourSvg(e, byId)}
 ${e.builds_on?.length ? `<h2>Baut auf</h2><ul class="rel">${e.builds_on.map(link).join('')}</ul>` : ''}
 ${e.used_by.length ? `<h2>Wird genutzt von</h2><ul class="rel">${e.used_by.map(link).join('')}</ul>` : ''}
@@ -228,6 +230,36 @@ Aufgenommen am ${new Date(e.provenance.added).toLocaleDateString('de-AT')}.
   });
 }
 
+const KIND_LABEL = { endpoint: ['Endpunkt', 'Endpunkte'], layer: ['Ebene', 'Ebenen'], dataset: ['Datensatz', 'Datensätze'] };
+
+function kindSummary(resources) {
+  const counts = {};
+  for (const r of resources) counts[r.kind] = (counts[r.kind] ?? 0) + 1;
+  return Object.entries(counts).map(([kind, n]) => `${n} ${KIND_LABEL[kind][n === 1 ? 0 : 1]}`).join(', ');
+}
+
+// The individual endpoints, layers or datasets a source describes itself with. All text here comes from the source and is escaped.
+function resourcesSection(e) {
+  const rs = e.resources;
+  if (!rs.length) return '';
+  const items = rs.map((r) => {
+    const label = esc(r.title || r.name);
+    const meta = [(r.formats ?? []).join(', '), r.updated ? `aktualisiert ${new Date(r.updated).toLocaleDateString('de-AT')}` : ''].filter(Boolean).join(', ');
+    return `<li data-text="${esc([r.name, r.title, r.description].filter(Boolean).join(' ').toLowerCase())}">
+      <span class="rtitle">${r.url ? `<a href="${esc(r.url)}" rel="noopener">${label}</a>` : label}</span>
+      ${r.title && r.name && r.kind !== 'dataset' ? `<code>${esc(r.name)}</code>` : ''}
+      ${r.description ? `<p>${esc(r.description)}</p>` : ''}
+      ${meta ? `<span class="rmeta">${esc(meta)}</span>` : ''}
+    </li>`;
+  }).join('\n');
+  return `<h2 id="inhalte">Was es hier gibt</h2>
+<p class="rcount"><span id="rcount">${kindSummary(rs)}</span>, automatisch aus der Selbstbeschreibung der Quelle gelesen am ${new Date(e.resources_fetched).toLocaleDateString('de-AT', { timeZone: 'Europe/Vienna' })}.</p>
+${rs.length > 12 ? '<label class="search small"><span class="sr">Inhalte durchsuchen</span><input id="rq" type="search" placeholder="Inhalte durchsuchen" autocomplete="off"></label>' : ''}
+<ul class="resources" id="resources">${items}</ul>
+<p class="empty" id="rempty" hidden>Kein Inhalt passt zu dieser Suche.</p>
+<script src="../../assets/detail.js" defer></script>`;
+}
+
 function llmsTxt(items) {
   const lines = items.map((e) => `- [${e.name}](${SITE_URL}/api/v1/entries/${e.id}.json): ${TYPE_LABEL[e.type]}, ${e.provider.name}. ${e.summary}`);
   return `# ${config.title}
@@ -236,6 +268,7 @@ function llmsTxt(items) {
 
 Der gesamte Katalog liegt als JSON unter ${SITE_URL}/api/v1/catalog.json, das Schema eines Eintrags unter ${SITE_URL}/api/v1/schema.json.
 Felder je Eintrag: urls (home, docs, spec, repo), access (auth, license, formats), builds_on und used_by (Abhängigkeiten zwischen Einträgen), status, score.
+Einzelne Endpunkte, Kartenebenen und Datensätze der Quellen stehen im Feld resources der Einzeleinträge und gesammelt unter ${SITE_URL}/api/v1/resources.json.
 ${config.mcp_url ? `MCP-Server: ${config.mcp_url}\n` : ''}
 ## Einträge
 
@@ -256,6 +289,14 @@ if (import.meta.url === `file://${process.argv[1]}`) {
     e.used_by = e.used_by.filter((id) => !byId.get(id).status.archived);
   }
 
+  for (const e of all) {
+    const details = readJson(join(CATALOG, 'details', `${e.id}.json`), null);
+    e.resources = details?.resources ?? [];
+    e.resource_count = e.resources.length;
+    if (details) e.resources_fetched = details.fetched;
+    delete e.describe;
+  }
+
   rmSync(DIST, { recursive: true, force: true });
   mkdirSync(join(DIST, 'assets'), { recursive: true });
   cpSync(join(ROOT, 'site'), join(DIST, 'assets'), { recursive: true });
@@ -270,12 +311,16 @@ if (import.meta.url === `file://${process.argv[1]}`) {
     writeFileSync(join(DIST, 'e', e.id, 'index.html'), entryPage(e, byId));
     writeJson(join(DIST, 'api', 'v1', 'entries', `${e.id}.json`), e);
   }
-  writeJson(join(DIST, 'api', 'v1', 'catalog.json'), { generated: new Date().toISOString(), count: items.length, entries: items });
+  const slim = items.map(({ resources, ...rest }) => rest);
+  writeJson(join(DIST, 'api', 'v1', 'catalog.json'), { generated: new Date().toISOString(), count: items.length, entries: slim });
+  // Compact index of every endpoint, layer and dataset: [entry id, kind, name, title].
+  const index = items.flatMap((e) => e.resources.map((r) => [e.id, r.kind, r.name ?? '', r.title ?? '']));
+  writeFileSync(join(DIST, 'api', 'v1', 'resources.json'), JSON.stringify({ generated: new Date().toISOString(), count: index.length, fields: ['entry', 'kind', 'name', 'title'], resources: index }));
   cpSync(join(CATALOG, 'schema.json'), join(DIST, 'api', 'v1', 'schema.json'));
   writeFileSync(join(DIST, 'llms.txt'), llmsTxt(items));
   if (config.imprint_html) {
     mkdirSync(join(DIST, 'impressum'), { recursive: true });
     writeFileSync(join(DIST, 'impressum', 'index.html'), page({ title: `Impressum | ${config.title}`, description: 'Impressum', root: '../', body: `<main class="entry"><h1>Impressum</h1>${config.imprint_html}</main>` }));
   }
-  console.log(`${items.length} Einträge gebaut${all.length > items.length ? `, ${all.length - items.length} archiviert` : ''}.`);
+  console.log(`${items.length} Einträge mit ${index.length} Inhalten gebaut${all.length > items.length ? `, ${all.length - items.length} archiviert` : ''}.`);
 }

@@ -42,6 +42,7 @@ jobs:
         run: |
           npm run check
           npm run metrics
+          npm run describe
           npm run discover
           npm run enrich
           npm run validate

@@ -23,6 +23,19 @@ const TOOLS = [
     },
   },
   {
+    name: 'search_resources',
+    description: 'Search the individual API endpoints, map layers and datasets that the catalogued sources describe themselves with, e.g. "flächenwidmung", "rechnungsabschluss 2024", "forecast". Returns the matching items with the entry they belong to.',
+    inputSchema: {
+      type: 'object',
+      properties: {
+        query: { type: 'string', description: 'Keywords; all must match the name or title.' },
+        entry_id: { type: 'string', description: 'Limit the search to one catalog entry.' },
+        limit: { type: 'integer', minimum: 1, maximum: 100, default: 20 },
+      },
+      required: ['query'],
+    },
+  },
+  {
     name: 'get_entry',
     description: 'Get one catalog entry with URLs, access details, example call, status, and what it builds on / is used by.',
     inputSchema: { type: 'object', properties: { id: { type: 'string' } }, required: ['id'] },
@@ -61,9 +74,26 @@ export function search(entries, { query = '', type, ai_only, limit = 10 } = {}) 
     .map(({ e }) => brief(e));
 }
 
-function callTool(name, args, entries) {
+export function searchResources(resources, entries, { query = '', entry_id, limit = 20 } = {}) {
+  const words = String(query).toLowerCase().split(/\s+/).filter(Boolean);
+  if (!words.length) throw new Error('query must not be empty');
+  const names = new Map(entries.map((e) => [e.id, e.name]));
+  const max = Math.min(Math.max(Number(limit) || 20, 1), 100);
+  const out = [];
+  for (const [entry, kind, name, title] of resources) {
+    if (entry_id && entry !== entry_id) continue;
+    const text = `${name} ${title}`.toLowerCase();
+    if (!words.every((w) => text.includes(w))) continue;
+    out.push({ entry_id: entry, entry_name: names.get(entry) ?? entry, kind, name, title });
+    if (out.length >= max) break;
+  }
+  return out;
+}
+
+async function callTool(name, args, entries, getResources) {
   const byId = new Map(entries.map((e) => [e.id, e]));
   if (name === 'search_catalog') return search(entries, args);
+  if (name === 'search_resources') return searchResources(await getResources(), entries, args);
   if (name === 'get_entry' || name === 'list_related') {
     const entry = byId.get(String(args?.id ?? ''));
     if (!entry) throw new Error(`Unknown entry id "${args?.id}". Use search_catalog to find ids.`);
@@ -75,7 +105,7 @@ function callTool(name, args, entries) {
 }
 
 // Handles one JSON-RPC message. Returns a response object, or null for notifications.
-export async function handleRpc(msg, getEntries) {
+export async function handleRpc(msg, getEntries, getResources = async () => []) {
   if (!msg || msg.jsonrpc !== '2.0' || typeof msg.method !== 'string') {
     return { jsonrpc: '2.0', id: msg?.id ?? null, error: { code: -32600, message: 'Invalid request' } };
   }
@@ -97,7 +127,7 @@ export async function handleRpc(msg, getEntries) {
       return ok({ tools: TOOLS });
     case 'tools/call':
       try {
-        const data = callTool(msg.params?.name, msg.params?.arguments ?? {}, await getEntries());
+        const data = await callTool(msg.params?.name, msg.params?.arguments ?? {}, await getEntries(), getResources);
         return ok({ content: [{ type: 'text', text: JSON.stringify(data, null, 2) }] });
       } catch (err) {
         return ok({ content: [{ type: 'text', text: err.message }], isError: true });
@@ -116,6 +146,15 @@ async function loadEntries(env) {
   return cache.entries;
 }
 
+let resourceCache = { at: 0, resources: null };
+async function loadResources(env) {
+  if (resourceCache.resources && Date.now() - resourceCache.at < 5 * 60 * 1000) return resourceCache.resources;
+  const res = await fetch((env?.CATALOG_URL ?? DEFAULT_CATALOG).replace(/catalog\.json$/, 'resources.json'));
+  if (!res.ok) throw new Error(`Resources not reachable (HTTP ${res.status})`);
+  resourceCache = { at: Date.now(), resources: (await res.json()).resources };
+  return resourceCache.resources;
+}
+
 const json = (body, status = 200) => new Response(JSON.stringify(body), { status, headers: { 'content-type': 'application/json', ...CORS } });
 
 export default {
@@ -127,11 +166,12 @@ export default {
     let body;
     try { body = await request.json(); } catch { return json({ jsonrpc: '2.0', id: null, error: { code: -32700, message: 'Parse error' } }, 400); }
     const getEntries = () => loadEntries(env);
+    const getResources = () => loadResources(env);
     if (Array.isArray(body)) {
-      const out = (await Promise.all(body.slice(0, 20).map((m) => handleRpc(m, getEntries)))).filter(Boolean);
+      const out = (await Promise.all(body.slice(0, 20).map((m) => handleRpc(m, getEntries, getResources)))).filter(Boolean);
       return out.length ? json(out) : new Response(null, { status: 202, headers: CORS });
     }
-    const out = await handleRpc(body, getEntries);
+    const out = await handleRpc(body, getEntries, getResources);
     return out ? json(out) : new Response(null, { status: 202, headers: CORS });
   },
 };
