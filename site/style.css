@@ -220,7 +220,7 @@ code { font-family: ui-monospace, "Cascadia Mono", Menlo, monospace; }
 .ahint a:hover { color: #ffffff; }
 @media (max-width: 60rem) {
   .astage { height: 68vh; height: 68dvh; }
-  .alegend { flex-wrap: nowrap; overflow-x: auto; padding-bottom: 0.25rem; }
+  .alegend { flex-wrap: nowrap; overflow-x: auto; padding-bottom: 0.25rem; scrollbar-width: none; }
   .atheme { flex: none; }
   .apanel { left: 0.5rem; right: 0.5rem; bottom: 0.5rem; width: auto; max-height: 55%; }
 }

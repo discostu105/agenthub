@@ -120,7 +120,8 @@
     var margin = 24;
     view.k = Math.min((size.w - margin * 2) / world.w, (size.h - margin * 2) / world.h);
     view.x = (size.w - world.w * view.k) / 2;
-    view.y = (size.h - world.h * view.k) / 2;
+    // On narrow screens the details panel covers the lower part, so the picture sits at the top.
+    view.y = size.w < 700 ? margin : (size.h - world.h * view.k) / 2;
     draw();
   }
 
