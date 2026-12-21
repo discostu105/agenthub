@@ -4,9 +4,10 @@ import { loadEntries, catalogErrors, isPublicHttpsUrl, slugify, mergeSubmissions
 import { classify, nextState } from '../scripts/check.mjs';
 import { gate, afterFailure, ServiceError, modelServiceFault } from '../scripts/enrich.mjs';
 import { extractUrl, decide } from '../scripts/submit.mjs';
-import { assemble, score, themeOf, locate } from '../scripts/build.mjs';
+import { assemble, score, themeOf, locate, fateOf, survival, badgeSvg } from '../scripts/build.mjs';
+import { diffDetails, recordChange, complete } from '../scripts/changes.mjs';
 import worker, { handleRpc, search, searchResources } from '../mcp/worker.mjs';
-import { toEntry, dueForCheck } from '../scripts/import-apps.mjs';
+import { toEntry, dueForCheck, facts } from '../scripts/import-apps.mjs';
 import { parseOpenApi, parseWfs, parseWms, parseWmts, parseDataGvAt, clean, normalizePublisher, mergePublishers, publisherResources } from '../scripts/describe.mjs';
 
 const entries = loadEntries().map((l) => l.entry);
@@ -362,4 +363,64 @@ test('Import: EDUC bedeutet nur dann Bildung, wenn Titel oder Beschreibung davon
   assert.deepEqual(toEntry(school, taken).entry.tags, ['bildung']);
   const visit = { ...app, title: { de: 'Wien entdecken' }, description: { de: 'Hilft Gästen, die Stadt kennenzulernen.' } };
   assert.deepEqual(toEntry(visit, taken).entry.tags, ['freizeit'], '"kennenzulernen" ist kein Lernen');
+});
+
+test('Lebensdauer: Schicksal einer Meldung aus Import und Prüfstatus', () => {
+  const ids = new Set(['a', 'b', 'c', 'd', 'e']);
+  const status = { a: { status: 'live' }, b: { status: 'blocked' }, c: { status: 'down', archived: true }, d: { status: 'degraded' } };
+  assert.equal(fateOf({ status: 'aufgenommen', entry: 'a' }, status, ids), 'lebt');
+  assert.equal(fateOf({ status: 'aufgenommen', entry: 'b' }, status, ids), 'unklar');
+  assert.equal(fateOf({ status: 'aufgenommen', entry: 'c' }, status, ids), 'tot');
+  assert.equal(fateOf({ status: 'aufgenommen', entry: 'd' }, status, ids), 'tot');
+  assert.equal(fateOf({ status: 'aufgenommen', entry: 'e' }, status, ids), 'lebt', 'heute aufgenommen, noch nicht geprüft');
+  assert.equal(fateOf({ status: 'aufgenommen', entry: 'weg' }, status, ids), null, 'aus dem Katalog entfernt');
+  assert.equal(fateOf({ status: 'übersprungen', reason: 'Adresse antwortet nicht' }, status, ids), 'tot');
+  assert.equal(fateOf({ status: 'übersprungen', reason: 'kein eigener Auftritt' }, status, ids), null);
+  assert.equal(fateOf({ status: 'übersprungen', reason: 'Adresse bereits im Katalog' }, status, ids), null);
+});
+
+test('Lebensdauer: Auswertung nach Jahr und Quelle', () => {
+  const imported = {};
+  for (let i = 0; i < 12; i++) imported[`x${i}`] = { status: 'übersprungen', reason: 'Adresse antwortet nicht', year: 2013, sources: ['wien-ogd'] };
+  imported.live = { status: 'aufgenommen', entry: 'a', year: 2024, sources: ['wien-ogd', 'linz-open-data'] };
+  imported.none = { status: 'übersprungen', reason: 'kein eigener Auftritt', year: 2024 };
+  const r = survival(imported, { a: { status: 'live' } }, new Set(['a']), new Map([['wien-ogd', 'Wien']]));
+  assert.equal(r.registered, 14);
+  assert.deepEqual(r.total, { n: 13, lebt: 1, unklar: 0, tot: 12 });
+  assert.deepEqual(r.years.map((y) => [y.year, y.n, y.lebt]), [[2013, 12, 0], [2024, 1, 1]]);
+  assert.deepEqual(r.sources.map((s) => [s.id, s.name, s.n]), [['wien-ogd', 'Wien', 13]], 'nur Quellen mit mindestens zehn Anwendungen');
+});
+
+test('Import: Meldejahr und genutzte Quellen werden für jede Meldung festgehalten', () => {
+  assert.deepEqual(facts({ created: '2014-03-01', publisher: ['Stadt Wien', 'Stadt Wien', 'Unbekannt'] }), { year: 2014, sources: ['wien-ogd'] });
+  assert.deepEqual(facts({}), {});
+});
+
+test('Änderungen: neue und verschwundene Inhalte, nur bei vollständigen Lesungen', () => {
+  const reading = (names, extra = {}) => ({ sources: [{ kind: 'wfs', ok: true, count: names.length, ...extra }], resources: names.map((n) => ({ kind: 'layer', name: n, title: n.toUpperCase() })) });
+  const diff = diffDetails(reading(['a', 'b']), reading(['b', 'c']), [100]);
+  assert.deepEqual(diff.added.map((r) => r.name), ['c']);
+  assert.deepEqual(diff.removed.map((r) => r.name), ['a']);
+  assert.equal(diffDetails(reading(['a']), { sources: [{ ok: false }], resources: [] }), null, 'Ausfall ist kein Verschwinden');
+  assert.equal(diffDetails(reading(['a', 'b']), reading(['a'], { truncated: true })), null, 'abgeschnittene Liste');
+  assert.equal(diffDetails(reading(['a', 'b']), reading(['a']), [1]), null, 'Grenze erreicht');
+  assert.equal(complete(null), false);
+});
+
+test('Änderungen: Protokoll, neueste zuerst, ohne leere Ereignisse, mit Ablauf', () => {
+  let log = { since: '2026-01-01', events: [{ date: '2024-01-01', entry: 'alt', added: [], removed: [], added_total: 1, removed_total: 0 }] };
+  log = recordChange(log, 'x', { added: [], removed: [] }, '2026-02-01');
+  assert.equal(log.events.length, 1);
+  log = recordChange(log, 'x', { added: Array.from({ length: 250 }, (_, i) => ({ kind: 'dataset', name: String(i) })), removed: [] }, '2026-02-01');
+  assert.equal(log.since, '2026-01-01');
+  assert.deepEqual(log.events.map((e) => e.entry), ['x'], 'älter als ein gutes Jahr fällt weg');
+  assert.equal(log.events[0].added_total, 250);
+  assert.equal(log.events[0].added.length, 200);
+});
+
+test('Abzeichen: gültiges SVG mit Zahl und ohne fremdes Markup', () => {
+  const svg = badgeSvg(202);
+  assert.match(svg, /^<svg [^>]*role="img"/);
+  assert.match(svg, /202 Projekte bauen darauf/);
+  assert.match(badgeSvg(1), /1 Projekt baut darauf/);
 });

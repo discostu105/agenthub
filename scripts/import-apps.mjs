@@ -91,6 +91,14 @@ export function yearOf(app) {
   return year >= 2005 && year <= new Date().getFullYear() ? year : null;
 }
 
+// What the survival analysis needs to know about every application, taken over or not: when it was registered and
+// which catalog sources it names. Kept in catalog/imported.json next to the outcome.
+export function facts(app) {
+  const year = yearOf(app);
+  const sources = [...new Set((app?.publisher ?? []).map((p) => PUBLISHERS[p]?.entry).filter(Boolean))];
+  return { ...(year ? { year } : {}), ...(sources.length ? { sources } : {}) };
+}
+
 // Turns one registered application into a catalog entry, or says why not. `taken` holds ids and addresses already in use.
 export function toEntry(app, taken) {
   const title = clean(pick(app.title), 80);
@@ -197,14 +205,16 @@ if (import.meta.url === `file://${process.argv[1]}`) {
       writeEntry(outcome.entry);
       taken.ids.add(outcome.entry.id);
       taken.addresses.add(outcome.address);
-      seen[app.id] = { status: 'aufgenommen', entry: outcome.entry.id, date: today() };
+      seen[app.id] = { status: 'aufgenommen', entry: outcome.entry.id, date: today(), ...facts(app) };
       added++;
     } else {
       const attempts = outcome.skip === DEAD ? { attempts: (seen[app.id]?.reason === DEAD ? seen[app.id].attempts ?? 1 : 0) + 1 } : {};
-      seen[app.id] = { status: 'übersprungen', reason: outcome.skip, ...attempts, date: today() };
+      seen[app.id] = { status: 'übersprungen', reason: outcome.skip, ...attempts, date: today(), ...facts(app) };
       reasons[outcome.skip.replace(/^Schema:.*/, 'Schema')] = (reasons[outcome.skip.replace(/^Schema:.*/, 'Schema')] ?? 0) + 1;
     }
   });
+  // Records written before year and sources were kept get them now.
+  for (const app of apps) if (seen[app?.id]) Object.assign(seen[app.id], facts(app));
   // Entries imported before the year was recorded get it now.
   const byEntry = new Map(loadEntries().map((l) => [l.entry.id, l.entry]));
   let dated = 0;

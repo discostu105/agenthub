@@ -4,6 +4,7 @@ import { join } from 'node:path';
 import { createHash } from 'node:crypto';
 import { readFileSync } from 'node:fs';
 import { ROOT, CATALOG, loadEntries, catalogErrors, readJson, writeJson } from './lib.mjs';
+import { readChanges } from './changes.mjs';
 
 const DIST = join(ROOT, 'dist');
 const config = readJson(join(ROOT, 'site.config.json'));
@@ -114,9 +115,9 @@ function asset(root, name) {
 
 const esc = (v) => String(v ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 
-const NAV = [['karte', 'Karte', 'atlas/'], ['katalog', 'Katalog', '#katalog'], ['entwickler', 'Für Entwickler', 'entwickler/'], ['ueber', 'Über', 'ueber/']];
+const NAV = [['karte', 'Karte', 'atlas/'], ['katalog', 'Katalog', '#katalog'], ['lebensdauer', 'Lebensdauer', 'lebensdauer/'], ['aenderungen', 'Änderungen', 'aenderungen/'], ['entwickler', 'Für Entwickler', 'entwickler/'], ['ueber', 'Über', 'ueber/']];
 
-function page({ title, description, root, body, bodyClass = '', active = '' }) {
+function page({ title, description, root, body, bodyClass = '', active = '', head = '' }) {
   const nav = NAV.map(([id, label, href]) => `<a href="${root}${href === '#katalog' && active === 'katalog' ? '#katalog' : href}"${id === active ? ' aria-current="page"' : ''}>${label}</a>`).join('\n    ');
   return `<!doctype html>
 <html lang="de">
@@ -133,7 +134,8 @@ function page({ title, description, root, body, bodyClass = '', active = '' }) {
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 3 3'%3E%3Cpath fill='%23c8102e' d='M0 0h3v3H0z'/%3E%3Cpath fill='%23fff' d='M0 1h3v1H0z'/%3E%3C/svg%3E">
 <link rel="stylesheet" href="${asset(root, 'style.css')}">
 <link rel="alternate" type="application/json" href="${root}api/v1/catalog.json" title="Katalog als JSON">
-</head>
+<link rel="alternate" type="application/atom+xml" href="${root}aenderungen.xml" title="Änderungen an den Quellen">
+${head}</head>
 <body${bodyClass ? ` class="${bodyClass}"` : ''}>
 <a class="skip" href="#inhalt">Zum Inhalt springen</a>
 <header class="top">
@@ -264,7 +266,7 @@ ${starts(items)}
   });
 }
 
-function entryPage(e, byId, items) {
+function entryPage(e, byId, items, changeLog) {
   const card = (id) => {
     const o = byId.get(id);
     return `<li><a href="../${id}/">${mark(o)}<b>${esc(o.name)}</b><span>${TYPE_LABEL[o.type]}, ${esc(o.provider.name)}</span></a></li>`;
@@ -288,6 +290,7 @@ function entryPage(e, byId, items) {
     title: `${e.name} | ${config.title}`,
     description: e.summary,
     root: '../../',
+    head: watchedFor(e, byId).length ? `<link rel="alternate" type="application/atom+xml" href="../../feeds/${e.id}.xml" title="Änderungen an den Quellen von ${esc(e.name)}">\n` : '',
     body: `<main class="entry" id="inhalt">
 <p class="crumbs"><a href="../../#katalog">Katalog</a> <a href="../../?thema=${e.theme}#katalog">${mark(e)}${esc(themeLabel(e.theme))}</a></p>
 <h1>${esc(e.name)}</h1>
@@ -310,8 +313,10 @@ function entryPage(e, byId, items) {
 </dl>
 ${e.example ? `<h2>Beispielaufruf</h2><pre><code>${esc(e.example)}</code></pre>` : ''}
 ${e.builds_on?.length ? `<h2>Baut auf</h2>${cards(e.builds_on)}` : ''}
-${e.used_by.length ? `<h2>${builders(e.used_by.length)}</h2>${cards(e.used_by)}` : ''}
+${e.used_by.length ? `<h2 id="nutzer">${builders(e.used_by.length)}</h2>${cards(e.used_by)}` : ''}
 ${resourcesSection(e)}
+${changesSection(e, byId, changeLog.events)}
+${badgeSection(e, byId)}
 ${similar.length ? `<h2>Ähnliche Einträge</h2><ul class="cards">${similar.map((o) => card(o.id)).join('')}</ul>` : ''}
 <p class="note">${e.provenance.generated === 'llm' ? 'Diese Beschreibung wurde automatisch erstellt. ' : ''}${e.provenance.source === 'datagvat' ? 'Beschreibung übernommen aus der Meldung auf data.gv.at. ' : ''}Aufgenommen am ${new Date(e.provenance.added).toLocaleDateString('de-AT')}.
 <a href="../../api/v1/entries/${e.id}.json">Eintrag als JSON</a> <a href="${esc(config.repo)}/issues/new">Fehler melden</a></p>
@@ -341,11 +346,17 @@ ${row(`api/v1/entries/${sample.id}.json`, 'Ein einzelner Eintrag samt seiner Inh
 ${row('api/v1/resources.json', `Alle ${num(resourceCount)} Endpunkte, Kartenebenen und Datensätze der Quellen als kompakte Liste`)}
 ${row('api/v1/atlas.json', 'Die Daten hinter der Karte: Einträge, Themen, Gemeinden mit Koordinaten und Datensatzzahl')}
 ${row('api/v1/schema.json', 'JSON Schema eines Eintrags')}
+${row('api/v1/changes.json', 'Was die beobachteten Quellen neu anbieten oder nicht mehr anbieten, neueste zuerst')}
+${row('api/v1/lebensdauer.json', 'Wie viele der auf data.gv.at gemeldeten Anwendungen noch antworten, nach Meldejahr und Quelle')}
 </tbody>
 </table>
 <pre><code>curl -s ${SITE_URL}/api/v1/catalog.json \\
   | jq '.entries[] | select(.type == "api") | .name'</code></pre>
 <p>Die Adressen unter <code>/api/v1/</code> bleiben stabil. Neue Felder können dazukommen, bestehende werden nicht umbenannt.</p>
+
+<h2 id="feeds">Feeds und Abzeichen</h2>
+<p>Unter <a href="../aenderungen.xml"><code>/aenderungen.xml</code></a> stehen alle <a href="../aenderungen/">Änderungen an den Quellen</a> als Atom-Feed. Jeder Eintrag, der selbst beobachtet wird oder auf einer beobachteten Quelle aufbaut, hat einen eigenen Feed unter <code>/feeds/&lt;kennung&gt;.xml</code>. Wer ein Projekt betreibt, abonniert also am besten den Feed des eigenen Eintrags.</p>
+<p>Quellen, auf denen Projekte aufbauen, haben ein Abzeichen unter <code>/badge/&lt;kennung&gt;.svg</code>, das die Zahl dieser Projekte zeigt. Den fertigen Code zum Einbinden gibt es auf der jeweiligen Eintragsseite.</p>
 
 <h2 id="llms">llms.txt</h2>
 <p>Unter <a href="../llms.txt"><code>/llms.txt</code></a> steht der Katalog als eine Textdatei: je Eintrag eine Zeile mit Name, Art, Anbieter, Beschreibung und der Adresse des JSON. Gedacht für Sprachmodelle, die sich schnell einen Überblick holen.</p>
@@ -518,6 +529,233 @@ function atlasPage(items, resourceCount) {
   });
 }
 
+// ---- Lebensdauer: what became of the applications registered on data.gv.at ----
+
+const FATES = [
+  { id: 'lebt', label: 'antwortet', color: 'var(--green)' },
+  { id: 'unklar', label: 'nicht prüfbar', color: 'var(--unclear)' },
+  { id: 'tot', label: 'antwortet nicht mehr', color: 'var(--red)' },
+];
+
+// The fate of one registered application: its address still answers, refuses the check, or no longer answers.
+// Applications without an address of their own, and duplicates, cannot tell and are left out (null).
+export function fateOf(record, statusMap, ids) {
+  if (record.status === 'aufgenommen') {
+    if (!ids.has(record.entry)) return null;
+    const s = statusMap[record.entry];
+    // Taken over today and not yet checked: the import itself has just seen it answer.
+    if (!s) return 'lebt';
+    if (s.archived || s.status === 'down' || s.status === 'degraded') return 'tot';
+    return s.status === 'blocked' ? 'unklar' : 'lebt';
+  }
+  return /antwortet nicht|nicht gefunden/.test(record.reason ?? '') ? 'tot' : null;
+}
+
+const tally = (list) => {
+  const t = { n: list.length, lebt: 0, unklar: 0, tot: 0 };
+  for (const r of list) t[r.fate]++;
+  return t;
+};
+
+export function survival(imported, statusMap, ids, names = new Map()) {
+  const rows = Object.values(imported).map((r) => ({ year: r.year ?? null, sources: r.sources ?? [], fate: fateOf(r, statusMap, ids) })).filter((r) => r.fate);
+  const years = [...new Set(rows.map((r) => r.year).filter(Boolean))].sort((a, b) => a - b)
+    .map((year) => ({ year, ...tally(rows.filter((r) => r.year === year)) }));
+  const sources = [...new Set(rows.flatMap((r) => r.sources))]
+    .map((id) => ({ id, name: names.get(id) ?? id, ...tally(rows.filter((r) => r.sources.includes(id))) }))
+    .filter((s) => s.n >= 10)
+    .sort((a, b) => b.lebt / b.n - a.lebt / a.n || b.n - a.n);
+  return { registered: Object.keys(imported).length, total: tally(rows), years, sources };
+}
+
+const pct = (part, whole) => (whole ? Math.round((100 * part) / whole) : 0);
+
+// One horizontal bar per row, split into the three fates. Numbers stand next to each bar so colour is never the only cue.
+function fateBars(rows, label) {
+  return `<ol class="fates">${rows.map((r) => `
+  <li><span class="flabel">${label(r)}</span><span class="fbar">${FATES.map((f) => (r[f.id] ? `<i style="--w:${(100 * r[f.id]) / r.n}%;--c:${f.color}" title="${r[f.id]} von ${r.n}: ${f.label}"></i>` : '')).join('')}</span><span class="fval"><b>${pct(r.lebt, r.n)} %</b> von ${num(r.n)}</span></li>`).join('')}
+</ol>`;
+}
+
+function fateTable(rows, head, label) {
+  return `<details class="ftable"><summary>Als Tabelle</summary><table class="tbl"><thead><tr><th>${head}</th><th>Gemeldet</th>${FATES.map((f) => `<th>${f.label}</th>`).join('')}</tr></thead><tbody>${rows.map((r) => `<tr><td>${label(r)}</td><td>${num(r.n)}</td>${FATES.map((f) => `<td>${num(r[f.id])}</td>`).join('')}</tr>`).join('')}</tbody></table></details>`;
+}
+
+function lifespanPage(data) {
+  const { total, years, sources } = data;
+  const shown = years.filter((y) => y.n >= 5);
+  const early = shown.slice(0, 4);
+  const earlyT = tally([]);
+  for (const y of early) for (const f of ['n', 'lebt', 'unklar', 'tot']) earlyT[f] += y[f];
+  const recent = shown.filter((y) => y.year >= new Date().getFullYear() - 3);
+  const recentT = tally([]);
+  for (const y of recent) for (const f of ['n', 'lebt', 'unklar', 'tot']) recentT[f] += y[f];
+  const legend = `<ul class="flegend">${FATES.map((f) => `<li><i style="--c:${f.color}"></i>${f.label}</li>`).join('')}</ul>`;
+  return page({
+    title: `Was aus den Apps wurde | ${config.title}`,
+    description: `Von ${num(total.n)} auf data.gv.at gemeldeten Anwendungen mit eigener Adresse antworten noch ${pct(total.lebt, total.n)} Prozent. Ausgewertet nach Meldejahr und Datenquelle.`,
+    root: '../',
+    active: 'lebensdauer',
+    body: `<main class="entry prose" id="inhalt">
+<h1>Was aus den Apps wurde</h1>
+<p class="lede">Seit 2012 melden Entwicklerinnen und Entwickler auf data.gv.at, was sie aus offenen Daten gebaut haben. Von ${num(total.n)} gemeldeten Anwendungen mit eigener Adresse antworten heute noch ${num(total.lebt)}, also ${pct(total.lebt, total.n)} Prozent.</p>
+<div class="stats">
+  <p><b>${pct(earlyT.lebt, earlyT.n)} %</b> der ${num(earlyT.n)} Anwendungen aus ${early[0]?.year} bis ${early.at(-1)?.year} antworten noch</p>
+  <p><b>${pct(recentT.lebt, recentT.n)} %</b> der ${num(recentT.n)} Anwendungen aus ${recent[0]?.year} bis ${recent.at(-1)?.year}</p>
+  <p><b>${num(total.tot)}</b> Adressen antworten nicht mehr</p>
+</div>
+
+<h2 id="jahre">Nach Meldejahr</h2>
+<p>Anteil der Anwendungen eines Jahrgangs, deren Adresse heute antwortet.</p>
+${legend}
+${fateBars(shown, (r) => r.year)}
+${fateTable(shown, 'Jahr', (r) => r.year)}
+
+<h2 id="quellen">Nach Datenquelle</h2>
+<p>Anwendungen, die Daten dieser Quelle nutzen, laut ihrer Meldung. Eine Anwendung kann mehrere Quellen nutzen. Gezeigt sind Quellen mit mindestens zehn Anwendungen.</p>
+${legend}
+${fateBars(sources, (r) => `<a href="../e/${r.id}/">${esc(r.name)}</a>`)}
+${fateTable(sources, 'Quelle', (r) => `<a href="../e/${r.id}/">${esc(r.name)}</a>`)}
+
+<h2 id="methode">Wie das gezählt wird</h2>
+<ul>
+<li><strong>Grundlage</strong> sind alle ${num(data.registered)} Anwendungen, die der Katalog auf data.gv.at gefunden hat. Das Meldejahr und die genutzten Quellen stammen aus der Meldung.</li>
+<li><strong>Antwortet</strong> heißt: Die gemeldete Adresse liefert eine Seite und keine erkennbare Fehlerseite. Ob die Anwendung dahinter noch funktioniert oder gepflegt wird, prüft niemand. Eine Adresse, die inzwischen auf etwas ganz anderes zeigt, zählt also noch als lebendig.</li>
+<li><strong>Antwortet nicht mehr</strong> heißt: Die Adresse war bei drei Versuchen im Abstand von einer Woche nicht erreichbar, oder sie zeigt seit einer Woche „nicht gefunden“, oder ein Eintrag im Katalog ist seither ausgefallen.</li>
+<li><strong>Nicht prüfbar</strong> sind Adressen, die automatische Abrufe abweisen.</li>
+<li><strong>Nicht gezählt</strong> sind Meldungen ohne eigene Adresse, nur mit einem Link auf ein Social-Media-Konto oder eine Archivkopie, und doppelte Meldungen.</li>
+<li>Viele Anwendungen sind nie als Dauerbetrieb gedacht gewesen: Abschlussarbeiten, Wettbewerbsbeiträge, Prototypen. Dass sie verschwinden, ist kein Versagen. Die Zahlen zeigen, wie viel davon heute noch nachzunutzen ist.</li>
+</ul>
+<p>Die Zahlen werden täglich neu berechnet und stehen als <a href="../api/v1/lebensdauer.json">JSON</a> bereit. Die lebenden Anwendungen stehen im <a href="../?sort=neu#katalog">Katalog</a>.</p>
+</main>`,
+  });
+}
+
+// ---- Abzeichen: a small image sources can put on their own site ----
+
+const projectsUsing = (e, byId) => e.used_by.filter((id) => ['project', 'product'].includes(byId.get(id)?.type)).length;
+
+export function badgeSvg(count) {
+  const left = 'AI Hub Austria';
+  const right = `${num(count)} ${count === 1 ? 'Projekt baut' : 'Projekte bauen'} darauf`;
+  // Fonts differ between systems; textLength pins every text to the width the badge was laid out for.
+  const width = (text) => Math.round(text.length * 6.4);
+  const lw = 6 + 10 + 5 + width(left) + 7;
+  const rw = 7 + width(right) + 7;
+  return `<svg xmlns="http://www.w3.org/2000/svg" width="${lw + rw}" height="20" role="img" aria-label="${esc(left)}: ${esc(right)}">
+<title>${esc(left)}: ${esc(right)}</title>
+<clipPath id="r"><rect width="${lw + rw}" height="20" rx="3"/></clipPath>
+<g clip-path="url(#r)"><rect width="${lw}" height="20" fill="#0b1020"/><rect x="${lw}" width="${rw}" height="20" fill="#17704f"/></g>
+<rect x="6" y="5" width="10" height="10" fill="#c8102e"/><rect x="6" y="8.33" width="10" height="3.33" fill="#fff"/>
+<g fill="#fff" font-family="Verdana,Geneva,DejaVu Sans,sans-serif" font-size="11"><text x="21" y="14" textLength="${width(left)}" lengthAdjust="spacingAndGlyphs">${esc(left)}</text><text x="${lw + 7}" y="14" textLength="${width(right)}" lengthAdjust="spacingAndGlyphs">${esc(right)}</text></g>
+</svg>
+`;
+}
+
+function badgeSection(e, byId) {
+  const n = projectsUsing(e, byId);
+  if (!n) return '';
+  const img = `${SITE_URL}/badge/${e.id}.svg`;
+  const link = `${SITE_URL}/e/${e.id}/`;
+  const alt = `${n} ${n === 1 ? 'Projekt baut' : 'Projekte bauen'} auf ${e.name} auf`;
+  return `<h2 id="abzeichen">Auf der eigenen Website zeigen</h2>
+<p>Dieses Abzeichen zeigt, wie viele Projekte im Katalog auf ${esc(e.name)} aufbauen. Die Zahl wird täglich aktualisiert.</p>
+<p><a href="${esc(link)}"><img src="../../badge/${e.id}.svg" alt="${esc(alt)}"></a></p>
+<p class="snip">HTML</p>
+<pre><code>${esc(`<a href="${link}"><img src="${img}" alt="${alt}"></a>`)}</code></pre>
+<p class="snip">Markdown</p>
+<pre><code>${esc(`[![${alt}](${img})](${link})`)}</code></pre>`;
+}
+
+// ---- Änderungen: what sources added or dropped, and who is affected ----
+
+const dateDe = (d) => new Date(d).toLocaleDateString('de-AT', { timeZone: 'Europe/Vienna' });
+const itemLabel = (r) => `${esc(r.title ?? r.name)}${r.title && r.kind === 'layer' ? ` <code>${esc(r.name)}</code>` : ''}`;
+const itemLink = (r) => (r.url ? `<a href="${esc(r.url)}" rel="noopener">${itemLabel(r)}</a>` : itemLabel(r));
+
+function changeArticle(ev, byId, root) {
+  const src = byId.get(ev.entry);
+  const users = src?.used_by.length ?? 0;
+  const list = (items, total, sign, label) => (total ? `<h4>${num(total)} ${label}</h4><ul class="clist">${items.map((r) => `<li><span aria-hidden="true">${sign}</span> ${itemLink(r)}</li>`).join('')}${total > items.length ? `<li>und ${num(total - items.length)} weitere</li>` : ''}</ul>` : '');
+  const parts = [ev.added_total ? `${num(ev.added_total)} neu` : '', ev.removed_total ? `${num(ev.removed_total)} entfernt` : ''].filter(Boolean).join(', ');
+  return `<article class="change">
+  <h3><time datetime="${ev.date}">${dateDe(ev.date)}</time> <a href="${root}e/${ev.entry}/">${esc(src?.name ?? ev.entry)}</a></h3>
+  <p>${parts}.${users ? ` <a href="${root}e/${ev.entry}/#nutzer">${builders(users)}</a>.` : ''}</p>
+  <details><summary>Was sich geändert hat</summary>${list(ev.removed, ev.removed_total, '−', 'entfernt')}${list(ev.added, ev.added_total, '+', 'neu')}</details>
+</article>`;
+}
+
+// The sources whose changes matter to an entry: itself, if it is watched, and everything it builds on that is.
+const watchedFor = (e, byId) => [e.id, ...(e.builds_on ?? [])].filter((id) => byId.get(id)?.resources_fetched);
+
+function changesSection(e, byId, events) {
+  const watched = watchedFor(e, byId);
+  if (!watched.length) return '';
+  const mine = events.filter((ev) => watched.includes(ev.entry)).slice(0, 5);
+  const names = watched.map((id) => esc(byId.get(id).name)).join(', ');
+  return `<h2 id="aenderungen">Änderungen an ${watched.length === 1 && watched[0] === e.id ? 'dieser Quelle' : 'den Quellen'}</h2>
+<p>Beobachtet ${watched.length === 1 && watched[0] === e.id ? 'wird, was diese Quelle über sich selbst verzeichnet' : `wird: ${names}`}. Neue und verschwundene Inhalte erscheinen hier und im <a href="../../feeds/${e.id}.xml">Feed</a>.</p>
+${mine.length ? mine.map((ev) => changeArticle(ev, byId, '../../')).join('\n') : '<p>Seit Beginn der Beobachtung wurde keine Änderung festgestellt.</p>'}`;
+}
+
+function changesPage(items, byId, events, since) {
+  const watched = items.filter((e) => e.resources_fetched).sort((a, b) => b.used_by.length - a.used_by.length || a.name.localeCompare(b.name, 'de'));
+  return page({
+    title: `Änderungen an den Quellen | ${config.title}`,
+    description: 'Welche Endpunkte, Kartenebenen und Datensätze die Quellen neu anbieten oder nicht mehr anbieten, und welche Projekte davon betroffen sind. Als Feed abonnierbar.',
+    root: '../',
+    active: 'aenderungen',
+    body: `<main class="entry prose" id="inhalt">
+<h1>Änderungen an den Quellen</h1>
+<p class="lede">Wer auf einer Schnittstelle aufbaut, merkt meist erst am Fehler, dass eine Kartenebene oder ein Datensatz verschwunden ist. Hier steht es vorher.</p>
+<p>Der Katalog liest jede Woche, was ${num(watched.length)} Quellen über sich selbst verzeichnen: Endpunkte aus OpenAPI-Beschreibungen, Ebenen aus den Verzeichnissen der Geodienste, Datensätze und Herausgeber von data.gv.at. Kommt etwas dazu oder fällt etwas weg, steht es hier. Jede Eintragsseite hat einen eigenen Feed, der die Änderungen an allen Quellen zeigt, auf denen der Eintrag aufbaut.</p>
+<ul class="links"><li><a class="primary" href="../aenderungen.xml">Alle Änderungen als Feed</a></li><li><a href="../api/v1/changes.json">Als JSON</a></li></ul>
+
+<h2 id="neu">Zuletzt</h2>
+${events.length ? events.slice(0, 60).map((ev) => changeArticle(ev, byId, '../')).join('\n') : `<p>Noch keine Änderung festgestellt${since ? `. Die Beobachtung läuft seit ${dateDe(since)}` : ''}. Verglichen wird nur, wenn eine Quelle vollständig geantwortet hat, damit ein Ausfall nicht als Verschwinden gilt.</p>`}
+
+<h2 id="quellen">Beobachtete Quellen</h2>
+<table class="tbl">
+<thead><tr><th>Quelle</th><th>Bauen darauf</th><th>Feed</th></tr></thead>
+<tbody>
+${watched.map((e) => `<tr><td><a href="../e/${e.id}/">${esc(e.name)}</a><span class="sub">${kindSummary(e.resources) || 'keine Inhalte'}, gelesen am ${dateDe(e.resources_fetched)}</span></td><td>${num(e.used_by.length)}</td><td><a href="../feeds/${e.id}.xml">Feed</a></td></tr>`).join('\n')}
+</tbody>
+</table>
+</main>`,
+  });
+}
+
+const xmlEsc = esc;
+
+function atomFeed({ id, title, link, events, byId }) {
+  const updated = events[0] ? `${events[0].date}T00:00:00Z` : '2026-12-21T00:00:00Z';
+  const items = events.slice(0, 50).map((ev) => {
+    const src = byId.get(ev.entry);
+    const name = src?.name ?? ev.entry;
+    const summary = [ev.added_total ? `${ev.added_total} neu` : '', ev.removed_total ? `${ev.removed_total} entfernt` : ''].filter(Boolean).join(', ');
+    const lines = [...ev.removed.map((r) => `− ${r.title ?? r.name}`), ...ev.added.map((r) => `+ ${r.title ?? r.name}`)];
+    const more = ev.added_total + ev.removed_total - lines.length;
+    return `<entry>
+<id>${xmlEsc(`${SITE_URL}/aenderungen/#${ev.entry}-${ev.date}`)}</id>
+<title>${xmlEsc(`${name}: ${summary}`)}</title>
+<updated>${ev.date}T00:00:00Z</updated>
+<link href="${xmlEsc(`${SITE_URL}/e/${ev.entry}/`)}"/>
+<content type="text">${xmlEsc([...lines, ...(more > 0 ? [`und ${more} weitere`] : [])].join('\n'))}</content>
+</entry>`;
+  }).join('\n');
+  return `<?xml version="1.0" encoding="utf-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom">
+<id>${xmlEsc(id)}</id>
+<title>${xmlEsc(title)}</title>
+<updated>${updated}</updated>
+<author><name>${xmlEsc(config.title)}</name></author>
+<link rel="self" href="${xmlEsc(id)}"/>
+<link href="${xmlEsc(link)}"/>
+${items}
+</feed>
+`;
+}
+
 function llmsTxt(items) {
   const lines = items.map((e) => `- [${e.name}](${SITE_URL}/api/v1/entries/${e.id}.json): ${TYPE_LABEL[e.type]}, ${e.provider.name}. ${e.summary}`);
   return `# ${config.title}
@@ -555,6 +793,7 @@ if (import.meta.url === `file://${process.argv[1]}`) {
     delete e.describe;
   }
 
+  const changeLog = readChanges();
   rmSync(DIST, { recursive: true, force: true });
   mkdirSync(join(DIST, 'assets'), { recursive: true });
   cpSync(join(ROOT, 'site'), join(DIST, 'assets'), { recursive: true });
@@ -566,7 +805,7 @@ if (import.meta.url === `file://${process.argv[1]}`) {
   writeFileSync(join(DIST, '.nojekyll'), '');
   for (const e of items) {
     mkdirSync(join(DIST, 'e', e.id), { recursive: true });
-    writeFileSync(join(DIST, 'e', e.id, 'index.html'), entryPage(e, byId, items));
+    writeFileSync(join(DIST, 'e', e.id, 'index.html'), entryPage(e, byId, items, changeLog));
     writeJson(join(DIST, 'api', 'v1', 'entries', `${e.id}.json`), e);
   }
   const slim = items.map(({ resources, ...rest }) => rest);
@@ -579,7 +818,21 @@ if (import.meta.url === `file://${process.argv[1]}`) {
   writeFileSync(join(DIST, 'api', 'v1', 'atlas.json'), JSON.stringify(atlasData(items)));
   writeFileSync(join(DIST, 'api', 'v1', 'lights.json'), JSON.stringify(lightsData()));
   writeFileSync(join(DIST, 'index.html'), indexPage(items, index.length));
-  for (const [dir, html] of [['entwickler', developersPage(items, index.length)], ['ueber', aboutPage(items)]]) {
+  const visible = new Set(items.map((e) => e.id));
+  const events = changeLog.events.filter((ev) => visible.has(ev.entry));
+  writeJson(join(DIST, 'api', 'v1', 'changes.json'), { since: changeLog.since, events });
+  writeFileSync(join(DIST, 'aenderungen.xml'), atomFeed({ id: `${SITE_URL}/aenderungen.xml`, title: `Änderungen an den Quellen | ${config.title}`, link: `${SITE_URL}/aenderungen/`, events, byId }));
+  mkdirSync(join(DIST, 'feeds'), { recursive: true });
+  for (const e of items) {
+    const watched = watchedFor(e, byId);
+    if (!watched.length) continue;
+    writeFileSync(join(DIST, 'feeds', `${e.id}.xml`), atomFeed({ id: `${SITE_URL}/feeds/${e.id}.xml`, title: `Änderungen an den Quellen von ${e.name}`, link: `${SITE_URL}/e/${e.id}/#aenderungen`, events: events.filter((ev) => watched.includes(ev.entry)), byId }));
+  }
+  mkdirSync(join(DIST, 'badge'), { recursive: true });
+  for (const e of items) if (projectsUsing(e, byId)) writeFileSync(join(DIST, 'badge', `${e.id}.svg`), badgeSvg(projectsUsing(e, byId)));
+  const lifespan = survival(readJson(join(CATALOG, 'imported.json'), {}), readJson(join(CATALOG, 'status.json'), {}), new Set(all.map((e) => e.id)), new Map(all.map((e) => [e.id, e.name])));
+  writeJson(join(DIST, 'api', 'v1', 'lebensdauer.json'), { generated: new Date().toISOString(), ...lifespan });
+  for (const [dir, html] of [['entwickler', developersPage(items, index.length)], ['ueber', aboutPage(items)], ['lebensdauer', lifespanPage(lifespan)], ['aenderungen', changesPage(items, byId, events, changeLog.since)]]) {
     mkdirSync(join(DIST, dir), { recursive: true });
     writeFileSync(join(DIST, dir, 'index.html'), html);
   }

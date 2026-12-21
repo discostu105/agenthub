@@ -28,8 +28,9 @@ Der Workflow `.github/workflows/pipeline.yml` läuft täglich und bei jedem Push
 | Prüfen | `scripts/check.mjs` | `catalog/status.json`: erreichbar, gestört oder nicht erreichbar. Nach 30 Tagen ohne Antwort wird ein Eintrag archiviert. |
 | Messen | `scripts/metrics.mjs` | `catalog/metrics.json`: GitHub-Sterne und letzte Aktivität |
 | Finden | `scripts/discover.mjs` | `catalog/candidates.json`: neue Kandidaten aus der GitHub-Suche |
+| Lesen | `scripts/describe.mjs` | `catalog/details/`: Endpunkte, Ebenen und Datensätze der Quellen, wöchentlich. Was dazukommt oder wegfällt, landet in `catalog/changes.json` |
 | Beschreiben | `scripts/enrich.mjs` | neue Dateien in `catalog/entries/`, Ablehnungen in `catalog/rejected.json` |
-| Bauen | `scripts/build.mjs` | `dist/` mit Website und API |
+| Bauen | `scripts/build.mjs` | `dist/` mit Website und API, Atom-Feeds der Änderungen, Abzeichen für Quellen und der Auswertung „Was aus den Apps wurde“ |
 
 ### Aufnahme ohne Review
 

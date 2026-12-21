@@ -20,6 +20,7 @@
   --red: #c8102e;
   --green: #17704f;
   --amber: #8f5600;
+  --unclear: #b9bfc9;
   --measure: 68ch;
   --wide: 72rem;
 }
@@ -228,6 +229,42 @@ code { font-family: ui-monospace, "Cascadia Mono", Menlo, monospace; font-size: 
 .foot p { max-width: var(--measure); margin: 0 0 0.5rem; }
 .foot a { margin-right: 1.25rem; white-space: nowrap; }
 
+/* Lebensdauer: one bar per year or source, split by fate; numbers beside every bar. */
+.stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr)); gap: 0; max-width: 60rem; margin: 1.5rem 0 0.5rem; border-top: 2px solid var(--ink); background: var(--sheet); }
+.prose .stats p { margin: 0; padding: 0.9rem 1.25rem 1rem; border-bottom: 1px solid var(--line); color: var(--muted); font-size: 0.9375rem; }
+.stats b { display: block; color: var(--ink); font-size: 2rem; font-weight: 700; font-stretch: 85%; line-height: 1.15; }
+.flegend { display: flex; flex-wrap: wrap; gap: 0.25rem 1.25rem; margin: 0 0 0.6rem; padding: 0 !important; list-style: none; font-size: 0.875rem; color: var(--muted); }
+.prose .flegend li { margin: 0; }
+.flegend i, .fbar i { display: inline-block; background: var(--c); }
+.flegend i { width: 0.7rem; height: 0.7rem; margin-right: 0.4rem; border-radius: 2px; vertical-align: -0.05rem; }
+.fates { display: grid; gap: 0.3rem; max-width: 60rem; margin: 0 0 0.75rem; padding: 0; list-style: none; }
+.fates li { display: grid; grid-template-columns: minmax(5rem, 14rem) minmax(0, 1fr) 7.5rem; gap: 0.75rem; align-items: center; font-size: 0.9375rem; }
+.flabel { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.fbar { display: flex; gap: 2px; height: 1.1rem; }
+.fbar i { width: var(--w); height: 100%; }
+.fbar i:first-child { border-radius: 4px 0 0 4px; }
+.fbar i:last-child { border-radius: 0 4px 4px 0; }
+.fbar i:only-child { border-radius: 4px; }
+.fval { color: var(--muted); font-size: 0.875rem; white-space: nowrap; }
+.fval b { color: var(--ink); }
+.ftable { max-width: 60rem; margin: 0 0 1rem; font-size: 0.9375rem; }
+.ftable summary { cursor: pointer; color: var(--muted); margin-bottom: 0.5rem; }
+
+.tbl .sub { display: block; color: var(--muted); font-size: 0.875rem; font-weight: 400; }
+.snip { margin: 1rem 0 0.3rem; color: var(--muted); font-size: 0.875rem; }
+
+/* Änderungen */
+.change { max-width: 60rem; padding: 0.8rem 1.25rem; border-top: 1px solid var(--line); background: var(--sheet); }
+.change:first-of-type { border-top: 2px solid var(--ink); }
+.change h3 { margin: 0; font-size: 1.0625rem; }
+.change time { margin-right: 0.6rem; color: var(--muted); font-weight: 400; }
+.change p { margin: 0.2rem 0; }
+.change summary { cursor: pointer; color: var(--muted); font-size: 0.9375rem; }
+.change h4 { margin: 0.6rem 0 0.2rem; font-size: 0.9375rem; }
+.clist { margin: 0; padding: 0 !important; list-style: none; font-size: 0.9375rem; }
+.prose .clist li { margin: 0.15rem 0; }
+.clist code { margin-left: 0.4rem; color: var(--muted); font-size: 0.8125rem; }
+
 @media (max-width: 60rem) {
   .heroin { grid-template-columns: minmax(0, 1fr); padding-block: 1.75rem 2rem; }
   .searching .heromap { display: none; }
@@ -249,10 +286,12 @@ code { font-family: ui-monospace, "Cascadia Mono", Menlo, monospace; font-size: 
   .facts { grid-template-columns: minmax(0, 1fr); }
   .topin { padding-block: 0.7rem; }
   .top nav { gap: 0.25rem 1rem; font-size: 0.875rem; }
+  .fates li { grid-template-columns: minmax(0, 1fr) auto; gap: 0.2rem 0.75rem; }
+  .fbar { grid-column: 1 / -1; grid-row: 2; }
 }
 
 @media (prefers-color-scheme: dark) {
-  :root { --paper: #0e1320; --sheet: #151b2c; --ink: #eef0f4; --muted: #9aa3b2; --line: #2a3246; --red: #ff5a6e; --green: #4cc79a; --amber: #e6a23c; }
+  :root { --paper: #0e1320; --sheet: #151b2c; --ink: #eef0f4; --muted: #9aa3b2; --line: #2a3246; --red: #ff5a6e; --green: #4cc79a; --amber: #e6a23c; --unclear: #4a5368; }
   .top { border-bottom: 1px solid var(--night-line); }
   .hero { border-bottom: 1px solid var(--night-line); }
   .hero .search input { background: #ffffff; color: #141922; }
