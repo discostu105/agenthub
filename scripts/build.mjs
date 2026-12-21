@@ -55,7 +55,13 @@ function mapSection(items) {
     const d = rings.map((ring) => `M${ring.map((p) => project(p).join(' ')).join('L')}Z`).join('');
     return `<path class="land${counts[name] ? ' has' : ''}" data-land="${esc(name)}" fill-rule="evenodd" d="${d}"><title>${esc(name)}: ${plural(counts[name] ?? 0)}</title></path>`;
   }).join('');
-  const dots = [...new Set(items.map((e) => e.place).filter(Boolean))].map((place) => {
+  // Small dots: every municipality that publishes open data on data.gv.at, sized by how much. Large dots: places with entries of their own.
+  const publishing = readJson(join(CATALOG, 'publishers.json'), []).filter((p) => p.level === 'gemeinde' && p.lon).map((p) => {
+    const [x, y] = project([p.lon, p.lat]);
+    const r = Math.min(4, 1.2 + Math.log10(p.count + 1)).toFixed(1);
+    return `<circle class="pub" cx="${x}" cy="${y}" r="${r}"><title>${esc(p.place)}: ${p.count} ${p.count === 1 ? 'Datensatz' : 'Datensätze'}</title></circle>`;
+  }).join('');
+  const dots = publishing + [...new Set(items.map((e) => e.place).filter(Boolean))].map((place) => {
     const [x, y] = project([PLACES[place].lon, PLACES[place].lat]);
     return `<circle class="place" cx="${x}" cy="${y}" r="4.5"><title>${esc(place)}</title></circle>`;
   }).join('');
@@ -67,7 +73,7 @@ function mapSection(items) {
     ${button('', 'Alle Regionen', null, true)}
     ${button('AT', 'Österreichweit', counts.AT ?? 0)}
     ${Object.keys(GEO).map((name) => button(name, name, counts[name] ?? 0)).join('\n    ')}
-    <p class="credit">Punkte markieren Städte und Gemeinden mit eigenen Einträgen. Grenzen: Statistik Austria, vereinfacht von Flooh Perlot, CC BY 4.0.</p>
+    <p class="credit">Kleine Punkte zeigen Gemeinden, die offene Daten veröffentlichen, rote Punkte Orte mit eigenen Einträgen. Grenzen: Statistik Austria, vereinfacht von Flooh Perlot, CC BY 4.0.</p>
   </div>
 </section>`;
 }
@@ -176,7 +182,7 @@ function statusBadge(e) {
 
 function indexPage(items) {
   const rows = items.map((e, i) => `
-    <li class="row" data-id="${e.id}" data-type="${e.type}" data-land="${esc(e.land)}" data-ai="${e.ai ? 1 : 0}" data-commercial="${e.commercial ? 1 : 0}"
+    <li class="row" data-id="${e.id}" data-level="${e.provider.level}" data-type="${e.type}" data-land="${esc(e.land)}" data-ai="${e.ai ? 1 : 0}" data-commercial="${e.commercial ? 1 : 0}"
         data-text="${esc([e.name, e.summary, e.provider.name, e.tags.join(' '), e.region ?? ''].join(' ').toLowerCase())}">
       <span class="rank">${i + 1}</span>
       <div class="main">
@@ -207,12 +213,17 @@ function indexPage(items) {
     <label class="check"><input type="checkbox" id="ai"> nur mit KI-Bezug</label>
     <label class="check"><input type="checkbox" id="free"> ohne kommerzielle Angebote</label>
   </div>
+  <div class="filters levels" role="group" aria-label="Ebene">
+    <button type="button" class="chip" data-level="" aria-pressed="true">Alle Ebenen</button>
+    ${Object.entries(LEVEL_LABEL).filter(([l]) => items.some((e) => e.provider.level === l)).map(([l, label]) => `<button type="button" class="chip" data-level="${l}" aria-pressed="false">${label === 'Gemeinde' ? 'Städte und Gemeinden' : label}</button>`).join('\n    ')}
+  </div>
 </section>
 ${mapSection(items)}
 <section aria-label="Katalog">
   <p class="count" id="count" aria-live="polite">${items.length} Einträge</p>
   <ol class="list" id="list">${rows}
   </ol>
+  <p class="more"><button type="button" class="chip" id="more" hidden>Mehr anzeigen</button></p>
   <p class="empty" id="empty" hidden>Kein Eintrag passt zu dieser Suche. Fehlt etwas? <a href="${esc(config.repo)}/issues/new?template=eintrag.yml">Eintrag vorschlagen</a></p>
 </section>
 </main>
@@ -261,7 +272,7 @@ Aufgenommen am ${new Date(e.provenance.added).toLocaleDateString('de-AT')}.
   });
 }
 
-const KIND_LABEL = { endpoint: ['Endpunkt', 'Endpunkte'], layer: ['Ebene', 'Ebenen'], dataset: ['Datensatz', 'Datensätze'] };
+const KIND_LABEL = { endpoint: ['Endpunkt', 'Endpunkte'], layer: ['Ebene', 'Ebenen'], dataset: ['Datensatz', 'Datensätze'], publisher: ['Herausgeber', 'Herausgeber'] };
 
 function kindSummary(resources) {
   const counts = {};
@@ -278,7 +289,7 @@ function resourcesSection(e) {
     const meta = [(r.formats ?? []).join(', '), r.updated ? `aktualisiert ${new Date(r.updated).toLocaleDateString('de-AT')}` : ''].filter(Boolean).join(', ');
     return `<li data-text="${esc([r.name, r.title, r.description].filter(Boolean).join(' ').toLowerCase())}">
       <span class="rtitle">${r.url ? `<a href="${esc(r.url)}" rel="noopener">${label}</a>` : label}</span>
-      ${r.title && r.name && r.kind !== 'dataset' ? `<code>${esc(r.name)}</code>` : ''}
+      ${r.title && r.name && r.kind !== 'dataset' && r.kind !== 'publisher' ? `<code>${esc(r.name)}</code>` : ''}
       ${r.description && r.description !== r.title ? `<p>${esc(r.description)}</p>` : ''}
       ${meta ? `<span class="rmeta">${esc(meta)}</span>` : ''}
     </li>`;
@@ -377,8 +388,8 @@ if (import.meta.url === `file://${process.argv[1]}`) {
   const slim = items.map(({ resources, ...rest }) => rest);
   writeJson(join(DIST, 'api', 'v1', 'catalog.json'), { generated: new Date().toISOString(), count: items.length, entries: slim });
   // Compact index of every endpoint, layer and dataset: [entry id, kind, name, title].
-  const index = items.flatMap((e) => e.resources.map((r) => [e.id, r.kind, r.name ?? '', r.title ?? '']));
-  writeFileSync(join(DIST, 'api', 'v1', 'resources.json'), JSON.stringify({ generated: new Date().toISOString(), count: index.length, fields: ['entry', 'kind', 'name', 'title'], resources: index }));
+  const index = items.flatMap((e) => e.resources.map((r) => [e.id, r.kind, r.name ?? '', r.title ?? '', r.count ?? 0]));
+  writeFileSync(join(DIST, 'api', 'v1', 'resources.json'), JSON.stringify({ generated: new Date().toISOString(), count: index.length, fields: ['entry', 'kind', 'name', 'title', 'count'], resources: index }));
   cpSync(join(CATALOG, 'schema.json'), join(DIST, 'api', 'v1', 'schema.json'));
   writeFileSync(join(DIST, 'llms.txt'), llmsTxt(items));
   mkdirSync(join(DIST, 'atlas'), { recursive: true });

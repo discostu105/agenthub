@@ -1,0 +1,26 @@
+id: weitere-herausgeber-open-data
+name: Weitere Herausgeber auf data.gv.at
+type: data-service
+summary: Organisationen außerhalb von Bund, Ländern und Gemeinden, die offene Daten auf data.gv.at veröffentlichen, etwa Nationalparks, Kammern, Hochschulen und Unternehmen, mit der Zahl ihrer Datensätze.
+provider:
+  name: Weitere Herausgeber auf data.gv.at
+  level: community
+commercial: false
+urls:
+  home: https://www.data.gv.at/datasets?locale=de
+access:
+  auth: none
+region: AT
+tags:
+  - open-data
+  - katalog
+builds_on:
+  - data-gv-at
+describe:
+  - kind: datagvat-publishers
+    url: https://www.data.gv.at/api/hub/search/search?filter=dataset
+    level: weitere
+provenance:
+  source: seed
+  generated: llm
+  added: 2026-12-21

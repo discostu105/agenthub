@@ -3,7 +3,7 @@
 // An entry opts in with a `describe` list; each item names a kind and the address to read.
 import { join } from 'node:path';
 import { XMLParser } from 'fast-xml-parser';
-import { CATALOG, loadEntries, readJson, writeJson, fetchWithTimeout, isPublicHttpsUrl } from './lib.mjs';
+import { ROOT, CATALOG, loadEntries, readJson, writeJson, fetchWithTimeout, isPublicHttpsUrl } from './lib.mjs';
 
 export const DETAILS_DIR = join(CATALOG, 'details');
 const MAX_AGE_DAYS = 7;
@@ -91,6 +91,65 @@ export function parseDataGvAt(body) {
   }).filter(Boolean);
 }
 
+const GEMEINDEN = readJson(join(ROOT, 'geo', 'gemeinden.json'), { gemeinden: {} }).gemeinden;
+const LAENDER = ['Burgenland', 'Kärnten', 'Niederösterreich', 'Oberösterreich', 'Salzburg', 'Steiermark', 'Tirol', 'Vorarlberg', 'Wien'];
+const BUND = /^(Bundes|BM[A-ZÖ]|BKA\b|BEV\b|Parlament|Statistik Austria|Umweltbundesamt|FMA\b|AMS\b|Rechnungshof|ASFINAG|ÖBB|RTR|AGES\b|AMA\b|GeoSphere|ZAMG|E-Control|Austro Control|Österreichische Nationalbibliothek|Volksanwaltschaft|Verfassungsgerichtshof|Verwaltungsgerichtshof)/;
+
+// data.gv.at lists the same publisher under several spellings, often with a postal address attached.
+// This reduces a raw name to one form and says on which level of government it sits and, for municipalities, where.
+export function normalizePublisher(raw) {
+  let name = clean(String(raw ?? '').split(',')[0], 120).replace(/\s*\(IFG\)\s*$/, '').trim();
+  const magistrat = /^Magistrat der (?:Landeshaupt)?[Ss]tadt (.+)$/.exec(name);
+  if (magistrat) name = `Stadt ${magistrat[1]}`;
+  if (!name) return null;
+  const land = /^Land (.+)$/.exec(name);
+  if (land && LAENDER.includes(land[1])) return { name, level: 'land', land: land[1] };
+  const local = /^(?:Stadtgemeinde|Marktgemeinde|Statutarstadt|Landeshauptstadt|Gemeinde|Stadt|Bezirkshauptmannschaft) (.+)$/.exec(name);
+  if (local) {
+    const place = local[1].trim();
+    const found = GEMEINDEN[place];
+    const title = name.startsWith('Bezirkshauptmannschaft') ? `BH ${place}` : place;
+    return found ? { name, level: 'gemeinde', place: title, land: found[0], lon: found[1], lat: found[2] } : { name, level: 'gemeinde', place: title };
+  }
+  if (BUND.test(name)) return { name, level: 'bund' };
+  return { name, level: 'weitere' };
+}
+
+export function mergePublishers(items) {
+  const merged = new Map();
+  for (const item of items ?? []) {
+    const p = normalizePublisher(item?.id ?? item?.title);
+    const count = Number(item?.count) || 0;
+    if (!p || !count) continue;
+    const known = merged.get(p.name);
+    if (known) known.count += count; else merged.set(p.name, { ...p, count });
+  }
+  return [...merged.values()].sort((a, b) => b.count - a.count || a.name.localeCompare(b.name, 'de'));
+}
+
+let publisherCache = null;
+async function loadPublishers(url) {
+  if (!publisherCache) {
+    const body = JSON.parse(await fetchText(url, 'application/json'));
+    const facet = (body?.result?.facets ?? []).find((f) => f.id === 'publisher');
+    publisherCache = mergePublishers(facet?.items);
+    if (!publisherCache.length) throw new Error('keine Herausgeber in der Antwort');
+  }
+  return publisherCache;
+}
+
+export function publisherResources(publishers, source) {
+  return publishers
+    .filter((p) => p.level === source.level && (!source.land || p.land === source.land))
+    .map((p) => resource('publisher', {
+      name: p.name,
+      title: p.place ?? p.name,
+      description: `${p.count} ${p.count === 1 ? 'Datensatz' : 'Datensätze'} auf data.gv.at`,
+      url: `https://www.data.gv.at/datasets?locale=de&query=${encodeURIComponent(p.place ?? p.name)}`,
+      count: p.count,
+    }));
+}
+
 async function fetchText(url, accept) {
   if (!isPublicHttpsUrl(url)) throw new Error('keine öffentliche https-Adresse');
   const res = await fetchWithTimeout(url, { redirect: 'follow', headers: { accept } }, 45000);
@@ -121,6 +180,7 @@ async function readSource(source) {
       }
       return out.slice(0, limit);
     }
+    case 'datagvat-publishers': return publisherResources(await loadPublishers(source.url), source).slice(0, limit);
     default: throw new Error(`unbekannte Art "${source.kind}"`);
   }
 }
@@ -133,7 +193,8 @@ if (import.meta.url === `file://${process.argv[1]}`) {
   for (const entry of entries) {
     const file = join(DETAILS_DIR, `${entry.id}.json`);
     const previous = readJson(file, null);
-    const sameSources = previous && JSON.stringify(previous.sources.map((s) => [s.kind, s.url])) === JSON.stringify(entry.describe.map((s) => [s.kind, s.url]));
+    const key = (list) => JSON.stringify(list.map((s) => [s.kind, s.url, s.level ?? '', s.land ?? '']));
+    const sameSources = previous && key(previous.sources) === key(entry.describe);
     if (!force && sameSources && now - Date.parse(previous.fetched) < MAX_AGE_DAYS * 86400000) continue;
 
     const sources = [];
@@ -150,9 +211,9 @@ if (import.meta.url === `file://${process.argv[1]}`) {
           resources.push(r);
           added++;
         }
-        sources.push({ kind: source.kind, url: source.url, ok: true, count: added });
+        sources.push({ kind: source.kind, url: source.url, ...(source.level ? { level: source.level } : {}), ...(source.land ? { land: source.land } : {}), ok: true, count: added });
       } catch (err) {
-        sources.push({ kind: source.kind, url: source.url, ok: false, error: clean(err.message, 120) });
+        sources.push({ kind: source.kind, url: source.url, ...(source.level ? { level: source.level } : {}), ...(source.land ? { land: source.land } : {}), ok: false, error: clean(err.message, 120) });
       }
     }
     // A source that fails keeps the last good list instead of wiping it.
@@ -163,6 +224,10 @@ if (import.meta.url === `file://${process.argv[1]}`) {
     writeJson(file, { fetched: new Date(now).toISOString(), sources, resources });
     refreshed++;
     console.log(`  ${entry.id}: ${resources.length} Einzelposten${sources.some((s) => !s.ok) ? ` (Fehler: ${sources.filter((s) => !s.ok).map((s) => `${s.kind} ${s.error}`).join('; ')})` : ''}`);
+  }
+  if (publisherCache) {
+    writeJson(join(CATALOG, 'publishers.json'), publisherCache);
+    console.log(`  ${publisherCache.length} Herausgeber von data.gv.at gespeichert.`);
   }
   console.log(`${refreshed} von ${entries.length} Beschreibungen aktualisiert.`);
 }

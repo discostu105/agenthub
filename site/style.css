@@ -90,6 +90,7 @@ h1 {
 .land.has { fill: var(--line); cursor: pointer; }
 .land.has:hover { fill: var(--muted); }
 .land.on, .land.on:hover { fill: var(--ink); }
+.pub { fill: var(--ink); opacity: 0.55; pointer-events: none; }
 .place { fill: var(--red); stroke: var(--sheet); stroke-width: 1.5; pointer-events: none; }
 .regions { display: flex; flex-wrap: wrap; gap: 0.5rem; align-content: center; }
 .credit { flex-basis: 100%; margin: 0.75rem 0 0; color: var(--muted); font-size: 0.8125rem; }
@@ -137,6 +138,9 @@ h1 {
 .bar i { display: block; height: 100%; background: var(--ink); }
 
 .empty { padding: 2rem 1.25rem; background: var(--sheet); }
+.levels { margin-top: 0.5rem; }
+.more { margin: 1rem 0 0; }
+.more .chip { padding: 0.6rem 1.1rem; font-weight: 600; }
 .hits { max-width: var(--measure); margin: 0.4rem 0 0; font-size: 0.9375rem; }
 
 .rcount { max-width: var(--measure); margin: 0 0 0.75rem; color: var(--muted); font-size: 0.9375rem; }

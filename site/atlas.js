@@ -13,7 +13,12 @@
   THEMES.forEach(function (t) { themeById[t.id] = t; });
 
   var BG = '#0b1020', INK = '#e9edf5', MUTED = '#8e99b0';
-  var COLW = 150, ROWH = 5, MAXROWS = 110, HEAD = 30, PAD = 8, GAP = 26, LANEGAP = 80, LANEHEAD = 46;
+  var BLOCKW = 210, ROWH = 5, CAP = 60, HEAD = 30, PAD = 8, GAP = 22, LANEGAP = 80, LANEHEAD = 46;
+  // Sources are grouped by who provides them; colour still says what they are about.
+  var LEVELS = [
+    { id: 'bund', label: 'Bund' }, { id: 'land', label: 'Länder' }, { id: 'gemeinde', label: 'Städte und Gemeinden' },
+    { id: 'forschung', label: 'Forschung' }, { id: 'unternehmen', label: 'Unternehmen' }, { id: 'community', label: 'Community' },
+  ];
   var SRCW = 3000, CHIPW = 240, CHIPH = 24;
   var TYPE = { api: 'API', 'data-service': 'Datendienst', project: 'Projekt', product: 'Produkt' };
 
@@ -27,7 +32,7 @@
 
   function build(entries, resources) {
     entries.forEach(function (e) {
-      var n = { id: e.id, name: e.name, type: e.type, theme: e.theme, summary: e.summary, provider: e.provider.name, score: e.score,
+      var n = { id: e.id, name: e.name, type: e.type, theme: e.theme, level: e.provider.level, shown: [], summary: e.summary, provider: e.provider.name, score: e.score,
         builds: e.builds_on || [], used: e.used_by || [], source: isSource(e), rows: [],
         text: (e.name + ' ' + e.summary + ' ' + e.tags.join(' ') + ' ' + e.provider.name).toLowerCase(), hit: false, rowHits: 0 };
       nodes.push(n);
@@ -37,50 +42,57 @@
       var n = byId[r[0]];
       if (!n) return;
       var label = r[3] || r[2];
-      n.rows.push({ node: n, label: label, text: (r[2] + ' ' + r[3]).toLowerCase(), x: 0, y: 0, w: 0, hit: false });
+      n.rows.push({ node: n, label: label, text: (r[2] + ' ' + r[3]).toLowerCase(), weight: r[4] || 0, x: 0, y: 0, w: 0, hit: false });
     });
     nodes.forEach(function (n) {
       n.builds.forEach(function (id) { if (byId[id]) links.push({ from: byId[id], to: n }); });
     });
   }
 
-  // Sources are grouped by theme into columns that wrap into rows; all projects stand in one strip on the right,
-  // so the links sweep across the picture from what exists to what was built with it.
+  // No block shows more than CAP lines, so one very active source cannot dwarf the rest; the header carries the full count.
+  // While searching, matching lines move to the front so that hits beyond the cap stay visible.
+  function placeRows(n) {
+    var rows = n.rows;
+    if (words.length) rows = rows.filter(function (r) { return r.hit; }).concat(rows.filter(function (r) { return !r.hit; }));
+    n.shown = rows.slice(0, CAP);
+    var max = n.shown.reduce(function (m, r) { return Math.max(m, r.weight); }, 0);
+    n.shown.forEach(function (row, i) {
+      row.x = n.x + PAD;
+      row.y = n.y + HEAD + i * ROWH;
+      row.w = max
+        ? 14 + (BLOCKW - PAD * 2 - 14) * Math.sqrt(row.weight / max)
+        : Math.min(BLOCKW - PAD * 2, 16 + row.label.length * 2.1);
+    });
+  }
+
   function layout() {
+    var themeOrder = {};
+    THEMES.forEach(function (t, i) { themeOrder[t.id] = i; });
     var groups = [];
-    THEMES.forEach(function (theme) {
-      var sources = nodes.filter(function (n) { return n.theme === theme.id && n.source; })
-        .sort(function (a, b) { return b.rows.length - a.rows.length || b.score - a.score; });
+    LEVELS.forEach(function (level) {
+      var sources = nodes.filter(function (n) { return n.level === level.id && n.source; })
+        .sort(function (a, b) { return themeOrder[a.theme] - themeOrder[b.theme] || b.rows.length - a.rows.length || b.score - a.score; });
       if (!sources.length) return;
-      sources.forEach(function (n) {
-        var count = n.rows.length;
-        n.w = Math.max(Math.max(1, Math.ceil(count / MAXROWS)) * COLW + PAD * 2, 200);
-        n.h = HEAD + (count ? Math.min(count, MAXROWS) * ROWH + PAD : 8);
-      });
-      var width = Math.max(426, Math.max.apply(null, sources.map(function (n) { return n.w; })));
+      var cols = Math.min(6, Math.max(2, Math.ceil(Math.sqrt(sources.length * 1.4))));
+      var width = cols * (BLOCKW + GAP) - GAP;
       var x = 0, y = LANEHEAD, shelfH = 0;
       sources.forEach(function (n) {
+        n.w = BLOCKW;
+        n.h = HEAD + (n.rows.length ? Math.min(n.rows.length, CAP) * ROWH + PAD : 8);
         if (x > 0 && x + n.w > width) { x = 0; y += shelfH + GAP; shelfH = 0; }
         n.gx = x; n.gy = y;
         x += n.w + GAP;
         shelfH = Math.max(shelfH, n.h);
       });
-      groups.push({ theme: theme, sources: sources, w: width, h: y + shelfH });
+      groups.push({ label: level.label, sources: sources, w: width, h: y + shelfH });
     });
 
     var x0 = 0, y0 = 0, rowH = 0, sourcesW = 0;
     groups.forEach(function (g) {
       if (x0 > 0 && x0 + g.w > SRCW) { x0 = 0; y0 += rowH + LANEGAP; rowH = 0; }
       g.x = x0; g.y = y0;
-      g.sources.forEach(function (n) {
-        n.x = g.x + n.gx; n.y = g.y + n.gy;
-        n.rows.forEach(function (row, i) {
-          row.x = n.x + PAD + Math.floor(i / MAXROWS) * COLW;
-          row.y = n.y + HEAD + (i % MAXROWS) * ROWH;
-          row.w = Math.min(COLW - 14, 16 + row.label.length * 2.1);
-        });
-      });
-      lanes.push({ theme: g.theme, x: g.x, y: g.y });
+      g.sources.forEach(function (n) { n.x = g.x + n.gx; n.y = g.y + n.gy; placeRows(n); });
+      lanes.push({ label: g.label, color: '#c9d1e2', x: g.x, y: g.y });
       x0 += g.w + LANEGAP;
       rowH = Math.max(rowH, g.h);
       sourcesW = Math.max(sourcesW, g.x + g.w);
@@ -95,7 +107,7 @@
       var projects = nodes.filter(function (n) { return n.theme === theme.id && !n.source; }).sort(function (a, b) { return b.score - a.score; });
       if (!projects.length) return;
       if (py > 0 && py + LANEHEAD + step * 3 > limit) { col++; py = 0; }
-      lanes.push({ theme: theme, x: px + col * colW, y: py, small: true });
+      lanes.push({ label: theme.label, color: theme.color, themeId: theme.id, x: px + col * colW, y: py, small: true });
       py += LANEHEAD;
       projects.forEach(function (n) {
         if (py + CHIPH > limit) { col++; py = 0; }
@@ -170,10 +182,10 @@
     lanes.forEach(function (lane) {
       var fontSize = lane.small ? 15 : Math.min(38, Math.max(20, 12 / k));
       if (lane.small && k * fontSize < 6.5) return;
-      ctx.globalAlpha = themeFilter && themeFilter !== lane.theme.id ? 0.25 : 1;
-      ctx.fillStyle = lane.theme.color;
+      ctx.globalAlpha = themeFilter && lane.themeId && themeFilter !== lane.themeId ? 0.25 : 1;
+      ctx.fillStyle = lane.color;
       ctx.font = '600 ' + fontSize + 'px Archivo, system-ui, sans-serif';
-      ctx.fillText(lane.theme.label, lane.x, lane.y + LANEHEAD / 2 - 4);
+      ctx.fillText(lane.label, lane.x, lane.y + LANEHEAD / 2 - 4);
     });
 
     ctx.lineCap = 'round';
@@ -225,11 +237,19 @@
       if (k * nameSize >= 5.5) {
         ctx.fillStyle = INK;
         ctx.font = '600 ' + nameSize + 'px Archivo, system-ui, sans-serif';
-        ctx.fillText(fitText(n.name, n.w - 20), n.x + 12, n.y + (n.source ? HEAD / 2 : n.h / 2) + 0.5);
+        var total = n.rows.length > n.shown.length && k * 11 >= 6.5 ? String(n.rows.length) : '';
+        ctx.fillText(fitText(n.name, n.w - 20 - (total ? 34 : 0)), n.x + 12, n.y + (n.source ? HEAD / 2 : n.h / 2) + 0.5);
+        if (total) {
+          ctx.fillStyle = MUTED;
+          ctx.font = '11px Archivo, system-ui, sans-serif';
+          ctx.textAlign = 'right';
+          ctx.fillText(total, n.x + n.w - 8, n.y + HEAD / 2 + 0.5);
+          ctx.textAlign = 'left';
+        }
       }
 
-      for (var i = 0; i < n.rows.length; i++) {
-        var row = n.rows[i];
+      for (var i = 0; i < n.shown.length; i++) {
+        var row = n.shown[i];
         if (row.y > bottomEdge || row.y + ROWH < top) continue;
         var dim = words.length && !row.hit;
         var bright = (words.length && row.hit) || selectedRow === row;
@@ -237,7 +257,7 @@
         ctx.fillStyle = bright ? '#ffffff' : color;
         if (showRowText) {
           ctx.font = (bright ? '600 ' : '') + '3.9px Archivo, system-ui, sans-serif';
-          ctx.fillText(fitText(row.label, COLW - 12), row.x, row.y + ROWH / 2);
+          ctx.fillText(fitText(row.label + (row.weight ? '  ' + row.weight : ''), BLOCKW - PAD * 2), row.x, row.y + ROWH / 2);
         } else {
           ctx.fillRect(row.x, row.y + 1, row.w, ROWH - 2.2);
         }
@@ -254,9 +274,9 @@
       var n = nodes[i];
       if (p.x < n.x || p.x > n.x + n.w || p.y < n.y || p.y > n.y + n.h) continue;
       if (view.k * ROWH >= 8 && p.y > n.y + HEAD) {
-        for (var j = 0; j < n.rows.length; j++) {
-          var r = n.rows[j];
-          if (p.x >= r.x && p.x <= r.x + COLW - 8 && p.y >= r.y && p.y <= r.y + ROWH) return { node: n, row: r };
+        for (var j = 0; j < n.shown.length; j++) {
+          var r = n.shown[j];
+          if (p.y >= r.y && p.y <= r.y + ROWH) return { node: n, row: r };
         }
       }
       return { node: n, row: null };
@@ -287,10 +307,10 @@
     panel.appendChild(close);
     panel.appendChild(el('p', themeById[n.theme].label + ', ' + TYPE[n.type] + ', ' + n.provider, 'ameta'));
     panel.appendChild(el('h2', n.name));
-    if (selectedRow) panel.appendChild(el('p', selectedRow.label, 'arow'));
+    if (selectedRow) panel.appendChild(el('p', selectedRow.label + (selectedRow.weight ? ', ' + selectedRow.weight + ' Datensätze' : ''), 'arow'));
     panel.appendChild(el('p', n.summary));
     var facts = [];
-    if (n.rows.length) facts.push(n.rows.length + ' Inhalte' + (words.length ? ', davon ' + n.rowHits + ' Treffer' : ''));
+    if (n.rows.length) facts.push(n.rows.length + ' Inhalte' + (n.rows.length > CAP ? ', im Bild die ersten ' + CAP : '') + (words.length ? ', davon ' + n.rowHits + ' Treffer' : ''));
     if (n.builds.length) facts.push('Baut auf: ' + names(n.builds));
     if (n.used.length) facts.push('Wird genutzt von ' + n.used.length + (n.used.length === 1 ? ' Eintrag: ' : ' Einträgen: ') + names(n.used));
     facts.forEach(function (f) { panel.appendChild(el('p', f, 'afact')); });
@@ -318,6 +338,7 @@
       });
       rowTotal += n.rowHits;
       if (n.hit || n.rowHits) entryTotal++;
+      if (n.source && n.rows.length) placeRows(n);
     });
     status.textContent = words.length
       ? (entryTotal ? rowTotal + ' Inhalte in ' + entryTotal + (entryTotal === 1 ? ' Eintrag' : ' Einträgen') + ' leuchten auf' : 'Nichts gefunden. Die Suche prüft Namen, Beschreibungen und alle Inhalte.')

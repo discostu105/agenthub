@@ -1,0 +1,23 @@
+id: land-burgenland-open-data
+name: Open Data Burgenland
+type: data-service
+summary: Offene Datensätze des Landes Burgenland, veröffentlicht über data.gv.at.
+provider:
+  name: Land Burgenland
+  level: land
+commercial: false
+urls:
+  home: https://www.data.gv.at/datasets?locale=de&query=Land%20Burgenland
+access:
+  auth: none
+  license: CC BY 4.0
+region: Burgenland
+tags:
+  - open-data
+  - land
+builds_on:
+  - data-gv-at
+provenance:
+  source: seed
+  generated: llm
+  added: 2026-12-21

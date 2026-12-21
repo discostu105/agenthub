@@ -1,0 +1,26 @@
+id: bundesstellen-open-data
+name: Bundesstellen auf data.gv.at
+type: data-service
+summary: Ministerien, Ämter und Einrichtungen des Bundes, die offene Daten auf data.gv.at veröffentlichen, mit der Zahl ihrer Datensätze. Ein Überblick, welche Bundesstelle was beiträgt.
+provider:
+  name: Bundesstellen auf data.gv.at
+  level: bund
+commercial: false
+urls:
+  home: https://www.data.gv.at/datasets?locale=de
+access:
+  auth: none
+region: AT
+tags:
+  - open-data
+  - verwaltung
+builds_on:
+  - data-gv-at
+describe:
+  - kind: datagvat-publishers
+    url: https://www.data.gv.at/api/hub/search/search?filter=dataset
+    level: bund
+provenance:
+  source: seed
+  generated: llm
+  added: 2026-12-21

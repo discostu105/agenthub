@@ -197,7 +197,8 @@
               "wfs",
               "wms",
               "wmts",
-              "datagvat"
+              "datagvat",
+              "datagvat-publishers"
             ]
           },
           "url": {
@@ -207,6 +208,18 @@
             "type": "integer",
             "minimum": 1,
             "maximum": 3000
+          },
+          "level": {
+            "enum": [
+              "bund",
+              "land",
+              "gemeinde",
+              "weitere"
+            ]
+          },
+          "land": {
+            "type": "string",
+            "maxLength": 40
           }
         }
       }

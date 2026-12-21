@@ -1,0 +1,27 @@
+id: gemeinden-vorarlberg
+name: Gemeinden in Vorarlberg
+type: data-service
+summary: Alle Städte, Gemeinden und Bezirkshauptmannschaften in Vorarlberg, die offene Daten auf data.gv.at veröffentlichen, mit der Zahl ihrer Datensätze. Zeigt, welche Gemeinden besonders aktiv sind.
+provider:
+  name: Gemeinden in Vorarlberg
+  level: gemeinde
+commercial: false
+urls:
+  home: https://www.data.gv.at/datasets?locale=de
+access:
+  auth: none
+region: Vorarlberg
+tags:
+  - open-data
+  - gemeinden
+builds_on:
+  - data-gv-at
+describe:
+  - kind: datagvat-publishers
+    url: https://www.data.gv.at/api/hub/search/search?filter=dataset
+    level: gemeinde
+    land: Vorarlberg
+provenance:
+  source: seed
+  generated: llm
+  added: 2026-12-21

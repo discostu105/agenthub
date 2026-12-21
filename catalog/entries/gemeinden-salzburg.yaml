@@ -1,0 +1,27 @@
+id: gemeinden-salzburg
+name: Gemeinden in Salzburg
+type: data-service
+summary: Alle Städte, Gemeinden und Bezirkshauptmannschaften in Salzburg, die offene Daten auf data.gv.at veröffentlichen, mit der Zahl ihrer Datensätze. Zeigt, welche Gemeinden besonders aktiv sind.
+provider:
+  name: Gemeinden in Salzburg
+  level: gemeinde
+commercial: false
+urls:
+  home: https://www.data.gv.at/datasets?locale=de
+access:
+  auth: none
+region: Salzburg
+tags:
+  - open-data
+  - gemeinden
+builds_on:
+  - data-gv-at
+describe:
+  - kind: datagvat-publishers
+    url: https://www.data.gv.at/api/hub/search/search?filter=dataset
+    level: gemeinde
+    land: Salzburg
+provenance:
+  source: seed
+  generated: llm
+  added: 2026-12-21

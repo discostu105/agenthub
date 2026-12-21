@@ -7,7 +7,7 @@ import { extractUrl } from '../scripts/submit.mjs';
 import { assemble, score, themeOf, locate } from '../scripts/build.mjs';
 import worker, { handleRpc, search, searchResources } from '../mcp/worker.mjs';
 import { toEntry } from '../scripts/import-apps.mjs';
-import { parseOpenApi, parseWfs, parseWms, parseWmts, parseDataGvAt, clean } from '../scripts/describe.mjs';
+import { parseOpenApi, parseWfs, parseWms, parseWmts, parseDataGvAt, clean, normalizePublisher, mergePublishers, publisherResources } from '../scripts/describe.mjs';
 
 const entries = loadEntries().map((l) => l.entry);
 
@@ -205,4 +205,24 @@ test('import: a registered application becomes an entry, with its sources linked
   const onGithub = toEntry({ ...app, endpoint_url: ['https://github.com/jemand/projekt/'] }, taken).entry;
   assert.equal(onGithub.urls.repo, 'https://github.com/jemand/projekt');
   assert.equal(onGithub.provider.name, 'auf data.gv.at gemeldet');
+});
+
+test('publishers: spellings are merged and placed on a level of government', () => {
+  assert.deepEqual(normalizePublisher('Land Steiermark, Hofgasse 15, 8011 Graz'), { name: 'Land Steiermark', level: 'land', land: 'Steiermark' });
+  assert.equal(normalizePublisher('Land Vorarlberg (IFG), ').name, 'Land Vorarlberg');
+  assert.equal(normalizePublisher('Magistrat der Landeshauptstadt Linz, Hauptstraße 1-5, 4041 Linz').name, 'Stadt Linz');
+  const galli = normalizePublisher('Stadtgemeinde Gallneukirchen');
+  assert.equal(galli.level, 'gemeinde');
+  assert.equal(galli.land, 'Oberösterreich');
+  assert.equal(galli.place, 'Gallneukirchen');
+  assert.equal(normalizePublisher('Bundesministerium für Finanzen').level, 'bund');
+  assert.equal(normalizePublisher('Nationalparks Austria').level, 'weitere');
+  assert.equal(normalizePublisher('Gemeinde Nirgendwo im Nichts').land, undefined);
+  assert.equal(normalizePublisher(''), null);
+
+  const merged = mergePublishers([{ id: 'Land Steiermark, Hofgasse 15, 8011 Graz', count: 491 }, { id: 'Land Steiermark', count: 204 }, { id: 'Gemeinde Engerwitzdorf', count: 562 }, { id: 'Stadtgemeinde Gallneukirchen', count: 66 }, { id: 'x', count: 0 }]);
+  assert.deepEqual(merged.map((p) => [p.name, p.count]), [['Land Steiermark', 695], ['Gemeinde Engerwitzdorf', 562], ['Stadtgemeinde Gallneukirchen', 66]]);
+  const rows = publisherResources(merged, { level: 'gemeinde', land: 'Oberösterreich' });
+  assert.deepEqual(rows.map((r) => [r.title, r.count]), [['Engerwitzdorf', 562], ['Gallneukirchen', 66]]);
+  assert.equal(rows[1].description, '66 Datensätze auf data.gv.at');
 });
