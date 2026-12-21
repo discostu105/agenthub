@@ -1,0 +1,178 @@
+{
+  "fetched": "2026-12-21T19:27:53.598Z",
+  "sources": [
+    {
+      "kind": "wfs",
+      "url": "https://service.salzburg.gv.at/arcgis/services/OGD/OGD_Verkehr_Land_Salzburg/MapServer/WFSServer?service=WFS&request=GetCapabilities",
+      "ok": true,
+      "count": 33
+    }
+  ],
+  "resources": [
+    {
+      "kind": "layer",
+      "name": "OGD_Verkehr_Land_Salzburg:Fahrgemeinschaftsparkplätze",
+      "title": "Fahrgemeinschaftsparkplätze"
+    },
+    {
+      "kind": "layer",
+      "name": "OGD_Verkehr_Land_Salzburg:Park_and_Ride",
+      "title": "Park and Ride"
+    },
+    {
+      "kind": "layer",
+      "name": "OGD_Verkehr_Land_Salzburg:Bahn_Haltestellen",
+      "title": "Bahn Haltestellen"
+    },
+    {
+      "kind": "layer",
+      "name": "OGD_Verkehr_Land_Salzburg:Bushaltestellen",
+      "title": "Bushaltestellen"
+    },
+    {
+      "kind": "layer",
+      "name": "OGD_Verkehr_Land_Salzburg:Luftfahrthinderrnisse_Punkte",
+      "title": "Luftfahrthinderrnisse Punkte"
+    },
+    {
+      "kind": "layer",
+      "name": "OGD_Verkehr_Land_Salzburg:KM_Tafeln_Autobahn",
+      "title": "KM Tafeln Autobahn"
+    },
+    {
+      "kind": "layer",
+      "name": "OGD_Verkehr_Land_Salzburg:KM_Tafeln_Landesstrassen",
+      "title": "KM Tafeln Landesstrassen"
+    },
+    {
+      "kind": "layer",
+      "name": "OGD_Verkehr_Land_Salzburg:Brücken",
+      "title": "Brücken"
+    },
+    {
+      "kind": "layer",
+      "name": "OGD_Verkehr_Land_Salzburg:Flugplätze",
+      "title": "Flugplätze"
+    },
+    {
+      "kind": "layer",
+      "name": "OGD_Verkehr_Land_Salzburg:Bahnkilometer_ÖBB",
+      "title": "Bahnkilometer ÖBB"
+    },
+    {
+      "kind": "layer",
+      "name": "OGD_Verkehr_Land_Salzburg:Bahnkilometer_Privatbahnen",
+      "title": "Bahnkilometer Privatbahnen"
+    },
+    {
+      "kind": "layer",
+      "name": "OGD_Verkehr_Land_Salzburg:Rad_POI",
+      "title": "Rad POI"
+    },
+    {
+      "kind": "layer",
+      "name": "OGD_Verkehr_Land_Salzburg:Dauerzählstellen_2017",
+      "title": "Dauerzählstellen 2017"
+    },
+    {
+      "kind": "layer",
+      "name": "OGD_Verkehr_Land_Salzburg:Einbahnen",
+      "title": "Einbahnen"
+    },
+    {
+      "kind": "layer",
+      "name": "OGD_Verkehr_Land_Salzburg:Tonnage",
+      "title": "Tonnage"
+    },
+    {
+      "kind": "layer",
+      "name": "OGD_Verkehr_Land_Salzburg:Tunnel",
+      "title": "Tunnel"
+    },
+    {
+      "kind": "layer",
+      "name": "OGD_Verkehr_Land_Salzburg:Privatbahnen",
+      "title": "Privatbahnen"
+    },
+    {
+      "kind": "layer",
+      "name": "OGD_Verkehr_Land_Salzburg:Anschlussbahnen",
+      "title": "Anschlussbahnen"
+    },
+    {
+      "kind": "layer",
+      "name": "OGD_Verkehr_Land_Salzburg:Gehwege",
+      "title": "Gehwege"
+    },
+    {
+      "kind": "layer",
+      "name": "OGD_Verkehr_Land_Salzburg:Fussgängerzone",
+      "title": "Fussgängerzone"
+    },
+    {
+      "kind": "layer",
+      "name": "OGD_Verkehr_Land_Salzburg:Passage",
+      "title": "Passage"
+    },
+    {
+      "kind": "layer",
+      "name": "OGD_Verkehr_Land_Salzburg:Bahnnetz_ÖBB",
+      "title": "Bahnnetz ÖBB"
+    },
+    {
+      "kind": "layer",
+      "name": "OGD_Verkehr_Land_Salzburg:Luftfahrthindernisse_Linien",
+      "title": "Luftfahrthindernisse Linien"
+    },
+    {
+      "kind": "layer",
+      "name": "OGD_Verkehr_Land_Salzburg:Radwegenetz_Zuständigkeit_Land_Salzburg_",
+      "title": "Radwegenetz Zuständigkeit Land Salzburg "
+    },
+    {
+      "kind": "layer",
+      "name": "OGD_Verkehr_Land_Salzburg:Radverkehrsanlage",
+      "title": "Radverkehrsanlage"
+    },
+    {
+      "kind": "layer",
+      "name": "OGD_Verkehr_Land_Salzburg:sonstige_Strassen_und_Wege",
+      "title": "sonstige Strassen und Wege"
+    },
+    {
+      "kind": "layer",
+      "name": "OGD_Verkehr_Land_Salzburg:Autobahn",
+      "title": "Autobahn"
+    },
+    {
+      "kind": "layer",
+      "name": "OGD_Verkehr_Land_Salzburg:Landesstrassen_B_und_L",
+      "title": "Landesstrassen B und L"
+    },
+    {
+      "kind": "layer",
+      "name": "OGD_Verkehr_Land_Salzburg:Eisenbahnkreuzungen",
+      "title": "Eisenbahnkreuzungen"
+    },
+    {
+      "kind": "layer",
+      "name": "OGD_Verkehr_Land_Salzburg:Flugplätze_Sicherheitszonen",
+      "title": "Flugplätze Sicherheitszonen"
+    },
+    {
+      "kind": "layer",
+      "name": "OGD_Verkehr_Land_Salzburg:Forststraßen",
+      "title": "Forststraßen"
+    },
+    {
+      "kind": "layer",
+      "name": "OGD_Verkehr_Land_Salzburg:Ländliche_Wege",
+      "title": "Ländliche Wege"
+    },
+    {
+      "kind": "layer",
+      "name": "OGD_Verkehr_Land_Salzburg:Unfallhäufungsstelle_auf_Basis_UPS_2022-2024",
+      "title": "Unfallhäufungsstelle auf Basis UPS 2022-2024"
+    }
+  ]
+}

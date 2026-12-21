@@ -15,7 +15,7 @@ access:
 region: Wien
 tags:
   - mobilität
-  - bildung
+  - freizeit
   - umwelt
   - datenaufbereitungstools
   - web-app
@@ -23,6 +23,7 @@ tags:
 builds_on:
   - wien-ogd
   - geosphere-data-hub
+since: 2019
 provenance:
   source: datagvat
   generated: human

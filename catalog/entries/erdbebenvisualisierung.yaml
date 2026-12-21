@@ -17,6 +17,8 @@ tags:
   - visualisierung
 builds_on:
   - geosphere-data-hub
+  - geosphere-erdbebendienst
+since: 2021
 provenance:
   source: datagvat
   generated: human

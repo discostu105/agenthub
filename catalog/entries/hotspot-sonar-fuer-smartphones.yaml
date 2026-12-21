@@ -13,10 +13,11 @@ access:
   auth: unknown
 region: Linz
 tags:
-  - bildung
+  - freizeit
   - web-app
 builds_on:
   - linz-open-data
+since: 2012
 provenance:
   source: datagvat
   generated: human

@@ -13,12 +13,14 @@ access:
   auth: unknown
 region: AT
 tags:
+  - bildung
   - stadt
   - mobile-app
   - tutorial
   - web-app
 builds_on:
   - basemap-at
+since: 2015
 provenance:
   source: datagvat
   generated: human

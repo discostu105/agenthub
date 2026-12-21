@@ -1,0 +1,683 @@
+{
+  "fetched": "2026-12-21T19:27:53.598Z",
+  "sources": [
+    {
+      "kind": "wfs",
+      "url": "https://sdi.noe.gv.at/at.gv.noe.geoserver/OGD/wfs?service=WFS&request=GetCapabilities",
+      "ok": true,
+      "count": 112
+    }
+  ],
+  "resources": [
+    {
+      "kind": "layer",
+      "name": "OGD:HYD_WATERSHED_100K",
+      "title": "Aggregierte Gewässereinzugsgebiete",
+      "description": "Aggregierte Oberflächengewässer-Einzugsgebiete mit einer Fläche größer als 100 km2"
+    },
+    {
+      "kind": "layer",
+      "name": "OGD:BIO_ASAS_STRECKEN",
+      "title": "Amphibienwanderstrecken an NÖ Straßen",
+      "description": "Digitale Verortung aller derzeit bekannten Amphibienwanderstrecken, die nicht auf Privatstraßen liegen und an welchen mindestens 40 Amphibien (lebend oder überfahren) nachgewiesen wurden."
+    },
+    {
+      "kind": "layer",
+      "name": "OGD:RRU_BPWW_KERNZONEN",
+      "title": "Biosphärenpark Wienerwald (BPWW) Kernzonen",
+      "description": "Dieser Datenlayer basiert auf der&#13; &#13; * Verordnung über die Kern- und Pflegezonen des Biosphärenpark Wienerwald, NÖ LGBl. Nr. 53/2019 - Ausgegeben am 2. Juli 2019&#13; &#13; Der Biosphärenpark Wienerwald (BPWW) besteht aus einem Wiener und NÖ Teil, wobei der NÖ Anteil dem Landschaftsschutzge…"
+    },
+    {
+      "kind": "layer",
+      "name": "OGD:RRU_BPWW_PFLEGEZONEN",
+      "title": "Biosphärenpark Wienerwald (BPWW) Pflegezonen",
+      "description": "Dieser Datenlayer basiert auf der&#13; &#13; * Verordnung über die Kern- und Pflegezonen des Biosphärenpark Wienerwald, NÖ LGBl. Nr. 53/2019 - Ausgegeben am 2. Juli 2019&#13; &#13; Der Biosphärenpark Wienerwald (BPWW) besteht aus einem Wiener und NÖ Teil, wobei der NÖ Anteil dem Landschaftsschutzge…"
+    },
+    {
+      "kind": "layer",
+      "name": "OGD:RRU_WI_GEB",
+      "title": "Erhaltenswerte Gebäude im Grünland",
+      "description": "Erfassung des Schwerpunktes der flächenhaften Widmung Geb - Erhaltenswerte Gebäude im Grünland gem. § 20 Abs. 2 Z 4 NÖ Raumordnungsgesetz (NÖ ROG) 2014, wobei der Punkt innhalb der Widmung festgelegt wird.&#13; 28.185 Geb-Widmungen waren mit 31.12.2019 rechtskräftig festgelegt."
+    },
+    {
+      "kind": "layer",
+      "name": "OGD:RNA_N2K_FFH",
+      "title": "Europaschutzgebiete (Natura 2000) FFH-Gebiete",
+      "description": "Außengrenzen der nach Fauna-Flora-Habitat-Richtlinie (FFH-Richtlinie; Richtlinie 92/43/EWG des Rates vom 21. Mai 1992 zur Erhaltung der natürlichen Lebensräume sowie der wildlebenden Tiere und Pflanzen) ausgewiesenen Europaschutzgebiete in Niederösterreich"
+    },
+    {
+      "kind": "layer",
+      "name": "OGD:RNA_N2K_VS",
+      "title": "Europaschutzgebiete (Natura 2000) Vogelschutzgebiete",
+      "description": "Außengrenzen der nach der Vogelschutzrichtlinie (Richtlinie 2009/147/EG des Europäischen Parlaments und des Rates vom 30. November 2009 über die Erhaltung der wildlebenden Vogelarten) ausgewiesenen Europaschutzgebiete in Niederösterreich"
+    },
+    {
+      "kind": "layer",
+      "name": "OGD:FEK_FAOF_META",
+      "title": "Flugdatum der Farborthofotos im Blattschnitt 1:2000",
+      "description": "Blattschnitt der Orthofotos im Maßstab 1:2000 der Katastralmappe. Pro Mappenblatt sind die Befliegungszeitpunkte angegeben."
+    },
+    {
+      "kind": "layer",
+      "name": "OGD:FEK_ALS_META",
+      "title": "Flugdatum des Airborne Laserscans im Blattschnitt 1:1000",
+      "description": "Jahresweise Darstellung des Flugdatums der Airborne Laserscan Befliegung (ALS) abgeleitet aus dem Flugdatum des Airborne Laserscans im Blattschnitt 1:1000."
+    },
+    {
+      "kind": "layer",
+      "name": "OGD:IST_RADWEGE_FOERDERUNG",
+      "title": "Förderung Radwege",
+      "description": "Im Zusammenhang mit der Weiterentwicklung des NÖ Radwegenetzes wurde in Niederösterreich eine Potentialanalyse für Alltagsradverkehr durchgeführt.&#13; Als Ergebnis der Analyse wurden Gemeinden zu mehreren Regionen geclustert, in denen in weiterer Folge Rad-Basisnetze entstehen sollen.&#13; Zusätzl…"
+    },
+    {
+      "kind": "layer",
+      "name": "OGD:RNA_BIBER_GELTUNGSBEREICH_VO",
+      "title": "Geltungsbereich NÖ Biber-Verordnung",
+      "description": "Der Datensatz umfasst den Geltungsbereich der NÖ Biber-Verordnung 2019 (LGBl. Nr. 97/2019). Die Verordnung gilt für die besonders geschützte Art Biber (Castor fiber) in den in Anlage 1 angeführten Gemeinden. Vom Geltungsbereich ausgenommen sind: Naturschutzgebiete, die Nationalparks Donau-Auen und …"
+    },
+    {
+      "kind": "layer",
+      "name": "OGD:RNA_FISCHOTTER_GELTUNGSBEREICH_VO",
+      "title": "Geltungsbereich NÖ Fischotter-Verordnung",
+      "description": "Der Datensatz umfasst den Geltungsbereich der NÖ Fischotter-Verordnung (LGBl. Nr. 98/2019). Die Verordnung gilt für die besonders geschützte Art Fischotter (Lutra lutra) in der kontinentalen biogeografischen Region. Diese wird durch die in Anlage 1 genannten Gemeinden begrenzt und in Anlage 2 darge…"
+    },
+    {
+      "kind": "layer",
+      "name": "OGD:GERICHTSBEZIRKE",
+      "title": "Gerichtsbezirke NÖ 1:1000",
+      "description": "Der Gerichtsbezirk beschreibt die örtliche Zuständigkeit der Bezirksgerichte."
+    },
+    {
+      "kind": "layer",
+      "name": "OGD:GERICHTSBEZIRKE_200",
+      "title": "Gerichtsbezirke NÖ 1:200000",
+      "description": "Der Gerichtsbezirk beschreibt die örtliche Zuständigkeit der Bezirksgerichte."
+    },
+    {
+      "kind": "layer",
+      "name": "OGD:GERICHTSBEZIRKE_050",
+      "title": "Gerichtsbezirke NÖ 1:50000",
+      "description": "Der Gerichtsbezirk beschreibt die örtliche Zuständigkeit der Bezirksgerichte."
+    },
+    {
+      "kind": "layer",
+      "name": "OGD:HAUPTREGIONEN",
+      "title": "Hauptregionen NÖ 1:1000",
+      "description": "Die niederösterreichische Raumplanung hat aus operativen Gründen das Landesgebiet in fünf Aktionsräume, fünf \"Hauptregionen\", gegliedert. Diese fassen Gebiete zusammen, die gemeinsame Merkmale (geografische Lagebeziehungen, ähnliche Wirtschaftsstruktur, Ressourcenausstattung) oder ähnliche Probleme…"
+    },
+    {
+      "kind": "layer",
+      "name": "OGD:HAUPTREGIONEN_200",
+      "title": "Hauptregionen NÖ 1:200000",
+      "description": "Die niederösterreichische Raumplanung hat aus operativen Gründen das Landesgebiet in fünf Aktionsräume, fünf \"Hauptregionen\", gegliedert. Diese fassen Gebiete zusammen, die gemeinsame Merkmale (geografische Lagebeziehungen, ähnliche Wirtschaftsstruktur, Ressourcenausstattung) oder ähnliche Probleme…"
+    },
+    {
+      "kind": "layer",
+      "name": "OGD:HAUPTREGIONEN_050",
+      "title": "Hauptregionen NÖ 1:50000",
+      "description": "Die niederösterreichische Raumplanung hat aus operativen Gründen das Landesgebiet in fünf Aktionsräume, fünf \"Hauptregionen\", gegliedert. Diese fassen Gebiete zusammen, die gemeinsame Merkmale (geografische Lagebeziehungen, ähnliche Wirtschaftsstruktur, Ressourcenausstattung) oder ähnliche Probleme…"
+    },
+    {
+      "kind": "layer",
+      "name": "OGD:HYD_HW100",
+      "title": "Hochwasserabflussbereiche (HW100) Niederösterreich",
+      "description": "Hochwasserabflussbereiche sind jene Flächen, die bei verschieden großen Hochwässern überflutet werden. Im Wasserdatenverbund NÖ sind die Abflussbereiche eines 30-, 100- und 300-jährlichen Hochwassers dargestellt. Dies bedeutet, dass der jeweilige Hochwasserabfluss im langjährigen Durchschnitt alle …"
+    },
+    {
+      "kind": "layer",
+      "name": "OGD:HYD_HW30",
+      "title": "Hochwasserabflussbereiche (HW30) Niederösterreich",
+      "description": "Hochwasserabflussbereiche sind jene Flächen, die bei verschieden großen Hochwässern überflutet werden. Im Wasserdatenverbund NÖ sind die Abflussbereiche eines 30-, 100- und 300-jährlichen Hochwassers dargestellt. Dies bedeutet, dass der jeweilige Hochwasserabfluss im langjährigen Durchschnitt alle …"
+    },
+    {
+      "kind": "layer",
+      "name": "OGD:HYD_HW300ETC",
+      "title": "Hochwasserabflussbereiche (HW300ETC) Niederösterreich",
+      "description": "Hochwasserabflussbereiche sind jene Flächen, die bei verschieden großen Hochwässern überflutet werden. Im Wasserdatenverbund NÖ sind die Abflussbereiche eines 30-, 100- und 300-jährlichen Hochwassers dargestellt. Dies bedeutet, dass der jeweilige Hochwasserabfluss im langjährigen Durchschnitt alle …"
+    },
+    {
+      "kind": "layer",
+      "name": "OGD:IST_GIP_HAUPTRADROUTEN",
+      "title": "Intermodales Verkehrsreferenzsystem (GIP.at) Hauptradrouten NÖ",
+      "description": "Hauptradrouten aus der Graphenintegrationsplattform (GIP)."
+    },
+    {
+      "kind": "layer",
+      "name": "OGD:IST_GIP_ORTSGEBIETE_20190531",
+      "title": "Intermodales Verkehrsreferenzsystem (GIP.at) Ortsgebiete laut StVO (GIP.nö - Maßnahmenassistent) Datenstand 31.05.2019 Niederösterreich",
+      "description": "Achtung: Datenstand 31.05.2019 - Der wöchentlich aktualisierte Datensatz ist unter http://noe.gv.at/noe/OGD_Detailseite.html?id=b88739b9-8403-4022-a24c-af2206e12e96 zu finden.&#13; &#13; Polygongeometrien der in der GIP.nö vorhandenen Ortsgebiete-Maßnahmen. Erfassung erfolgte (auf Basis der an Land…"
+    },
+    {
+      "kind": "layer",
+      "name": "OGD:IST_GIP_ORTSGEBIETE",
+      "title": "Intermodales Verkehrsreferenzsystem (GIP.at) Ortsgebiete laut StVO (GIP.nö - Maßnahmenassistent) Niederösterreich",
+      "description": "Polygongeometrien der in der GIP.nö vorhandenen Ortsgebiete-Maßnahmen. Erfassung erfolgte (auf Basis der an Landesstraßen digital erfassten Verkehrszeichen durch die NÖ Straßenbauabteilungen) durch die Abteilung Gesamtverkehrsangelegenheiten (bzw. deren Werkvertragnehmer und Ferialpraktikanten) in …"
+    },
+    {
+      "kind": "layer",
+      "name": "OGD:FEK_FAOF_FLUGJAHR",
+      "title": "Jahresweise Darstellung Farborthofoto Befliegung",
+      "description": "Jahresweise Darstellung Farborthofoto Befliegung abgeleitet aus dem Flugdatum der Farborthofotos im Blattschnitt 1:2000."
+    },
+    {
+      "kind": "layer",
+      "name": "OGD:FEK_ALS_META_FLUGBLOCK",
+      "title": "Jahresweise Darstellung des Flugdatums des Airborne Laserscans (ALS)",
+      "description": "Jahresweise Darstellung des Flugdatums der Airborne Laserscan Befliegung (ALS) abgeleitet aus dem Flugdatum des Airborne Laserscans im Blattschnitt 1:1000."
+    },
+    {
+      "kind": "layer",
+      "name": "OGD:KAT_GEM",
+      "title": "Katastralgemeindegrenzen NÖ 1:1000",
+      "description": "Katastralgemeindegrenzen Niederösterreich"
+    },
+    {
+      "kind": "layer",
+      "name": "OGD:KAT_GEM_200",
+      "title": "Katastralgemeindegrenzen NÖ 1:200000",
+      "description": "Katastralgemeindegrenzen Niederösterreich generalisiert für den Maßstab 1:200000"
+    },
+    {
+      "kind": "layer",
+      "name": "OGD:KAT_GEM_050",
+      "title": "Katastralgemeindegrenzen NÖ 1:50000",
+      "description": "Katastralgemeindegrenzen Niederösterreich generalisiert für den Maßstab 1:50000"
+    },
+    {
+      "kind": "layer",
+      "name": "OGD:KLEINREGIONEN",
+      "title": "Kleinregionen 1:1000",
+      "description": "Die gemeindeübergreifende Zusammenarbeit in Form von Kleinregionen basiert in Niederösterreich auf dem Prinzip der Freiwilligkeit. Sie dient der Abstimmung, Definition und Umsetzung regional bedeutsamer Ziele, Strategien und Maßnahmen. Die Vorteile der Kooperation sind vielfältig und reichen von Ko…"
+    },
+    {
+      "kind": "layer",
+      "name": "OGD:KLEINREGIONEN_1MIO",
+      "title": "Kleinregionen 1:1MIO",
+      "description": "Die gemeindeübergreifende Zusammenarbeit in Form von Kleinregionen basiert in Niederösterreich auf dem Prinzip der Freiwilligkeit. Sie dient der Abstimmung, Definition und Umsetzung regional bedeutsamer Ziele, Strategien und Maßnahmen. Die Vorteile der Kooperation sind vielfältig und reichen von Ko…"
+    },
+    {
+      "kind": "layer",
+      "name": "OGD:KLEINREGIONEN_200",
+      "title": "Kleinregionen 1:200000",
+      "description": "Die gemeindeübergreifende Zusammenarbeit in Form von Kleinregionen basiert in Niederösterreich auf dem Prinzip der Freiwilligkeit. Sie dient der Abstimmung, Definition und Umsetzung regional bedeutsamer Ziele, Strategien und Maßnahmen. Die Vorteile der Kooperation sind vielfältig und reichen von Ko…"
+    },
+    {
+      "kind": "layer",
+      "name": "OGD:KLEINREGIONEN_050",
+      "title": "Kleinregionen 1:50000",
+      "description": "Die gemeindeübergreifende Zusammenarbeit in Form von Kleinregionen basiert in Niederösterreich auf dem Prinzip der Freiwilligkeit. Sie dient der Abstimmung, Definition und Umsetzung regional bedeutsamer Ziele, Strategien und Maßnahmen. Die Vorteile der Kooperation sind vielfältig und reichen von Ko…"
+    },
+    {
+      "kind": "layer",
+      "name": "OGD:KLEINREGIONEN_500",
+      "title": "Kleinregionen 1:500000",
+      "description": "Die gemeindeübergreifende Zusammenarbeit in Form von Kleinregionen basiert in Niederösterreich auf dem Prinzip der Freiwilligkeit. Sie dient der Abstimmung, Definition und Umsetzung regional bedeutsamer Ziele, Strategien und Maßnahmen. Die Vorteile der Kooperation sind vielfältig und reichen von Ko…"
+    },
+    {
+      "kind": "layer",
+      "name": "OGD:LINIEN_3857",
+      "title": "LINIEN 3857"
+    },
+    {
+      "kind": "layer",
+      "name": "OGD:LAND",
+      "title": "Landesgrenze NÖ 1:1000",
+      "description": "Landesgrenze des Bundeslandes NÖ"
+    },
+    {
+      "kind": "layer",
+      "name": "OGD:LAND_200",
+      "title": "Landesgrenze NÖ 1:200000",
+      "description": "Landesgrenze des Bundeslandes NÖ"
+    },
+    {
+      "kind": "layer",
+      "name": "OGD:LAND_050",
+      "title": "Landesgrenze NÖ 1:50000",
+      "description": "Landesgrenze des Bundeslandes NÖ"
+    },
+    {
+      "kind": "layer",
+      "name": "OGD:RNA_LSGEB",
+      "title": "Landschaftsschutzgebiete",
+      "description": "Außengrenzen der Landschaftsschutzgebiete in Niederösterreich"
+    },
+    {
+      "kind": "layer",
+      "name": "OGD:BS_M31_1K",
+      "title": "Mappenblattschnitt 1:1000 (M31)",
+      "description": "Blattschnitt der Kataster-Mappenblätter 1:1 000 (625m x 500m) im Meridianstreifen M31&#13; &#13; Der Blattschnitt der Mappenblätter 1:1000 wird aus den Triangulierungsblättern abgeleitet, die einen Meridianstreifen in Längs - und Querstreifen unterteilen.&#13; Die Triangulierungsblätter sind Quadra…"
+    },
+    {
+      "kind": "layer",
+      "name": "OGD:BS_M34_1K",
+      "title": "Mappenblattschnitt 1:1000 (M34)",
+      "description": "Blattschnitt der Kataster-Mappenblätter 1:1 000 (625m x 500m) im Meridianstreifen M34&#13; &#13; Der Blattschnitt der Mappenblätter 1:1000 wird aus den Triangulierungsblättern abgeleitet, die einen Meridianstreifen in Längs - und Querstreifen unterteilen.&#13; Die Triangulierungsblätter sind Quadra…"
+    },
+    {
+      "kind": "layer",
+      "name": "OGD:BS_M31_2K",
+      "title": "Mappenblattschnitt 1:2000 (M31)",
+      "description": "Blattschnitt der Kataster-Mappenblätter 1:2 000 (1250m x 1000m) im Meridianstreifen M34&#13; &#13; Der Blattschnitt der Mappenblätter 1:2000 wird aus den Triangulierungsblättern abgeleitet, die einen Meridianstreifen in Längs - und Querstreifen unterteilen.&#13; Die Triangulierungsblätter sind Quad…"
+    },
+    {
+      "kind": "layer",
+      "name": "OGD:BS_M34_2K",
+      "title": "Mappenblattschnitt 1:2000 (M34)",
+      "description": "Blattschnitt der Kataster-Mappenblätter 1:2 000 (1250m x 1000m) im Meridianstreifen M34&#13; &#13; Der Blattschnitt der Mappenblätter 1:2000 wird aus den Triangulierungsblättern abgeleitet, die einen Meridianstreifen in Längs - und Querstreifen unterteilen.&#13; Die Triangulierungsblätter sind Quad…"
+    },
+    {
+      "kind": "layer",
+      "name": "OGD:MERIDIAN",
+      "title": "Meridiangrenzen NÖ 1:1000",
+      "description": "Abgrenzung der Meridianstreifen M31 und M34 auf Basis der Katastralgemeindegrenzen."
+    },
+    {
+      "kind": "layer",
+      "name": "OGD:MERIDIAN_200",
+      "title": "Meridiangrenzen NÖ 1:200000",
+      "description": "Abgrenzung der Meridianstreifen M31 und M34 auf Basis der Katastralgemeindegrenzen."
+    },
+    {
+      "kind": "layer",
+      "name": "OGD:MERIDIAN_050",
+      "title": "Meridiangrenzen NÖ 1:50000",
+      "description": "Abgrenzung der Meridianstreifen M31 und M34 auf Basis der Katastralgemeindegrenzen."
+    },
+    {
+      "kind": "layer",
+      "name": "OGD:NUTS3",
+      "title": "NUTS3 Einheiten NÖ 1:1000",
+      "description": "NUTS3 Einheiten NÖ 1:1000"
+    },
+    {
+      "kind": "layer",
+      "name": "OGD:NUTS3_200",
+      "title": "NUTS3 Einheiten NÖ 1:200000",
+      "description": "NUTS3 Einheiten NÖ 1:200000"
+    },
+    {
+      "kind": "layer",
+      "name": "OGD:NUTS3_050",
+      "title": "NUTS3 Einheiten NÖ 1:50000",
+      "description": "NUTS3 Einheiten NÖ 1:50000"
+    },
+    {
+      "kind": "layer",
+      "name": "OGD:RNA_NPDONAU050_ZONEN",
+      "title": "Nationalpark Donauauen Zonen",
+      "description": "Zonierung des Nationalparks Donau-Auen"
+    },
+    {
+      "kind": "layer",
+      "name": "OGD:RNA_NPTHA001_ZONEN",
+      "title": "Nationalpark Thayatal Zonen",
+      "description": "Nationalparkt Thayatal Zonen, LGBl. Nr. 26/2017, Datum der Kundmachung: 21.03.2017"
+    },
+    {
+      "kind": "layer",
+      "name": "OGD:RNA_NATIONALPARK",
+      "title": "Nationalparke",
+      "description": "Außengrenzen der beiden Niederösterreichischen Nationalparke \"Donau-Auen\" und \"Thayatal\""
+    },
+    {
+      "kind": "layer",
+      "name": "OGD:RNA_NATURDENKMAL",
+      "title": "Naturdenkmäler",
+      "description": "Außengrenzen der Naturdenkmäler in Niederösterreich"
+    },
+    {
+      "kind": "layer",
+      "name": "OGD:RNA_NATURPARK",
+      "title": "Naturparke",
+      "description": "Außengrenzen der Naturparke in Niederösterreich"
+    },
+    {
+      "kind": "layer",
+      "name": "OGD:RNA_NSGEB",
+      "title": "Naturschutzgebiete",
+      "description": "Außengrenzen der Naturschutzgebiete in Niederösterreich"
+    },
+    {
+      "kind": "layer",
+      "name": "OGD:IST_GIP_HEKTOMETERPUNKTE",
+      "title": "NÖ Straßen (B und L) Hektometerpunkte",
+      "description": "Hektometerpunkte der Straßenabschnitte der Bundes- und Landesstraßen. &#13; Die Hektometrierung ist auf Basis der Geometrie und Fixpunkten gerechnet und entspricht nicht notwendigerweise der Beschilderung in der Natur!&#13; Die Überarbeitung erfolgt jeden Donnerstag und jeden Samstag in der Nacht."
+    },
+    {
+      "kind": "layer",
+      "name": "OGD:IST_GIP_STATROUTKM_L1",
+      "title": "NÖ Straßen (B und L) Straßengraph (Level 1)",
+      "description": "Der NÖ Strassengraph ist das höherrangige Straßennetz der Landesstraßen L und B in Niederösterreich als Stationierungsrouten mit Kilometrierung. Der Level 1 steht dabei für den höchsten Detaillierungsgrad, d.h. Straßen mit getrennten Richtungsfahrbahnen werden als 2 Linien und Kreisverkehre als sol…"
+    },
+    {
+      "kind": "layer",
+      "name": "OGD:RWA_REGPROG_GEW_STRECKEN_GESCHUETZT",
+      "title": "NÖ wasserwirtschaftliches Regionalprogramm 2016 zum Erhalt wertvoller Gewässerstrecken",
+      "description": "Auf Basis des österreichischen Gesamtgewässernetzes (GGN, Version 11) wird dargestellt:&#13; Ausweisung von kategorisierten Gewässerstrecken mit unterschiedlichem Schutz-Status gegen Verbauung und Wasserentnahme in drei Kategorien."
+    },
+    {
+      "kind": "layer",
+      "name": "OGD:RWA_REGPROG_GEW_STRECKEN_FISCHEREI_BED",
+      "title": "NÖ wasserwirtschaftliches Regionalprogramm 2016 zum Erhalt wertvoller Gewässerstrecken - Angelfischereilich bedeutende Gewässerstrecken",
+      "description": "Regionalprogramm 2016 zum Erhalt wertvoller Gewässerstrecken - Angelfischereilich bedeutende Gewässerstrecken auf Basis des österreichischen Gesamtgewässernetzes (GGN, Version 11)"
+    },
+    {
+      "kind": "layer",
+      "name": "OGD:RRU_PV_ZONEN_P20_ROG14",
+      "title": "Photovoltaik-Zonen im Grünland gem. §20 NÖ ROG 2014",
+      "description": "Zonen definiert im sektoralen Raumordnungsprogramm über Photovoltaikanlagen im Grünland in Niederösterreich (NÖ SekROP PV), NÖ LGBl Nr. 94/2022 - Ausgegeben am 22. Dezember 2022 gemäß § 20 Abs. 3c NÖ ROG 2014, in denen die Widmung \"Grünland-Photovoltaikanlagen\" auf einer Fläche von insgesamt mehr a…"
+    },
+    {
+      "kind": "layer",
+      "name": "OGD:POL_BEZ",
+      "title": "Politische Bezirksgrenzen NÖ 1:1000",
+      "description": "Politische Bezirksgrenzen von Niederösterreich"
+    },
+    {
+      "kind": "layer",
+      "name": "OGD:POL_BEZ_200",
+      "title": "Politische Bezirksgrenzen NÖ 1:200000",
+      "description": "Politische Bezirksgrenzen von Niederösterreich"
+    },
+    {
+      "kind": "layer",
+      "name": "OGD:POL_BEZ_050",
+      "title": "Politische Bezirksgrenzen NÖ 1:50000",
+      "description": "Politische Bezirksgrenzen von Niederösterreich"
+    },
+    {
+      "kind": "layer",
+      "name": "OGD:POL_GEM",
+      "title": "Politische Gemeindegrenzen NÖ 1:1000",
+      "description": "Politische Gemeindegrenzen von Niederösterreich"
+    },
+    {
+      "kind": "layer",
+      "name": "OGD:POL_GEM_200",
+      "title": "Politische Gemeindegrenzen NÖ 1:200000",
+      "description": "Politische Gemeindegrenzen von Niederösterreich"
+    },
+    {
+      "kind": "layer",
+      "name": "OGD:POL_GEM_050",
+      "title": "Politische Gemeindegrenzen NÖ 1:50000",
+      "description": "Politische Gemeindegrenzen von Niederösterreich"
+    },
+    {
+      "kind": "layer",
+      "name": "OGD:RRU_RBN",
+      "title": "Rad Basisnetz (RBN) Niederösterreich",
+      "description": "Um möglichst viele Menschen dazu zu bewegen, das Fahrrad zu nutzen, braucht es ein möglichst unterbrechungsfreies, durchgängiges Netz an Radverkehrsinfrastruktur. Um dieses Ziel zu erreichen, wurde eine Potentialanalyse hinsichtlich der benötigten Radverkehrsinfrastruktur für den Alltagsradverkehr …"
+    },
+    {
+      "kind": "layer",
+      "name": "OGD:RNA_RAMSAR",
+      "title": "Ramsargebiete",
+      "description": "Außengrenzen der Ramsargebiete in Niederösterreich"
+    },
+    {
+      "kind": "layer",
+      "name": "OGD:RRU_REGROP_REGION",
+      "title": "Regionale Raumordnungsprogramme - Abgrenzung der jeweiligen Bearbeitungsgebiete Niederösterreich",
+      "description": "Dargestellt werden die Regionszuschnitte der Regionalen Raumordnungsprogrammen in Niederösterreich, die im Zuge der Regionalen Leitplanungen bearbeitet wurden. In den Leitplanungen hat im Vorfeld der Verordnungswerdung ein kooperativer Planungsprozess von Land und Gemeinden stattgefunden."
+    },
+    {
+      "kind": "layer",
+      "name": "OGD:RRU_REGROP_ASR",
+      "title": "Regionale Raumordnungsprogramme - Agrarische Schwerpunkträume (ASR) in Niederösterreich",
+      "description": "Dargestellt werden Agrarische Schwerpunkträume (ASR), die gemäß den Regionalen Raumordnungsprogrammen § 2 Z 1 als Flächen von besonderer Bedeutung für die landwirtschaftliche Produktion festgelegt werden. Ziel ist die Sicherstellung der räumlichen Voraussetzung für eine nachhaltige land- und forstw…"
+    },
+    {
+      "kind": "layer",
+      "name": "OGD:RRU_REGROP_EZ",
+      "title": "Regionale Raumordnungsprogramme - Eignungszonen für die Gewinnung mineralischer Rohstoffe (alle Arten - EZ) in Niederösterreich",
+      "description": "Dargestellt werden Eignungszonen für die Gewinnung von Sand und Kies bzw. Eignungszonen für die Gewinnung mineralischer Rohstoffe (mit Ausnahme von Sand und Kies), die gemäß den Regionalen Raumordnungsprogrammen § 2 Z 2 als Flächen definiert sind, die sich aufgrund der geologischen Voraussetzungen …"
+    },
+    {
+      "kind": "layer",
+      "name": "OGD:RRU_REGROP_EZ_WUNO",
+      "title": "Regionale Raumordnungsprogramme - Eignungszonen für die Gewinnung mineralischer Rohstoffe (alle Arten) Niederösterreich (Wien Umland Nordost)",
+      "description": "Dieser Datensatz ist Teil der verordneten Inhalte des Regionalen Raumordnungsprogramms Wien Umland Nordost. &#13; &#13; Eignungszonen für die Gewinnung von Sand und Kies bzw. Eignungszonen für die Gewinnung mineralischer Rohstoffe (mit Ausnahme von Sand und Kies) sind Flächen, die sich aufgrund der…"
+    },
+    {
+      "kind": "layer",
+      "name": "OGD:RRU_REGROP_EZ_NR",
+      "title": "Regionale Raumordnungsprogramme - Eignungszonen für die Gewinnung mineralischer Rohstoffe (alle Arten, Nummern - EZ NR) in Niederösterreich",
+      "description": "Dargestellt werden die Nummern zu den Eignungszonen für die Gewinnung von Sand und Kies bzw. Eignungszonen für die Gewinnung mineralischer Rohstoffe (mit Ausnahme von Sand und Kies), die gemäß den Regionalen Raumordnungsprogrammen § 2 Z 2 als Flächen definiert sind, die sich aufgrund der geologisch…"
+    },
+    {
+      "kind": "layer",
+      "name": "OGD:RRU_REGROP_EZ_SIG",
+      "title": "Regionale Raumordnungsprogramme - Eignungszonen für die Gewinnung mineralischer Rohstoffe (alle Arten, Signaturen - EZ) in Niederösterreich",
+      "description": "Dargestellt werden die Signaturen zu den Eignungszonen für die Gewinnung von Sand und Kies bzw. Eignungszonen für die Gewinnung mineralischer Rohstoffe (mit Ausnahme von Sand und Kies), die gemäß den Regionalen Raumordnungsprogrammen § 2 Z 2 als Flächen definiert sind, die sich aufgrund der geologi…"
+    },
+    {
+      "kind": "layer",
+      "name": "OGD:RRU_REGROP_ELT",
+      "title": "Regionale Raumordnungsprogramme - Erhaltenswerte Landschaftsteile (ELT) Niederösterreich",
+      "description": "Erhaltenswerte Landschaftsteile: Komplexlandschaften oder wertvolle Einzelbiotope von regionaler Bedeutung.&#13; In den Erhaltenswerten Landschaftsteilen sind nur folgende Widmungsarten erlaubt: Grünland-Land- und Forstwirtschaft, Grünland-Freihaltefläche, Grünland-Ödland/Ökofläche, Grünland-Grüngü…"
+    },
+    {
+      "kind": "layer",
+      "name": "OGD:RRU_REGROP_ELT_WUNO",
+      "title": "Regionale Raumordnungsprogramme - Erhaltenswerte Landschaftsteile Niederösterreich (Wien Umland Nordost)",
+      "description": "Dieser Datensatz ist Teil der verordneten Inhalte des Regionalen Raumordnungsprogramms Wien Umland Nordost. Für andere aktuell gültige Regionale Raumordnungsprogramme siehe RRU_REGROP_ELT&#13; &#13; Erhaltenswerte Landschaftsteile: Komplexlandschaften oder wertvolle Einzelbiotope von regionaler Bed…"
+    },
+    {
+      "kind": "layer",
+      "name": "OGD:RRU_REGROP_REGGZ_WUNO",
+      "title": "Regionale Raumordnungsprogramme - Regionale Grünzonen Niederösterreich (Wien Umland Nordost)",
+      "description": "Dieser Datensatz ist Teil der verordneten Inhalte des Regionalen Raumordnungsprogramms Wien Umland Nordost. Für andere aktuell gültige Regionale Raumordnungsprogramme siehe RRU_REGROP_UZ&#13; &#13; Regionale Grünzonen sind Grünlandbereiche, die eine besondere raumgliedernde und siedlungstrennende F…"
+    },
+    {
+      "kind": "layer",
+      "name": "OGD:RRU_REGROP_SG_F",
+      "title": "Regionale Raumordnungsprogramme - Siedlungsgrenzen flächig (SG F) in Niederösterreich",
+      "description": "Dargestellt werden die festgelegten, regionalen Siedlungsgrenzen zur Begrenzung von Baulandwidmungen oder Widmungsarten mit gleicher Wirkung gemäß § 1 Z 14 und § 6. Abs. 3 Z 1 und 2 NÖ ROG 2014, LGBl. Nr. 3/2015, in der Fassung LGBl. Nr. 10/2024. Diese dienen der Erhaltung des Erholungswertes der L…"
+    },
+    {
+      "kind": "layer",
+      "name": "OGD:RRU_REGROP_SG_WUNO",
+      "title": "Regionale Raumordnungsprogramme - Siedlungsgrenzen flächig / linear (Signaturen) Niederösterreich (Wien Umland Nordost)",
+      "description": "Dieser Datensatz ist Teil der verordneten Inhalte des Regionalen Raumordnungsprogramms Wien Umland Nordost. Für andere aktuell gültige Regionale Raumordnungsprogramme siehe RRU_REGROP_SG_SIG, RRU_REGROP_SG_L und RRU_REGROP_SG_F&#13; &#13; Siedlungsgrenzen: Begrenzung von Baulandwidmungen oder Widmu…"
+    },
+    {
+      "kind": "layer",
+      "name": "OGD:RRU_REGROP_SG_L",
+      "title": "Regionale Raumordnungsprogramme - Siedlungsgrenzen linear (SG L) in Niederösterreich",
+      "description": "Dargestellt werden die festgelegten, regionalen Siedlungsgrenzen zur Begrenzung von Baulandwidmungen oder Widmungsarten mit gleicher Wirkung gemäß § 1 Z 14 und § 6. Abs. 3 Z 1 und 2 NÖ ROG 2014, LGBl. Nr. 3/2015, in der Fassung LGBl. Nr. 10/2024. Diese dienen der Erhaltung des Erholungswertes der L…"
+    },
+    {
+      "kind": "layer",
+      "name": "OGD:RRU_REGROP_SG_SIG",
+      "title": "Regionale Raumordnungsprogramme - Sieldungsgrenzen flächig / linear (Signaturen - SG SIG) in Niederösterreich",
+      "description": "Signaturen zu den regionalen Siedlungsgrenzen zur Begrenzung von Baulandwidmungen oder Widmungsarten mit gleicher Wirkung zur Erhaltung des Erholungswertes der Landschaft und einer funktionsfähigen Land- und Forstwirtschaft, zur vorausschauenden Vermeidung von Nutzungskonflikten sowie zur Abstimmun…"
+    },
+    {
+      "kind": "layer",
+      "name": "OGD:RRU_REGROP_STO",
+      "title": "Regionale Raumordnungsprogramme - Standorte für die Gewinnung mineralischer Rohstoffe (mit Ausnahme von Sand und Kies - STO) in Niederösterreich",
+      "description": "Dargestellt werden Standorte für die Gewinnung mineralischer Rohstoffe (mit Ausnahme von Sand und Kies) gemäß den Regionalen Raumordnungsprogrammen. Diese werden in Form von Punkten verortet, die zur Lageorientierung dienen. Es erfolgt keine flächige Abgrenzung.&#13; &#13; Der Datensatz enthält die…"
+    },
+    {
+      "kind": "layer",
+      "name": "OGD:RRU_REGROP_STO_NR",
+      "title": "Regionale Raumordnungsprogramme - Standorte für die Gewinnung mineralischer Rohstoffe (mit Ausnahme von Sand und Kies, Nummern - STO NR) in Niederösterreich",
+      "description": "Dargestellt werden die Signaturen der Standorte für die Gewinnung mineralischer Rohstoffe (mit Ausnahme von Sand und Kies) gemäß den Regionalen Raumordnungsprogrammen in Form von Nummern. Der Mittelpunkt der Signatur dient der Lageorientierung. Es erfolgt keine flächige Abgrenzung.&#13; &#13; Der D…"
+    },
+    {
+      "kind": "layer",
+      "name": "OGD:RRU_REGROP_UZ",
+      "title": "Regionale Raumordnungsprogramme - Uferzonen (UZ) in Niederösterreich",
+      "description": "Dargestellt werden die Uferzonen (UZ), die gemäß dem jeweiligen Regionalem Raumordnungsprogramm § 2 festgelegt werden. Dabei handelt es sich um Grünlandbereiche, die zumindest eine der folgenden Funktionen erfüllen: Raumgliederung, Siedlungstrennung, Siedlungsnahe Erholung, Vernetzung wertvoller Gr…"
+    },
+    {
+      "kind": "layer",
+      "name": "OGD:RRU_REGROP_MIN212_WUNO",
+      "title": "Regionale Raumordnungsprogramme - Überörtliche Festlegungen gem. § 212 Mineralrohstoffgesetz Niederösterreich (Wien Umland Nordost)",
+      "description": "Dieser Datensatz ist Teil der verordneten Inhalte des Regionalen Raumordnungsprogramms Wien Umland Nordost.&#13; &#13; Überörtliche Festlegungen gemäß § 212 Mineralrohstoffgesetz (MinroG) 1999 BGBl. I Nr. 38/1999"
+    },
+    {
+      "kind": "layer",
+      "name": "OGD:RRU_REGROP_MIN212",
+      "title": "Regionale Raumordnungsprogramme - Überörtliche Festlegungen gemäß § 212 Mineralrohstoffgesetz (MIN212) in Niederösterreich",
+      "description": "Dargestellt werden die Überörtlichen Festlegungen gemäß § 212 Mineralrohstoffgesetz BGBl. I Nr. 38/1999. Es handelt sich hierbei um eine Kenntlichmachung.&#13; In diesen dürfen nur solche Widmungsarten festgelegt werden, die einen zukünftigen Abbau der mineralischen Rohstoffe nicht erschweren oder …"
+    },
+    {
+      "kind": "layer",
+      "name": "OGD:RNA_REGIONEN_NSK",
+      "title": "Regionen nach dem NÖ Naturschutzkonzept",
+      "description": "Lt. § 3 NÖ Naturschutzgesetz 2000, LGBl. 5500-11, erstellt das Land ein nach Regionen und Großlandschaften differenziertes Naturschutzkonzept. Damit werden umfassende naturschutzfachliche Grundlagen und Positionen erarbeitet, um die Instrumentarien des Naturschutzes gezielt und aktiv zum Einsatz br…"
+    },
+    {
+      "kind": "layer",
+      "name": "OGD:N_VSEL_OGD_BSRNK_SCHUTZ_SCHON",
+      "title": "Schutz- und Schongebiete Niederösterreich",
+      "description": "Nach § 34f Wasserrechtsgesetz festgelegte Schutzgebiete bzw. Schongebiete. Schutzgebiete sollen Versorgungsanlagen gegen Verunreinigung oder gegen eine Beeinträchtigung ihrer Ergiebigkeit schützen und werden mit Bescheid festgelegt. Schongebiete dienen dem Schutz der allgemeinen Wasserversorgung un…"
+    },
+    {
+      "kind": "layer",
+      "name": "OGD:VW_ST_BAUABT",
+      "title": "Straßenbauabteilungsgrenzen",
+      "description": "Bauabteilungsgrenzen und Zuständigkeitsgebiete der Straßenmeistereien in Niederösterreich"
+    },
+    {
+      "kind": "layer",
+      "name": "OGD:VW_ST_STRMEISTER",
+      "title": "Straßenmeistereigrenzen",
+      "description": "Zuständigkeitsgebiete der Straßenmeistereien in Niederösterreich"
+    },
+    {
+      "kind": "layer",
+      "name": "OGD:BS_M31_10K",
+      "title": "Triangulierungsblattschnitt (M31)",
+      "description": "Die triangulierungsblätter (10000m x 10000m) im Meridianstreifen M31&#13; &#13; Die Triangulierungsblätter unterteilen einen Meridianstreifen in Längs - und Querstreifen.&#13; Die Triangulierungsblätter sind Quadrate von 10000 m Seitenlänge. Zum Meridianstreifen M31 in NÖ gehören die Längsstreifen …"
+    },
+    {
+      "kind": "layer",
+      "name": "OGD:BS_M34_10K",
+      "title": "Triangulierungsblattschnitt (M34)",
+      "description": "Die Triangulierungsblätter (10000m x 10000m) im Meridianstreifen M34.&#13; &#13; Die Triangulierungsblätter unterteilen einen Meridianstreifen in Längs - und Querstreifen.&#13; Die Triangulierungsblätter sind Quadrate von 10000 m Seitenlänge. Zum Meridianstreifen M34 in NÖ gehören die Längsstreifen…"
+    },
+    {
+      "kind": "layer",
+      "name": "OGD:RRU_UNESCO_WORLD_HERITAGE",
+      "title": "UNESCO WORLD HERITAGE",
+      "description": "UNESCO Welterbestätten"
+    },
+    {
+      "kind": "layer",
+      "name": "OGD:VERMESSUNGSAMT",
+      "title": "Vermessungsamtsgebiete NÖ 1:1000",
+      "description": "Abgrenzung der Zuständigkeit der Vermessungsämter des Bundesamt für Eich- und Vermessungswesen (BEV)."
+    },
+    {
+      "kind": "layer",
+      "name": "OGD:VERMESSUNGSAMT_200",
+      "title": "Vermessungsamtsgebiete NÖ 1:200000",
+      "description": "Abgrenzung der Zuständigkeit der Vermessungsämter des Bundesamt für Eich- und Vermessungswesen (BEV)."
+    },
+    {
+      "kind": "layer",
+      "name": "OGD:VERMESSUNGSAMT_050",
+      "title": "Vermessungsamtsgebiete NÖ 1:50000",
+      "description": "Abgrenzung der Zuständigkeit der Vermessungsämter des Bundesamt für Eich- und Vermessungswesen (BEV)."
+    },
+    {
+      "kind": "layer",
+      "name": "OGD:LINIEN",
+      "title": "Verwaltungsgrenzen NÖ Linien 1:1000",
+      "description": "Die Verwaltungsgrenzen von NÖ als Linien ergänzt um die Ländergrenzen der angrenzenden Bundesländer und den Staatsgrenzen der angrenzenden Staaten.&#13; Dieser Datensatz ist vorrangig für kartographische Zwecke aufbereitet. Der Datensatz erlaubt es durch Selektion über das Attribut TYP einzelne Ver…"
+    },
+    {
+      "kind": "layer",
+      "name": "OGD:LINIEN_200",
+      "title": "Verwaltungsgrenzen NÖ Linien 1:200000",
+      "description": "Die Verwaltungsgrenzen von NÖ als Linien ergänzt um die Ländergrenzen der angrenzenden Bundesländer und den Staatsgrenzen der angrenzenden Staaten.&#13; Dieser Datensatz ist vorrangig für kartographische Zwecke aufbereitet. Der Datensatz erlaubt es durch Selektion über das Attribut TYP einzelne Ver…"
+    },
+    {
+      "kind": "layer",
+      "name": "OGD:LINIEN_050",
+      "title": "Verwaltungsgrenzen NÖ Linien 1:50000",
+      "description": "Die Verwaltungsgrenzen von NÖ als Linien ergänzt um die Ländergrenzen der angrenzenden Bundesländer und den Staatsgrenzen der angrenzenden Staaten.&#13; Dieser Datensatz ist vorrangig für kartographische Zwecke aufbereitet. Der Datensatz erlaubt es durch Selektion über das Attribut TYP einzelne Ver…"
+    },
+    {
+      "kind": "layer",
+      "name": "OGD:VIERTEL",
+      "title": "Viertelsgrenzen NÖ 1:1000",
+      "description": "Viertelsgrenzen von NÖ abgegrenzt auf politische Gemeindegrenzen."
+    },
+    {
+      "kind": "layer",
+      "name": "OGD:VIERTEL_200",
+      "title": "Viertelsgrenzen NÖ 1:200000",
+      "description": "Viertelsgrenzen von NÖ abgegrenzt auf politische Gemeindegrenzen."
+    },
+    {
+      "kind": "layer",
+      "name": "OGD:VIERTEL_050",
+      "title": "Viertelsgrenzen NÖ 1:50000",
+      "description": "Viertelsgrenzen von NÖ abgegrenzt auf politische Gemeindegrenzen."
+    },
+    {
+      "kind": "layer",
+      "name": "OGD:BIO_RGV_REGIONEN",
+      "title": "Vorkommensgebiete gebietseigene Gehölze",
+      "description": "§ 17 Abs. 5 NÖ Naturschutzgesetz 2000 verbietet ab 1. Jänner 2022 das Ausbringen von Pflanzen gebietsfremder Arten in der freien Natur. Als Erläuterung für eine praxistaugliche Anwendung dieser Bestimmung ist ein Leitfaden zur Verwendung gebietseigener Gehölze erstellt worden, der auch eine naturrä…"
+    },
+    {
+      "kind": "layer",
+      "name": "OGD:RLF_WEINBAU_FLUREN",
+      "title": "Weinbau Fluren (aktueller Projektstand)",
+      "description": "Die Außengrenzen der Weinbau Fluren werden derzeit in Niederösterreich erstmalig als Geodaten erfasst und sind noch nicht flächendeckend verfügbar."
+    },
+    {
+      "kind": "layer",
+      "name": "OGD:RLF_WEINBAU_RIEDEN",
+      "title": "Weinbau Rieden (aktueller Projektstand)",
+      "description": "Die Außengrenzen der Weinbau Rieden werden derzeit in Niederösterreich erstmalig als Geodaten erfasst und sind noch nicht flächendeckend verfügbar."
+    },
+    {
+      "kind": "layer",
+      "name": "OGD:RRU_WERTVOLLE_LAWI_PRODFLAECHEN",
+      "title": "Wertvolle landwirtschaftliche Produktionsflächen (BEAT)",
+      "description": "Bei den gegenständlichen Daten handelt es sich um die aus dem Forschungsprojekt BEAT - \"Bodenbedarf für die Ernährungssicherung in Österreich\" (unter der Federführung der AGES) ermittelten wertvollen landwirtschaftlichen Produktionsflächen innerhalb der landwirtschaftlichen Kleinproduktionsgebiete …"
+    },
+    {
+      "kind": "layer",
+      "name": "OGD:RRU_WI_GSH",
+      "title": "Widmung Gsh - Grünland Schutzhäuser",
+      "description": "Erfassung des Schwerpunktes der flächenhaften Widmung Gsh - Grünland Schutzhäuser gem. § 20 Abs. 2 Z 3 NÖ Raumordnungsgesetz (NÖ ROG) 2014 (Gast- und Beherbergungsbetriebe sowie Unterstandshütten, die für die Bedürfnisse des fußwegigen Tourismus erforderlich sind), wobei der Punkt innerhalb der Wid…"
+    },
+    {
+      "kind": "layer",
+      "name": "OGD:RRU_WI_HUELLE",
+      "title": "Widmungsumhüllende",
+      "description": "Erfassung der Umhüllenden von ausgewählten Widmungen gem. § 16 ff NÖ Raumordnungsgesetz (NÖ ROG) 2014 in 21 Kategorien bei der zum Teil sowohl geometrische als auch inhaltliche Generalisierungen vorgenommen wurden.&#13; So werden gleichartige Widmungsblöcke über Verkehrsflächen hinweg geometrisch z…"
+    },
+    {
+      "kind": "layer",
+      "name": "OGD:RRU_WINDKRAFTANLAGEN",
+      "title": "Windkraftanlagen in Niederösterreich",
+      "description": "Durch die Abteilung Umwelt- und Anlagenrecht – WST1 erfolgt die Erfassung bzw. Bearbeitung von Windkraftanlagen auf Basis von Verfahrensdaten (Antrag, Bescheid usw.). Unbedingt zu beachten ist, dass es sich dabei um Verfahrensdaten handelt. Daher entspricht nicht jeder Punkt zwangsläufig einem Wind…"
+    },
+    {
+      "kind": "layer",
+      "name": "OGD:RRU_WIND_ZONEN_P20_ROG14",
+      "title": "Windkraftzonen gem. §20 NÖ ROG 2014 (Kundmachung vom 02.09.2024)",
+      "description": "Zonen aus dem sektoralen Raumordnungsprogramm über die Windkraftnutzung in NÖ gemäß § 20 Abs. 3b NÖ ROG 2014, auf denen die Widmung Grünland - Windkraftanlage zulässig ist.&#13; D.h., dass die Widmungsart Grünland - Windkraftanlagen (Gwka) durch die Gemeinden nach dem üblichen Widmungsprozedere (Än…"
+    },
+    {
+      "kind": "layer",
+      "name": "OGD:RRU_WI_ZZ",
+      "title": "Zentrumszonen",
+      "description": "Digitale Erfassung der Flächen der Zentrumszonen gem. § 14 Abs. 2 Z 15 NÖ Raumordnungsgesetz (NÖ ROG) 2014&#13; - 126 Polygone in 103 NÖ Gemeinden rechtskräftig zum Stichtag 31.12.2019"
+    },
+    {
+      "kind": "layer",
+      "name": "OGD:RWA_OEWG",
+      "title": "Öffentliches Wassergut"
+    }
+  ]
+}

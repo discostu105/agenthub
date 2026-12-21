@@ -83,7 +83,7 @@ export const LIVE_TOOLS = [
     inputSchema: {
       type: 'object',
       properties: {
-        query: { type: 'string', description: 'Search words in German, e.g. "Mietzins Befristung". Supports the RIS syntax (und, oder, nicht, * as wildcard).' },
+        query: { type: 'string', description: 'One or two search words in German, e.g. "Befristung". All words must occur in the same paragraph or decision, so fewer words find more. Supports the RIS syntax (und, oder, nicht, * as wildcard).' },
         area: {
           type: 'string',
           enum: ['bundesrecht', 'landesrecht', 'justiz', 'vfgh', 'vwgh'],
@@ -124,8 +124,10 @@ async function load(url, { ttl, as = 'json', fetchImpl, what }) {
   if (hit && Date.now() - hit.at < ttl) return hit.value;
   let res;
   try {
-    res = await fetchImpl(url, { headers: { accept: as === 'json' ? 'application/json' : '*/*' }, signal: AbortSignal.timeout(TIMEOUT_MS), redirect: 'error' });
+    // Workers know no redirect: 'error'. With 'manual' a redirect arrives as a 3xx answer and fails the check below.
+    res = await fetchImpl(url, { headers: { accept: as === 'json' ? 'application/json' : '*/*' }, signal: AbortSignal.timeout(TIMEOUT_MS), redirect: 'manual' });
   } catch (err) {
+    console.warn(`${what}: ${err}`);
     throw new Error(`${what} did not answer (${err.name === 'TimeoutError' ? 'timeout' : 'network error'}). Try again later.`);
   }
   if (!res.ok) {
@@ -436,16 +438,18 @@ async function risSearch(args, ctx) {
   const params = new URLSearchParams({ Applikation: area.app, Suchworte: query, DokumenteProSeite: PAGE_SIZE[limit], Seitennummer: String(page) });
   if (area.law) {
     // Only the version in force today; without it every historic version of a paragraph is a separate hit.
-    params.set('Fassung.FassungVom', (ctx.today ?? new Date()).toISOString().slice(0, 10));
+    params.set('Fassung.FassungVom', (ctx.today ?? new Date()).toLocaleDateString('sv-SE', { timeZone: 'Europe/Vienna' }));
     if (args?.title) params.set('Titel', String(args.title).trim().slice(0, 200));
   }
   const body = await load(`${RIS}/${area.path}?${params}`, { ...ctx, ttl: 10 * MINUTE, what: 'RIS' });
   const result = body?.OgdSearchResult;
   if (result?.Error) throw new Error(`RIS: ${text(result.Error.Message) ?? 'the search was rejected'}`);
   const docs = result?.OgdDocumentResults ?? {};
+  const total = Number(text(docs.Hits)) || 0;
   return {
     area: args?.area ?? 'bundesrecht', query, page,
-    total: Number(text(docs.Hits)) || 0,
+    total,
+    hint: total ? undefined : `Nothing found. All words must occur in the same document: try a single word, a wildcard ("Befrist*") or "oder"${area.law ? ', and name the law in title (e.g. "Mietrechtsgesetz")' : ''}.`,
     hits: list(docs.OgdDocumentReference).slice(0, limit).map(shapeRisHit),
     ...CREDIT.ris,
   };

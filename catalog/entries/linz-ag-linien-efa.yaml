@@ -8,8 +8,15 @@ provider:
 commercial: false
 urls:
   home: https://www.linzag.at/
+api:
+  endpoint: https://www.linzag.at/linz2/XML_STOPFINDER_REQUEST?name_sf={Haltestelle}&type_sf=any&outputFormat=JSON
+  test: https://www.linzag.at/linz2/XML_STOPFINDER_REQUEST?name_sf=Hauptplatz&type_sf=any&outputFormat=JSON
+  docs_note: Keine aktuelle öffentliche Doku. Die Adresse kann sich ohne Ankündigung ändern
+  note: Das Beispiel sucht eine Haltestelle. Abfahrten liefert XML_DM_REQUEST mit deren Nummer. Die Technik dahinter heißt EFA und ist auch bei anderen Verkehrsverbünden im Einsatz.
+  evidence:
+    kind: response
 access:
-  auth: unknown
+  auth: none
   formats:
     - XML
     - JSON

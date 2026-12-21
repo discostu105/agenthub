@@ -1,0 +1,35 @@
+id: ooe-lfv-einsatz-feeds
+name: Einsatz-Feeds des OÖ Landesfeuerwehrverbands
+type: api
+summary: Laufende und vergangene Feuerwehreinsätze in Oberösterreich als JSON- und XML-Feeds, jede Minute aktualisiert. Der einzige offiziell dokumentierte Einsatz-Feed eines Landesfeuerwehrverbands in Österreich.
+provider:
+  name: Oö. Landesfeuerwehrverband
+  level: land
+commercial: false
+urls:
+  home: https://einsaetze.ooelfv.at/publikationsformen
+  probe: https://cf-einsaetze.ooelfv.at/webext2/rss/json_laufend.txt
+  docs: https://einsaetze.ooelfv.at/publikationsformen
+api:
+  endpoint: https://cf-einsaetze.ooelfv.at/webext2/rss/json_laufend.txt
+  test: https://cf-einsaetze.ooelfv.at/webext2/rss/json_laufend.txt
+  note: Liefert die laufenden Feuerwehreinsätze in Oberösterreich. Gibt es gerade keine, ist die Liste leer.
+  evidence:
+    kind: official
+    url: https://einsaetze.ooelfv.at/publikationsformen
+access:
+  auth: none
+  formats:
+    - JSON
+    - XML
+    - RSS
+region: Oberösterreich
+tags:
+  - feuerwehr
+  - einsätze
+  - echtzeit
+example: curl https://cf-einsaetze.ooelfv.at/webext2/rss/json_laufend.txt
+provenance:
+  source: seed
+  generated: llm
+  added: 2026-12-21

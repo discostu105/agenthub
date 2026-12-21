@@ -15,11 +15,12 @@ access:
 region: Kärnten
 tags:
   - stadt
-  - bildung
+  - freizeit
   - umwelt
   - datenaufbereitungstools
 builds_on:
   - land-kaernten-open-data
+since: 2017
 provenance:
   source: datagvat
   generated: human

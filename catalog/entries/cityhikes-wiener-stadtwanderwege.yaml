@@ -14,11 +14,12 @@ access:
 region: Wien
 tags:
   - umwelt
-  - bildung
+  - freizeit
   - gesundheit
   - mobile-app
 builds_on:
   - wien-ogd
+since: 2020
 provenance:
   source: datagvat
   generated: human

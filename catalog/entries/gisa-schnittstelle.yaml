@@ -1,0 +1,31 @@
+id: gisa-schnittstelle
+name: GISA-Schnittstelle (Gewerberegister)
+type: api
+summary: Öffentliche Schnittstelle des Gewerbeinformationssystems Austria für Abfragen zu Gewerbeberechtigungen. Die erste Stufe ist frei zugänglich, für die zweite gibt es einen kostenlosen Schlüssel über ID Austria.
+provider:
+  name: Bundesministerium für Wirtschaft, Energie und Tourismus
+  level: bund
+commercial: false
+urls:
+  home: https://www.bmwet.gv.at/Themen/Unternehmen/GISA_Gewerbeinformationssystem/GISA_Schnittstelle.html
+  docs: https://www.bmwet.gv.at/dam/jcr:8202eee5-446d-4223-9344-a6055f57795f/GISA_Dokumantation_%C3%B6ffentliche%20Schnittstelle_v2.pdf
+  spec: https://www.gisa.gv.at/gisa-svc-public/GisaPublicV2.svc?SingleWSDL
+api:
+  endpoint: https://www.gisa.gv.at/gisa-svc-public/GisaPublicV2.svc/soap
+  note: Das ist die Adresse der Ausbaustufe 2, die einen kostenlosen API-Key verlangt. Beispiele für SoapUI und die Beschreibung der frei zugänglichen Stufe 1 stehen auf der Website.
+  evidence:
+    kind: official
+    url: https://www.bmwet.gv.at/Themen/Unternehmen/GISA_Gewerbeinformationssystem/GISA_Schnittstelle.html
+access:
+  auth: none
+  formats:
+    - XML
+    - SOAP
+region: AT
+tags:
+  - gewerbe
+  - unternehmen
+provenance:
+  source: seed
+  generated: llm
+  added: 2026-12-21

@@ -7,8 +7,16 @@ provider:
   level: gemeinde
 commercial: false
 urls:
-  home: https://www.data.wien.gv.at/
+  home: https://digitales.wien.gv.at/open-data/
   probe: https://data.wien.gv.at/daten/geo?service=WFS&request=GetCapabilities&version=1.1.0
+  spec: https://data.wien.gv.at/daten/geo?service=WFS&request=GetCapabilities&version=1.1.0
+api:
+  endpoint: https://data.wien.gv.at/daten/geo?service=WFS&version=1.1.0&request=GetFeature&typeName=ogdwien:{Ebene}&outputFormat=json
+  test: https://data.wien.gv.at/daten/geo?service=WFS&version=1.1.0&request=GetFeature&typeName=ogdwien:UBAHNHALTOGD&srsName=EPSG:4326&outputFormat=json&maxFeatures=1
+  note: Das Beispiel holt eine U-Bahn-Station mit Koordinaten. Die Namen aller Ebenen stehen weiter unten und in der Spezifikation.
+  evidence:
+    kind: official
+    url: https://digitales.wien.gv.at/open-data/
 access:
   auth: none
   license: CC BY 4.0

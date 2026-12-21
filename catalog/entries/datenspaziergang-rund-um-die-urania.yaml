@@ -14,11 +14,12 @@ access:
 region: Wien
 tags:
   - mobilität
-  - bildung
+  - freizeit
   - partizipation
   - tutorial
 builds_on:
   - wien-ogd
+since: 2016
 provenance:
   source: datagvat
   generated: human

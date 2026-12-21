@@ -1,0 +1,25 @@
+id: aussda-dataverse
+name: AUSSDA Dataverse
+type: data-service
+summary: Das österreichische Archiv für sozialwissenschaftliche Daten mit Umfragen und Wahlstudien. Metadaten sind über die Dataverse-Schnittstelle und OAI-PMH ohne Anmeldung abrufbar.
+provider:
+  name: AUSSDA
+  level: forschung
+commercial: false
+urls:
+  home: https://data.aussda.at/
+  probe: https://data.aussda.at/oai?verb=Identify
+access:
+  auth: none
+  formats:
+    - Dataverse API
+    - OAI-PMH
+region: AT
+tags:
+  - forschungsdaten
+  - sozialwissenschaften
+  - umfragen
+provenance:
+  source: seed
+  generated: llm
+  added: 2026-12-21

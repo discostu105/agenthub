@@ -13,7 +13,7 @@ access:
   auth: unknown
 region: AT
 tags:
-  - bildung
+  - freizeit
   - landwirtschaft
   - verwaltung
   - stadt
@@ -21,6 +21,7 @@ tags:
   - wirtschaft
 builds_on:
   - data-gv-at
+since: 2016
 provenance:
   source: datagvat
   generated: human

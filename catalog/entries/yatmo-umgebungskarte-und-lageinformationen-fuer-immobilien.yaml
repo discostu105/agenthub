@@ -16,11 +16,12 @@ tags:
   - verwaltung
   - stadt
   - mobilität
-  - bildung
+  - freizeit
 builds_on:
   - linz-open-data
   - statistik-austria-ogd
   - wien-ogd
+since: 2026
 provenance:
   source: datagvat
   generated: human

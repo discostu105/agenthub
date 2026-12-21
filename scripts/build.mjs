@@ -1,18 +1,20 @@
 // Builds the static site, the JSON API and llms.txt into dist/.
-import { cpSync, mkdirSync, rmSync, writeFileSync, existsSync, readdirSync } from 'node:fs';
+import { cpSync, mkdirSync, rmSync, writeFileSync, readdirSync } from 'node:fs';
 import { join } from 'node:path';
 import { createHash } from 'node:crypto';
 import { readFileSync } from 'node:fs';
-import { ROOT, CATALOG, loadEntries, catalogErrors, readJson, writeJson } from './lib.mjs';
+import { ROOT, CATALOG, loadEntries, catalogErrors, readJson, writeJson, slugify } from './lib.mjs';
+import { readChanges } from './changes.mjs';
 
 const DIST = join(ROOT, 'dist');
 const config = readJson(join(ROOT, 'site.config.json'));
 const SITE_URL = (process.env.SITE_URL ?? config.url).replace(/\/$/, '');
+const MCP_URL = process.env.MCP_URL ?? config.mcp_url;
 
 const TYPE_LABEL = { api: 'API', 'data-service': 'Datendienst', project: 'Projekt', product: 'Produkt' };
 const LEVEL_LABEL = { bund: 'Bund', land: 'Länder', gemeinde: 'Gemeinde', forschung: 'Forschung', community: 'Community', unternehmen: 'Unternehmen' };
 const AUTH_LABEL = { none: 'ohne Anmeldung', 'api-key': 'API-Key nötig', registration: 'Registrierung nötig', oauth: 'OAuth', unknown: 'unbekannt' };
-const STATUS_LABEL = { live: 'erreichbar', degraded: 'gestört', down: 'nicht erreichbar', unverified: 'noch ungeprüft' };
+const STATUS_LABEL = { live: 'erreichbar', blocked: 'nicht prüfbar', degraded: 'Seite nicht gefunden', down: 'nicht erreichbar', unverified: 'noch ungeprüft' };
 
 const GEO = readJson(join(ROOT, 'geo', 'laender.json')).laender;
 const PLACES = readJson(join(ROOT, 'geo', 'places.json'));
@@ -24,8 +26,11 @@ export const THEMES = [
   { id: 'umwelt', label: 'Wetter und Umwelt', color: '#5ee0a0', tags: ['wetter', 'klima', 'wasser', 'pegel', 'umwelt', 'hochwasser', 'luftgüte', 'warnungen', 'hitze', 'landwirtschaft', 'fernerkundung'] },
   { id: 'geo', label: 'Karten und Geodaten', color: '#ffb454', tags: ['geodaten', 'karten', 'kataster', 'grundstücke', 'grenzen', 'adressen', 'verwaltungsgrenzen', 'flächenwidmung', 'raumordnung', 'postleitzahlen', 'vorwahlen'] },
   { id: 'energie', label: 'Energie', color: '#ffe66b', tags: ['energie', 'strompreis'] },
-  { id: 'verwaltung', label: 'Verwaltung und Finanzen', color: '#ff8fa3', tags: ['open-data', 'katalog', 'statistik', 'gemeinde', 'gemeinden', 'finanzen', 'budget', 'gemeindefinanzen', 'steuern', 'finanzonline', 'e-government', 'e-rechnung', 'signatur', 'stammdaten', 'bevölkerung', 'erp', 'buchhaltung', 'verwaltung', 'metadaten', 'wirtschaft', 'stadt'] },
-  { id: 'gesellschaft', label: 'Bildung und Gesellschaft', color: '#7ad7d0', tags: ['bildung', 'gesundheit', 'gesellschaft', 'kultur'] },
+  { id: 'wirtschaft', label: 'Wirtschaft und Unternehmen', color: '#b5e853', tags: ['firmenbuch', 'unternehmen', 'wirtschaft', 'gewerbe', 'arbeitsmarkt'] },
+  { id: 'verwaltung', label: 'Verwaltung und Finanzen', color: '#ff8fa3', tags: ['open-data', 'katalog', 'statistik', 'gemeinde', 'gemeinden', 'finanzen', 'budget', 'gemeindefinanzen', 'steuern', 'finanzonline', 'e-government', 'e-rechnung', 'signatur', 'stammdaten', 'bevölkerung', 'erp', 'buchhaltung', 'verwaltung', 'metadaten', 'stadt'] },
+  { id: 'bildung', label: 'Bildung und Forschung', color: '#9db4ff', tags: ['bildung', 'schulen', 'hochschulen', 'lehre', 'weiterbildung', 'forschung', 'forschungsdaten', 'wissenschaft'] },
+  { id: 'sicherheit', label: 'Sicherheit und Einsätze', color: '#ff7a59', tags: ['sicherheit', 'feuerwehr', 'einsätze', 'alarmierung', 'notruf', 'polizei', 'rettung', 'katastrophenschutz'] },
+  { id: 'gesellschaft', label: 'Kultur, Freizeit und Gesundheit', color: '#7ad7d0', tags: ['kultur', 'kulturerbe', 'museen', 'gesundheit', 'gesellschaft', 'freizeit', 'sport'] },
   { id: 'weiteres', label: 'Weiteres', color: '#9aa7bd', tags: [] },
 ];
 
@@ -44,89 +49,81 @@ export function locate(region) {
   return { land: 'AT' };
 }
 
+// State capitals: entries that belong to a whole state are drawn around its capital on the night map.
+const CAPITALS = { Wien: 'Wien', Niederösterreich: 'St. Pölten', Oberösterreich: 'Linz', Salzburg: 'Salzburg (Stadt)', Tirol: 'Innsbruck', Vorarlberg: 'Bregenz', Kärnten: 'Klagenfurt', Steiermark: 'Graz', Burgenland: 'Eisenstadt' };
+
 const MAP = { k: 146, lon0: 9.45, lat1: 49.07, cos: Math.cos((47.7 * Math.PI) / 180), width: 765, height: 395 };
-const project = ([lon, lat]) => [((lon - MAP.lon0) * MAP.cos * MAP.k).toFixed(1), ((MAP.lat1 - lat) * MAP.k).toFixed(1)];
-const plural = (n) => `${n} ${n === 1 ? 'Eintrag' : 'Einträge'}`;
+const project = ([lon, lat]) => [Number(((lon - MAP.lon0) * MAP.cos * MAP.k).toFixed(1)), Number(((MAP.lat1 - lat) * MAP.k).toFixed(1))];
+const num = (n) => n.toLocaleString('de-AT');
 
-function mapSection(items) {
-  const counts = {};
-  for (const e of items) counts[e.land] = (counts[e.land] ?? 0) + 1;
-  const lands = Object.entries(GEO).map(([name, rings]) => {
-    const d = rings.map((ring) => `M${ring.map((p) => project(p).join(' ')).join('L')}Z`).join('');
-    return `<path class="land${counts[name] ? ' has' : ''}" data-land="${esc(name)}" fill-rule="evenodd" d="${d}"><title>${esc(name)}: ${plural(counts[name] ?? 0)}</title></path>`;
-  }).join('');
-  // Small dots: every municipality that publishes open data on data.gv.at, sized by how much. Large dots: places with entries of their own.
-  const publishing = readJson(join(CATALOG, 'publishers.json'), []).filter((p) => p.level === 'gemeinde' && p.lon).map((p) => {
-    const [x, y] = project([p.lon, p.lat]);
-    // Nearly every municipality has a few dozen budget datasets; larger dots mark those that publish clearly more.
-    const r = p.count >= 100 ? 4 : p.count >= 45 ? 2.4 : 1;
-    return `<circle class="pub${p.count >= 45 ? ' active' : ''}" cx="${x}" cy="${y}" r="${r}"><title>${esc(p.place)}: ${p.count} ${p.count === 1 ? 'Datensatz' : 'Datensätze'}</title></circle>`;
-  }).join('');
-  const dots = publishing + [...new Set(items.map((e) => e.place).filter(Boolean))].map((place) => {
-    const [x, y] = project([PLACES[place].lon, PLACES[place].lat]);
-    return `<circle class="place" cx="${x}" cy="${y}" r="4.5"><title>${esc(place)}</title></circle>`;
-  }).join('');
-  const button = (land, label, n, pressed = false) =>
-    `<button type="button" class="chip" data-land="${esc(land)}" aria-pressed="${pressed}"${n === 0 ? ' disabled' : ''}>${esc(label)}${n === null ? '' : ` <span class="n">${n}</span>`}</button>`;
-  return `<section class="where" aria-label="Nach Region filtern">
-  <svg class="map" viewBox="0 0 ${MAP.width} ${MAP.height}" role="img" aria-label="Karte der österreichischen Bundesländer. Die Auswahl geht auch über die Schaltflächen daneben.">${lands}${dots}</svg>
-  <div class="regions" role="group" aria-label="Region">
-    ${button('', 'Alle Regionen', null, true)}
-    ${button('AT', 'Österreichweit', counts.AT ?? 0)}
-    ${Object.keys(GEO).map((name) => button(name, name, counts[name] ?? 0)).join('\n    ')}
-    <p class="credit">Graue Punkte zeigen Gemeinden mit offenen Daten auf data.gv.at, größere jene mit besonders vielen Datensätzen. Rote Punkte sind Orte mit eigenen Einträgen. Grenzen: Statistik Austria, vereinfacht von Flooh Perlot, CC BY 4.0.</p>
-  </div>
-</section>`;
+// The small night map on the start page: state outlines and one light per municipality that publishes open data.
+export function lightsData() {
+  const lands = Object.values(GEO).map((rings) => rings.map((ring) => `M${ring.map((p) => project(p).join(' ')).join('L')}Z`).join(''));
+  const lights = readJson(join(CATALOG, 'publishers.json'), []).filter((p) => p.level === 'gemeinde' && p.lon).map((p) => [...project([p.lon, p.lat]), p.count]);
+  return { width: MAP.width, height: MAP.height, lands, lights };
 }
 
-// Small diagram of the direct neighbours of an entry: what it builds on (left) and what builds on it (right).
-function neighbourSvg(e, byId) {
-  const left = e.builds_on ?? [];
-  const right = e.used_by;
-  if (!left.length && !right.length) return '';
-  const rows = Math.max(left.length, right.length, 1);
-  const boxW = 210, boxH = 38, gap = 14, width = 760, height = rows * (boxH + gap) + gap;
-  const short = (text) => (text.length > 25 ? `${text.slice(0, 24)}…` : text);
-  const yFor = (i, n) => gap + ((rows - n) * (boxH + gap)) / 2 + i * (boxH + gap);
-  const cx = (width - boxW) / 2, cy = (height - boxH) / 2;
-  const box = (x, y, name, cls) => `<rect class="${cls}" x="${x}" y="${y}" width="${boxW}" height="${boxH}"/><text x="${x + boxW / 2}" y="${y + boxH / 2}" class="${cls}">${esc(short(name))}</text>`;
-  const side = (ids, x, fromLeft) => ids.map((id, i) => {
-    const y = yFor(i, ids.length);
-    const line = fromLeft
-      ? `<line x1="${x + boxW}" y1="${y + boxH / 2}" x2="${cx - 7}" y2="${cy + boxH / 2}" marker-end="url(#tip)"/>`
-      : `<line x1="${cx + boxW}" y1="${cy + boxH / 2}" x2="${x - 7}" y2="${y + boxH / 2}" marker-end="url(#tip)"/>`;
-    return `${line}<a href="../${id}/">${box(x, y, byId.get(id).name, 'other')}</a>`;
-  }).join('');
-  return `<svg class="neighbours" viewBox="0 0 ${width} ${height}" aria-hidden="true">
-<defs><marker id="tip" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="8" markerHeight="8" orient="auto"><path d="M0 0L8 4L0 8Z"/></marker></defs>
-${side(left, 0, true)}${side(right, width - boxW, false)}${box(cx, cy, e.name, 'self')}
-</svg>`;
+// The same map as a picture for the header band of every other page. Dots of one size share a path; several paths
+// per size let halos add up where municipalities lie close together.
+export function nightSvg({ width, height, lands, lights }) {
+  const bySize = new Map();
+  lights.forEach(([x, y, count], i) => {
+    const key = `${(0.5 + Math.sqrt(count) * 0.12).toFixed(1)}|${i % 5}`;
+    bySize.set(key, `${bySize.get(key) ?? ''}M${x} ${y}h0`);
+  });
+  const dots = (size) => [...bySize].map(([key, d]) => `<path stroke-width="${size(Number(key.split('|')[0])).toFixed(1)}" d="${d}"/>`).join('');
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${width} ${height}"><g fill="#111a30" fill-rule="evenodd" stroke="#3a4768" stroke-width=".8" stroke-linejoin="round">${lands.map((d) => `<path d="${d}"/>`).join('')}</g><g fill="none" stroke-linecap="round"><g stroke="#ffc464" stroke-opacity=".17">${dots((x) => x * 6)}</g><g stroke="#ffeec4">${dots((x) => x * 1.1 + 0.7)}</g></g></svg>`;
 }
 
+// Which part of the map a header band shows: the place or state an entry belongs to, otherwise the whole country.
+const spot = (name) => { const [x, y] = project([PLACES[name].lon, PLACES[name].lat]); return { x: x / MAP.width, y: y / MAP.height }; };
+export function viewOf({ land, place }) {
+  if (place && PLACES[place]) return { ...spot(place), zoom: 3, label: place };
+  if (land && land !== 'AT' && PLACES[CAPITALS[land]]) return { ...spot(CAPITALS[land]), zoom: 2.2, label: land };
+  return { x: 0.5, y: 0.5, zoom: 0.95 };
+}
+
+// Ranking. Availability scales everything; on top come reuse by other entries, how well the entry documents itself,
+// how recent it is and, for repositories, GitHub stars. Explained for readers on the page "Über".
+const WEIGHT = { reuse: 30, substance: 20, fresh: 20, stars: 20 };
 export function score(entry, status, metrics, dependents) {
-  const availability = { live: 40, unverified: 20, degraded: 10, down: 0 }[status];
-  let sum = availability + Math.min(dependents, 2) * 15;
-  let max = 70;
+  const available = { live: 1, unverified: 0.7, blocked: 0.6, degraded: 0.15, down: 0 }[status] ?? 0.6;
+  const reuse = WEIGHT.reuse * Math.min(1, Math.log2(1 + dependents) / Math.log2(1 + 200));
+  const substance = (entry.urls.docs || entry.urls.spec ? 6 : 0) + (entry.example ? 4 : 0) + (entry.access?.license || metrics?.license ? 4 : 0) + (entry.access?.auth && entry.access.auth !== 'unknown' ? 6 : 0);
+  let fresh;
+  let sum = 0;
+  let max = WEIGHT.reuse + WEIGHT.substance + WEIGHT.fresh;
   if (metrics) {
-    max += 30;
-    sum += 20 * Math.min(1, Math.log10((metrics.stars ?? 0) + 1) / 3.5);
     const age = (Date.now() - Date.parse(metrics.pushed ?? 0)) / 86400000;
-    sum += age < 90 ? 10 : age < 365 ? 5 : 0;
+    fresh = age < 90 ? 20 : age < 365 ? 12 : age < 1095 ? 5 : 0;
+    max += WEIGHT.stars;
+    sum += WEIGHT.stars * Math.min(1, Math.log10((metrics.stars ?? 0) + 1) / 3.5);
+  } else if (entry.since) {
+    const age = new Date().getFullYear() - entry.since;
+    fresh = age <= 0 ? 20 : age === 1 ? 14 : age <= 3 ? 8 : age <= 6 ? 3 : 0;
+  } else {
+    // Sources without a date are judged by being reachable: a live API is current by definition.
+    fresh = entry.type === 'api' || entry.type === 'data-service' ? 14 : 0;
   }
-  return Math.round((100 * sum) / max);
+  sum += reuse + substance + fresh;
+  return Math.round((100 * available * sum) / max);
 }
 
 export function assemble(entries, statusMap, metricsMap) {
   const usedBy = new Map(entries.map((e) => [e.id, []]));
   for (const e of entries) for (const ref of e.builds_on ?? []) usedBy.get(ref)?.push(e.id);
   return entries
-    .map((e) => {
+    .map((raw) => {
+      // A tested address is an example call, even if nobody wrote one down.
+      const e = raw.api?.test && !raw.example ? { ...raw, example: `curl "${raw.api.test}"` } : raw;
       const s = statusMap[e.id];
-      const status = s?.status ?? 'unverified';
+      // GitHub sometimes rate-limits the page check. If its API has just confirmed the repository, the entry exists.
+      const status = s?.status === 'blocked' && metricsMap[e.id] && !metricsMap[e.id].archived ? 'live' : s?.status ?? 'unverified';
       return {
         ...e,
         ...locate(e.region),
         theme: themeOf(e.tags),
+        year: e.since ?? (Number(String(metricsMap[e.id]?.created ?? '').slice(0, 4)) || null),
         status: { state: status, checked: s?.checked ?? null, archived: s?.archived === true },
         metrics: metricsMap[e.id] ?? null,
         used_by: usedBy.get(e.id),
@@ -138,14 +135,70 @@ export function assemble(entries, statusMap, metricsMap) {
 
 // Asset addresses carry a short content hash so browsers pick up a new version right after a deploy.
 const assetVersion = {};
+const hash = (text) => createHash('sha256').update(text).digest('hex').slice(0, 10);
+function assetText(name) {
+  if (name === 'nacht.svg') return nightSvg(lightsData());
+  const text = readFileSync(join(ROOT, 'site', name), 'utf8');
+  // Imports between modules carry the version too, otherwise an old module could meet a new page.
+  return name.endsWith('.js') ? text.replace(/(from '\.\/)([\w-]+\.js)'/g, (_, start, file) => `${start}${file}?v=${hash(assetText(file))}'`) : text;
+}
 function asset(root, name) {
-  assetVersion[name] ??= createHash('sha256').update(readFileSync(join(ROOT, 'site', name))).digest('hex').slice(0, 10);
+  assetVersion[name] ??= hash(assetText(name));
   return `${root}assets/${name}?v=${assetVersion[name]}`;
 }
 
 const esc = (v) => String(v ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 
-function page({ title, description, root, body, bodyClass = '' }) {
+// Line icons, one per theme plus a few for controls. They sit once in every page and are referenced with <use>.
+const ICONS = {
+  mobilitaet: '<rect x="5" y="3" width="14" height="14" rx="3"/><path d="M5 11h14M8.500 21l1.500-4M15.500 21 14 17M9 14h.01M15 14h.01"/>',
+  recht: '<path d="M12 4v16M8 20h8M5 7h14M5 7l-2.500 6a2.700 2.700 0 0 0 5 0zM19 7l-2.500 6a2.700 2.700 0 0 0 5 0z"/>',
+  umwelt: '<path d="M7 18.500h10a4 4 0 0 0 .7-7.940A6 6 0 0 0 6.200 11.600 3.500 3.500 0 0 0 7 18.500z"/>',
+  geo: '<path d="M9 4 3.500 6.500V20L9 17.500l6 2.500 5.500-2.500V4L15 6.500zM9 4v13.500M15 6.500V20"/>',
+  energie: '<path d="M13 3 5 14h6l-1 7 8-11h-6z"/>',
+  wirtschaft: '<rect x="3" y="8" width="18" height="12" rx="2"/><path d="M9 8V6a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v2M3 13h18"/>',
+  verwaltung: '<path d="M4 20h16M5 9.500h14L12 4zM7 9.500V17M12 9.500V17M17 9.500V17M5 17h14"/>',
+  bildung: '<path d="M2.500 9.500 12 5l9.500 4.500L12 14zM6.500 11.500V16c0 1.300 2.500 2.500 5.500 2.500s5.500-1.200 5.500-2.500v-4.500M21.500 9.500V15"/>',
+  sicherheit: '<path d="M12 3l7.500 2.500V11c0 4.800-3 8.200-7.500 10-4.500-1.800-7.500-5.200-7.500-10V5.500zM12 8v5M12 16.200h.01"/>',
+  gesellschaft: '<path d="M4 7h16a1 1 0 0 1 1 1v2.200a2 2 0 0 0 0 3.600V16a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1v-2.200a2 2 0 0 0 0-3.600V8a1 1 0 0 1 1-1zM14 7v2M14 11v2M14 15v2"/>',
+  weiteres: '<rect x="4" y="4" width="6.500" height="6.500" rx="1.500"/><rect x="13.500" y="4" width="6.500" height="6.500" rx="1.500"/><rect x="4" y="13.500" width="6.500" height="6.500" rx="1.500"/><rect x="13.500" y="13.500" width="6.500" height="6.500" rx="1.500"/>',
+  suche: '<circle cx="11" cy="11" r="6.500"/><path d="m20 20-4.300-4.300"/>',
+  filter: '<path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2"/><circle cx="9" cy="17" r="2"/>',
+  zu: '<path d="M6 6l12 12M18 6 6 18"/>',
+  plus: '<path d="M12 5v14M5 12h14"/>',
+  winkel: '<path d="m6 9 6 6 6-6"/>',
+};
+const icon = (name) => `<svg class="i" aria-hidden="true"><use href="#i-${name}"/></svg>`;
+const SPRITE = `<svg width="0" height="0" style="position:absolute" aria-hidden="true">${Object.entries(ICONS).map(([id, body]) => `<symbol id="i-${id}" viewBox="0 0 24 24">${body}</symbol>`).join('')}</svg>`;
+
+const LINKS = (list) => `<ul class="links">${list.map(([label, url, extra = ''], i) => `<li><a${i === 0 ? ' class="primary"' : ''} href="${esc(url)}"${extra}>${label}</a></li>`).join('')}</ul>`;
+// Code to copy. The button appears once the script that serves it is running.
+const codeBox = (label, text, cls = '') => `<figure class="code${cls && ` ${cls}`}"><figcaption>${label}<button type="button" class="copy" hidden>Kopieren</button></figcaption><pre tabindex="0"><code>${esc(text)}</code></pre></figure>`;
+// Text pages: headings stand in the left column, everything else in the right one.
+const section = (id, title, body) => `<section class="sec" id="${id}"><h2>${title}</h2><div class="secbody">${body}</div></section>`;
+
+// Every page but the start page and the map: a band of the night map with the title, then the content.
+function sub({ root, crumbs = '', title, tile: badge = '', lede = '', links = '', view = viewOf({}), cls = '', body }) {
+  return `<main id="inhalt" class="sub">
+<header class="band">
+  <div class="bandmap" aria-hidden="true"><div style="--x:${(view.x * 100).toFixed(1)}%;--y:${(view.y * 100).toFixed(1)}%;--z:${view.zoom};background-image:url('${asset(root, 'nacht.svg')}')"></div>${view.label ? `<span class="here">${esc(view.label)}</span>` : ''}</div>
+  <div class="bandin">
+    ${crumbs ? `<p class="crumbs">${crumbs}</p>` : ''}
+    <div class="dtitle">${badge}<h1>${title}</h1></div>
+    ${lede ? `<p class="lede">${lede}</p>` : ''}
+    ${links}
+  </div>
+</header>
+<div class="wrap${cls && ` ${cls}`}">
+${body}
+</div>
+</main>`;
+}
+
+const NAV = [['karte', 'Karte', 'atlas/'], ['katalog', 'Katalog', '#katalog'], ['lebensdauer', 'Lebensdauer', 'lebensdauer/'], ['aenderungen', 'Änderungen', 'aenderungen/'], ['entwickler', 'Für Entwickler', 'entwickler/'], ['ueber', 'Über', 'ueber/']];
+
+function page({ title, description, root, body, bodyClass = '', active = '', head = '' }) {
+  const nav = NAV.map(([id, label, href]) => `<a href="${root}${href}"${id === active ? ' aria-current="page"' : ''}>${label}</a>`).join('\n    ');
   return `<!doctype html>
 <html lang="de">
 <head>
@@ -153,25 +206,38 @@ function page({ title, description, root, body, bodyClass = '' }) {
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>${esc(title)}</title>
 <meta name="description" content="${esc(description)}">
+<meta name="theme-color" content="#0b1020">
+<meta property="og:title" content="${esc(title)}">
+<meta property="og:description" content="${esc(description)}">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="de_AT">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 3 3'%3E%3Cpath fill='%23c8102e' d='M0 0h3v3H0z'/%3E%3Cpath fill='%23fff' d='M0 1h3v1H0z'/%3E%3C/svg%3E">
+<link rel="preload" href="${root}assets/plex.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="${asset(root, 'style.css')}">
 <link rel="alternate" type="application/json" href="${root}api/v1/catalog.json" title="Katalog als JSON">
-</head>
+<link rel="alternate" type="application/atom+xml" href="${root}aenderungen.xml" title="Änderungen an den Quellen">
+${head}</head>
 <body${bodyClass ? ` class="${bodyClass}"` : ''}>
+<a class="skip" href="#inhalt">Zum Inhalt springen</a>
+${SPRITE}
 <header class="top">
+  <div class="topin">
   <a class="brand" href="${root || './'}"><span class="flag" aria-hidden="true"></span>${esc(config.title)}</a>
-  <nav aria-label="Hauptnavigation">
-    <a href="${root}atlas/">Atlas</a>
-    <a href="${root}api/v1/catalog.json">JSON-API</a>
-    <a href="${root}llms.txt">llms.txt</a>
-    <a href="${esc(config.repo)}/issues/new?template=eintrag.yml">Eintrag vorschlagen</a>
-  </nav>
+  <nav id="nav" aria-label="Hauptnavigation" popover>
+    ${nav}
+  </nav>${/home|atlas-page/.test(bodyClass) ? '' : `
+  <form class="jump" action="${root || './'}" method="get" role="search">${icon('suche')}<input name="q" type="search" placeholder="Suchen" aria-label="Katalog durchsuchen" autocomplete="off" data-search><kbd aria-hidden="true">/</kbd></form>`}
+  <button type="button" class="menu" popovertarget="nav">Menü</button>
+  </div>
 </header>
 ${body}
 <footer class="foot">
-  <p>Einträge werden automatisch gefunden, beschrieben und täglich geprüft. Beschreibungen können Fehler enthalten.
-  <a href="${esc(config.repo)}/issues/new">Fehler melden</a></p>
-  <p><a href="${esc(config.repo)}">Quellcode und Daten auf GitHub</a>${config.imprint_html ? ` <a href="${root}impressum/">Impressum</a>` : ''}</p>
+  <div class="footin">
+  <p>Einträge werden automatisch gefunden und täglich geprüft. Beschreibungen können Fehler enthalten.</p>
+  <p><a href="${esc(config.repo)}/issues/new?template=eintrag.yml">Eintrag vorschlagen</a> <a href="${esc(config.repo)}/issues/new">Fehler melden</a> <a href="${esc(config.repo)}">Quellcode auf GitHub</a>${config.imprint_html ? ` <a href="${root}impressum/">Impressum</a>` : ''}</p>
+  </div>
 </footer>
+<script src="${asset(root, 'keys.js')}" defer></script>
 </body>
 </html>
 `;
@@ -181,95 +247,376 @@ function statusBadge(e) {
   return `<span class="status status-${e.status.state}">${STATUS_LABEL[e.status.state]}</span>`;
 }
 
-function indexPage(items) {
-  const rows = items.map((e, i) => `
-    <li class="row" data-id="${e.id}" data-level="${e.provider.level}" data-type="${e.type}" data-land="${esc(e.land)}" data-ai="${e.ai ? 1 : 0}" data-commercial="${e.commercial ? 1 : 0}"
-        data-text="${esc([e.name, e.summary, e.provider.name, e.tags.join(' '), e.region ?? ''].join(' ').toLowerCase())}">
-      <span class="rank">${i + 1}</span>
+const themeColor = (id) => THEMES.find((t) => t.id === id).color;
+const themeLabel = (id) => THEMES.find((t) => t.id === id).label;
+const tile = (e) => `<span class="tile" style="--c:${themeColor(e.theme)}" title="${esc(themeLabel(e.theme))}">${icon(e.theme)}</span>`;
+const mark = (e) => `<span class="tmark" style="--c:${themeColor(e.theme)}" title="${esc(themeLabel(e.theme))}"></span>`;
+const builders = (n) => (n === 1 ? '1 Eintrag baut darauf' : `${n} Einträge bauen darauf`);
+
+const TYPE_PLURAL = { api: 'APIs', 'data-service': 'Datendienste', project: 'Projekte', product: 'Produkte' };
+const PROP_LABEL = { ki: 'Mit KI-Bezug', code: 'Quellcode offen', live: 'Zuletzt erreichbar', frei: 'Nicht kommerziell' };
+const isCode = (url) => /^https:\/\/(github|gitlab)\.com\//.test(url ?? '');
+export const propsOf = (e) => [e.ai && 'ki', (e.urls.repo || isCode(e.urls.home)) && 'code', e.status.state === 'live' && 'live', !e.commercial && 'frei'].filter(Boolean);
+
+// Other words for a filter value. The search field offers the filter when someone types one of them.
+const ALIASES = {
+  type: { api: ['API', 'Schnittstelle', 'Schnittstellen'], 'data-service': ['Datendienst', 'Datenportal', 'Datenportale'], project: ['Projekt', 'App', 'Apps', 'Anwendung', 'Anwendungen'], product: ['Produkt'] },
+  land: { AT: ['Österreich', 'bundesweit'], Wien: ['Vienna'], Niederösterreich: ['NÖ', 'St. Pölten'], Oberösterreich: ['OÖ', 'Linz'], Steiermark: ['Stmk', 'Graz'], Kärnten: ['Ktn', 'Klagenfurt'], Salzburg: ['Sbg'], Tirol: ['Innsbruck'], Vorarlberg: ['Vbg', 'Bregenz'], Burgenland: ['Bgld', 'Eisenstadt'] },
+  auth: { none: ['ohne Key', 'ohne Schlüssel', 'ohne Login', 'ohne Registrierung'], 'api-key': ['API-Key', 'Schlüssel'], registration: ['Registrierung', 'Anmeldung nötig'] },
+  level: { gemeinde: ['Gemeinde', 'Gemeinden', 'Städte'], land: ['Land', 'Bundesland', 'Bundesländer'], unternehmen: ['Firmen'], forschung: ['Universität', 'Uni'] },
+  prop: { ki: ['KI', 'AI', 'Künstliche Intelligenz'], code: ['Open Source', 'Quellcode', 'GitHub'], live: ['erreichbar'], frei: ['ohne kommerzielle'] },
+};
+
+// One tick box per value. Counts are those of the whole catalog; app.js keeps them current.
+function facetGroups(items) {
+  const values = (get) => {
+    const n = {};
+    for (const e of items) for (const v of get(e)) n[v] = (n[v] ?? 0) + 1;
+    return n;
+  };
+  const group = (key, title, get, options, extra = {}) => {
+    const n = values(get);
+    const list = (options ?? Object.entries(n).sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0], 'de')).map(([v]) => [v, v])).filter(([v]) => n[v]);
+    const rows = list.map(([value, label, lead = '']) => {
+      const names = [...new Set([label, value, ...(ALIASES[key]?.[value] ?? []), ...(extra.names?.(value) ?? [])])];
+      return `<li class="opt" data-value="${esc(value)}" data-names="${esc(names.join('|'))}"><label><input type="checkbox">${lead}<span class="ol">${esc(label)}</span></label><button type="button" class="not" aria-pressed="false" aria-label="${esc(label)} ausschließen">ohne</button><span class="on">${n[value]}</span></li>`;
+    }).join('');
+    const long = list.length > 9;
+    return `<details class="facet${extra.two ? ' two' : ''}" data-key="${key}" data-title="${esc(extra.short ?? title)}"${long ? ' data-long' : ''}${extra.closed ? '' : ' open'}>
+<summary>${title}<span class="fsel" hidden></span>${icon('winkel')}</summary>
+<div class="fbody">${extra.before ?? ''}${list.length > 14 ? `<input class="ffind" type="search" placeholder="${esc(extra.find)}" aria-label="${esc(extra.find)}" autocomplete="off">` : ''}
+<ul>${rows}</ul>${long ? '<p class="none" hidden>Nichts davon im aktuellen Ergebnis</p><button type="button" class="all" hidden></button>' : ''}</div>
+</details>`;
+  };
+  const dot = (t) => `<span class="tmark" style="--c:${t.color}"></span>`;
+  const names = new Map(items.map((e) => [e.id, e.name]));
+  const years = items.map((e) => e.year).filter(Boolean);
+  const [from, to] = [Math.min(...years), Math.max(...years)];
+  const yearFacet = `<details class="facet" data-key="years" data-title="Jahr" data-from="${from}" data-to="${to}" open>
+<summary>Jahr<span class="fsel" hidden></span>${icon('winkel')}</summary>
+<div class="fbody years"><div class="bars" aria-hidden="true">${Array.from({ length: to - from + 1 }, (_, i) => `<i data-year="${from + i}"><b></b></i>`).join('')}</div>
+<div class="range"><input type="range" id="yfrom" min="${from}" max="${to}" value="${from}" aria-label="Von Jahr"><input type="range" id="yto" min="${from}" max="${to}" value="${to}" aria-label="Bis Jahr"></div>
+<p class="ylabels" aria-hidden="true"><span>${from}</span><span>${to}</span></p></div>
+</details>`;
+  const vienna = project(PLACES.Wien ? [PLACES.Wien.lon, PLACES.Wien.lat] : [16.37, 48.21]);
+  // Vienna is too small to hit on a map of this size, so it is drawn as a circle on top.
+  const regionMap = `<svg class="landmap" viewBox="-6 -6 ${MAP.width + 12} ${MAP.height + 12}" aria-hidden="true">${Object.entries(GEO).filter(([land]) => land !== 'Wien').map(([land, rings]) => `<path data-land="${esc(land)}" fill-rule="evenodd" d="${rings.map((ring) => `M${ring.map((p) => project(p).map(Math.round).join(' ')).join('L')}Z`).join('')}"><title>${esc(land)}</title></path>`).join('')}<circle data-land="Wien" cx="${vienna[0]}" cy="${vienna[1]}" r="30"><title>Wien</title></circle></svg>`;
+  return [
+    group('type', 'Art', (e) => [e.type], Object.entries(TYPE_PLURAL)),
+    group('theme', 'Thema', (e) => [e.theme], THEMES.map((t) => [t.id, t.label, dot(t)]), { names: (id) => [...THEMES.find((t) => t.id === id).label.split(/, | und /), ...THEMES.find((t) => t.id === id).tags] }),
+    group('land', 'Region', (e) => [e.land], ['AT', ...Object.keys(GEO)].map((l) => [l, l === 'AT' ? 'Österreichweit' : l]), { before: regionMap, two: true }),
+    group('prop', 'Eigenschaften', propsOf, Object.entries(PROP_LABEL)),
+    group('source', 'Baut auf', (e) => e.builds_on ?? [], [...items].sort((a, b) => b.used_by.length - a.used_by.length).map((e) => [e.id, names.get(e.id)]), { find: 'Quelle finden' }),
+    yearFacet,
+    group('auth', 'Zugang', (e) => (e.access.auth === 'unknown' ? [] : [e.access.auth]), [['none', 'Ohne Anmeldung'], ['api-key', 'Mit API-Key'], ['registration', 'Mit Registrierung'], ['oauth', 'OAuth']]),
+    group('level', 'Wer es anbietet', (e) => [e.provider.level], Object.entries({ ...LEVEL_LABEL, gemeinde: 'Städte und Gemeinden' }), { short: 'Anbieter', closed: true }),
+    group('format', 'Format', (e) => e.access.formats ?? [], null, { find: 'Format finden', closed: true }),
+    group('tag', 'Schlagwort', (e) => e.tags, null, { find: 'Schlagwort finden', closed: true }),
+  ].join('\n');
+}
+
+// Shown under the search field while nothing is chosen. Each one is simply a set of filters.
+function presets(items) {
+  const newest = Math.max(...items.map((e) => e.year ?? 0));
+  const n = (f) => items.filter(f).length;
+  return [
+    ['APIs ohne Anmeldung', 'art=api&zugang=none', n((e) => e.type === 'api' && e.access.auth === 'none')],
+    ['Mit KI-Bezug', 'ki=1', n((e) => e.ai)],
+    [`Neu ${newest}`, `jahr=${newest}`, n((e) => e.year === newest)],
+    ['Projekte mit offenem Code', 'art=project&code=1', n((e) => e.type === 'project' && propsOf(e).includes('code'))],
+    ['Auf Wiener Daten gebaut', 'quelle=wien-ogd', n((e) => e.builds_on?.includes('wien-ogd'))],
+    ['Mobilität', 'thema=mobilitaet', n((e) => e.theme === 'mobilitaet')],
+  ].filter(([, , count]) => count).map(([label, query, count]) => `<a class="pill" href="?${esc(query)}#katalog">${esc(label)} <span>${num(count)}</span></a>`).join('');
+}
+
+function indexPage(items, resourceCount) {
+  const rows = items.map((e) => `
+    <li class="row" data-id="${e.id}" data-type="${e.type}" data-theme="${e.theme}" data-level="${e.provider.level}" data-land="${esc(e.land)}" data-region="${esc(e.region === 'AT' ? '' : e.region ?? '')}" data-tags="${esc(e.tags.join(','))}" data-formats="${esc((e.access.formats ?? []).join(','))}" data-auth="${e.access.auth}" data-sources="${(e.builds_on ?? []).join(',')}" data-props="${propsOf(e).join(',')}" data-score="${e.score}" data-year="${e.year ?? ''}" data-used="${e.used_by.length}">
+      ${tile(e)}
       <div class="main">
-        <a class="name" href="e/${e.id}/">${esc(e.name)}</a>
-        ${e.commercial ? '<span class="mark">kommerziell</span>' : ''}${e.ai ? '<span class="mark">KI</span>' : ''}
+        <h3><a class="name" href="e/${e.id}/">${esc(e.name)}</a>${e.ai ? '<span class="badge">KI</span>' : ''}${e.commercial ? '<span class="badge">kommerziell</span>' : ''}</h3>
         <p class="summary">${esc(e.summary)}</p>
+        <p class="meta"><span>${TYPE_LABEL[e.type]}</span><span class="prov">${esc(e.provider.name)}</span>${e.year ? `<span>seit ${e.year}</span>` : ''}${e.status.state === 'live' ? '' : statusBadge(e)}${e.tags.slice(0, 3).map((t) => `<a class="tag" href="?tag=${encodeURIComponent(t)}#katalog" data-tag="${esc(t)}">${esc(t)}</a>`).join('')}</p>
       </div>
-      <span class="provider">${esc(e.provider.name)}</span>
-      <span class="type">${TYPE_LABEL[e.type]}</span>
-      ${statusBadge(e)}
-      <span class="score" title="Bewertung aus Verfügbarkeit, GitHub-Aktivität und Zahl der darauf aufbauenden Einträge"><span class="bar"><i style="width:${e.score}%"></i></span>${e.score}</span>
+      ${e.used_by.length ? `<p class="use"><b>${num(e.used_by.length)}</b> ${e.used_by.length === 1 ? 'baut darauf' : 'bauen darauf'}</p>` : ''}
     </li>`).join('');
-  const types = Object.entries(TYPE_LABEL).filter(([t]) => items.some((e) => e.type === t));
+  const publishers = readJson(join(CATALOG, 'publishers.json'), []).filter((p) => p.level === 'gemeinde' && p.lon).length;
   return page({
     title: `${config.title}: APIs, Daten und Projekte aus Österreich`,
     description: 'Offener, automatisch gepflegter Katalog für APIs, Datendienste und Projekte mit Österreich-Bezug. Für Menschen durchsuchbar, für Agenten per JSON und MCP abrufbar.',
     root: '',
-    body: `<main>
+    active: 'katalog',
+    bodyClass: 'home',
+    head: '<noscript><style>.facets,.finder,.toolbar .fld{display:none!important}.catalog{display:block}</style></noscript>\n',
+    body: `<main id="inhalt">
 <section class="hero">
-  <h1>Womit man in Österreich bauen kann</h1>
-  <p class="lede">Öffentliche APIs, offene Daten und die Projekte, die daraus entstehen. Täglich automatisch geprüft, nach Nutzen gereiht.</p>
-  <label class="search"><span class="sr">Katalog durchsuchen</span>
-    <input id="q" type="search" placeholder="Suchen: Wetter, Öffi, Recht, MCP" autocomplete="off">
-  </label>
-  <div class="filters" role="group" aria-label="Filter">
-    <button type="button" class="chip" data-type="" aria-pressed="true">Alle</button>
-    ${types.map(([t, label]) => `<button type="button" class="chip" data-type="${t}" aria-pressed="false">${label === 'API' ? 'APIs' : label + 'e'}</button>`).join('\n    ')}
-    <label class="check"><input type="checkbox" id="ai"> nur mit KI-Bezug</label>
-    <label class="check"><input type="checkbox" id="free"> ohne kommerzielle Angebote</label>
-  </div>
-  <div class="filters levels" role="group" aria-label="Ebene">
-    <button type="button" class="chip" data-level="" aria-pressed="true">Alle Ebenen</button>
-    ${Object.entries(LEVEL_LABEL).filter(([l]) => items.some((e) => e.provider.level === l)).map(([l, label]) => `<button type="button" class="chip" data-level="${l}" aria-pressed="false">${label === 'Gemeinde' ? 'Städte und Gemeinden' : label}</button>`).join('\n    ')}
+  <div class="heroin">
+    <div class="herotext">
+      <h1>Womit man in Österreich bauen kann</h1>
+      <p class="lede">Öffentliche APIs, offene Daten und die Projekte, die daraus entstehen. Täglich automatisch geprüft.</p>
+      <p class="figures"><a href="#katalog"><b>${num(items.length)}</b> Einträge</a><a href="entwickler/#api"><b>${num(resourceCount)}</b> Endpunkte, Ebenen und Datensätze</a><a href="atlas/"><b>${num(publishers)}</b> Gemeinden mit offenen Daten</a></p>
+    </div>
+    <a class="heromap" href="atlas/" aria-label="Karte öffnen: jede Gemeinde mit offenen Daten als Lichtpunkt">
+      <canvas id="lights" width="${MAP.width}" height="${MAP.height}"></canvas>
+      <span class="heromapcta">Karte öffnen</span>
+    </a>
   </div>
 </section>
-${mapSection(items)}
-<section aria-label="Katalog">
-  <p class="count" id="count" aria-live="polite">${items.length} Einträge</p>
-  <ol class="list" id="list">${rows}
-  </ol>
-  <p class="more"><button type="button" class="chip" id="more" hidden>Mehr anzeigen</button></p>
-  <p class="empty" id="empty" hidden>Kein Eintrag passt zu dieser Suche. Fehlt etwas? <a href="${esc(config.repo)}/issues/new?template=eintrag.yml">Eintrag vorschlagen</a></p>
+<div class="finder" id="finder">
+  <div class="finderin">
+    <div class="findrow">
+      <label class="find">${icon('suche')}<span class="sr">Katalog durchsuchen</span><input id="q" type="search" placeholder="z. B. Mobilität API Wien" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="search" data-search><kbd aria-hidden="true">/</kbd></label>
+      <button type="button" class="btn fopen" id="fopen" aria-haspopup="dialog">${icon('filter')}<span>Filter</span><b id="fnum" hidden></b></button>
+    </div>
+    <div class="strip" id="strip" role="group" aria-label="Filter">
+      <div class="presets" id="presets">${presets(items)}</div>
+      <div class="live" id="live"></div>
+    </div>
+  </div>
+</div>
+<section class="catalog" id="katalog" aria-label="Katalog">
+  <dialog class="facets" id="facets" aria-label="Filter">
+    <div class="fhead"><h2>Filter</h2><button type="button" class="link" data-reset hidden>Zurücksetzen</button><button type="button" class="iconbtn" id="fclose" aria-label="Schließen">${icon('zu')}</button></div>
+    <div class="fscroll">
+${facetGroups(items)}
+    </div>
+    <div class="ffoot"><button type="button" class="btn primary" id="fdone">${num(items.length)} Einträge zeigen</button></div>
+  </dialog>
+  <div class="results">
+    <div class="toolbar">
+      <h2 class="count" id="count" aria-live="polite">${num(items.length)} Einträge</h2>
+      <label class="fld"><span>Reihung</span><select id="sort"><option value="">Empfohlen</option><option value="nutzung">Meistgenutzt</option><option value="neu">Neueste</option><option value="name">Name</option></select></label>
+      <a class="how" href="ueber/#reihung">So wird gereiht</a>
+    </div>
+    <p class="notice" id="notice" hidden></p>
+    <ol class="list" id="list">${rows}
+    </ol>
+    <p class="more"><button type="button" class="btn" id="more" hidden>Mehr anzeigen</button></p>
+    <div class="empty" id="empty" hidden>
+      <h3>Dazu gibt es keinen Eintrag</h3>
+      <div id="relax"></div>
+      <p>Fehlt etwas? <a href="${esc(config.repo)}/issues/new?template=eintrag.yml">Eintrag vorschlagen</a></p>
+    </div>
+  </div>
 </section>
 </main>
-<script src="${asset('', 'app.js')}" defer></script>`,
+<script src="${asset('', 'hero.js')}" defer></script>
+<script src="${asset('', 'app.js')}" type="module"></script>`,
   });
 }
 
-function entryPage(e, byId) {
-  const link = (id) => `<li><a href="../${id}/">${esc(byId.get(id).name)}</a></li>`;
+const EVIDENCE_LABEL = {
+  official: ['Der Anbieter beschreibt sie selbst', 'Beschreibung des Anbieters'],
+  'open-data': ['Sie ist als offener Datensatz gemeldet', 'Eintrag im Datenkatalog'],
+  code: ['Öffentlicher Code verwendet sie', 'Code ansehen'],
+  response: ['Sie antwortet auf unseren Testaufruf', 'Antwort ansehen'],
+};
+
+// Plain addresses in a note become links; those with {placeholders} stay text.
+const linked = (text) => esc(text).replace(/https:\/\/[^\s{}]+[^\s{}.,](?![^\s]*\{)/g, (url) => `<a href="${url}" rel="noopener">${url}</a>`);
+
+// How to call the API: address, example, a real answer, documentation and how the catalog knows about it.
+function apiSection(e) {
+  const { endpoint, test, note, docs_note: docsNote, evidence } = e.api;
+  const link = (url, label) => `<a href="${esc(url)}" rel="noopener">${label}</a>`;
+  const docs = [e.urls.docs && link(e.urls.docs, 'Dokumentation'), e.urls.spec && link(e.urls.spec, 'Spezifikation')].filter(Boolean).join(', ');
+  const [why, whyLink] = EVIDENCE_LABEL[evidence.kind];
+  const source = evidence.url ?? (evidence.kind === 'response' ? test : null);
+  const row = (label, value) => (value ? `<div><dt>${label}</dt><dd>${value}</dd></div>` : '');
+  const day = (iso) => new Date(iso).toLocaleDateString('de-AT', { timeZone: 'Europe/Vienna' });
+  return `<section class="call" id="aufruf"><h2>So rufst du die API auf</h2>
+<dl class="facts plain">
+${row('Adresse', endpoint && `<code>${esc(endpoint)}</code>`)}
+${row('Zugang', AUTH_LABEL[e.access.auth])}
+${row('Doku', [docs, esc(docsNote)].filter(Boolean).join('. '))}
+${row('Beleg', `${why}${source ? `: ${link(source, whyLink)}` : ''}`)}
+</dl>
+${note ? `<p>${linked(note)}</p>` : ''}
+${e.example ? codeBox('Beispielaufruf', e.example) : ''}
+${e.sample ? `${codeBox(`Echte Antwort${e.sample.cut ? ' (Anfang)' : ''}`, `${e.sample.text}${e.sample.cut ? '\n…' : ''}`, 'answer')}
+<p class="stamp">${e.sample.format}, abgerufen am ${day(e.sample.fetched)}. ${link(e.sample.url, 'Ganze Antwort ansehen')}</p>` : ''}
+</section>`;
+}
+
+// What an entry builds on (left) and what builds on it (right), joined by lines in the colour of the source.
+const ROW = 3.75;
+function relations(e, byId) {
+  const sorted = (ids) => [...ids].map((id) => byId.get(id)).sort((a, b) => b.score - a.score);
+  const from = sorted(e.builds_on ?? []), to = sorted(e.used_by);
+  if (!from.length && !to.length) return '';
+  const shown = to.length > 6 ? to.slice(0, 5) : to, more = to.length - shown.length;
+  const node = (o) => `<li><a href="../${o.id}/">${mark(o)}<b>${esc(o.name)}</b><span>${TYPE_LABEL[o.type]}</span></a></li>`;
+  const height = Math.max(from.length, shown.length + (more ? 1 : 0)) * ROW, mid = height / 2;
+  const lines = (list, count, flip) => `<svg class="rlines" viewBox="0 0 100 ${height}" preserveAspectRatio="none" aria-hidden="true">${Array.from({ length: count }, (_, i) => {
+    const y = mid + (i - (count - 1) / 2) * ROW, [a, b] = flip ? [mid, y] : [y, mid];
+    return `<path style="--c:${themeColor((flip ? e : list[i]).theme)}" d="M0 ${a}C50 ${a} 50 ${b} 100 ${b}"/>`;
+  }).join('')}</svg>`;
+  const title = from.length && to.length ? 'Worauf es aufbaut und was daraus entstand' : to.length ? builders(to.length) : 'Baut auf';
+  return `<section class="rels"${to.length ? ' id="nutzer"' : ''}><h2>${title}</h2>
+<div class="rel" style="--h:${height}rem">
+${from.length ? `<ul class="rfrom" aria-label="Baut auf">${from.map(node).join('')}</ul>${lines(from, from.length, false)}` : ''}
+<p class="rself">${tile(e)}<b>${esc(e.name)}</b></p>
+${to.length ? `${lines(to, shown.length + (more ? 1 : 0), true)}<ul class="rto" aria-label="${builders(to.length)}">${shown.map(node).join('')}${more ? `<li class="rmore"><a href="../../?quelle=${e.id}#katalog">${num(more)} weitere im Katalog</a></li>` : ''}</ul>` : ''}
+</div>
+<p class="allin"><a href="../../atlas/?e=${e.id}&amp;focus=1">Verknüpfungen auf der Karte ansehen</a></p>
+</section>`;
+}
+
+function entryPage(e, byId, items, changeLog) {
+  const card = (id) => {
+    const o = byId.get(id);
+    return `<li><a href="../${id}/">${mark(o)}<b>${esc(o.name)}</b><span>${TYPE_LABEL[o.type]}, ${esc(o.provider.name)}</span></a></li>`;
+  };
   const fact = (label, value) => (value ? `<div><dt>${label}</dt><dd>${value}</dd></div>` : '');
-  const links = [['Website', e.urls.home], ['Dokumentation', e.urls.docs], ['Spezifikation', e.urls.spec], ['Quellcode', e.urls.repo]]
+  const links = (e.type === 'api'
+    ? [['API-Doku', e.urls.docs], ['Spezifikation', e.urls.spec], ['API testen', e.api?.test], ['Website', e.urls.home], ['Quellcode', e.urls.repo]]
+    : [['Website', e.urls.home], ['Dokumentation', e.urls.docs], ['Spezifikation', e.urls.spec], ['Quellcode', e.urls.repo]])
     .filter(([, url]) => url)
-    .map(([label, url]) => `<li><a href="${esc(url)}" rel="noopener">${label}</a></li>`).join('');
+    .map(([label, url]) => [label, url, ' rel="noopener"']);
   const checked = e.status.checked ? `, geprüft am ${new Date(e.status.checked).toLocaleDateString('de-AT', { timeZone: 'Europe/Vienna' })}` : '';
+  const related = new Set([e.id, ...(e.builds_on ?? []), ...e.used_by]);
+  const base = e.builds_on?.[0];
+  const filtered = (param, value, label) => `<a href="../../?${param}=${encodeURIComponent(value)}#katalog">${esc(label)}</a>`;
+  const similar = items.filter((o) => !related.has(o.id) && o.theme === e.theme && o.type === e.type)
+    .sort((a, b) => (b.builds_on?.[0] === base && base ? 1 : 0) - (a.builds_on?.[0] === base && base ? 1 : 0) || b.score - a.score).slice(0, 4);
+  const LEVEL_ONE = { bund: 'Bund', land: 'Land', gemeinde: 'Stadt oder Gemeinde', forschung: 'Forschung', community: 'Community', unternehmen: 'Unternehmen' };
   return page({
     title: `${e.name} | ${config.title}`,
     description: e.summary,
     root: '../../',
-    body: `<main class="entry">
-<p class="back"><a href="../../">Zurück zum Katalog</a></p>
-<h1>${esc(e.name)}</h1>
-<p class="lede">${esc(e.summary)}</p>
-<ul class="links">${links}</ul>
+    head: watchedFor(e, byId).length ? `<link rel="alternate" type="application/atom+xml" href="../../feeds/${e.id}.xml" title="Änderungen an den Quellen von ${esc(e.name)}">\n` : '',
+    body: `${sub({
+      root: '../../',
+      cls: 'detail',
+      view: viewOf(e),
+      crumbs: `<a href="../../#katalog">Katalog</a> ${filtered('thema', e.theme, themeLabel(e.theme))}`,
+      tile: tile(e),
+      title: esc(e.name),
+      lede: esc(e.summary),
+      links: LINKS(links),
+      body: `<aside class="dside" aria-label="Eckdaten">
 <dl class="facts">
-  ${fact('Anbieter', `${esc(e.provider.name)} (${LEVEL_LABEL[e.provider.level]})`)}
-  ${fact('Art', TYPE_LABEL[e.type] + (e.commercial ? ', kommerzielles Angebot' : ''))}
-  ${fact('Zugang', AUTH_LABEL[e.access.auth])}
-  ${fact('Lizenz', esc(e.access.license ?? e.metrics?.license ?? ''))}
-  ${fact('Formate', esc((e.access.formats ?? []).join(', ')))}
-  ${fact('Region', esc(e.region))}
   ${fact('Status', `${statusBadge(e)}${checked}`)}
-  ${fact('GitHub', e.metrics ? `${e.metrics.stars} Sterne` : '')}
-  ${fact('Bewertung', `${e.score} von 100`)}
-  ${fact('Schlagwörter', esc(e.tags.join(', ')))}
+  ${fact('Anbieter', esc(e.provider.name))}
+  ${fact('Ebene', filtered('ebene', e.provider.level, LEVEL_ONE[e.provider.level]))}
+  ${fact('Art', filtered('art', e.type, TYPE_LABEL[e.type]) + (e.commercial ? ', kommerzielles Angebot' : '') + (e.ai ? ', mit KI-Bezug' : ''))}
+  ${fact('Zugang', e.access.auth === 'unknown' ? '' : filtered('zugang', e.access.auth, AUTH_LABEL[e.access.auth]))}
+  ${fact('Lizenz', esc(e.access.license ?? e.metrics?.license ?? ''))}
+  ${fact('Formate', (e.access.formats ?? []).map((f) => filtered('format', f, f)).join(', '))}
+  ${fact('Region', e.region ? filtered('region', e.land, e.region === 'AT' ? 'Österreichweit' : e.region) : '')}
+  ${fact('Seit', e.year ?? '')}
+  ${fact('GitHub', e.metrics ? `${num(e.metrics.stars)} Sterne` : '')}
   ${fact('Inhalte', e.resources.length ? `<a href="#inhalte">${kindSummary(e.resources)}</a>` : '')}
+  ${fact('Reihung', `${e.score} von 100 <a class="why" href="../../ueber/#reihung">Wie das entsteht</a>`)}
+  ${fact('Schlagwörter', e.tags.map((t) => filtered('tag', t, t)).join(', '))}
 </dl>
-${e.example ? `<h2>Beispielaufruf</h2><pre><code>${esc(e.example)}</code></pre>` : ''}
+</aside>
+${e.api ? apiSection(e) : ''}
+<div class="dmain">
+${!e.api && e.example ? codeBox('Beispielaufruf', e.example) : ''}
+${relations(e, byId)}
 ${resourcesSection(e)}
-${neighbourSvg(e, byId)}
-${e.builds_on?.length ? `<h2>Baut auf</h2><ul class="rel">${e.builds_on.map(link).join('')}</ul>` : ''}
-${e.used_by.length ? `<h2>Wird genutzt von</h2><ul class="rel">${e.used_by.map(link).join('')}</ul>` : ''}
-<p class="note">${e.provenance.generated === 'llm' ? 'Diese Beschreibung wurde automatisch erstellt.' : ''}${e.provenance.source === 'datagvat' ? 'Beschreibung übernommen aus der Meldung auf data.gv.at.' : ''}
-Aufgenommen am ${new Date(e.provenance.added).toLocaleDateString('de-AT')}.
-<a href="../../api/v1/entries/${e.id}.json">Eintrag als JSON</a> <a href="../../atlas/?e=${e.id}">Im Atlas zeigen</a></p>
-</main>`,
+${changesSection(e, byId, changeLog.events)}
+${similar.length ? `<h2>Ähnliche Einträge</h2><ul class="cards">${similar.map((o) => card(o.id)).join('')}</ul>` : ''}
+${badgeSection(e, byId)}
+<p class="note">${e.provenance.generated === 'llm' ? 'Diese Beschreibung wurde automatisch erstellt. ' : ''}${e.provenance.source === 'datagvat' ? 'Beschreibung übernommen aus der Meldung auf data.gv.at. ' : ''}Aufgenommen am ${new Date(e.provenance.added).toLocaleDateString('de-AT')}.
+<a href="../../api/v1/entries/${e.id}.json">Eintrag als JSON</a> <a href="${esc(config.repo)}/issues/new">Fehler melden</a></p>
+</div>`,
+    })}
+${e.resources.length ? `<script src="${asset('../../', 'detail.js')}" type="module"></script>` : ''}`,
+  });
+}
+
+function developersPage(items, resourceCount) {
+  const sample = items.find((e) => e.id === 'wiener-linien-echtzeit') ?? items[0];
+  // Long addresses may break after a slash, never inside a word.
+  const row = (path, what) => `<div><dt><a href="../${path}"><code>/${path.replaceAll('/', '/<wbr>')}</code></a></dt><dd>${what}</dd></div>`;
+  const key = slugify(config.title);
+  return page({
+    title: `Für Entwickler | ${config.title}`,
+    description: 'Der ganze Katalog als JSON, als llms.txt und als MCP-Server. Ohne Anmeldung, ohne Schlüssel.',
+    root: '../',
+    active: 'entwickler',
+    body: sub({
+      root: '../',
+      title: 'Für Entwickler und Agenten',
+      lede: 'Alles, was diese Seite zeigt, gibt es auch maschinenlesbar. Ohne Anmeldung, ohne Schlüssel, einmal täglich neu gebaut.',
+      body: `${section('start', 'Gleich ausprobieren', `<p>Dieser Aufruf listet die Namen aller APIs im Katalog.</p>
+${codeBox('Shell', `curl -s ${SITE_URL}/api/v1/catalog.json \\\n  | jq '.entries[] | select(.type == "api") | .name'`)}`)}
+${MCP_URL ? section('mcp', 'MCP-Server', `<p>Damit durchsucht ein KI-Assistent den Katalog selbst. Vier Werkzeuge stehen bereit: <code>search_catalog</code>, <code>search_resources</code>, <code>get_entry</code> und <code>list_related</code>.</p>
+${codeBox('Claude Code', `claude mcp add --transport http ${key} ${MCP_URL}`)}
+${codeBox('Konfiguration als JSON', JSON.stringify({ mcpServers: { [key]: { type: 'http', url: MCP_URL } } }, null, 2))}`) : section('mcp', 'MCP-Server', `<p>Ein MCP-Server mit den Werkzeugen <code>search_catalog</code>, <code>search_resources</code>, <code>get_entry</code> und <code>list_related</code> liegt im <a href="${esc(config.repo)}/tree/main/mcp">Repository</a> und lässt sich selbst betreiben.</p>`)}
+${section('api', 'JSON-API', `<dl class="paths">
+${row('api/v1/catalog.json', `Alle ${num(items.length)} Einträge mit Beschreibung, Adressen, Zugang, Status, Reihung und Verknüpfungen (<code>builds_on</code>, <code>used_by</code>)`)}
+${row(`api/v1/entries/${sample.id}.json`, 'Ein einzelner Eintrag samt seiner Inhalte im Feld <code>resources</code>. Die Kennung steht in der Adresse jeder Eintragsseite')}
+${row('api/v1/resources.json', `Alle ${num(resourceCount)} Endpunkte, Kartenebenen und Datensätze der Quellen als kompakte Liste`)}
+${row('api/v1/atlas.json', 'Die Daten hinter der Karte: Einträge, Themen, Gemeinden mit Koordinaten und Datensatzzahl')}
+${row('api/v1/schema.json', 'JSON Schema eines Eintrags')}
+${row('api/v1/changes.json', 'Was die beobachteten Quellen neu anbieten oder nicht mehr anbieten, neueste zuerst')}
+${row('api/v1/lebensdauer.json', 'Wie viele der auf data.gv.at gemeldeten Anwendungen noch antworten, nach Meldejahr und Quelle')}
+</dl>
+<p>Die Adressen unter <code>/api/v1/</code> bleiben stabil. Neue Felder können dazukommen, bestehende werden nicht umbenannt.</p>`)}
+${section('llms', 'llms.txt', `<p>Unter <a href="../llms.txt"><code>/llms.txt</code></a> steht der Katalog als eine Textdatei: je Eintrag eine Zeile mit Name, Art, Anbieter, Beschreibung und der Adresse des JSON. Gedacht für Sprachmodelle, die sich schnell einen Überblick holen.</p>`)}
+${section('feeds', 'Feeds und Abzeichen', `<p>Unter <a href="../aenderungen.xml"><code>/aenderungen.xml</code></a> stehen alle <a href="../aenderungen/">Änderungen an den Quellen</a> als Atom-Feed. Jeder Eintrag, der selbst beobachtet wird oder auf einer beobachteten Quelle aufbaut, hat einen eigenen Feed unter <code>/feeds/&lt;kennung&gt;.xml</code>. Wer ein Projekt betreibt, abonniert also am besten den Feed des eigenen Eintrags.</p>
+<p>Quellen, auf denen Projekte aufbauen, haben ein Abzeichen unter <code>/badge/&lt;kennung&gt;.svg</code>, das die Zahl dieser Projekte zeigt. Den fertigen Code zum Einbinden gibt es auf der jeweiligen Eintragsseite.</p>`)}
+${section('daten', 'Die Rohdaten', `<p>Quelle der Wahrheit ist das <a href="${esc(config.repo)}">Git-Repository</a>: eine YAML-Datei je Eintrag unter <code>catalog/entries/</code>, dazu Prüfstatus, GitHub-Kennzahlen und die ausgelesenen Inhalte der Quellen. Jede Änderung ist dort nachvollziehbar.</p>
+<p>Die beschriebenen APIs und Datensätze selbst gehören ihren Anbietern und stehen unter deren Lizenzen. Die Lizenz steht, wo bekannt, beim Eintrag.</p>`)}`,
+    }),
+  });
+}
+
+// A share per row: number, bar, name and what it means. The number stands beside the bar, colour carries nothing alone.
+const shares = (rows, total) => `<ul class="shares">${rows.map(([n, label, text]) => `<li><b>${num(n)}</b><span class="sbar" aria-hidden="true"><i style="--w:${(100 * n) / total}%"></i></span><p><strong>${label}.</strong> ${text}</p></li>`).join('')}</ul>`;
+
+function aboutPage(items) {
+  const n = (f) => items.filter(f).length;
+  const from = (source) => n((e) => e.provenance.source === source);
+  const state = (id) => n((e) => e.status.state === id);
+  const checks = [
+    ['live', 'Erreichbar', 'Die Seite antwortet und zeigt keine Fehlerseite.'],
+    ['blocked', 'Nicht prüfbar', 'Die Seite weist automatische Abrufe ab, meist durch einen Bot-Schutz. Ob sie für Menschen funktioniert, weiß der Katalog dann nicht.'],
+    ['degraded', 'Seite nicht gefunden', 'Die Adresse meldet, dass es die Seite nicht mehr gibt. Nach 7 Tagen wird der Eintrag archiviert.'],
+    ['down', 'Nicht erreichbar', 'Der Server antwortet nicht. Nach 30 Tagen wird der Eintrag archiviert.'],
+    ['unverified', 'Noch ungeprüft', 'Neu aufgenommen, die erste Prüfung steht noch aus.'],
+  ].map(([id, label, text]) => [state(id), label, text]).filter(([count], i) => count || i < 4);
+  return page({
+    title: `Über | ${config.title}`,
+    description: 'Was der Agent Hub Austria ist, wie Einträge hineinkommen, wie geprüft und wie gereiht wird.',
+    root: '../',
+    active: 'ueber',
+    body: sub({
+      root: '../',
+      title: 'Was das hier ist',
+      lede: 'Ein offener Katalog dafür, womit man in Österreich Software bauen kann: öffentliche APIs und Daten von Bund, Ländern und Gemeinden, und die Projekte, die daraus entstanden sind.',
+      body: `${section('wozu', 'Wozu es gut ist', `<p>Zwei Dinge soll der Katalog leisten. Zeigen, was es gibt, damit niemand eine Schnittstelle zum dritten Mal sucht. Und zeigen, was andere schon daraus gebaut haben, damit man darauf aufsetzen kann, statt von vorn zu beginnen.</p>
+<p>Er ist ein privates Hobbyprojekt ohne kommerzielles Interesse und pflegt sich weitgehend selbst.</p>`)}
+${section('quellen', 'Woher die Einträge kommen', `${shares([
+    [from('datagvat'), 'Anwendungen von data.gv.at', 'Dort melden Entwickler, was sie aus offenen Daten gebaut haben. Übernommen wird nur, was eine eigene, erreichbare Adresse hat.'],
+    [from('seed'), 'Quellen von Hand angelegt', 'Die APIs und Datenportale von Bund, Ländern und Städten, jeweils mit geprüfter Adresse.'],
+    [from('github'), 'Projekte von GitHub', 'Eine tägliche Suche findet Repositories mit Österreich-Bezug. Aufgenommen wird ein Fund erst, wenn der Bezug wörtlich in seiner eigenen Beschreibung steht.'],
+    [from('submission'), 'Vorschläge', `Jede und jeder kann einen <a href="${esc(config.repo)}/issues/new?template=eintrag.yml">Eintrag vorschlagen</a>. Es genügt eine Adresse.`],
+  ], items.length)}
+<p>Was die Quellen im Einzelnen anbieten, liest der Katalog aus deren Selbstbeschreibung: OpenAPI-Dokumente, die Verzeichnisse von Geodiensten und die Datensatzlisten von data.gv.at. So werden auch einzelne Endpunkte, Kartenebenen und Datensätze durchsuchbar.</p>`)}
+${section('pruefung', 'Wie geprüft wird', `<p>Einmal täglich ruft eine automatische Prüfung jede Adresse auf. So steht es um die ${num(items.length)} Einträge:</p>
+${shares(checks, items.length)}`)}
+${section('reihung', 'Wie gereiht wird', `<p>Die Reihung ist eine Zahl von 0 bis 100 und entsteht ohne menschliches Zutun. Vier Dinge zählen, je breiter, desto mehr:</p>
+<ol class="weights">${[
+    [WEIGHT.reuse, 'Wiederverwendung', 'Wie viele andere Einträge bauen darauf auf?'],
+    [WEIGHT.substance, 'Auskunft', 'Gibt es Dokumentation, einen Beispielaufruf, eine bekannte Lizenz, klaren Zugang?'],
+    [WEIGHT.fresh, 'Aktualität', 'Bei Repositories der letzte Commit, bei gemeldeten Anwendungen das Meldejahr.'],
+    [WEIGHT.stars, 'Zuspruch', 'Bei Repositories die GitHub-Sterne. Bei allem anderen entfällt dieser Teil.'],
+  ].map(([w, label, text]) => `<li style="--w:${w}"><b>${label}</b><span>bis ${w} Punkte</span><p>${text}</p></li>`).join('')}</ol>
+<p>Die Summe wird auf 100 umgerechnet. Ist ein Eintrag nicht erreichbar, fällt die Zahl auf null. Zugriffszahlen dieser Seite fließen nicht ein, sie werden nicht erhoben.</p>`)}
+${section('grenzen', 'Was der Katalog nicht kann', `<ul>
+<li>Beschreibungen stammen aus den Quellen selbst oder wurden automatisch erstellt. Sie können Fehler enthalten.</li>
+<li>Die Markierung „KI-Bezug“ beruht auf Stichwörtern in der Beschreibung und ist unvollständig.</li>
+<li>Erreichbar heißt, dass die Adresse antwortet. Ob ein Dienst inhaltlich noch gepflegt wird, prüft niemand.</li>
+<li>Einträge mit dem Status „nicht prüfbar“ können tot sein, ohne dass der Katalog es merkt.</li>
+<li>Die meisten Gemeinden veröffentlichen vor allem ihre Budgetdaten. Viele Lichtpunkte auf der Karte bedeuten also nicht viele verschiedene Datenarten.</li>
+</ul>
+<p>Etwas stimmt nicht? <a href="${esc(config.repo)}/issues/new">Fehler melden</a></p>`)}
+${section('dank', 'Daten und Dank', `<p>Datensatzzahlen und Anwendungen: <a href="https://www.data.gv.at" rel="noopener">data.gv.at</a>. Grenzen der Bundesländer und Lage der Gemeinden: Statistik Austria, vereinfacht von Flooh Perlot, CC BY 4.0. Schrift: IBM Plex Sans.</p>`)}`,
+    }),
   });
 }
 
@@ -297,42 +644,330 @@ function resourcesSection(e) {
   }).join('\n');
   return `<h2 id="inhalte">Was es hier gibt</h2>
 <p class="rcount"><span id="rcount">${kindSummary(rs)}</span>, automatisch aus der Selbstbeschreibung der Quelle gelesen am ${new Date(e.resources_fetched).toLocaleDateString('de-AT', { timeZone: 'Europe/Vienna' })}.</p>
-${rs.length > 12 ? '<label class="search small"><span class="sr">Inhalte durchsuchen</span><input id="rq" type="search" placeholder="Inhalte durchsuchen" autocomplete="off"></label>' : ''}
+${rs.length > 12 ? `<label class="find small">${icon('suche')}<span class="sr">Inhalte durchsuchen</span><input id="rq" type="search" placeholder="Inhalte durchsuchen" autocomplete="off"></label>` : ''}
 <ul class="resources" id="resources">${items}</ul>
-<p class="empty" id="rempty" hidden>Kein Inhalt passt zu dieser Suche.</p>
-<script src="${asset('../../', 'detail.js')}" defer></script>`;
+<p class="more"><button type="button" class="btn" id="rall" hidden></button></p>
+<p class="empty" id="rempty" hidden>Kein Inhalt passt zu dieser Suche.</p>`;
+}
+
+// Everything the atlas draws, in one compact file.
+export function atlasData(items) {
+  const publishers = readJson(join(CATALOG, 'publishers.json'), []).filter((p) => p.level === 'gemeinde' && p.lon).map((p) => [p.name, p.land, p.lon, p.lat, p.count]);
+  return {
+    themes: THEMES.map(({ id, label, color }) => ({ id, label, color })),
+    laender: GEO,
+    places: PLACES,
+    capitals: Object.fromEntries(Object.entries(CAPITALS).filter(([, place]) => PLACES[place])),
+    publishers,
+    entries: items.map((e) => ({ id: e.id, name: e.name, type: e.type, theme: e.theme, level: e.provider.level, provider: e.provider.name, land: e.land, place: e.place ?? null, ai: e.ai === true, score: e.score, year: e.year, summary: e.summary, builds_on: e.builds_on ?? [], used_by: e.used_by })),
+  };
 }
 
 function atlasPage(items, resourceCount) {
-  const themes = THEMES.map(({ id, label, color }) => ({ id, label, color }));
   return page({
-    title: `Atlas | ${config.title}`,
-    description: 'Alle Quellen mit ihren Endpunkten, Kartenebenen und Datensätzen und die Projekte, die darauf aufbauen, in einem Bild.',
+    title: `Karte | ${config.title}`,
+    description: 'Vier Ansichten auf den Katalog: wo in Österreich offene Daten entstehen, was es zu welchem Thema gibt, wer worauf aufbaut und wie alles seit 2012 gewachsen ist.',
     root: '../',
     bodyClass: 'atlas-page',
-    body: `<main class="atlas">
-<h1 class="sr">Atlas der Quellen und Projekte</h1>
+    active: 'karte',
+    body: `<main class="atlas" id="inhalt">
+<h1 class="sr">Karte und Atlas der Quellen und Projekte</h1>
 <div class="abar">
-  <label class="asearch"><span class="sr">Im Atlas suchen</span>
-    <input id="aq" type="search" placeholder="Suchen lässt Treffer aufleuchten" autocomplete="off">
-  </label>
-  <div class="azoom" role="group" aria-label="Ansicht">
-    <button type="button" id="azout" aria-label="Verkleinern">−</button>
-    <button type="button" id="azin" aria-label="Vergrößern">+</button>
-    <button type="button" id="afit">Alles zeigen</button>
+  <div class="atabs" role="group" aria-label="Ansicht wählen">
+    <button type="button" data-view="map" aria-pressed="true">Landkarte</button>
+    <button type="button" data-view="galaxy" aria-pressed="false">Galaxie</button>
+    <button type="button" data-view="flow" aria-pressed="false">Geflecht</button>
+    <button type="button" data-view="time" aria-pressed="false">Zeitreise</button>
   </div>
-  <p id="astatus" class="astatus" aria-live="polite">Atlas wird geladen</p>
-  <div id="alegend" class="alegend" role="group" aria-label="Thema hervorheben"></div>
+  <label class="asearch">${icon('suche')}<span class="sr">In der Karte suchen</span>
+    <input id="aq" type="search" placeholder="Gemeinde oder Eintrag suchen" autocomplete="off" data-search>
+  </label>
+  <button type="button" class="athemes" popovertarget="aguide">Themen</button>
 </div>
-<div class="astage">
-  <canvas id="atlas" tabindex="0" data-themes="${esc(JSON.stringify(themes))}"
-    aria-label="Atlas mit ${items.length} Einträgen und ${resourceCount} Inhalten. Jede Zeile in einem Block ist ein Endpunkt, eine Kartenebene oder ein Datensatz, Linien zeigen, was worauf aufbaut. Dieselben Daten stehen als Liste auf der Startseite."></canvas>
-  <aside id="apanel" class="apanel" hidden></aside>
+<div class="abody">
+  <div class="aside">
+    <aside id="apanel" class="apanel" aria-label="Ausgewählt" hidden></aside>
+    <div id="aguide" class="aguide" popover>
+      <h2 id="athemes">Themen</h2>
+      <div id="alegend" class="alegend" role="group" aria-labelledby="athemes"></div>
+      <h2 id="aways">Einstiege</h2>
+      <div class="apresets" role="group" aria-labelledby="aways">
+        <button type="button" data-preset="gemeinde" aria-pressed="false">Meine Gemeinde finden</button>
+        <button type="button" data-preset="wien" aria-pressed="false">Wer nutzt Wiener Daten?</button>
+        <button type="button" data-preset="ki" aria-pressed="false">KI-Projekte</button>
+      </div>
+    </div>
+  </div>
+  <div class="astage">
+    <canvas id="atlas" tabindex="0"
+      aria-label="Karte mit ${items.length} Einträgen und ${resourceCount} Inhalten in vier Ansichten: Landkarte zeigt jede Gemeinde mit offenen Daten. Galaxie zeigt jeden Eintrag als Kreis, gruppiert nach Thema oder Quelle. Geflecht zeigt Quellen und die Projekte, die darauf aufbauen. Zeitreise zeigt das Wachstum über die Jahre. Dieselben Daten stehen als Liste im Katalog."></canvas>
+    <p id="astatus" class="astatus" aria-live="polite">Karte wird geladen</p>
+    <div class="azoom" role="group" aria-label="Ausschnitt">
+      <button type="button" id="azout" aria-label="Verkleinern">−</button>
+      <button type="button" id="azin" aria-label="Vergrößern">+</button>
+      <button type="button" id="afit">Alles zeigen</button>
+    </div>
+    <div id="agroup" class="agroup" role="group" aria-label="Gruppieren" hidden>
+      <button type="button" data-group="quelle" aria-pressed="true">Nach Quelle</button>
+      <button type="button" data-group="thema" aria-pressed="false">Nach Thema</button>
+    </div>
+    <div id="atime" class="atime" hidden>
+      <button type="button" id="aplay">Abspielen</button>
+      <label><span class="sr">Jahr</span><input id="ayear" type="range" step="1"></label>
+      <output id="ayearlabel" for="ayear"></output>
+    </div>
+    <p id="atip" class="atip" hidden></p>
+  </div>
 </div>
-<p class="ahint">Ziehen verschiebt, Mausrad oder zwei Finger zoomen, Antippen zeigt Details und Verknüpfungen. Dieselben Daten gibt es als <a href="../">Liste</a>.</p>
 </main>
 <script src="${asset('../', 'atlas.js')}" defer></script>`,
   });
+}
+
+// ---- Lebensdauer: what became of the applications registered on data.gv.at ----
+
+const FATES = [
+  { id: 'lebt', label: 'antwortet', color: 'var(--alive)' },
+  { id: 'unklar', label: 'nicht prüfbar', color: 'var(--unsure)' },
+  { id: 'tot', label: 'antwortet nicht mehr', color: 'var(--gone)' },
+];
+
+// The fate of one registered application: its address still answers, refuses the check, or no longer answers.
+// Applications without an address of their own, and duplicates, cannot tell and are left out (null).
+export function fateOf(record, statusMap, ids) {
+  if (record.status === 'aufgenommen') {
+    if (!ids.has(record.entry)) return null;
+    const s = statusMap[record.entry];
+    // Taken over today and not yet checked: the import itself has just seen it answer.
+    if (!s) return 'lebt';
+    if (s.archived || s.status === 'down' || s.status === 'degraded') return 'tot';
+    return s.status === 'blocked' ? 'unklar' : 'lebt';
+  }
+  return /antwortet nicht|nicht gefunden/.test(record.reason ?? '') ? 'tot' : null;
+}
+
+const tally = (list) => {
+  const t = { n: list.length, lebt: 0, unklar: 0, tot: 0 };
+  for (const r of list) t[r.fate]++;
+  return t;
+};
+
+export function survival(imported, statusMap, ids, names = new Map()) {
+  const rows = Object.values(imported).map((r) => ({ year: r.year ?? null, sources: r.sources ?? [], fate: fateOf(r, statusMap, ids) })).filter((r) => r.fate);
+  const years = [...new Set(rows.map((r) => r.year).filter(Boolean))].sort((a, b) => a - b)
+    .map((year) => ({ year, ...tally(rows.filter((r) => r.year === year)) }));
+  const sources = [...new Set(rows.flatMap((r) => r.sources))]
+    .map((id) => ({ id, name: names.get(id) ?? id, ...tally(rows.filter((r) => r.sources.includes(id))) }))
+    .filter((s) => s.n >= 10)
+    .sort((a, b) => b.lebt / b.n - a.lebt / a.n || b.n - a.n);
+  return { registered: Object.keys(imported).length, total: tally(rows), years, sources };
+}
+
+const pct = (part, whole) => (whole ? Math.round((100 * part) / whole) : 0);
+
+// One horizontal bar per row, split into the three fates. Numbers stand next to each bar so colour is never the only cue.
+function fateBars(rows, label) {
+  return `<ol class="fates">${rows.map((r) => `
+  <li><span class="flabel">${label(r)}</span><span class="fbar">${FATES.map((f) => (r[f.id] ? `<i class="f-${f.id}" style="--w:${(100 * r[f.id]) / r.n}%;--c:${f.color}" title="${r[f.id]} von ${r.n}: ${f.label}"></i>` : '')).join('')}</span><span class="fval"><b>${pct(r.lebt, r.n)} %</b> von ${num(r.n)}</span></li>`).join('')}
+</ol>`;
+}
+
+function fateTable(rows, head, label) {
+  return `<details class="ftable"><summary>Als Tabelle</summary><table class="tbl"><thead><tr><th>${head}</th><th>Gemeldet</th>${FATES.map((f) => `<th>${f.label}</th>`).join('')}</tr></thead><tbody>${rows.map((r) => `<tr><td>${label(r)}</td><td>${num(r.n)}</td>${FATES.map((f) => `<td>${num(r[f.id])}</td>`).join('')}</tr>`).join('')}</tbody></table></details>`;
+}
+
+// Share of each year's applications that still answer. The line is stretched to the box; dots, labels and the reading
+// for each year are HTML on top of it, so they keep their size on every screen.
+function curve(years) {
+  const at = (i) => ((i + 0.5) / years.length) * 100, share = (y) => pct(y.lebt, y.n);
+  const line = years.map((y, i) => `${at(i).toFixed(2)} ${100 - share(y)}`).join('L');
+  const low = years.reduce((m, y, i) => (share(y) < share(years[m]) ? i : m), 0);
+  return `<div class="curve">
+<div class="cplot">
+<svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path class="cgrid" d="M0 0H100M0 50H100M0 100H100"/><path class="carea" d="M${at(0)} 100L${line}L${at(years.length - 1)} 100Z"/><path class="cline" d="M${line}"/></svg>
+<p class="cy" aria-hidden="true"><span>100 %</span><span>50 %</span><span>0</span></p>
+<ol>${years.map((y, i) => `<li${i === low ? ' class="named low"' : i === 0 || i === years.length - 1 ? ' class="named"' : ''} style="--y:${share(y)}%"><i></i><b>${share(y)} %</b><span class="ctip"><strong>${y.year}</strong> ${num(y.lebt)} von ${num(y.n)} antworten</span><span class="cx">${y.year}</span></li>`).join('')}</ol>
+</div>
+</div>`;
+}
+
+function lifespanPage(data) {
+  const { total, years, sources } = data;
+  const shown = years.filter((y) => y.n >= 5);
+  const early = shown.slice(0, 4);
+  const earlyT = tally([]);
+  for (const y of early) for (const f of ['n', 'lebt', 'unklar', 'tot']) earlyT[f] += y[f];
+  const recent = shown.filter((y) => y.year >= new Date().getFullYear() - 3);
+  const recentT = tally([]);
+  for (const y of recent) for (const f of ['n', 'lebt', 'unklar', 'tot']) recentT[f] += y[f];
+  const legend = `<ul class="flegend">${FATES.map((f) => `<li><i class="f-${f.id}" style="--c:${f.color}"></i>${f.label}</li>`).join('')}</ul>`;
+  return page({
+    title: `Was aus den Apps wurde | ${config.title}`,
+    description: `Von ${num(total.n)} auf data.gv.at gemeldeten Anwendungen mit eigener Adresse antworten noch ${pct(total.lebt, total.n)} Prozent. Ausgewertet nach Meldejahr und Datenquelle.`,
+    root: '../',
+    active: 'lebensdauer',
+    body: sub({
+      root: '../',
+      title: 'Was aus den Apps wurde',
+      lede: `Seit 2012 melden Entwicklerinnen und Entwickler auf data.gv.at, was sie aus offenen Daten gebaut haben. Von ${num(total.n)} Anwendungen mit eigener Adresse antworten heute noch ${num(total.lebt)}, also ${pct(total.lebt, total.n)} Prozent.`,
+      cls: 'over',
+      body: `<section class="chart" id="jahre">
+<h2>Je jünger, desto eher noch da</h2>
+<p>Anteil der gemeldeten Anwendungen, deren Adresse heute noch antwortet, nach Meldejahr</p>
+${curve(shown)}
+${fateTable(shown, 'Jahr', (r) => r.year)}
+</section>
+<div class="stats">
+  <p><b>${pct(earlyT.lebt, earlyT.n)} %</b> der ${num(earlyT.n)} Anwendungen aus ${early[0]?.year} bis ${early.at(-1)?.year} antworten noch</p>
+  <p><b>${pct(recentT.lebt, recentT.n)} %</b> der ${num(recentT.n)} Anwendungen aus ${recent[0]?.year} bis ${recent.at(-1)?.year}</p>
+  <p><b>${num(total.tot)}</b> Adressen antworten nicht mehr</p>
+</div>
+${section('quellen', 'Nach Datenquelle', `<p>Anwendungen, die Daten dieser Quelle nutzen, laut ihrer Meldung. Eine Anwendung kann mehrere Quellen nutzen. Gezeigt sind Quellen mit mindestens zehn Anwendungen.</p>
+${legend}
+${fateBars(sources, (r) => `<a href="../e/${r.id}/">${esc(r.name)}</a>`)}
+${fateTable(sources, 'Quelle', (r) => `<a href="../e/${r.id}/">${esc(r.name)}</a>`)}`)}
+${section('methode', 'Wie das gezählt wird', `<ul>
+<li><strong>Grundlage</strong> sind alle ${num(data.registered)} Anwendungen, die der Katalog auf data.gv.at gefunden hat. Das Meldejahr und die genutzten Quellen stammen aus der Meldung.</li>
+<li><strong>Antwortet</strong> heißt: Die gemeldete Adresse liefert eine Seite und keine erkennbare Fehlerseite. Ob die Anwendung dahinter noch funktioniert oder gepflegt wird, prüft niemand. Eine Adresse, die inzwischen auf etwas ganz anderes zeigt, zählt also noch als lebendig.</li>
+<li><strong>Antwortet nicht mehr</strong> heißt: Die Adresse war bei drei Versuchen im Abstand von einer Woche nicht erreichbar, oder sie zeigt seit einer Woche „nicht gefunden“, oder ein Eintrag im Katalog ist seither ausgefallen.</li>
+<li><strong>Nicht prüfbar</strong> sind Adressen, die automatische Abrufe abweisen.</li>
+<li><strong>Nicht gezählt</strong> sind Meldungen ohne eigene Adresse, nur mit einem Link auf ein Social-Media-Konto oder eine Archivkopie, und doppelte Meldungen.</li>
+<li>Viele Anwendungen sind nie als Dauerbetrieb gedacht gewesen: Abschlussarbeiten, Wettbewerbsbeiträge, Prototypen. Dass sie verschwinden, ist kein Versagen. Die Zahlen zeigen, wie viel davon heute noch nachzunutzen ist.</li>
+</ul>
+<p>Die Zahlen werden täglich neu berechnet und stehen als <a href="../api/v1/lebensdauer.json">JSON</a> bereit. Die lebenden Anwendungen stehen im <a href="../?sort=neu#katalog">Katalog</a>.</p>`)}`,
+    }),
+  });
+}
+
+// ---- Abzeichen: a small image sources can put on their own site ----
+
+const projectsUsing = (e, byId) => e.used_by.filter((id) => ['project', 'product'].includes(byId.get(id)?.type)).length;
+
+export function badgeSvg(count) {
+  const left = 'Agent Hub Austria';
+  const right = `${num(count)} ${count === 1 ? 'Projekt baut' : 'Projekte bauen'} darauf`;
+  // Fonts differ between systems; textLength pins every text to the width the badge was laid out for.
+  const width = (text) => Math.round(text.length * 6.4);
+  const lw = 6 + 10 + 5 + width(left) + 7;
+  const rw = 7 + width(right) + 7;
+  return `<svg xmlns="http://www.w3.org/2000/svg" width="${lw + rw}" height="20" role="img" aria-label="${esc(left)}: ${esc(right)}">
+<title>${esc(left)}: ${esc(right)}</title>
+<clipPath id="r"><rect width="${lw + rw}" height="20" rx="3"/></clipPath>
+<g clip-path="url(#r)"><rect width="${lw}" height="20" fill="#0b1020"/><rect x="${lw}" width="${rw}" height="20" fill="#17704f"/></g>
+<rect x="6" y="5" width="10" height="10" fill="#c8102e"/><rect x="6" y="8.33" width="10" height="3.33" fill="#fff"/>
+<g fill="#fff" font-family="Verdana,Geneva,DejaVu Sans,sans-serif" font-size="11"><text x="21" y="14" textLength="${width(left)}" lengthAdjust="spacingAndGlyphs">${esc(left)}</text><text x="${lw + 7}" y="14" textLength="${width(right)}" lengthAdjust="spacingAndGlyphs">${esc(right)}</text></g>
+</svg>
+`;
+}
+
+function badgeSection(e, byId) {
+  const n = projectsUsing(e, byId);
+  if (!n) return '';
+  const img = `${SITE_URL}/badge/${e.id}.svg`;
+  const link = `${SITE_URL}/e/${e.id}/`;
+  const alt = `${n} ${n === 1 ? 'Projekt baut' : 'Projekte bauen'} auf ${e.name} auf`;
+  return `<details class="fold" id="abzeichen"><summary>Abzeichen für die eigene Website${icon('winkel')}</summary>
+<p>Es zeigt, wie viele Projekte im Katalog auf ${esc(e.name)} aufbauen. Die Zahl wird täglich aktualisiert.</p>
+<p><a href="${esc(link)}"><img src="../../badge/${e.id}.svg" alt="${esc(alt)}"></a></p>
+${codeBox('HTML', `<a href="${link}"><img src="${img}" alt="${alt}"></a>`)}
+${codeBox('Markdown', `[![${alt}](${img})](${link})`)}</details>`;
+}
+
+// ---- Änderungen: what sources added or dropped, and who is affected ----
+
+const dateDe = (d) => new Date(d).toLocaleDateString('de-AT', { timeZone: 'Europe/Vienna' });
+const itemLabel = (r) => `${esc(r.title ?? r.name)}${r.title && r.kind === 'layer' ? ` <code>${esc(r.name)}</code>` : ''}`;
+const itemLink = (r) => (r.url ? `<a href="${esc(r.url)}" rel="noopener">${itemLabel(r)}</a>` : itemLabel(r));
+
+function changeArticle(ev, byId, root, dated = true) {
+  const src = byId.get(ev.entry);
+  const users = src?.used_by.length ?? 0;
+  const list = (items, total, sign, label) => (total ? `<h4>${num(total)} ${label}</h4><ul class="clist">${items.map((r) => `<li><span aria-hidden="true">${sign}</span> ${itemLink(r)}</li>`).join('')}${total > items.length ? `<li>und ${num(total - items.length)} weitere</li>` : ''}</ul>` : '');
+  const parts = [ev.added_total ? `${num(ev.added_total)} neu` : '', ev.removed_total ? `${num(ev.removed_total)} entfernt` : ''].filter(Boolean).join(', ');
+  return `<article class="change">
+  <h3>${dated ? `<time datetime="${ev.date}">${dateDe(ev.date)}</time> ` : ''}<a href="${root}e/${ev.entry}/">${esc(src?.name ?? ev.entry)}</a></h3>
+  <p>${parts}.${users ? ` <a href="${root}e/${ev.entry}/#nutzer">${builders(users)}</a>.` : ''}</p>
+  <details><summary>Was sich geändert hat</summary>${list(ev.removed, ev.removed_total, '−', 'entfernt')}${list(ev.added, ev.added_total, '+', 'neu')}</details>
+</article>`;
+}
+
+// The sources whose changes matter to an entry: itself, if it is watched, and everything it builds on that is.
+const watchedFor = (e, byId) => [e.id, ...(e.builds_on ?? [])].filter((id) => byId.get(id)?.resources_fetched);
+
+function changesSection(e, byId, events) {
+  const watched = watchedFor(e, byId);
+  if (!watched.length) return '';
+  const mine = events.filter((ev) => watched.includes(ev.entry)).slice(0, 5);
+  const names = watched.map((id) => esc(byId.get(id).name)).join(', ');
+  return `<h2 id="aenderungen">Änderungen an ${watched.length === 1 && watched[0] === e.id ? 'dieser Quelle' : 'den Quellen'}</h2>
+<p>Beobachtet ${watched.length === 1 && watched[0] === e.id ? 'wird, was diese Quelle über sich selbst verzeichnet' : `wird: ${names}`}. Neue und verschwundene Inhalte erscheinen hier und im <a href="../../feeds/${e.id}.xml">Feed</a>.</p>
+${mine.length ? mine.map((ev) => changeArticle(ev, byId, '../../')).join('\n') : '<p>Seit Beginn der Beobachtung wurde keine Änderung festgestellt.</p>'}`;
+}
+
+function changesPage(items, byId, events, since) {
+  const watched = items.filter((e) => e.resources_fetched).sort((a, b) => b.used_by.length - a.used_by.length || a.name.localeCompare(b.name, 'de'));
+  const reuse = watched.filter((e) => e.used_by.length), rest = watched.filter((e) => !e.used_by.length);
+  const towns = rest.filter((e) => e.id.startsWith('gemeinden-')), others = rest.filter((e) => !towns.includes(e));
+  // The day of the last reading is said once. Only a source that was read on another day carries its own date.
+  const last = watched.map((e) => e.resources_fetched).sort().at(-1);
+  const own = (e) => (dateDe(e.resources_fetched) === dateDe(last) ? '' : `, gelesen am ${dateDe(e.resources_fetched)}`);
+  const holds = (e) => `${kindSummary(e.resources) || 'keine Inhalte'}${own(e)}`;
+  const plain = (list, name = (e) => e.name) => `<ul class="watched">${list.map((e) => `<li><a href="../e/${e.id}/">${esc(name(e))}</a><span>${holds(e)}</span></li>`).join('')}</ul>`;
+  const days = [...new Set(events.slice(0, 60).map((ev) => ev.date))];
+  return page({
+    title: `Änderungen an den Quellen | ${config.title}`,
+    description: 'Welche Endpunkte, Kartenebenen und Datensätze die Quellen neu anbieten oder nicht mehr anbieten, und welche Projekte davon betroffen sind. Als Feed abonnierbar.',
+    root: '../',
+    active: 'aenderungen',
+    body: sub({
+      root: '../',
+      title: 'Änderungen an den Quellen',
+      lede: 'Wer auf einer Schnittstelle aufbaut, merkt meist erst am Fehler, dass eine Kartenebene oder ein Datensatz verschwunden ist. Hier steht es vorher.',
+      links: LINKS([['Alle Änderungen als Feed', '../aenderungen.xml'], ['Als JSON', '../api/v1/changes.json']]),
+      body: `${section('neu', 'Zuletzt', events.length ? days.map((day) => `<h3 class="day"><time datetime="${day}">${dateDe(day)}</time></h3>${events.slice(0, 60).filter((ev) => ev.date === day).map((ev) => changeArticle(ev, byId, '../', false)).join('\n')}`).join('\n') : `<p>Noch keine Änderung festgestellt${since ? `. Die Beobachtung läuft seit ${dateDe(since)}` : ''}. Verglichen wird nur, wenn eine Quelle vollständig geantwortet hat, damit ein Ausfall nicht als Verschwinden gilt.</p>`)}
+${section('quellen', 'Beobachtete Quellen', `<p>Der Katalog liest jede Woche, was ${num(watched.length)} Quellen über sich selbst verzeichnen${last ? `, zuletzt am ${dateDe(last)}` : ''}: Endpunkte aus OpenAPI-Beschreibungen, Ebenen aus den Verzeichnissen der Geodienste, Datensätze und Herausgeber von data.gv.at. Auf ${num(reuse.length)} davon bauen Einträge im Katalog auf.</p>
+<table class="tbl">
+<thead><tr><th>Quelle</th><th class="n">Bauen darauf</th><th>Feed</th></tr></thead>
+<tbody>
+${reuse.map((e) => `<tr><td><a href="../e/${e.id}/">${esc(e.name)}</a><span class="sub">${holds(e)}</span></td><td class="n">${num(e.used_by.length)}</td><td><a href="../feeds/${e.id}.xml" aria-label="Feed von ${esc(e.name)}">Feed</a></td></tr>`).join('\n')}
+</tbody>
+</table>`)}
+${towns.length ? section('gemeinden', 'Gemeinden nach Bundesland', plain(towns, (e) => (GEO[e.land] ? e.land : e.name))) : ''}
+${others.length ? section('weitere', 'Weitere Quellen', `${plain(others)}
+<p>Jede Quelle hat einen eigenen Feed, er steht auf ihrer Seite unter „Änderungen“. Die Seite eines Projekts zeigt die Änderungen an allen Quellen, auf denen es aufbaut.</p>`) : ''}`,
+    }),
+  });
+}
+
+const xmlEsc = esc;
+
+function atomFeed({ id, title, link, events, byId }) {
+  const updated = events[0] ? `${events[0].date}T00:00:00Z` : '2026-12-21T00:00:00Z';
+  const items = events.slice(0, 50).map((ev) => {
+    const src = byId.get(ev.entry);
+    const name = src?.name ?? ev.entry;
+    const summary = [ev.added_total ? `${ev.added_total} neu` : '', ev.removed_total ? `${ev.removed_total} entfernt` : ''].filter(Boolean).join(', ');
+    const lines = [...ev.removed.map((r) => `− ${r.title ?? r.name}`), ...ev.added.map((r) => `+ ${r.title ?? r.name}`)];
+    const more = ev.added_total + ev.removed_total - lines.length;
+    return `<entry>
+<id>${xmlEsc(`${SITE_URL}/aenderungen/#${ev.entry}-${ev.date}`)}</id>
+<title>${xmlEsc(`${name}: ${summary}`)}</title>
+<updated>${ev.date}T00:00:00Z</updated>
+<link href="${xmlEsc(`${SITE_URL}/e/${ev.entry}/`)}"/>
+<content type="text">${xmlEsc([...lines, ...(more > 0 ? [`und ${more} weitere`] : [])].join('\n'))}</content>
+</entry>`;
+  }).join('\n');
+  return `<?xml version="1.0" encoding="utf-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom">
+<id>${xmlEsc(id)}</id>
+<title>${xmlEsc(title)}</title>
+<updated>${updated}</updated>
+<author><name>${xmlEsc(config.title)}</name></author>
+<link rel="self" href="${xmlEsc(id)}"/>
+<link href="${xmlEsc(link)}"/>
+${items}
+</feed>
+`;
 }
 
 function llmsTxt(items) {
@@ -344,7 +979,7 @@ function llmsTxt(items) {
 Der gesamte Katalog liegt als JSON unter ${SITE_URL}/api/v1/catalog.json, das Schema eines Eintrags unter ${SITE_URL}/api/v1/schema.json.
 Felder je Eintrag: urls (home, docs, spec, repo), access (auth, license, formats), builds_on und used_by (Abhängigkeiten zwischen Einträgen), status, score.
 Einzelne Endpunkte, Kartenebenen und Datensätze der Quellen stehen im Feld resources der Einzeleinträge und gesammelt unter ${SITE_URL}/api/v1/resources.json.
-${config.mcp_url ? `MCP-Server: ${config.mcp_url} (Katalogsuche und Live-Abfragen bei Wiener Linien, GeoSphere Austria und RIS)\n` : ''}
+${MCP_URL ? `MCP-Server: ${MCP_URL} (Katalogsuche und Live-Abfragen bei Wiener Linien, GeoSphere Austria und RIS)\n` : ''}
 ## Einträge
 
 ${lines.join('\n')}
@@ -356,6 +991,7 @@ if (import.meta.url === `file://${process.argv[1]}`) {
   const problems = catalogErrors(loaded);
   if (problems.length) { console.error(problems.join('\n')); process.exit(1); }
 
+  const samples = readJson(join(CATALOG, 'samples.json'), {});
   const all = assemble(loaded.map((l) => l.entry), readJson(join(CATALOG, 'status.json'), {}), readJson(join(CATALOG, 'metrics.json'), {}));
   const items = all.filter((e) => !e.status.archived);
   const byId = new Map(all.map((e) => [e.id, e]));
@@ -370,34 +1006,71 @@ if (import.meta.url === `file://${process.argv[1]}`) {
     e.resource_count = e.resources.length;
     if (details) e.resources_fetched = details.fetched;
     delete e.describe;
+    if (e.api?.test && samples[e.id]?.url === e.api.test) e.sample = samples[e.id];
   }
 
+  const changeLog = readChanges();
   rmSync(DIST, { recursive: true, force: true });
   mkdirSync(join(DIST, 'assets'), { recursive: true });
-  cpSync(join(ROOT, 'site'), join(DIST, 'assets'), { recursive: true });
-  const fontDir = join(ROOT, 'node_modules', '@fontsource-variable', 'archivo', 'files');
-  const font = existsSync(fontDir) && readdirSync(fontDir).find((f) => /^archivo-latin-wdth-normal\.woff2$/.test(f));
-  if (font) cpSync(join(fontDir, font), join(DIST, 'assets', 'archivo.woff2'));
+  for (const name of readdirSync(join(ROOT, 'site'))) writeFileSync(join(DIST, 'assets', name), assetText(name));
+  writeFileSync(join(DIST, 'assets', 'nacht.svg'), assetText('nacht.svg'));
+  cpSync(join(ROOT, 'node_modules', '@fontsource-variable', 'ibm-plex-sans', 'files', 'ibm-plex-sans-latin-wght-normal.woff2'), join(DIST, 'assets', 'plex.woff2'));
 
-  writeFileSync(join(DIST, 'index.html'), indexPage(items));
   writeFileSync(join(DIST, '.nojekyll'), '');
   for (const e of items) {
     mkdirSync(join(DIST, 'e', e.id), { recursive: true });
-    writeFileSync(join(DIST, 'e', e.id, 'index.html'), entryPage(e, byId));
+    writeFileSync(join(DIST, 'e', e.id, 'index.html'), entryPage(e, byId, items, changeLog));
     writeJson(join(DIST, 'api', 'v1', 'entries', `${e.id}.json`), e);
   }
-  const slim = items.map(({ resources, ...rest }) => rest);
+  const slim = items.map(({ resources, sample, ...rest }) => rest);
   writeJson(join(DIST, 'api', 'v1', 'catalog.json'), { generated: new Date().toISOString(), count: items.length, entries: slim });
   // Compact index of every endpoint, layer and dataset: [entry id, kind, name, title].
   const index = items.flatMap((e) => e.resources.map((r) => [e.id, r.kind, r.name ?? '', r.title ?? '', r.count ?? 0]));
   writeFileSync(join(DIST, 'api', 'v1', 'resources.json'), JSON.stringify({ generated: new Date().toISOString(), count: index.length, fields: ['entry', 'kind', 'name', 'title', 'count'], resources: index }));
   cpSync(join(CATALOG, 'schema.json'), join(DIST, 'api', 'v1', 'schema.json'));
   writeFileSync(join(DIST, 'llms.txt'), llmsTxt(items));
+  writeFileSync(join(DIST, 'api', 'v1', 'atlas.json'), JSON.stringify(atlasData(items)));
+  writeFileSync(join(DIST, 'api', 'v1', 'lights.json'), JSON.stringify(lightsData()));
+  writeFileSync(join(DIST, 'index.html'), indexPage(items, index.length));
+  const visible = new Set(items.map((e) => e.id));
+  const events = changeLog.events.filter((ev) => visible.has(ev.entry));
+  writeJson(join(DIST, 'api', 'v1', 'changes.json'), { since: changeLog.since, events });
+  writeFileSync(join(DIST, 'aenderungen.xml'), atomFeed({ id: `${SITE_URL}/aenderungen.xml`, title: `Änderungen an den Quellen | ${config.title}`, link: `${SITE_URL}/aenderungen/`, events, byId }));
+  mkdirSync(join(DIST, 'feeds'), { recursive: true });
+  for (const e of items) {
+    const watched = watchedFor(e, byId);
+    if (!watched.length) continue;
+    writeFileSync(join(DIST, 'feeds', `${e.id}.xml`), atomFeed({ id: `${SITE_URL}/feeds/${e.id}.xml`, title: `Änderungen an den Quellen von ${e.name}`, link: `${SITE_URL}/e/${e.id}/#aenderungen`, events: events.filter((ev) => watched.includes(ev.entry)), byId }));
+  }
+  mkdirSync(join(DIST, 'badge'), { recursive: true });
+  for (const e of items) if (projectsUsing(e, byId)) writeFileSync(join(DIST, 'badge', `${e.id}.svg`), badgeSvg(projectsUsing(e, byId)));
+  const lifespan = survival(readJson(join(CATALOG, 'imported.json'), {}), readJson(join(CATALOG, 'status.json'), {}), new Set(all.map((e) => e.id)), new Map(all.map((e) => [e.id, e.name])));
+  writeJson(join(DIST, 'api', 'v1', 'lebensdauer.json'), { generated: new Date().toISOString(), ...lifespan });
+  for (const [dir, html] of [['entwickler', developersPage(items, index.length)], ['ueber', aboutPage(items)], ['lebensdauer', lifespanPage(lifespan)], ['aenderungen', changesPage(items, byId, events, changeLog.since)]]) {
+    mkdirSync(join(DIST, dir), { recursive: true });
+    writeFileSync(join(DIST, dir, 'index.html'), html);
+  }
   mkdirSync(join(DIST, 'atlas'), { recursive: true });
   writeFileSync(join(DIST, 'atlas', 'index.html'), atlasPage(items, index.length));
+  // This page is served at any address, so everything on it needs a path from the top.
+  const top = `${new URL(SITE_URL).pathname.replace(/\/$/, '')}/`;
+  writeFileSync(join(DIST, '404.html'), page({
+    title: `Nicht gefunden | ${config.title}`,
+    description: 'Diese Seite gibt es nicht.',
+    root: top,
+    bodyClass: 'lost',
+    body: sub({
+      root: top,
+      title: 'Hier ist das Licht ausgegangen',
+      lede: 'Diese Seite gibt es nicht. Vielleicht wurde der Eintrag archiviert, weil seine Adresse 30 Tage lang nicht erreichbar war.',
+      links: LINKS([['Zum Katalog', `${top}#katalog`], ['Zur Karte', `${top}atlas/`]]),
+      view: { ...viewOf({ place: 'Linz' }), zoom: 2.2, label: 'nicht gefunden' },
+      body: '',
+    }),
+  }));
   if (config.imprint_html) {
     mkdirSync(join(DIST, 'impressum'), { recursive: true });
-    writeFileSync(join(DIST, 'impressum', 'index.html'), page({ title: `Impressum | ${config.title}`, description: 'Impressum', root: '../', body: `<main class="entry"><h1>Impressum</h1>${config.imprint_html}</main>` }));
+    writeFileSync(join(DIST, 'impressum', 'index.html'), page({ title: `Impressum | ${config.title}`, description: 'Impressum', root: '../', body: sub({ root: '../', title: 'Impressum', body: `<div class="sec"><span></span><div class="secbody">${config.imprint_html}</div></div>` }) }));
   }
   console.log(`${items.length} Einträge mit ${index.length} Inhalten gebaut${all.length > items.length ? `, ${all.length - items.length} archiviert` : ''}.`);
 }

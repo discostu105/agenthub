@@ -19,6 +19,8 @@ tags:
   - visualisierung
 builds_on:
   - statistik-austria-ogd
+  - ams-arbeitsmarktdatenbank
+since: 2021
 provenance:
   source: datagvat
   generated: human

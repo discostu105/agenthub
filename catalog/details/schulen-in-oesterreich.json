@@ -1,0 +1,43 @@
+{
+  "fetched": "2026-12-21T19:27:53.598Z",
+  "sources": [
+    {
+      "kind": "wfs",
+      "url": "https://www.statistik.at/gs-open/ATLAS_SCHULE_OPEN/ows?service=wfs&version=2.0.0&request=GetCapabilities",
+      "ok": true,
+      "count": 6
+    }
+  ],
+  "resources": [
+    {
+      "kind": "layer",
+      "name": "ATLAS_SCHULE_OPEN:SCHULEN_2019_20",
+      "title": "Schulen im Schuljahr 2019/2020"
+    },
+    {
+      "kind": "layer",
+      "name": "ATLAS_SCHULE_OPEN:SCHULEN_2020_21",
+      "title": "Schulen im Schuljahr 2020/2021"
+    },
+    {
+      "kind": "layer",
+      "name": "ATLAS_SCHULE_OPEN:SCHULEN_2021_22",
+      "title": "Schulen im Schuljahr 2021/2022"
+    },
+    {
+      "kind": "layer",
+      "name": "ATLAS_SCHULE_OPEN:SCHULEN_2022_23",
+      "title": "Schulen im Schuljahr 2022/2023"
+    },
+    {
+      "kind": "layer",
+      "name": "ATLAS_SCHULE_OPEN:SCHULEN_2023_24",
+      "title": "Schulen im Schuljahr 2023/2024"
+    },
+    {
+      "kind": "layer",
+      "name": "ATLAS_SCHULE_OPEN:SCHULEN_2024_25",
+      "title": "Schulen im Schuljahr 2024/2025"
+    }
+  ]
+}

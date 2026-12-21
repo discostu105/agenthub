@@ -9,6 +9,14 @@ commercial: false
 urls:
   home: https://www.spritpreisrechner.at/
   probe: https://api.e-control.at/sprit/1.0/regions
+  spec: https://api.e-control.at/sprit/1.0/api-docs?group=public-api
+api:
+  endpoint: https://api.e-control.at/sprit/1.0/search/gas-stations/by-address?latitude={Breite}&longitude={Länge}&fuelType={DIE|SUP|GAS}
+  test: https://api.e-control.at/sprit/1.0/regions
+  note: Das Muster sucht die günstigsten Tankstellen rund um einen Punkt. Das Beispiel holt die Liste der Regionen.
+  evidence:
+    kind: official
+    url: https://api.e-control.at/sprit/1.0/api-docs?group=public-api
 access:
   auth: none
   formats:

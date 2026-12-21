@@ -15,11 +15,12 @@ access:
 region: Wien
 tags:
   - landwirtschaft
-  - bildung
+  - freizeit
   - web-app
   - datenaufbereitungstools
 builds_on:
   - wien-ogd
+since: 2020
 provenance:
   source: datagvat
   generated: human

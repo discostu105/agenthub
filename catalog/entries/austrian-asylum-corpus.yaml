@@ -1,0 +1,23 @@
+id: austrian-asylum-corpus
+name: Austrian Asylum Corpus
+type: data-service
+ai: true
+summary: Datensatz mit über 85000 Asylentscheidungen des Bundesverwaltungsgerichts, gegliedert in Sachverhalt, rechtliche Beurteilung und Spruch. Enthält Aufgaben zur Vorhersage von Ausgang und angewandten Normen.
+provider:
+  name: rsavic
+  level: forschung
+commercial: false
+urls:
+  home: https://huggingface.co/datasets/rsavic/austrian-asylum-corpus
+access:
+  auth: none
+  license: CC BY 4.0
+region: AT
+tags:
+  - recht
+  - judikatur
+  - datensatz
+provenance:
+  source: seed
+  generated: llm
+  added: 2026-12-21

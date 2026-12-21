@@ -1,0 +1,32 @@
+id: tiss-api
+name: TISS-API der TU Wien
+type: api
+summary: Öffentliche Schnittstelle des Informationssystems der TU Wien, die Lehrveranstaltungsdaten ohne Anmeldung als XML liefert. Community-Werkzeuge bauen darauf Kalender und Kommandozeilen-Clients.
+provider:
+  name: TU Wien
+  level: forschung
+commercial: false
+urls:
+  home: https://tiss.tuwien.ac.at/
+api:
+  endpoint: https://tiss.tuwien.ac.at/api/course/{LVA-Nummer}-{Semester}
+  test: https://tiss.tuwien.ac.at/api/course/185A91-2026W
+  note: Die LVA-Nummer steht ohne Punkt, das Semester als Jahr mit W oder S. Lehrveranstaltungen suchen geht als JSON unter https://tiss.tuwien.ac.at/api/search/course/v1.0/quickSearch?searchterm=algebra
+  docs_note: Die offizielle Doku unter tiss.tuwien.ac.at/api/dokumentation verlangt einen TU-Login
+  evidence:
+    kind: code
+    url: https://github.com/flofriday/TU_Wien_Addressbook
+access:
+  auth: none
+  formats:
+    - XML
+    - JSON
+region: Wien
+tags:
+  - bildung
+  - hochschulen
+  - lehrveranstaltungen
+provenance:
+  source: seed
+  generated: llm
+  added: 2026-12-21

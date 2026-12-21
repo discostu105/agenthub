@@ -1,446 +1,1007 @@
-// Atlas: every source as a block of lines (one line per endpoint, map layer or dataset), every project as a chip,
-// connected by "builds on" links. Drawn on a canvas so that thousands of lines stay smooth while panning and zooming.
+// Atlas: three views on the same catalog.
+//   Geflecht  - sources as blocks, the projects built on them as dots, joined by ribbons whose width is the number of projects
+//   Landkarte - Austria at night: every municipality with open data is a light, entries sit where they belong
+//   Zeitreise - the Geflecht view with a year control, so the catalog can be watched growing
+// Everything is drawn on one canvas so that thousands of marks stay smooth while panning and zooming.
 (function () {
   var canvas = document.getElementById('atlas');
   if (!canvas) return;
   var ctx = canvas.getContext('2d');
-  var q = document.getElementById('aq');
-  var status = document.getElementById('astatus');
-  var panel = document.getElementById('apanel');
-  var legend = document.getElementById('alegend');
-  var THEMES = JSON.parse(canvas.dataset.themes);
-  var themeById = {};
-  THEMES.forEach(function (t) { themeById[t.id] = t; });
+  var $ = function (id) { return document.getElementById(id); };
+  var q = $('aq'), status = $('astatus'), panel = $('apanel'), legend = $('alegend'), tip = $('atip');
+  var groupbar = $('agroup'), groupButtons = Array.prototype.slice.call(document.querySelectorAll('#agroup button'));
+  var timebar = $('atime'), playButton = $('aplay'), yearInput = $('ayear'), yearLabel = $('ayearlabel');
+  var tabs = Array.prototype.slice.call(document.querySelectorAll('.atabs button'));
+  var presets = Array.prototype.slice.call(document.querySelectorAll('.apresets button'));
 
-  var BG = '#0b1020', INK = '#e9edf5', MUTED = '#8e99b0';
+  var BG = '#0b1020', INK = '#e9edf5', MUTED = '#8e99b0', GROUP = '#c9d1e2', FONT = 'px Plex, system-ui, sans-serif';
   var BLOCKW = 210, ROWH = 5, CAP = 60, HEAD = 30, PAD = 8, GAP = 22, LANEGAP = 80, LANEHEAD = 46;
-  // Sources are grouped by who provides them; colour still says what they are about.
+  var PITCH = 22, DOT = 8, CLABEL = 34, CGAP = 26;
   var LEVELS = [
     { id: 'bund', label: 'Bund' }, { id: 'land', label: 'Länder' }, { id: 'gemeinde', label: 'Städte und Gemeinden' },
     { id: 'forschung', label: 'Forschung' }, { id: 'unternehmen', label: 'Unternehmen' }, { id: 'community', label: 'Community' },
   ];
-  var SRCW = 3000, CHIPW = 240, CHIPH = 24;
   var TYPE = { api: 'API', 'data-service': 'Datendienst', project: 'Projekt', product: 'Produkt' };
+  var MAPK = 420, LON0 = 9.45, LAT1 = 49.07, COS = Math.cos(47.7 * Math.PI / 180);
 
-  var nodes = [], byId = {}, links = [], lanes = [];
-  var world = { w: 1, h: 1 };
-  var view = { x: 0, y: 0, k: 1 };
+  var THEMES = [], themeById = {}, themeOrder = {};
+  var nodes = [], byId = {}, sources = [], projects = [], pubs = [], laender = {}, places = {}, capitals = {};
+  var groups = [], clusters = [], landLabels = [], strip = null;
+  var worlds = { flow: { w: 1, h: 1 }, map: { w: 1, h: 1 }, galaxy: { x: 0, y: 0, w: 1, h: 1 } };
+  var cams = { flow: { x: 0, y: 0, k: 1 }, map: { x: 0, y: 0, k: 1 }, galaxy: { x: 0, y: 0, k: 1 } };
+  var gclusters = [], ganim = null, gmode = 'quelle';
   var size = { w: 1, h: 1, dpr: 1 };
-  var selected = null, selectedRow = null, themeFilter = '', words = [];
+  var S = { view: 'flow', sel: null, row: null, pub: null, words: [], theme: '', ai: false, year: 9999, minYear: 2012, maxYear: 2026, portrait: false };
+  var timer = null, counts = { resources: 0, links: 0 };
 
-  function isSource(e) { return e.type === 'api' || e.type === 'data-service'; }
+  function camKey() { return S.view === 'map' ? 'map' : S.view === 'galaxy' ? 'galaxy' : 'flow'; }
+  function cam() { return cams[camKey()]; }
+  function world() { return worlds[camKey()]; }
+  function inTime(n) { return n.source || S.view !== 'time' || (n.year || S.minYear) <= S.year; }
 
-  function build(entries, resources) {
-    entries.forEach(function (e) {
-      var n = { id: e.id, name: e.name, type: e.type, theme: e.theme, level: e.provider.level, shown: [], summary: e.summary, provider: e.provider.name, score: e.score,
-        builds: e.builds_on || [], used: e.used_by || [], source: isSource(e), rows: [],
-        text: (e.name + ' ' + e.summary + ' ' + e.tags.join(' ') + ' ' + e.provider.name).toLowerCase(), hit: false, rowHits: 0 };
-      nodes.push(n);
-      byId[n.id] = n;
+  // ---------- data ----------
+  function build(atlas, resources) {
+    THEMES = atlas.themes;
+    THEMES.forEach(function (t, i) { themeById[t.id] = t; themeOrder[t.id] = i; });
+    laender = atlas.laender; places = atlas.places; capitals = atlas.capitals;
+    atlas.entries.forEach(function (e) {
+      var n = { id: e.id, name: e.name, type: e.type, theme: e.theme, level: e.level, provider: e.provider, land: e.land, place: e.place,
+        ai: e.ai, score: e.score, year: e.year, summary: e.summary, builds: e.builds_on || [], used: e.used_by || [],
+        source: e.type === 'api' || e.type === 'data-service', rows: [], shown: [], hit: false, rowHits: 0,
+        text: (e.name + ' ' + e.summary + ' ' + e.provider + ' ' + (e.place || '')).toLowerCase() };
+      nodes.push(n); byId[n.id] = n;
+      (n.source ? sources : projects).push(n);
     });
     resources.forEach(function (r) {
       var n = byId[r[0]];
-      if (!n) return;
-      var label = r[3] || r[2];
-      n.rows.push({ node: n, label: label, text: (r[2] + ' ' + r[3]).toLowerCase(), weight: r[4] || 0, x: 0, y: 0, w: 0, hit: false });
+      if (n) n.rows.push({ node: n, label: r[3] || r[2], text: (r[2] + ' ' + r[3]).toLowerCase(), weight: r[4] || 0, hit: false });
     });
+    counts.resources = resources.length;
     nodes.forEach(function (n) {
-      n.builds.forEach(function (id) { if (byId[id]) links.push({ from: byId[id], to: n }); });
+      n.builds = n.builds.filter(function (id) { return byId[id]; });
+      n.used = n.used.filter(function (id) { return byId[id]; });
+      counts.links += n.builds.length;
     });
+    pubs = atlas.publishers.map(function (p) { return { name: p[0], land: p[1], lon: p[2], lat: p[3], count: p[4], text: p[0].toLowerCase(), hit: false }; });
+    var years = projects.map(function (n) { return n.year; }).filter(Boolean);
+    S.maxYear = years.length ? Math.max.apply(null, years) : new Date().getFullYear();
+    S.minYear = years.length ? Math.max(2010, Math.min.apply(null, years)) : S.maxYear;
+    S.year = S.maxYear;
   }
 
-  // No block shows more than CAP lines, so one very active source cannot dwarf the rest; the header carries the full count.
-  // While searching, matching lines move to the front so that hits beyond the cap stay visible.
+  // ---------- Geflecht ----------
   function placeRows(n) {
     var rows = n.rows;
-    if (words.length) rows = rows.filter(function (r) { return r.hit; }).concat(rows.filter(function (r) { return !r.hit; }));
+    if (S.words.length) rows = rows.filter(function (r) { return r.hit; }).concat(rows.filter(function (r) { return !r.hit; }));
     n.shown = rows.slice(0, CAP);
     var max = n.shown.reduce(function (m, r) { return Math.max(m, r.weight); }, 0);
     n.shown.forEach(function (row, i) {
-      row.x = n.x + PAD;
-      row.y = n.y + HEAD + i * ROWH;
-      row.w = max
-        ? 14 + (BLOCKW - PAD * 2 - 14) * Math.sqrt(row.weight / max)
-        : Math.min(BLOCKW - PAD * 2, 16 + row.label.length * 2.1);
+      row.x = n.x + PAD; row.y = n.y + HEAD + i * ROWH;
+      row.w = max ? 14 + (BLOCKW - PAD * 2 - 14) * Math.sqrt(row.weight / max) : Math.min(BLOCKW - PAD * 2, 16 + row.label.length * 2.1);
     });
   }
 
-  function layout() {
-    var themeOrder = {};
-    THEMES.forEach(function (t, i) { themeOrder[t.id] = i; });
-    var groups = [];
+  // Landscape screens get the arrangement that fills them best: several widths and cluster widths are tried.
+  function layoutFlow() {
+    if (S.portrait) return layoutWith(930, 0);
+    var best = null, rect = canvas.getBoundingClientRect(), W = rect.width || 1400, H = rect.height || 700;
+    [1600, 2100, 2600, 3100, 3600, 4200, 4800, 5600].forEach(function (wrap) {
+      [18, 26, 36, 48, 64].forEach(function (cols) {
+        layoutWith(wrap, cols);
+        var k = Math.min(W / worlds.flow.w, H / worlds.flow.h);
+        if (!best || k > best.k) best = { k: k, wrap: wrap, cols: cols };
+      });
+    });
+    layoutWith(best.wrap, best.cols);
+  }
+
+  function layoutWith(wrap, clusterCols) {
+    groups = []; clusters = [];
+    var gx = 0, gy = 0, rowH = 0, sourcesW = 0;
     LEVELS.forEach(function (level) {
-      var sources = nodes.filter(function (n) { return n.level === level.id && n.source; })
+      var list = sources.filter(function (n) { return n.level === level.id; })
         .sort(function (a, b) { return themeOrder[a.theme] - themeOrder[b.theme] || b.rows.length - a.rows.length || b.score - a.score; });
-      if (!sources.length) return;
-      var cols = Math.min(6, Math.max(2, Math.ceil(Math.sqrt(sources.length * 1.4))));
-      var width = cols * (BLOCKW + GAP) - GAP;
-      var x = 0, y = LANEHEAD, shelfH = 0;
-      sources.forEach(function (n) {
-        n.w = BLOCKW;
-        n.h = HEAD + (n.rows.length ? Math.min(n.rows.length, CAP) * ROWH + PAD : 8);
+      if (!list.length) return;
+      var cols = Math.min(S.portrait ? 4 : 6, Math.max(2, Math.ceil(Math.sqrt(list.length * 1.4))));
+      var width = cols * (BLOCKW + GAP) - GAP, x = 0, y = LANEHEAD, shelfH = 0;
+      list.forEach(function (n) {
+        n.w = BLOCKW; n.h = HEAD + (n.rows.length ? Math.min(n.rows.length, CAP) * ROWH + PAD : 8);
         if (x > 0 && x + n.w > width) { x = 0; y += shelfH + GAP; shelfH = 0; }
-        n.gx = x; n.gy = y;
-        x += n.w + GAP;
-        shelfH = Math.max(shelfH, n.h);
+        n.gx = x; n.gy = y; x += n.w + GAP; shelfH = Math.max(shelfH, n.h);
       });
-      groups.push({ label: level.label, sources: sources, w: width, h: y + shelfH });
+      var g = { label: level.label, list: list, w: width, h: y + shelfH };
+      if (gx > 0 && gx + g.w > wrap) { gx = 0; gy += rowH + LANEGAP; rowH = 0; }
+      g.x = gx; g.y = gy;
+      list.forEach(function (n) { n.x = g.x + n.gx; n.y = g.y + n.gy; placeRows(n); });
+      groups.push(g);
+      gx += g.w + LANEGAP; rowH = Math.max(rowH, g.h); sourcesW = Math.max(sourcesW, g.x + g.w);
     });
+    var sourcesH = gy + rowH;
 
-    var x0 = 0, y0 = 0, rowH = 0, sourcesW = 0;
-    groups.forEach(function (g) {
-      if (x0 > 0 && x0 + g.w > SRCW) { x0 = 0; y0 += rowH + LANEGAP; rowH = 0; }
-      g.x = x0; g.y = y0;
-      g.sources.forEach(function (n) { n.x = g.x + n.gx; n.y = g.y + n.gy; placeRows(n); });
-      lanes.push({ label: g.label, color: '#c9d1e2', x: g.x, y: g.y });
-      x0 += g.w + LANEGAP;
-      rowH = Math.max(rowH, g.h);
-      sourcesW = Math.max(sourcesW, g.x + g.w);
+    // Each project belongs to the cluster of the first source it builds on. Clusters are ordered like their sources,
+    // so ribbons run roughly parallel instead of crossing.
+    var bySource = {}, loose = [];
+    projects.forEach(function (p) {
+      var first = p.builds.filter(function (id) { return byId[id].source; })[0];
+      if (first) (bySource[first] = bySource[first] || []).push(p); else loose.push(p);
     });
-    var sourcesH = y0 + rowH;
+    var order = function (a, b) { return (a.year || 0) - (b.year || 0) || b.score - a.score; };
+    Object.keys(bySource).forEach(function (id) { clusters.push({ source: byId[id], list: bySource[id].sort(order) }); });
+    clusters.sort(function (a, b) { return S.portrait ? (a.source.y - b.source.y || a.source.x - b.source.x) : (a.source.y + a.source.x * 0.02) - (b.source.y + b.source.x * 0.02); });
+    if (loose.length) clusters.push({ source: null, list: loose.sort(order) });
 
-    // Projects flow into columns of the same height as the sources, theme after theme, breaking into a new column when full.
-    var px = sourcesW + 620, colW = CHIPW + 46, step = CHIPH + 7;
-    var limit = Math.max(sourcesH, 1400);
-    var col = 0, py = 0;
-    THEMES.forEach(function (theme) {
-      var projects = nodes.filter(function (n) { return n.theme === theme.id && !n.source; }).sort(function (a, b) { return b.score - a.score; });
-      if (!projects.length) return;
-      if (py > 0 && py + LANEHEAD + step * 3 > limit) { col++; py = 0; }
-      lanes.push({ label: theme.label, color: theme.color, themeId: theme.id, x: px + col * colW, y: py, small: true });
-      py += LANEHEAD;
-      projects.forEach(function (n) {
-        if (py + CHIPH > limit) { col++; py = 0; }
-        n.x = px + col * colW; n.y = py; n.w = CHIPW; n.h = CHIPH;
-        py += step;
-      });
-      py += 30;
+    var cols = S.portrait ? Math.floor(sourcesW / PITCH) : clusterCols;
+    var cx = S.portrait ? 0 : sourcesW + 520, cy = S.portrait ? sourcesH + 260 : 0;
+    clusters.forEach(function (c) {
+      c.cols = cols; c.x = cx; c.y = cy;
+      c.rows = Math.ceil(c.list.length / cols);
+      c.h = CLABEL + c.rows * PITCH;
+      c.list.forEach(function (p, i) { p.cluster = c; p.index = i; p.x = c.x + (i % cols) * PITCH + PITCH / 2; p.y = c.y + CLABEL + Math.floor(i / cols) * PITCH + PITCH / 2; });
+      cy += c.h + CGAP;
     });
-    world.w = px + (col + 1) * colW - 46;
-    world.h = limit;
+    worlds.flow.w = S.portrait ? sourcesW : cx + cols * PITCH;
+    worlds.flow.h = Math.max(sourcesH, cy - CGAP);
   }
 
-  function resize() {
-    var rect = canvas.getBoundingClientRect();
-    size.dpr = Math.min(window.devicePixelRatio || 1, 2);
-    size.w = rect.width; size.h = rect.height;
-    canvas.width = Math.round(rect.width * size.dpr);
-    canvas.height = Math.round(rect.height * size.dpr);
-    draw();
-  }
-
-  function fit() {
-    var margin = 24;
-    view.k = Math.min((size.w - margin * 2) / world.w, (size.h - margin * 2) / world.h);
-    view.x = (size.w - world.w * view.k) / 2;
-    // On narrow screens the details panel covers the lower part, so the picture sits at the top.
-    view.y = size.w < 700 ? margin : (size.h - world.h * view.k) / 2;
-    draw();
-  }
-
-  function zoomAt(sx, sy, factor) {
-    var k = Math.min(12, Math.max(0.05, view.k * factor));
-    view.x = sx - (sx - view.x) * (k / view.k);
-    view.y = sy - (sy - view.y) * (k / view.k);
-    view.k = k;
-    draw();
-  }
+  function visibleCount(c) { var n = 0; for (var i = 0; i < c.list.length; i++) if (inTime(c.list[i])) n++; return n; }
 
   function related(n) {
-    var set = {};
-    set[n.id] = true;
+    var set = {}; set[n.id] = true;
     n.builds.forEach(function (id) { set[id] = true; });
     n.used.forEach(function (id) { set[id] = true; });
     return set;
   }
-
-  function isActive(n, hl) {
+  function filtering() { return !!(S.sel || S.theme || S.ai || S.words.length); }
+  function isOn(n, hl) {
     if (hl && !hl[n.id]) return false;
-    if (themeFilter && n.theme !== themeFilter) return false;
-    if (words.length && !n.hit && !n.rowHits) return false;
+    if (S.theme && n.theme !== S.theme) return false;
+    if (S.ai && !n.ai) return false;
+    if (S.words.length && !n.hit && !n.rowHits) return false;
     return true;
   }
-
   function fitText(text, maxWidth) {
     if (ctx.measureText(text).width <= maxWidth) return text;
     var cut = text;
     while (cut.length > 1 && ctx.measureText(cut + '…').width > maxWidth) cut = cut.slice(0, -1);
     return cut + '…';
   }
+  function label(text, x, y, sizePx, color, weight) {
+    ctx.font = (weight || '600') + ' ' + sizePx + FONT; ctx.fillStyle = color; ctx.fillText(text, x, y);
+  }
 
-  function draw() {
-    var k = view.k, dpr = size.dpr;
-    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-    ctx.fillStyle = BG;
-    ctx.fillRect(0, 0, size.w, size.h);
-    ctx.setTransform(dpr * k, 0, 0, dpr * k, dpr * view.x, dpr * view.y);
-    var left = -view.x / k, top = -view.y / k, right = left + size.w / k, bottomEdge = top + size.h / k;
-    var hl = selected ? related(selected) : null;
-    var filtering = !!(hl || themeFilter || words.length);
+  // Labels that must stay readable at any zoom: a dark rim lifts them off the marks, and a label that would run into
+  // one already set is left out. Call them in order of importance. Returns whether the label was drawn.
+  var taken = [];
+  function clearLabels() { taken = []; }
+  function reserve(x, y, w, h) {
+    for (var i = 0; i < taken.length; i++) { var t = taken[i]; if (x < t[0] + t[2] && x + w > t[0] && y < t[1] + t[3] && y + h > t[1]) return false; }
+    taken.push([x, y, w, h]); return true;
+  }
+  function tag(lines, x, y, px, k, color, weight, force) {
+    if (typeof lines === 'string') lines = [lines];
+    // Drawn in screen pixels: a tiny font enlarged by the camera would lose its letter spacing.
+    var c = cam(), sx = x * k + c.x, sy = y * k + c.y, step = px * 1.18, drawn = false;
+    ctx.save(); ctx.setTransform(size.dpr, 0, 0, size.dpr, 0, 0);
+    ctx.font = (weight || '600') + ' ' + px + FONT;
+    var w = lines.reduce(function (m, l) { return Math.max(m, ctx.measureText(l).width); }, 0);
+    var left = ctx.textAlign === 'center' ? sx - w / 2 : sx;
+    // y is the middle of the last line; further lines stand above it.
+    if (reserve(left - 2, sy - (lines.length - 1) * step - step / 2, w + 4, lines.length * step) || force) {
+      ctx.lineJoin = 'round'; ctx.lineWidth = 4; ctx.strokeStyle = 'rgba(11,16,32,0.88)'; ctx.fillStyle = color;
+      lines.forEach(function (l, i) { var ly = sy - (lines.length - 1 - i) * step; ctx.strokeText(l, sx, ly); ctx.fillText(l, sx, ly); });
+      drawn = true;
+    }
+    ctx.restore();
+    return drawn;
+  }
+
+  function ribbon(c, alpha) {
+    var s = c.source, n = visibleCount(c);
+    if (!s || !n) return;
+    var t = Math.min(90, 4 + Math.sqrt(n) * 5);
+    ctx.globalAlpha = alpha; ctx.fillStyle = themeById[s.theme].color;
+    ctx.beginPath();
+    if (S.portrait) {
+      var x1 = s.x + s.w / 2, y1 = s.y + s.h, x2 = c.x + 30 + t / 2, y2 = c.y + CLABEL - 4, dy = Math.max(80, (y2 - y1) * 0.5);
+      ctx.moveTo(x1 - t / 2, y1); ctx.bezierCurveTo(x1 - t / 2, y1 + dy, x2 - t / 2, y2 - dy, x2 - t / 2, y2);
+      ctx.lineTo(x2 + t / 2, y2); ctx.bezierCurveTo(x2 + t / 2, y2 - dy, x1 + t / 2, y1 + dy, x1 + t / 2, y1);
+    } else {
+      var ax = s.x + s.w, ay = s.y + Math.min(s.h, HEAD) / 2, bx = c.x - 10;
+      var rowsNow = Math.ceil(n / c.cols) * PITCH, by = c.y + CLABEL + rowsNow / 2, te = Math.max(t, rowsNow);
+      var dx = Math.max(120, (bx - ax) * 0.5);
+      ctx.moveTo(ax, ay - t / 2); ctx.bezierCurveTo(ax + dx, ay - t / 2, bx - dx, by - te / 2, bx, by - te / 2);
+      ctx.lineTo(bx, by + te / 2); ctx.bezierCurveTo(bx - dx, by + te / 2, ax + dx, ay + t / 2, ax, ay + t / 2);
+    }
+    ctx.closePath(); ctx.fill();
+  }
+
+  function thinLink(a, b, alpha, k) {
+    var x1 = a.source ? a.x + a.w / 2 : a.x, y1 = a.source ? a.y + Math.min(a.h, HEAD) / 2 : a.y;
+    var x2 = b.source ? b.x + b.w / 2 : b.x, y2 = b.source ? b.y + Math.min(b.h, HEAD) / 2 : b.y;
+    var dx = (x2 - x1) * 0.5;
+    ctx.globalAlpha = alpha; ctx.strokeStyle = themeById[a.theme].color; ctx.lineWidth = Math.max(1.6, 1.6 / k);
+    ctx.beginPath(); ctx.moveTo(x1, y1);
+    if (S.portrait) ctx.bezierCurveTo(x1, y1 + (y2 - y1) * 0.5, x2, y2 - (y2 - y1) * 0.5, x2, y2); else ctx.bezierCurveTo(x1 + dx, y1, x2 - dx, y2, x2, y2);
+    ctx.stroke();
+  }
+
+  function drawFlow(k, box) {
+    var hl = S.sel ? related(S.sel) : null, filt = filtering();
     ctx.textBaseline = 'middle';
-
-    lanes.forEach(function (lane) {
-      var fontSize = lane.small ? 15 : Math.min(38, Math.max(20, 12 / k));
-      if (lane.small && k * fontSize < 6.5) return;
-      ctx.globalAlpha = themeFilter && lane.themeId && themeFilter !== lane.themeId ? 0.25 : 1;
-      ctx.fillStyle = lane.color;
-      ctx.font = '600 ' + fontSize + 'px Archivo, system-ui, sans-serif';
-      ctx.fillText(lane.label, lane.x, lane.y + LANEHEAD / 2 - 4);
+    clusters.forEach(function (c) {
+      var on = !filt || (c.source && isOn(c.source, hl)) || c.list.some(function (p) { return isOn(p, hl); });
+      ribbon(c, on ? (S.sel && c.source === S.sel ? 0.62 : filt ? 0.42 : S.portrait ? 0.2 : 0.3) : 0.05);
     });
+    // Further links only for the current selection: a project's second and third source, or a source built on another source.
+    if (S.sel) {
+      S.sel.builds.forEach(function (id) { var b = byId[id]; if (S.sel.source || !S.sel.cluster || S.sel.cluster.source !== b) thinLink(b, S.sel, 0.9, k); });
+      if (S.sel.source) S.sel.used.forEach(function (id) { var u = byId[id]; if ((u.source || !u.cluster || u.cluster.source !== S.sel) && inTime(u)) thinLink(S.sel, u, 0.75, k); });
+    }
 
-    ctx.lineCap = 'round';
-    // With hundreds of links each one is drawn fainter, so bundles read as density instead of a solid mass.
-    var baseAlpha = filtering ? 0.6 : Math.max(0.16, Math.min(0.5, 60 / links.length));
-    links.forEach(function (l) {
-      var on = !filtering || (isActive(l.from, hl) && isActive(l.to, hl));
-      var strong = hl && on;
-      var a = l.from, b = l.to;
-      var y1 = a.y + 15, y2 = b.y + (b.source ? 15 : b.h / 2), x1, x2, c1x, c1y, c2x, c2y;
-      if (b.x >= a.x + a.w || b.x + b.w <= a.x) {
-        var forward = b.x >= a.x + a.w;
-        x1 = forward ? a.x + a.w : a.x;
-        x2 = forward ? b.x : b.x + b.w;
-        var dx = Math.max(90, Math.abs(x2 - x1) * 0.45) * (forward ? 1 : -1);
-        c1x = x1 + dx; c1y = y1; c2x = x2 - dx; c2y = y2;
-      } else {
-        var down = b.y > a.y;
-        x1 = a.x + 40; y1 = down ? a.y + a.h : a.y;
-        x2 = b.x + 40; y2 = down ? b.y : b.y + b.h;
-        var dy = Math.max(40, Math.abs(y2 - y1) * 0.5) * (down ? 1 : -1);
-        c1x = x1; c1y = y1 + dy; c2x = x2; c2y = y2 - dy;
-      }
-      ctx.globalAlpha = on ? (strong ? 0.95 : baseAlpha) : 0.04;
-      ctx.strokeStyle = themeById[l.from.theme].color;
-      ctx.lineWidth = Math.max(strong ? 2.4 : 1.3, (strong ? 2 : 1.1) / k);
-      ctx.beginPath();
-      ctx.moveTo(x1, y1);
-      ctx.bezierCurveTo(c1x, c1y, c2x, c2y, x2, y2);
-      ctx.stroke();
-    });
-
-    var showRowText = k * ROWH >= 8;
-    nodes.forEach(function (n) {
-      if (n.x > right || n.x + n.w < left || n.y > bottomEdge || n.y + n.h < top) return;
-      var color = themeById[n.theme].color;
-      var on = !filtering || isActive(n, hl);
-      var isSel = selected === n;
+    var rowsText = k * ROWH >= 8, rowsBars = k * ROWH >= 1.5;
+    sources.forEach(function (n) {
+      if (n.x > box.r || n.x + n.w < box.l || n.y > box.b || n.y + n.h < box.t) return;
+      var color = themeById[n.theme].color, on = !filt || isOn(n, hl), isSel = S.sel === n;
       ctx.globalAlpha = on ? 1 : 0.13;
-      ctx.fillStyle = isSel ? 'rgba(255,255,255,0.14)' : 'rgba(255,255,255,0.045)';
+      ctx.fillStyle = isSel ? 'rgba(255,255,255,0.16)' : 'rgba(255,255,255,0.05)';
       ctx.fillRect(n.x, n.y, n.w, n.h);
-      ctx.strokeStyle = isSel ? INK : color;
-      ctx.lineWidth = Math.max(isSel ? 2 : 1, (isSel ? 1.6 : 0.8) / k);
+      ctx.strokeStyle = isSel ? INK : color; ctx.lineWidth = Math.max(isSel ? 2 : 1, (isSel ? 1.8 : 0.9) / k);
       ctx.strokeRect(n.x, n.y, n.w, n.h);
-      ctx.fillStyle = color;
-      ctx.fillRect(n.x, n.y, 4, n.source ? HEAD : n.h);
-
-      var nameSize = n.source ? Math.min(24, Math.max(13, 10 / k)) : 13;
-      if (k * nameSize >= 5.5) {
-        ctx.fillStyle = INK;
-        ctx.font = '600 ' + nameSize + 'px Archivo, system-ui, sans-serif';
+      ctx.fillStyle = color; ctx.fillRect(n.x, n.y, 4, HEAD);
+      var nameSize = Math.min(30, Math.max(13, 11 / k));
+      if (k * nameSize >= 9.5) {
+        ctx.font = '600 ' + nameSize + FONT;
         var total = n.rows.length > n.shown.length && k * 11 >= 6.5 ? String(n.rows.length) : '';
-        ctx.fillText(fitText(n.name, n.w - 20 - (total ? 34 : 0)), n.x + 12, n.y + (n.source ? HEAD / 2 : n.h / 2) + 0.5);
-        if (total) {
-          ctx.fillStyle = MUTED;
-          ctx.font = '11px Archivo, system-ui, sans-serif';
-          ctx.textAlign = 'right';
-          ctx.fillText(total, n.x + n.w - 8, n.y + HEAD / 2 + 0.5);
-          ctx.textAlign = 'left';
-        }
+        ctx.fillStyle = INK;
+        ctx.fillText(fitText(n.name, n.w - 20 - (total ? 34 : 0)), n.x + 12, n.y + HEAD / 2 + 0.5);
+        if (total) { ctx.textAlign = 'right'; label(total, n.x + n.w - 8, n.y + HEAD / 2 + 0.5, 11, MUTED, '400'); ctx.textAlign = 'left'; }
       }
-
+      if (!n.shown.length) return;
+      if (!rowsBars) {
+        // From far away a filled area says "there is a lot in here" without drawing every line.
+        ctx.globalAlpha = (on ? 1 : 0.13) * 0.2; ctx.fillStyle = color;
+        ctx.fillRect(n.x + PAD, n.y + HEAD, n.w - PAD * 2, n.h - HEAD - PAD);
+        return;
+      }
       for (var i = 0; i < n.shown.length; i++) {
         var row = n.shown[i];
-        if (row.y > bottomEdge || row.y + ROWH < top) continue;
-        var dim = words.length && !row.hit;
-        var bright = (words.length && row.hit) || selectedRow === row;
+        if (row.y > box.b || row.y + ROWH < box.t) continue;
+        var bright = (S.words.length && row.hit) || S.row === row, dim = S.words.length && !row.hit;
         ctx.globalAlpha = (on ? 1 : 0.13) * (dim ? 0.16 : bright ? 1 : 0.62);
         ctx.fillStyle = bright ? '#ffffff' : color;
-        if (showRowText) {
-          ctx.font = (bright ? '600 ' : '') + '3.9px Archivo, system-ui, sans-serif';
+        if (rowsText) {
+          ctx.font = (bright ? '600 ' : '') + '3.9' + FONT;
           ctx.fillText(fitText(row.label + (row.weight ? '  ' + row.weight : ''), BLOCKW - PAD * 2), row.x, row.y + ROWH / 2);
-        } else {
-          ctx.fillRect(row.x, row.y + 1, row.w, ROWH - 2.2);
-        }
+        } else ctx.fillRect(row.x, row.y + 1, row.w, ROWH - 2.2);
       }
     });
+
+    clusters.forEach(function (c) {
+      if (c.x > box.r || c.x + c.cols * PITCH < box.l || c.y > box.b || c.y + c.h < box.t) return;
+      var shownCount = visibleCount(c);
+      if (!shownCount) return;
+      var color = c.source ? themeById[c.source.theme].color : MUTED;
+      var labelOn = !filt || (c.source && isOn(c.source, hl)) || c.list.some(function (p) { return isOn(p, hl); });
+      ctx.globalAlpha = !shownCount ? 0.25 : labelOn ? 1 : 0.2;
+      var fs = Math.min(30, Math.max(14, 11 / k));
+      if (k * fs >= 9.5) label(fitText((c.source ? c.source.name : 'Ohne Verknüpfung zu einer Quelle') + '  ' + shownCount, c.cols * PITCH), c.x, c.y + CLABEL / 2 - 2, fs, color);
+      for (var i = 0; i < c.list.length; i++) {
+        var p = c.list[i];
+        if (!inTime(p)) continue;
+        var on = !filt || isOn(p, hl), hit = S.words.length && p.hit;
+        ctx.globalAlpha = on ? 1 : 0.12;
+        ctx.fillStyle = themeById[p.theme].color;
+        ctx.beginPath(); ctx.arc(p.x, p.y, S.sel === p ? DOT + 1.6 : DOT, 0, 6.2832); ctx.fill();
+        if (hit || S.sel === p || (S.view === 'time' && p.year === S.year && S.year > S.minYear)) { ctx.globalAlpha = 1; ctx.strokeStyle = '#ffffff'; ctx.lineWidth = Math.max(1.4, 1.4 / k); ctx.stroke(); }
+      }
+      if (k * PITCH >= 70) {
+        // Close enough that names fit under the dots.
+        ctx.textAlign = 'center';
+        c.list.forEach(function (p) {
+          if (!inTime(p) || p.x < box.l || p.x > box.r || p.y < box.t || p.y > box.b) return;
+          ctx.globalAlpha = !filt || isOn(p, hl) ? 0.95 : 0.2;
+          label(fitText(p.name, PITCH - 1), p.x, p.y + DOT + 1.6, 2, INK, '400');
+        });
+        ctx.textAlign = 'left';
+      }
+    });
+    flowLabels(k, hl, filt);
     ctx.globalAlpha = 1;
   }
 
-  function toWorld(sx, sy) { return { x: (sx - view.x) / view.k, y: (sy - view.y) / view.k }; }
+  function short(name) { return name.length > 27 ? name.slice(0, 26).trim() + '…' : name; }
+  // Seen from afar no name fits into its box. The most used sources and the largest groups get theirs at reading size.
+  function flowLabels(k, hl, filt) {
+    ctx.globalAlpha = 1; ctx.textAlign = 'left';
+    var small = size.w < 700;
+    groups.forEach(function (g) { tag(g.label, g.x, g.y + LANEHEAD - 8 / k - 6, small ? 12 : 13, k, '#ffffff', '650', true); });
+    if (k * Math.min(30, Math.max(14, 11 / k)) < 9.5) {
+      clusters.slice().sort(function (a, b) { return b.list.length - a.list.length; }).forEach(function (c) {
+        var n = visibleCount(c);
+        if (!n || (filt && !((c.source && isOn(c.source, hl)) || c.list.some(function (p) { return isOn(p, hl); })))) return;
+        tag(short(c.source ? c.source.name : 'Ohne Verknüpfung') + '  ' + n, c.x, c.y + CLABEL - 8 / k, 11.5, k, c.source ? themeById[c.source.theme].color : GROUP);
+      });
+    }
+    if (k * Math.min(30, Math.max(13, 11 / k)) < 9.5) {
+      sources.slice().sort(function (a, b) { return b.used.length - a.used.length || b.rows.length - a.rows.length; }).forEach(function (n) {
+        if (n.used.length < 5 && n.rows.length < 300 && !filt) return;
+        if (filt && !isOn(n, hl)) return;
+        tag(short(n.name), n.x, n.y + 8 / k, 11, k, INK);
+      });
+    }
+  }
 
-  function pick(sx, sy) {
-    var p = toWorld(sx, sy);
-    for (var i = nodes.length - 1; i >= 0; i--) {
-      var n = nodes[i];
+  function pickFlow(p, k) {
+    for (var i = 0; i < clusters.length; i++) {
+      var c = clusters[i];
+      if (p.x < c.x || p.x > c.x + c.cols * PITCH || p.y < c.y + CLABEL || p.y > c.y + c.h) continue;
+      var index = Math.floor((p.y - c.y - CLABEL) / PITCH) * c.cols + Math.floor((p.x - c.x) / PITCH);
+      var node = c.list[index];
+      return node && inTime(node) ? { node: node } : null;
+    }
+    for (var j = sources.length - 1; j >= 0; j--) {
+      var n = sources[j];
       if (p.x < n.x || p.x > n.x + n.w || p.y < n.y || p.y > n.y + n.h) continue;
-      if (view.k * ROWH >= 8 && p.y > n.y + HEAD) {
-        for (var j = 0; j < n.shown.length; j++) {
-          var r = n.shown[j];
-          if (p.y >= r.y && p.y <= r.y + ROWH) return { node: n, row: r };
-        }
+      if (k * ROWH >= 8 && p.y > n.y + HEAD) {
+        for (var r = 0; r < n.shown.length; r++) if (p.y >= n.shown[r].y && p.y <= n.shown[r].y + ROWH) return { node: n, row: n.shown[r] };
       }
-      return { node: n, row: null };
+      return { node: n };
     }
     return null;
   }
 
-  function el(tag, text, cls) {
-    var node = document.createElement(tag);
-    if (text) node.textContent = text;
-    if (cls) node.className = cls;
-    return node;
+  // ---------- Landkarte ----------
+  function project(lon, lat) { return [(lon - LON0) * COS * MAPK, (LAT1 - lat) * MAPK]; }
+
+  var LABELOFF = { Wien: [0, -70], Oberösterreich: [-60, 70], Tirol: [-60, 60], Salzburg: [30, 60], Niederösterreich: [-40, -110], Steiermark: [-120, -20], Kärnten: [-60, -20], Burgenland: [30, 40], Vorarlberg: [0, 60] };
+  function layoutMap() {
+    var maxX = 0, maxY = 0;
+    landLabels = Object.keys(laender).map(function (name) {
+      var ring = laender[name].reduce(function (a, b) { return b.length > a.length ? b : a; });
+      var sx = 0, sy = 0;
+      ring.forEach(function (pt) { var xy = project(pt[0], pt[1]); sx += xy[0]; sy += xy[1]; maxX = Math.max(maxX, xy[0]); maxY = Math.max(maxY, xy[1]); });
+      // A little off the middle where a capital and its entries would lie under the name.
+      var off = LABELOFF[name] || [0, 0];
+      return { name: name, x: sx / ring.length + off[0], y: sy / ring.length + off[1] };
+    });
+    pubs.forEach(function (p) { var xy = project(p.lon, p.lat); p.x = xy[0]; p.y = xy[1]; p.r = 1.2 + Math.sqrt(p.count) * 0.34; });
+    pubs.sort(function (a, b) { return a.count - b.count; });
+
+    // Entries that belong to a place or a state spiral around it; nationwide ones line up below the map.
+    var anchors = {}, national = [];
+    nodes.forEach(function (n) {
+      var key = n.place && places[n.place] ? n.place : capitals[n.land];
+      if (!key || !places[key]) { national.push(n); return; }
+      (anchors[key] = anchors[key] || []).push(n);
+    });
+    Object.keys(anchors).forEach(function (key) {
+      var c = project(places[key].lon, places[key].lat);
+      var list = anchors[key].sort(function (a, b) { return (b.source ? 1 : 0) - (a.source ? 1 : 0) || b.score - a.score; });
+      var start = list.length > 30 ? 16 : 9;
+      list.forEach(function (n, i) {
+        var radius = start + 5.4 * Math.sqrt(i), angle = i * 2.39996;
+        n.mx = c[0] + radius * Math.cos(angle); n.my = c[1] + radius * Math.sin(angle);
+      });
+    });
+    var pitch = 12, top = maxY + (S.portrait ? 210 : 110);
+    if (S.portrait) {
+      // On a tall screen the nationwide entries become a field that fills the space under the map.
+      var rect = canvas.getBoundingClientRect(), room = maxX * (rect.height / Math.max(1, rect.width)) - top - 30;
+      pitch = Math.max(19, Math.min(64, Math.floor(Math.sqrt((maxX * Math.max(room, 1)) / Math.max(1, national.length)) * 0.97)));
+    }
+    var cols = Math.floor(maxX / pitch);
+    national.sort(function (a, b) { return (b.source ? 1 : 0) - (a.source ? 1 : 0) || themeOrder[a.theme] - themeOrder[b.theme] || b.score - a.score; });
+    national.forEach(function (n, i) { n.mx = (i % cols) * pitch + pitch / 2; n.my = top + Math.floor(i / cols) * pitch + pitch / 2; n.ms = Math.max(1, pitch / 19); });
+    strip = { y: top - (S.portrait ? 60 : 34), count: national.length };
+    worlds.map.w = maxX; worlds.map.h = top + Math.ceil(national.length / cols) * pitch + 10;
   }
 
-  function names(ids) {
-    var list = ids.map(function (id) { return byId[id] ? byId[id].name : id; });
-    return list.length > 8 ? list.slice(0, 8).join(', ') + ' und ' + (list.length - 8) + ' weitere' : list.join(', ');
+  function drawMap(k, box) {
+    var hl = S.sel ? related(S.sel) : null, filt = filtering();
+    ctx.lineJoin = 'round';
+    Object.keys(laender).forEach(function (name) {
+      ctx.beginPath();
+      laender[name].forEach(function (ring) {
+        ring.forEach(function (pt, i) { var xy = project(pt[0], pt[1]); if (i) ctx.lineTo(xy[0], xy[1]); else ctx.moveTo(xy[0], xy[1]); });
+        ctx.closePath();
+      });
+      ctx.globalAlpha = 1; ctx.fillStyle = '#10182c'; ctx.fill('evenodd');
+      ctx.strokeStyle = '#34405f'; ctx.lineWidth = Math.max(1, 1 / k); ctx.stroke();
+    });
+
+    // Lights: a soft halo plus a bright core, added up where they overlap. Marks grow more slowly than the map when zooming in.
+    var searching = S.words.length > 0, s = k > 1 ? Math.pow(k, -0.7) : 1;
+    ctx.globalCompositeOperation = 'lighter';
+    pubs.forEach(function (p) {
+      if (p.x < box.l - 30 || p.x > box.r + 30 || p.y < box.t - 30 || p.y > box.b + 30) return;
+      ctx.globalAlpha = (searching && !p.hit) || S.sel ? 0.2 : 1;
+      ctx.fillStyle = 'rgba(255,196,100,0.16)'; ctx.beginPath(); ctx.arc(p.x, p.y, p.r * 2.7 * s, 0, 6.2832); ctx.fill();
+      ctx.fillStyle = 'rgba(255,236,190,0.95)'; ctx.beginPath(); ctx.arc(p.x, p.y, (p.r * 0.5 + 0.7) * s, 0, 6.2832); ctx.fill();
+    });
+    ctx.globalCompositeOperation = 'source-over';
+    pubs.forEach(function (p) {
+      if (!(p.hit || S.pub === p)) return;
+      ctx.globalAlpha = 1; ctx.strokeStyle = '#ffffff'; ctx.lineWidth = Math.max(1.6, 1.6 / k);
+      ctx.beginPath(); ctx.arc(p.x, p.y, p.r * s + 5 / k, 0, 6.2832); ctx.stroke();
+    });
+
+    ctx.textBaseline = 'middle';
+    nodes.forEach(function (n) {
+      if (n.mx < box.l || n.mx > box.r || n.my < box.t || n.my > box.b) return;
+      var on = !filt || isOn(n, hl);
+      ctx.globalAlpha = on ? 1 : 0.14; ctx.fillStyle = themeById[n.theme].color;
+      var z = s * (n.ms || 1);
+      if (n.source) ctx.fillRect(n.mx - 4 * z, n.my - 4 * z, 8 * z, 8 * z);
+      else { ctx.beginPath(); ctx.arc(n.mx, n.my, 3.3 * z, 0, 6.2832); ctx.fill(); }
+      if (S.sel === n || (S.words.length && n.hit)) {
+        ctx.globalAlpha = 1; ctx.strokeStyle = '#ffffff'; ctx.lineWidth = Math.max(1.4, 1.4 / k);
+        ctx.beginPath(); ctx.arc(n.mx, n.my, 7 * z, 0, 6.2832); ctx.stroke();
+      }
+    });
+    if (S.sel) {
+      ctx.lineWidth = Math.max(1.2, 1.2 / k);
+      S.sel.builds.concat(S.sel.used).forEach(function (id) {
+        var o = byId[id];
+        ctx.globalAlpha = 0.7; ctx.strokeStyle = themeById[S.sel.theme].color;
+        var mx = (S.sel.mx + o.mx) / 2, my = (S.sel.my + o.my) / 2 - Math.abs(S.sel.mx - o.mx) * 0.18 - 20;
+        ctx.beginPath(); ctx.moveTo(S.sel.mx, S.sel.my); ctx.quadraticCurveTo(mx, my, o.mx, o.my); ctx.stroke();
+      });
+    }
+
+    ctx.globalAlpha = 1;
+    // Place names appear as you zoom in: first the most active municipalities, then all.
+    var minCount = k >= 4.2 ? 0 : k >= 2.2 ? 45 : k >= 1.2 ? 140 : 100000;
+    if (strip) tag('Österreichweit: ' + strip.count + ' Einträge ohne festen Ort', 0, strip.y, 13, k, INK, '600', true);
+    if (k < 1.5) {
+      ctx.textAlign = 'center';
+      landLabels.forEach(function (l) { tag(l.name, l.x, l.y, size.w < 700 ? 11 : 14, k, '#ffffff'); });
+      ctx.textAlign = 'left';
+    }
+    for (var i = pubs.length - 1; i >= 0; i--) {
+      var p = pubs[i], chosen = p.hit || S.pub === p;
+      if (p.count < minCount && !chosen) continue;
+      if (p.x < box.l || p.x > box.r || p.y < box.t || p.y > box.b) continue;
+      tag(p.name, p.x + p.r * s + 5 / k, p.y, 11.5, k, chosen ? '#ffffff' : '#d5dbe8', chosen ? '600' : '500', S.pub === p);
+    }
   }
+
+  function pickMap(p, k) {
+    var best = null, bestD = 10 / k + (k > 1 ? 1 : 3);
+    nodes.forEach(function (n) { var d = Math.hypot(n.mx - p.x, n.my - p.y) / (n.ms || 1); if (d < bestD) { bestD = d; best = { node: n }; } });
+    if (best) return best;
+    bestD = 1e9;
+    pubs.forEach(function (pub) { var d = Math.hypot(pub.x - p.x, pub.y - p.y); if (d < pub.r * (k > 1 ? Math.pow(k, -0.7) : 1) + 8 / k && d < bestD) { bestD = d; best = { pub: pub }; } });
+    return best;
+  }
+
+
+  // ---------- Galaxie ----------
+  // Every entry is a circle. Its size says how much is built on it, its colour is its theme.
+  // Circles are packed into clusters, either by theme or around the source they build on.
+  var GOLDEN = 2.39996;
+  function pack(items, slack, fixFirst) {
+    var cum = 0;
+    items.forEach(function (it, i) {
+      var area = Math.PI * it.r * it.r * slack, R = i ? Math.sqrt((cum + area / 2) / Math.PI) : 0;
+      cum += area;
+      it.x = R * Math.cos(i * GOLDEN); it.y = R * Math.sin(i * GOLDEN);
+    });
+    return items;
+  }
+  // Pushes overlapping circles apart until none overlap. Heavy circles move less than light ones, and a gentle pull
+  // towards the middle during the first rounds keeps the cluster compact. The last rounds only separate.
+  function relax(items, gap, rounds, fixFirst, pull, pullY) {
+    var n = items.length, mass = items.map(function (it) { return it.r * it.r; });
+    for (var round = 0; round < rounds; round++) {
+      var worst = 0;
+      for (var i = 0; i < n; i++) {
+        var a = items[i];
+        for (var j = i + 1; j < n; j++) {
+          var b = items[j], dx = b.x - a.x, dy = b.y - a.y, min = a.r + b.r + gap;
+          if (dx >= min || dx <= -min || dy >= min || dy <= -min) continue;
+          var d2 = dx * dx + dy * dy;
+          if (d2 >= min * min) continue;
+          var d = Math.sqrt(d2) || 0.01, over = min - d, share = fixFirst && i === 0 ? 0 : mass[j] / (mass[i] + mass[j]);
+          if (over > worst) worst = over;
+          var ux = dx / d, uy = dy / d;
+          a.x -= ux * over * share; a.y -= uy * over * share;
+          b.x += ux * over * (1 - share); b.y += uy * over * (1 - share);
+        }
+      }
+      var pulling = pull && round < rounds * 0.55;
+      if (pulling) for (var m = fixFirst ? 1 : 0; m < n; m++) { items[m].x *= pull; items[m].y *= pullY || pull; }
+      if (!pulling && worst < 0.15) break;
+    }
+  }
+
+  function layoutGalaxy(mode, animate) {
+    gmode = mode;
+    var byKey = {}, order = [];
+    var add = function (key, label, color, n, first) {
+      if (!byKey[key]) { byKey[key] = { key: key, label: label, color: color, list: [] }; order.push(byKey[key]); }
+      if (first) byKey[key].list.unshift(n); else byKey[key].list.push(n);
+    };
+    nodes.forEach(function (n) {
+      n.gr = n.source ? 8 + 3.3 * Math.sqrt(n.used.length) : 5;
+      if (mode === 'thema') return add(n.theme, themeById[n.theme].label, themeById[n.theme].color, n);
+      if (n.source && n.used.length) return add(n.id, n.name, themeById[n.theme].color, n, true);
+      var first = n.source ? null : n.builds.filter(function (id) { return byId[id].source; })[0];
+      if (first) add(first, byId[first].name, themeById[byId[first].theme].color, n);
+      else if (n.source) add('_quellen', 'Quellen, auf denen noch nichts aufbaut', MUTED, n);
+      else add('_frei', 'Ohne Verknüpfung zu einer Quelle', MUTED, n);
+    });
+    order.forEach(function (c) {
+      // The source a cluster is named after stays in the middle; everything else is sorted by size.
+      var head = mode === 'quelle' && byId[c.key] ? c.list.shift() : null;
+      c.list.sort(function (a, b) { return b.gr - a.gr || b.score - a.score; });
+      if (head) c.list.unshift(head);
+      var items = c.list.map(function (n) { return { n: n, r: n.gr, x: 0, y: 0 }; });
+      pack(items, 1.5);
+      relax(items, 2.4, 260, !!head, 0.985);
+      c.r = items.reduce(function (m, it) { return Math.max(m, Math.sqrt(it.x * it.x + it.y * it.y) + it.r); }, 0) + 16;
+      c.items = items;
+    });
+    // Small clusters claim a little more room than they fill, so their labels do not run into each other.
+    order.forEach(function (c) { c.real = c.r; c.r = Math.max(c.r, 54); c.head = mode === 'quelle' && byId[c.key] ? byId[c.key] : null; });
+    order.sort(function (a, b) { return b.r - a.r; });
+    pack(order, 1.5);
+    // Stretch the arrangement towards the shape of the screen, then push overlapping clusters apart.
+    var rect = canvas.getBoundingClientRect(), stretch = Math.sqrt(Math.max(0.5, Math.min(2.2, (rect.width || 1) / Math.max(1, rect.height))));
+    order.forEach(function (c) { c.x *= stretch; c.y /= stretch; });
+    // Pulling harder along the short side of the screen flattens the whole arrangement into its shape.
+    var wide = stretch >= 1, soft = 0.997, hard = 1 - 0.035 * Math.abs(stretch * stretch - 1) / 1.2 - 0.004;
+    relax(order, 40, 400, false, wide ? soft : hard, wide ? hard : soft);
+    order.forEach(function (c) { c.r = c.real; });
+    var l = 1e9, tp = 1e9, r = -1e9, b = -1e9;
+    order.forEach(function (c) {
+      c.items.forEach(function (it) { it.n.tx = c.x + it.x; it.n.ty = c.y + it.y; });
+      l = Math.min(l, c.x - c.r); r = Math.max(r, c.x + c.r); tp = Math.min(tp, c.y - c.r - 34); b = Math.max(b, c.y + c.r);
+      delete c.items;
+    });
+    gclusters = order;
+    worlds.galaxy = { x: l, y: tp, w: r - l, h: b - tp };
+    var still = !animate || /[?&]motion=0/.test(location.search) || (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+    nodes.forEach(function (n) { n.fx = n.px === undefined ? 0 : n.px; n.fy = n.py === undefined ? 0 : n.py; if (still) { n.px = n.tx; n.py = n.ty; } });
+    if (ganim) cancelAnimationFrame(ganim.id);
+    ganim = null;
+    if (still) return;
+    ganim = { start: performance.now(), id: 0 };
+    var step = function (now) {
+      var t = Math.min(1, (now - ganim.start) / 900), e = 1 - Math.pow(1 - t, 3);
+      nodes.forEach(function (n) { n.px = n.fx + (n.tx - n.fx) * e; n.py = n.fy + (n.ty - n.fy) * e; });
+      ganim.t = e;
+      if (S.view === 'galaxy') draw();
+      if (t < 1) ganim.id = requestAnimationFrame(step); else ganim = null;
+    };
+    ganim.id = requestAnimationFrame(step);
+  }
+
+  function glow(x, y, inner, outer, color, alpha) {
+    var g = ctx.createRadialGradient(x, y, inner, x, y, outer);
+    g.addColorStop(0, color); g.addColorStop(1, 'rgba(11,16,32,0)');
+    ctx.globalAlpha = alpha; ctx.fillStyle = g;
+    ctx.beginPath(); ctx.arc(x, y, outer, 0, 6.2832); ctx.fill();
+  }
+  function wrap(text, width, maxLines) {
+    var lines = [''];
+    text.split(/\s+/).forEach(function (w) {
+      var last = lines[lines.length - 1], trial = last ? last + ' ' + w : w;
+      if (!last || ctx.measureText(trial).width <= width) lines[lines.length - 1] = trial; else lines.push(w);
+    });
+    if (lines.length > maxLines) { lines = lines.slice(0, maxLines); lines[maxLines - 1] += '…'; }
+    return lines.map(function (l) { return fitText(l, width); });
+  }
+
+  // Sources are drawn as dark discs with a bright rim and their name inside, projects as small solid dots.
+  // That keeps a cluster from turning into one wall of colour and makes the two kinds easy to tell apart.
+  function drawGalaxy(k, box) {
+    var hl = S.sel ? related(S.sel) : null, filt = filtering(), settle = ganim ? ganim.t || 0 : 1;
+    var seen = function (n, pad) { return n.px + pad >= box.l && n.px - pad <= box.r && n.py + pad >= box.t && n.py - pad <= box.b; };
+    ctx.textBaseline = 'middle'; ctx.textAlign = 'center';
+    // A soft haze marks each cluster instead of a hard-edged disc.
+    gclusters.forEach(function (c) {
+      if (c.x + c.r * 1.3 < box.l || c.x - c.r * 1.3 > box.r || c.y + c.r * 1.3 < box.t || c.y - c.r * 1.3 > box.b) return;
+      glow(c.x, c.y, c.r * 0.15, c.r * 1.25, c.color, 0.13 * settle);
+    });
+    if (S.sel) {
+      ctx.lineWidth = 1 / k; ctx.strokeStyle = themeById[S.sel.theme].color; ctx.globalAlpha = 0.3;
+      S.sel.builds.concat(S.sel.used).forEach(function (id) {
+        var o = byId[id];
+        ctx.beginPath(); ctx.moveTo(S.sel.px, S.sel.py); ctx.lineTo(o.px, o.py); ctx.stroke();
+      });
+    }
+    // Line widths are given in screen pixels, so rims stay fine at every zoom level.
+    var line = Math.min(1.7 / k, 3.2);
+    // Projects first, so the rims of the sources stay crisp on top of them.
+    nodes.forEach(function (n) {
+      if (n.source || !seen(n, n.gr)) return;
+      var on = !filt || isOn(n, hl);
+      ctx.globalAlpha = on ? 0.92 : 0.09; ctx.fillStyle = themeById[n.theme].color;
+      ctx.beginPath(); ctx.arc(n.px, n.py, n.gr, 0, 6.2832); ctx.fill();
+    });
+    nodes.forEach(function (n) {
+      if (!n.source || !seen(n, n.gr * 1.7)) return;
+      var on = !filt || isOn(n, hl), color = themeById[n.theme].color;
+      if (on && n.used.length) glow(n.px, n.py, n.gr * 0.9, n.gr * 1.6, color, 0.28);
+      ctx.globalAlpha = on ? 1 : 0.12;
+      ctx.fillStyle = '#0f1629'; ctx.beginPath(); ctx.arc(n.px, n.py, n.gr, 0, 6.2832); ctx.fill();
+      ctx.globalAlpha = on ? 0.16 : 0.03; ctx.fillStyle = color; ctx.fill();
+      ctx.globalAlpha = on ? 1 : 0.12; ctx.strokeStyle = color; ctx.lineWidth = line;
+      ctx.beginPath(); ctx.arc(n.px, n.py, n.gr - line / 2, 0, 6.2832); ctx.stroke();
+    });
+    // Rings for the selection and for search hits.
+    // Dimming everything else already shows the hits. Rings come on top only while they are few enough to read.
+    var hitCount = S.words.length ? nodes.reduce(function (sum, n) { return sum + (n.hit ? 1 : 0); }, 0) : 0;
+    nodes.forEach(function (n) {
+      if (!(S.sel === n || (hitCount && hitCount <= 12 && n.hit)) || !seen(n, n.gr + 8)) return;
+      ctx.globalAlpha = 1; ctx.strokeStyle = '#ffffff'; ctx.lineWidth = 2 / k;
+      ctx.beginPath(); ctx.arc(n.px, n.py, n.gr + 3.5 / k, 0, 6.2832); ctx.stroke();
+    });
+    // While a cluster carries its source's name above it, the source itself only shows how many projects build on it.
+    var heads = {};
+    gclusters.forEach(function (c) { if (c.head && k <= 2.6 && Math.max(10.5 / k, Math.min(30, c.r * 0.12)) * k >= 9.5) heads[c.head.id] = true; });
+    // Names: inside a source as soon as it is large enough on screen, next to a project only when zoomed far in.
+    nodes.forEach(function (n) {
+      if (!seen(n, n.gr) || (filt && !isOn(n, hl))) return;
+      var px = n.gr * k;
+      if (heads[n.id]) {
+        if (px < 13) return;
+        var ns = Math.min(n.gr * 0.62, 20 / k);
+        ctx.font = '700 ' + ns + FONT; ctx.globalAlpha = 1; ctx.fillStyle = '#ffffff';
+        ctx.fillText(String(n.used.length), n.px, n.py + ns * 0.04);
+        return;
+      }
+      if (n.source && px >= 26) {
+        var fs = Math.max(Math.min(n.gr * 0.3, 13 / k), 9.5 / k), width = n.gr * 1.62;
+        ctx.font = '600 ' + fs + FONT;
+        var count = n.used.length && px >= 44, lines = wrap(n.name, width, Math.max(1, Math.floor((n.gr * (count ? 1.05 : 1.35)) / (fs * 1.2))));
+        var block = lines.length * fs * 1.2 + (count ? fs * 1.15 : 0), y = n.py - block / 2 + fs * 0.6;
+        ctx.globalAlpha = 1; ctx.fillStyle = '#ffffff';
+        lines.forEach(function (text, i) { ctx.fillText(text, n.px, y + i * fs * 1.2); });
+        if (count) {
+          ctx.font = '400 ' + fs * 0.82 + FONT; ctx.fillStyle = themeById[n.theme].color; ctx.globalAlpha = 0.95;
+          ctx.fillText(n.used.length + (n.used.length === 1 ? ' Projekt' : ' Projekte'), n.px, y + lines.length * fs * 1.2 + fs * 0.05);
+        }
+      } else if (!n.source && px >= 29) {
+        var ps = Math.min(10.5 / k, n.gr * 0.3);
+        ctx.font = '600 ' + ps + FONT; ctx.globalAlpha = 1; ctx.fillStyle = '#0b1020';
+        var pl = wrap(n.name, n.gr * 1.74, 4);
+        pl.forEach(function (text, i) { ctx.fillText(text, n.px, n.py + (i - (pl.length - 1) / 2) * ps * 1.15); });
+      }
+    });
+    // A name never covers one of the larger clusters.
+    if (k <= 2.6) gclusters.forEach(function (c) { if (c.r * k > 16) taken.push([(c.x - c.r * 0.75) * k + cam().x, (c.y - c.r * 0.75) * k + cam().y, c.r * 1.5 * k, c.r * 1.5 * k]); });
+    // Largest clusters first: where space runs out, the small ones wait until someone zooms in.
+    if (k <= 2.6) gclusters.forEach(function (c) {
+      var px = Math.max(11, Math.min(30, c.r * 0.12) * k), fs = px / k;
+      ctx.font = '600 ' + fs + FONT;
+      // Up to two lines, a little wider than the cluster, sitting just above it.
+      var lines = wrap(c.label, Math.max(c.r * 2.6, 84 / k), 2);
+      ctx.globalAlpha = settle;
+      tag(lines, c.x, c.y - c.r - fs * 0.45, px, k, c.color === MUTED ? GROUP : c.color);
+    });
+    ctx.textAlign = 'left'; ctx.globalAlpha = 1;
+  }
+
+  function pickGalaxy(p, k) {
+    var best = null, bestD = 1e9;
+    nodes.forEach(function (n) {
+      var d = Math.hypot(n.px - p.x, n.py - p.y) - Math.max(n.gr, 9 / k);
+      if (d < 0 && d < bestD) { bestD = d; best = { node: n }; }
+    });
+    return best;
+  }
+
+  // ---------- shared drawing, camera ----------
+  function draw() {
+    var c = cam(), k = c.k, dpr = size.dpr;
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    ctx.globalAlpha = 1; ctx.globalCompositeOperation = 'source-over'; ctx.textAlign = 'left';
+    ctx.fillStyle = BG; ctx.fillRect(0, 0, size.w, size.h); clearLabels();
+    ctx.setTransform(dpr * k, 0, 0, dpr * k, dpr * c.x, dpr * c.y);
+    var box = { l: -c.x / k, t: -c.y / k, r: (size.w - c.x) / k, b: (size.h - c.y) / k };
+    if (S.view === 'map') drawMap(k, box); else if (S.view === 'galaxy') drawGalaxy(k, box); else drawFlow(k, box);
+    ctx.globalAlpha = 1;
+  }
+
+  function fitTo(x, y, w, h, margin, right) {
+    var c = cam(), m = margin === undefined ? 24 : margin;
+    right = right || 0;
+    // The top strip stays free for the status line and the zoom buttons.
+    var top = 44, below = !groupbar.hidden || !timebar.hidden ? 52 : 0;
+    c.k = Math.min(12, Math.min((size.w - right - m * 2) / w, (size.h - top - below - m * 2) / h));
+    c.x = (size.w - right - w * c.k) / 2 - x * c.k;
+    c.y = top + (size.h - top - below - h * c.k) / 2 - y * c.k;
+    draw();
+  }
+  function fit() {
+    var w = world(), c = cam();
+    // The portrait Geflecht is a tall page: fit its width and start at the top, the rest is one swipe away.
+    if (S.portrait && S.view !== 'map' && S.view !== 'galaxy') { c.k = (size.w - 24) / w.w; c.x = 12; c.y = 64; draw(); return; }
+    // The names beside the project groups in the Geflecht run wider than the groups.
+    fitTo(w.x || 0, w.y || 0, w.w, w.h, undefined, camKey() === 'flow' ? 130 : 0);
+  }
+  function zoomAt(sx, sy, factor) {
+    var c = cam(), k = Math.min(S.view === 'map' ? 30 : 12, Math.max(0.04, c.k * factor));
+    c.x = sx - (sx - c.x) * (k / c.k); c.y = sy - (sy - c.y) * (k / c.k); c.k = k;
+    draw();
+  }
+  function resize() {
+    var rect = canvas.getBoundingClientRect();
+    size.dpr = Math.min(window.devicePixelRatio || 1, 2); size.w = rect.width; size.h = rect.height;
+    canvas.width = Math.round(rect.width * size.dpr); canvas.height = Math.round(rect.height * size.dpr);
+    var portrait = rect.width < 700 || rect.width < rect.height * 0.95;
+    if (portrait !== S.portrait && nodes.length) { S.portrait = portrait; layoutFlow(); layoutMap(); layoutGalaxy(gmode, false); fit(); return; }
+    draw();
+  }
+
+  // ---------- panel, status ----------
+  function el(tag, text, cls) { var node = document.createElement(tag); if (text) node.textContent = text; if (cls) node.className = cls; return node; }
+  function names(ids) {
+    var list = ids.map(function (id) { return byId[id].name; });
+    var max = size.w < 700 ? 3 : 8;
+    return list.length > max ? list.slice(0, max).join(', ') + ' und ' + (list.length - max) + ' weitere' : list.join(', ');
+  }
+  function slug(text) { return text.toLowerCase().replace(/ä/g, 'ae').replace(/ö/g, 'oe').replace(/ü/g, 'ue').replace(/ß/g, 'ss').replace(/[^a-z0-9]+/g, '-'); }
 
   function showPanel() {
     panel.textContent = '';
-    if (!selected) { panel.hidden = true; return; }
-    var n = selected;
+    if (!S.sel && !S.pub) { panel.hidden = true; return; }
     panel.hidden = false;
-    // The card goes to the side away from the selected block so it does not cover it.
-    panel.classList.toggle('right', (n.x + n.w / 2) * view.k + view.x < size.w / 2);
-    var close = el('button', 'Schließen', 'aclose');
-    close.type = 'button';
-    close.addEventListener('click', function () { select(null, null); });
+    var close = el('button', 'Schließen', 'aclose'); close.type = 'button';
+    close.addEventListener('click', function () { select(null); });
     panel.appendChild(close);
-    panel.appendChild(el('p', themeById[n.theme].label + ', ' + TYPE[n.type] + ', ' + n.provider, 'ameta'));
-    panel.appendChild(el('h2', n.name));
-    if (selectedRow) panel.appendChild(el('p', selectedRow.label + (selectedRow.weight ? ', ' + selectedRow.weight + ' Datensätze' : ''), 'arow'));
-    panel.appendChild(el('p', n.summary));
-    var facts = [];
-    if (n.rows.length) facts.push(n.rows.length + ' Inhalte' + (n.rows.length > CAP ? ', im Bild die ersten ' + CAP : '') + (words.length ? ', davon ' + n.rowHits + ' Treffer' : ''));
-    if (n.builds.length) facts.push('Baut auf: ' + names(n.builds));
-    if (n.used.length) facts.push('Wird genutzt von ' + n.used.length + (n.used.length === 1 ? ' Eintrag: ' : ' Einträgen: ') + names(n.used));
-    facts.forEach(function (f) { panel.appendChild(el('p', f, 'afact')); });
-    var link = el('a', 'Eintrag öffnen', 'aopen');
-    var query = selectedRow ? selectedRow.label : q.value.trim();
-    link.href = '../e/' + n.id + '/' + (query && n.rows.length ? '?q=' + encodeURIComponent(query) : '');
-    panel.appendChild(link);
+    if (S.pub) {
+      var p = S.pub;
+      panel.appendChild(el('p', 'Gemeinde in ' + p.land, 'ameta'));
+      panel.appendChild(el('h2', p.name));
+      panel.appendChild(el('p', p.count + (p.count === 1 ? ' Datensatz' : ' Datensätze') + ' auf data.gv.at. Bei den meisten Gemeinden sind das vor allem Budgetdaten, bei aktiven kommen eigene Daten dazu.'));
+      var own = nodes.filter(function (n) { return n.place === p.name; })[0];
+      var a = el('a', own ? 'Eintrag öffnen' : 'Alle Gemeinden in ' + p.land, 'aopen');
+      a.href = own ? '../e/' + own.id + '/' : '../e/gemeinden-' + slug(p.land) + '/?q=' + encodeURIComponent(p.name);
+      panel.appendChild(a);
+      var ext = el('a', 'Datensätze auf data.gv.at', 'alink');
+      ext.href = 'https://www.data.gv.at/datasets?locale=de&query=' + encodeURIComponent(p.name); ext.rel = 'noopener';
+      panel.appendChild(ext);
+    } else {
+      var n = S.sel;
+      panel.appendChild(el('p', themeById[n.theme].label + ', ' + TYPE[n.type] + (n.year ? ', seit ' + n.year : '') + ', ' + n.provider, 'ameta'));
+      panel.appendChild(el('h2', n.name));
+      if (S.row) panel.appendChild(el('p', S.row.label + (S.row.weight ? ', ' + S.row.weight + ' Datensätze' : ''), 'arow'));
+      panel.appendChild(el('p', n.summary));
+      var facts = [];
+      if (n.rows.length) facts.push(n.rows.length + ' Inhalte' + (n.rows.length > CAP ? ', im Bild die ersten ' + CAP : '') + (S.words.length ? ', davon ' + n.rowHits + ' Treffer' : ''));
+      if (n.builds.length) facts.push('Baut auf: ' + names(n.builds));
+      if (n.used.length) facts.push('Wird genutzt von ' + n.used.length + (n.used.length === 1 ? ' Eintrag: ' : ' Einträgen: ') + names(n.used));
+      facts.forEach(function (f) { panel.appendChild(el('p', f, 'afact')); });
+      var link = el('a', 'Eintrag öffnen', 'aopen');
+      var query = S.row ? S.row.label : q.value.trim();
+      link.href = '../e/' + n.id + '/' + (query && n.rows.length ? '?q=' + encodeURIComponent(query) : '');
+      panel.appendChild(link);
+    }
+    panel.parentNode.scrollTop = 0;
   }
 
-  function select(node, row) {
-    selected = node; selectedRow = row;
-    showPanel();
-    draw();
+  function select(node, row, pub) { S.sel = node || null; S.row = row || null; S.pub = pub || null; showPanel(); draw(); }
+
+  function updateStatus(extra) {
+    var text;
+    if (extra) text = extra;
+    else if (S.view === 'map') text = pubs.length.toLocaleString('de-AT') + ' Gemeinden mit offenen Daten, ' + nodes.length + ' Einträge';
+    else if (S.view === 'time') text = projects.filter(inTime).length + ' Projekte bis ' + S.year;
+    else if (S.view === 'galaxy') text = nodes.length + ' Einträge in ' + gclusters.length + ' Gruppen';
+    else text = sources.length + ' Quellen, ' + projects.length + ' Projekte, ' + counts.resources.toLocaleString('de-AT') + ' Inhalte';
+    status.textContent = text;
   }
 
   function search() {
-    words = q.value.toLowerCase().split(/\s+/).filter(Boolean);
-    var rowTotal = 0, entryTotal = 0;
+    S.words = q.value.toLowerCase().split(/\s+/).filter(Boolean);
+    var w = S.words, rowTotal = 0, entryTotal = 0, pubHits = [];
+    var all = function (text) { return w.length > 0 && w.every(function (x) { return text.indexOf(x) !== -1; }); };
     nodes.forEach(function (n) {
-      n.rowHits = 0;
-      n.hit = words.length > 0 && words.every(function (w) { return n.text.indexOf(w) !== -1; });
-      n.rows.forEach(function (r) {
-        r.hit = words.length > 0 && words.every(function (w) { return r.text.indexOf(w) !== -1; });
-        if (r.hit) n.rowHits++;
-      });
-      rowTotal += n.rowHits;
-      if (n.hit || n.rowHits) entryTotal++;
+      n.rowHits = 0; n.hit = all(n.text);
+      n.rows.forEach(function (r) { r.hit = all(r.text); if (r.hit) n.rowHits++; });
+      rowTotal += n.rowHits; if (n.hit || n.rowHits) entryTotal++;
       if (n.source && n.rows.length) placeRows(n);
     });
-    status.textContent = words.length
-      ? (entryTotal ? rowTotal + ' Inhalte in ' + entryTotal + (entryTotal === 1 ? ' Eintrag' : ' Einträgen') + ' leuchten auf' : 'Nichts gefunden. Die Suche prüft Namen, Beschreibungen und alle Inhalte.')
-      : defaultStatus;
-    if (selected) showPanel();
+    pubs.forEach(function (p) { p.hit = all(p.text); if (p.hit) pubHits.push(p); });
+    if (!w.length) updateStatus();
+    else if (S.view === 'map') {
+      updateStatus(pubHits.length ? pubHits.length + (pubHits.length === 1 ? ' Gemeinde' : ' Gemeinden') + ' und ' + entryTotal + (entryTotal === 1 ? ' Eintrag' : ' Einträge') + ' gefunden' : entryTotal ? entryTotal + (entryTotal === 1 ? ' Eintrag' : ' Einträge') + ' gefunden' : 'Keine Gemeinde und kein Eintrag mit diesem Namen.');
+      // A clear winner is brought into view: an exact name, or the only match.
+      var exact = pubHits.filter(function (p) { return p.text === w.join(' '); })[0] || (pubHits.length === 1 ? pubHits[0] : null);
+      if (exact) { S.pub = exact; S.sel = null; showPanel(); fitTo(exact.x - 130, exact.y - 80, 260, 160, 0); if (size.w < 700) { cam().y -= size.h * 0.22; draw(); } return; }
+    } else updateStatus(entryTotal ? entryTotal + (entryTotal === 1 ? ' Eintrag' : ' Einträge') + ' und ' + rowTotal + ' Inhalte leuchten auf' : 'Nichts gefunden. Die Suche prüft Namen, Beschreibungen und alle Inhalte.');
+    if (S.sel) showPanel();
     draw();
   }
 
-  // Pointer handling: one finger or the mouse pans, two fingers pinch, a short tap selects.
+  // ---------- views, presets, time ----------
+  function stop() { if (timer) { clearInterval(timer); timer = null; playButton.textContent = 'Abspielen'; } }
+
+  function setYear(year) {
+    S.year = Math.max(S.minYear, Math.min(S.maxYear, year));
+    yearInput.value = String(S.year); yearLabel.textContent = String(S.year);
+    if (S.sel && !inTime(S.sel)) { S.sel = null; showPanel(); }
+    updateStatus(); draw();
+  }
+
+  function setView(view, keepSelection) {
+    stop();
+    S.view = view;
+    tabs.forEach(function (t) { t.setAttribute('aria-pressed', String(t.dataset.view === view)); });
+    timebar.hidden = view !== 'time';
+    groupbar.hidden = view !== 'galaxy';
+    q.placeholder = view === 'map' ? 'Gemeinde oder Eintrag suchen' : 'Suchen lässt Treffer aufleuchten';
+    if (!keepSelection) { S.sel = null; S.row = null; }
+    S.pub = null;
+    if (view === 'time') { S.year = S.maxYear; yearInput.value = String(S.year); yearLabel.textContent = String(S.year); }
+    showPanel();
+    resize();
+    // Geflecht and Zeitreise share a camera, but the year control takes room at the bottom.
+    var first = !cam().fitted || (camKey() === 'flow' && !S.sel);
+    if (first) { cam().fitted = true; fit(); }
+    // The first visit to the galaxy lets everything fly out from the middle into its place.
+    if (view === 'galaxy' && first) { nodes.forEach(function (n) { n.px = 0; n.py = 0; }); layoutGalaxy(gmode, true); }
+    // On a tall screen the projects sit below the sources. The time view starts there, because that is where things appear.
+    if (view === 'time' && S.portrait && clusters.length) { cam().y = 64 - clusters[0].y * cam().k; }
+    if (S.words.length) search(); else { updateStatus(); draw(); }
+  }
+
+  function focusOn(n) {
+    // On a tall screen everything connected never fits legibly. Show the selected block at reading size instead.
+    if (S.view === 'galaxy') {
+      var gl = 1e9, gt = 1e9, gr = -1e9, gb = -1e9;
+      Object.keys(related(n)).forEach(function (id) { var o = byId[id]; gl = Math.min(gl, o.tx - o.gr); gt = Math.min(gt, o.ty - o.gr); gr = Math.max(gr, o.tx + o.gr); gb = Math.max(gb, o.ty + o.gr); });
+      fitTo(gl, gt, gr - gl, gb - gt, 60);
+      // On a phone the detail card covers the lower part, so the selection moves up.
+      if (size.w < 700) { cam().y -= size.h * 0.17; draw(); }
+      return;
+    }
+    if (S.portrait && S.view !== 'map') {
+      var c = cam();
+      c.k = (size.w - 24) / world().w; c.x = 12; c.y = 60 - n.y * c.k;
+      return draw();
+    }
+    var set = Object.keys(related(n)).map(function (id) { return byId[id]; });
+    var l = 1e9, t = 1e9, r = -1e9, b = -1e9, map = S.view === 'map';
+    set.forEach(function (o) {
+      var block = o.source && !map;
+      var x = map ? o.mx - 8 : block ? o.x : o.x - DOT, y = map ? o.my - 8 : block ? o.y : o.y - DOT;
+      var w = block ? o.w : 16, h = block ? o.h : 16;
+      l = Math.min(l, x); t = Math.min(t, y); r = Math.max(r, x + w); b = Math.max(b, y + h);
+    });
+    fitTo(l, t, r - l, b - t, 50, map ? 0 : 130);
+  }
+
+  // On a phone the themes are a sheet; the button that opens it shows which one is chosen.
+  var guide = $('aguide'), guideButton = document.querySelector('.athemes');
+  function closeGuide() { if (guide.hidePopover && guide.matches(':popover-open')) guide.hidePopover(); }
+  function markTheme() {
+    Array.prototype.forEach.call(legend.children, function (c) { c.setAttribute('aria-pressed', String(c.dataset.theme === S.theme)); });
+    guideButton.classList.toggle('on', !!S.theme);
+    if (S.theme) guideButton.style.setProperty('--c', themeById[S.theme].color);
+  }
+
+  function preset(name) {
+    presets.forEach(function (b) { b.setAttribute('aria-pressed', 'false'); });
+    S.ai = false; S.theme = ''; q.value = ''; S.words = [];
+    markTheme(); closeGuide();
+    if (name === 'wien' && byId['wien-ogd']) { setView('flow'); search(); S.sel = byId['wien-ogd']; showPanel(); focusOn(S.sel); }
+    else if (name === 'ki') {
+      setView('flow'); S.ai = true; search(); fit();
+      updateStatus(nodes.filter(function (n) { return n.ai; }).length + ' Einträge mit KI-Bezug leuchten auf');
+      presets.forEach(function (b) { if (b.dataset.preset === 'ki') b.setAttribute('aria-pressed', 'true'); });
+    } else if (name === 'gemeinde') { setView('map'); search(); fit(); q.focus(); updateStatus('Gemeindenamen eingeben, zum Beispiel Engerwitzdorf'); }
+  }
+
+  // ---------- interaction ----------
   var pointers = {}, moved = 0, pinch = 0;
   function pos(e) { var r = canvas.getBoundingClientRect(); return { x: e.clientX - r.left, y: e.clientY - r.top }; }
-  canvas.addEventListener('pointerdown', function (e) {
-    canvas.setPointerCapture(e.pointerId);
-    pointers[e.pointerId] = pos(e);
-    moved = 0; pinch = 0;
-  });
+  function pick(sx, sy) {
+    var c = cam(), p = { x: (sx - c.x) / c.k, y: (sy - c.y) / c.k };
+    return S.view === 'map' ? pickMap(p, c.k) : S.view === 'galaxy' ? pickGalaxy(p, c.k) : pickFlow(p, c.k);
+  }
+  canvas.addEventListener('pointerdown', function (e) { canvas.setPointerCapture(e.pointerId); pointers[e.pointerId] = pos(e); moved = 0; pinch = 0; tip.hidden = true; });
   canvas.addEventListener('pointermove', function (e) {
-    var prev = pointers[e.pointerId];
-    if (!prev) return;
-    var now = pos(e);
-    var ids = Object.keys(pointers);
+    var now = pos(e), prev = pointers[e.pointerId];
+    if (!prev) {
+      // Hovering with a mouse names what is under the pointer.
+      if (e.pointerType !== 'mouse') return;
+      var hit = pick(now.x, now.y);
+      var text = hit ? (hit.pub ? hit.pub.name + ', ' + hit.pub.count + ' Datensätze' : hit.row ? hit.row.label : hit.node.name) : '';
+      tip.hidden = !text; tip.textContent = text;
+      tip.style.left = Math.min(size.w - 240, now.x + 14) + 'px'; tip.style.top = (now.y + 16) + 'px';
+      canvas.style.cursor = text ? 'pointer' : 'grab';
+      return;
+    }
+    var ids = Object.keys(pointers), c = cam();
     if (ids.length === 1) {
-      view.x += now.x - prev.x; view.y += now.y - prev.y;
-      moved += Math.abs(now.x - prev.x) + Math.abs(now.y - prev.y);
-      pointers[e.pointerId] = now;
-      draw();
+      c.x += now.x - prev.x; c.y += now.y - prev.y; moved += Math.abs(now.x - prev.x) + Math.abs(now.y - prev.y);
+      pointers[e.pointerId] = now; draw();
     } else if (ids.length === 2) {
       pointers[e.pointerId] = now;
-      var a = pointers[ids[0]], b = pointers[ids[1]];
-      var dist = Math.hypot(a.x - b.x, a.y - b.y);
+      var a = pointers[ids[0]], b = pointers[ids[1]], dist = Math.hypot(a.x - b.x, a.y - b.y);
       if (pinch) zoomAt((a.x + b.x) / 2, (a.y + b.y) / 2, dist / pinch);
       pinch = dist; moved = 99;
     }
   });
   function release(e) {
     var p = pointers[e.pointerId];
-    delete pointers[e.pointerId];
-    pinch = 0;
-    if (p && moved < 6 && e.type === 'pointerup') {
-      var hit = pick(p.x, p.y);
-      select(hit ? hit.node : null, hit ? hit.row : null);
-    }
+    delete pointers[e.pointerId]; pinch = 0;
+    if (p && moved < 6 && e.type === 'pointerup') { var hit = pick(p.x, p.y); select(hit ? hit.node : null, hit ? hit.row : null, hit ? hit.pub : null); }
   }
   canvas.addEventListener('pointerup', release);
   canvas.addEventListener('pointercancel', release);
-  canvas.addEventListener('wheel', function (e) {
-    e.preventDefault();
-    var p = pos(e);
-    zoomAt(p.x, p.y, Math.exp(-e.deltaY * 0.0015));
-  }, { passive: false });
+  canvas.addEventListener('pointerleave', function () { tip.hidden = true; });
+  canvas.addEventListener('wheel', function (e) { e.preventDefault(); var p = pos(e); zoomAt(p.x, p.y, Math.exp(-e.deltaY * 0.0015)); }, { passive: false });
   canvas.addEventListener('keydown', function (e) {
-    var step = 60;
-    if (e.key === 'ArrowLeft') view.x += step; else if (e.key === 'ArrowRight') view.x -= step;
-    else if (e.key === 'ArrowUp') view.y += step; else if (e.key === 'ArrowDown') view.y -= step;
+    var c = cam(), step = 60;
+    if (e.key === 'ArrowLeft') c.x += step; else if (e.key === 'ArrowRight') c.x -= step;
+    else if (e.key === 'ArrowUp') c.y += step; else if (e.key === 'ArrowDown') c.y -= step;
     else if (e.key === '+' || e.key === '=') return zoomAt(size.w / 2, size.h / 2, 1.25);
     else if (e.key === '-') return zoomAt(size.w / 2, size.h / 2, 0.8);
     else if (e.key === '0') return fit();
-    else if (e.key === 'Escape') return select(null, null);
+    else if (e.key === 'Escape') return select(null);
     else return;
-    e.preventDefault();
-    draw();
+    e.preventDefault(); draw();
   });
 
-  document.getElementById('azin').addEventListener('click', function () { zoomAt(size.w / 2, size.h / 2, 1.5); });
-  document.getElementById('azout').addEventListener('click', function () { zoomAt(size.w / 2, size.h / 2, 1 / 1.5); });
-  document.getElementById('afit').addEventListener('click', fit);
+  $('azin').addEventListener('click', function () { zoomAt(size.w / 2, size.h / 2, 1.5); });
+  $('azout').addEventListener('click', function () { zoomAt(size.w / 2, size.h / 2, 1 / 1.5); });
+  $('afit').addEventListener('click', fit);
   q.addEventListener('input', search);
-
-  THEMES.forEach(function (t) {
-    var b = el('button', t.label, 'atheme');
-    b.type = 'button';
-    b.style.setProperty('--c', t.color);
-    b.setAttribute('aria-pressed', 'false');
-    b.dataset.theme = t.id;
+  tabs.forEach(function (t) { t.addEventListener('click', function () { setView(t.dataset.view); }); });
+  presets.forEach(function (b) {
     b.addEventListener('click', function () {
-      themeFilter = themeFilter === t.id ? '' : t.id;
-      Array.prototype.forEach.call(legend.children, function (c) { c.setAttribute('aria-pressed', String(c.dataset.theme === themeFilter)); });
-      draw();
+      if (b.getAttribute('aria-pressed') === 'true') { S.ai = false; b.setAttribute('aria-pressed', 'false'); updateStatus(); draw(); } else preset(b.dataset.preset);
     });
-    legend.appendChild(b);
+  });
+  function setGroup(mode, animate) {
+    groupButtons.forEach(function (b) { b.setAttribute('aria-pressed', String(b.dataset.group === mode)); });
+    layoutGalaxy(mode, animate);
+    if (S.view === 'galaxy') { fit(); updateStatus(); }
+  }
+  groupButtons.forEach(function (b) { b.addEventListener('click', function () { if (b.dataset.group !== gmode) setGroup(b.dataset.group, true); }); });
+  yearInput.addEventListener('input', function () { stop(); setYear(Number(yearInput.value)); });
+  playButton.addEventListener('click', function () {
+    if (timer) return stop();
+    if (S.year >= S.maxYear) setYear(S.minYear);
+    playButton.textContent = 'Anhalten';
+    timer = setInterval(function () { if (S.year >= S.maxYear) stop(); else setYear(S.year + 1); }, 850);
   });
 
-  var defaultStatus = '';
-  Promise.all([
-    fetch('../api/v1/catalog.json').then(function (r) { return r.json(); }),
-    fetch('../api/v1/resources.json').then(function (r) { return r.json(); }),
-  ]).then(function (data) {
-    build(data[0].entries, data[1].resources);
-    Array.prototype.forEach.call(legend.children, function (c) {
-      if (!nodes.some(function (n) { return n.theme === c.dataset.theme; })) c.remove();
+  fetch('../api/v1/atlas.json').then(function (r) { return r.json(); }).then(function (atlas) {
+    return fetch('../api/v1/resources.json').then(function (r) { return r.json(); }).then(function (res) { return [atlas, res.resources]; });
+  }).then(function (data) {
+    build(data[0], data[1]);
+    THEMES.forEach(function (t) {
+      var count = nodes.filter(function (n) { return n.theme === t.id; }).length;
+      if (!count) return;
+      var b = el('button', t.label, 'atheme'); b.type = 'button';
+      b.appendChild(el('span', String(count)));
+      b.style.setProperty('--c', t.color); b.setAttribute('aria-pressed', 'false'); b.dataset.theme = t.id;
+      b.addEventListener('click', function () {
+        S.theme = S.theme === t.id ? '' : t.id;
+        markTheme(); closeGuide(); draw();
+      });
+      legend.appendChild(b);
     });
-    layout();
-    defaultStatus = nodes.length + ' Einträge, ' + data[1].resources.length + ' Inhalte, ' + links.length + ' Verknüpfungen';
-    status.textContent = defaultStatus;
-    resize();
-    fit();
-    var initial = new URLSearchParams(location.search).get('q');
-    if (initial) { q.value = initial; search(); }
-    var preselect = byId[new URLSearchParams(location.search).get('e')];
-    if (preselect) select(preselect, null);
+    yearInput.min = String(S.minYear); yearInput.max = String(S.maxYear); yearInput.value = String(S.maxYear); yearLabel.textContent = String(S.maxYear);
+    var rect = canvas.getBoundingClientRect();
+    S.portrait = rect.width < 700 || rect.width < rect.height * 0.95;
+    layoutFlow(); layoutMap();
+    var params = new URLSearchParams(location.search);
+    var view = params.get('view');
+    gmode = params.get('group') === 'thema' ? 'thema' : 'quelle';
+    groupButtons.forEach(function (b) { b.setAttribute('aria-pressed', String(b.dataset.group === gmode)); });
+    layoutGalaxy(gmode, false);
+    // The map is the start view. A link to one entry opens the Geflecht, where its connections are easier to follow.
+    setView(view === 'flow' || view === 'time' || view === 'map' || view === 'galaxy' ? view : byId[params.get('e')] ? 'flow' : 'map');
+    if (params.get('year')) setYear(Number(params.get('year')));
+    if (params.get('q')) { q.value = params.get('q'); search(); }
+    var pre = byId[params.get('e')];
+    if (pre) { S.sel = pre; showPanel(); if (params.get('focus')) focusOn(pre); else draw(); }
     if (document.fonts && document.fonts.ready) document.fonts.ready.then(draw);
     new ResizeObserver(resize).observe(canvas);
   }).catch(function () {

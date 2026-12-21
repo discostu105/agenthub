@@ -17,6 +17,7 @@ tags:
 builds_on:
   - bev-stichtagsdaten
   - basemap-at
+since: 2026
 provenance:
   source: datagvat
   generated: human

@@ -22,6 +22,7 @@ tags:
 builds_on:
   - bev-stichtagsdaten
   - statistik-austria-ogd
+since: 2020
 provenance:
   source: datagvat
   generated: human

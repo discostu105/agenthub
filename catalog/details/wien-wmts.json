@@ -1,0 +1,99 @@
+{
+  "fetched": "2026-12-21T19:27:53.598Z",
+  "sources": [
+    {
+      "kind": "wmts",
+      "url": "https://maps.wien.gv.at/wmts/1.0.0/WMTSCapabilities.xml",
+      "ok": true,
+      "count": 17
+    }
+  ],
+  "resources": [
+    {
+      "kind": "layer",
+      "name": "fmzk3dviewer",
+      "title": "Stadtplan3D Grundkarte",
+      "description": "Visualisierung der Flächen-Mehrzweckkarte von Wien (FMZK) optimiert und vereinfacht für die Darstellung als Hintergrundkarte im 3D WebViewer der MA41. Darstellung ohne Brücken (!), Straßenbeschriftung stammt von der MA41"
+    },
+    {
+      "kind": "layer",
+      "name": "lb",
+      "title": "Orthofoto 2022"
+    },
+    {
+      "kind": "layer",
+      "name": "lb2021",
+      "title": "Orthofoto 2021"
+    },
+    {
+      "kind": "layer",
+      "name": "lb2020",
+      "title": "Orthofoto 2020"
+    },
+    {
+      "kind": "layer",
+      "name": "lb2019",
+      "title": "Orthofoto 2019"
+    },
+    {
+      "kind": "layer",
+      "name": "lb2018",
+      "title": "Orthofoto 2018"
+    },
+    {
+      "kind": "layer",
+      "name": "lb2017",
+      "title": "Orthofoto 2017"
+    },
+    {
+      "kind": "layer",
+      "name": "lb2016",
+      "title": "Orthofoto 2016"
+    },
+    {
+      "kind": "layer",
+      "name": "lb2015",
+      "title": "Orthofoto 2015"
+    },
+    {
+      "kind": "layer",
+      "name": "lb2014",
+      "title": "Orthofoto 2014"
+    },
+    {
+      "kind": "layer",
+      "name": "lb1992",
+      "title": "Luftbildplan 1992"
+    },
+    {
+      "kind": "layer",
+      "name": "lb1976",
+      "title": "Luftbildplan 1976"
+    },
+    {
+      "kind": "layer",
+      "name": "lb1956",
+      "title": "Luftbildplan 1956"
+    },
+    {
+      "kind": "layer",
+      "name": "lb1938",
+      "title": "Luftbildplan 1938"
+    },
+    {
+      "kind": "layer",
+      "name": "fmzk",
+      "title": "Stadtplan Grundkarte"
+    },
+    {
+      "kind": "layer",
+      "name": "flwbplmzk",
+      "title": "Flächenwidmungs- und Bebauungsplan"
+    },
+    {
+      "kind": "layer",
+      "name": "beschriftung",
+      "title": "Stadtplan Beschriftung"
+    }
+  ]
+}

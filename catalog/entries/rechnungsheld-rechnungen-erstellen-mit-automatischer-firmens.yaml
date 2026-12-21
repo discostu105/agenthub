@@ -5,7 +5,7 @@ summary: Rechnungsheld ist eine österreichische Rechnungssoftware, die Open Gov
 provider:
   name: rechnungsheld.at
   level: community
-commercial: false
+commercial: true
 urls:
   home: https://rechnungsheld.at/tools/firmenbuch-pruefen
   docs: https://www.data.gv.at/applications/650e1307-b8ef-44cf-a802-3f7672a00289
@@ -13,9 +13,11 @@ access:
   auth: unknown
 region: AT
 tags:
-  - anwendung
+  - firmenbuch
+  - unternehmen
 builds_on:
-  - data-gv-at
+  - firmenbuch-hvd
+since: 2026
 provenance:
   source: datagvat
   generated: human

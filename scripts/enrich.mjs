@@ -2,17 +2,20 @@
 // An LLM drafts the entry; deterministic gates decide whether it is accepted.
 // Everything fetched from a candidate is untrusted text: the model only fills fields,
 // and every field is checked again here before anything is written.
+import { rmSync } from 'node:fs';
 import { join } from 'node:path';
 import {
   CATALOG, loadEntries, readJson, writeJson, writeEntry, entryErrors, fetchWithTimeout,
-  githubHeaders, githubRepo, isPublicHttpsUrl, slugify, today,
+  githubHeaders, githubRepo, isPublicHttpsUrl, slugify, today, readSubmissions, mergeSubmissions,
 } from './lib.mjs';
+import { loadSample } from './samples.mjs';
 
 const QUEUE_FILE = join(CATALOG, 'candidates.json');
 const REJECTED_FILE = join(CATALOG, 'rejected.json');
 const MAX_PER_RUN = Number(process.env.ENRICH_MAX ?? 5);
 const MODEL = process.env.ENRICH_MODEL ?? 'claude-haiku-5-5';
 const SOURCE_LIMIT = 12000;
+const MAX_QUEUE = 200;
 
 // Places plus a few organisations that exist only in Austria.
 const AUSTRIA = /(österreich|austria|wien|vienna|graz|linz|salzburg|innsbruck|klagenfurt|st\. pölten|tirol|steiermark|kärnten|vorarlberg|burgenland|öbb|oebb|asfinag|geosphere|zamg|finanzonline|\.gv\.at|\.at\b)/i;
@@ -41,7 +44,39 @@ Otherwise answer with these fields:
 - "builds_on": ids from the <known_entries> list that the source explicitly says it uses, else []
 - "docs": documentation URL from the source, else null
 - "spec": OpenAPI/WSDL URL from the source, else null
+- "endpoint": for type "api", the base address or address pattern of the interface copied verbatim from the source, else null
+- "test_url": for type "api", one complete GET address copied verbatim from the source that works without a key, else null
 - "austria_evidence": a short phrase copied verbatim from the source that shows the relation to Austria`;
+
+// Trouble on the catalog's side: a missing or exhausted API key, a rate limit, an outage. The candidate is not at fault,
+// so the run stops and the candidate keeps its place in the queue without losing an attempt.
+export class ServiceError extends Error {}
+
+// What happens to a candidate whose processing failed: 'stop' the run, 'retry' it on a later run, or 'reject' it.
+export function afterFailure(candidate, err) {
+  if (err instanceof ServiceError) return 'stop';
+  return (candidate.attempts ?? 0) + 1 < 3 ? 'retry' : 'reject';
+}
+
+// The model API's fault or the catalog's: key, permission, rate limit, outage, or a 400 about credit or billing.
+// Any other 400 may come from the candidate's text and must not stop every run.
+export function modelServiceFault(status, detail = '') {
+  if (status === 401 || status === 403 || status === 429 || status >= 500) return true;
+  return status === 400 && /credit|billing|balance|quota/i.test(detail);
+}
+
+async function githubApi(url, accept) {
+  let res;
+  try {
+    res = await fetchWithTimeout(url, { headers: { ...githubHeaders(), ...(accept ? { accept } : {}) } });
+  } catch (err) {
+    throw new ServiceError(`GitHub-API nicht erreichbar (${err.message})`);
+  }
+  if (res.status === 401 || res.status === 403 || res.status === 429 || res.status >= 500) {
+    throw new ServiceError(`GitHub-API antwortet mit HTTP ${res.status}`);
+  }
+  return res;
+}
 
 function stripHtml(html) {
   return html.replace(/<(script|style|noscript)[\s\S]*?<\/\1>/gi, ' ').replace(/<[^>]+>/g, ' ')
@@ -51,39 +86,47 @@ function stripHtml(html) {
 async function loadSource(candidate) {
   const repo = githubRepo(candidate.url);
   if (repo) {
-    const meta = await fetchWithTimeout(`https://api.github.com/repos/${repo}`, { headers: githubHeaders() });
+    const meta = await githubApi(`https://api.github.com/repos/${repo}`);
     if (!meta.ok) throw new Error(`Repository nicht lesbar (HTTP ${meta.status})`);
     const info = await meta.json();
-    const readmeRes = await fetchWithTimeout(`https://api.github.com/repos/${repo}/readme`, {
-      headers: { ...githubHeaders(), accept: 'application/vnd.github.raw+json' },
-    });
+    const readmeRes = await githubApi(`https://api.github.com/repos/${repo}/readme`, 'application/vnd.github.raw+json');
     const readme = readmeRes.ok ? await readmeRes.text() : '';
     const text = [
       `Repository: ${info.full_name}`, `Description: ${info.description ?? ''}`, `Homepage: ${info.homepage ?? ''}`,
       `Topics: ${(info.topics ?? []).join(', ')}`, `License: ${info.license?.spdx_id ?? ''}`, `Stars: ${info.stargazers_count}`,
       '', readme,
-    ].join('\n').slice(0, SOURCE_LIMIT);
+    ].join('\n').slice(0, SOURCE_LIMIT).toWellFormed();
     const home = isPublicHttpsUrl(info.homepage) ? info.homepage : info.html_url;
     return { text, home, repo: info.html_url, owner: info.owner.login, fork: info.fork, archived: info.archived };
   }
   const res = await fetchWithTimeout(candidate.url, { redirect: 'follow' });
   if (!res.ok) throw new Error(`Seite nicht erreichbar (HTTP ${res.status})`);
-  const text = stripHtml((await res.text()).slice(0, 400000)).slice(0, SOURCE_LIMIT);
+  const text = stripHtml((await res.text()).slice(0, 400000)).slice(0, SOURCE_LIMIT).toWellFormed();
   return { text: `URL: ${candidate.url}\n\n${text}`, home: candidate.url };
 }
 
 async function draftWithModel(source, knownIds) {
-  const res = await fetchWithTimeout('https://api.anthropic.com/v1/messages', {
-    method: 'POST',
-    headers: { 'content-type': 'application/json', 'x-api-key': process.env.ANTHROPIC_API_KEY, 'anthropic-version': '2023-06-01' },
-    body: JSON.stringify({
-      model: MODEL,
-      max_tokens: 1200,
-      system: SYSTEM,
-      messages: [{ role: 'user', content: `<known_entries>${knownIds.join(', ')}</known_entries>\n<source>\n${source.text}\n</source>` }],
-    }),
-  }, 60000);
-  if (!res.ok) throw new Error(`Modell-API antwortet mit HTTP ${res.status}`);
+  let res;
+  try {
+    res = await fetchWithTimeout('https://api.anthropic.com/v1/messages', {
+      method: 'POST',
+      headers: { 'content-type': 'application/json', 'x-api-key': process.env.ANTHROPIC_API_KEY, 'anthropic-version': '2023-06-01' },
+      body: JSON.stringify({
+        model: MODEL,
+        max_tokens: 1200,
+        system: SYSTEM,
+        messages: [{ role: 'user', content: `<known_entries>${knownIds.join(', ')}</known_entries>\n<source>\n${source.text}\n</source>` }],
+      }),
+    }, 60000);
+  } catch (err) {
+    throw new ServiceError(`Modell-API nicht erreichbar (${err.message})`);
+  }
+  if (!res.ok) {
+    const detail = (await res.text().catch(() => '')).slice(0, 200);
+    const message = `Modell-API antwortet mit HTTP ${res.status}: ${detail}`;
+    if (modelServiceFault(res.status, detail)) throw new ServiceError(message);
+    throw new Error(message);
+  }
   const body = await res.json();
   const text = (body.content ?? []).filter((b) => b.type === 'text').map((b) => b.text).join('');
   const start = text.indexOf('{');
@@ -102,6 +145,33 @@ function allowedLink(value, source) {
     if (url.hostname === `${source.owner.toLowerCase()}.github.io`) return true;
   }
   return false;
+}
+
+// The part of a host name that belongs to one owner: example.at, but ministry.gv.at.
+function ownerDomain(url) {
+  const labels = new URL(url).hostname.split('.');
+  return labels.slice(/^(gv|co|or|ac)$/.test(labels.at(-2)) ? -3 : -2).join('.');
+}
+
+// Addresses to call must be written in the source and belong to the same owner, unless the source is a repository.
+function apiBlock(draft, source, urls) {
+  const named = (value) => typeof value === 'string' && isPublicHttpsUrl(value) && source.text.includes(value)
+    && (Boolean(source.repo) || ownerDomain(value) === ownerDomain(source.home));
+  return {
+    ...(named(draft.endpoint) ? { endpoint: draft.endpoint } : {}),
+    ...(named(draft.test_url) ? { test: draft.test_url } : {}),
+    ...(!urls.docs && !urls.spec ? { docs_note: 'Keine eigene Dokumentation gefunden. Hinweise stehen in der verlinkten Quelle.' } : {}),
+    evidence: { kind: source.repo ? 'code' : 'official', url: source.repo ?? source.home },
+  };
+}
+
+// A test call that does not deliver data is dropped. Without documentation nothing is left to prove the API, so the entry is rejected.
+export async function proveApi(entry, fetchSample = loadSample) {
+  if (entry.type !== 'api') return { entry };
+  const sample = entry.api.test ? await fetchSample(entry.api.test) : null;
+  if (entry.api.test && !sample) delete entry.api.test;
+  if (!sample && !entry.urls.docs && !entry.urls.spec) return { reject: 'API ohne Dokumentation und ohne funktionierenden Aufruf' };
+  return { entry };
 }
 
 // Deterministic gates. Returns { entry } or { reject: reason }.
@@ -149,6 +219,7 @@ export function gate(draft, source, candidate, existing) {
     ...(buildsOn.length ? { builds_on: buildsOn } : {}),
     provenance: { source: candidate.source === 'submission' ? 'submission' : 'github', generated: 'llm', added: today() },
   };
+  if (entry.type === 'api') entry.api = apiBlock(draft, source, entry.urls);
   const errors = entryErrors(entry);
   if (errors.length) return { reject: `Schema: ${errors.slice(0, 3).join('; ')}` };
   return { entry };
@@ -169,7 +240,8 @@ if (import.meta.url === `file://${process.argv[1]}`) {
     console.log('ANTHROPIC_API_KEY fehlt: Anreicherung übersprungen.');
     process.exit(0);
   }
-  const queue = readJson(QUEUE_FILE, []);
+  const submitted = readSubmissions();
+  const { queue, done } = mergeSubmissions(readJson(QUEUE_FILE, []), submitted.map((s) => s.candidate), MAX_QUEUE);
   const rejected = readJson(REJECTED_FILE, {});
   // id -> host or name that must appear in a source before builds_on is believed
   const existing = new Map(loadEntries().map(({ entry }) => {
@@ -179,7 +251,8 @@ if (import.meta.url === `file://${process.argv[1]}`) {
   const batch = queue.splice(0, MAX_PER_RUN);
   let accepted = 0;
 
-  for (const candidate of batch) {
+  for (let i = 0; i < batch.length; i++) {
+    const candidate = batch[i];
     let outcome;
     try {
       if (!isPublicHttpsUrl(candidate.url)) throw new Error('keine öffentliche https-Adresse');
@@ -187,10 +260,19 @@ if (import.meta.url === `file://${process.argv[1]}`) {
       const draft = await draftWithModel(source, [...existing.keys()]);
       outcome = gate(draft, source, candidate, existing);
       if (outcome.entry && !(await isLive(outcome.entry.urls.home))) outcome = { reject: 'Adresse antwortet nicht' };
+      if (outcome.entry) outcome = await proveApi(outcome.entry);
     } catch (err) {
-      // Model or network trouble is not the candidate's fault: retry on a later run, up to three times.
+      const next = afterFailure(candidate, err);
+      if (next === 'stop') {
+        // The candidate that hit the trouble goes behind the others, so no single candidate can hold the queue's head.
+        queue.unshift(...batch.slice(i + 1));
+        queue.push(candidate);
+        console.log(`::warning::Anreicherung abgebrochen, ${batch.length - i} Kandidaten bleiben in der Warteschlange: ${err.message}`);
+        break;
+      }
+      // A page that fails to load may come back: retry on a later run, up to three times.
       candidate.attempts = (candidate.attempts ?? 0) + 1;
-      if (candidate.attempts < 3) { queue.push(candidate); console.log(`  später erneut: ${candidate.url} (${err.message})`); continue; }
+      if (next === 'retry') { queue.push(candidate); console.log(`  später erneut: ${candidate.url} (${err.message})`); continue; }
       outcome = { reject: `Fehler: ${err.message}` };
     }
     if (outcome.entry) {
@@ -205,5 +287,7 @@ if (import.meta.url === `file://${process.argv[1]}`) {
   }
   writeJson(QUEUE_FILE, queue);
   writeJson(REJECTED_FILE, rejected);
+  // Submissions now in the queue (or already there) are done; those over the cap keep their file for a later run.
+  for (const i of done) rmSync(submitted[i].path);
   console.log(`${accepted} aufgenommen, ${batch.length - accepted} verworfen oder vertagt, ${queue.length} offen.`);
 }

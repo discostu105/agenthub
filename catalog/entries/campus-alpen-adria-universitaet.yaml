@@ -13,10 +13,12 @@ access:
   auth: unknown
 region: AT
 tags:
+  - bildung
   - stadt
   - visualisierung
 builds_on:
   - basemap-at
+since: 2015
 provenance:
   source: datagvat
   generated: human

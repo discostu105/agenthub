@@ -18,6 +18,8 @@ tags:
   - visualisierung
 builds_on:
   - basemap-at
+  - statistik-austria-unfallatlas
+since: 2015
 provenance:
   source: datagvat
   generated: human

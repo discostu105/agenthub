@@ -13,13 +13,14 @@ access:
   auth: unknown
 region: Wien
 tags:
-  - bildung
+  - freizeit
   - verwaltung
   - web-app
   - visualisierung
   - tool
 builds_on:
   - wien-ogd
+since: 2022
 provenance:
   source: datagvat
   generated: human

@@ -1,0 +1,163 @@
+{
+  "fetched": "2026-12-21T19:27:53.598Z",
+  "sources": [
+    {
+      "kind": "wms",
+      "url": "https://gis.tirol.gv.at/arcgis/services/Service_Public/orthofoto/MapServer/WMSServer?request=GetCapabilities&service=WMS",
+      "ok": true,
+      "count": 28
+    }
+  ],
+  "resources": [
+    {
+      "kind": "layer",
+      "name": "Image_1940",
+      "title": "Image 1940",
+      "description": "15cm Orthofoto für Teilbereich Tirol für das Jahr 1940 in Schwarzweiß (SW), EPSG:31254, 8-bit, 1-Band, Bilddaten stammen vom Jahr 1940"
+    },
+    {
+      "kind": "layer",
+      "name": "Flugjahr_1940",
+      "title": "Flugjahr 1940"
+    },
+    {
+      "kind": "layer",
+      "name": "Image_1949_1954",
+      "title": "Image 1949 1954"
+    },
+    {
+      "kind": "layer",
+      "name": "Flugjahr_1949_1954",
+      "title": "Flugjahr 1949 1954"
+    },
+    {
+      "kind": "layer",
+      "name": "Image_1970_1982",
+      "title": "Image 1970 1982",
+      "description": "20cm Orthofoto-Mosaik für Tirol für den Zeitraum 1970-1982 in Schwarzweiß(SW), EPSG:31254, 8-bit, 1-Band"
+    },
+    {
+      "kind": "layer",
+      "name": "Flugjahr_1970_1982",
+      "title": "Flugjahr 1970 1982"
+    },
+    {
+      "kind": "layer",
+      "name": "Image_1999_2004",
+      "title": "Image 1999 2004",
+      "description": "25cm Orthofoto-Mosaik für Tirol für den Zeitraum 1999-2004 in Echtfarbendarstellung (RGB), EPSG:31254, 8-bit, 3-Band, Bilddaten stammen vom Zeitraum 1999-2004"
+    },
+    {
+      "kind": "layer",
+      "name": "Flugjahr_1999_2004",
+      "title": "Flugjahr 1999 2004"
+    },
+    {
+      "kind": "layer",
+      "name": "Image_2004_2009",
+      "title": "Image 2004 2009"
+    },
+    {
+      "kind": "layer",
+      "name": "Flugjahr_2004_2009",
+      "title": "Flugjahr 2004 2009"
+    },
+    {
+      "kind": "layer",
+      "name": "Image_2009_2012",
+      "title": "Image 2009 2012",
+      "description": "20cm Orthofoto-Mosaik für Tirol für den Zeitraum 2009-2012 in Echtfarbendarstellung (RGB), EPSG:31254, 8-bit, 3-Band, Bilddaten stammen vom Zeitraum 2009-2012"
+    },
+    {
+      "kind": "layer",
+      "name": "Flugjahr_2009_2012",
+      "title": "Flugjahr 2009 2012"
+    },
+    {
+      "kind": "layer",
+      "name": "Image_2013_2015",
+      "title": "Image 2013 2015",
+      "description": "20cm Orthofoto-Mosaik für Tirol für den Zeitraum 2013-2015 in Echtfarbendarstellung (RGB), EPSG:31254, 8-bit, 3-Band, Bilddaten stammen vom Zeitraum 2013-2015"
+    },
+    {
+      "kind": "layer",
+      "name": "Flugjahr_2013_2015",
+      "title": "Flugjahr 2013 2015"
+    },
+    {
+      "kind": "layer",
+      "name": "Image_2016_2018",
+      "title": "Image 2016 2018",
+      "description": "20cm Orthofoto-Mosaik für Tirol für den Zeitraum 2016-2018 in Echtfarbendarstellung (RGB), EPSG:31254, 8-bit, 3-Band, Bilddaten stammen vom Zeitraum 2016-2018"
+    },
+    {
+      "kind": "layer",
+      "name": "Flugjahr_2016_2018",
+      "title": "Flugjahr 2016 2018"
+    },
+    {
+      "kind": "layer",
+      "name": "Image_2019_2021",
+      "title": "Image 2019 2021",
+      "description": "20cm Orthofoto-Mosaik für Tirol für den Zeitraum 2019-2021 in Echtfarbendarstellung (RGB), EPSG:31254, 8-bit, 3-Band, Bilddaten stammen vom Zeitraum 2019-2021"
+    },
+    {
+      "kind": "layer",
+      "name": "Footprint_2019_2021",
+      "title": "Footprint 2019 2021"
+    },
+    {
+      "kind": "layer",
+      "name": "Flugjahr_2019_2021",
+      "title": "Flugjahr 2019 2021"
+    },
+    {
+      "kind": "layer",
+      "name": "Image_2022",
+      "title": "Image 2022",
+      "description": "20cm Orthofoto-Mosaik für Tirol für das Jahr 2022 in Echtfarbendarstellung (RGB), EPSG:31254, 8-bit, 3-Band, Bilddaten stammen aus dem Jahr 2022"
+    },
+    {
+      "kind": "layer",
+      "name": "Footprint_2022",
+      "title": "Footprint 2022"
+    },
+    {
+      "kind": "layer",
+      "name": "Flugjahr_2022",
+      "title": "Flugjahr 2022"
+    },
+    {
+      "kind": "layer",
+      "name": "Image_Aktuell_CIR",
+      "title": "Image Aktuell CIR",
+      "description": "Aktuelles 20cm Orthofoto-Mosaik für Tirol in Falschfarbendarstellung (CIR), EPSG:31254, 8-bit, 3-Band, Bilddaten stammen vom Zeitraum 2023-2025"
+    },
+    {
+      "kind": "layer",
+      "name": "Footprint_Aktuell_CIR",
+      "title": "Footprint Aktuell CIR"
+    },
+    {
+      "kind": "layer",
+      "name": "Flugjahr_Aktuell_CIR",
+      "title": "Flugjahr Aktuell CIR"
+    },
+    {
+      "kind": "layer",
+      "name": "Image_Aktuell_RGB",
+      "title": "Image Aktuell RGB",
+      "description": "Aktuelles 20cm Orthofoto-Mosaik für Tirol in Echtfarbendarstellung (RGB), EPSG:31254, 8-bit, 3-Band, Bilddaten stammen vom Zeitraum 2023-2025"
+    },
+    {
+      "kind": "layer",
+      "name": "Footprint_Aktuell_RGB",
+      "title": "Footprint Aktuell RGB"
+    },
+    {
+      "kind": "layer",
+      "name": "Flugjahr_Aktuell_RGB",
+      "title": "Flugjahr Aktuell RGB"
+    }
+  ]
+}

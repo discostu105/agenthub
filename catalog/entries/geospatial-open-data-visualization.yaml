@@ -16,12 +16,13 @@ tags:
   - mobilität
   - wirtschaft
   - umwelt
-  - bildung
+  - freizeit
   - verwaltung
   - visualisierung
 builds_on:
   - geosphere-data-hub
   - wien-ogd
+since: 2019
 provenance:
   source: datagvat
   generated: human

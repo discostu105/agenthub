@@ -1,32 +1,38 @@
-// Filters the list of endpoints, layers or datasets on a detail page.
-(function () {
-  var input = document.getElementById('rq');
-  var list = document.getElementById('resources');
-  if (!list) return;
-  var items = Array.prototype.slice.call(list.children);
-  var count = document.getElementById('rcount');
-  var empty = document.getElementById('rempty');
-  var total = count.textContent;
+// Filters the list of endpoints, layers or datasets on an entry page.
+import { matcher } from './search.js';
 
-  function apply(value) {
-    var words = value.toLowerCase().split(/\s+/).filter(Boolean);
-    var shown = 0;
-    items.forEach(function (item) {
-      var ok = words.every(function (w) { return item.dataset.text.indexOf(w) !== -1; });
-      item.hidden = !ok;
-      if (ok) shown++;
-    });
-    count.textContent = words.length ? shown + ' von ' + items.length + ' Treffern' : total;
-    empty.hidden = shown !== 0;
-  }
+const input = document.getElementById('rq');
+const items = [...document.getElementById('resources').children];
+const count = document.getElementById('rcount');
+const empty = document.getElementById('rempty');
+const total = count.textContent;
+const all = document.getElementById('rall');
+const SHORT = 20;
+let open = items.length <= SHORT + 5;
 
-  var initial = new URLSearchParams(location.search).get('q') || '';
-  if (input) {
-    input.addEventListener('input', function () { apply(input.value); });
-    input.value = initial;
+function apply(value) {
+  const fits = matcher(value);
+  let shown = 0;
+  for (const item of items) {
+    const hit = fits(item.dataset.text);
+    if (hit) shown++;
+    // A long list starts short. A search always shows everything it finds.
+    item.hidden = !hit || (!open && !value.trim() && shown > SHORT);
   }
-  if (initial) {
-    apply(initial);
-    location.hash = 'inhalte';
-  }
-})();
+  all.hidden = open || Boolean(value.trim());
+  count.textContent = value.trim() ? `${shown} von ${items.length} Treffern` : total;
+  empty.hidden = shown !== 0;
+}
+
+all.textContent = `Alle ${items.length} zeigen`;
+all.addEventListener('click', () => { open = true; apply(''); items[SHORT].querySelector('a')?.focus(); });
+
+const initial = new URLSearchParams(location.search).get('q') ?? '';
+if (input) {
+  input.addEventListener('input', () => apply(input.value));
+  input.value = initial;
+}
+apply(initial);
+if (initial) {
+  location.hash = 'inhalte';
+}

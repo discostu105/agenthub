@@ -1,0 +1,28 @@
+id: amtsblick
+name: Amtsblick
+type: project
+ai: true
+summary: MCP-Server, der Wetterdaten von GeoSphere, Pegelstände aus eHYD und Lawinenberichte über den Ortsnamen zusammenführt. Damit können KI-Agenten die Lage an einem Ort in Österreich abfragen.
+provider:
+  name: haraldrohan
+  level: community
+commercial: false
+urls:
+  home: https://github.com/haraldrohan/Amtsblick
+  repo: https://github.com/haraldrohan/Amtsblick
+access:
+  auth: none
+  license: MIT
+region: AT
+tags:
+  - mcp
+  - wetter
+  - pegel
+builds_on:
+  - geosphere-data-hub
+  - ehyd
+  - avalanche-report
+provenance:
+  source: seed
+  generated: llm
+  added: 2026-12-21

@@ -9,6 +9,14 @@ commercial: false
 urls:
   home: https://www.ris.bka.gv.at/
   probe: https://data.bka.gv.at/ris/api/v2.6/Bundesrecht?Applikation=BrKons&Suchworte=Datenschutz
+  docs: https://data.bka.gv.at/ris/ogd/v2.6/Documents/Dokumentation_OGD-RIS_API.pdf
+api:
+  endpoint: https://data.bka.gv.at/ris/api/v2.6/{Bundesrecht|Landesrecht|Judikatur}?Applikation={Kürzel}&Suchworte={Text}
+  test: https://data.bka.gv.at/ris/api/v2.6/Bundesrecht?Applikation=BrKons&Suchworte=Datenschutz
+  note: Das Beispiel sucht im geltenden Bundesrecht, das Kürzel dafür ist BrKons.
+  evidence:
+    kind: official
+    url: https://data.bka.gv.at/ris/api/v2.6/
 access:
   auth: none
   license: CC BY 4.0

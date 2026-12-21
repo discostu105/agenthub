@@ -17,6 +17,7 @@ tags:
   - visualisierung
 builds_on:
   - parlament-open-data
+since: 2023
 provenance:
   source: datagvat
   generated: human

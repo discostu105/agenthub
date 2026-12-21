@@ -13,11 +13,12 @@ access:
   auth: unknown
 region: Tirol
 tags:
-  - bildung
+  - freizeit
   - web-app
   - mobile-app
 builds_on:
   - land-tirol-open-data
+since: 2015
 provenance:
   source: datagvat
   generated: human

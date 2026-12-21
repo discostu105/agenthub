@@ -13,6 +13,7 @@ access:
   auth: unknown
 region: Salzburg
 tags:
+  - sicherheit
   - stadt
   - mobile-app
   - web-app
@@ -20,6 +21,7 @@ builds_on:
   - basemap-at
   - land-salzburg-open-data
   - bev-stichtagsdaten
+since: 2019
 provenance:
   source: datagvat
   generated: human

@@ -18,6 +18,7 @@ tags:
   - visualisierung
 builds_on:
   - land-salzburg-open-data
+since: 2020
 provenance:
   source: datagvat
   generated: human

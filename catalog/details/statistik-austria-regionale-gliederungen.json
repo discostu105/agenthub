@@ -1,0 +1,753 @@
+{
+  "fetched": "2026-12-21T19:27:53.598Z",
+  "sources": [
+    {
+      "kind": "wfs",
+      "url": "https://www.statistik.at/gs-open/GEODATA/ows?service=WFS&version=2.0.0&request=GetCapabilities",
+      "ok": true,
+      "count": 148
+    }
+  ],
+  "resources": [
+    {
+      "kind": "layer",
+      "name": "GEODATA:STATISTIK_AUSTRIA_AMB_20160101",
+      "title": "Arbeitsmarktbezirke Grenzen - 2016-01-01"
+    },
+    {
+      "kind": "layer",
+      "name": "GEODATA:STATISTIK_AUSTRIA_AMB_20190101",
+      "title": "Arbeitsmarktbezirke Grenzen - 2019-01-01"
+    },
+    {
+      "kind": "layer",
+      "name": "GEODATA:STATISTIK_AUSTRIA_AMB_20220101",
+      "title": "Arbeitsmarktbezirke Grenzen - 2022-01-01"
+    },
+    {
+      "kind": "layer",
+      "name": "GEODATA:STATISTIK_AUSTRIA_AMB_20230101",
+      "title": "Arbeitsmarktbezirke Grenzen - 2023-01-01"
+    },
+    {
+      "kind": "layer",
+      "name": "GEODATA:STATISTIK_AUSTRIA_AMB_20240101",
+      "title": "Arbeitsmarktbezirke Grenzen - 2024-01-01"
+    },
+    {
+      "kind": "layer",
+      "name": "GEODATA:STATISTIK_AUSTRIA_AMB_20250101",
+      "title": "Arbeitsmarktbezirke Grenzen - 2025-01-01"
+    },
+    {
+      "kind": "layer",
+      "name": "GEODATA:STATISTIK_AUSTRIA_AMB_20260101",
+      "title": "Arbeitsmarktbezirke Grenzen - 2026-01-01"
+    },
+    {
+      "kind": "layer",
+      "name": "GEODATA:STATISTIK_AUSTRIA_DSR_20111031",
+      "title": "Dauersiedlungsraum - 2011-10-31"
+    },
+    {
+      "kind": "layer",
+      "name": "GEODATA:STATISTIK_AUSTRIA_DSR_20211031",
+      "title": "Dauersiedlungsraum - 2021-10-31"
+    },
+    {
+      "kind": "layer",
+      "name": "GEODATA:STATISTIK_AUSTRIA_GEM_20110101",
+      "title": "Gemeinden Grenzen - 2011-01-01"
+    },
+    {
+      "kind": "layer",
+      "name": "GEODATA:STATISTIK_AUSTRIA_GEM_20120101",
+      "title": "Gemeinden Grenzen - 2012-01-01"
+    },
+    {
+      "kind": "layer",
+      "name": "GEODATA:STATISTIK_AUSTRIA_GEM_20130101",
+      "title": "Gemeinden Grenzen - 2013-01-01"
+    },
+    {
+      "kind": "layer",
+      "name": "GEODATA:STATISTIK_AUSTRIA_GEM_20140101",
+      "title": "Gemeinden Grenzen - 2014-01-01"
+    },
+    {
+      "kind": "layer",
+      "name": "GEODATA:STATISTIK_AUSTRIA_GEM_20150101",
+      "title": "Gemeinden Grenzen - 2015-01-01"
+    },
+    {
+      "kind": "layer",
+      "name": "GEODATA:STATISTIK_AUSTRIA_GEM_20160101",
+      "title": "Gemeinden Grenzen - 2016-01-01"
+    },
+    {
+      "kind": "layer",
+      "name": "GEODATA:STATISTIK_AUSTRIA_GEM_20170101",
+      "title": "Gemeinden Grenzen - 2017-01-01"
+    },
+    {
+      "kind": "layer",
+      "name": "GEODATA:STATISTIK_AUSTRIA_GEM_20180101",
+      "title": "Gemeinden Grenzen - 2018-01-01"
+    },
+    {
+      "kind": "layer",
+      "name": "GEODATA:STATISTIK_AUSTRIA_GEM_20190101",
+      "title": "Gemeinden Grenzen - 2019-01-01"
+    },
+    {
+      "kind": "layer",
+      "name": "GEODATA:STATISTIK_AUSTRIA_GEM_20200101",
+      "title": "Gemeinden Grenzen - 2020-01-01"
+    },
+    {
+      "kind": "layer",
+      "name": "GEODATA:STATISTIK_AUSTRIA_GEM_20210101",
+      "title": "Gemeinden Grenzen - 2021-01-01"
+    },
+    {
+      "kind": "layer",
+      "name": "GEODATA:STATISTIK_AUSTRIA_GEM_20220101",
+      "title": "Gemeinden Grenzen - 2022-01-01"
+    },
+    {
+      "kind": "layer",
+      "name": "GEODATA:STATISTIK_AUSTRIA_GEM_20230101",
+      "title": "Gemeinden Grenzen - 2023-01-01"
+    },
+    {
+      "kind": "layer",
+      "name": "GEODATA:STATISTIK_AUSTRIA_GEM_20240101",
+      "title": "Gemeinden Grenzen - 2024-01-01"
+    },
+    {
+      "kind": "layer",
+      "name": "GEODATA:STATISTIK_AUSTRIA_GEM_20250101",
+      "title": "Gemeinden Grenzen - 2025-01-01"
+    },
+    {
+      "kind": "layer",
+      "name": "GEODATA:STATISTIK_AUSTRIA_GEM_20260101",
+      "title": "Gemeinden Grenzen - 2026-01-01"
+    },
+    {
+      "kind": "layer",
+      "name": "GEODATA:STATISTIK_AUSTRIA_GEM_MP_20200101",
+      "title": "Gemeinden Mittelpunkte - 2020-01-01"
+    },
+    {
+      "kind": "layer",
+      "name": "GEODATA:STATISTIK_AUSTRIA_GEM_MP_20210101",
+      "title": "Gemeinden Mittelpunkte - 2021-01-01"
+    },
+    {
+      "kind": "layer",
+      "name": "GEODATA:STATISTIK_AUSTRIA_GEM_MP_20220101",
+      "title": "Gemeinden Mittelpunkte - 2022-01-01"
+    },
+    {
+      "kind": "layer",
+      "name": "GEODATA:STATISTIK_AUSTRIA_GEM_MP_20230101",
+      "title": "Gemeinden Mittelpunkte - 2023-01-01"
+    },
+    {
+      "kind": "layer",
+      "name": "GEODATA:STATISTIK_AUSTRIA_GEM_MP_20240101",
+      "title": "Gemeinden Mittelpunkte - 2024-01-01"
+    },
+    {
+      "kind": "layer",
+      "name": "GEODATA:STATISTIK_AUSTRIA_GEM_MP_20250101",
+      "title": "Gemeinden Mittelpunkte - 2025-01-01"
+    },
+    {
+      "kind": "layer",
+      "name": "GEODATA:STATISTIK_AUSTRIA_GEM_MP_20260101",
+      "title": "Gemeinden Mittelpunkte - 2026-01-01"
+    },
+    {
+      "kind": "layer",
+      "name": "GEODATA:STATISTIK_AUSTRIA_GBEZ_20160101",
+      "title": "Gerichtsbezirke Grenzen - 2016-01-01"
+    },
+    {
+      "kind": "layer",
+      "name": "GEODATA:STATISTIK_AUSTRIA_GBEZ_20190101",
+      "title": "Gerichtsbezirke Grenzen - 2019-01-01"
+    },
+    {
+      "kind": "layer",
+      "name": "GEODATA:STATISTIK_AUSTRIA_GBEZ_20200101",
+      "title": "Gerichtsbezirke Grenzen - 2020-01-01"
+    },
+    {
+      "kind": "layer",
+      "name": "GEODATA:STATISTIK_AUSTRIA_GBEZ_20210101",
+      "title": "Gerichtsbezirke Grenzen - 2021-01-01"
+    },
+    {
+      "kind": "layer",
+      "name": "GEODATA:STATISTIK_AUSTRIA_GBEZ_20220101",
+      "title": "Gerichtsbezirke Grenzen - 2022-01-01"
+    },
+    {
+      "kind": "layer",
+      "name": "GEODATA:STATISTIK_AUSTRIA_GBEZ_20230101",
+      "title": "Gerichtsbezirke Grenzen - 2023-01-01"
+    },
+    {
+      "kind": "layer",
+      "name": "GEODATA:STATISTIK_AUSTRIA_GBEZ_20230301",
+      "title": "Gerichtsbezirke Grenzen - 2023-03-01"
+    },
+    {
+      "kind": "layer",
+      "name": "GEODATA:STATISTIK_AUSTRIA_GBEZ_20240101",
+      "title": "Gerichtsbezirke Grenzen - 2024-01-01"
+    },
+    {
+      "kind": "layer",
+      "name": "GEODATA:STATISTIK_AUSTRIA_GBEZ_20250101",
+      "title": "Gerichtsbezirke Grenzen - 2025-01-01"
+    },
+    {
+      "kind": "layer",
+      "name": "GEODATA:STATISTIK_AUSTRIA_GBEZ_20260101",
+      "title": "Gerichtsbezirke Grenzen - 2026-01-01"
+    },
+    {
+      "kind": "layer",
+      "name": "GEODATA:STATISTIK_AUSTRIA_LWHPG_20160101",
+      "title": "Landwirtschaftliche Hauptproduktionsgebiete Grenzen - 2016-01-01"
+    },
+    {
+      "kind": "layer",
+      "name": "GEODATA:STATISTIK_AUSTRIA_LWHPG_20170101",
+      "title": "Landwirtschaftliche Hauptproduktionsgebiete Grenzen - 2017-01-01"
+    },
+    {
+      "kind": "layer",
+      "name": "GEODATA:STATISTIK_AUSTRIA_LWHPG_20180101",
+      "title": "Landwirtschaftliche Hauptproduktionsgebiete Grenzen - 2018-01-01"
+    },
+    {
+      "kind": "layer",
+      "name": "GEODATA:STATISTIK_AUSTRIA_LWHPG_20190101",
+      "title": "Landwirtschaftliche Hauptproduktionsgebiete Grenzen - 2019-01-01"
+    },
+    {
+      "kind": "layer",
+      "name": "GEODATA:STATISTIK_AUSTRIA_LWHPG_20200101",
+      "title": "Landwirtschaftliche Hauptproduktionsgebiete Grenzen - 2020-01-01"
+    },
+    {
+      "kind": "layer",
+      "name": "GEODATA:STATISTIK_AUSTRIA_LWHPG_20210101",
+      "title": "Landwirtschaftliche Hauptproduktionsgebiete Grenzen - 2021-01-01"
+    },
+    {
+      "kind": "layer",
+      "name": "GEODATA:STATISTIK_AUSTRIA_LWHPG_20220101",
+      "title": "Landwirtschaftliche Hauptproduktionsgebiete Grenzen - 2022-01-01"
+    },
+    {
+      "kind": "layer",
+      "name": "GEODATA:STATISTIK_AUSTRIA_LWHPG_20230101",
+      "title": "Landwirtschaftliche Hauptproduktionsgebiete Grenzen - 2023-01-01"
+    },
+    {
+      "kind": "layer",
+      "name": "GEODATA:STATISTIK_AUSTRIA_LWHPG_20240101",
+      "title": "Landwirtschaftliche Hauptproduktionsgebiete Grenzen - 2024-01-01"
+    },
+    {
+      "kind": "layer",
+      "name": "GEODATA:STATISTIK_AUSTRIA_LWHPG_20250101",
+      "title": "Landwirtschaftliche Hauptproduktionsgebiete Grenzen - 2025-01-01"
+    },
+    {
+      "kind": "layer",
+      "name": "GEODATA:STATISTIK_AUSTRIA_LWHPG_20260101",
+      "title": "Landwirtschaftliche Hauptproduktionsgebiete Grenzen - 2026-01-01"
+    },
+    {
+      "kind": "layer",
+      "name": "GEODATA:STATISTIK_AUSTRIA_LWKPG_20160101",
+      "title": "Landwirtschaftliche Kleinproduktionsgebiete Grenzen - 2016-01-01"
+    },
+    {
+      "kind": "layer",
+      "name": "GEODATA:STATISTIK_AUSTRIA_LWKPG_20170101",
+      "title": "Landwirtschaftliche Kleinproduktionsgebiete Grenzen - 2017-01-01"
+    },
+    {
+      "kind": "layer",
+      "name": "GEODATA:STATISTIK_AUSTRIA_LWKPG_20180101",
+      "title": "Landwirtschaftliche Kleinproduktionsgebiete Grenzen - 2018-01-01"
+    },
+    {
+      "kind": "layer",
+      "name": "GEODATA:STATISTIK_AUSTRIA_LWKPG_20190101",
+      "title": "Landwirtschaftliche Kleinproduktionsgebiete Grenzen - 2019-01-01"
+    },
+    {
+      "kind": "layer",
+      "name": "GEODATA:STATISTIK_AUSTRIA_LWKPG_20200101",
+      "title": "Landwirtschaftliche Kleinproduktionsgebiete Grenzen - 2020-01-01"
+    },
+    {
+      "kind": "layer",
+      "name": "GEODATA:STATISTIK_AUSTRIA_LWKPG_20210101",
+      "title": "Landwirtschaftliche Kleinproduktionsgebiete Grenzen - 2021-01-01"
+    },
+    {
+      "kind": "layer",
+      "name": "GEODATA:STATISTIK_AUSTRIA_LWKPG_20220101",
+      "title": "Landwirtschaftliche Kleinproduktionsgebiete Grenzen - 2022-01-01"
+    },
+    {
+      "kind": "layer",
+      "name": "GEODATA:STATISTIK_AUSTRIA_LWKPG_20230101",
+      "title": "Landwirtschaftliche Kleinproduktionsgebiete Grenzen - 2023-01-01"
+    },
+    {
+      "kind": "layer",
+      "name": "GEODATA:STATISTIK_AUSTRIA_LWKPG_20240101",
+      "title": "Landwirtschaftliche Kleinproduktionsgebiete Grenzen - 2024-01-01"
+    },
+    {
+      "kind": "layer",
+      "name": "GEODATA:STATISTIK_AUSTRIA_LWKPG_20250101",
+      "title": "Landwirtschaftliche Kleinproduktionsgebiete Grenzen - 2025-01-01"
+    },
+    {
+      "kind": "layer",
+      "name": "GEODATA:STATISTIK_AUSTRIA_LWKPG_20260101",
+      "title": "Landwirtschaftliche Kleinproduktionsgebiete Grenzen - 2026-01-01"
+    },
+    {
+      "kind": "layer",
+      "name": "GEODATA:STATISTIK_AUSTRIA_NUTS1_20210101",
+      "title": "NUTS1 Regionen Grenzen - 2021-01-01"
+    },
+    {
+      "kind": "layer",
+      "name": "GEODATA:STATISTIK_AUSTRIA_NUTS1_20220101",
+      "title": "NUTS1 Regionen Grenzen - 2022-01-01"
+    },
+    {
+      "kind": "layer",
+      "name": "GEODATA:STATISTIK_AUSTRIA_NUTS1_20230101",
+      "title": "NUTS1 Regionen Grenzen - 2023-01-01"
+    },
+    {
+      "kind": "layer",
+      "name": "GEODATA:STATISTIK_AUSTRIA_NUTS1_20240101",
+      "title": "NUTS1 Regionen Grenzen - 2024-01-01"
+    },
+    {
+      "kind": "layer",
+      "name": "GEODATA:STATISTIK_AUSTRIA_NUTS1_20250101",
+      "title": "NUTS1 Regionen Grenzen - 2025-01-01"
+    },
+    {
+      "kind": "layer",
+      "name": "GEODATA:STATISTIK_AUSTRIA_NUTS1_20260101",
+      "title": "NUTS1 Regionen Grenzen - 2026-01-01"
+    },
+    {
+      "kind": "layer",
+      "name": "GEODATA:STATISTIK_AUSTRIA_NUTS2_20210101",
+      "title": "NUTS2 Regionen Grenzen - 2021-01-01"
+    },
+    {
+      "kind": "layer",
+      "name": "GEODATA:STATISTIK_AUSTRIA_NUTS2_20220101",
+      "title": "NUTS2 Regionen Grenzen - 2022-01-01"
+    },
+    {
+      "kind": "layer",
+      "name": "GEODATA:STATISTIK_AUSTRIA_NUTS2_20230101",
+      "title": "NUTS2 Regionen Grenzen - 2023-01-01"
+    },
+    {
+      "kind": "layer",
+      "name": "GEODATA:STATISTIK_AUSTRIA_NUTS2_20240101",
+      "title": "NUTS2 Regionen Grenzen - 2024-01-01"
+    },
+    {
+      "kind": "layer",
+      "name": "GEODATA:STATISTIK_AUSTRIA_NUTS2_20250101",
+      "title": "NUTS2 Regionen Grenzen - 2025-01-01"
+    },
+    {
+      "kind": "layer",
+      "name": "GEODATA:STATISTIK_AUSTRIA_NUTS2_20260101",
+      "title": "NUTS2 Regionen Grenzen - 2026-01-01"
+    },
+    {
+      "kind": "layer",
+      "name": "GEODATA:STATISTIK_AUSTRIA_NUTS3_20140101",
+      "title": "NUTS3 Regionen Grenzen - 2014-01-01"
+    },
+    {
+      "kind": "layer",
+      "name": "GEODATA:STATISTIK_AUSTRIA_NUTS3_20160101",
+      "title": "NUTS3 Regionen Grenzen - 2016-01-01"
+    },
+    {
+      "kind": "layer",
+      "name": "GEODATA:STATISTIK_AUSTRIA_NUTS3_20190101",
+      "title": "NUTS3 Regionen Grenzen - 2019-01-01"
+    },
+    {
+      "kind": "layer",
+      "name": "GEODATA:STATISTIK_AUSTRIA_NUTS3_20200101",
+      "title": "NUTS3 Regionen Grenzen - 2020-01-01"
+    },
+    {
+      "kind": "layer",
+      "name": "GEODATA:STATISTIK_AUSTRIA_NUTS3_20210101",
+      "title": "NUTS3 Regionen Grenzen - 2021-01-01"
+    },
+    {
+      "kind": "layer",
+      "name": "GEODATA:STATISTIK_AUSTRIA_NUTS3_20220101",
+      "title": "NUTS3 Regionen Grenzen - 2022-01-01"
+    },
+    {
+      "kind": "layer",
+      "name": "GEODATA:STATISTIK_AUSTRIA_NUTS3_20230101",
+      "title": "NUTS3 Regionen Grenzen - 2023-01-01"
+    },
+    {
+      "kind": "layer",
+      "name": "GEODATA:STATISTIK_AUSTRIA_NUTS3_20240101",
+      "title": "NUTS3 Regionen Grenzen - 2024-01-01"
+    },
+    {
+      "kind": "layer",
+      "name": "GEODATA:STATISTIK_AUSTRIA_NUTS3_20250101",
+      "title": "NUTS3 Regionen Grenzen - 2025-01-01"
+    },
+    {
+      "kind": "layer",
+      "name": "GEODATA:STATISTIK_AUSTRIA_NUTS3_20260101",
+      "title": "NUTS3 Regionen Grenzen - 2026-01-01"
+    },
+    {
+      "kind": "layer",
+      "name": "GEODATA:STATISTIK_AUSTRIA_ORT_MP_20200101",
+      "title": "Ortschaften Mittelpunkte - 2020-01-01"
+    },
+    {
+      "kind": "layer",
+      "name": "GEODATA:STATISTIK_AUSTRIA_ORT_MP_20210101",
+      "title": "Ortschaften Mittelpunkte - 2021-01-01"
+    },
+    {
+      "kind": "layer",
+      "name": "GEODATA:STATISTIK_AUSTRIA_ORT_MP_20220101",
+      "title": "Ortschaften Mittelpunkte - 2022-01-01"
+    },
+    {
+      "kind": "layer",
+      "name": "GEODATA:STATISTIK_AUSTRIA_ORT_MP_20230101",
+      "title": "Ortschaften Mittelpunkte - 2023-01-01"
+    },
+    {
+      "kind": "layer",
+      "name": "GEODATA:STATISTIK_AUSTRIA_ORT_MP_20240101",
+      "title": "Ortschaften Mittelpunkte - 2024-01-01"
+    },
+    {
+      "kind": "layer",
+      "name": "GEODATA:STATISTIK_AUSTRIA_ORT_MP_20250101",
+      "title": "Ortschaften Mittelpunkte - 2025-01-01"
+    },
+    {
+      "kind": "layer",
+      "name": "GEODATA:STATISTIK_AUSTRIA_ORT_MP_20260101",
+      "title": "Ortschaften Mittelpunkte - 2026-01-01"
+    },
+    {
+      "kind": "layer",
+      "name": "GEODATA:STATISTIK_AUSTRIA_POLBEZ_20110101",
+      "title": "Politische Bezirke Grenzen - 2011-01-01"
+    },
+    {
+      "kind": "layer",
+      "name": "GEODATA:STATISTIK_AUSTRIA_POLBEZ_20120101",
+      "title": "Politische Bezirke Grenzen - 2012-01-01"
+    },
+    {
+      "kind": "layer",
+      "name": "GEODATA:STATISTIK_AUSTRIA_POLBEZ_20130101",
+      "title": "Politische Bezirke Grenzen - 2013-01-01"
+    },
+    {
+      "kind": "layer",
+      "name": "GEODATA:STATISTIK_AUSTRIA_POLBEZ_20140101",
+      "title": "Politische Bezirke Grenzen - 2014-01-01"
+    },
+    {
+      "kind": "layer",
+      "name": "GEODATA:STATISTIK_AUSTRIA_POLBEZ_20150101",
+      "title": "Politische Bezirke Grenzen - 2015-01-01"
+    },
+    {
+      "kind": "layer",
+      "name": "GEODATA:STATISTIK_AUSTRIA_POLBEZ_20160101",
+      "title": "Politische Bezirke Grenzen - 2016-01-01"
+    },
+    {
+      "kind": "layer",
+      "name": "GEODATA:STATISTIK_AUSTRIA_POLBEZ_20170101",
+      "title": "Politische Bezirke Grenzen - 2017-01-01"
+    },
+    {
+      "kind": "layer",
+      "name": "GEODATA:STATISTIK_AUSTRIA_POLBEZ_20180101",
+      "title": "Politische Bezirke Grenzen - 2018-01-01"
+    },
+    {
+      "kind": "layer",
+      "name": "GEODATA:STATISTIK_AUSTRIA_POLBEZ_20190101",
+      "title": "Politische Bezirke Grenzen - 2019-01-01"
+    },
+    {
+      "kind": "layer",
+      "name": "GEODATA:STATISTIK_AUSTRIA_POLBEZ_20200101",
+      "title": "Politische Bezirke Grenzen - 2020-01-01"
+    },
+    {
+      "kind": "layer",
+      "name": "GEODATA:STATISTIK_AUSTRIA_POLBEZ_20210101",
+      "title": "Politische Bezirke Grenzen - 2021-01-01"
+    },
+    {
+      "kind": "layer",
+      "name": "GEODATA:STATISTIK_AUSTRIA_POLBEZ_20220101",
+      "title": "Politische Bezirke Grenzen - 2022-01-01"
+    },
+    {
+      "kind": "layer",
+      "name": "GEODATA:STATISTIK_AUSTRIA_POLBEZ_20230101",
+      "title": "Politische Bezirke Grenzen - 2023-01-01"
+    },
+    {
+      "kind": "layer",
+      "name": "GEODATA:STATISTIK_AUSTRIA_POLBEZ_20240101",
+      "title": "Politische Bezirke Grenzen - 2024-01-01"
+    },
+    {
+      "kind": "layer",
+      "name": "GEODATA:STATISTIK_AUSTRIA_POLBEZ_20250101",
+      "title": "Politische Bezirke Grenzen - 2025-01-01"
+    },
+    {
+      "kind": "layer",
+      "name": "GEODATA:STATISTIK_AUSTRIA_POLBEZ_20260101",
+      "title": "Politische Bezirke Grenzen - 2026-01-01"
+    },
+    {
+      "kind": "layer",
+      "name": "GEODATA:STATISTIK_AUSTRIA_RASTER_L100000",
+      "title": "Regionalstatistische Raster - 100km"
+    },
+    {
+      "kind": "layer",
+      "name": "GEODATA:STATISTIK_AUSTRIA_RASTER_L000100",
+      "title": "Regionalstatistische Raster - 100m"
+    },
+    {
+      "kind": "layer",
+      "name": "GEODATA:STATISTIK_AUSTRIA_RASTER_L010000",
+      "title": "Regionalstatistische Raster - 10km"
+    },
+    {
+      "kind": "layer",
+      "name": "GEODATA:STATISTIK_AUSTRIA_RASTER_L001000",
+      "title": "Regionalstatistische Raster - 1km"
+    },
+    {
+      "kind": "layer",
+      "name": "GEODATA:STATISTIK_AUSTRIA_RASTER_L020000",
+      "title": "Regionalstatistische Raster - 20km"
+    },
+    {
+      "kind": "layer",
+      "name": "GEODATA:STATISTIK_AUSTRIA_RASTER_L000250",
+      "title": "Regionalstatistische Raster - 250m"
+    },
+    {
+      "kind": "layer",
+      "name": "GEODATA:STATISTIK_AUSTRIA_RASTER_L002000",
+      "title": "Regionalstatistische Raster - 2km"
+    },
+    {
+      "kind": "layer",
+      "name": "GEODATA:STATISTIK_AUSTRIA_RASTER_L000500",
+      "title": "Regionalstatistische Raster - 500m"
+    },
+    {
+      "kind": "layer",
+      "name": "GEODATA:STATISTIK_AUSTRIA_RASTER_L050000",
+      "title": "Regionalstatistische Raster - 50km"
+    },
+    {
+      "kind": "layer",
+      "name": "GEODATA:STATISTIK_AUSTRIA_RASTER_L005000",
+      "title": "Regionalstatistische Raster - 5km"
+    },
+    {
+      "kind": "layer",
+      "name": "GEODATA:STATISTIK_AUSTRIA_RWK_20110101",
+      "title": "Regionalwahlkreise Grenzen - 2011-01-01"
+    },
+    {
+      "kind": "layer",
+      "name": "GEODATA:STATISTIK_AUSTRIA_RWK_20160101",
+      "title": "Regionalwahlkreise Grenzen - 2016-01-01"
+    },
+    {
+      "kind": "layer",
+      "name": "GEODATA:STATISTIK_AUSTRIA_RWK_20190101",
+      "title": "Regionalwahlkreise Grenzen - 2019-01-01"
+    },
+    {
+      "kind": "layer",
+      "name": "GEODATA:STATISTIK_AUSTRIA_RWK_20200101",
+      "title": "Regionalwahlkreise Grenzen - 2020-01-01"
+    },
+    {
+      "kind": "layer",
+      "name": "GEODATA:STATISTIK_AUSTRIA_RWK_20210101",
+      "title": "Regionalwahlkreise Grenzen - 2021-01-01"
+    },
+    {
+      "kind": "layer",
+      "name": "GEODATA:STATISTIK_AUSTRIA_RWK_20220101",
+      "title": "Regionalwahlkreise Grenzen - 2022-01-01"
+    },
+    {
+      "kind": "layer",
+      "name": "GEODATA:STATISTIK_AUSTRIA_RWK_20230101",
+      "title": "Regionalwahlkreise Grenzen - 2023-01-01"
+    },
+    {
+      "kind": "layer",
+      "name": "GEODATA:STATISTIK_AUSTRIA_RWK_20240101",
+      "title": "Regionalwahlkreise Grenzen - 2024-01-01"
+    },
+    {
+      "kind": "layer",
+      "name": "GEODATA:STATISTIK_AUSTRIA_RWK_20250101",
+      "title": "Regionalwahlkreise Grenzen - 2025-01-01"
+    },
+    {
+      "kind": "layer",
+      "name": "GEODATA:STATISTIK_AUSTRIA_RWK_20260101",
+      "title": "Regionalwahlkreise Grenzen - 2026-01-01"
+    },
+    {
+      "kind": "layer",
+      "name": "GEODATA:STATISTIK_AUSTRIA_SE_20150101",
+      "title": "Siedlungseinheiten - 2015-01-01"
+    },
+    {
+      "kind": "layer",
+      "name": "GEODATA:STATISTIK_AUSTRIA_SE_20211031",
+      "title": "Siedlungseinheiten - 2021-10-31"
+    },
+    {
+      "kind": "layer",
+      "name": "GEODATA:STATISTIK_AUSTRIA_ZSP_20110101",
+      "title": "Zaehlsprengel Grenzen - 2011-01-01"
+    },
+    {
+      "kind": "layer",
+      "name": "GEODATA:STATISTIK_AUSTRIA_ZSP_20120101",
+      "title": "Zaehlsprengel Grenzen - 2012-01-01"
+    },
+    {
+      "kind": "layer",
+      "name": "GEODATA:STATISTIK_AUSTRIA_ZSP_20130101",
+      "title": "Zaehlsprengel Grenzen - 2013-01-01"
+    },
+    {
+      "kind": "layer",
+      "name": "GEODATA:STATISTIK_AUSTRIA_ZSP_20140101",
+      "title": "Zaehlsprengel Grenzen - 2014-01-01"
+    },
+    {
+      "kind": "layer",
+      "name": "GEODATA:STATISTIK_AUSTRIA_ZSP_20150101",
+      "title": "Zaehlsprengel Grenzen - 2015-01-01"
+    },
+    {
+      "kind": "layer",
+      "name": "GEODATA:STATISTIK_AUSTRIA_ZSP_20150501",
+      "title": "Zaehlsprengel Grenzen - 2015-05-01"
+    },
+    {
+      "kind": "layer",
+      "name": "GEODATA:STATISTIK_AUSTRIA_ZSP_20160101",
+      "title": "Zaehlsprengel Grenzen - 2016-01-01"
+    },
+    {
+      "kind": "layer",
+      "name": "GEODATA:STATISTIK_AUSTRIA_ZSP_20170101",
+      "title": "Zaehlsprengel Grenzen - 2017-01-01"
+    },
+    {
+      "kind": "layer",
+      "name": "GEODATA:STATISTIK_AUSTRIA_ZSP_20180101",
+      "title": "Zaehlsprengel Grenzen - 2018-01-01"
+    },
+    {
+      "kind": "layer",
+      "name": "GEODATA:STATISTIK_AUSTRIA_ZSP_20190101",
+      "title": "Zaehlsprengel Grenzen - 2019-01-01"
+    },
+    {
+      "kind": "layer",
+      "name": "GEODATA:STATISTIK_AUSTRIA_ZSP_20200101",
+      "title": "Zaehlsprengel Grenzen - 2020-01-01"
+    },
+    {
+      "kind": "layer",
+      "name": "GEODATA:STATISTIK_AUSTRIA_ZSP_20210101",
+      "title": "Zaehlsprengel Grenzen - 2021-01-01"
+    },
+    {
+      "kind": "layer",
+      "name": "GEODATA:STATISTIK_AUSTRIA_ZSP_20220101",
+      "title": "Zaehlsprengel Grenzen - 2022-01-01"
+    },
+    {
+      "kind": "layer",
+      "name": "GEODATA:STATISTIK_AUSTRIA_ZSP_20230101",
+      "title": "Zaehlsprengel Grenzen - 2023-01-01"
+    },
+    {
+      "kind": "layer",
+      "name": "GEODATA:STATISTIK_AUSTRIA_ZSP_20240101",
+      "title": "Zaehlsprengel Grenzen - 2024-01-01"
+    },
+    {
+      "kind": "layer",
+      "name": "GEODATA:STATISTIK_AUSTRIA_ZSP_20250101",
+      "title": "Zaehlsprengel Grenzen - 2025-01-01"
+    },
+    {
+      "kind": "layer",
+      "name": "GEODATA:STATISTIK_AUSTRIA_ZSP_20260101",
+      "title": "Zaehlsprengel Grenzen - 2026-01-01"
+    }
+  ]
+}

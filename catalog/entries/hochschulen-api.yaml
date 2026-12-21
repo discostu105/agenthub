@@ -1,0 +1,31 @@
+id: hochschulen-api
+name: Hochschulen-API des Wissenschaftsministeriums
+type: api
+summary: Liefert ohne Anmeldung die Liste aller österreichischen Hochschulen als JSON, auf Deutsch und Englisch. Nützlich als Stammdaten für Anwendungen rund um Studium und Forschung.
+provider:
+  name: Bundesministerium für Frauen, Wissenschaft und Forschung
+  level: bund
+commercial: false
+urls:
+  home: https://www.data.gv.at/datasets/3e1371d1-f650-41e1-85b0-4f42d16a6269
+  probe: https://extapp.noc-science.at/apex/shibb/api/v1/hochschulen
+api:
+  endpoint: https://extapp.noc-science.at/apex/shibb/api/v1/hochschulen
+  test: https://extapp.noc-science.at/apex/shibb/api/v1/hochschulen
+  docs_note: Keine eigene Doku. Der Aufruf hat keine Parameter und liefert die ganze Liste
+  evidence:
+    kind: open-data
+    url: https://www.data.gv.at/datasets/3e1371d1-f650-41e1-85b0-4f42d16a6269
+access:
+  auth: none
+  formats:
+    - JSON
+region: AT
+tags:
+  - bildung
+  - hochschulen
+example: curl https://extapp.noc-science.at/apex/shibb/api/v1/hochschulen
+provenance:
+  source: seed
+  generated: llm
+  added: 2026-12-21

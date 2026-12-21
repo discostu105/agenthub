@@ -1,0 +1,34 @@
+id: statistik-austria-regionale-gliederungen
+name: Regionale Gliederungen (Statistik Austria)
+type: api
+summary: Verwaltungs- und Statistikgrenzen wie Gemeinden, Bezirke und Rasterzellen als Karten- und Geodatendienst. Die Grundlage, um Statistiken auf Karten darzustellen.
+provider:
+  name: Statistik Austria
+  level: bund
+commercial: false
+urls:
+  home: https://www.statistik.at/gs-open/GEODATA/ows?service=WFS&version=2.0.0&request=GetCapabilities
+  spec: https://www.statistik.at/gs-open/GEODATA/ows?service=WFS&version=2.0.0&request=GetCapabilities
+api:
+  endpoint: https://www.statistik.at/gs-open/GEODATA/ows
+  test: https://www.statistik.at/gs-open/GEODATA/ows?service=WFS&version=2.0.0&request=GetFeature&typeNames=GEODATA:STATISTIK_AUSTRIA_GEM_20240101&count=1&outputFormat=application/json
+  note: Geodienst nach dem Standard WFS. GetCapabilities listet alle Ebenen, GetFeature liefert die Daten einer Ebene. QGIS und andere GIS-Programme können die Adresse direkt einbinden.
+  evidence:
+    kind: response
+access:
+  auth: none
+  formats:
+    - WFS
+    - WMS
+region: AT
+tags:
+  - verwaltungsgrenzen
+  - geodaten
+  - statistik
+describe:
+  - kind: wfs
+    url: https://www.statistik.at/gs-open/GEODATA/ows?service=WFS&version=2.0.0&request=GetCapabilities
+provenance:
+  source: seed
+  generated: llm
+  added: 2026-12-21

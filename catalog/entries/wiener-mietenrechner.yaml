@@ -13,7 +13,7 @@ access:
   auth: unknown
 region: Wien
 tags:
-  - bildung
+  - freizeit
   - gesellschaft
   - mobilität
   - wirtschaft
@@ -21,6 +21,7 @@ tags:
   - stadt
 builds_on:
   - wien-ogd
+since: 2023
 provenance:
   source: datagvat
   generated: human

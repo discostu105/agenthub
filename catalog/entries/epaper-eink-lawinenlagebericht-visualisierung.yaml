@@ -14,10 +14,11 @@ access:
   auth: unknown
 region: Tirol
 tags:
-  - bildung
+  - freizeit
   - visualisierung
 builds_on:
   - land-tirol-open-data
+since: 2023
 provenance:
   source: datagvat
   generated: human

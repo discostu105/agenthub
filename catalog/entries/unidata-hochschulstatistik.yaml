@@ -1,0 +1,23 @@
+id: unidata-hochschulstatistik
+name: unidata Hochschulstatistik
+type: data-service
+summary: Offene Daten des Wissenschaftsministeriums zu Studierenden, Studien und Abschlüssen an öffentlichen Universitäten als CSV. Grundlage für Auswertungen und Visualisierungen zur Hochschulbildung.
+provider:
+  name: Bundesministerium für Frauen, Wissenschaft und Forschung
+  level: bund
+commercial: false
+urls:
+  home: https://unidata.gv.at/open-data
+access:
+  auth: none
+  formats:
+    - CSV
+region: AT
+tags:
+  - bildung
+  - hochschulen
+  - statistik
+provenance:
+  source: seed
+  generated: llm
+  added: 2026-12-21

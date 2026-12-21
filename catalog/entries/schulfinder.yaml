@@ -1,0 +1,27 @@
+id: schulfinder
+name: SchulFinder
+type: project
+summary: Karte und Vergleich von rund 6000 österreichischen Schulen mit Planer für Bildungswege. Verknüpft den Schulatlas von Statistik Austria über die Schulkennzahl mit weiteren offenen Daten.
+provider:
+  name: entttom
+  level: community
+commercial: false
+urls:
+  home: https://entttom.github.io/SchulFinder/
+  repo: https://github.com/entttom/SchulFinder
+access:
+  auth: none
+  license: MIT
+region: AT
+tags:
+  - bildung
+  - schulen
+  - karten
+builds_on:
+  - schulen-in-oesterreich
+  - basemap-at
+  - statistik-austria-ogd
+provenance:
+  source: seed
+  generated: llm
+  added: 2026-12-21

@@ -1,0 +1,24 @@
+id: rtr-ai-act-chatbot
+name: AI-Act-Chatbot der RTR
+type: project
+ai: true
+summary: Chatbot der KI-Servicestelle der RTR, der Fragen zur europäischen KI-Verordnung beantwortet. Der Quellcode ist offen, das Sprachmodell läuft auf eigenen Servern der RTR.
+provider:
+  name: RTR
+  level: bund
+commercial: false
+urls:
+  home: https://chat.ki.rtr.at/
+  repo: https://github.com/rtr-ai/aia-rag
+access:
+  auth: none
+  license: Apache-2.0
+region: AT
+tags:
+  - recht
+  - ki
+  - ai-act
+provenance:
+  source: seed
+  generated: llm
+  added: 2026-12-21

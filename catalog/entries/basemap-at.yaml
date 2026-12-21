@@ -8,6 +8,14 @@ provider:
 commercial: false
 urls:
   home: https://basemap.at/
+  spec: https://basemap.at/wmts/1.0.0/WMTSCapabilities.xml
+api:
+  endpoint: https://mapsneu.wien.gv.at/basemap/{Ebene}/normal/google3857/{z}/{y}/{x}.png
+  test: https://basemap.at/wmts/1.0.0/WMTSCapabilities.xml
+  note: Kartenkacheln nach dem Standard WMTS. Die Beschreibungsdatei nennt alle Ebenen und das Adressmuster der Kacheln, QGIS, Leaflet und OpenLayers können sie einbinden.
+  evidence:
+    kind: official
+    url: https://basemap.at/standard-5/
 access:
   auth: none
   license: CC BY 4.0

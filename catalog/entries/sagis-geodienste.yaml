@@ -1,0 +1,34 @@
+id: sagis-geodienste
+name: SAGIS Geodienste Salzburg
+type: api
+summary: Offene Geodaten des Landes Salzburg als WFS, aufgeteilt nach Themen wie Verkehr, Gewässer und Natur. Lassen sich direkt in GIS-Programme und Web-Karten einbinden.
+provider:
+  name: Land Salzburg
+  level: land
+commercial: false
+urls:
+  home: https://www.salzburg.gv.at/themen/salzburg/sagis
+  probe: https://service.salzburg.gv.at/arcgis/services/OGD/OGD_Verkehr_Land_Salzburg/MapServer/WFSServer?service=WFS&request=GetCapabilities
+  spec: https://service.salzburg.gv.at/arcgis/services/OGD/OGD_Verkehr_Land_Salzburg/MapServer/WFSServer?service=WFS&request=GetCapabilities
+api:
+  endpoint: https://service.salzburg.gv.at/arcgis/services/OGD/{Dienst}/MapServer/WFSServer
+  test: https://service.salzburg.gv.at/arcgis/services/OGD/OGD_Verkehr_Land_Salzburg/MapServer/WFSServer?service=WFS&version=2.0.0&request=GetFeature&typeNames=OGD_Verkehr_Land_Salzburg:Park_and_Ride&count=1
+  note: Geodienst nach dem Standard WFS. GetCapabilities listet alle Ebenen, GetFeature liefert die Daten einer Ebene. QGIS und andere GIS-Programme können die Adresse direkt einbinden.
+  evidence:
+    kind: response
+access:
+  auth: none
+  formats:
+    - WFS
+    - WMS
+region: Salzburg
+tags:
+  - geodaten
+  - karten
+describe:
+  - kind: wfs
+    url: https://service.salzburg.gv.at/arcgis/services/OGD/OGD_Verkehr_Land_Salzburg/MapServer/WFSServer?service=WFS&request=GetCapabilities
+provenance:
+  source: seed
+  generated: llm
+  added: 2026-12-21

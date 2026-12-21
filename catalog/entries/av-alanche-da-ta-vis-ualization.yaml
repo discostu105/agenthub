@@ -13,13 +13,14 @@ access:
   auth: unknown
 region: Tirol
 tags:
-  - bildung
+  - freizeit
   - umwelt
   - datenaufbereitungstools
   - web-app
   - visualisierung
 builds_on:
   - land-tirol-open-data
+since: 2020
 provenance:
   source: datagvat
   generated: human

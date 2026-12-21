@@ -10,10 +10,18 @@ ai: false
 urls:
   home: https://blaulichtsms.net/
   repo: https://github.com/blaulichtSMS/docs
+  docs: https://github.com/blaulichtSMS/docs
+api:
+  endpoint: https://api.blaulichtsms.net/blaulicht/api/alarm/v1/trigger
+  note: Alarme werden per POST ausgelöst. Zugangsdaten und ein kostenloses Testkonto gibt es auf Anfrage bei blaulichtSMS.
+  evidence:
+    kind: official
+    url: https://github.com/blaulichtSMS/docs
 access:
   auth: api-key
   license: MIT
 tags:
+  - sicherheit
   - alarmierung
   - einsatzorganisationen
   - api

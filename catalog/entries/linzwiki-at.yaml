@@ -14,13 +14,14 @@ access:
 region: Linz
 tags:
   - gesellschaft
-  - bildung
+  - freizeit
   - mobilität
   - wirtschaft
   - gesundheit
   - partizipation
 builds_on:
   - linz-open-data
+since: 2021
 provenance:
   source: datagvat
   generated: human

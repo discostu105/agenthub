@@ -1,12 +1,14 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { loadEntries, catalogErrors, isPublicHttpsUrl, slugify } from '../scripts/lib.mjs';
+import { loadEntries, catalogErrors, apiErrors, isPublicHttpsUrl, slugify, mergeSubmissions } from '../scripts/lib.mjs';
 import { classify, nextState } from '../scripts/check.mjs';
-import { gate } from '../scripts/enrich.mjs';
-import { extractUrl } from '../scripts/submit.mjs';
-import { assemble, score, themeOf, locate } from '../scripts/build.mjs';
+import { gate, proveApi, afterFailure, ServiceError, modelServiceFault } from '../scripts/enrich.mjs';
+import { excerpt } from '../scripts/samples.mjs';
+import { extractUrl, decide } from '../scripts/submit.mjs';
+import { assemble, score, themeOf, locate, fateOf, survival, badgeSvg, nightSvg, viewOf } from '../scripts/build.mjs';
+import { diffDetails, recordChange, complete } from '../scripts/changes.mjs';
 import worker, { handleRpc, search, searchResources } from '../mcp/worker.mjs';
-import { toEntry } from '../scripts/import-apps.mjs';
+import { toEntry, dueForCheck, facts } from '../scripts/import-apps.mjs';
 import { parseOpenApi, parseWfs, parseWms, parseWmts, parseDataGvAt, clean, normalizePublisher, mergePublishers, publisherResources } from '../scripts/describe.mjs';
 
 const entries = loadEntries().map((l) => l.entry);
@@ -29,7 +31,7 @@ test('slugify handles umlauts', () => {
 
 test('health classification and archiving', () => {
   assert.equal(classify(200), 'live');
-  assert.equal(classify(403), 'live');
+  assert.equal(classify(403), 'blocked');
   assert.equal(classify(404), 'degraded');
   assert.equal(classify(503), 'down');
   const first = nextState(undefined, { status: 'down', http: 0, ms: 1 }, '2026-01-01T00:00:00Z');
@@ -73,6 +75,40 @@ test('gate rejects missing Austria evidence, invented evidence, links in text an
   assert.match(reason({ ...draft, type: 'nonsense' }), /Schema/);
 });
 
+test('an API must say how to call it and where that is known from', () => {
+  const api = { type: 'api', urls: { home: 'https://example.at/' } };
+  assert.equal(apiErrors(api).length, 3);
+  assert.equal(apiErrors({ ...api, api: { test: 'https://example.at/v1', evidence: { kind: 'response' } } }).length, 1, 'missing documentation must be stated');
+  assert.deepEqual(apiErrors({ ...api, api: { test: 'https://example.at/v1', docs_note: 'Keine Doku gefunden', evidence: { kind: 'response' } } }), []);
+  assert.deepEqual(apiErrors({ ...api, urls: { ...api.urls, docs: 'https://example.at/docs' }, api: { evidence: { kind: 'official' } } }), []);
+});
+
+test('a new API needs documentation or a working call, both from its own source', async () => {
+  const site = { text: 'API: https://api.linz-tool.at/v1/stops und https://evil.example/v1. Linz AG Linien', home: 'https://www.linz-tool.at/' };
+  const make = (extra) => gate({ ...draft, type: 'api', docs: null, ...extra }, site, { source: 'submission' }, existing);
+  const { entry } = make({ test_url: 'https://api.linz-tool.at/v1/stops', endpoint: 'https://evil.example/v1' });
+  assert.equal(entry.api.test, 'https://api.linz-tool.at/v1/stops');
+  assert.equal(entry.api.endpoint, undefined, 'foreign host is dropped');
+  assert.ok((await proveApi(structuredClone(entry), async () => ({ text: '{}' }))).entry);
+  assert.match((await proveApi(structuredClone(entry), async () => null)).reject, /ohne Dokumentation/);
+  assert.match(make({ test_url: 'https://api.linz-tool.at/v2/invented' }).reject, /api/);
+  const documented = structuredClone(entry);
+  documented.urls.docs = 'https://www.linz-tool.at/docs';
+  assert.equal((await proveApi(documented, async () => null)).entry.api.test, undefined, 'a dead test call is not shown');
+});
+
+test('answer excerpts are short, readable and never a web page', () => {
+  assert.equal(excerpt('<!DOCTYPE html><html></html>'), null);
+  assert.equal(excerpt(''), null);
+  assert.deepEqual(excerpt('{"a":1}'), { format: 'JSON', text: '{\n  "a": 1\n}', cut: false });
+  assert.equal(excerpt('<a><b>1</b></a>').format, 'XML');
+  const long = excerpt(JSON.stringify(Array.from({ length: 500 }, (_, i) => i)));
+  assert.ok(long.cut && long.text.split('\n').length <= 24);
+  assert.ok(excerpt('x'.repeat(500)).cut);
+  const area = excerpt('{"coordinates":[[1,2],[3,4]],"name":"Linz"}');
+  assert.ok(area.cut && area.text.includes('Linz') && !area.text.includes('3'));
+});
+
 test('submission takes exactly one public https URL from untrusted text', () => {
   assert.equal(extractUrl('### Adresse\n\nhttps://github.com/a/b.\n\n$(rm -rf /)'), 'https://github.com/a/b');
   assert.equal(extractUrl('http://example.at only'), null);
@@ -84,8 +120,12 @@ test('score rewards availability and dependents', () => {
   const e = entries[0];
   assert.ok(score(e, 'live', null, 0) > score(e, 'unverified', null, 0));
   assert.ok(score(e, 'live', null, 2) > score(e, 'live', null, 0));
-  assert.equal(score(e, 'live', null, 2), 100);
-  assert.equal(score(e, 'down', null, 0), 0);
+  assert.ok(score(e, 'live', null, 200) > score(e, 'live', null, 20));
+  assert.ok(score(e, 'live', null, 5000) <= 100);
+  assert.equal(score(e, 'down', null, 50), 0);
+  const bare = { type: 'project', urls: { home: 'https://example.at' }, access: { auth: 'unknown' } };
+  assert.ok(score({ ...bare, since: new Date().getFullYear() }, 'live', null, 0) > score({ ...bare, since: 2013 }, 'live', null, 0));
+  assert.ok(score({ ...bare, urls: { ...bare.urls, docs: 'https://example.at/docs' } }, 'live', null, 0) > score(bare, 'live', null, 0));
 });
 
 const assembled = assemble(entries, {}, {});
@@ -123,6 +163,23 @@ test('MCP worker speaks HTTP', async () => {
   assert.deepEqual(await res.json(), { jsonrpc: '2.0', id: 1, result: {} });
   const note = await worker.fetch(new Request('https://x/mcp', { method: 'POST', body: JSON.stringify({ jsonrpc: '2.0', method: 'notifications/initialized' }) }), {});
   assert.equal(note.status, 202);
+});
+
+test('MCP worker serves the site from assets and reads the catalog from them', async () => {
+  const asked = [];
+  const ASSETS = {
+    async fetch(req) {
+      const path = new URL(req.url).pathname;
+      asked.push(path);
+      if (path === '/api/v1/catalog.json') return Response.json({ entries: [{ id: 'a', name: 'Wetter API', type: 'api', summary: 'x', provider: { name: 'p' }, tags: [], urls: { home: 'h' }, access: { auth: 'none' }, status: { state: 'up' }, score: 1 }] });
+      return new Response('page', { status: path === '/' ? 200 : 404 });
+    },
+  };
+  assert.equal(await (await worker.fetch(new Request('https://x/'), { ASSETS })).text(), 'page');
+  const res = await worker.fetch(new Request('https://x/mcp', { method: 'POST', body: JSON.stringify({ jsonrpc: '2.0', id: 1, method: 'tools/call', params: { name: 'search_catalog', arguments: { query: 'wetter' } } }) }), { ASSETS });
+  assert.equal(JSON.parse((await res.json()).result.content[0].text)[0].id, 'a');
+  assert.deepEqual(asked, ['/', '/api/v1/catalog.json']);
+  assert.equal((await worker.fetch(new Request('https://x/'), {})).status, 404);
 });
 
 test('describe: OpenAPI endpoints with parameters', () => {
@@ -230,4 +287,192 @@ test('publishers: spellings are merged and placed on a level of government', () 
   const rows = publisherResources(merged, { level: 'gemeinde', land: 'Oberösterreich' });
   assert.deepEqual(rows.map((r) => [r.title, r.count]), [['Engerwitzdorf', 585], ['Gallneukirchen', 66]]);
   assert.equal(rows[1].description, '66 Datensätze auf data.gv.at');
+});
+
+test('Meldejahr einer Anwendung wird nur aus plausiblen Datumsangaben gelesen', async () => {
+  const { yearOf } = await import('../scripts/import-apps.mjs');
+  assert.equal(yearOf({ created: '2014-03-02T10:00:00Z' }), 2014);
+  assert.equal(yearOf({ created: 'irgendwann' }), null);
+  assert.equal(yearOf({ created: '1970-01-01' }), null);
+  assert.equal(yearOf({}), null);
+});
+
+test('Atlas-Daten enthalten jeden Eintrag und nur bekannte Verknüpfungen', async () => {
+  const { atlasData } = await import('../scripts/build.mjs');
+  const items = assemble(loadEntries().map((l) => l.entry), {}, { 'data-gv-at': { created: '2011-05-01T00:00:00Z' } });
+  const atlas = atlasData(items);
+  assert.equal(atlas.entries.length, items.length);
+  const ids = new Set(atlas.entries.map((e) => e.id));
+  for (const e of atlas.entries) for (const ref of [...e.builds_on, ...e.used_by]) assert.ok(ids.has(ref), `${e.id} -> ${ref}`);
+  for (const place of Object.values(atlas.capitals)) assert.ok(atlas.places[place], place);
+  assert.equal(Object.keys(atlas.capitals).length, 9);
+  assert.equal(atlas.entries.find((e) => e.id === 'data-gv-at').year, 2011);
+});
+
+test('Fehlerseiten mit Status 200 werden am Titel erkannt', async () => {
+  const { looksMissing } = await import('../scripts/check.mjs');
+  assert.ok(looksMissing('<html><head><title>404 - Seite nicht gefunden</title></head>'));
+  assert.ok(looksMissing('<title>Page Not Found | Example</title>'));
+  assert.ok(!looksMissing('<title>Budget 2024 der Stadt Wien</title>'));
+});
+
+test('Nicht gefundene Seiten werden nach einer Woche archiviert, Ausfälle erst nach 30 Tagen', () => {
+  const first = nextState(undefined, { status: 'degraded', http: 404, ms: 1 }, '2026-01-01T00:00:00Z');
+  assert.equal(first.archived, false);
+  assert.equal(nextState(first, { status: 'degraded', http: 404, ms: 1 }, '2026-01-09T00:00:00Z').archived, true);
+  const out = nextState(undefined, { status: 'down', http: 0, ms: 1 }, '2026-01-01T00:00:00Z');
+  assert.equal(nextState(out, { status: 'down', http: 0, ms: 1 }, '2026-01-09T00:00:00Z').archived, false);
+  assert.equal(nextState(first, { status: 'blocked', http: 403, ms: 1 }, '2026-01-09T00:00:00Z').archived, undefined);
+});
+
+test('Störungen bei Schlüssel, Guthaben oder Rate-Limit kosten den Kandidaten keinen Versuch', () => {
+  assert.equal(afterFailure({}, new ServiceError('Modell-API antwortet mit HTTP 400: credit balance too low')), 'stop');
+  assert.equal(afterFailure({ attempts: 2 }, new ServiceError('GitHub-API antwortet mit HTTP 403')), 'stop');
+  assert.equal(afterFailure({}, new Error('Seite nicht erreichbar (HTTP 404)')), 'retry');
+  assert.equal(afterFailure({ attempts: 1 }, new Error('Seite nicht erreichbar')), 'retry');
+  assert.equal(afterFailure({ attempts: 2 }, new Error('Seite nicht erreichbar')), 'reject');
+});
+
+test('Einreichungen kommen vorne in die Warteschlange, ohne Doppelte', () => {
+  const queue = [{ url: 'https://github.com/a/b', source: 'github' }];
+  const { queue: merged, done } = mergeSubmissions(queue, [
+    { url: 'https://example.at/', source: 'submission' },
+    { url: 'https://GitHub.com/A/B/', source: 'submission' },
+    { url: 'https://example.at', source: 'submission' },
+  ]);
+  assert.deepEqual(merged.map((c) => c.url), ['https://example.at/', 'https://github.com/a/b']);
+  assert.deepEqual(done, [0, 1, 2], 'Doppelte gelten als erledigt');
+});
+
+test('Einreichung: bekannte, wartende und abgelehnte Adressen werden erkannt, auch anders geschrieben', () => {
+  const state = {
+    entries: [{ urls: { home: 'https://im-katalog.at/' } }],
+    queue: [{ url: 'https://github.com/x/y' }],
+    pending: [{ url: 'https://eingereicht.at' }],
+    rejected: { 'https://abgelehnt.at': { reason: 'kein Österreich-Bezug' } },
+  };
+  assert.match(decide(null, state).reply, /keine gültige/);
+  assert.match(decide('https://im-katalog.at', state).reply, /bereits im Katalog/);
+  assert.match(decide('https://github.com/X/Y/', state).reply, /Warteschlange/);
+  assert.match(decide('https://eingereicht.at/', state).reply, /Warteschlange/);
+  assert.match(decide('https://abgelehnt.at/', state).reply, /kein Österreich-Bezug/);
+  assert.match(decide('https://neu.at', { ...state, queue: Array(200).fill({ url: 'https://q.at' }) }).reply, /voll/);
+  const { candidate } = decide('https://neu.at', state);
+  assert.equal(candidate.url, 'https://neu.at');
+  assert.equal(candidate.source, 'submission');
+});
+
+test('Import: nicht antwortende Adressen werden dreimal im Wochenabstand geprüft, alles andere nur einmal', () => {
+  const now = Date.parse('2026-12-21');
+  const dead = (date, attempts) => ({ status: 'übersprungen', reason: 'Adresse antwortet nicht', date, ...(attempts ? { attempts } : {}) });
+  assert.equal(dueForCheck(undefined, now), true);
+  assert.equal(dueForCheck({ status: 'aufgenommen', entry: 'x', date: '2020-01-01' }, now), false);
+  assert.equal(dueForCheck({ status: 'übersprungen', reason: 'kein eigener Auftritt', date: '2020-01-01' }, now), false);
+  assert.equal(dueForCheck(dead('2026-12-20'), now), false, 'noch keine Woche vergangen');
+  assert.equal(dueForCheck(dead('2026-12-14'), now), true, 'alter Eintrag ohne Zähler gilt als ein Versuch');
+  assert.equal(dueForCheck(dead('2026-12-14', 2), now), true);
+  assert.equal(dueForCheck(dead('2026-12-14', 3), now), false, 'nach drei Versuchen endgültig');
+});
+
+test('Nur Fehler der Modell-API auf Seiten des Katalogs halten den Lauf an', () => {
+  assert.equal(modelServiceFault(401), true);
+  assert.equal(modelServiceFault(429), true);
+  assert.equal(modelServiceFault(529), true);
+  assert.equal(modelServiceFault(400, '{"error":{"message":"Your credit balance is too low"}}'), true);
+  assert.equal(modelServiceFault(400, '{"error":{"message":"invalid request body"}}'), false, 'ein Kandidat darf den Lauf nicht dauerhaft blockieren');
+  assert.equal(modelServiceFault(413), false);
+});
+
+test('Die Obergrenze der Warteschlange gilt auch für gleichzeitig eingereichte Adressen', () => {
+  const queue = [{ url: 'https://a.at' }, { url: 'https://b.at' }];
+  const { queue: merged, done } = mergeSubmissions(queue, [{ url: 'https://c.at' }, { url: 'https://d.at' }], 3);
+  assert.deepEqual(merged.map((c) => c.url), ['https://c.at', 'https://a.at', 'https://b.at']);
+  assert.deepEqual(done, [0], 'was nicht mehr hineinpasst, wartet auf einen späteren Lauf');
+});
+
+test('Import: EDUC bedeutet nur dann Bildung, wenn Titel oder Beschreibung davon handeln', () => {
+  const taken = { ids: new Set(), addresses: new Set() };
+  const app = { id: 'abc123', title: { de: 'Bäderampel' }, endpoint_url: ['https://baeder.example.at/'], description: { de: 'Zeigt, wie voll die Wiener Bäder gerade sind.' }, themes: ['EDUC'] };
+  assert.deepEqual(toEntry(app, taken).entry.tags, ['freizeit']);
+  const school = { ...app, title: { de: 'Schulwegkarte' }, description: { de: 'Sichere Wege zu allen Volksschulen in Graz.' } };
+  assert.deepEqual(toEntry(school, taken).entry.tags, ['bildung']);
+  const visit = { ...app, title: { de: 'Wien entdecken' }, description: { de: 'Hilft Gästen, die Stadt kennenzulernen.' } };
+  assert.deepEqual(toEntry(visit, taken).entry.tags, ['freizeit'], '"kennenzulernen" ist kein Lernen');
+});
+
+test('Lebensdauer: Schicksal einer Meldung aus Import und Prüfstatus', () => {
+  const ids = new Set(['a', 'b', 'c', 'd', 'e']);
+  const status = { a: { status: 'live' }, b: { status: 'blocked' }, c: { status: 'down', archived: true }, d: { status: 'degraded' } };
+  assert.equal(fateOf({ status: 'aufgenommen', entry: 'a' }, status, ids), 'lebt');
+  assert.equal(fateOf({ status: 'aufgenommen', entry: 'b' }, status, ids), 'unklar');
+  assert.equal(fateOf({ status: 'aufgenommen', entry: 'c' }, status, ids), 'tot');
+  assert.equal(fateOf({ status: 'aufgenommen', entry: 'd' }, status, ids), 'tot');
+  assert.equal(fateOf({ status: 'aufgenommen', entry: 'e' }, status, ids), 'lebt', 'heute aufgenommen, noch nicht geprüft');
+  assert.equal(fateOf({ status: 'aufgenommen', entry: 'weg' }, status, ids), null, 'aus dem Katalog entfernt');
+  assert.equal(fateOf({ status: 'übersprungen', reason: 'Adresse antwortet nicht' }, status, ids), 'tot');
+  assert.equal(fateOf({ status: 'übersprungen', reason: 'kein eigener Auftritt' }, status, ids), null);
+  assert.equal(fateOf({ status: 'übersprungen', reason: 'Adresse bereits im Katalog' }, status, ids), null);
+});
+
+test('Lebensdauer: Auswertung nach Jahr und Quelle', () => {
+  const imported = {};
+  for (let i = 0; i < 12; i++) imported[`x${i}`] = { status: 'übersprungen', reason: 'Adresse antwortet nicht', year: 2013, sources: ['wien-ogd'] };
+  imported.live = { status: 'aufgenommen', entry: 'a', year: 2024, sources: ['wien-ogd', 'linz-open-data'] };
+  imported.none = { status: 'übersprungen', reason: 'kein eigener Auftritt', year: 2024 };
+  const r = survival(imported, { a: { status: 'live' } }, new Set(['a']), new Map([['wien-ogd', 'Wien']]));
+  assert.equal(r.registered, 14);
+  assert.deepEqual(r.total, { n: 13, lebt: 1, unklar: 0, tot: 12 });
+  assert.deepEqual(r.years.map((y) => [y.year, y.n, y.lebt]), [[2013, 12, 0], [2024, 1, 1]]);
+  assert.deepEqual(r.sources.map((s) => [s.id, s.name, s.n]), [['wien-ogd', 'Wien', 13]], 'nur Quellen mit mindestens zehn Anwendungen');
+});
+
+test('Import: Meldejahr und genutzte Quellen werden für jede Meldung festgehalten', () => {
+  assert.deepEqual(facts({ created: '2014-03-01', publisher: ['Stadt Wien', 'Stadt Wien', 'Unbekannt'] }), { year: 2014, sources: ['wien-ogd'] });
+  assert.deepEqual(facts({}), {});
+});
+
+test('Änderungen: neue und verschwundene Inhalte, nur bei vollständigen Lesungen', () => {
+  const reading = (names, extra = {}) => ({ sources: [{ kind: 'wfs', ok: true, count: names.length, ...extra }], resources: names.map((n) => ({ kind: 'layer', name: n, title: n.toUpperCase() })) });
+  const diff = diffDetails(reading(['a', 'b']), reading(['b', 'c']), [100]);
+  assert.deepEqual(diff.added.map((r) => r.name), ['c']);
+  assert.deepEqual(diff.removed.map((r) => r.name), ['a']);
+  assert.equal(diffDetails(reading(['a']), { sources: [{ ok: false }], resources: [] }), null, 'Ausfall ist kein Verschwinden');
+  assert.equal(diffDetails(reading(['a', 'b']), reading(['a'], { truncated: true })), null, 'abgeschnittene Liste');
+  assert.equal(diffDetails(reading(['a', 'b']), reading(['a']), [1]), null, 'Grenze erreicht');
+  assert.equal(complete(null), false);
+});
+
+test('Änderungen: Protokoll, neueste zuerst, ohne leere Ereignisse, mit Ablauf', () => {
+  let log = { since: '2026-01-01', events: [{ date: '2024-01-01', entry: 'alt', added: [], removed: [], added_total: 1, removed_total: 0 }] };
+  log = recordChange(log, 'x', { added: [], removed: [] }, '2026-02-01');
+  assert.equal(log.events.length, 1);
+  log = recordChange(log, 'x', { added: Array.from({ length: 250 }, (_, i) => ({ kind: 'dataset', name: String(i) })), removed: [] }, '2026-02-01');
+  assert.equal(log.since, '2026-01-01');
+  assert.deepEqual(log.events.map((e) => e.entry), ['x'], 'älter als ein gutes Jahr fällt weg');
+  assert.equal(log.events[0].added_total, 250);
+  assert.equal(log.events[0].added.length, 200);
+});
+
+test('Abzeichen: gültiges SVG mit Zahl und ohne fremdes Markup', () => {
+  const svg = badgeSvg(202);
+  assert.match(svg, /^<svg [^>]*role="img"/);
+  assert.match(svg, /202 Projekte bauen darauf/);
+  assert.match(badgeSvg(1), /1 Projekt baut darauf/);
+});
+
+test('the night picture draws every light and every state', () => {
+  const svg = nightSvg({ width: 10, height: 5, lands: ['M0 0h9z', 'M1 1h2z'], lights: [[1, 2, 1], [3, 4, 1], [5, 1, 400]] });
+  assert.equal(svg.match(/fill-rule/g).length, 1);
+  assert.equal(svg.match(/<path d=/g).length, 2);
+  // Each light twice: once as halo, once as core.
+  for (const at of ['M1 2h0', 'M3 4h0', 'M5 1h0']) assert.equal(svg.split(at).length - 1, 2);
+});
+
+test('the header band shows the place, then the state, otherwise the whole country', () => {
+  const linz = viewOf({ land: 'Oberösterreich', place: 'Linz' });
+  assert.equal(linz.label, 'Linz');
+  assert.ok(linz.x > 0.5 && linz.x < 0.8 && linz.y > 0.1 && linz.y < 0.5);
+  assert.equal(viewOf({ land: 'Tirol' }).label, 'Tirol');
+  assert.ok(viewOf({ land: 'Tirol' }).x < viewOf({ land: 'Wien' }).x);
+  assert.equal(viewOf({ land: 'AT' }).label, undefined);
 });

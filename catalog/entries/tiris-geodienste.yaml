@@ -1,0 +1,34 @@
+id: tiris-geodienste
+name: tiris Geodienste Tirol
+type: api
+summary: Öffentliche Kartendienste des Tiroler Rauminformationssystems, darunter Orthofotos und Fachkarten. Lassen sich als WMS in GIS-Programme und Web-Karten einbinden.
+provider:
+  name: Land Tirol
+  level: land
+commercial: false
+urls:
+  home: https://www.tirol.gv.at/statistik-budget/tiris/
+  probe: https://gis.tirol.gv.at/arcgis/services/Service_Public/orthofoto/MapServer/WMSServer?request=GetCapabilities&service=WMS
+  spec: https://gis.tirol.gv.at/arcgis/services/Service_Public/orthofoto/MapServer/WMSServer?request=GetCapabilities&service=WMS
+api:
+  endpoint: https://gis.tirol.gv.at/arcgis/services/Service_Public/{Dienst}/MapServer/WMSServer
+  test: https://gis.tirol.gv.at/arcgis/services/Service_Public/orthofoto/MapServer/WMSServer?request=GetCapabilities&service=WMS
+  note: Kartendienst nach dem Standard WMS. GetCapabilities listet alle Ebenen, GetMap liefert fertige Kartenbilder. QGIS und andere GIS-Programme können die Adresse direkt einbinden.
+  evidence:
+    kind: response
+access:
+  auth: none
+  formats:
+    - WMS
+region: Tirol
+tags:
+  - geodaten
+  - karten
+  - orthofoto
+describe:
+  - kind: wms
+    url: https://gis.tirol.gv.at/arcgis/services/Service_Public/orthofoto/MapServer/WMSServer?request=GetCapabilities&service=WMS
+provenance:
+  source: seed
+  generated: llm
+  added: 2026-12-21

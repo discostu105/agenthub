@@ -8,6 +8,13 @@ provider:
 commercial: false
 urls:
   home: https://www.parlament.gv.at/recherchieren/open-data/
+  docs: https://www.parlament.gv.at/recherchieren/open-data/daten-und-lizenz/index.html
+api:
+  endpoint: https://www.parlament.gv.at/Filter/api/filter/data/{Liste}?js=eval&showAll=true
+  note: Abfragen laufen per POST mit den Filtern als JSON. Jede Filterseite des Parlaments zeigt den passenden Aufruf fertig zum Kopieren an.
+  evidence:
+    kind: official
+    url: https://www.parlament.gv.at/recherchieren/open-data/daten-und-lizenz/antraege/index.html
 access:
   auth: none
   license: CC BY 4.0
@@ -22,3 +29,4 @@ provenance:
   source: seed
   generated: llm
   added: 2026-12-21
+example: "curl -X POST \"https://www.parlament.gv.at/Filter/api/filter/data/101?js=eval&showAll=true\" -H \"Content-Type: application/json\" -d '{\"GP_CODE\":[\"XXVIII\"],\"VHG\":[\"J_JPR_M\"]}'"

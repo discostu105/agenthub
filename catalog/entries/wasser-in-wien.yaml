@@ -14,13 +14,14 @@ access:
 region: Wien
 tags:
   - umwelt
-  - bildung
+  - freizeit
   - stadt
   - gesundheit
   - verwaltung
 builds_on:
   - basemap-at
   - wien-ogd
+since: 2022
 provenance:
   source: datagvat
   generated: human

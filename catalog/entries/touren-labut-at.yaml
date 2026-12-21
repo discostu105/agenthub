@@ -13,13 +13,14 @@ access:
   auth: unknown
 region: Wien
 tags:
-  - bildung
+  - freizeit
   - landwirtschaft
   - stadt
   - visualisierung
 builds_on:
   - wien-ogd
   - basemap-at
+since: 2021
 provenance:
   source: datagvat
   generated: human

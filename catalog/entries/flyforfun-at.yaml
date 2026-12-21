@@ -14,11 +14,12 @@ access:
 region: Salzburg
 tags:
   - umwelt
-  - bildung
+  - freizeit
   - gesundheit
   - web-app
 builds_on:
   - land-salzburg-open-data
+since: 2023
 provenance:
   source: datagvat
   generated: human

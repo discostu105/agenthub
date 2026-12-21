@@ -19,6 +19,7 @@ tags:
 builds_on:
   - land-tirol-open-data
   - bev-stichtagsdaten
+since: 2019
 provenance:
   source: datagvat
   generated: human

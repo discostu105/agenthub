@@ -14,6 +14,7 @@ await mapLimit(entries, 4, async (entry) => {
     const repo = await res.json();
     metrics[entry.id] = {
       stars: repo.stargazers_count,
+      created: repo.created_at,
       pushed: repo.pushed_at,
       archived: repo.archived,
       license: repo.license?.spdx_id ?? null,

@@ -17,6 +17,7 @@ tags:
   - wirtschaft
 builds_on:
   - statistik-austria-ogd
+since: 2026
 provenance:
   source: datagvat
   generated: human

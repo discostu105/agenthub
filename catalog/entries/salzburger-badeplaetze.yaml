@@ -13,10 +13,11 @@ access:
   auth: unknown
 region: Salzburg
 tags:
-  - bildung
+  - freizeit
   - mobile-app
 builds_on:
   - land-salzburg-open-data
+since: 2015
 provenance:
   source: datagvat
   generated: human

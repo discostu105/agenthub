@@ -8,7 +8,9 @@ import addFormats from 'ajv-formats';
 export const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 export const CATALOG = join(ROOT, 'catalog');
 export const ENTRIES_DIR = join(CATALOG, 'entries');
-export const USER_AGENT = 'ai-hub-austria-bot/1.0 (+https://github.com/discostu105/ai-hub-austria)';
+// Each submission lands in its own file, so the submission workflow and the daily run never edit the same file.
+export const SUBMISSIONS_DIR = join(CATALOG, 'submissions');
+export const USER_AGENT = 'agenthub-bot/1.0 (+https://github.com/discostu105/agenthub)';
 
 export function readJson(path, fallback) {
   return existsSync(path) ? JSON.parse(readFileSync(path, 'utf8')) : fallback;
@@ -25,6 +27,37 @@ export function loadEntries() {
     .filter((f) => f.endsWith('.yaml'))
     .sort()
     .map((f) => ({ file: f, entry: YAML.parse(readFileSync(join(ENTRIES_DIR, f), 'utf8')) }));
+}
+
+export function readSubmissions() {
+  if (!existsSync(SUBMISSIONS_DIR)) return [];
+  return readdirSync(SUBMISSIONS_DIR)
+    .filter((f) => f.endsWith('.json'))
+    .sort()
+    .map((f) => ({ path: join(SUBMISSIONS_DIR, f), candidate: readJson(join(SUBMISSIONS_DIR, f)) }));
+}
+
+// The same address in comparable form: a GitHub repository by owner/name, anything else without trailing slash.
+export function candidateKey(url) {
+  const lower = String(url).toLowerCase();
+  return githubRepo(lower) ?? lower.replace(/\/+$/, '');
+}
+
+// Puts submissions at the front of the queue, since a person asked for them; addresses already queued are not added twice.
+// Submissions that arrive at the same time can each pass the check in submit.mjs, so the cap is applied again here.
+// Returns the new queue and the indexes of submissions that are dealt with (queued or duplicates); the rest wait for a later run.
+export function mergeSubmissions(queue, submissions, max = Infinity) {
+  const keys = new Set(queue.map((c) => candidateKey(c.url)));
+  const fresh = [];
+  const done = [];
+  submissions.forEach((c, i) => {
+    if (!c?.url || keys.has(candidateKey(c.url))) { done.push(i); return; }
+    if (queue.length + fresh.length >= max) return;
+    keys.add(candidateKey(c.url));
+    fresh.push(c);
+    done.push(i);
+  });
+  return { queue: [...fresh, ...queue], done };
 }
 
 export function writeEntry(entry) {
@@ -57,6 +90,21 @@ export function entryErrors(entry) {
   for (const [key, value] of Object.entries(entry?.urls ?? {})) {
     if (typeof value === 'string' && !isPublicHttpsUrl(value)) errors.push(`/urls/${key} ist keine öffentliche https-Adresse`);
   }
+  for (const [key, value] of [['test', entry?.api?.test], ['evidence/url', entry?.api?.evidence?.url]]) {
+    if (typeof value === 'string' && !isPublicHttpsUrl(value)) errors.push(`/api/${key} ist keine öffentliche https-Adresse`);
+  }
+  if (entry?.type === 'api') errors.push(...apiErrors(entry));
+  return errors;
+}
+
+// An entry may only call itself an API if a reader can find the interface: documentation or an address to call,
+// and in any case where the knowledge about it comes from.
+export function apiErrors(entry) {
+  const { urls = {}, api } = entry;
+  const errors = [];
+  if (!api?.evidence) errors.push('/api/evidence fehlt: Woher ist bekannt, dass es die API gibt?');
+  if (!urls.docs && !urls.spec && !api?.endpoint && !api?.test) errors.push('/api braucht Dokumentation, Spezifikation oder eine Adresse zum Aufrufen');
+  if (!urls.docs && !urls.spec && !api?.docs_note) errors.push('/api/docs_note fehlt: Ohne Dokumentation muss das dabeistehen');
   return errors;
 }
 

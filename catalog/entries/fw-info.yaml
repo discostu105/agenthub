@@ -13,11 +13,13 @@ access:
   auth: unknown
 region: Tirol
 tags:
+  - sicherheit
   - umwelt
   - datenaufbereitungstools
   - mobile-app
 builds_on:
   - land-tirol-open-data
+since: 2020
 provenance:
   source: datagvat
   generated: human

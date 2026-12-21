@@ -18,6 +18,7 @@ tags:
   - visualisierung
 builds_on:
   - bev-stichtagsdaten
+since: 2023
 provenance:
   source: datagvat
   generated: human

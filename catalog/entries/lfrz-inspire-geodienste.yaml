@@ -1,0 +1,35 @@
+id: lfrz-inspire-geodienste
+name: INSPIRE-Geodienste des Landwirtschaftsministeriums
+type: api
+summary: Geodaten des Landwirtschaftsministeriums, darunter Hydrographie sowie Wildbach- und Lawinenverbauung, als WMS, WFS und OGC API Features. Teil der hochwertigen Datensätze nach EU-Recht.
+provider:
+  name: BMLUK / LFRZ
+  level: bund
+commercial: false
+urls:
+  home: https://gis.lfrz.gv.at/api/geodata/i000901/ogc/features/v1/
+api:
+  endpoint: https://gis.lfrz.gv.at/api/geodata/i000901/ogc/features/v1/collections/{Ebene}/items?limit={Anzahl}
+  test: https://gis.lfrz.gv.at/api/geodata/i000901/ogc/features/v1/collections/i000901:wlv_ereignisse/items?limit=1&f=application/json
+  docs_note: Folgt dem Standard OGC API Features. Die Einstiegsadresse verlinkt alle Ebenen
+  note: "Das Beispiel holt ein dokumentiertes Ereignis der Wildbach- und Lawinenverbauung. Alle Ebenen: https://gis.lfrz.gv.at/api/geodata/i000901/ogc/features/v1/collections?f=json"
+  evidence:
+    kind: response
+access:
+  auth: none
+  formats:
+    - WMS
+    - WFS
+    - OGC API Features
+region: AT
+tags:
+  - wasser
+  - naturgefahren
+  - geodaten
+describe:
+  - kind: wms
+    url: https://gis.lfrz.gv.at/api/geodata/i000501/wms?service=WMS&request=GetCapabilities
+provenance:
+  source: seed
+  generated: llm
+  added: 2026-12-21

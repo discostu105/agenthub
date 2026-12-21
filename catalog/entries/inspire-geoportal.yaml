@@ -1,0 +1,21 @@
+id: inspire-geoportal
+name: INSPIRE Geoportal Österreich
+type: data-service
+summary: Metadatenkatalog der österreichischen INSPIRE-Geodienste mit Suche im Browser. Damit findet man Kartendienste von Bund, Ländern und Gemeinden; die CSW-Schnittstelle für automatische Abfragen ist derzeit abgeschaltet.
+provider:
+  name: Bundesministerium für Land- und Forstwirtschaft
+  level: bund
+commercial: false
+urls:
+  home: https://geoportal.inspire.gv.at/
+access:
+  auth: none
+region: AT
+tags:
+  - geodaten
+  - katalog
+  - inspire
+provenance:
+  source: seed
+  generated: llm
+  added: 2026-12-21

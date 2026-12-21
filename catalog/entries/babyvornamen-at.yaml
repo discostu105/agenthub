@@ -19,6 +19,7 @@ tags:
   - web-app
 builds_on:
   - statistik-austria-ogd
+since: 2024
 provenance:
   source: datagvat
   generated: human

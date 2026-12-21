@@ -1,16 +1,18 @@
-# AI Hub Austria
+# Agent Hub Austria
 
 Ein offener Katalog für APIs, Datendienste und Projekte mit Österreich-Bezug. Er zeigt, was es gibt und was darauf aufbaut,
 und er pflegt sich selbst: Einträge werden automatisch gefunden, beschrieben, geprüft und gereiht.
 
-- Website: https://discostu105.github.io/ai-hub-austria/
+- Website: https://ai-hub-austria.c-neumueller.workers.dev/
+- MCP-Server: https://ai-hub-austria.c-neumueller.workers.dev/mcp
 - JSON-API: `api/v1/catalog.json`, `api/v1/entries/<id>.json`, `api/v1/schema.json`
 - Für Agenten: `llms.txt` und ein MCP-Server (`mcp/`)
 
 ## Einen Eintrag vorschlagen
 
-Ein [Issue mit der Vorlage „Eintrag vorschlagen“](https://github.com/discostu105/ai-hub-austria/issues/new?template=eintrag.yml)
-anlegen und eine Adresse angeben. Mehr ist nicht nötig.
+Ein [Issue mit der Vorlage „Eintrag vorschlagen“](https://github.com/discostu105/agenthub/issues/new?template=eintrag.yml)
+anlegen und eine Adresse angeben. Mehr ist nicht nötig. Die Adresse landet als eigene Datei in `catalog/submissions/`
+und kommt beim nächsten täglichen Lauf vorne in die Warteschlange.
 
 ## Wie es funktioniert
 
@@ -27,8 +29,10 @@ Der Workflow `.github/workflows/pipeline.yml` läuft täglich und bei jedem Push
 | Prüfen | `scripts/check.mjs` | `catalog/status.json`: erreichbar, gestört oder nicht erreichbar. Nach 30 Tagen ohne Antwort wird ein Eintrag archiviert. |
 | Messen | `scripts/metrics.mjs` | `catalog/metrics.json`: GitHub-Sterne und letzte Aktivität |
 | Finden | `scripts/discover.mjs` | `catalog/candidates.json`: neue Kandidaten aus der GitHub-Suche |
+| Lesen | `scripts/describe.mjs` | `catalog/details/`: Endpunkte, Ebenen und Datensätze der Quellen, wöchentlich. Was dazukommt oder wegfällt, landet in `catalog/changes.json` |
 | Beschreiben | `scripts/enrich.mjs` | neue Dateien in `catalog/entries/`, Ablehnungen in `catalog/rejected.json` |
-| Bauen | `scripts/build.mjs` | `dist/` mit Website und API |
+| Abrufen | `scripts/samples.mjs` | `catalog/samples.json`: der Anfang einer echten Antwort je API, wöchentlich |
+| Bauen | `scripts/build.mjs` | `dist/` mit Website und API, Atom-Feeds der Änderungen, Abzeichen für Quellen und der Auswertung „Was aus den Apps wurde“ |
 
 ### Aufnahme ohne Review
 
@@ -38,6 +42,7 @@ Ein Sprachmodell entwirft den Eintrag, entscheidet aber nicht über die Aufnahme
 - Der Österreich-Bezug ist belegt: `.at`-Adresse oder ein wörtliches Zitat aus der Quelle, das Österreich, ein Bundesland oder eine Stadt nennt.
 - Links auf Doku und Spezifikation müssen zur selben Website oder zum selben Repository gehören, sonst entfallen sie.
 - `builds_on` zählt nur, wenn die Quelle den anderen Eintrag tatsächlich nennt.
+- Eine API braucht eine Doku oder einen Aufruf, der im Test Daten liefert. Sonst wird sie nicht aufgenommen.
 - Die Beschreibung enthält keine Links und kein Markup.
 - Der Eintrag entspricht `catalog/schema.json`.
 
@@ -48,12 +53,29 @@ Alles, was die Pipeline von fremden Seiten liest, gilt als Daten und nie als Anw
 Die Bewertung (0 bis 100) setzt sich zusammen aus Verfügbarkeit, der Zahl der Einträge, die darauf aufbauen, und bei
 Projekten mit Repository aus GitHub-Sternen und Aktivität. Details in `score()` in `scripts/build.mjs`.
 
+### Suche und Filter
+
+Die Suche im Katalog läuft vollständig im Browser. `site/search.js` enthält die Logik ohne Zugriff auf die Seite (getestet in
+`test/search.test.mjs`), `site/app.js` verbindet sie mit der Oberfläche.
+
+- Umlaute, `oe`-Schreibweisen, Wortstämme, Synonyme und Tippfehler werden berücksichtigt. `"in Anführungszeichen"` sucht wörtlich, `-wort` schließt aus.
+- Getippte Wörter werden als Filter angeboten: „Mobilität API Wien“ wird zu Thema, Art und Region.
+- Jeder Filterwert zeigt, wie viele Einträge er übrig lässt, und lässt sich auch ausschließen.
+- Der Zustand steht in der Adresse, jede gefilterte Liste ist also verlinkbar: `?art=api&region=Tirol,-Wien&jahr=2020-2026`.
+
 ## Einrichten
 
-1. **GitHub Pages:** Settings > Pages > Source auf „GitHub Actions“ stellen. Bis dahin baut der Workflow die Website, veröffentlicht sie aber nicht.
+1. **Veröffentlichung auf Cloudflare:** Website und MCP-Server laufen als ein Worker (`wrangler.toml`, Code in
+   `mcp/worker.mjs`). Statische Dateien kommen direkt aus `dist/`, nur `/mcp` läuft durch den Worker. Der Free-Plan reicht.
+   - Unter Settings > Secrets and variables > Actions die Secrets `CLOUDFLARE_API_TOKEN` (Vorlage „Edit Cloudflare Workers“)
+     und `CLOUDFLARE_ACCOUNT_ID` anlegen. Ab dann veröffentlicht die Pipeline auf Cloudflare statt auf GitHub Pages.
+   - Solange es keine eigene Domain gibt: die Variable `SITE_URL` auf die workers.dev-Adresse setzen,
+     z. B. `https://ai-hub-austria.<konto>.workers.dev`. Sie hat Vorrang vor `url` in `site.config.json`.
+   - Mit eigener Domain: die DNS-Zone ins selbe Cloudflare-Konto holen, in `wrangler.toml` die Zeile `routes` aktivieren,
+     in `site.config.json` `url` setzen und die Variable `SITE_URL` löschen. Die Adresse des MCP-Servers ist dann `<url>/mcp`.
+   - Ohne Cloudflare-Secret veröffentlicht die Pipeline wie bisher auf GitHub Pages (Settings > Pages > Source: „GitHub Actions“).
 2. **Sprachmodell:** Unter Settings > Secrets and variables > Actions das Secret `ANTHROPIC_API_KEY` anlegen. Ohne Schlüssel läuft alles außer der Aufnahme neuer Einträge. Über die Variable `ENRICH_MAX` lässt sich begrenzen, wie viele Kandidaten pro Lauf verarbeitet werden (Standard 5).
 3. **Impressum:** In `site.config.json` das Feld `imprint_html` befüllen. Dann erscheint der Link im Seitenfuß.
-4. **MCP-Server:** `cd mcp && npx wrangler deploy` mit einem Cloudflare-Konto. Die Adresse danach in `site.config.json` unter `mcp_url` eintragen.
 
 ## MCP-Server
 
@@ -81,7 +103,9 @@ Regeln für Live-Tools:
 - Fehler der Dienste kommen als Tool-Fehler zurück, nicht als leere Ergebnisse.
 - Ein weiterer Dienst ist ein Eintrag in `LIVE_TOOLS` und `HANDLERS` plus ein Test mit einer echten, gekürzten Antwort in `test/live.test.mjs`.
 
-Der Zwischenspeicher lebt nur im Speicher einer Worker-Instanz. Eine Begrenzung der Aufrufe je Client gibt es im Code nicht; dafür ist eine Rate-Limiting-Regel in Cloudflare vorgesehen.
+Der Zwischenspeicher lebt nur im Speicher einer Worker-Instanz. Live-Abfragen sind je Adresse auf 120 pro Minute begrenzt (`LIVE_LIMIT` in `wrangler.toml`).
+
+`test/runtime.test.mjs` führt den Server in der echten Workers-Laufzeit aus (Miniflare), mit nachgestellten Antworten der Dienste. Node allein verdeckt Unterschiede, etwa bei `fetch`.
 
 ## Lokal
 
@@ -90,10 +114,13 @@ npm ci
 npm test          # Schema, Prüfregeln, Reihung, MCP-Server
 npm run build     # schreibt dist/
 npx serve dist
+npx wrangler dev  # Website und MCP-Server zusammen unter http://localhost:8787
 ```
 
 ## Datenmodell
 
 Ein Eintrag ist eine YAML-Datei in `catalog/entries/`. Pflichtfelder: `id`, `name`, `type`, `summary`, `provider`,
 `commercial`, `urls.home`, `access.auth`, `tags`, `provenance`. Das wichtigste optionale Feld ist `builds_on`: Es verknüpft
-Projekte mit den APIs und Daten, auf denen sie aufbauen. Das vollständige Schema steht in `catalog/schema.json`.
+Projekte mit den APIs und Daten, auf denen sie aufbauen. Bei `type: api` ist
+auch der Block `api` Pflicht: Adressmuster (`endpoint`), getesteter Aufruf (`test`), Hinweis bei fehlender Doku (`docs_note`) und der
+Beleg, woher die API bekannt ist (`evidence`). Das vollständige Schema steht in `catalog/schema.json`.

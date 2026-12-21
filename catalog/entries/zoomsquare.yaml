@@ -15,12 +15,13 @@ region: Wien
 tags:
   - landwirtschaft
   - umwelt
-  - bildung
+  - freizeit
   - verwaltung
   - gesundheit
   - wirtschaft
 builds_on:
   - wien-ogd
+since: 2013
 provenance:
   source: datagvat
   generated: human

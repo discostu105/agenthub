@@ -15,11 +15,12 @@ region: Wien
 tags:
   - stadt
   - landwirtschaft
-  - bildung
+  - freizeit
   - mobile-app
 builds_on:
   - wien-ogd
   - basemap-at
+since: 2020
 provenance:
   source: datagvat
   generated: human

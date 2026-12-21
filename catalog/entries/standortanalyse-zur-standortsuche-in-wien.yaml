@@ -17,10 +17,11 @@ tags:
   - mobilität
   - verwaltung
   - gesellschaft
-  - bildung
+  - freizeit
   - wirtschaft
 builds_on:
   - wien-ogd
+since: 2017
 provenance:
   source: datagvat
   generated: human

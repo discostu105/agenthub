@@ -4,6 +4,7 @@
 import { join } from 'node:path';
 import { XMLParser } from 'fast-xml-parser';
 import { ROOT, CATALOG, loadEntries, readJson, writeJson, fetchWithTimeout, isPublicHttpsUrl } from './lib.mjs';
+import { diffDetails, recordChange, readChanges, writeChanges } from './changes.mjs';
 
 export const DETAILS_DIR = join(CATALOG, 'details');
 const MAX_AGE_DAYS = 7;
@@ -180,8 +181,10 @@ async function fetchText(url, accept) {
   return text;
 }
 
+export const limitOf = (source) => Math.min(source.limit ?? DEFAULT_LIMIT, 3000);
+
 async function readSource(source) {
-  const limit = Math.min(source.limit ?? DEFAULT_LIMIT, 3000);
+  const limit = limitOf(source);
   switch (source.kind) {
     case 'openapi': return parseOpenApi(JSON.parse(await fetchText(source.url, 'application/json'))).slice(0, limit);
     case 'wfs': return parseWfs(await fetchText(source.url, 'application/xml')).slice(0, limit);
@@ -211,6 +214,7 @@ if (import.meta.url === `file://${process.argv[1]}`) {
   const entries = loadEntries().map((l) => l.entry).filter((e) => e.describe?.length);
   const now = Date.now();
   let refreshed = 0;
+  let changes = readChanges();
   for (const entry of entries) {
     const file = join(DETAILS_DIR, `${entry.id}.json`);
     const previous = readJson(file, null);
@@ -224,6 +228,8 @@ if (import.meta.url === `file://${process.argv[1]}`) {
     for (const source of entry.describe) {
       try {
         const found = await readSource(source);
+        // A list that reached its limit may go on; removals cannot be told from what was cut off.
+        const truncated = found.length >= limitOf(source);
         let added = 0;
         for (const r of found) {
           const key = `${r.kind}|${r.name ?? r.title}`;
@@ -232,7 +238,7 @@ if (import.meta.url === `file://${process.argv[1]}`) {
           resources.push(r);
           added++;
         }
-        sources.push({ kind: source.kind, url: source.url, ...(source.level ? { level: source.level } : {}), ...(source.land ? { land: source.land } : {}), ok: true, count: added });
+        sources.push({ kind: source.kind, url: source.url, ...(source.level ? { level: source.level } : {}), ...(source.land ? { land: source.land } : {}), ok: true, count: added, ...(truncated ? { truncated: true } : {}) });
       } catch (err) {
         sources.push({ kind: source.kind, url: source.url, ...(source.level ? { level: source.level } : {}), ...(source.land ? { land: source.land } : {}), ok: false, error: clean(err.message, 120) });
       }
@@ -242,10 +248,17 @@ if (import.meta.url === `file://${process.argv[1]}`) {
       console.log(`  ${entry.id}: Abruf fehlgeschlagen, alter Stand bleibt (${sources.map((s) => s.error).filter(Boolean).join('; ')})`);
       continue;
     }
-    writeJson(file, { fetched: new Date(now).toISOString(), sources, resources });
+    const next = { fetched: new Date(now).toISOString(), sources, resources };
+    if (sameSources) {
+      const diff = diffDetails(previous, next, entry.describe.map(limitOf));
+      changes = recordChange(changes, entry.id, diff, next.fetched.slice(0, 10));
+      if (diff && (diff.added.length || diff.removed.length)) console.log(`  ${entry.id}: ${diff.added.length} neu, ${diff.removed.length} entfernt`);
+    }
+    writeJson(file, next);
     refreshed++;
     console.log(`  ${entry.id}: ${resources.length} Einzelposten${sources.some((s) => !s.ok) ? ` (Fehler: ${sources.filter((s) => !s.ok).map((s) => `${s.kind} ${s.error}`).join('; ')})` : ''}`);
   }
+  writeChanges(changes);
   if (publisherCache) {
     writeJson(join(CATALOG, 'publishers.json'), publisherCache);
     console.log(`  ${publisherCache.length} Herausgeber von data.gv.at gespeichert.`);

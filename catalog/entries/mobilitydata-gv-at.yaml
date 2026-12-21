@@ -1,0 +1,26 @@
+id: mobilitydata-gv-at
+name: mobilitydata.gv.at
+type: data-service
+summary: Nationaler Zugangspunkt für Mobilitätsdaten mit rund hundert Datensätzen, darunter Echtzeitdaten, Fahrpläne und Verkehrsmeldungen. Formate sind unter anderem GTFS-RT, NeTEx, SIRI und DATEX II.
+provider:
+  name: Bundesministerium für Innovation, Mobilität und Infrastruktur
+  level: bund
+commercial: false
+urls:
+  home: https://www.mobilitydata.gv.at/
+access:
+  auth: unknown
+  formats:
+    - GTFS-RT
+    - NeTEx
+    - SIRI
+    - DATEX II
+region: AT
+tags:
+  - mobilität
+  - fahrplan
+  - verkehr
+provenance:
+  source: seed
+  generated: llm
+  added: 2026-12-21

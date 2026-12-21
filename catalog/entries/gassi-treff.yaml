@@ -13,10 +13,11 @@ access:
   auth: unknown
 region: Wien
 tags:
-  - bildung
+  - freizeit
   - umwelt
 builds_on:
   - wien-ogd
+since: 2026
 provenance:
   source: datagvat
   generated: human

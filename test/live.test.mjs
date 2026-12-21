@@ -182,6 +182,10 @@ test('RIS: search asks for the version in force and shapes laws and decisions', 
     reference: '5Ob77/73; 2Ob31/26m', kind: 'Rechtssatz', court: 'OGH', date: '2026-10-21', norms: 'ZPO §273, ZPO §503 E4c3',
     decision_texts: [{ reference: '2 Ob 31/26m', date: '2026-10-21', document_url: 'https://ogd.ris.bka.gv.at/Dokumente/Justiz/JJT_20261021_OGH0002_0020OB00031_26M0000_000/JJT_20261021_OGH0002_0020OB00031_26M0000_000.html' }],
   });
+  assert.equal(data.hint, undefined);
+  const none = await run('ris_search', { query: 'Mietzins Befristung' }, [['/ris/api/', { OgdSearchResult: { OgdDocumentResults: { Hits: { '#text': '0' } } } }]]);
+  assert.equal(none.data.total, 0);
+  assert.match(none.data.hint, /single word.*title/);
   assert.match((await run('ris_search', { query: '' })).error, /query must not be empty/);
   assert.match((await run('ris_search', { query: 'x', area: 'eu' })).error, /Unknown area/);
 });

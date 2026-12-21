@@ -9,6 +9,14 @@ commercial: true
 urls:
   home: https://www.awattar.at/
   probe: https://api.awattar.at/v1/marketdata
+  docs: https://www.awattar.at/services/api
+api:
+  endpoint: https://api.awattar.at/v1/marketdata?start={ms}&end={ms}
+  test: https://api.awattar.at/v1/marketdata
+  note: Ohne Parameter kommen die Preise der nächsten Stunden. start und end sind Zeitstempel in Millisekunden.
+  evidence:
+    kind: official
+    url: https://www.awattar.at/services/api
 access:
   auth: none
   formats:

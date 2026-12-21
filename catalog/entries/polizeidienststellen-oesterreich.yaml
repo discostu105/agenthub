@@ -1,0 +1,26 @@
+id: polizeidienststellen-oesterreich
+name: Polizeidienststellen Österreich
+type: data-service
+summary: Standorte aller Polizeiinspektionen in Österreich samt ihren Zuständigkeitsgebieten, vom Innenministerium als CSV, GeoPackage und Shapefile. Grundlage für Karten und Suchdienste zur nächsten Dienststelle.
+provider:
+  name: Bundesministerium für Inneres
+  level: bund
+commercial: false
+urls:
+  home: https://www.data.gv.at/datasets/4e5c9414-2886-462e-b19f-a598ad065522
+access:
+  auth: none
+  license: CC BY 4.0
+  formats:
+    - CSV
+    - GeoPackage
+    - Shapefile
+region: AT
+tags:
+  - polizei
+  - sicherheit
+  - geodaten
+provenance:
+  source: seed
+  generated: llm
+  added: 2026-12-21

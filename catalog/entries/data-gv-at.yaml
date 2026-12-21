@@ -8,6 +8,15 @@ provider:
 commercial: false
 urls:
   home: https://www.data.gv.at/
+  docs: https://www.data.gv.at/api/hub/search/
+  spec: https://www.data.gv.at/api/hub/search/openapi.yaml
+api:
+  endpoint: https://www.data.gv.at/api/hub/search/search?q={Suchwort}&filter=dataset
+  test: https://www.data.gv.at/api/hub/search/search?q=wien&filter=dataset&limit=1
+  note: Das Beispiel sucht Datensätze. Einen einzelnen Datensatz liefert https://www.data.gv.at/api/hub/search/datasets/{id}
+  evidence:
+    kind: official
+    url: https://www.data.gv.at/api/hub/search/
 access:
   auth: none
   license: CC BY 4.0

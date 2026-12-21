@@ -1,0 +1,25 @@
+id: avalanche-report
+name: Lawinenreport Euregio (avalanche.report)
+type: data-service
+summary: Tägliche Lawinenlageberichte für Tirol, Südtirol, Trentino und Kärnten als offene CAAML-Dateien in JSON und XML. Grundlage für Lawinen-Apps und Anzeigen.
+provider:
+  name: Lawinenwarndienste der Euregio
+  level: land
+commercial: false
+urls:
+  home: https://avalanche.report/
+  probe: https://static.avalanche.report/bulletins/latest/EUREGIO_de_CAAMLv6.json
+access:
+  auth: none
+  formats:
+    - CAAML
+    - JSON
+    - XML
+region: Tirol
+tags:
+  - warnungen
+  - lawinen
+provenance:
+  source: seed
+  generated: llm
+  added: 2026-12-21

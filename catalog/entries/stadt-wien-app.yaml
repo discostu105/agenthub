@@ -15,13 +15,14 @@ region: Wien
 tags:
   - gesundheit
   - stadt
-  - bildung
+  - freizeit
   - wirtschaft
   - mobilität
   - umwelt
 builds_on:
   - wien-ogd
   - basemap-at
+since: 2020
 provenance:
   source: datagvat
   generated: human

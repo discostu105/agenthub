@@ -13,12 +13,13 @@ access:
   auth: unknown
 region: Tirol
 tags:
-  - bildung
+  - freizeit
   - umwelt
   - landwirtschaft
   - visualisierung
 builds_on:
   - land-tirol-open-data
+since: 2021
 provenance:
   source: datagvat
   generated: human

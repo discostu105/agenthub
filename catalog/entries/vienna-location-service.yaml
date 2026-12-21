@@ -15,12 +15,13 @@ region: Wien
 tags:
   - verwaltung
   - gesundheit
-  - bildung
+  - freizeit
   - mobilität
   - umwelt
   - gesellschaft
 builds_on:
   - wien-ogd
+since: 2024
 provenance:
   source: datagvat
   generated: human

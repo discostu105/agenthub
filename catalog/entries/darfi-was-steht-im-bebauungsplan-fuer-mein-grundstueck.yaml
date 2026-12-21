@@ -23,6 +23,7 @@ builds_on:
   - land-ooe-open-data
   - land-vorarlberg-open-data
   - bev-stichtagsdaten
+since: 2026
 provenance:
   source: datagvat
   generated: human

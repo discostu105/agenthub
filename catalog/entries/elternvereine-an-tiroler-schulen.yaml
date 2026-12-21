@@ -13,6 +13,7 @@ access:
   auth: unknown
 region: Tirol
 tags:
+  - bildung
   - stadt
   - verwaltung
   - visualisierung
@@ -20,6 +21,7 @@ builds_on:
   - basemap-at
   - land-tirol-open-data
   - bev-stichtagsdaten
+since: 2019
 provenance:
   source: datagvat
   generated: human

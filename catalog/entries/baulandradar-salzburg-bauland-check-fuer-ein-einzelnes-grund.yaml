@@ -13,7 +13,7 @@ access:
   auth: unknown
 region: Salzburg
 tags:
-  - bildung
+  - freizeit
   - stadt
   - energie
   - gesellschaft
@@ -23,6 +23,7 @@ builds_on:
   - bev-stichtagsdaten
   - land-salzburg-open-data
   - basemap-at
+since: 2026
 provenance:
   source: datagvat
   generated: human

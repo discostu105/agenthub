@@ -15,12 +15,13 @@ region: Kärnten
 tags:
   - umwelt
   - stadt
-  - bildung
+  - freizeit
   - visualisierung
   - datenaufbereitungstools
   - web-app
 builds_on:
   - land-kaernten-open-data
+since: 2020
 provenance:
   source: datagvat
   generated: human

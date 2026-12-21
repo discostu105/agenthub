@@ -20,6 +20,8 @@ tags:
   - visualisierung
 builds_on:
   - data-gv-at
+  - rtr-open-data
+since: 2023
 provenance:
   source: datagvat
   generated: human

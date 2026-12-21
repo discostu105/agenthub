@@ -8,9 +8,8 @@ permissions:
   contents: write
   issues: write
 
-concurrency:
-  group: einreichung
-  cancel-in-progress: false
+# No concurrency group: a waiting run would be cancelled by the next one, and its submission lost.
+# Each submission writes its own file, so parallel runs and the daily pipeline never conflict.
 
 jobs:
   queue:
@@ -28,16 +27,20 @@ jobs:
       - name: Adresse in die Warteschlange stellen
         env:
           ISSUE_BODY: ${{ github.event.issue.body }}
+          ISSUE_NUMBER: ${{ github.event.issue.number }}
         run: node scripts/submit.mjs > reply.txt
       - name: Warteschlange committen
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add catalog/candidates.json
+          if [ -d catalog/submissions ]; then git add catalog/submissions; fi
           if ! git diff --cached --quiet; then
             git commit -m "Einreichung in die Warteschlange gestellt"
-            git pull --rebase
-            git push
+            for attempt in 1 2 3 4 5; do
+              git pull --rebase && git push && exit 0
+              sleep $((attempt * 5))
+            done
+            exit 1
           fi
       - name: Antworten und schließen
         env:

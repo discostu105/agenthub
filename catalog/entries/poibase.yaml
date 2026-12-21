@@ -16,11 +16,12 @@ tags:
   - mobilität
   - wirtschaft
   - umwelt
-  - bildung
+  - freizeit
   - gesellschaft
   - landwirtschaft
 builds_on:
   - wien-ogd
+since: 2014
 provenance:
   source: datagvat
   generated: human
