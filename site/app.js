@@ -109,7 +109,14 @@
   [levelPick, landPick, ai, free].forEach(function (control) { control.addEventListener('change', changed); });
   sortPick.addEventListener('change', function () { sortRows(); changed(); });
   more.addEventListener('click', function () { limit += PAGE; apply(); });
-  q.addEventListener('input', function () { loadResources(); changed(); });
+  var wasSearching = false;
+  q.addEventListener('input', function () {
+    loadResources(); changed();
+    // With the first letter the search field moves to the top edge, so the results are in view right below it.
+    var now = !!q.value.trim();
+    if (now && !wasSearching) q.parentNode.scrollIntoView({ block: 'start' });
+    wasSearching = now;
+  });
   toggle.addEventListener('click', function () {
     var open = box.classList.toggle('open');
     toggle.setAttribute('aria-expanded', String(open));
@@ -130,6 +137,5 @@
   if (has(sortPick, params.get('sort'))) { sortPick.value = params.get('sort'); sortRows(); }
   ai.checked = params.get('ki') === '1';
   free.checked = params.get('frei') === '1';
-  if (type || theme || levelPick.value || landPick.value || ai.checked || free.checked) { box.classList.add('open'); toggle.setAttribute('aria-expanded', 'true'); }
   apply();
 })();
