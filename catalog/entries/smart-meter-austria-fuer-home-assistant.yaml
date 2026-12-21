@@ -1,0 +1,23 @@
+id: smart-meter-austria-fuer-home-assistant
+name: Smart Meter Austria für Home Assistant
+type: project
+summary: Integration für Home Assistant, die österreichische Smart Meter über die M-Bus-Schnittstelle ausliest. Bringt den eigenen Stromverbrauch ins Smart Home.
+provider:
+  name: NECH2004
+  level: community
+commercial: false
+ai: false
+urls:
+  home: https://github.com/NECH2004/smartmeter_austria
+  repo: https://github.com/NECH2004/smartmeter_austria
+access:
+  auth: none
+  license: MIT
+tags:
+  - energie
+  - home-assistant
+  - smart-home
+provenance:
+  source: github
+  generated: llm
+  added: 2026-12-21

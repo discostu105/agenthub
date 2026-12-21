@@ -1,0 +1,25 @@
+id: at-ris-mcp
+name: at-ris-mcp
+type: project
+summary: MCP-Server und Python-Client für das Rechtsinformationssystem des Bundes. Deckt Bundes- und Landesrecht, Judikatur und Gesetzblätter ab.
+provider:
+  name: paragraflabs
+  level: community
+commercial: false
+ai: true
+urls:
+  home: https://pypi.org/project/at-ris-mcp/
+  repo: https://github.com/paragraflabs/at-ris-mcp
+access:
+  auth: none
+  license: Apache-2.0
+tags:
+  - mcp
+  - recht
+  - python
+provenance:
+  source: github
+  generated: llm
+  added: 2026-12-21
+builds_on:
+  - ris-ogd

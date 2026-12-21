@@ -1,0 +1,25 @@
+id: wiener-linien-dashboard
+name: Wiener Linien Dashboard
+type: project
+summary: Kompaktes Dashboard für den öffentlichen Verkehr in Wien. Zeigt Abfahrten auf einen Blick.
+provider:
+  name: maximilianzuern
+  level: community
+commercial: false
+ai: false
+urls:
+  home: https://wienerlinien.maximilianslab.com
+  repo: https://github.com/maximilianzuern/wiener-linien-dashboard
+access:
+  auth: none
+region: Wien
+tags:
+  - öffi
+  - dashboard
+  - wien
+provenance:
+  source: github
+  generated: llm
+  added: 2026-12-21
+builds_on:
+  - wiener-linien-echtzeit

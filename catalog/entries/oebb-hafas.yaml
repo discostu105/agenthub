@@ -1,0 +1,25 @@
+id: oebb-hafas
+name: oebb-hafas
+type: project
+summary: JavaScript-Client für die Fahrplanauskunft der ÖBB. Damit lassen sich Verbindungen, Abfahrten und Stationen im eigenen Code abfragen.
+provider:
+  name: derhuerst
+  level: community
+commercial: false
+ai: false
+urls:
+  home: https://github.com/derhuerst/oebb-hafas
+  repo: https://github.com/derhuerst/oebb-hafas
+access:
+  auth: none
+  license: ISC
+tags:
+  - bahn
+  - javascript
+  - bibliothek
+provenance:
+  source: github
+  generated: llm
+  added: 2026-12-21
+builds_on:
+  - oebb-fahrplanauskunft

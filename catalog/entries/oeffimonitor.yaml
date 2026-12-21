@@ -1,0 +1,26 @@
+id: oeffimonitor
+name: Öffimonitor
+type: project
+summary: Infoscreen, der die nächsten Abfahrten der Wiener Linien in der Umgebung anzeigt. Entstanden im Wiener Hackerspace Metalab und für eigene Standorte anpassbar.
+provider:
+  name: Metalab
+  level: community
+commercial: false
+ai: false
+urls:
+  home: https://github.com/Metalab/oeffimonitor
+  repo: https://github.com/Metalab/oeffimonitor
+access:
+  auth: none
+  license: AGPL-3.0
+region: Wien
+tags:
+  - öffi
+  - infoscreen
+  - wien
+provenance:
+  source: github
+  generated: llm
+  added: 2026-12-21
+builds_on:
+  - wiener-linien-echtzeit

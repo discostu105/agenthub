@@ -1,0 +1,23 @@
+id: feiertage
+name: feiertage
+type: project
+summary: Bibliothek für gesetzliche Feiertage und weitere besondere Tage in Deutschland und Österreich. Praktisch für Kalender, Zeiterfassung und Planung.
+provider:
+  name: wlbr
+  level: community
+commercial: false
+ai: false
+urls:
+  home: https://github.com/wlbr/feiertage
+  repo: https://github.com/wlbr/feiertage
+access:
+  auth: none
+  license: MIT
+tags:
+  - feiertage
+  - kalender
+  - bibliothek
+provenance:
+  source: github
+  generated: llm
+  added: 2026-12-21

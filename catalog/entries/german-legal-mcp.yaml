@@ -1,0 +1,23 @@
+id: german-legal-mcp
+name: german-legal-mcp
+type: project
+summary: MCP-Server für die Rechtsrecherche in deutschem, österreichischem und EU-Recht. Macht Rechtsquellen für KI-Assistenten durchsuchbar.
+provider:
+  name: metaneutrons
+  level: community
+commercial: false
+ai: true
+urls:
+  home: https://github.com/metaneutrons/german-legal-mcp
+  repo: https://github.com/metaneutrons/german-legal-mcp
+access:
+  auth: none
+  license: GPL-3.0
+tags:
+  - mcp
+  - recht
+  - agenten
+provenance:
+  source: github
+  generated: llm
+  added: 2026-12-21

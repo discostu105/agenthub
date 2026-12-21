@@ -1,0 +1,25 @@
+id: ris-mcp
+name: ris-mcp
+type: project
+summary: Lokaler MCP-Server für die RIS-OGD-Schnittstelle. Erschließt konsolidiertes Bundes- und Landesrecht sowie Judikatur für KI-Assistenten.
+provider:
+  name: HeinzTempl
+  level: community
+commercial: false
+ai: true
+urls:
+  home: https://github.com/HeinzTempl/ris-mcp
+  repo: https://github.com/HeinzTempl/ris-mcp
+access:
+  auth: none
+  license: MIT
+tags:
+  - mcp
+  - recht
+  - agenten
+provenance:
+  source: github
+  generated: llm
+  added: 2026-12-21
+builds_on:
+  - ris-ogd

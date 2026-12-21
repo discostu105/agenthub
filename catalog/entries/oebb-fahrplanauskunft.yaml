@@ -1,0 +1,21 @@
+id: oebb-fahrplanauskunft
+name: ÖBB Fahrplanauskunft
+type: api
+summary: Fahrplanauskunft der ÖBB mit Verbindungen, Abfahrten und Stationen für ganz Österreich. Eine offiziell dokumentierte offene Schnittstelle gibt es nicht, Community-Projekte nutzen die Auskunft dennoch.
+provider:
+  name: ÖBB
+  level: bund
+commercial: false
+urls:
+  home: https://fahrplan.oebb.at/
+access:
+  auth: unknown
+region: AT
+tags:
+  - bahn
+  - fahrplan
+  - mobilität
+provenance:
+  source: seed
+  generated: llm
+  added: 2026-12-21

@@ -1,0 +1,26 @@
+id: wiener-linien-fuer-home-assistant
+name: Wiener Linien für Home Assistant
+type: project
+summary: Integration für Home Assistant, die Abfahrten der Wiener Linien als Sensoren bereitstellt. Damit landen die nächsten Öffis im eigenen Smart-Home-Dashboard.
+provider:
+  name: rolandzeiner
+  level: community
+commercial: false
+ai: false
+urls:
+  home: https://github.com/rolandzeiner/wiener-linien-austria
+  repo: https://github.com/rolandzeiner/wiener-linien-austria
+access:
+  auth: none
+  license: MIT
+region: Wien
+tags:
+  - öffi
+  - home-assistant
+  - smart-home
+provenance:
+  source: github
+  generated: llm
+  added: 2026-12-21
+builds_on:
+  - wiener-linien-echtzeit

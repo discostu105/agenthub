@@ -1,0 +1,23 @@
+id: begutachtungs-monitor
+name: Begutachtungs-Monitor
+type: project
+summary: "Verfolgt die Gesetzgebung in Österreich: Entwürfe in Begutachtung auf Bundes- und Landesebene, Fristen und Stellungnahmen. Ein Civic-Tech-Projekt für mehr Transparenz."
+provider:
+  name: viewyourstate-org
+  level: community
+commercial: false
+ai: false
+urls:
+  home: https://begutachtungs-monitor.at
+  repo: https://github.com/viewyourstate-org/begutachtungs-monitor
+access:
+  auth: none
+  license: AGPL-3.0
+tags:
+  - gesetzgebung
+  - transparenz
+  - civic-tech
+provenance:
+  source: github
+  generated: llm
+  added: 2026-12-21

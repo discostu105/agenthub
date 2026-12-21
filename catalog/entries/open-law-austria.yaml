@@ -1,0 +1,25 @@
+id: open-law-austria
+name: Open Law Austria
+type: project
+summary: Einfache, selbst gehostete Gesetzessammlung für österreichisches Recht. Bietet Lesezeichen, Notizen und Textmarkierungen.
+provider:
+  name: graceful-sesame
+  level: community
+commercial: false
+ai: false
+urls:
+  home: https://github.com/graceful-sesame/Open-Law-Austria
+  repo: https://github.com/graceful-sesame/Open-Law-Austria
+access:
+  auth: none
+  license: MIT
+tags:
+  - recht
+  - gesetze
+  - self-hosted
+provenance:
+  source: github
+  generated: llm
+  added: 2026-12-21
+builds_on:
+  - ris-ogd

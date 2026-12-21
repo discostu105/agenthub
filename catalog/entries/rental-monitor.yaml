@@ -1,0 +1,23 @@
+id: rental-monitor
+name: Rental Monitor
+type: project
+summary: Anwendung zum Erfassen, Auswerten und Visualisieren von Mietangeboten in Österreich. Macht Entwicklungen am Mietmarkt sichtbar.
+provider:
+  name: madebyarthouse
+  level: community
+commercial: false
+ai: false
+urls:
+  home: https://mietmonitor.at
+  repo: https://github.com/madebyarthouse/rental-monitor
+access:
+  auth: none
+  license: AGPL-3.0
+tags:
+  - wohnen
+  - datenanalyse
+  - visualisierung
+provenance:
+  source: github
+  generated: llm
+  added: 2026-12-21

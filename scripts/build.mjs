@@ -12,6 +12,68 @@ const LEVEL_LABEL = { bund: 'Bund', land: 'Länder', gemeinde: 'Gemeinde', forsc
 const AUTH_LABEL = { none: 'ohne Anmeldung', 'api-key': 'API-Key nötig', registration: 'Registrierung nötig', oauth: 'OAuth', unknown: 'unbekannt' };
 const STATUS_LABEL = { live: 'erreichbar', degraded: 'gestört', down: 'nicht erreichbar', unverified: 'noch ungeprüft' };
 
+const GEO = readJson(join(ROOT, 'geo', 'laender.json')).laender;
+const PLACES = readJson(join(ROOT, 'geo', 'places.json'));
+
+// Maps the free-text region of an entry to a federal state, or to 'AT' for everything nationwide or unknown.
+export function locate(region) {
+  if (GEO[region]) return { land: region };
+  if (PLACES[region]) return { land: PLACES[region].land, place: region };
+  return { land: 'AT' };
+}
+
+const MAP = { k: 146, lon0: 9.45, lat1: 49.07, cos: Math.cos((47.7 * Math.PI) / 180), width: 765, height: 395 };
+const project = ([lon, lat]) => [((lon - MAP.lon0) * MAP.cos * MAP.k).toFixed(1), ((MAP.lat1 - lat) * MAP.k).toFixed(1)];
+const plural = (n) => `${n} ${n === 1 ? 'Eintrag' : 'Einträge'}`;
+
+function mapSection(items) {
+  const counts = {};
+  for (const e of items) counts[e.land] = (counts[e.land] ?? 0) + 1;
+  const lands = Object.entries(GEO).map(([name, rings]) => {
+    const d = rings.map((ring) => `M${ring.map((p) => project(p).join(' ')).join('L')}Z`).join('');
+    return `<path class="land${counts[name] ? ' has' : ''}" data-land="${esc(name)}" fill-rule="evenodd" d="${d}"><title>${esc(name)}: ${plural(counts[name] ?? 0)}</title></path>`;
+  }).join('');
+  const dots = [...new Set(items.map((e) => e.place).filter(Boolean))].map((place) => {
+    const [x, y] = project([PLACES[place].lon, PLACES[place].lat]);
+    return `<circle class="place" cx="${x}" cy="${y}" r="4.5"><title>${esc(place)}</title></circle>`;
+  }).join('');
+  const button = (land, label, n, pressed = false) =>
+    `<button type="button" class="chip" data-land="${esc(land)}" aria-pressed="${pressed}"${n === 0 ? ' disabled' : ''}>${esc(label)}${n === null ? '' : ` <span class="n">${n}</span>`}</button>`;
+  return `<section class="where" aria-label="Nach Region filtern">
+  <svg class="map" viewBox="0 0 ${MAP.width} ${MAP.height}" role="img" aria-label="Karte der österreichischen Bundesländer. Die Auswahl geht auch über die Schaltflächen daneben.">${lands}${dots}</svg>
+  <div class="regions" role="group" aria-label="Region">
+    ${button('', 'Alle Regionen', null, true)}
+    ${button('AT', 'Österreichweit', counts.AT ?? 0)}
+    ${Object.keys(GEO).map((name) => button(name, name, counts[name] ?? 0)).join('\n    ')}
+    <p class="credit">Punkte markieren Städte und Gemeinden mit eigenen Einträgen. Grenzen: Statistik Austria, vereinfacht von Flooh Perlot, CC BY 4.0.</p>
+  </div>
+</section>`;
+}
+
+// Small diagram of the direct neighbours of an entry: what it builds on (left) and what builds on it (right).
+function neighbourSvg(e, byId) {
+  const left = e.builds_on ?? [];
+  const right = e.used_by;
+  if (!left.length && !right.length) return '';
+  const rows = Math.max(left.length, right.length, 1);
+  const boxW = 210, boxH = 38, gap = 14, width = 760, height = rows * (boxH + gap) + gap;
+  const short = (text) => (text.length > 25 ? `${text.slice(0, 24)}…` : text);
+  const yFor = (i, n) => gap + ((rows - n) * (boxH + gap)) / 2 + i * (boxH + gap);
+  const cx = (width - boxW) / 2, cy = (height - boxH) / 2;
+  const box = (x, y, name, cls) => `<rect class="${cls}" x="${x}" y="${y}" width="${boxW}" height="${boxH}"/><text x="${x + boxW / 2}" y="${y + boxH / 2}" class="${cls}">${esc(short(name))}</text>`;
+  const side = (ids, x, fromLeft) => ids.map((id, i) => {
+    const y = yFor(i, ids.length);
+    const line = fromLeft
+      ? `<line x1="${x + boxW}" y1="${y + boxH / 2}" x2="${cx - 7}" y2="${cy + boxH / 2}" marker-end="url(#tip)"/>`
+      : `<line x1="${cx + boxW}" y1="${cy + boxH / 2}" x2="${x - 7}" y2="${y + boxH / 2}" marker-end="url(#tip)"/>`;
+    return `${line}<a href="../${id}/">${box(x, y, byId.get(id).name, 'other')}</a>`;
+  }).join('');
+  return `<svg class="neighbours" viewBox="0 0 ${width} ${height}" aria-hidden="true">
+<defs><marker id="tip" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="8" markerHeight="8" orient="auto"><path d="M0 0L8 4L0 8Z"/></marker></defs>
+${side(left, 0, true)}${side(right, width - boxW, false)}${box(cx, cy, e.name, 'self')}
+</svg>`;
+}
+
 export function score(entry, status, metrics, dependents) {
   const availability = { live: 40, unverified: 20, degraded: 10, down: 0 }[status];
   let sum = availability + Math.min(dependents, 2) * 15;
@@ -34,6 +96,7 @@ export function assemble(entries, statusMap, metricsMap) {
       const status = s?.status ?? 'unverified';
       return {
         ...e,
+        ...locate(e.region),
         status: { state: status, checked: s?.checked ?? null, archived: s?.archived === true },
         metrics: metricsMap[e.id] ?? null,
         used_by: usedBy.get(e.id),
@@ -82,7 +145,7 @@ function statusBadge(e) {
 
 function indexPage(items) {
   const rows = items.map((e, i) => `
-    <li class="row" data-type="${e.type}" data-ai="${e.ai ? 1 : 0}" data-commercial="${e.commercial ? 1 : 0}"
+    <li class="row" data-type="${e.type}" data-land="${esc(e.land)}" data-ai="${e.ai ? 1 : 0}" data-commercial="${e.commercial ? 1 : 0}"
         data-text="${esc([e.name, e.summary, e.provider.name, e.tags.join(' '), e.region ?? ''].join(' ').toLowerCase())}">
       <span class="rank">${i + 1}</span>
       <div class="main">
@@ -114,6 +177,7 @@ function indexPage(items) {
     <label class="check"><input type="checkbox" id="free"> ohne kommerzielle Angebote</label>
   </div>
 </section>
+${mapSection(items)}
 <section aria-label="Katalog">
   <p class="count" id="count" aria-live="polite">${items.length} Einträge</p>
   <ol class="list" id="list">${rows}
@@ -154,6 +218,7 @@ function entryPage(e, byId) {
   ${fact('Schlagwörter', esc(e.tags.join(', ')))}
 </dl>
 ${e.example ? `<h2>Beispielaufruf</h2><pre><code>${esc(e.example)}</code></pre>` : ''}
+${neighbourSvg(e, byId)}
 ${e.builds_on?.length ? `<h2>Baut auf</h2><ul class="rel">${e.builds_on.map(link).join('')}</ul>` : ''}
 ${e.used_by.length ? `<h2>Wird genutzt von</h2><ul class="rel">${e.used_by.map(link).join('')}</ul>` : ''}
 <p class="note">${e.provenance.generated === 'llm' ? 'Diese Beschreibung wurde automatisch erstellt.' : ''}

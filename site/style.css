@@ -80,6 +80,28 @@ h1 {
 .check { display: inline-flex; align-items: center; gap: 0.4rem; margin-left: 0.5rem; font-size: 0.9375rem; }
 .check input { accent-color: var(--red); width: 1rem; height: 1rem; }
 
+.chip:disabled { border-color: var(--line); color: var(--muted); cursor: default; }
+.chip .n { margin-left: 0.3rem; font-weight: 700; font-variant-numeric: tabular-nums; }
+
+.where { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); gap: 1.5rem 2.5rem; align-items: center; padding-block: 1rem 0.5rem; }
+.map { display: block; width: 100%; height: auto; }
+.land { fill: var(--sheet); stroke: var(--ink); stroke-width: 1; stroke-linejoin: round; vector-effect: non-scaling-stroke; }
+.land.has { fill: var(--line); cursor: pointer; }
+.land.has:hover { fill: var(--muted); }
+.land.on, .land.on:hover { fill: var(--ink); }
+.place { fill: var(--red); stroke: var(--sheet); stroke-width: 1.5; pointer-events: none; }
+.regions { display: flex; flex-wrap: wrap; gap: 0.5rem; align-content: center; }
+.credit { flex-basis: 100%; margin: 0.75rem 0 0; color: var(--muted); font-size: 0.8125rem; }
+
+.neighbours { display: block; width: 100%; max-width: 47.5rem; height: auto; margin-top: 2.25rem; }
+.neighbours line { stroke: var(--ink); stroke-width: 1; }
+.neighbours marker path { fill: var(--ink); }
+.neighbours rect.other { fill: var(--sheet); stroke: var(--ink); stroke-width: 1; }
+.neighbours rect.self { fill: var(--ink); }
+.neighbours text { font-size: 15px; font-weight: 600; text-anchor: middle; dominant-baseline: central; fill: var(--ink); }
+.neighbours text.self { fill: var(--sheet); }
+.neighbours a:hover rect { fill: var(--line); }
+
 .count { margin: 1.5rem 0 0.5rem; color: var(--muted); font-size: 0.9375rem; }
 
 .list { list-style: none; margin: 0; padding: 0; background: var(--sheet); border-top: 2px solid var(--ink); }
@@ -145,6 +167,8 @@ code { font-family: ui-monospace, "Cascadia Mono", Menlo, monospace; }
   .score { grid-column: 3; grid-row: 3 / span 2; align-self: center; }
   .bar { display: none; }
   .check { margin-left: 0; }
+  .where { grid-template-columns: minmax(0, 1fr); }
+  .neighbours { display: none; }
 }
 
 @media (prefers-color-scheme: dark) {

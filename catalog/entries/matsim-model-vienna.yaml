@@ -1,0 +1,23 @@
+id: matsim-model-vienna
+name: MATSim Model Vienna
+type: project
+summary: Quelloffenes Verkehrsmodell für die Stadt Wien und ihr Umland auf Basis von MATSim. Geeignet für Simulationen und Verkehrsforschung.
+provider:
+  name: ait-energy
+  level: forschung
+commercial: false
+ai: false
+urls:
+  home: https://github.com/ait-energy/matsim-model-vienna
+  repo: https://github.com/ait-energy/matsim-model-vienna
+access:
+  auth: none
+region: Wien
+tags:
+  - verkehr
+  - simulation
+  - wien
+provenance:
+  source: github
+  generated: llm
+  added: 2026-12-21

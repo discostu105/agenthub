@@ -1,0 +1,25 @@
+id: ris-austria-mcp-server
+name: ris-austria-mcp-server
+type: project
+summary: MCP-Server für die Suche in konsolidiertem Bundes- und Landesrecht, Gerichtsentscheidungen und dem Bundesgesetzblatt. Gedacht für KI-Agenten, die mit österreichischem Recht arbeiten.
+provider:
+  name: cyanheads
+  level: community
+commercial: false
+ai: true
+urls:
+  home: https://www.npmjs.com/package/@cyanheads/ris-austria-mcp-server
+  repo: https://github.com/cyanheads/ris-austria-mcp-server
+access:
+  auth: none
+  license: Apache-2.0
+tags:
+  - mcp
+  - recht
+  - agenten
+provenance:
+  source: github
+  generated: llm
+  added: 2026-12-21
+builds_on:
+  - ris-ogd

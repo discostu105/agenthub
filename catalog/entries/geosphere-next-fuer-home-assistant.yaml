@@ -1,0 +1,25 @@
+id: geosphere-next-fuer-home-assistant
+name: GeoSphere Next für Home Assistant
+type: project
+summary: Österreichisches Wetter für Home Assistant auf Basis der GeoSphere Austria. Bringt Vorhersagen und aktuelle Bedingungen ins Smart Home.
+provider:
+  name: slettmayer
+  level: community
+commercial: false
+ai: false
+urls:
+  home: https://github.com/slettmayer/ha-geosphere-next
+  repo: https://github.com/slettmayer/ha-geosphere-next
+access:
+  auth: none
+  license: MIT
+tags:
+  - wetter
+  - home-assistant
+  - smart-home
+provenance:
+  source: github
+  generated: llm
+  added: 2026-12-21
+builds_on:
+  - geosphere-data-hub

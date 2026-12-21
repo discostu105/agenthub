@@ -1,0 +1,26 @@
+id: geojson-topojson-austria
+name: GeoJSON-TopoJSON-Austria
+type: data-service
+summary: Grenzen der österreichischen Gemeinden, Bezirke und Bundesländer als vereinfachte GeoJSON- und TopoJSON-Dateien. Die Karte in diesem Katalog nutzt die Bundesländer-Grenzen daraus.
+provider:
+  name: ginseng666
+  level: community
+commercial: false
+ai: false
+urls:
+  home: https://github.com/ginseng666/GeoJSON-TopoJSON-Austria
+  repo: https://github.com/ginseng666/GeoJSON-TopoJSON-Austria
+access:
+  auth: none
+  license: CC BY 4.0
+  formats:
+    - GeoJSON
+    - TopoJSON
+tags:
+  - geodaten
+  - grenzen
+  - karten
+provenance:
+  source: github
+  generated: llm
+  added: 2026-12-21

@@ -1,0 +1,26 @@
+id: wiener-linien-ha-dashboard
+name: Wiener Linien HA Dashboard
+type: project
+summary: Integration für Home Assistant mit Echtzeit-Abfahrten der Wiener Linien samt Dashboard-Karte. Die Einrichtung läuft über die Oberfläche von Home Assistant.
+provider:
+  name: thoebert
+  level: community
+commercial: false
+ai: false
+urls:
+  home: https://github.com/thoebert/Wiener-Linien-HA-Dashboard
+  repo: https://github.com/thoebert/Wiener-Linien-HA-Dashboard
+access:
+  auth: none
+  license: MIT
+region: Wien
+tags:
+  - öffi
+  - home-assistant
+  - smart-home
+provenance:
+  source: github
+  generated: llm
+  added: 2026-12-21
+builds_on:
+  - wiener-linien-echtzeit

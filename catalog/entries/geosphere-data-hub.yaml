@@ -11,6 +11,7 @@ urls:
   docs: https://dataset.api.hub.geosphere.at/v1/docs/
   spec: https://dataset.api.hub.geosphere.at/v1/openapi.json
   probe: https://dataset.api.hub.geosphere.at/v1/datasets
+  repo: https://github.com/Geosphere-Austria/dataset-api-docs
 access:
   auth: none
   license: CC BY 4.0

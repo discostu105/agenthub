@@ -1,0 +1,23 @@
+id: openfootball-austria
+name: openfootball Austria
+type: data-service
+summary: Freie, gemeinfreie Fußballdaten für Österreich, darunter Bundesliga und Zweite Liga. Als Textdateien für eigene Auswertungen nutzbar.
+provider:
+  name: openfootball
+  level: community
+commercial: false
+ai: false
+urls:
+  home: https://github.com/openfootball/austria
+  repo: https://github.com/openfootball/austria
+access:
+  auth: none
+  license: CC0-1.0
+tags:
+  - fussball
+  - sport
+  - open-data
+provenance:
+  source: github
+  generated: llm
+  added: 2026-12-21

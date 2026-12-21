@@ -1,0 +1,77 @@
+{
+  "Wien": {
+    "land": "Wien",
+    "lon": 16.373,
+    "lat": 48.208
+  },
+  "Linz": {
+    "land": "Oberösterreich",
+    "lon": 14.286,
+    "lat": 48.306
+  },
+  "Graz": {
+    "land": "Steiermark",
+    "lon": 15.439,
+    "lat": 47.071
+  },
+  "Salzburg (Stadt)": {
+    "land": "Salzburg",
+    "lon": 13.045,
+    "lat": 47.8
+  },
+  "Innsbruck": {
+    "land": "Tirol",
+    "lon": 11.404,
+    "lat": 47.269
+  },
+  "Klagenfurt": {
+    "land": "Kärnten",
+    "lon": 14.305,
+    "lat": 46.624
+  },
+  "St. Pölten": {
+    "land": "Niederösterreich",
+    "lon": 15.626,
+    "lat": 48.204
+  },
+  "Bregenz": {
+    "land": "Vorarlberg",
+    "lon": 9.747,
+    "lat": 47.503
+  },
+  "Eisenstadt": {
+    "land": "Burgenland",
+    "lon": 16.523,
+    "lat": 47.846
+  },
+  "Wels": {
+    "land": "Oberösterreich",
+    "lon": 14.025,
+    "lat": 48.157
+  },
+  "Steyr": {
+    "land": "Oberösterreich",
+    "lon": 14.419,
+    "lat": 48.039
+  },
+  "Villach": {
+    "land": "Kärnten",
+    "lon": 13.848,
+    "lat": 46.611
+  },
+  "Dornbirn": {
+    "land": "Vorarlberg",
+    "lon": 9.742,
+    "lat": 47.413
+  },
+  "Engerwitzdorf": {
+    "land": "Oberösterreich",
+    "lon": 14.425,
+    "lat": 48.345
+  },
+  "Gallneukirchen": {
+    "land": "Oberösterreich",
+    "lon": 14.416,
+    "lat": 48.353
+  }
+}

@@ -1,0 +1,22 @@
+id: awesome-austria-apis
+name: awesome-austria-apis
+type: project
+summary: Kuratierte Liste kostenloser APIs und offener Datenquellen für Österreich. Ein guter Ausgangspunkt, um weitere Schnittstellen zu finden.
+provider:
+  name: fscorrupt
+  level: community
+commercial: false
+ai: false
+urls:
+  home: https://github.com/fscorrupt/awesome-austria-apis
+  repo: https://github.com/fscorrupt/awesome-austria-apis
+access:
+  auth: none
+tags:
+  - liste
+  - apis
+  - open-data
+provenance:
+  source: github
+  generated: llm
+  added: 2026-12-21

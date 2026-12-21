@@ -1,0 +1,25 @@
+id: ris-mcp-server-honeyfield
+name: RIS MCP Server (Honeyfield)
+type: project
+summary: MCP-Server für das österreichische Rechtsinformationssystem. KI-Assistenten können damit Bundesrecht, Landesrecht und Gerichtsentscheidungen abfragen.
+provider:
+  name: Honeyfield-Org
+  level: unternehmen
+commercial: false
+ai: true
+urls:
+  home: https://github.com/Honeyfield-Org/ris-mcp-ts
+  repo: https://github.com/Honeyfield-Org/ris-mcp-ts
+access:
+  auth: none
+  license: MIT
+tags:
+  - mcp
+  - recht
+  - agenten
+provenance:
+  source: github
+  generated: llm
+  added: 2026-12-21
+builds_on:
+  - ris-ogd

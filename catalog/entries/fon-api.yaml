@@ -1,0 +1,23 @@
+id: fon-api
+name: fon-api
+type: project
+summary: TypeScript-SDK für die Webservices von FinanzOnline. Erleichtert das Anbinden eigener Software an die Schnittstellen der Finanzverwaltung.
+provider:
+  name: FlorianRauscha
+  level: community
+commercial: false
+ai: false
+urls:
+  home: https://www.npmjs.com/package/fon-api
+  repo: https://github.com/FlorianRauscha/fon-api
+access:
+  auth: none
+  license: MIT
+tags:
+  - finanzonline
+  - steuern
+  - typescript
+provenance:
+  source: github
+  generated: llm
+  added: 2026-12-21

@@ -1,0 +1,25 @@
+id: oebb-mcp-server
+name: oebb-mcp-server
+type: project
+summary: MCP-Server für die Schnittstelle der ÖBB. KI-Assistenten können damit Zugverbindungen der österreichischen Bahn abfragen.
+provider:
+  name: slettmayer
+  level: community
+commercial: false
+ai: true
+urls:
+  home: https://pypi.org/project/oebb-mcp-server/
+  repo: https://github.com/slettmayer/oebb-mcp-server
+access:
+  auth: none
+  license: MIT
+tags:
+  - mcp
+  - bahn
+  - agenten
+provenance:
+  source: github
+  generated: llm
+  added: 2026-12-21
+builds_on:
+  - oebb-fahrplanauskunft

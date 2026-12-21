@@ -1,0 +1,23 @@
+id: blaulichtsms-api
+name: blaulichtSMS API
+type: api
+summary: Schnittstellenbeschreibung von blaulichtSMS, einem Alarmierungsdienst für Einsatzorganisationen. Über die API lassen sich Alarme auslösen und in eigene Systeme einbinden.
+provider:
+  name: blaulichtSMS
+  level: unternehmen
+commercial: true
+ai: false
+urls:
+  home: https://blaulichtsms.net/
+  repo: https://github.com/blaulichtSMS/docs
+access:
+  auth: api-key
+  license: MIT
+tags:
+  - alarmierung
+  - einsatzorganisationen
+  - api
+provenance:
+  source: github
+  generated: llm
+  added: 2026-12-21

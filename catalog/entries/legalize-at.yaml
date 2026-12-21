@@ -1,0 +1,24 @@
+id: legalize-at
+name: legalize-at
+type: data-service
+summary: Österreichische Gesetzgebung als Markdown-Dateien, versioniert mit Git. Jedes Gesetz ist eine Datei und jede Reform ein Commit.
+provider:
+  name: legalize-dev
+  level: community
+commercial: false
+ai: false
+urls:
+  home: https://legalize.dev/at
+  repo: https://github.com/legalize-dev/legalize-at
+access:
+  auth: none
+  formats:
+    - Markdown
+tags:
+  - recht
+  - gesetze
+  - git
+provenance:
+  source: github
+  generated: llm
+  added: 2026-12-21

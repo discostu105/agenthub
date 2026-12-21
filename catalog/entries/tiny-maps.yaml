@@ -1,0 +1,22 @@
+id: tiny-maps
+name: tiny-maps
+type: project
+summary: Die echte Welt als Spielkarte im Open-World-Stil, mit echten Orten, Live-Abfahrten und Routen für Wien und Österreich. Läuft im Browser.
+provider:
+  name: marselnenaj
+  level: community
+commercial: false
+ai: false
+urls:
+  home: https://maps.nenaj.at
+  repo: https://github.com/marselnenaj/tiny-maps
+access:
+  auth: none
+tags:
+  - karten
+  - öffi
+  - visualisierung
+provenance:
+  source: github
+  generated: llm
+  added: 2026-12-21

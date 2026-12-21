@@ -1,0 +1,26 @@
+id: wiener-linien-api
+name: wiener-linien-api
+type: project
+summary: Kleines Projekt auf Basis der Echtzeit-Schnittstelle der Wiener Linien. Zeigt, wie sich daraus eine eigene Abfahrtstafel bauen lässt.
+provider:
+  name: hasderhi
+  level: community
+commercial: false
+ai: false
+urls:
+  home: https://tk-dev-software.com/software
+  repo: https://github.com/hasderhi/wiener-linien-api
+access:
+  auth: none
+  license: MIT
+region: Wien
+tags:
+  - öffi
+  - abfahrtstafel
+  - wien
+provenance:
+  source: github
+  generated: llm
+  added: 2026-12-21
+builds_on:
+  - wiener-linien-echtzeit

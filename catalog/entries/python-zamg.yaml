@@ -1,0 +1,25 @@
+id: python-zamg
+name: python-zamg
+type: project
+summary: Asynchroner Python-Client für Wetterdaten der GeoSphere Austria. Liefert Stationsmessungen und stündliche Vorhersagen.
+provider:
+  name: killer0071234
+  level: community
+commercial: false
+ai: false
+urls:
+  home: https://pypi.org/project/zamg/
+  repo: https://github.com/killer0071234/python-zamg
+access:
+  auth: none
+  license: MIT
+tags:
+  - wetter
+  - python
+  - bibliothek
+provenance:
+  source: github
+  generated: llm
+  added: 2026-12-21
+builds_on:
+  - geosphere-data-hub

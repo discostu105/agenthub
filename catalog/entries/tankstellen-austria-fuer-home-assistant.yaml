@@ -1,0 +1,25 @@
+id: tankstellen-austria-fuer-home-assistant
+name: Tankstellen Austria für Home Assistant
+type: project
+summary: Integration für Home Assistant mit österreichischen Treibstoffpreisen aus dem Spritpreisrechner der E-Control. Zeigt die günstigsten Tankstellen in der Umgebung als Sensoren.
+provider:
+  name: rolandzeiner
+  level: community
+commercial: false
+ai: false
+urls:
+  home: https://github.com/rolandzeiner/tankstellen-austria
+  repo: https://github.com/rolandzeiner/tankstellen-austria
+access:
+  auth: none
+  license: MIT
+tags:
+  - treibstoff
+  - home-assistant
+  - smart-home
+provenance:
+  source: github
+  generated: llm
+  added: 2026-12-21
+builds_on:
+  - e-control-spritpreisrechner

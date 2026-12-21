@@ -1,0 +1,23 @@
+id: amadeus
+name: amadeus
+type: project
+summary: MCP-Server, über den Coding-Agenten mit MUSICA arbeiten, dem Supercomputer von Austrian Scientific Computing. Verbindet KI-Werkzeuge mit österreichischer Forschungsinfrastruktur.
+provider:
+  name: cpietsch
+  level: community
+commercial: false
+ai: true
+urls:
+  home: https://github.com/cpietsch/amadeus
+  repo: https://github.com/cpietsch/amadeus
+access:
+  auth: none
+  license: MIT
+tags:
+  - mcp
+  - hpc
+  - agenten
+provenance:
+  source: github
+  generated: llm
+  added: 2026-12-21
