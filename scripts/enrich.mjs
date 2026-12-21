@@ -13,7 +13,6 @@ import { loadSample } from './samples.mjs';
 const QUEUE_FILE = join(CATALOG, 'candidates.json');
 const REJECTED_FILE = join(CATALOG, 'rejected.json');
 const MAX_PER_RUN = Number(process.env.ENRICH_MAX ?? 5);
-const MODEL = process.env.ENRICH_MODEL ?? 'claude-haiku-5-5';
 const SOURCE_LIMIT = 12000;
 const MAX_QUEUE = 200;
 
@@ -49,6 +48,18 @@ Otherwise answer with these fields:
 - "test_url": for type "api", one complete GET address copied verbatim from the source that works without a key, else null
 - "austria_evidence": a short phrase copied verbatim from the source that shows the relation to Austria`;
 
+// Where the model is called: Anthropic directly, or OpenRouter, which takes the same messages under its own model names.
+// Returns null without a key. Secrets that are not set arrive as empty strings.
+export function modelTarget(env) {
+  if (env.ANTHROPIC_API_KEY) {
+    return { url: 'https://api.anthropic.com/v1/messages', model: env.ENRICH_MODEL || 'claude-haiku-5-5', headers: { 'x-api-key': env.ANTHROPIC_API_KEY, 'anthropic-version': '2023-06-01' } };
+  }
+  if (env.OPENROUTER_API_KEY) {
+    return { url: 'https://openrouter.ai/api/v1/messages', model: env.ENRICH_MODEL || 'anthropic/claude-haiku-5.5', headers: { authorization: `Bearer ${env.OPENROUTER_API_KEY}`, 'anthropic-version': '2023-06-01' } };
+  }
+  return null;
+}
+
 // Trouble on the catalog's side: a missing or exhausted API key, a rate limit, an outage. The candidate is not at fault,
 // so the run stops and the candidate keeps its place in the queue without losing an attempt.
 export class ServiceError extends Error {}
@@ -59,11 +70,11 @@ export function afterFailure(candidate, err) {
   return (candidate.attempts ?? 0) + 1 < 3 ? 'retry' : 'reject';
 }
 
-// The model API's fault or the catalog's: key, permission, rate limit, outage, or a 400 about credit or billing.
+// The model API's fault or the catalog's: key, empty balance (402), permission, unknown model (404), rate limit, outage, or a 400 about credit, billing or the model name.
 // Any other 400 may come from the candidate's text and must not stop every run.
 export function modelServiceFault(status, detail = '') {
-  if (status === 401 || status === 403 || status === 429 || status >= 500) return true;
-  return status === 400 && /credit|billing|balance|quota/i.test(detail);
+  if (status === 401 || status === 402 || status === 403 || status === 404 || status === 429 || status >= 500) return true;
+  return status === 400 && /credit|billing|balance|quota|valid model/i.test(detail);
 }
 
 async function githubApi(url, accept) {
@@ -107,13 +118,14 @@ async function loadSource(candidate) {
 }
 
 async function draftWithModel(source, knownIds) {
+  const target = modelTarget(process.env);
   let res;
   try {
-    res = await fetchWithTimeout('https://api.anthropic.com/v1/messages', {
+    res = await fetchWithTimeout(target.url, {
       method: 'POST',
-      headers: { 'content-type': 'application/json', 'x-api-key': process.env.ANTHROPIC_API_KEY, 'anthropic-version': '2023-06-01' },
+      headers: { 'content-type': 'application/json', ...target.headers },
       body: JSON.stringify({
-        model: MODEL,
+        model: target.model,
         max_tokens: 1200,
         system: SYSTEM,
         messages: [{ role: 'user', content: `<known_entries>${knownIds.join(', ')}</known_entries>\n<source>\n${source.text}\n</source>` }],
@@ -222,7 +234,7 @@ export function gate(draft, source, candidate, existing) {
     tags: (Array.isArray(draft.tags) ? draft.tags : []).map((t) => String(t).toLowerCase().trim().replace(/\s+/g, '-')).slice(0, 6),
     ...(keywords.length ? { keywords } : {}),
     ...(buildsOn.length ? { builds_on: buildsOn } : {}),
-    provenance: { source: candidate.source === 'submission' ? 'submission' : 'github', generated: 'llm', added: today() },
+    provenance: { source: ['submission', 'agent'].includes(candidate.source) ? 'submission' : 'github', generated: 'llm', added: today() },
   };
   if (entry.type === 'api') entry.api = apiBlock(draft, source, entry.urls);
   const errors = entryErrors(entry);
@@ -241,8 +253,8 @@ async function isLive(url) {
 }
 
 if (import.meta.url === `file://${process.argv[1]}`) {
-  if (!process.env.ANTHROPIC_API_KEY) {
-    console.log('ANTHROPIC_API_KEY fehlt: Anreicherung übersprungen.');
+  if (!modelTarget(process.env)) {
+    console.log('ANTHROPIC_API_KEY oder OPENROUTER_API_KEY fehlt: Anreicherung übersprungen.');
     process.exit(0);
   }
   const submitted = readSubmissions();

@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import { join } from 'node:path';
 import { CATALOG, ROOT, readJson, loadEntries, catalogErrors, apiErrors, isPublicHttpsUrl, slugify, mergeSubmissions } from '../scripts/lib.mjs';
 import { classify, nextState } from '../scripts/check.mjs';
-import { gate, proveApi, afterFailure, ServiceError, modelServiceFault } from '../scripts/enrich.mjs';
+import { gate, proveApi, afterFailure, ServiceError, modelServiceFault, modelTarget } from '../scripts/enrich.mjs';
 import { excerpt } from '../scripts/samples.mjs';
 import { extractUrl, decide } from '../scripts/submit.mjs';
 import { assemble, score, themeOf, locate, fateOf, survival, badgeSvg, nightSvg, viewOf } from '../scripts/build.mjs';
@@ -387,11 +387,23 @@ test('Import: nicht antwortende Adressen werden dreimal im Wochenabstand geprüf
 
 test('Nur Fehler der Modell-API auf Seiten des Katalogs halten den Lauf an', () => {
   assert.equal(modelServiceFault(401), true);
+  assert.equal(modelServiceFault(402), true, 'OpenRouter: Guthaben leer');
+  assert.equal(modelServiceFault(404), true, 'unbekanntes Modell');
+  assert.equal(modelServiceFault(400, 'x/y is not a valid model ID'), true);
   assert.equal(modelServiceFault(429), true);
   assert.equal(modelServiceFault(529), true);
   assert.equal(modelServiceFault(400, '{"error":{"message":"Your credit balance is too low"}}'), true);
   assert.equal(modelServiceFault(400, '{"error":{"message":"invalid request body"}}'), false, 'ein Kandidat darf den Lauf nicht dauerhaft blockieren');
   assert.equal(modelServiceFault(413), false);
+});
+
+test('Das Modell läuft über Anthropic oder OpenRouter, je nach Schlüssel', () => {
+  assert.equal(modelTarget({ ANTHROPIC_API_KEY: '', OPENROUTER_API_KEY: '' }), null);
+  const router = modelTarget({ ANTHROPIC_API_KEY: '', OPENROUTER_API_KEY: 'r' });
+  assert.deepEqual([new URL(router.url).host, router.model, router.headers.authorization], ['openrouter.ai', 'anthropic/claude-haiku-5.5', 'Bearer r']);
+  const direct = modelTarget({ ANTHROPIC_API_KEY: 'a', OPENROUTER_API_KEY: 'r' });
+  assert.deepEqual([new URL(direct.url).host, direct.model, direct.headers['x-api-key']], ['api.anthropic.com', 'claude-haiku-5-5', 'a']);
+  assert.doesNotMatch(JSON.stringify(direct), /"r"|Bearer/);
 });
 
 test('Die Obergrenze der Warteschlange gilt auch für gleichzeitig eingereichte Adressen', () => {

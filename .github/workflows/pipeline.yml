@@ -38,6 +38,7 @@ jobs:
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
           ENRICH_MAX: ${{ vars.ENRICH_MAX || 5 }}
           SITE_URL_VAR: ${{ vars.SITE_URL }}
         run: |
