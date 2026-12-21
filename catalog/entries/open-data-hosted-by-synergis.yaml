@@ -22,6 +22,7 @@ tags:
 builds_on:
   - land-kaernten-open-data
   - bev-stichtagsdaten
+since: 2016
 provenance:
   source: datagvat
   generated: human

@@ -18,6 +18,7 @@ tags:
   - bildung
 builds_on:
   - wien-ogd
+since: 2026
 provenance:
   source: datagvat
   generated: human

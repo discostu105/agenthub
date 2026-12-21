@@ -19,6 +19,7 @@ tags:
   - datenaufbereitungstools
 builds_on:
   - bev-stichtagsdaten
+since: 2019
 provenance:
   source: datagvat
   generated: human

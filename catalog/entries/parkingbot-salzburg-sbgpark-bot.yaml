@@ -19,6 +19,7 @@ tags:
   - datenaufbereitungstools
 builds_on:
   - stadt-salzburg-open-data
+since: 2017
 provenance:
   source: datagvat
   generated: human

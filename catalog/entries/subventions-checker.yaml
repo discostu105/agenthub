@@ -17,6 +17,7 @@ tags:
   - visualisierung
 builds_on:
   - stadt-salzburg-open-data
+since: 2015
 provenance:
   source: datagvat
   generated: human

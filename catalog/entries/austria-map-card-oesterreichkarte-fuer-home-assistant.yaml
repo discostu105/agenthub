@@ -19,6 +19,7 @@ tags:
   - verwaltung
 builds_on:
   - bev-stichtagsdaten
+since: 2026
 provenance:
   source: datagvat
   generated: human

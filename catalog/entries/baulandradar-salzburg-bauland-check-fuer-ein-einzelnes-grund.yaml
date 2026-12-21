@@ -23,6 +23,7 @@ builds_on:
   - bev-stichtagsdaten
   - land-salzburg-open-data
   - basemap-at
+since: 2026
 provenance:
   source: datagvat
   generated: human

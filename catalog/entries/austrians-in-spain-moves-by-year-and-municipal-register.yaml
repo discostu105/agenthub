@@ -1,0 +1,23 @@
+id: austrians-in-spain-moves-by-year-and-municipal-register
+name: "Austrians in Spain: moves by year and municipal register"
+type: project
+summary: Free web page, in Spanish, English and Ukrainian, about Austrians who move to Spain. It shows how many Austrian citizens moved from Austria to Spain and from Spain back to Austria each year since 2002, the age of those who moved to Spain, and where Spain ranks among the destinations of Austrians who leave Austria.
+provider:
+  name: guiaextranjeros.es
+  level: community
+commercial: false
+urls:
+  home: https://guiaextranjeros.es/austriacos-en-espana/
+  docs: https://www.data.gv.at/applications/3ed22c90-d700-43a7-af89-cbe3737f36df
+access:
+  auth: unknown
+region: AT
+tags:
+  - gesellschaft
+builds_on:
+  - statistik-austria-ogd
+since: 2026
+provenance:
+  source: datagvat
+  generated: human
+  added: 2026-12-21
