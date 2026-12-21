@@ -1,0 +1,23 @@
+id: dec112
+name: DEC112
+type: project
+summary: Offene Software für barrierefreie Notrufe per Text, damit gehörlose und schwerhörige Menschen Rettung, Feuerwehr und Polizei erreichen. Umfasst App, Gateway und Routing nach dem Standard NG112.
+provider:
+  name: DEC112
+  level: community
+commercial: false
+urls:
+  home: https://www.dec112.at/
+  repo: https://github.com/dec112
+access:
+  auth: none
+  license: AGPL-3.0
+region: AT
+tags:
+  - notruf
+  - barrierefreiheit
+  - sicherheit
+provenance:
+  source: seed
+  generated: llm
+  added: 2026-12-21

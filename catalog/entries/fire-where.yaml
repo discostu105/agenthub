@@ -1,0 +1,25 @@
+id: fire-where
+name: Fire Where
+type: project
+summary: App, die aktuelle Feuerwehreinsätze aus großen Teilen Österreichs auf einer Karte zeigt. Bezieht die Daten aus Operation Point.
+provider:
+  name: JPromi
+  level: community
+commercial: false
+urls:
+  home: https://app.fire-where.at/
+  repo: https://github.com/JPromi/fire-where
+access:
+  auth: none
+  license: GPL-3.0
+region: AT
+tags:
+  - feuerwehr
+  - einsätze
+  - karten
+builds_on:
+  - operation-point
+provenance:
+  source: seed
+  generated: llm
+  added: 2026-12-21

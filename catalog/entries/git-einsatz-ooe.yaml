@@ -1,0 +1,25 @@
+id: git-einsatz-ooe
+name: git-einsatz-ooe
+type: project
+summary: Archiviert die Einsatz-Feeds des OÖ Landesfeuerwehrverbands laufend in einem Git-Repository. So entsteht eine Einsatzhistorie, die der offizielle Feed nicht bietet.
+provider:
+  name: CHH
+  level: community
+commercial: false
+urls:
+  home: https://github.com/CHH/git-einsatz-ooe
+  repo: https://github.com/CHH/git-einsatz-ooe
+access:
+  auth: none
+  license: CC-BY-SA-4.0
+region: Oberösterreich
+tags:
+  - feuerwehr
+  - einsätze
+  - archiv
+builds_on:
+  - ooe-lfv-einsatz-feeds
+provenance:
+  source: seed
+  generated: llm
+  added: 2026-12-21

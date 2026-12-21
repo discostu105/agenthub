@@ -1,0 +1,26 @@
+id: statistik-austria-unfallatlas
+name: Unfallatlas (Statistik Austria)
+type: api
+summary: Geokodierte Straßenverkehrsunfälle mit Personenschaden als Kartendienst, eine Ebene pro Jahr. Der Dienst hinter der interaktiven Verkehrsunfallkarte von Statistik Austria.
+provider:
+  name: Statistik Austria
+  level: bund
+commercial: false
+urls:
+  home: https://www.statistik.at/gs-open/ATLAS_UNFALL_OPEN/wms?service=WMS&version=1.3.0&request=GetCapabilities
+access:
+  auth: none
+  formats:
+    - WMS
+region: AT
+tags:
+  - verkehr
+  - unfälle
+  - sicherheit
+describe:
+  - kind: wms
+    url: https://www.statistik.at/gs-open/ATLAS_UNFALL_OPEN/wms?service=WMS&version=1.3.0&request=GetCapabilities
+provenance:
+  source: seed
+  generated: llm
+  added: 2026-12-21

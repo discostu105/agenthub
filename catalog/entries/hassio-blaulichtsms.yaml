@@ -1,0 +1,25 @@
+id: hassio-blaulichtsms
+name: blaulichtSMS für Home Assistant
+type: project
+summary: Home-Assistant-Komponente, die Alarmierungen aus blaulichtSMS in die Hausautomation holt, etwa um bei einem Einsatz Licht einzuschalten. Entwickelt im Umfeld der Feuerwehr Neusiedl am See.
+provider:
+  name: r00tat
+  level: community
+commercial: false
+urls:
+  home: https://github.com/r00tat/hassio_blaulichtsms
+  repo: https://github.com/r00tat/hassio_blaulichtsms
+access:
+  auth: registration
+  license: Apache-2.0
+region: Burgenland
+tags:
+  - feuerwehr
+  - alarmierung
+  - home-assistant
+builds_on:
+  - blaulichtsms-api
+provenance:
+  source: seed
+  generated: llm
+  added: 2026-12-21

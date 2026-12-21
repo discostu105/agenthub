@@ -1,0 +1,25 @@
+id: open-einsatzmonitor
+name: OpenEinsatzmonitor
+type: project
+summary: Freier Einsatzmonitor für Feuerwehrhäuser in Oberösterreich, etwa auf einem Raspberry Pi. Liest die Einsatz-Feeds des Landesfeuerwehrverbands und lässt sich um andere Regionen erweitern.
+provider:
+  name: maxibvh
+  level: community
+commercial: false
+urls:
+  home: https://github.com/maxibvh/open-einsatzmonitor
+  repo: https://github.com/maxibvh/open-einsatzmonitor
+access:
+  auth: none
+  license: MIT
+region: Oberösterreich
+tags:
+  - feuerwehr
+  - einsätze
+  - einsatzmonitor
+builds_on:
+  - ooe-lfv-einsatz-feeds
+provenance:
+  source: seed
+  generated: llm
+  added: 2026-12-21

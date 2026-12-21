@@ -13,6 +13,7 @@ access:
   auth: unknown
 region: Wien
 tags:
+  - sicherheit
   - verwaltung
   - visualisierung
 builds_on:

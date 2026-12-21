@@ -1,0 +1,27 @@
+id: operation-point
+name: Operation Point
+type: api
+summary: Community-Schnittstelle, die Feuerwehreinsätze aus sechs Bundesländern in einer REST-API mit Swagger-Dokumentation zusammenführt. Die meisten Quellen sind inoffiziell ausgelesen und können sich ohne Vorwarnung ändern.
+provider:
+  name: JPromi
+  level: community
+commercial: false
+urls:
+  home: https://api.operation-point.jpromi.com/swagger-ui/index.html
+  repo: https://github.com/JPromi/operation-point
+access:
+  auth: none
+  license: GPL-3.0
+  formats:
+    - JSON
+region: AT
+tags:
+  - feuerwehr
+  - einsätze
+  - echtzeit
+builds_on:
+  - ooe-lfv-einsatz-feeds
+provenance:
+  source: seed
+  generated: llm
+  added: 2026-12-21

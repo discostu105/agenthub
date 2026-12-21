@@ -29,6 +29,7 @@ export const THEMES = [
   { id: 'wirtschaft', label: 'Wirtschaft und Unternehmen', color: '#b5e853', tags: ['firmenbuch', 'unternehmen', 'wirtschaft', 'gewerbe', 'arbeitsmarkt'] },
   { id: 'verwaltung', label: 'Verwaltung und Finanzen', color: '#ff8fa3', tags: ['open-data', 'katalog', 'statistik', 'gemeinde', 'gemeinden', 'finanzen', 'budget', 'gemeindefinanzen', 'steuern', 'finanzonline', 'e-government', 'e-rechnung', 'signatur', 'stammdaten', 'bevölkerung', 'erp', 'buchhaltung', 'verwaltung', 'metadaten', 'stadt'] },
   { id: 'bildung', label: 'Bildung und Forschung', color: '#9db4ff', tags: ['bildung', 'schulen', 'hochschulen', 'lehre', 'weiterbildung', 'forschung', 'forschungsdaten', 'wissenschaft'] },
+  { id: 'sicherheit', label: 'Sicherheit und Einsätze', color: '#ff7a59', tags: ['sicherheit', 'feuerwehr', 'einsätze', 'alarmierung', 'notruf', 'polizei', 'rettung', 'katastrophenschutz'] },
   { id: 'gesellschaft', label: 'Kultur, Freizeit und Gesundheit', color: '#7ad7d0', tags: ['kultur', 'kulturerbe', 'museen', 'gesundheit', 'gesellschaft', 'freizeit', 'sport'] },
   { id: 'weiteres', label: 'Weiteres', color: '#9aa7bd', tags: [] },
 ];
