@@ -1,6 +1,8 @@
 // Builds the static site, the JSON API and llms.txt into dist/.
 import { cpSync, mkdirSync, rmSync, writeFileSync, existsSync, readdirSync } from 'node:fs';
 import { join } from 'node:path';
+import { createHash } from 'node:crypto';
+import { readFileSync } from 'node:fs';
 import { ROOT, CATALOG, loadEntries, catalogErrors, readJson, writeJson } from './lib.mjs';
 
 const DIST = join(ROOT, 'dist');
@@ -126,6 +128,13 @@ export function assemble(entries, statusMap, metricsMap) {
     .sort((a, b) => b.score - a.score || a.name.localeCompare(b.name, 'de'));
 }
 
+// Asset addresses carry a short content hash so browsers pick up a new version right after a deploy.
+const assetVersion = {};
+function asset(root, name) {
+  assetVersion[name] ??= createHash('sha256').update(readFileSync(join(ROOT, 'site', name))).digest('hex').slice(0, 10);
+  return `${root}assets/${name}?v=${assetVersion[name]}`;
+}
+
 const esc = (v) => String(v ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 
 function page({ title, description, root, body, bodyClass = '' }) {
@@ -136,7 +145,7 @@ function page({ title, description, root, body, bodyClass = '' }) {
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>${esc(title)}</title>
 <meta name="description" content="${esc(description)}">
-<link rel="stylesheet" href="${root}assets/style.css">
+<link rel="stylesheet" href="${asset(root, 'style.css')}">
 <link rel="alternate" type="application/json" href="${root}api/v1/catalog.json" title="Katalog als JSON">
 </head>
 <body${bodyClass ? ` class="${bodyClass}"` : ''}>
@@ -206,7 +215,7 @@ ${mapSection(items)}
   <p class="empty" id="empty" hidden>Kein Eintrag passt zu dieser Suche. Fehlt etwas? <a href="${esc(config.repo)}/issues/new?template=eintrag.yml">Eintrag vorschlagen</a></p>
 </section>
 </main>
-<script src="assets/app.js" defer></script>`,
+<script src="${asset('', 'app.js')}" defer></script>`,
   });
 }
 
@@ -278,7 +287,7 @@ function resourcesSection(e) {
 ${rs.length > 12 ? '<label class="search small"><span class="sr">Inhalte durchsuchen</span><input id="rq" type="search" placeholder="Inhalte durchsuchen" autocomplete="off"></label>' : ''}
 <ul class="resources" id="resources">${items}</ul>
 <p class="empty" id="rempty" hidden>Kein Inhalt passt zu dieser Suche.</p>
-<script src="../../assets/detail.js" defer></script>`;
+<script src="${asset('../../', 'detail.js')}" defer></script>`;
 }
 
 function atlasPage(items, resourceCount) {
@@ -309,7 +318,7 @@ function atlasPage(items, resourceCount) {
 </div>
 <p class="ahint">Ziehen verschiebt, Mausrad oder zwei Finger zoomen, Antippen zeigt Details und Verknüpfungen. Dieselben Daten gibt es als <a href="../">Liste</a>.</p>
 </main>
-<script src="../assets/atlas.js" defer></script>`,
+<script src="${asset('../', 'atlas.js')}" defer></script>`,
   });
 }
 
