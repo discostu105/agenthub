@@ -1,14 +1,14 @@
 id: zuugle
 name: Zuugle
 type: project
-summary: Suchmaschine für Bergtouren, die mit öffentlichen Verkehrsmitteln erreichbar sind. Das Backend ist quelloffen und verknüpft Tourendaten mit Fahrplänen.
+summary: Suchmaschine für Bergtouren, die mit öffentlichen Verkehrsmitteln erreichbar sind. Der Quellcode der Suchseite ist offen.
 provider:
   name: Bahn zum Berg
   level: community
 commercial: false
 urls:
   home: https://www.zuugle.at/
-  repo: https://github.com/bahnzumberg/zuugle-api
+  repo: https://github.com/bahnzumberg/zuugle-suchseite
 access:
   auth: none
 region: AT

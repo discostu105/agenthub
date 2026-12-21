@@ -5,10 +5,10 @@ import { CATALOG, loadEntries, readJson, writeJson, fetchWithTimeout, mapLimit, 
 const STATUS_FILE = join(CATALOG, 'status.json');
 const ARCHIVE_AFTER_DAYS = 30;
 
-export function classify(http, authRequired) {
+// 401, 403 and 429 mean the server answered but restricts access (login, bot protection, rate limit).
+export function classify(http) {
   if (http >= 200 && http < 400) return 'live';
-  if ((http === 401 || http === 403) && authRequired) return 'live';
-  if (http === 429) return 'live';
+  if (http === 401 || http === 403 || http === 429) return 'live';
   if (http >= 400 && http < 500) return 'degraded';
   return 'down';
 }
@@ -21,8 +21,7 @@ async function probe(entry) {
     try {
       const res = await fetchWithTimeout(url, { redirect: 'follow' });
       await res.body?.cancel();
-      const authRequired = entry.access.auth !== 'none';
-      return { status: classify(res.status, authRequired), http: res.status, ms: Date.now() - started };
+      return { status: classify(res.status), http: res.status, ms: Date.now() - started };
     } catch {
       // retry once, then report as down
     }

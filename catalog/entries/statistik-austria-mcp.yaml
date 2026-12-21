@@ -8,8 +8,8 @@ provider:
 commercial: false
 ai: true
 urls:
-  home: https://github.com/DV155/statistik-austria-mcp
-  repo: https://github.com/DV155/statistik-austria-mcp
+  home: https://github.com/DV155/Statistik-Austria-MCP-Server
+  repo: https://github.com/DV155/Statistik-Austria-MCP-Server
 access:
   auth: none
 region: AT

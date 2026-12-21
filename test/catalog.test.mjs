@@ -26,10 +26,10 @@ test('slugify handles umlauts', () => {
 });
 
 test('health classification and archiving', () => {
-  assert.equal(classify(200, false), 'live');
-  assert.equal(classify(401, true), 'live');
-  assert.equal(classify(401, false), 'degraded');
-  assert.equal(classify(503, false), 'down');
+  assert.equal(classify(200), 'live');
+  assert.equal(classify(403), 'live');
+  assert.equal(classify(404), 'degraded');
+  assert.equal(classify(503), 'down');
   const first = nextState(undefined, { status: 'down', http: 0, ms: 1 }, '2026-01-01T00:00:00Z');
   assert.equal(first.archived, false);
   const later = nextState(first, { status: 'down', http: 0, ms: 1 }, '2026-02-05T00:00:00Z');
