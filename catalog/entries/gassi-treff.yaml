@@ -13,7 +13,7 @@ access:
   auth: unknown
 region: Wien
 tags:
-  - bildung
+  - freizeit
   - umwelt
 builds_on:
   - wien-ogd

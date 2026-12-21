@@ -13,7 +13,7 @@ access:
   auth: unknown
 region: Linz
 tags:
-  - bildung
+  - freizeit
   - mobile-app
 builds_on:
   - linz-open-data

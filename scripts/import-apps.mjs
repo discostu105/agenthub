@@ -48,9 +48,14 @@ export const PUBLISHERS = {
 };
 
 const THEME_TAGS = {
-  TRAN: 'mobilität', ENVI: 'umwelt', GOVE: 'verwaltung', REGI: 'stadt', HEAL: 'gesundheit', EDUC: 'bildung', SOCI: 'gesellschaft',
+  TRAN: 'mobilität', ENVI: 'umwelt', GOVE: 'verwaltung', REGI: 'stadt', HEAL: 'gesundheit', SOCI: 'gesellschaft',
   ECON: 'wirtschaft', AGRI: 'landwirtschaft', JUST: 'recht', ENER: 'energie', TECH: 'technologie',
 };
+// The theme EDUC means "education, culture and sport", so it holds swimming pools and ski maps as well as schools.
+// It only counts as education when the title or description says so; otherwise it stands for leisure.
+const EDUCATION = /(\b(schul|schül|volksschul|musikschul|hochschul|fachhochschul|kindergart|kinderbetreuung|lehrling|lehrstell|lehrkr|lehrer|matura|lernen\b|e-learning|unterricht|universit|studierend|studium|weiterbildung|erwachsenenbildung|bildung)|bildungs|schulen\b)/i;
+export const isEducation = (text) => EDUCATION.test(String(text ?? ''));
+
 const TYPE_TAGS = new Set(['visualisierung', 'web-app', 'mobile-app', 'datenaufbereitungstools', 'konzept', 'partizipation', 'tutorial', 'tool']);
 
 const pick = (value) => (value && typeof value === 'object' && !Array.isArray(value) ? value.de ?? value.en ?? Object.values(value)[0] : value);
@@ -106,9 +111,13 @@ export function toEntry(app, taken) {
   const publishers = (app.publisher ?? []).map((p) => PUBLISHERS[p]).filter(Boolean);
   const buildsOn = [...new Set([...publishers.map((p) => p.entry), ...(/firmenbuch/i.test(`${title} ${pick(app.description) ?? ''}`) ? ['firmenbuch-hvd'] : [])])].filter((entry) => taken.ids.has(entry));
   const region = publishers.map((p) => p.region).find(Boolean) ?? 'AT';
-  const themes = (app.themes ?? []).map((t) => THEME_TAGS[typeof t === 'string' ? t : t?.id]).filter(Boolean);
-  const types = (app.application_type ?? []).filter((t) => TYPE_TAGS.has(t));
   const summary = summarize(title, pick(app.description));
+  const themes = (app.themes ?? []).map((t) => {
+    const code = typeof t === 'string' ? t : t?.id;
+    if (code === 'EDUC') return isEducation(`${title} ${summary}`) ? 'bildung' : 'freizeit';
+    return THEME_TAGS[code];
+  }).filter(Boolean);
+  const types = (app.application_type ?? []).filter((t) => TYPE_TAGS.has(t));
   // Applications on the commercial register rarely name the ministry as publisher, so the title and description decide.
   const register = /firmenbuch/i.test(`${title} ${summary}`);
   const tags = [...new Set([...(register ? ['firmenbuch', 'unternehmen'] : []), ...themes, ...types])].slice(0, 6);

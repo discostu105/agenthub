@@ -26,7 +26,8 @@ export const THEMES = [
   { id: 'energie', label: 'Energie', color: '#ffe66b', tags: ['energie', 'strompreis'] },
   { id: 'wirtschaft', label: 'Wirtschaft und Unternehmen', color: '#b5e853', tags: ['firmenbuch', 'unternehmen', 'wirtschaft', 'gewerbe', 'arbeitsmarkt'] },
   { id: 'verwaltung', label: 'Verwaltung und Finanzen', color: '#ff8fa3', tags: ['open-data', 'katalog', 'statistik', 'gemeinde', 'gemeinden', 'finanzen', 'budget', 'gemeindefinanzen', 'steuern', 'finanzonline', 'e-government', 'e-rechnung', 'signatur', 'stammdaten', 'bevölkerung', 'erp', 'buchhaltung', 'verwaltung', 'metadaten', 'stadt'] },
-  { id: 'gesellschaft', label: 'Bildung und Gesellschaft', color: '#7ad7d0', tags: ['bildung', 'gesundheit', 'gesellschaft', 'kultur'] },
+  { id: 'bildung', label: 'Bildung und Forschung', color: '#9db4ff', tags: ['bildung', 'schulen', 'hochschulen', 'lehre', 'weiterbildung', 'forschung', 'forschungsdaten', 'wissenschaft'] },
+  { id: 'gesellschaft', label: 'Kultur, Freizeit und Gesundheit', color: '#7ad7d0', tags: ['kultur', 'kulturerbe', 'museen', 'gesundheit', 'gesellschaft', 'freizeit', 'sport'] },
   { id: 'weiteres', label: 'Weiteres', color: '#9aa7bd', tags: [] },
 ];
 

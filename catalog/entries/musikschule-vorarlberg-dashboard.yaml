@@ -13,7 +13,7 @@ access:
   auth: unknown
 region: Vorarlberg
 tags:
-  - anwendung
+  - bildung
 builds_on:
   - land-vorarlberg-open-data
 since: 2026

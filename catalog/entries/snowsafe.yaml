@@ -13,7 +13,7 @@ access:
   auth: unknown
 region: Tirol
 tags:
-  - bildung
+  - freizeit
   - web-app
   - mobile-app
 builds_on:

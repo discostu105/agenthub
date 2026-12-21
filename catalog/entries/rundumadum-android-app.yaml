@@ -15,7 +15,7 @@ region: Wien
 tags:
   - stadt
   - landwirtschaft
-  - bildung
+  - freizeit
   - mobile-app
 builds_on:
   - wien-ogd

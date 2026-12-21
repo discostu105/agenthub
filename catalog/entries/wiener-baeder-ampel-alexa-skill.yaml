@@ -14,7 +14,7 @@ access:
 region: Wien
 tags:
   - verwaltung
-  - bildung
+  - freizeit
   - web-app
 builds_on:
   - wien-ogd

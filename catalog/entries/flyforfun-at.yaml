@@ -14,7 +14,7 @@ access:
 region: Salzburg
 tags:
   - umwelt
-  - bildung
+  - freizeit
   - gesundheit
   - web-app
 builds_on:

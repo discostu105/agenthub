@@ -336,3 +336,13 @@ test('Die Obergrenze der Warteschlange gilt auch für gleichzeitig eingereichte 
   assert.deepEqual(merged.map((c) => c.url), ['https://c.at', 'https://a.at', 'https://b.at']);
   assert.deepEqual(done, [0], 'was nicht mehr hineinpasst, wartet auf einen späteren Lauf');
 });
+
+test('Import: EDUC bedeutet nur dann Bildung, wenn Titel oder Beschreibung davon handeln', () => {
+  const taken = { ids: new Set(), addresses: new Set() };
+  const app = { id: 'abc123', title: { de: 'Bäderampel' }, endpoint_url: ['https://baeder.example.at/'], description: { de: 'Zeigt, wie voll die Wiener Bäder gerade sind.' }, themes: ['EDUC'] };
+  assert.deepEqual(toEntry(app, taken).entry.tags, ['freizeit']);
+  const school = { ...app, title: { de: 'Schulwegkarte' }, description: { de: 'Sichere Wege zu allen Volksschulen in Graz.' } };
+  assert.deepEqual(toEntry(school, taken).entry.tags, ['bildung']);
+  const visit = { ...app, title: { de: 'Wien entdecken' }, description: { de: 'Hilft Gästen, die Stadt kennenzulernen.' } };
+  assert.deepEqual(toEntry(visit, taken).entry.tags, ['freizeit'], '"kennenzulernen" ist kein Lernen');
+});

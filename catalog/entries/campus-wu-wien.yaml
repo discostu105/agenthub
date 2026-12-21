@@ -13,6 +13,7 @@ access:
   auth: unknown
 region: AT
 tags:
+  - bildung
   - stadt
   - visualisierung
   - web-app

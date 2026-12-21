@@ -15,7 +15,7 @@ region: AT
 tags:
   - gesundheit
   - umwelt
-  - bildung
+  - freizeit
 builds_on:
   - data-gv-at
 since: 2026

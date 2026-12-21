@@ -15,7 +15,7 @@ access:
 region: Wien
 tags:
   - landwirtschaft
-  - bildung
+  - freizeit
   - web-app
   - datenaufbereitungstools
 builds_on:

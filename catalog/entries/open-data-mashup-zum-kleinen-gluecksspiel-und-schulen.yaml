@@ -13,8 +13,8 @@ access:
   auth: unknown
 region: Wien
 tags:
-  - stadt
   - bildung
+  - stadt
   - verwaltung
   - visualisierung
 builds_on:
