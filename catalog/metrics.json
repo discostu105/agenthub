@@ -16,5 +16,17 @@
     "pushed": "2026-10-09T04:59:11Z",
     "archived": false,
     "license": "GPL-2.0"
+  },
+  "statistik-austria-mcp": {
+    "stars": 0,
+    "pushed": "2026-10-30T20:46:34Z",
+    "archived": false,
+    "license": "MIT"
+  },
+  "zuugle": {
+    "stars": 6,
+    "pushed": "2026-12-21T08:39:08Z",
+    "archived": false,
+    "license": "AGPL-3.0"
   }
 }

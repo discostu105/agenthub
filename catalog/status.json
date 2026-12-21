@@ -2,115 +2,115 @@
   "awattar-at": {
     "status": "live",
     "http": 200,
-    "ms": 446,
-    "checked": "2026-12-21T11:33:00.386Z"
+    "ms": 440,
+    "checked": "2026-12-21T11:39:50.668Z"
   },
   "basemap-at": {
     "status": "live",
     "http": 200,
-    "ms": 1081,
-    "checked": "2026-12-21T11:33:00.386Z"
+    "ms": 1375,
+    "checked": "2026-12-21T11:39:50.668Z"
   },
   "data-gv-at": {
     "status": "live",
     "http": 200,
-    "ms": 761,
-    "checked": "2026-12-21T11:33:00.386Z"
+    "ms": 867,
+    "checked": "2026-12-21T11:39:50.668Z"
   },
   "datagvat-mcp": {
     "status": "live",
     "http": 200,
-    "ms": 968,
-    "checked": "2026-12-21T11:33:00.386Z"
+    "ms": 1376,
+    "checked": "2026-12-21T11:39:50.668Z"
   },
   "e-control-ladestellen": {
     "status": "live",
     "http": 200,
-    "ms": 950,
-    "checked": "2026-12-21T11:33:00.386Z"
+    "ms": 1359,
+    "checked": "2026-12-21T11:39:50.668Z"
   },
   "e-control-spritpreisrechner": {
     "status": "live",
     "http": 200,
-    "ms": 655,
-    "checked": "2026-12-21T11:33:00.386Z"
+    "ms": 960,
+    "checked": "2026-12-21T11:39:50.668Z"
   },
   "ehyd": {
     "status": "live",
     "http": 200,
-    "ms": 1022,
-    "checked": "2026-12-21T11:33:00.386Z"
+    "ms": 1088,
+    "checked": "2026-12-21T11:39:50.668Z"
   },
   "geosphere-data-hub": {
     "status": "live",
     "http": 200,
-    "ms": 664,
-    "checked": "2026-12-21T11:33:00.386Z"
+    "ms": 816,
+    "checked": "2026-12-21T11:39:50.668Z"
   },
   "mobilitaetsverbuende-fahrplandaten": {
     "status": "live",
     "http": 200,
-    "ms": 944,
-    "checked": "2026-12-21T11:33:00.386Z"
+    "ms": 1564,
+    "checked": "2026-12-21T11:39:50.668Z"
   },
   "offenerhaushalt": {
-    "status": "degraded",
+    "status": "live",
     "http": 403,
-    "ms": 537,
-    "checked": "2026-12-21T11:33:00.386Z"
+    "ms": 686,
+    "checked": "2026-12-21T11:39:50.668Z"
   },
   "open-spending-austria": {
     "status": "live",
     "http": 200,
-    "ms": 1221,
-    "checked": "2026-12-21T11:33:00.386Z"
+    "ms": 1597,
+    "checked": "2026-12-21T11:39:50.668Z"
   },
   "parlament-open-data": {
     "status": "live",
     "http": 200,
-    "ms": 996,
-    "checked": "2026-12-21T11:33:00.386Z"
+    "ms": 1485,
+    "checked": "2026-12-21T11:39:50.668Z"
   },
   "ris-ogd": {
     "status": "live",
     "http": 200,
-    "ms": 1116,
-    "checked": "2026-12-21T11:33:00.386Z"
+    "ms": 1157,
+    "checked": "2026-12-21T11:39:50.668Z"
   },
   "statcuber": {
     "status": "live",
     "http": 200,
-    "ms": 572,
-    "checked": "2026-12-21T11:33:00.386Z"
+    "ms": 2417,
+    "checked": "2026-12-21T11:39:50.668Z"
   },
   "statistik-austria-mcp": {
-    "status": "degraded",
-    "http": 404,
-    "ms": 446,
-    "checked": "2026-12-21T11:33:00.386Z"
+    "status": "live",
+    "http": 200,
+    "ms": 1845,
+    "checked": "2026-12-21T11:39:50.668Z"
   },
   "statistik-austria-ogd": {
     "status": "live",
     "http": 200,
-    "ms": 1058,
-    "checked": "2026-12-21T11:33:00.386Z"
+    "ms": 1294,
+    "checked": "2026-12-21T11:39:50.668Z"
   },
   "wien-ogd": {
     "status": "live",
     "http": 200,
-    "ms": 1032,
-    "checked": "2026-12-21T11:33:00.386Z"
+    "ms": 1064,
+    "checked": "2026-12-21T11:39:50.668Z"
   },
   "wiener-linien-echtzeit": {
     "status": "live",
     "http": 200,
-    "ms": 1065,
-    "checked": "2026-12-21T11:33:00.386Z"
+    "ms": 1111,
+    "checked": "2026-12-21T11:39:50.668Z"
   },
   "zuugle": {
     "status": "live",
     "http": 200,
-    "ms": 628,
-    "checked": "2026-12-21T11:33:00.386Z"
+    "ms": 787,
+    "checked": "2026-12-21T11:39:50.668Z"
   }
 }
