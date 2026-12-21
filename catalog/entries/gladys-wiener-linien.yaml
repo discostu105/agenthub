@@ -1,0 +1,26 @@
+id: gladys-wiener-linien
+name: gladys-wiener-linien
+type: project
+summary: Integration für den Smart-Home-Assistenten Gladys mit Echtzeit-Abfahrten, Verspätungen und Störungsmeldungen für U-Bahn, Straßenbahn und Bus in Wien. Bringt die Wiener Öffis ins eigene Zuhause.
+provider:
+  name: William-De71
+  level: community
+commercial: false
+ai: false
+urls:
+  home: https://gladysassistant.com
+  repo: https://github.com/William-De71/gladys-wiener-linien
+access:
+  auth: none
+  license: Apache-2.0
+region: Wien
+tags:
+  - öffi
+  - smart-home
+  - wien
+provenance:
+  source: github
+  generated: llm
+  added: 2026-12-21
+builds_on:
+  - wiener-linien-echtzeit

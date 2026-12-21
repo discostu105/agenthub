@@ -10,11 +10,11 @@ const MAX_NEW_PER_RUN = 20;
 
 const QUERIES = [
   'topic:austria stars:>=5',
-  'topic:vienna topic:open-data',
+  'topic:vienna topic:open-data stars:>=2',
   'topic:wien stars:>=3',
   '"data.gv.at" in:readme,description stars:>=2',
   '"wienerlinien" in:name,description stars:>=3',
-  '"geosphere" austria in:readme,description stars:>=2',
+  '"geosphere austria" in:name,description stars:>=2',
   'österreich in:description stars:>=10',
 ];
 

@@ -1,0 +1,25 @@
+id: ebinterface-standards
+name: ebInterface Standards
+type: project
+summary: Schemas und Transformationen für ebInterface, den österreichischen Standard für elektronische Rechnungen. Grundlage für Software, die E-Rechnungen erstellt oder verarbeitet.
+provider:
+  name: austriapro
+  level: community
+commercial: false
+ai: false
+urls:
+  home: https://github.com/austriapro/ebinterface-standards
+  repo: https://github.com/austriapro/ebinterface-standards
+access:
+  auth: none
+  formats:
+    - XSD
+    - XSLT
+tags:
+  - e-rechnung
+  - standard
+  - xml
+provenance:
+  source: github
+  generated: llm
+  added: 2026-12-21

@@ -1,0 +1,22 @@
+id: erpnext-austria
+name: ERPNext Austria
+type: project
+summary: Länderspezifische Erweiterungen für das quelloffene ERP-System ERPNext in Österreich. Deckt unter anderem steuerliche Anforderungen ab.
+provider:
+  name: libracore
+  level: unternehmen
+commercial: false
+ai: false
+urls:
+  home: https://github.com/libracore/erpnextaustria
+  repo: https://github.com/libracore/erpnextaustria
+access:
+  auth: none
+tags:
+  - erp
+  - steuern
+  - buchhaltung
+provenance:
+  source: github
+  generated: llm
+  added: 2026-12-21

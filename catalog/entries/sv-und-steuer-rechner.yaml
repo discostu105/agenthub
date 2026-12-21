@@ -1,0 +1,23 @@
+id: sv-und-steuer-rechner
+name: SV- und Steuer-Rechner
+type: project
+summary: Rechner für Selbstständige in Österreich, der das tatsächliche Jahres-Nettoeinkommen schätzt. Gibt außerdem Hinweise, wie sich der steuerliche Gewinn verringern lässt.
+provider:
+  name: hundert11
+  level: community
+commercial: false
+ai: false
+urls:
+  home: https://rechner.hundert11.at/demo/
+  repo: https://github.com/hundert11/sv-steuer-rechner
+access:
+  auth: none
+  license: AGPL-3.0
+tags:
+  - steuern
+  - selbstständige
+  - rechner
+provenance:
+  source: github
+  generated: llm
+  added: 2026-12-21

@@ -1,0 +1,22 @@
+id: energy-monitor-explore
+name: Energy Monitor Explore
+type: project
+summary: Code für die Aufbereitung und Analyse der Daten hinter dem Energie-Monitor des WIFO. Zeigt, wie die dort veröffentlichten Auswertungen entstehen.
+provider:
+  name: energy-monitor
+  level: forschung
+commercial: false
+ai: false
+urls:
+  home: https://energie.wifo.ac.at
+  repo: https://github.com/energy-monitor/explore
+access:
+  auth: none
+tags:
+  - energie
+  - datenanalyse
+  - monitoring
+provenance:
+  source: github
+  generated: llm
+  added: 2026-12-21

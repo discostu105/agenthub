@@ -1,0 +1,23 @@
+id: remote-sensing-crop-forecast
+name: remote-sensing-crop-forecast
+type: project
+summary: Prognosen für das Pflanzenwachstum über die ganze Saison aus Sentinel-2-Satellitendaten mit dem Zeitreihenmodell TiRex-2. Umfasst zwölf Kulturen in Österreich samt Web-App.
+provider:
+  name: philkas97
+  level: community
+commercial: false
+ai: true
+urls:
+  home: https://github.com/philkas97/remote-sensing-crop-forecast
+  repo: https://github.com/philkas97/remote-sensing-crop-forecast
+access:
+  auth: none
+  license: MIT
+tags:
+  - landwirtschaft
+  - fernerkundung
+  - prognose
+provenance:
+  source: github
+  generated: llm
+  added: 2026-12-21

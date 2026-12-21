@@ -1,0 +1,23 @@
+id: austrian-law-lean
+name: austrian-law-lean
+type: project
+summary: Formalisiert österreichisches Recht im Beweisassistenten Lean 4. Ein inoffizielles Hobbyprojekt und keine Rechtsauskunft.
+provider:
+  name: haraldschilly
+  level: community
+commercial: false
+ai: false
+urls:
+  home: https://dev.harald.schil.ly/austrian-law-lean/
+  repo: https://github.com/haraldschilly/austrian-law-lean
+access:
+  auth: none
+  license: Apache-2.0
+tags:
+  - recht
+  - formalisierung
+  - lean4
+provenance:
+  source: github
+  generated: llm
+  added: 2026-12-21

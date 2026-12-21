@@ -1,0 +1,26 @@
+id: vienna-mobility-map
+name: vienna-mobility-map
+type: project
+summary: Python-Pipeline, die Daten aus dem offenen Geodienst der Stadt Wien lädt und als interaktive Karte der Mobilitätsinfrastruktur darstellt. Ein durchgängiges Beispiel vom Abruf bis zur Visualisierung.
+provider:
+  name: hiulian69
+  level: community
+commercial: false
+ai: false
+urls:
+  home: https://github.com/hiulian69/vienna-mobility-map
+  repo: https://github.com/hiulian69/vienna-mobility-map
+access:
+  auth: none
+  license: MIT
+region: Wien
+tags:
+  - mobilität
+  - geodaten
+  - visualisierung
+provenance:
+  source: github
+  generated: llm
+  added: 2026-12-21
+builds_on:
+  - wien-ogd

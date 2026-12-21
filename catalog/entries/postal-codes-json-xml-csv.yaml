@@ -1,0 +1,26 @@
+id: postal-codes-json-xml-csv
+name: postal-codes-json-xml-csv
+type: data-service
+summary: Sammlung von Postleitzahlen mehrerer Länder, darunter Österreich, in verschiedenen Formaten und fertig zum Importieren. Nützlich für Adressformulare und Ortszuordnungen.
+provider:
+  name: zauberware
+  level: unternehmen
+commercial: false
+ai: false
+urls:
+  home: https://github.com/zauberware/postal-codes-json-xml-csv
+  repo: https://github.com/zauberware/postal-codes-json-xml-csv
+access:
+  auth: none
+  license: CC-BY-4.0
+  formats:
+    - JSON
+    - XML
+    - CSV
+tags:
+  - postleitzahlen
+  - stammdaten
+provenance:
+  source: github
+  generated: llm
+  added: 2026-12-21

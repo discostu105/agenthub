@@ -1,0 +1,22 @@
+id: made-in-austria
+name: made-in-austria
+type: project
+summary: Liste sehenswerter Projekte, die in Österreich entstanden sind. Ein Einstieg, um Open-Source-Software aus Österreich zu entdecken.
+provider:
+  name: IonicaBizau
+  level: community
+commercial: false
+ai: false
+urls:
+  home: https://github.com/IonicaBizau/made-in-austria
+  repo: https://github.com/IonicaBizau/made-in-austria
+access:
+  auth: none
+  license: MIT
+tags:
+  - liste
+  - open-source
+provenance:
+  source: github
+  generated: llm
+  added: 2026-12-21

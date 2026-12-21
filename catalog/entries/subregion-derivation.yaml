@@ -1,0 +1,23 @@
+id: subregion-derivation
+name: subregion-derivation
+type: project
+summary: Leitet charakteristische geoklimatische Regionen durch dichtebasiertes Clustering hochdimensionaler Daten ab. Forschungscode der GeoSphere Austria.
+provider:
+  name: Geosphere-Austria
+  level: forschung
+commercial: false
+ai: false
+urls:
+  home: https://github.com/Geosphere-Austria/subregion-derivation
+  repo: https://github.com/Geosphere-Austria/subregion-derivation
+access:
+  auth: none
+  license: Apache-2.0
+tags:
+  - klima
+  - clustering
+  - forschung
+provenance:
+  source: github
+  generated: llm
+  added: 2026-12-21

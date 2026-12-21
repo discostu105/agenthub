@@ -1,0 +1,24 @@
+id: make-vienna-cool
+name: Make Vienna Cool
+type: project
+summary: Karte mit klimatisierten Orten, Trinkbrunnen, Badeplätzen und WCs, um die Hitze in Wien zu überstehen. Läuft als Website.
+provider:
+  name: tommasodesantis
+  level: community
+commercial: false
+ai: false
+urls:
+  home: https://makevienna.cool
+  repo: https://github.com/tommasodesantis/Make_Vienna_Cool
+access:
+  auth: none
+  license: MIT
+region: Wien
+tags:
+  - karten
+  - hitze
+  - wien
+provenance:
+  source: github
+  generated: llm
+  added: 2026-12-21

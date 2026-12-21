@@ -1,0 +1,25 @@
+id: kfz-kennzeichen
+name: kfz-kennzeichen
+type: data-service
+summary: Internationale und nationale Unterscheidungszeichen für Kfz-Kennzeichen in Deutschland, Österreich und der Schweiz als CSV. Praktisch zum Zuordnen von Kennzeichen zu Bezirken.
+provider:
+  name: openpotato
+  level: community
+commercial: false
+ai: false
+urls:
+  home: https://github.com/openpotato/kfz-kennzeichen
+  repo: https://github.com/openpotato/kfz-kennzeichen
+access:
+  auth: none
+  license: ODbL-1.0
+  formats:
+    - CSV
+tags:
+  - kennzeichen
+  - stammdaten
+  - open-data
+provenance:
+  source: github
+  generated: llm
+  added: 2026-12-21

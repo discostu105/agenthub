@@ -1,0 +1,23 @@
+id: iobroker-weather-warnings
+name: ioBroker Weather Warnings
+type: project
+summary: Adapter für ioBroker, der Wetterwarnungen von DWD, UWZ und ZAMG abruft und als Push-Nachrichten verschickt. Damit kommen auch österreichische Warnungen ins Smart Home.
+provider:
+  name: ticaki
+  level: community
+commercial: false
+ai: false
+urls:
+  home: https://github.com/ticaki/ioBroker.weather-warnings
+  repo: https://github.com/ticaki/ioBroker.weather-warnings
+access:
+  auth: none
+  license: MIT
+tags:
+  - wetter
+  - warnungen
+  - smart-home
+provenance:
+  source: github
+  generated: llm
+  added: 2026-12-21

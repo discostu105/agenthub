@@ -1,0 +1,26 @@
+id: time-to-leave
+name: Time to leave
+type: project
+summary: Web-App, die den genauen Moment anzeigt, in dem man für U-Bahn, Straßenbahn oder Bus in Wien losgehen muss. Baut auf den Echtzeitdaten der Wiener Linien auf.
+provider:
+  name: moritzgloeckl
+  level: community
+commercial: false
+ai: false
+urls:
+  home: https://its-time-to-leave.vercel.app
+  repo: https://github.com/moritzgloeckl/time-to-leave
+access:
+  auth: none
+  license: MIT
+region: Wien
+tags:
+  - öffi
+  - pwa
+  - wien
+provenance:
+  source: github
+  generated: llm
+  added: 2026-12-21
+builds_on:
+  - wiener-linien-echtzeit

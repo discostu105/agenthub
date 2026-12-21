@@ -1,0 +1,23 @@
+id: pdf-over
+name: PDF-Over
+type: project
+summary: Werkzeug zum elektronischen Signieren von PDF-Dokumenten im österreichischen E-Government-Umfeld. Wird vom Zentrum für sichere Informationstechnologie A-SIT entwickelt.
+provider:
+  name: a-sit
+  level: forschung
+commercial: false
+ai: false
+urls:
+  home: https://technology.a-sit.at/en/pdf-over/
+  repo: https://github.com/a-sit/PDF-Over
+access:
+  auth: none
+  license: EUPL-1.2
+tags:
+  - signatur
+  - e-government
+  - pdf
+provenance:
+  source: github
+  generated: llm
+  added: 2026-12-21

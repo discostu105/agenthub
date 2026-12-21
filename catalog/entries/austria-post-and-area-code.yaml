@@ -1,0 +1,22 @@
+id: austria-post-and-area-code
+name: austria-post-and-area-code
+type: project
+summary: Karte mit allen Postleitzahlen und Telefonvorwahlen zum Durchsuchen. Hilft beim Zuordnen von Orten zu Vorwahl und Postleitzahl.
+provider:
+  name: pkolmann
+  level: community
+commercial: false
+ai: false
+urls:
+  home: https://github.com/pkolmann/austria-post-and-area-code
+  repo: https://github.com/pkolmann/austria-post-and-area-code
+access:
+  auth: none
+tags:
+  - postleitzahlen
+  - vorwahlen
+  - karten
+provenance:
+  source: github
+  generated: llm
+  added: 2026-12-21

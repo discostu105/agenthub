@@ -1,0 +1,26 @@
+id: wlcli
+name: wlcli
+type: project
+summary: Echtzeit-Abfahrten des Wiener öffentlichen Verkehrs direkt im Terminal. Ein Kommandozeilenwerkzeug, geschrieben in Go.
+provider:
+  name: Oqaan
+  level: community
+commercial: false
+ai: false
+urls:
+  home: https://github.com/Oqaan/wlcli
+  repo: https://github.com/Oqaan/wlcli
+access:
+  auth: none
+  license: MIT
+region: Wien
+tags:
+  - öffi
+  - cli
+  - wien
+provenance:
+  source: github
+  generated: llm
+  added: 2026-12-21
+builds_on:
+  - wiener-linien-echtzeit

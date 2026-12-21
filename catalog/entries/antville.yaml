@@ -1,0 +1,22 @@
+id: antville
+name: Antville
+type: project
+summary: System zum Hosten von Weblogs, seit 2001 in serverseitigem JavaScript geschrieben. Eines der dienstältesten Open-Source-Projekte aus Österreich.
+provider:
+  name: antville
+  level: community
+commercial: false
+ai: false
+urls:
+  home: https://antville.org
+  repo: https://github.com/antville/antville
+access:
+  auth: none
+tags:
+  - blog
+  - hosting
+  - open-source
+provenance:
+  source: github
+  generated: llm
+  added: 2026-12-21

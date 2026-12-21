@@ -1,0 +1,26 @@
+id: wiener-luft-fuer-home-assistant
+name: Wiener Luft für Home Assistant
+type: project
+summary: Von der Community gepflegte Integration für Home Assistant mit Luftgüte- und Wetterdaten des Wiener Luftmessnetzes. Nutzt offene Daten der Stadt.
+provider:
+  name: alexostleitner
+  level: community
+commercial: false
+ai: false
+urls:
+  home: https://github.com/alexostleitner/homeassistant-wiener-luft
+  repo: https://github.com/alexostleitner/homeassistant-wiener-luft
+access:
+  auth: none
+  license: MIT
+region: Wien
+tags:
+  - luftgüte
+  - home-assistant
+  - smart-home
+provenance:
+  source: github
+  generated: llm
+  added: 2026-12-21
+builds_on:
+  - wien-ogd

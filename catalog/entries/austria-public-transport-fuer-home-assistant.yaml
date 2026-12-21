@@ -1,0 +1,26 @@
+id: austria-public-transport-fuer-home-assistant
+name: Austria Public Transport für Home Assistant
+type: project
+summary: Öffentlicher Verkehr in Österreich für Home Assistant, mit Echtzeit-Abfahrten von Wiener Linien und ÖBB, Abfahrtstafeln und Störungsmeldungen. Verbindet zwei Datenquellen in einer Integration.
+provider:
+  name: slettmayer
+  level: community
+commercial: false
+ai: false
+urls:
+  home: https://github.com/slettmayer/austria-public-transport
+  repo: https://github.com/slettmayer/austria-public-transport
+access:
+  auth: none
+  license: MIT
+tags:
+  - öffi
+  - home-assistant
+  - smart-home
+provenance:
+  source: github
+  generated: llm
+  added: 2026-12-21
+builds_on:
+  - wiener-linien-echtzeit
+  - oebb-fahrplanauskunft
