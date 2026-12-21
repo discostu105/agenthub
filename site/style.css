@@ -314,6 +314,8 @@ code { font-family: ui-monospace, "Cascadia Mono", Menlo, monospace; font-size: 
   .asearch { flex: 1 1 100%; max-width: none; }
   .ascroll { display: flex; flex-basis: 100%; gap: 0.35rem 0.75rem; min-width: 0; overflow-x: auto; scrollbar-width: none; }
   .alegend { flex-wrap: nowrap; flex-basis: auto; }
-  .apanel { left: 0.5rem; right: 0.5rem; bottom: 0.5rem; width: auto; max-height: 55%; }
+  .apanel { left: 0.5rem; right: 0.5rem; bottom: 0.5rem; width: auto; max-height: 46%; padding: 0.8rem 0.9rem; }
+  .apanel h2 { font-size: 1.125rem; }
+  .apanel p { font-size: 0.875rem; }
   .atime { bottom: 0.5rem; }
 }

@@ -467,7 +467,8 @@
   function el(tag, text, cls) { var node = document.createElement(tag); if (text) node.textContent = text; if (cls) node.className = cls; return node; }
   function names(ids) {
     var list = ids.map(function (id) { return byId[id].name; });
-    return list.length > 8 ? list.slice(0, 8).join(', ') + ' und ' + (list.length - 8) + ' weitere' : list.join(', ');
+    var max = size.w < 700 ? 3 : 8;
+    return list.length > max ? list.slice(0, max).join(', ') + ' und ' + (list.length - max) + ' weitere' : list.join(', ');
   }
   function slug(text) { return text.toLowerCase().replace(/ä/g, 'ae').replace(/ö/g, 'oe').replace(/ü/g, 'ue').replace(/ß/g, 'ss').replace(/[^a-z0-9]+/g, '-'); }
 
@@ -572,6 +573,12 @@
   }
 
   function focusOn(n) {
+    // On a tall screen everything connected never fits legibly. Show the selected block at reading size instead.
+    if (S.portrait && S.view !== 'map') {
+      var c = cam();
+      c.k = (size.w - 24) / world().w; c.x = 12; c.y = 60 - n.y * c.k;
+      return draw();
+    }
     var set = Object.keys(related(n)).map(function (id) { return byId[id]; });
     var l = 1e9, t = 1e9, r = -1e9, b = -1e9, map = S.view === 'map';
     set.forEach(function (o) {
