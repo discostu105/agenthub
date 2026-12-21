@@ -58,5 +58,13 @@
   "https://github.com/martincantcode/15-minutes": {
     "reason": "Modell: No clear Austria focus: the tool is a generic pedestrian-accessibility map whose demo is Cologne, and Austria appears only in example commands (Vienna, Innsbruck) and a Tyrol elevation-data credit.",
     "date": "2026-12-21"
+  },
+  "https://github.com/monheritier/vienna-city-in-motion": {
+    "reason": "Modell: Research atlas and scenario study (PDF plus supporting QGIS files); it is not primarily a software project, API or data service",
+    "date": "2026-12-21"
+  },
+  "https://github.com/earthobservations/wetterdienst": {
+    "reason": "Modell: No clear Austria relation: the source covers German (DWD) and other European weather services, and does not name Austria or an Austrian provider in the visible text.",
+    "date": "2026-12-21"
   }
 }

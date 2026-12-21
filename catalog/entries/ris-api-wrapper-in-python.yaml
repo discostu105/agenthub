@@ -1,0 +1,35 @@
+id: ris-api-wrapper-in-python
+name: ris API wrapper in Python
+type: project
+summary: Python-Wrapper für die API des österreichischen Rechtsinformationssystems RIS mit Gesetzen und Gerichtsentscheidungen. Man kann etwa Rechtssätze zu einzelnen OGH-Entscheidungen oder VfGH-Entscheidungen nach Zeitraum abfragen.
+provider:
+  name: Philipp Thumfart
+  level: community
+commercial: false
+ai: false
+urls:
+  home: https://github.com/PhilippTh/ris-API-wrapper
+  repo: https://github.com/PhilippTh/ris-API-wrapper
+access:
+  auth: unknown
+  license: GPL-3.0
+region: AT
+tags:
+  - ris
+  - recht
+  - python
+  - api-wrapper
+  - legaltech
+keywords:
+  - austrian law
+  - legal database
+  - court rulings
+  - python wrapper
+  - legislation
+  - legal information
+  - judicial decisions
+  - constitutional court
+provenance:
+  source: github
+  generated: llm
+  added: 2026-12-21

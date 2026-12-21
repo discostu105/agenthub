@@ -1,0 +1,35 @@
+id: vienna-poi-explorer
+name: Vienna POI Explorer
+type: project
+summary: Native iOS-App in SwiftUI und MapKit zum Erkunden von Points of Interest in Wien auf Basis von Open Government Data. Das Repository enthält bislang das Projektgerüst, die Anbindung an die Datenquelle ist laut README noch geplant.
+provider:
+  name: imosudi
+  level: community
+commercial: false
+ai: false
+urls:
+  home: https://github.com/imosudi/vienna-poi-explorer
+  repo: https://github.com/imosudi/vienna-poi-explorer
+access:
+  auth: none
+  license: BSD-3-Clause
+region: Wien
+tags:
+  - ios
+  - swiftui
+  - poi
+  - open-data
+  - wien
+keywords:
+  - vienna points of interest
+  - ios app
+  - swift
+  - mapkit
+  - open government data
+  - location distance
+  - favourites
+  - city map
+provenance:
+  source: github
+  generated: llm
+  added: 2026-12-21

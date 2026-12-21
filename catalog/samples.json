@@ -167,6 +167,13 @@
     "text": "{\n  \"content\": [\n    {\n      \"uuid\": \"b2f41492-c49d-4898-b652-efc01670cf56\",\n      \"nameId\": null,\n      \"name\": \"FF Altenberg bei Linz\",\n      \"atFireDepartmentId\": \"412302\",\n      \"isVolunteer\": true,\n      \"address\": {\n        \"street\": \"\",\n        \"zipCode\": \"\",\n        \"city\": \"\",\n        \"federalState\": \"Upper Austria\",\n        \"country\": null\n      },\n      \"links\": [],\n      \"logo\": \"https://api.operation-point.jpromi.com/static/images/korpsabzeichen.svg\",\n      \"banner\": \"https://api.operation-point.jpromi.com/static/images/banner-default.jpg\"\n    }\n  ],\n  \"empty\": false,\n  \"first\": true,\n  \"last\": false,\n  \"number\": 0,",
     "cut": true
   },
+  "repeater-db": {
+    "url": "https://repeater.oevsv.at/api/site",
+    "fetched": "2026-12-21T22:24:31.774Z",
+    "format": "JSON",
+    "text": "[\n  {\n    \"uid\": 139,\n    \"site_name\": \"Kuhberg/Egelsee\",\n    \"city\": \"Krems\",\n    \"longitude\": 15.582438111305239,\n    \"latitude\": 48.41759159326165,\n    \"longitude_formated\": \"  15° 34.946'\",\n    \"latitude_formated\": \"  48° 25.055'\",\n    \"sea_level\": 397,\n    \"locator_short\": \"JN78SK\",\n    \"locator_long\": \"JN78SK90VF43FG26FE44\",\n    \"geo_prefix\": \"OE3\",\n    \"bev_gid\": 209,\n    \"geom\": {\n      \"type\": \"Point\",\n      \"crs\": {\n        \"type\": \"name\",\n        \"properties\": {\n          \"name\": \"EPSG:3857\"\n        }\n      },\n      \"coordinates\": [\n        1734629.0758681986,",
+    "cut": true
+  },
   "ris-ogd": {
     "url": "https://data.bka.gv.at/ris/api/v2.6/Bundesrecht?Applikation=BrKons&Suchworte=Datenschutz",
     "fetched": "2026-12-21T20:50:46.384Z",

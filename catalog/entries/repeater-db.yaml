@@ -1,0 +1,45 @@
+id: repeater-db
+name: repeater-db
+type: api
+summary: Datenbank mit REST-Schnittstelle für Amateurfunk-Relais, Digipeater und Baken in Österreich, betrieben vom ÖVSV. Über die öffentliche API lassen sich Standorte und Sendeparameter der Relais abfragen.
+provider:
+  name: OEVSV (Österreichischer Versuchssenderverband)
+  level: community
+commercial: false
+ai: false
+urls:
+  home: https://github.com/oevsv/repeater-db
+  repo: https://github.com/oevsv/repeater-db
+access:
+  auth: none
+  license: Apache-2.0
+  formats:
+    - REST
+    - JSON
+region: AT
+tags:
+  - amateurfunk
+  - relais
+  - oevsv
+  - postgrest
+keywords:
+  - amateur radio
+  - repeater database
+  - ham radio
+  - digipeater
+  - beacons
+  - rest api
+  - postgis
+  - radio frequencies
+  - austria
+provenance:
+  source: github
+  generated: llm
+  added: 2026-12-21
+api:
+  endpoint: https://repeater.oevsv.at/api/
+  test: https://repeater.oevsv.at/api/site
+  docs_note: Keine eigene Dokumentation gefunden. Hinweise stehen in der verlinkten Quelle.
+  evidence:
+    kind: code
+    url: https://github.com/oevsv/repeater-db
