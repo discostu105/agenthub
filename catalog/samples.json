@@ -41,6 +41,13 @@
     "text": "[\n  {\n    \"code\": 1,\n    \"type\": \"BL\",\n    \"name\": \"Burgenland\",\n    \"subRegions\": [\n      {\n        \"code\": 101,\n        \"type\": \"PB\",\n        \"name\": \"Eisenstadt(Stadt)\",\n        \"subRegions\": [],\n        \"postalCodes\": [\n          \"7000\"\n        ]\n      },\n      {\n        \"code\": 102,\n        \"type\": \"PB\",\n        \"name\": \"Rust(Stadt)\",\n        \"subRegions\": [],\n        \"postalCodes\": [\n          \"7071\"\n        ]\n      },",
     "cut": true
   },
+  "energy-charts": {
+    "url": "https://api.energy-charts.info/price?bzn=AT",
+    "fetched": "2026-12-21T21:53:26.026Z",
+    "format": "JSON",
+    "text": "{\n  \"license_info\": \"CC BY 4.0 (creativecommons.org/licenses/by/4.0) from Bundesnetzagentur | SMARD.de\",\n  \"unix_seconds\": [\n    1797807600,\n    1797808500,\n    1797809400,\n    1797810300,\n    1797811200,\n    1797812100,\n    1797813000,\n    1797813900,\n    1797814800,\n    1797815700,\n    1797816600,\n    1797817500,\n    1797818400,\n    1797819300,\n    1797820200,\n    1797821100,\n    1797822000,\n    1797822900,\n    1797823800,\n    1797824700,\n    1797825600,",
+    "cut": true
+  },
   "geosphere-data-hub": {
     "url": "https://dataset.api.hub.geosphere.at/v1/datasets",
     "fetched": "2026-12-21T20:50:46.384Z",
@@ -67,6 +74,13 @@
     "fetched": "2026-12-21T20:50:46.384Z",
     "format": "JSON",
     "text": "{\n  \"currentVersion\": 11.5,\n  \"folders\": [],\n  \"services\": [\n    {\n      \"name\": \"OGD/als_schummerung\",\n      \"type\": \"MapServer\"\n    },\n    {\n      \"name\": \"OGD/ALSGelaendeinformation_1m_UTM33N\",\n      \"type\": \"MapServer\"\n    },\n    {\n      \"name\": \"OGD/ALSHoeheninformation_1m_BMN\",\n      \"type\": \"MapServer\"\n    },\n    {\n      \"name\": \"OGD/ALSHoeheninformation_1m_UTM33N\",\n      \"type\": \"MapServer\"\n    },\n    {\n      \"name\": \"OGD/als\",\n      \"type\": \"MapServer\"\n    },",
+    "cut": true
+  },
+  "gleif-lei": {
+    "url": "https://api.gleif.org/api/v1/lei-records?filter%5Bentity.legalAddress.country%5D=AT&filter%5Bentity.registeredAs%5D=66209t",
+    "fetched": "2026-12-21T21:53:26.026Z",
+    "format": "JSON",
+    "text": "{\n  \"meta\": {\n    \"goldenCopy\": {\n      \"publishDate\": \"2026-12-21T16:00:00Z\"\n    },\n    \"pagination\": {\n      \"currentPage\": 1,\n      \"perPage\": 15,\n      \"from\": 1,\n      \"to\": 1,\n      \"total\": 1,\n      \"lastPage\": 1\n    }\n  },\n  \"links\": {\n    \"first\": \"https://api.gleif.org/api/v1/lei-records?filter%5Bentity.legalAddress.country%5D=AT&filter%5Bentity.registeredAs%5D=66209t&page%5Bnumber%5D=1&pag…\n    \"last\": \"https://api.gleif.org/api/v1/lei-records?filter%5Bentity.legalAddress.country%5D=AT&filter%5Bentity.registeredAs%5D=66209t&page%5Bnumber%5D=1&page…\n  },\n  \"data\": [\n    {\n      \"type\": \"lei-records\",\n      \"id\": \"529900ZAXBMQDIWPNB72\",\n      \"attributes\": {\n        \"lei\": \"529900ZAXBMQDIWPNB72\",",
     "cut": true
   },
   "graz-geodaten-wfs": {

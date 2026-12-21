@@ -1,0 +1,23 @@
+id: bimbambus
+name: BimBamBus
+type: project
+summary: "Karten der Öffis in Wien, Graz und Salzburg: jede Linie auf ihrer echten Strecke, gezeichnet von einem Programm aus offenen Daten."
+provider:
+  name: maps.mittenin.at
+  level: community
+commercial: false
+urls:
+  home: https://maps.mittenin.at/
+  docs: https://www.data.gv.at/applications/cf658178-bbe8-4a5d-8cfa-8abd0f7d1926
+access:
+  auth: unknown
+region: Wien
+tags:
+  - mobilität
+builds_on:
+  - wien-ogd
+since: 2026
+provenance:
+  source: datagvat
+  generated: human
+  added: 2026-12-21

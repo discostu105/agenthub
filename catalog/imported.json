@@ -4204,6 +4204,15 @@
       "land-salzburg-open-data"
     ]
   },
+  "8750e863-8c5c-4b06-b803-4e34441151a2": {
+    "status": "übersprungen",
+    "reason": "Adresse bereits im Katalog",
+    "date": "2026-12-21",
+    "year": 2026,
+    "sources": [
+      "wien-ogd"
+    ]
+  },
   "876d204c-3615-49e0-9b46-517c977f4bd7": {
     "status": "aufgenommen",
     "entry": "openvtpk",
@@ -6417,6 +6426,15 @@
     "year": 2026,
     "sources": [
       "firmenbuch-hvd"
+    ]
+  },
+  "cf658178-bbe8-4a5d-8cfa-8abd0f7d1926": {
+    "status": "aufgenommen",
+    "entry": "bimbambus",
+    "date": "2026-12-21",
+    "year": 2026,
+    "sources": [
+      "wien-ogd"
     ]
   },
   "d02f2647-5a8c-47a8-a8b8-af1ea5f9716b": {
