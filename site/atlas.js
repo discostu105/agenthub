@@ -301,6 +301,8 @@
     if (!selected) { panel.hidden = true; return; }
     var n = selected;
     panel.hidden = false;
+    // The card goes to the side away from the selected block so it does not cover it.
+    panel.classList.toggle('right', (n.x + n.w / 2) * view.k + view.x < size.w / 2);
     var close = el('button', 'Schließen', 'aclose');
     close.type = 'button';
     close.addEventListener('click', function () { select(null, null); });

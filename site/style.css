@@ -214,6 +214,7 @@ code { font-family: ui-monospace, "Cascadia Mono", Menlo, monospace; }
 #atlas:active { cursor: grabbing; }
 #atlas:focus-visible, .atlas :focus-visible { outline: 2px solid #ffffff; outline-offset: -2px; }
 .apanel { position: absolute; left: 1.25rem; bottom: 1.25rem; width: min(26rem, calc(100% - 2.5rem)); max-height: 70%; overflow: auto; padding: 1rem 1.1rem; background: #131a2e; border: 1px solid #47526d; }
+.apanel.right { left: auto; right: 1.25rem; }
 .apanel h2 { margin: 0.1rem 0 0.4rem; font-size: 1.25rem; font-weight: 700; font-stretch: 85%; color: #ffffff; }
 .apanel p { margin: 0 0 0.5rem; font-size: 0.9375rem; color: #c9d1e2; }
 .apanel .ameta, .apanel .afact { color: #8e99b0; }
