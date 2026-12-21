@@ -1,0 +1,29 @@
+id: doris-geodienste
+name: DORIS Geodienste
+type: api
+summary: Geodaten des Landes Oberösterreich als Karten- und Downloaddienste, darunter Flächenwidmung, Schutzgebiete und Infrastruktur aller Gemeinden. Die Dienste lassen sich direkt in GIS und Web-Karten einbinden.
+provider:
+  name: Land Oberösterreich
+  level: land
+commercial: false
+urls:
+  home: https://www.doris.at/
+  docs: https://doris-metadaten.ooe.gv.at/at.gv.ooe.doris.geonetwork_extern/srv/api/records/E73EC0E4-DB9F-4C44-B764-B86B47624A53
+  probe: https://ags.doris.at/arcgis/services/HVD/MapServer/WFSServer?request=GetCapabilities&service=WFS
+access:
+  auth: none
+  license: CC BY 4.0
+  formats:
+    - WFS
+    - WMS
+    - Shapefile
+region: Oberösterreich
+tags:
+  - geodaten
+  - flächenwidmung
+  - raumordnung
+  - karten
+provenance:
+  source: seed
+  generated: llm
+  added: 2026-12-21

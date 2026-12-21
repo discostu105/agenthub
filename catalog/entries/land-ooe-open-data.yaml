@@ -1,0 +1,26 @@
+id: land-ooe-open-data
+name: Open Data Land Oberösterreich
+type: api
+summary: Offene Datensätze des Landes Oberösterreich mit einer REST-Schnittstelle für die Metadaten samt OpenAPI-Beschreibung. Damit lassen sich die Datensätze des Landes maschinell auflisten und abrufen.
+provider:
+  name: Land Oberösterreich
+  level: land
+commercial: false
+urls:
+  home: https://www.land-oberoesterreich.gv.at/opendata.htm
+  spec: https://e-gov.ooe.gv.at/at.gv.ooe.ogd2-ckan/v3/api-docs
+  probe: https://e-gov.ooe.gv.at/at.gv.ooe.ogd2-ckan/v3/api-docs
+access:
+  auth: none
+  license: CC BY 4.0
+  formats:
+    - JSON
+region: Oberösterreich
+tags:
+  - open-data
+  - katalog
+  - metadaten
+provenance:
+  source: seed
+  generated: llm
+  added: 2026-12-21

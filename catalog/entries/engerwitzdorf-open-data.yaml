@@ -1,0 +1,27 @@
+id: engerwitzdorf-open-data
+name: Open Data Engerwitzdorf
+type: data-service
+summary: Mehr als 500 Datensätze der Gemeinde Engerwitzdorf zu Bevölkerung, Finanzen, Energieverbrauch der Gemeindegebäude und Infrastruktur. Viele Stände enden um 2019.
+provider:
+  name: Gemeinde Engerwitzdorf
+  level: gemeinde
+commercial: false
+urls:
+  home: https://www.data.gv.at/katalog/organization/gemeinde-engerwitzdorf
+access:
+  auth: none
+  license: CC BY 4.0
+  formats:
+    - CSV
+region: Engerwitzdorf
+tags:
+  - open-data
+  - gemeinde
+  - finanzen
+  - bevölkerung
+builds_on:
+  - data-gv-at
+provenance:
+  source: seed
+  generated: llm
+  added: 2026-12-21

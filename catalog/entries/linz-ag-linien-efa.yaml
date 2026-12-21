@@ -1,0 +1,24 @@
+id: linz-ag-linien-efa
+name: Linz AG Linien Fahrplanauskunft
+type: api
+summary: Haltestellensuche und Abfahrten der Linzer Straßenbahnen und Busse über die elektronische Fahrplanauskunft. Die Schnittstelle ist nicht aktuell offiziell dokumentiert und kann sich ändern.
+provider:
+  name: LINZ LINIEN GmbH
+  level: gemeinde
+commercial: false
+urls:
+  home: https://www.linzag.at/
+access:
+  auth: unknown
+  formats:
+    - XML
+    - JSON
+region: Linz
+tags:
+  - öffi
+  - echtzeit
+  - mobilität
+provenance:
+  source: seed
+  generated: llm
+  added: 2026-12-21

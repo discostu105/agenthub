@@ -1,0 +1,27 @@
+id: bev-stichtagsdaten
+name: BEV Stichtagsdaten
+type: data-service
+summary: Kataster mit Grundstücksverzeichnis, Verwaltungsgrenzen und Adressregister als kostenloser Download, zweimal jährlich neu erzeugt. Geeignet für Karten, Analysen und Adresssuche ohne laufende Abfragen.
+provider:
+  name: Bundesamt für Eich- und Vermessungswesen
+  level: bund
+commercial: false
+urls:
+  home: https://data.bev.gv.at/
+  docs: https://www.bev.gv.at/Services/Produkte/Kataster-und-Verzeichnisse/Kataster-Stichtagsdaten.html
+access:
+  auth: none
+  formats:
+    - GPKG
+    - DXF
+    - CSV
+region: AT
+tags:
+  - kataster
+  - adressen
+  - verwaltungsgrenzen
+  - geodaten
+provenance:
+  source: seed
+  generated: llm
+  added: 2026-12-21

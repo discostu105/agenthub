@@ -1,0 +1,22 @@
+id: hydro-ooe
+name: Hydrographischer Dienst Oberösterreich
+type: data-service
+summary: Aktuelle Wasserstände, Niederschläge und Grundwasserdaten der Messstellen in Oberösterreich. Die Werte stehen auf der Website bereit, eine dokumentierte Schnittstelle ist nicht bekannt.
+provider:
+  name: Land Oberösterreich
+  level: land
+commercial: false
+urls:
+  home: https://hydro.ooe.gv.at/
+access:
+  auth: unknown
+region: Oberösterreich
+tags:
+  - wasser
+  - pegel
+  - hochwasser
+  - umwelt
+provenance:
+  source: seed
+  generated: llm
+  added: 2026-12-21
