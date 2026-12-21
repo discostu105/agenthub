@@ -129,6 +129,23 @@ test('MCP worker speaks HTTP', async () => {
   assert.equal(note.status, 202);
 });
 
+test('MCP worker serves the site from assets and reads the catalog from them', async () => {
+  const asked = [];
+  const ASSETS = {
+    async fetch(req) {
+      const path = new URL(req.url).pathname;
+      asked.push(path);
+      if (path === '/api/v1/catalog.json') return Response.json({ entries: [{ id: 'a', name: 'Wetter API', type: 'api', summary: 'x', provider: { name: 'p' }, tags: [], urls: { home: 'h' }, access: { auth: 'none' }, status: { state: 'up' }, score: 1 }] });
+      return new Response('page', { status: path === '/' ? 200 : 404 });
+    },
+  };
+  assert.equal(await (await worker.fetch(new Request('https://x/'), { ASSETS })).text(), 'page');
+  const res = await worker.fetch(new Request('https://x/mcp', { method: 'POST', body: JSON.stringify({ jsonrpc: '2.0', id: 1, method: 'tools/call', params: { name: 'search_catalog', arguments: { query: 'wetter' } } }) }), { ASSETS });
+  assert.equal(JSON.parse((await res.json()).result.content[0].text)[0].id, 'a');
+  assert.deepEqual(asked, ['/', '/api/v1/catalog.json']);
+  assert.equal((await worker.fetch(new Request('https://x/'), {})).status, 404);
+});
+
 test('describe: OpenAPI endpoints with parameters', () => {
   const found = parseOpenApi({ paths: { '/datasets': { get: { summary: 'List <b>datasets</b>', parameters: [{ name: 'type' }, { name: 'mode' }] } }, '/x': 'broken', '/y': { post: { description: 'Create' } } } });
   assert.deepEqual(found, [

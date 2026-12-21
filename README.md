@@ -51,10 +51,17 @@ Projekten mit Repository aus GitHub-Sternen und Aktivität. Details in `score()`
 
 ## Einrichten
 
-1. **GitHub Pages:** Settings > Pages > Source auf „GitHub Actions“ stellen. Bis dahin baut der Workflow die Website, veröffentlicht sie aber nicht.
+1. **Veröffentlichung auf Cloudflare:** Website und MCP-Server laufen als ein Worker (`wrangler.toml`, Code in
+   `mcp/worker.mjs`). Statische Dateien kommen direkt aus `dist/`, nur `/mcp` läuft durch den Worker. Der Free-Plan reicht.
+   - Unter Settings > Secrets and variables > Actions die Secrets `CLOUDFLARE_API_TOKEN` (Vorlage „Edit Cloudflare Workers“)
+     und `CLOUDFLARE_ACCOUNT_ID` anlegen. Ab dann veröffentlicht die Pipeline auf Cloudflare statt auf GitHub Pages.
+   - Solange es keine eigene Domain gibt: die Variable `SITE_URL` auf die workers.dev-Adresse setzen,
+     z. B. `https://ai-hub-austria.<konto>.workers.dev`. Sie hat Vorrang vor `url` in `site.config.json`.
+   - Mit eigener Domain: die DNS-Zone ins selbe Cloudflare-Konto holen, in `wrangler.toml` die Zeile `routes` aktivieren,
+     in `site.config.json` `url` setzen und die Variable `SITE_URL` löschen. Die Adresse des MCP-Servers ist dann `<url>/mcp`.
+   - Ohne Cloudflare-Secret veröffentlicht die Pipeline wie bisher auf GitHub Pages (Settings > Pages > Source: „GitHub Actions“).
 2. **Sprachmodell:** Unter Settings > Secrets and variables > Actions das Secret `ANTHROPIC_API_KEY` anlegen. Ohne Schlüssel läuft alles außer der Aufnahme neuer Einträge. Über die Variable `ENRICH_MAX` lässt sich begrenzen, wie viele Kandidaten pro Lauf verarbeitet werden (Standard 5).
 3. **Impressum:** In `site.config.json` das Feld `imprint_html` befüllen. Dann erscheint der Link im Seitenfuß.
-4. **MCP-Server:** `cd mcp && npx wrangler deploy` mit einem Cloudflare-Konto. Die Adresse danach in `site.config.json` unter `mcp_url` eintragen.
 
 ## Lokal
 
@@ -63,6 +70,7 @@ npm ci
 npm test          # Schema, Prüfregeln, Reihung, MCP-Server
 npm run build     # schreibt dist/
 npx serve dist
+npx wrangler dev  # Website und MCP-Server zusammen unter http://localhost:8787
 ```
 
 ## Datenmodell

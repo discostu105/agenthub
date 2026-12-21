@@ -1,5 +1,7 @@
 // Minimal stateless MCP server (Streamable HTTP, JSON responses) for Cloudflare Workers.
 // Read-only: it serves the published catalog and needs no API key.
+// Deployed together with the website (wrangler.toml): only /mcp reaches this code, every other
+// path is a static file from dist/. The catalog then comes from the deployed assets themselves.
 const DEFAULT_CATALOG = 'https://discostu105.github.io/ai-hub-austria/api/v1/catalog.json';
 const PROTOCOLS = ['2025-06-18', '2025-03-26', '2024-11-05'];
 const CORS = {
@@ -137,28 +139,30 @@ export async function handleRpc(msg, getEntries, getResources = async () => []) 
   }
 }
 
-let cache = { at: 0, entries: null };
-async function loadEntries(env) {
-  if (cache.entries && Date.now() - cache.at < 5 * 60 * 1000) return cache.entries;
-  const res = await fetch(env?.CATALOG_URL ?? DEFAULT_CATALOG);
-  if (!res.ok) throw new Error(`Catalog not reachable (HTTP ${res.status})`);
-  cache = { at: Date.now(), entries: (await res.json()).entries };
-  return cache.entries;
+// With the ASSETS binding the catalog is part of the deployment and never changes while an isolate lives.
+// Without it (worker deployed on its own, tests) it is fetched from CATALOG_URL and kept for five minutes.
+const caches = new Map();
+async function loadJson(env, file, field) {
+  const hit = caches.get(file);
+  if (hit && (env?.ASSETS || Date.now() - hit.at < 5 * 60 * 1000)) return hit.value;
+  const res = env?.ASSETS
+    ? await env.ASSETS.fetch(new Request(`https://assets.local/api/v1/${file}`))
+    : await fetch((env?.CATALOG_URL ?? DEFAULT_CATALOG).replace(/catalog\.json$/, file));
+  if (!res.ok) throw new Error(`${file} not reachable (HTTP ${res.status})`);
+  const value = (await res.json())[field];
+  caches.set(file, { at: Date.now(), value });
+  return value;
 }
-
-let resourceCache = { at: 0, resources: null };
-async function loadResources(env) {
-  if (resourceCache.resources && Date.now() - resourceCache.at < 5 * 60 * 1000) return resourceCache.resources;
-  const res = await fetch((env?.CATALOG_URL ?? DEFAULT_CATALOG).replace(/catalog\.json$/, 'resources.json'));
-  if (!res.ok) throw new Error(`Resources not reachable (HTTP ${res.status})`);
-  resourceCache = { at: Date.now(), resources: (await res.json()).resources };
-  return resourceCache.resources;
-}
+const loadEntries = (env) => loadJson(env, 'catalog.json', 'entries');
+const loadResources = (env) => loadJson(env, 'resources.json', 'resources');
 
 const json = (body, status = 200) => new Response(JSON.stringify(body), { status, headers: { 'content-type': 'application/json', ...CORS } });
 
 export default {
   async fetch(request, env) {
+    if (new URL(request.url).pathname !== '/mcp') {
+      return env?.ASSETS ? env.ASSETS.fetch(request) : new Response('Not found', { status: 404 });
+    }
     if (request.method === 'OPTIONS') return new Response(null, { status: 204, headers: CORS });
     if (request.method !== 'POST') {
       return new Response('AI Hub Austria MCP server. Send JSON-RPC via POST.', { status: 405, headers: { allow: 'POST, OPTIONS', ...CORS } });

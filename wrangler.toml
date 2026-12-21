@@ -1,0 +1,15 @@
+# Website and MCP server as one Cloudflare Worker. Deployed by .github/workflows/pipeline.yml.
+# Static files from dist/ are served directly (free, not counted as requests);
+# only /mcp runs the worker code in mcp/worker.mjs.
+name = "ai-hub-austria"
+main = "mcp/worker.mjs"
+compatibility_date = "2026-01-01"
+
+[assets]
+directory = "./dist"
+binding = "ASSETS"
+not_found_handling = "404-page"
+run_worker_first = ["/mcp"]
+
+# Own domain: once its DNS zone is in the same Cloudflare account, uncomment and set it here.
+# routes = [{ pattern = "example.at", custom_domain = true }]

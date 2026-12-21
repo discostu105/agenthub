@@ -8,6 +8,7 @@ import { ROOT, CATALOG, loadEntries, catalogErrors, readJson, writeJson } from '
 const DIST = join(ROOT, 'dist');
 const config = readJson(join(ROOT, 'site.config.json'));
 const SITE_URL = (process.env.SITE_URL ?? config.url).replace(/\/$/, '');
+const MCP_URL = process.env.MCP_URL ?? config.mcp_url;
 
 const TYPE_LABEL = { api: 'API', 'data-service': 'Datendienst', project: 'Projekt', product: 'Produkt' };
 const LEVEL_LABEL = { bund: 'Bund', land: 'Länder', gemeinde: 'Gemeinde', forschung: 'Forschung', community: 'Community', unternehmen: 'Unternehmen' };
@@ -350,8 +351,8 @@ ${row('api/v1/schema.json', 'JSON Schema eines Eintrags')}
 <p>Unter <a href="../llms.txt"><code>/llms.txt</code></a> steht der Katalog als eine Textdatei: je Eintrag eine Zeile mit Name, Art, Anbieter, Beschreibung und der Adresse des JSON. Gedacht für Sprachmodelle, die sich schnell einen Überblick holen.</p>
 
 <h2 id="mcp">MCP-Server</h2>
-${config.mcp_url
-    ? `<p>Der MCP-Server läuft unter <code>${esc(config.mcp_url)}</code> und bietet vier Werkzeuge: <code>search_catalog</code>, <code>search_resources</code>, <code>get_entry</code> und <code>list_related</code>.</p>`
+${MCP_URL
+    ? `<p>Der MCP-Server läuft unter <code>${esc(MCP_URL)}</code> und bietet vier Werkzeuge: <code>search_catalog</code>, <code>search_resources</code>, <code>get_entry</code> und <code>list_related</code>.</p>`
     : `<p>Ein MCP-Server mit vier Werkzeugen (<code>search_catalog</code>, <code>search_resources</code>, <code>get_entry</code>, <code>list_related</code>) liegt fertig im Repository unter <a href="${esc(config.repo)}/tree/main/mcp"><code>mcp/</code></a>. Er ist noch nicht öffentlich gehostet. Wer ihn selbst betreiben will, braucht ein Cloudflare-Konto und <code>npx wrangler deploy</code> im Ordner <code>mcp</code>.</p>`}
 
 <h2 id="daten">Die Rohdaten</h2>
@@ -526,7 +527,7 @@ function llmsTxt(items) {
 Der gesamte Katalog liegt als JSON unter ${SITE_URL}/api/v1/catalog.json, das Schema eines Eintrags unter ${SITE_URL}/api/v1/schema.json.
 Felder je Eintrag: urls (home, docs, spec, repo), access (auth, license, formats), builds_on und used_by (Abhängigkeiten zwischen Einträgen), status, score.
 Einzelne Endpunkte, Kartenebenen und Datensätze der Quellen stehen im Feld resources der Einzeleinträge und gesammelt unter ${SITE_URL}/api/v1/resources.json.
-${config.mcp_url ? `MCP-Server: ${config.mcp_url}\n` : ''}
+${MCP_URL ? `MCP-Server: ${MCP_URL}\n` : ''}
 ## Einträge
 
 ${lines.join('\n')}
