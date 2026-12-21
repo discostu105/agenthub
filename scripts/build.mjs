@@ -248,7 +248,7 @@ function resourcesSection(e) {
     return `<li data-text="${esc([r.name, r.title, r.description].filter(Boolean).join(' ').toLowerCase())}">
       <span class="rtitle">${r.url ? `<a href="${esc(r.url)}" rel="noopener">${label}</a>` : label}</span>
       ${r.title && r.name && r.kind !== 'dataset' ? `<code>${esc(r.name)}</code>` : ''}
-      ${r.description ? `<p>${esc(r.description)}</p>` : ''}
+      ${r.description && r.description !== r.title ? `<p>${esc(r.description)}</p>` : ''}
       ${meta ? `<span class="rmeta">${esc(meta)}</span>` : ''}
     </li>`;
   }).join('\n');
