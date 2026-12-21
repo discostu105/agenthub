@@ -1,0 +1,109 @@
+{
+  "fetched": "2026-12-21T12:57:31.650Z",
+  "sources": [
+    {
+      "kind": "openapi",
+      "url": "https://dataset.api.hub.geosphere.at/v1/openapi.json",
+      "ok": true,
+      "count": 16
+    }
+  ],
+  "resources": [
+    {
+      "kind": "endpoint",
+      "name": "GET /datasets",
+      "title": "View And Filter All Available Datasets",
+      "description": "Parameter: type, mode"
+    },
+    {
+      "kind": "endpoint",
+      "name": "GET /grid/historical/{resource_id}/metadata",
+      "title": "Historical Grid Metadata",
+      "description": "Parameter: resource_id"
+    },
+    {
+      "kind": "endpoint",
+      "name": "GET /grid/historical/{resource_id}/metadata/parameters",
+      "title": "Historical Grid Parameter Metadata Csv",
+      "description": "Parameter: resource_id, filename"
+    },
+    {
+      "kind": "endpoint",
+      "name": "GET /grid/historical/{resource_id}",
+      "title": "Historical Grid Data",
+      "description": "Parameter: resource_id, parameters, start, end, bbox, output_format, filename"
+    },
+    {
+      "kind": "endpoint",
+      "name": "GET /grid/forecast/{resource_id}/metadata",
+      "title": "Grid Forecast Metadata",
+      "description": "Parameter: resource_id"
+    },
+    {
+      "kind": "endpoint",
+      "name": "GET /grid/forecast/{resource_id}",
+      "title": "Grid Forecast Data",
+      "description": "Parameter: resource_id, parameters, bbox, forecast_offset, start, end, output_format, filename"
+    },
+    {
+      "kind": "endpoint",
+      "name": "GET /timeseries/historical/{resource_id}/metadata",
+      "title": "Historical Timeseries Metadata",
+      "description": "Parameter: resource_id"
+    },
+    {
+      "kind": "endpoint",
+      "name": "GET /timeseries/historical/{resource_id}",
+      "title": "Historical Timeseries",
+      "description": "Parameter: resource_id, parameters, start, end, lat_lon, output_format, filename"
+    },
+    {
+      "kind": "endpoint",
+      "name": "GET /timeseries/forecast/{resource_id}/metadata",
+      "title": "Timeseries Forecast Metadata",
+      "description": "Parameter: resource_id"
+    },
+    {
+      "kind": "endpoint",
+      "name": "GET /timeseries/forecast/{resource_id}",
+      "title": "Timeseries Forecast",
+      "description": "Parameter: resource_id, parameters, lat_lon, forecast_offset, start, end, output_format, filename"
+    },
+    {
+      "kind": "endpoint",
+      "name": "GET /station/{mode}/{resource_id}/filter",
+      "title": "Filter Stations",
+      "description": "Parameter: resource_id, mode, id, name, state, start_date, end_date, min_altitude, max_altitude, has_sunshine, has_global_radiation, is_active"
+    },
+    {
+      "kind": "endpoint",
+      "name": "GET /station/historical/{resource_id}/metadata",
+      "title": "Historical Station Metadata",
+      "description": "Parameter: resource_id"
+    },
+    {
+      "kind": "endpoint",
+      "name": "GET /station/historical/{resource_id}/metadata/{mdtype}",
+      "title": "Historical Station Metadata Csv",
+      "description": "Parameter: mdtype, resource_id, filename"
+    },
+    {
+      "kind": "endpoint",
+      "name": "GET /station/historical/{resource_id}",
+      "title": "Historical Station Data",
+      "description": "Parameter: resource_id, parameters, start, end, station_ids, output_format, filename"
+    },
+    {
+      "kind": "endpoint",
+      "name": "GET /station/current/{resource_id}/metadata",
+      "title": "Current Station Metadata",
+      "description": "Parameter: resource_id"
+    },
+    {
+      "kind": "endpoint",
+      "name": "GET /station/current/{resource_id}",
+      "title": "Current Station Data",
+      "description": "Parameter: resource_id, parameters, station_ids, output_format, filename"
+    }
+  ]
+}

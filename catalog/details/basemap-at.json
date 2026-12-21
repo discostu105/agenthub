@@ -1,0 +1,55 @@
+{
+  "fetched": "2026-12-21T12:57:31.650Z",
+  "sources": [
+    {
+      "kind": "wmts",
+      "url": "https://basemap.at/wmts/1.0.0/WMTSCapabilities.xml",
+      "ok": true,
+      "count": 7
+    }
+  ],
+  "resources": [
+    {
+      "kind": "layer",
+      "name": "geolandbasemap",
+      "title": "Geoland Basemap",
+      "description": "Basemap von &#214;sterreich in Farbe"
+    },
+    {
+      "kind": "layer",
+      "name": "bmapoverlay",
+      "title": "Geoland Basemap Overlay",
+      "description": "Basemap von &#214;sterreich nur Beschriftung als transparenter Layer"
+    },
+    {
+      "kind": "layer",
+      "name": "bmapgrau",
+      "title": "Geoland Basemap Grau",
+      "description": "Basemap von &#214;sterreich in Grau"
+    },
+    {
+      "kind": "layer",
+      "name": "bmaphidpi",
+      "title": "Basemap High DPI",
+      "description": "Basemap mit 512x512px Kacheln f&#x00FC;r Unterst&#x00FC;tzung von User Endger&#x00E4;ten mit high dpi Displays (iPad retina, smartphones mit HD Aufl&#x00F6;sung)"
+    },
+    {
+      "kind": "layer",
+      "name": "bmaporthofoto30cm",
+      "title": "Geoland Basemap Orthofoto",
+      "description": "Basemap als farbiges Orthofoto"
+    },
+    {
+      "kind": "layer",
+      "name": "bmapgelaende",
+      "title": "Geoland Basemap Gel&#228;nde",
+      "description": "Basemap Gel&#228;ndedarstellung von &#214;sterreich in Grau"
+    },
+    {
+      "kind": "layer",
+      "name": "bmapoberflaeche",
+      "title": "Geoland Basemap Oberfl&#228;che",
+      "description": "Basemap Oberfl&#228;chendarstellung von &#214;sterreich in Grau"
+    }
+  ]
+}

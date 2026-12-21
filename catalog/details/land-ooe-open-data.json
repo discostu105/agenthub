@@ -1,0 +1,29 @@
+{
+  "fetched": "2026-12-21T12:57:31.650Z",
+  "sources": [
+    {
+      "kind": "openapi",
+      "url": "https://e-gov.ooe.gv.at/at.gv.ooe.ogd2-ckan/v3/api-docs",
+      "ok": true,
+      "count": 3
+    }
+  ],
+  "resources": [
+    {
+      "kind": "endpoint",
+      "name": "GET /notice"
+    },
+    {
+      "kind": "endpoint",
+      "name": "GET /api/{metadataIdentifier}",
+      "title": "findByMetadataIdentifier",
+      "description": "When dataset is active, details are returned. When dataset is inactive (or was deleted) a 404 response (not found) is returned. Parameter: metadataIdentifier"
+    },
+    {
+      "kind": "endpoint",
+      "name": "GET /api/",
+      "title": "getOverviewList",
+      "description": "Returns a list of ID1: metadata_identifiers representing active, inactive and deleted datasets. If there are no datasets identified, an empty list is returned. Parameter: since_time"
+    }
+  ]
+}
