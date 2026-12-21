@@ -1,0 +1,1791 @@
+{
+  "fetched": "2026-12-21T14:26:17.972Z",
+  "sources": [
+    {
+      "kind": "datagvat-publishers",
+      "url": "https://www.data.gv.at/api/hub/search/search?filter=dataset",
+      "level": "gemeinde",
+      "land": "Steiermark",
+      "ok": true,
+      "count": 222
+    }
+  ],
+  "resources": [
+    {
+      "kind": "publisher",
+      "name": "Graz",
+      "title": "Graz",
+      "description": "306 Datensätze auf data.gv.at",
+      "url": "https://www.data.gv.at/datasets?locale=de&query=Graz",
+      "count": 306
+    },
+    {
+      "kind": "publisher",
+      "name": "Leoben",
+      "title": "Leoben",
+      "description": "253 Datensätze auf data.gv.at",
+      "url": "https://www.data.gv.at/datasets?locale=de&query=Leoben",
+      "count": 253
+    },
+    {
+      "kind": "publisher",
+      "name": "Kapfenberg",
+      "title": "Kapfenberg",
+      "description": "72 Datensätze auf data.gv.at",
+      "url": "https://www.data.gv.at/datasets?locale=de&query=Kapfenberg",
+      "count": 72
+    },
+    {
+      "kind": "publisher",
+      "name": "Trofaiach",
+      "title": "Trofaiach",
+      "description": "72 Datensätze auf data.gv.at",
+      "url": "https://www.data.gv.at/datasets?locale=de&query=Trofaiach",
+      "count": 72
+    },
+    {
+      "kind": "publisher",
+      "name": "Gratwein-Straßengel",
+      "title": "Gratwein-Straßengel",
+      "description": "71 Datensätze auf data.gv.at",
+      "url": "https://www.data.gv.at/datasets?locale=de&query=Gratwein-Stra%C3%9Fengel",
+      "count": 71
+    },
+    {
+      "kind": "publisher",
+      "name": "Gnas",
+      "title": "Gnas",
+      "description": "58 Datensätze auf data.gv.at",
+      "url": "https://www.data.gv.at/datasets?locale=de&query=Gnas",
+      "count": 58
+    },
+    {
+      "kind": "publisher",
+      "name": "Feldbach",
+      "title": "Feldbach",
+      "description": "53 Datensätze auf data.gv.at",
+      "url": "https://www.data.gv.at/datasets?locale=de&query=Feldbach",
+      "count": 53
+    },
+    {
+      "kind": "publisher",
+      "name": "Fohnsdorf",
+      "title": "Fohnsdorf",
+      "description": "51 Datensätze auf data.gv.at",
+      "url": "https://www.data.gv.at/datasets?locale=de&query=Fohnsdorf",
+      "count": 51
+    },
+    {
+      "kind": "publisher",
+      "name": "Fehring",
+      "title": "Fehring",
+      "description": "50 Datensätze auf data.gv.at",
+      "url": "https://www.data.gv.at/datasets?locale=de&query=Fehring",
+      "count": 50
+    },
+    {
+      "kind": "publisher",
+      "name": "Bruck an der Mur",
+      "title": "Bruck an der Mur",
+      "description": "49 Datensätze auf data.gv.at",
+      "url": "https://www.data.gv.at/datasets?locale=de&query=Bruck%20an%20der%20Mur",
+      "count": 49
+    },
+    {
+      "kind": "publisher",
+      "name": "Hart bei Graz",
+      "title": "Hart bei Graz",
+      "description": "49 Datensätze auf data.gv.at",
+      "url": "https://www.data.gv.at/datasets?locale=de&query=Hart%20bei%20Graz",
+      "count": 49
+    },
+    {
+      "kind": "publisher",
+      "name": "Zeltweg",
+      "title": "Zeltweg",
+      "description": "49 Datensätze auf data.gv.at",
+      "url": "https://www.data.gv.at/datasets?locale=de&query=Zeltweg",
+      "count": 49
+    },
+    {
+      "kind": "publisher",
+      "name": "Gleinstätten",
+      "title": "Gleinstätten",
+      "description": "48 Datensätze auf data.gv.at",
+      "url": "https://www.data.gv.at/datasets?locale=de&query=Gleinst%C3%A4tten",
+      "count": 48
+    },
+    {
+      "kind": "publisher",
+      "name": "Hartberg",
+      "title": "Hartberg",
+      "description": "47 Datensätze auf data.gv.at",
+      "url": "https://www.data.gv.at/datasets?locale=de&query=Hartberg",
+      "count": 47
+    },
+    {
+      "kind": "publisher",
+      "name": "Eisenerz",
+      "title": "Eisenerz",
+      "description": "46 Datensätze auf data.gv.at",
+      "url": "https://www.data.gv.at/datasets?locale=de&query=Eisenerz",
+      "count": 46
+    },
+    {
+      "kind": "publisher",
+      "name": "Gratkorn",
+      "title": "Gratkorn",
+      "description": "46 Datensätze auf data.gv.at",
+      "url": "https://www.data.gv.at/datasets?locale=de&query=Gratkorn",
+      "count": 46
+    },
+    {
+      "kind": "publisher",
+      "name": "Hitzendorf",
+      "title": "Hitzendorf",
+      "description": "44 Datensätze auf data.gv.at",
+      "url": "https://www.data.gv.at/datasets?locale=de&query=Hitzendorf",
+      "count": 44
+    },
+    {
+      "kind": "publisher",
+      "name": "Kindberg",
+      "title": "Kindberg",
+      "description": "44 Datensätze auf data.gv.at",
+      "url": "https://www.data.gv.at/datasets?locale=de&query=Kindberg",
+      "count": 44
+    },
+    {
+      "kind": "publisher",
+      "name": "Leibnitz",
+      "title": "Leibnitz",
+      "description": "44 Datensätze auf data.gv.at",
+      "url": "https://www.data.gv.at/datasets?locale=de&query=Leibnitz",
+      "count": 44
+    },
+    {
+      "kind": "publisher",
+      "name": "Gleisdorf",
+      "title": "Gleisdorf",
+      "description": "43 Datensätze auf data.gv.at",
+      "url": "https://www.data.gv.at/datasets?locale=de&query=Gleisdorf",
+      "count": 43
+    },
+    {
+      "kind": "publisher",
+      "name": "Knittelfeld",
+      "title": "Knittelfeld",
+      "description": "43 Datensätze auf data.gv.at",
+      "url": "https://www.data.gv.at/datasets?locale=de&query=Knittelfeld",
+      "count": 43
+    },
+    {
+      "kind": "publisher",
+      "name": "Pölfing-Brunn",
+      "title": "Pölfing-Brunn",
+      "description": "43 Datensätze auf data.gv.at",
+      "url": "https://www.data.gv.at/datasets?locale=de&query=P%C3%B6lfing-Brunn",
+      "count": 43
+    },
+    {
+      "kind": "publisher",
+      "name": "Frohnleiten",
+      "title": "Frohnleiten",
+      "description": "42 Datensätze auf data.gv.at",
+      "url": "https://www.data.gv.at/datasets?locale=de&query=Frohnleiten",
+      "count": 42
+    },
+    {
+      "kind": "publisher",
+      "name": "Langenwang",
+      "title": "Langenwang",
+      "description": "42 Datensätze auf data.gv.at",
+      "url": "https://www.data.gv.at/datasets?locale=de&query=Langenwang",
+      "count": 42
+    },
+    {
+      "kind": "publisher",
+      "name": "Mürzzuschlag",
+      "title": "Mürzzuschlag",
+      "description": "42 Datensätze auf data.gv.at",
+      "url": "https://www.data.gv.at/datasets?locale=de&query=M%C3%BCrzzuschlag",
+      "count": 42
+    },
+    {
+      "kind": "publisher",
+      "name": "Wenigzell",
+      "title": "Wenigzell",
+      "description": "42 Datensätze auf data.gv.at",
+      "url": "https://www.data.gv.at/datasets?locale=de&query=Wenigzell",
+      "count": 42
+    },
+    {
+      "kind": "publisher",
+      "name": "Bärnbach",
+      "title": "Bärnbach",
+      "description": "41 Datensätze auf data.gv.at",
+      "url": "https://www.data.gv.at/datasets?locale=de&query=B%C3%A4rnbach",
+      "count": 41
+    },
+    {
+      "kind": "publisher",
+      "name": "Fernitz-Mellach",
+      "title": "Fernitz-Mellach",
+      "description": "41 Datensätze auf data.gv.at",
+      "url": "https://www.data.gv.at/datasets?locale=de&query=Fernitz-Mellach",
+      "count": 41
+    },
+    {
+      "kind": "publisher",
+      "name": "Gössendorf",
+      "title": "Gössendorf",
+      "description": "41 Datensätze auf data.gv.at",
+      "url": "https://www.data.gv.at/datasets?locale=de&query=G%C3%B6ssendorf",
+      "count": 41
+    },
+    {
+      "kind": "publisher",
+      "name": "Murau",
+      "title": "Murau",
+      "description": "41 Datensätze auf data.gv.at",
+      "url": "https://www.data.gv.at/datasets?locale=de&query=Murau",
+      "count": 41
+    },
+    {
+      "kind": "publisher",
+      "name": "Raaba-Grambach",
+      "title": "Raaba-Grambach",
+      "description": "41 Datensätze auf data.gv.at",
+      "url": "https://www.data.gv.at/datasets?locale=de&query=Raaba-Grambach",
+      "count": 41
+    },
+    {
+      "kind": "publisher",
+      "name": "Sankt Stefan ob Stainz",
+      "title": "Sankt Stefan ob Stainz",
+      "description": "41 Datensätze auf data.gv.at",
+      "url": "https://www.data.gv.at/datasets?locale=de&query=Sankt%20Stefan%20ob%20Stainz",
+      "count": 41
+    },
+    {
+      "kind": "publisher",
+      "name": "Bad Aussee",
+      "title": "Bad Aussee",
+      "description": "40 Datensätze auf data.gv.at",
+      "url": "https://www.data.gv.at/datasets?locale=de&query=Bad%20Aussee",
+      "count": 40
+    },
+    {
+      "kind": "publisher",
+      "name": "Edelsbach bei Feldbach",
+      "title": "Edelsbach bei Feldbach",
+      "description": "40 Datensätze auf data.gv.at",
+      "url": "https://www.data.gv.at/datasets?locale=de&query=Edelsbach%20bei%20Feldbach",
+      "count": 40
+    },
+    {
+      "kind": "publisher",
+      "name": "Fladnitz an der Teichalm",
+      "title": "Fladnitz an der Teichalm",
+      "description": "40 Datensätze auf data.gv.at",
+      "url": "https://www.data.gv.at/datasets?locale=de&query=Fladnitz%20an%20der%20Teichalm",
+      "count": 40
+    },
+    {
+      "kind": "publisher",
+      "name": "Kumberg",
+      "title": "Kumberg",
+      "description": "40 Datensätze auf data.gv.at",
+      "url": "https://www.data.gv.at/datasets?locale=de&query=Kumberg",
+      "count": 40
+    },
+    {
+      "kind": "publisher",
+      "name": "Lobmingtal",
+      "title": "Lobmingtal",
+      "description": "40 Datensätze auf data.gv.at",
+      "url": "https://www.data.gv.at/datasets?locale=de&query=Lobmingtal",
+      "count": 40
+    },
+    {
+      "kind": "publisher",
+      "name": "Markt Hartmannsdorf",
+      "title": "Markt Hartmannsdorf",
+      "description": "40 Datensätze auf data.gv.at",
+      "url": "https://www.data.gv.at/datasets?locale=de&query=Markt%20Hartmannsdorf",
+      "count": 40
+    },
+    {
+      "kind": "publisher",
+      "name": "Obdach",
+      "title": "Obdach",
+      "description": "40 Datensätze auf data.gv.at",
+      "url": "https://www.data.gv.at/datasets?locale=de&query=Obdach",
+      "count": 40
+    },
+    {
+      "kind": "publisher",
+      "name": "Riegersburg",
+      "title": "Riegersburg",
+      "description": "40 Datensätze auf data.gv.at",
+      "url": "https://www.data.gv.at/datasets?locale=de&query=Riegersburg",
+      "count": 40
+    },
+    {
+      "kind": "publisher",
+      "name": "Großwilfersdorf",
+      "title": "Großwilfersdorf",
+      "description": "39 Datensätze auf data.gv.at",
+      "url": "https://www.data.gv.at/datasets?locale=de&query=Gro%C3%9Fwilfersdorf",
+      "count": 39
+    },
+    {
+      "kind": "publisher",
+      "name": "Gutenberg-Stenzengreith",
+      "title": "Gutenberg-Stenzengreith",
+      "description": "39 Datensätze auf data.gv.at",
+      "url": "https://www.data.gv.at/datasets?locale=de&query=Gutenberg-Stenzengreith",
+      "count": 39
+    },
+    {
+      "kind": "publisher",
+      "name": "Pinggau",
+      "title": "Pinggau",
+      "description": "39 Datensätze auf data.gv.at",
+      "url": "https://www.data.gv.at/datasets?locale=de&query=Pinggau",
+      "count": 39
+    },
+    {
+      "kind": "publisher",
+      "name": "Albersdorf-Prebuch",
+      "title": "Albersdorf-Prebuch",
+      "description": "38 Datensätze auf data.gv.at",
+      "url": "https://www.data.gv.at/datasets?locale=de&query=Albersdorf-Prebuch",
+      "count": 38
+    },
+    {
+      "kind": "publisher",
+      "name": "Birkfeld",
+      "title": "Birkfeld",
+      "description": "38 Datensätze auf data.gv.at",
+      "url": "https://www.data.gv.at/datasets?locale=de&query=Birkfeld",
+      "count": 38
+    },
+    {
+      "kind": "publisher",
+      "name": "Kobenz",
+      "title": "Kobenz",
+      "description": "38 Datensätze auf data.gv.at",
+      "url": "https://www.data.gv.at/datasets?locale=de&query=Kobenz",
+      "count": 38
+    },
+    {
+      "kind": "publisher",
+      "name": "Köflach",
+      "title": "Köflach",
+      "description": "38 Datensätze auf data.gv.at",
+      "url": "https://www.data.gv.at/datasets?locale=de&query=K%C3%B6flach",
+      "count": 38
+    },
+    {
+      "kind": "publisher",
+      "name": "Lassing",
+      "title": "Lassing",
+      "description": "38 Datensätze auf data.gv.at",
+      "url": "https://www.data.gv.at/datasets?locale=de&query=Lassing",
+      "count": 38
+    },
+    {
+      "kind": "publisher",
+      "name": "Passail",
+      "title": "Passail",
+      "description": "38 Datensätze auf data.gv.at",
+      "url": "https://www.data.gv.at/datasets?locale=de&query=Passail",
+      "count": 38
+    },
+    {
+      "kind": "publisher",
+      "name": "Schladming",
+      "title": "Schladming",
+      "description": "38 Datensätze auf data.gv.at",
+      "url": "https://www.data.gv.at/datasets?locale=de&query=Schladming",
+      "count": 38
+    },
+    {
+      "kind": "publisher",
+      "name": "Übelbach",
+      "title": "Übelbach",
+      "description": "38 Datensätze auf data.gv.at",
+      "url": "https://www.data.gv.at/datasets?locale=de&query=%C3%9Cbelbach",
+      "count": 38
+    },
+    {
+      "kind": "publisher",
+      "name": "Weiz",
+      "title": "Weiz",
+      "description": "38 Datensätze auf data.gv.at",
+      "url": "https://www.data.gv.at/datasets?locale=de&query=Weiz",
+      "count": 38
+    },
+    {
+      "kind": "publisher",
+      "name": "Kalsdorf bei Graz",
+      "title": "Kalsdorf bei Graz",
+      "description": "37 Datensätze auf data.gv.at",
+      "url": "https://www.data.gv.at/datasets?locale=de&query=Kalsdorf%20bei%20Graz",
+      "count": 37
+    },
+    {
+      "kind": "publisher",
+      "name": "Krottendorf-Gaisfeld",
+      "title": "Krottendorf-Gaisfeld",
+      "description": "37 Datensätze auf data.gv.at",
+      "url": "https://www.data.gv.at/datasets?locale=de&query=Krottendorf-Gaisfeld",
+      "count": 37
+    },
+    {
+      "kind": "publisher",
+      "name": "Sankt Gallen",
+      "title": "Sankt Gallen",
+      "description": "37 Datensätze auf data.gv.at",
+      "url": "https://www.data.gv.at/datasets?locale=de&query=Sankt%20Gallen",
+      "count": 37
+    },
+    {
+      "kind": "publisher",
+      "name": "Sankt Georgen am Kreischberg",
+      "title": "Sankt Georgen am Kreischberg",
+      "description": "37 Datensätze auf data.gv.at",
+      "url": "https://www.data.gv.at/datasets?locale=de&query=Sankt%20Georgen%20am%20Kreischberg",
+      "count": 37
+    },
+    {
+      "kind": "publisher",
+      "name": "Sankt Stefan im Rosental",
+      "title": "Sankt Stefan im Rosental",
+      "description": "37 Datensätze auf data.gv.at",
+      "url": "https://www.data.gv.at/datasets?locale=de&query=Sankt%20Stefan%20im%20Rosental",
+      "count": 37
+    },
+    {
+      "kind": "publisher",
+      "name": "Scheifling",
+      "title": "Scheifling",
+      "description": "37 Datensätze auf data.gv.at",
+      "url": "https://www.data.gv.at/datasets?locale=de&query=Scheifling",
+      "count": 37
+    },
+    {
+      "kind": "publisher",
+      "name": "Schwarzautal",
+      "title": "Schwarzautal",
+      "description": "37 Datensätze auf data.gv.at",
+      "url": "https://www.data.gv.at/datasets?locale=de&query=Schwarzautal",
+      "count": 37
+    },
+    {
+      "kind": "publisher",
+      "name": "Spielberg",
+      "title": "Spielberg",
+      "description": "37 Datensätze auf data.gv.at",
+      "url": "https://www.data.gv.at/datasets?locale=de&query=Spielberg",
+      "count": 37
+    },
+    {
+      "kind": "publisher",
+      "name": "St. Kathrein am Hauenstein",
+      "title": "St. Kathrein am Hauenstein",
+      "description": "37 Datensätze auf data.gv.at",
+      "url": "https://www.data.gv.at/datasets?locale=de&query=St.%20Kathrein%20am%20Hauenstein",
+      "count": 37
+    },
+    {
+      "kind": "publisher",
+      "name": "St. Peter am Kammersberg",
+      "title": "St. Peter am Kammersberg",
+      "description": "37 Datensätze auf data.gv.at",
+      "url": "https://www.data.gv.at/datasets?locale=de&query=St.%20Peter%20am%20Kammersberg",
+      "count": 37
+    },
+    {
+      "kind": "publisher",
+      "name": "Thal",
+      "title": "Thal",
+      "description": "37 Datensätze auf data.gv.at",
+      "url": "https://www.data.gv.at/datasets?locale=de&query=Thal",
+      "count": 37
+    },
+    {
+      "kind": "publisher",
+      "name": "Unterlamm",
+      "title": "Unterlamm",
+      "description": "37 Datensätze auf data.gv.at",
+      "url": "https://www.data.gv.at/datasets?locale=de&query=Unterlamm",
+      "count": 37
+    },
+    {
+      "kind": "publisher",
+      "name": "Weinitzen",
+      "title": "Weinitzen",
+      "description": "37 Datensätze auf data.gv.at",
+      "url": "https://www.data.gv.at/datasets?locale=de&query=Weinitzen",
+      "count": 37
+    },
+    {
+      "kind": "publisher",
+      "name": "Wettmannstätten",
+      "title": "Wettmannstätten",
+      "description": "37 Datensätze auf data.gv.at",
+      "url": "https://www.data.gv.at/datasets?locale=de&query=Wettmannst%C3%A4tten",
+      "count": 37
+    },
+    {
+      "kind": "publisher",
+      "name": "Aich",
+      "title": "Aich",
+      "description": "36 Datensätze auf data.gv.at",
+      "url": "https://www.data.gv.at/datasets?locale=de&query=Aich",
+      "count": 36
+    },
+    {
+      "kind": "publisher",
+      "name": "Bad Gleichenberg",
+      "title": "Bad Gleichenberg",
+      "description": "36 Datensätze auf data.gv.at",
+      "url": "https://www.data.gv.at/datasets?locale=de&query=Bad%20Gleichenberg",
+      "count": 36
+    },
+    {
+      "kind": "publisher",
+      "name": "Edelschrott",
+      "title": "Edelschrott",
+      "description": "36 Datensätze auf data.gv.at",
+      "url": "https://www.data.gv.at/datasets?locale=de&query=Edelschrott",
+      "count": 36
+    },
+    {
+      "kind": "publisher",
+      "name": "Halbenrain",
+      "title": "Halbenrain",
+      "description": "36 Datensätze auf data.gv.at",
+      "url": "https://www.data.gv.at/datasets?locale=de&query=Halbenrain",
+      "count": 36
+    },
+    {
+      "kind": "publisher",
+      "name": "Hartl",
+      "title": "Hartl",
+      "description": "36 Datensätze auf data.gv.at",
+      "url": "https://www.data.gv.at/datasets?locale=de&query=Hartl",
+      "count": 36
+    },
+    {
+      "kind": "publisher",
+      "name": "Ilztal",
+      "title": "Ilztal",
+      "description": "36 Datensätze auf data.gv.at",
+      "url": "https://www.data.gv.at/datasets?locale=de&query=Ilztal",
+      "count": 36
+    },
+    {
+      "kind": "publisher",
+      "name": "Judenburg",
+      "title": "Judenburg",
+      "description": "36 Datensätze auf data.gv.at",
+      "url": "https://www.data.gv.at/datasets?locale=de&query=Judenburg",
+      "count": 36
+    },
+    {
+      "kind": "publisher",
+      "name": "Kapfenstein",
+      "title": "Kapfenstein",
+      "description": "36 Datensätze auf data.gv.at",
+      "url": "https://www.data.gv.at/datasets?locale=de&query=Kapfenstein",
+      "count": 36
+    },
+    {
+      "kind": "publisher",
+      "name": "Ramsau am Dachstein",
+      "title": "Ramsau am Dachstein",
+      "description": "36 Datensätze auf data.gv.at",
+      "url": "https://www.data.gv.at/datasets?locale=de&query=Ramsau%20am%20Dachstein",
+      "count": 36
+    },
+    {
+      "kind": "publisher",
+      "name": "Ranten",
+      "title": "Ranten",
+      "description": "36 Datensätze auf data.gv.at",
+      "url": "https://www.data.gv.at/datasets?locale=de&query=Ranten",
+      "count": 36
+    },
+    {
+      "kind": "publisher",
+      "name": "Sankt Johann im Saggautal",
+      "title": "Sankt Johann im Saggautal",
+      "description": "36 Datensätze auf data.gv.at",
+      "url": "https://www.data.gv.at/datasets?locale=de&query=Sankt%20Johann%20im%20Saggautal",
+      "count": 36
+    },
+    {
+      "kind": "publisher",
+      "name": "Sankt Oswald bei Plankenwarth",
+      "title": "Sankt Oswald bei Plankenwarth",
+      "description": "36 Datensätze auf data.gv.at",
+      "url": "https://www.data.gv.at/datasets?locale=de&query=Sankt%20Oswald%20bei%20Plankenwarth",
+      "count": 36
+    },
+    {
+      "kind": "publisher",
+      "name": "Sankt Peter ob Judenburg",
+      "title": "Sankt Peter ob Judenburg",
+      "description": "36 Datensätze auf data.gv.at",
+      "url": "https://www.data.gv.at/datasets?locale=de&query=Sankt%20Peter%20ob%20Judenburg",
+      "count": 36
+    },
+    {
+      "kind": "publisher",
+      "name": "Seckau",
+      "title": "Seckau",
+      "description": "36 Datensätze auf data.gv.at",
+      "url": "https://www.data.gv.at/datasets?locale=de&query=Seckau",
+      "count": 36
+    },
+    {
+      "kind": "publisher",
+      "name": "Semriach",
+      "title": "Semriach",
+      "description": "36 Datensätze auf data.gv.at",
+      "url": "https://www.data.gv.at/datasets?locale=de&query=Semriach",
+      "count": 36
+    },
+    {
+      "kind": "publisher",
+      "name": "Sinabelkirchen",
+      "title": "Sinabelkirchen",
+      "description": "36 Datensätze auf data.gv.at",
+      "url": "https://www.data.gv.at/datasets?locale=de&query=Sinabelkirchen",
+      "count": 36
+    },
+    {
+      "kind": "publisher",
+      "name": "Stainach-Pürgg",
+      "title": "Stainach-Pürgg",
+      "description": "36 Datensätze auf data.gv.at",
+      "url": "https://www.data.gv.at/datasets?locale=de&query=Stainach-P%C3%BCrgg",
+      "count": 36
+    },
+    {
+      "kind": "publisher",
+      "name": "Tillmitsch",
+      "title": "Tillmitsch",
+      "description": "36 Datensätze auf data.gv.at",
+      "url": "https://www.data.gv.at/datasets?locale=de&query=Tillmitsch",
+      "count": 36
+    },
+    {
+      "kind": "publisher",
+      "name": "Traboch",
+      "title": "Traboch",
+      "description": "36 Datensätze auf data.gv.at",
+      "url": "https://www.data.gv.at/datasets?locale=de&query=Traboch",
+      "count": 36
+    },
+    {
+      "kind": "publisher",
+      "name": "Voitsberg",
+      "title": "Voitsberg",
+      "description": "36 Datensätze auf data.gv.at",
+      "url": "https://www.data.gv.at/datasets?locale=de&query=Voitsberg",
+      "count": 36
+    },
+    {
+      "kind": "publisher",
+      "name": "Deutsch Goritz",
+      "title": "Deutsch Goritz",
+      "description": "35 Datensätze auf data.gv.at",
+      "url": "https://www.data.gv.at/datasets?locale=de&query=Deutsch%20Goritz",
+      "count": 35
+    },
+    {
+      "kind": "publisher",
+      "name": "Deutschfeistritz",
+      "title": "Deutschfeistritz",
+      "description": "35 Datensätze auf data.gv.at",
+      "url": "https://www.data.gv.at/datasets?locale=de&query=Deutschfeistritz",
+      "count": 35
+    },
+    {
+      "kind": "publisher",
+      "name": "Feistritztal",
+      "title": "Feistritztal",
+      "description": "35 Datensätze auf data.gv.at",
+      "url": "https://www.data.gv.at/datasets?locale=de&query=Feistritztal",
+      "count": 35
+    },
+    {
+      "kind": "publisher",
+      "name": "Frauental an der Laßnitz",
+      "title": "Frauental an der Laßnitz",
+      "description": "35 Datensätze auf data.gv.at",
+      "url": "https://www.data.gv.at/datasets?locale=de&query=Frauental%20an%20der%20La%C3%9Fnitz",
+      "count": 35
+    },
+    {
+      "kind": "publisher",
+      "name": "Kainach bei Voitsberg",
+      "title": "Kainach bei Voitsberg",
+      "description": "35 Datensätze auf data.gv.at",
+      "url": "https://www.data.gv.at/datasets?locale=de&query=Kainach%20bei%20Voitsberg",
+      "count": 35
+    },
+    {
+      "kind": "publisher",
+      "name": "Kaindorf",
+      "title": "Kaindorf",
+      "description": "35 Datensätze auf data.gv.at",
+      "url": "https://www.data.gv.at/datasets?locale=de&query=Kaindorf",
+      "count": 35
+    },
+    {
+      "kind": "publisher",
+      "name": "Lang",
+      "title": "Lang",
+      "description": "35 Datensätze auf data.gv.at",
+      "url": "https://www.data.gv.at/datasets?locale=de&query=Lang",
+      "count": 35
+    },
+    {
+      "kind": "publisher",
+      "name": "Premstätten",
+      "title": "Premstätten",
+      "description": "35 Datensätze auf data.gv.at",
+      "url": "https://www.data.gv.at/datasets?locale=de&query=Premst%C3%A4tten",
+      "count": 35
+    },
+    {
+      "kind": "publisher",
+      "name": "Rettenegg",
+      "title": "Rettenegg",
+      "description": "35 Datensätze auf data.gv.at",
+      "url": "https://www.data.gv.at/datasets?locale=de&query=Rettenegg",
+      "count": 35
+    },
+    {
+      "kind": "publisher",
+      "name": "Sankt Barbara im Mürztal",
+      "title": "Sankt Barbara im Mürztal",
+      "description": "35 Datensätze auf data.gv.at",
+      "url": "https://www.data.gv.at/datasets?locale=de&query=Sankt%20Barbara%20im%20M%C3%BCrztal",
+      "count": 35
+    },
+    {
+      "kind": "publisher",
+      "name": "Sankt Margarethen bei Knittelfeld",
+      "title": "Sankt Margarethen bei Knittelfeld",
+      "description": "35 Datensätze auf data.gv.at",
+      "url": "https://www.data.gv.at/datasets?locale=de&query=Sankt%20Margarethen%20bei%20Knittelfeld",
+      "count": 35
+    },
+    {
+      "kind": "publisher",
+      "name": "Stiwoll",
+      "title": "Stiwoll",
+      "description": "35 Datensätze auf data.gv.at",
+      "url": "https://www.data.gv.at/datasets?locale=de&query=Stiwoll",
+      "count": 35
+    },
+    {
+      "kind": "publisher",
+      "name": "Stubenberg",
+      "title": "Stubenberg",
+      "description": "35 Datensätze auf data.gv.at",
+      "url": "https://www.data.gv.at/datasets?locale=de&query=Stubenberg",
+      "count": 35
+    },
+    {
+      "kind": "publisher",
+      "name": "Vasoldsberg",
+      "title": "Vasoldsberg",
+      "description": "35 Datensätze auf data.gv.at",
+      "url": "https://www.data.gv.at/datasets?locale=de&query=Vasoldsberg",
+      "count": 35
+    },
+    {
+      "kind": "publisher",
+      "name": "Wies",
+      "title": "Wies",
+      "description": "35 Datensätze auf data.gv.at",
+      "url": "https://www.data.gv.at/datasets?locale=de&query=Wies",
+      "count": 35
+    },
+    {
+      "kind": "publisher",
+      "name": "Bad Mitterndorf",
+      "title": "Bad Mitterndorf",
+      "description": "34 Datensätze auf data.gv.at",
+      "url": "https://www.data.gv.at/datasets?locale=de&query=Bad%20Mitterndorf",
+      "count": 34
+    },
+    {
+      "kind": "publisher",
+      "name": "Feldkirchen bei Graz",
+      "title": "Feldkirchen bei Graz",
+      "description": "34 Datensätze auf data.gv.at",
+      "url": "https://www.data.gv.at/datasets?locale=de&query=Feldkirchen%20bei%20Graz",
+      "count": 34
+    },
+    {
+      "kind": "publisher",
+      "name": "Liezen",
+      "title": "Liezen",
+      "description": "34 Datensätze auf data.gv.at",
+      "url": "https://www.data.gv.at/datasets?locale=de&query=Liezen",
+      "count": 34
+    },
+    {
+      "kind": "publisher",
+      "name": "Ottendorf an der Rittschein",
+      "title": "Ottendorf an der Rittschein",
+      "description": "34 Datensätze auf data.gv.at",
+      "url": "https://www.data.gv.at/datasets?locale=de&query=Ottendorf%20an%20der%20Rittschein",
+      "count": 34
+    },
+    {
+      "kind": "publisher",
+      "name": "Rohrbach an der Lafnitz",
+      "title": "Rohrbach an der Lafnitz",
+      "description": "34 Datensätze auf data.gv.at",
+      "url": "https://www.data.gv.at/datasets?locale=de&query=Rohrbach%20an%20der%20Lafnitz",
+      "count": 34
+    },
+    {
+      "kind": "publisher",
+      "name": "Sankt Marein bei Graz",
+      "title": "Sankt Marein bei Graz",
+      "description": "34 Datensätze auf data.gv.at",
+      "url": "https://www.data.gv.at/datasets?locale=de&query=Sankt%20Marein%20bei%20Graz",
+      "count": 34
+    },
+    {
+      "kind": "publisher",
+      "name": "Deutschlandsberg",
+      "title": "Deutschlandsberg",
+      "description": "33 Datensätze auf data.gv.at",
+      "url": "https://www.data.gv.at/datasets?locale=de&query=Deutschlandsberg",
+      "count": 33
+    },
+    {
+      "kind": "publisher",
+      "name": "Eichkögl",
+      "title": "Eichkögl",
+      "description": "33 Datensätze auf data.gv.at",
+      "url": "https://www.data.gv.at/datasets?locale=de&query=Eichk%C3%B6gl",
+      "count": 33
+    },
+    {
+      "kind": "publisher",
+      "name": "Fischbach",
+      "title": "Fischbach",
+      "description": "33 Datensätze auf data.gv.at",
+      "url": "https://www.data.gv.at/datasets?locale=de&query=Fischbach",
+      "count": 33
+    },
+    {
+      "kind": "publisher",
+      "name": "Geistthal-Södingberg",
+      "title": "Geistthal-Södingberg",
+      "description": "33 Datensätze auf data.gv.at",
+      "url": "https://www.data.gv.at/datasets?locale=de&query=Geistthal-S%C3%B6dingberg",
+      "count": 33
+    },
+    {
+      "kind": "publisher",
+      "name": "Kirchbach-Zerlach",
+      "title": "Kirchbach-Zerlach",
+      "description": "33 Datensätze auf data.gv.at",
+      "url": "https://www.data.gv.at/datasets?locale=de&query=Kirchbach-Zerlach",
+      "count": 33
+    },
+    {
+      "kind": "publisher",
+      "name": "Lieboch",
+      "title": "Lieboch",
+      "description": "33 Datensätze auf data.gv.at",
+      "url": "https://www.data.gv.at/datasets?locale=de&query=Lieboch",
+      "count": 33
+    },
+    {
+      "kind": "publisher",
+      "name": "Puch bei Weiz",
+      "title": "Puch bei Weiz",
+      "description": "33 Datensätze auf data.gv.at",
+      "url": "https://www.data.gv.at/datasets?locale=de&query=Puch%20bei%20Weiz",
+      "count": 33
+    },
+    {
+      "kind": "publisher",
+      "name": "St. Margarethen an der Raab",
+      "title": "St. Margarethen an der Raab",
+      "description": "33 Datensätze auf data.gv.at",
+      "url": "https://www.data.gv.at/datasets?locale=de&query=St.%20Margarethen%20an%20der%20Raab",
+      "count": 33
+    },
+    {
+      "kind": "publisher",
+      "name": "Weißkirchen in Steiermark",
+      "title": "Weißkirchen in Steiermark",
+      "description": "33 Datensätze auf data.gv.at",
+      "url": "https://www.data.gv.at/datasets?locale=de&query=Wei%C3%9Fkirchen%20in%20Steiermark",
+      "count": 33
+    },
+    {
+      "kind": "publisher",
+      "name": "Hohentauern",
+      "title": "Hohentauern",
+      "description": "32 Datensätze auf data.gv.at",
+      "url": "https://www.data.gv.at/datasets?locale=de&query=Hohentauern",
+      "count": 32
+    },
+    {
+      "kind": "publisher",
+      "name": "Kammern im Liesingtal",
+      "title": "Kammern im Liesingtal",
+      "description": "32 Datensätze auf data.gv.at",
+      "url": "https://www.data.gv.at/datasets?locale=de&query=Kammern%20im%20Liesingtal",
+      "count": 32
+    },
+    {
+      "kind": "publisher",
+      "name": "Ligist",
+      "title": "Ligist",
+      "description": "32 Datensätze auf data.gv.at",
+      "url": "https://www.data.gv.at/datasets?locale=de&query=Ligist",
+      "count": 32
+    },
+    {
+      "kind": "publisher",
+      "name": "Sankt Marein im Mürztal",
+      "title": "Sankt Marein im Mürztal",
+      "description": "32 Datensätze auf data.gv.at",
+      "url": "https://www.data.gv.at/datasets?locale=de&query=Sankt%20Marein%20im%20M%C3%BCrztal",
+      "count": 32
+    },
+    {
+      "kind": "publisher",
+      "name": "Sankt Radegund bei Graz",
+      "title": "Sankt Radegund bei Graz",
+      "description": "32 Datensätze auf data.gv.at",
+      "url": "https://www.data.gv.at/datasets?locale=de&query=Sankt%20Radegund%20bei%20Graz",
+      "count": 32
+    },
+    {
+      "kind": "publisher",
+      "name": "Stadl-Predlitz",
+      "title": "Stadl-Predlitz",
+      "description": "32 Datensätze auf data.gv.at",
+      "url": "https://www.data.gv.at/datasets?locale=de&query=Stadl-Predlitz",
+      "count": 32
+    },
+    {
+      "kind": "publisher",
+      "name": "Stanz im Mürztal",
+      "title": "Stanz im Mürztal",
+      "description": "32 Datensätze auf data.gv.at",
+      "url": "https://www.data.gv.at/datasets?locale=de&query=Stanz%20im%20M%C3%BCrztal",
+      "count": 32
+    },
+    {
+      "kind": "publisher",
+      "name": "Eggersdorf bei Graz",
+      "title": "Eggersdorf bei Graz",
+      "description": "31 Datensätze auf data.gv.at",
+      "url": "https://www.data.gv.at/datasets?locale=de&query=Eggersdorf%20bei%20Graz",
+      "count": 31
+    },
+    {
+      "kind": "publisher",
+      "name": "Gabersdorf",
+      "title": "Gabersdorf",
+      "description": "31 Datensätze auf data.gv.at",
+      "url": "https://www.data.gv.at/datasets?locale=de&query=Gabersdorf",
+      "count": 31
+    },
+    {
+      "kind": "publisher",
+      "name": "Grundlsee",
+      "title": "Grundlsee",
+      "description": "31 Datensätze auf data.gv.at",
+      "url": "https://www.data.gv.at/datasets?locale=de&query=Grundlsee",
+      "count": 31
+    },
+    {
+      "kind": "publisher",
+      "name": "Haselsdorf-Tobelbad",
+      "title": "Haselsdorf-Tobelbad",
+      "description": "31 Datensätze auf data.gv.at",
+      "url": "https://www.data.gv.at/datasets?locale=de&query=Haselsdorf-Tobelbad",
+      "count": 31
+    },
+    {
+      "kind": "publisher",
+      "name": "Maria Lankowitz",
+      "title": "Maria Lankowitz",
+      "description": "31 Datensätze auf data.gv.at",
+      "url": "https://www.data.gv.at/datasets?locale=de&query=Maria%20Lankowitz",
+      "count": 31
+    },
+    {
+      "kind": "publisher",
+      "name": "Sankt Kathrein am Offenegg",
+      "title": "Sankt Kathrein am Offenegg",
+      "description": "31 Datensätze auf data.gv.at",
+      "url": "https://www.data.gv.at/datasets?locale=de&query=Sankt%20Kathrein%20am%20Offenegg",
+      "count": 31
+    },
+    {
+      "kind": "publisher",
+      "name": "Sankt Martin im Sulmtal",
+      "title": "Sankt Martin im Sulmtal",
+      "description": "31 Datensätze auf data.gv.at",
+      "url": "https://www.data.gv.at/datasets?locale=de&query=Sankt%20Martin%20im%20Sulmtal",
+      "count": 31
+    },
+    {
+      "kind": "publisher",
+      "name": "Sankt Nikolai im Sausal",
+      "title": "Sankt Nikolai im Sausal",
+      "description": "31 Datensätze auf data.gv.at",
+      "url": "https://www.data.gv.at/datasets?locale=de&query=Sankt%20Nikolai%20im%20Sausal",
+      "count": 31
+    },
+    {
+      "kind": "publisher",
+      "name": "Sankt Ruprecht an der Raab",
+      "title": "Sankt Ruprecht an der Raab",
+      "description": "31 Datensätze auf data.gv.at",
+      "url": "https://www.data.gv.at/datasets?locale=de&query=Sankt%20Ruprecht%20an%20der%20Raab",
+      "count": 31
+    },
+    {
+      "kind": "publisher",
+      "name": "Tieschen",
+      "title": "Tieschen",
+      "description": "31 Datensätze auf data.gv.at",
+      "url": "https://www.data.gv.at/datasets?locale=de&query=Tieschen",
+      "count": 31
+    },
+    {
+      "kind": "publisher",
+      "name": "Trieben",
+      "title": "Trieben",
+      "description": "31 Datensätze auf data.gv.at",
+      "url": "https://www.data.gv.at/datasets?locale=de&query=Trieben",
+      "count": 31
+    },
+    {
+      "kind": "publisher",
+      "name": "Grafendorf bei Hartberg",
+      "title": "Grafendorf bei Hartberg",
+      "description": "30 Datensätze auf data.gv.at",
+      "url": "https://www.data.gv.at/datasets?locale=de&query=Grafendorf%20bei%20Hartberg",
+      "count": 30
+    },
+    {
+      "kind": "publisher",
+      "name": "Gralla",
+      "title": "Gralla",
+      "description": "30 Datensätze auf data.gv.at",
+      "url": "https://www.data.gv.at/datasets?locale=de&query=Gralla",
+      "count": 30
+    },
+    {
+      "kind": "publisher",
+      "name": "Kirchberg an der Raab",
+      "title": "Kirchberg an der Raab",
+      "description": "30 Datensätze auf data.gv.at",
+      "url": "https://www.data.gv.at/datasets?locale=de&query=Kirchberg%20an%20der%20Raab",
+      "count": 30
+    },
+    {
+      "kind": "publisher",
+      "name": "Niklasdorf",
+      "title": "Niklasdorf",
+      "description": "30 Datensätze auf data.gv.at",
+      "url": "https://www.data.gv.at/datasets?locale=de&query=Niklasdorf",
+      "count": 30
+    },
+    {
+      "kind": "publisher",
+      "name": "Oberhaag",
+      "title": "Oberhaag",
+      "description": "30 Datensätze auf data.gv.at",
+      "url": "https://www.data.gv.at/datasets?locale=de&query=Oberhaag",
+      "count": 30
+    },
+    {
+      "kind": "publisher",
+      "name": "Oberwölz",
+      "title": "Oberwölz",
+      "description": "30 Datensätze auf data.gv.at",
+      "url": "https://www.data.gv.at/datasets?locale=de&query=Oberw%C3%B6lz",
+      "count": 30
+    },
+    {
+      "kind": "publisher",
+      "name": "Sankt Peter-Freienstein",
+      "title": "Sankt Peter-Freienstein",
+      "description": "30 Datensätze auf data.gv.at",
+      "url": "https://www.data.gv.at/datasets?locale=de&query=Sankt%20Peter-Freienstein",
+      "count": 30
+    },
+    {
+      "kind": "publisher",
+      "name": "Fürstenfeld",
+      "title": "Fürstenfeld",
+      "description": "29 Datensätze auf data.gv.at",
+      "url": "https://www.data.gv.at/datasets?locale=de&query=F%C3%BCrstenfeld",
+      "count": 29
+    },
+    {
+      "kind": "publisher",
+      "name": "Hausmannstätten",
+      "title": "Hausmannstätten",
+      "description": "29 Datensätze auf data.gv.at",
+      "url": "https://www.data.gv.at/datasets?locale=de&query=Hausmannst%C3%A4tten",
+      "count": 29
+    },
+    {
+      "kind": "publisher",
+      "name": "Sankt Bartholomä",
+      "title": "Sankt Bartholomä",
+      "description": "29 Datensätze auf data.gv.at",
+      "url": "https://www.data.gv.at/datasets?locale=de&query=Sankt%20Bartholom%C3%A4",
+      "count": 29
+    },
+    {
+      "kind": "publisher",
+      "name": "Sankt Johann in der Haide",
+      "title": "Sankt Johann in der Haide",
+      "description": "29 Datensätze auf data.gv.at",
+      "url": "https://www.data.gv.at/datasets?locale=de&query=Sankt%20Johann%20in%20der%20Haide",
+      "count": 29
+    },
+    {
+      "kind": "publisher",
+      "name": "Stallhofen",
+      "title": "Stallhofen",
+      "description": "29 Datensätze auf data.gv.at",
+      "url": "https://www.data.gv.at/datasets?locale=de&query=Stallhofen",
+      "count": 29
+    },
+    {
+      "kind": "publisher",
+      "name": "Gasen",
+      "title": "Gasen",
+      "description": "28 Datensätze auf data.gv.at",
+      "url": "https://www.data.gv.at/datasets?locale=de&query=Gasen",
+      "count": 28
+    },
+    {
+      "kind": "publisher",
+      "name": "Krakau",
+      "title": "Krakau",
+      "description": "28 Datensätze auf data.gv.at",
+      "url": "https://www.data.gv.at/datasets?locale=de&query=Krakau",
+      "count": 28
+    },
+    {
+      "kind": "publisher",
+      "name": "Lafnitz",
+      "title": "Lafnitz",
+      "description": "28 Datensätze auf data.gv.at",
+      "url": "https://www.data.gv.at/datasets?locale=de&query=Lafnitz",
+      "count": 28
+    },
+    {
+      "kind": "publisher",
+      "name": "Laßnitzhöhe",
+      "title": "Laßnitzhöhe",
+      "description": "28 Datensätze auf data.gv.at",
+      "url": "https://www.data.gv.at/datasets?locale=de&query=La%C3%9Fnitzh%C3%B6he",
+      "count": 28
+    },
+    {
+      "kind": "publisher",
+      "name": "Ludersdorf-Wilfersdorf",
+      "title": "Ludersdorf-Wilfersdorf",
+      "description": "28 Datensätze auf data.gv.at",
+      "url": "https://www.data.gv.at/datasets?locale=de&query=Ludersdorf-Wilfersdorf",
+      "count": 28
+    },
+    {
+      "kind": "publisher",
+      "name": "Mooskirchen",
+      "title": "Mooskirchen",
+      "description": "28 Datensätze auf data.gv.at",
+      "url": "https://www.data.gv.at/datasets?locale=de&query=Mooskirchen",
+      "count": 28
+    },
+    {
+      "kind": "publisher",
+      "name": "Neumarkt in der Steiermark",
+      "title": "Neumarkt in der Steiermark",
+      "description": "28 Datensätze auf data.gv.at",
+      "url": "https://www.data.gv.at/datasets?locale=de&query=Neumarkt%20in%20der%20Steiermark",
+      "count": 28
+    },
+    {
+      "kind": "publisher",
+      "name": "Pirching am Traubenberg",
+      "title": "Pirching am Traubenberg",
+      "description": "28 Datensätze auf data.gv.at",
+      "url": "https://www.data.gv.at/datasets?locale=de&query=Pirching%20am%20Traubenberg",
+      "count": 28
+    },
+    {
+      "kind": "publisher",
+      "name": "Sankt Marein-Feistritz",
+      "title": "Sankt Marein-Feistritz",
+      "description": "28 Datensätze auf data.gv.at",
+      "url": "https://www.data.gv.at/datasets?locale=de&query=Sankt%20Marein-Feistritz",
+      "count": 28
+    },
+    {
+      "kind": "publisher",
+      "name": "Spital am Semmering",
+      "title": "Spital am Semmering",
+      "description": "28 Datensätze auf data.gv.at",
+      "url": "https://www.data.gv.at/datasets?locale=de&query=Spital%20am%20Semmering",
+      "count": 28
+    },
+    {
+      "kind": "publisher",
+      "name": "Teufenbach-Katsch",
+      "title": "Teufenbach-Katsch",
+      "description": "28 Datensätze auf data.gv.at",
+      "url": "https://www.data.gv.at/datasets?locale=de&query=Teufenbach-Katsch",
+      "count": 28
+    },
+    {
+      "kind": "publisher",
+      "name": "Bad Radkersburg",
+      "title": "Bad Radkersburg",
+      "description": "27 Datensätze auf data.gv.at",
+      "url": "https://www.data.gv.at/datasets?locale=de&query=Bad%20Radkersburg",
+      "count": 27
+    },
+    {
+      "kind": "publisher",
+      "name": "Mortantsch",
+      "title": "Mortantsch",
+      "description": "27 Datensätze auf data.gv.at",
+      "url": "https://www.data.gv.at/datasets?locale=de&query=Mortantsch",
+      "count": 27
+    },
+    {
+      "kind": "publisher",
+      "name": "Pölstal",
+      "title": "Pölstal",
+      "description": "27 Datensätze auf data.gv.at",
+      "url": "https://www.data.gv.at/datasets?locale=de&query=P%C3%B6lstal",
+      "count": 27
+    },
+    {
+      "kind": "publisher",
+      "name": "Sankt Anna am Aigen",
+      "title": "Sankt Anna am Aigen",
+      "description": "27 Datensätze auf data.gv.at",
+      "url": "https://www.data.gv.at/datasets?locale=de&query=Sankt%20Anna%20am%20Aigen",
+      "count": 27
+    },
+    {
+      "kind": "publisher",
+      "name": "Buch-St. Magdalena",
+      "title": "Buch-St. Magdalena",
+      "description": "26 Datensätze auf data.gv.at",
+      "url": "https://www.data.gv.at/datasets?locale=de&query=Buch-St.%20Magdalena",
+      "count": 26
+    },
+    {
+      "kind": "publisher",
+      "name": "Gaal",
+      "title": "Gaal",
+      "description": "26 Datensätze auf data.gv.at",
+      "url": "https://www.data.gv.at/datasets?locale=de&query=Gaal",
+      "count": 26
+    },
+    {
+      "kind": "publisher",
+      "name": "Hirschegg-Pack",
+      "title": "Hirschegg-Pack",
+      "description": "26 Datensätze auf data.gv.at",
+      "url": "https://www.data.gv.at/datasets?locale=de&query=Hirschegg-Pack",
+      "count": 26
+    },
+    {
+      "kind": "publisher",
+      "name": "Krieglach",
+      "title": "Krieglach",
+      "description": "26 Datensätze auf data.gv.at",
+      "url": "https://www.data.gv.at/datasets?locale=de&query=Krieglach",
+      "count": 26
+    },
+    {
+      "kind": "publisher",
+      "name": "Mariazell",
+      "title": "Mariazell",
+      "description": "26 Datensätze auf data.gv.at",
+      "url": "https://www.data.gv.at/datasets?locale=de&query=Mariazell",
+      "count": 26
+    },
+    {
+      "kind": "publisher",
+      "name": "Pöllau",
+      "title": "Pöllau",
+      "description": "26 Datensätze auf data.gv.at",
+      "url": "https://www.data.gv.at/datasets?locale=de&query=P%C3%B6llau",
+      "count": 26
+    },
+    {
+      "kind": "publisher",
+      "name": "Rosental an der Kainach",
+      "title": "Rosental an der Kainach",
+      "description": "26 Datensätze auf data.gv.at",
+      "url": "https://www.data.gv.at/datasets?locale=de&query=Rosental%20an%20der%20Kainach",
+      "count": 26
+    },
+    {
+      "kind": "publisher",
+      "name": "Breitenau am Hochlantsch",
+      "title": "Breitenau am Hochlantsch",
+      "description": "25 Datensätze auf data.gv.at",
+      "url": "https://www.data.gv.at/datasets?locale=de&query=Breitenau%20am%20Hochlantsch",
+      "count": 25
+    },
+    {
+      "kind": "publisher",
+      "name": "Lannach",
+      "title": "Lannach",
+      "description": "25 Datensätze auf data.gv.at",
+      "url": "https://www.data.gv.at/datasets?locale=de&query=Lannach",
+      "count": 25
+    },
+    {
+      "kind": "publisher",
+      "name": "Peggau",
+      "title": "Peggau",
+      "description": "25 Datensätze auf data.gv.at",
+      "url": "https://www.data.gv.at/datasets?locale=de&query=Peggau",
+      "count": 25
+    },
+    {
+      "kind": "publisher",
+      "name": "Schäffern",
+      "title": "Schäffern",
+      "description": "25 Datensätze auf data.gv.at",
+      "url": "https://www.data.gv.at/datasets?locale=de&query=Sch%C3%A4ffern",
+      "count": 25
+    },
+    {
+      "kind": "publisher",
+      "name": "Sölk",
+      "title": "Sölk",
+      "description": "25 Datensätze auf data.gv.at",
+      "url": "https://www.data.gv.at/datasets?locale=de&query=S%C3%B6lk",
+      "count": 25
+    },
+    {
+      "kind": "publisher",
+      "name": "Stattegg",
+      "title": "Stattegg",
+      "description": "25 Datensätze auf data.gv.at",
+      "url": "https://www.data.gv.at/datasets?locale=de&query=Stattegg",
+      "count": 25
+    },
+    {
+      "kind": "publisher",
+      "name": "Thannhausen",
+      "title": "Thannhausen",
+      "description": "25 Datensätze auf data.gv.at",
+      "url": "https://www.data.gv.at/datasets?locale=de&query=Thannhausen",
+      "count": 25
+    },
+    {
+      "kind": "publisher",
+      "name": "Turnau",
+      "title": "Turnau",
+      "description": "25 Datensätze auf data.gv.at",
+      "url": "https://www.data.gv.at/datasets?locale=de&query=Turnau",
+      "count": 25
+    },
+    {
+      "kind": "publisher",
+      "name": "Friedberg",
+      "title": "Friedberg",
+      "description": "24 Datensätze auf data.gv.at",
+      "url": "https://www.data.gv.at/datasets?locale=de&query=Friedberg",
+      "count": 24
+    },
+    {
+      "kind": "publisher",
+      "name": "Kalwang",
+      "title": "Kalwang",
+      "description": "24 Datensätze auf data.gv.at",
+      "url": "https://www.data.gv.at/datasets?locale=de&query=Kalwang",
+      "count": 24
+    },
+    {
+      "kind": "publisher",
+      "name": "Kitzeck im Sausal",
+      "title": "Kitzeck im Sausal",
+      "description": "23 Datensätze auf data.gv.at",
+      "url": "https://www.data.gv.at/datasets?locale=de&query=Kitzeck%20im%20Sausal",
+      "count": 23
+    },
+    {
+      "kind": "publisher",
+      "name": "Pischelsdorf am Kulm",
+      "title": "Pischelsdorf am Kulm",
+      "description": "23 Datensätze auf data.gv.at",
+      "url": "https://www.data.gv.at/datasets?locale=de&query=Pischelsdorf%20am%20Kulm",
+      "count": 23
+    },
+    {
+      "kind": "publisher",
+      "name": "Ratten",
+      "title": "Ratten",
+      "description": "23 Datensätze auf data.gv.at",
+      "url": "https://www.data.gv.at/datasets?locale=de&query=Ratten",
+      "count": 23
+    },
+    {
+      "kind": "publisher",
+      "name": "Altaussee",
+      "title": "Altaussee",
+      "description": "22 Datensätze auf data.gv.at",
+      "url": "https://www.data.gv.at/datasets?locale=de&query=Altaussee",
+      "count": 22
+    },
+    {
+      "kind": "publisher",
+      "name": "Dobl-Zwaring",
+      "title": "Dobl-Zwaring",
+      "description": "22 Datensätze auf data.gv.at",
+      "url": "https://www.data.gv.at/datasets?locale=de&query=Dobl-Zwaring",
+      "count": 22
+    },
+    {
+      "kind": "publisher",
+      "name": "Irdning-Donnersbachtal",
+      "title": "Irdning-Donnersbachtal",
+      "description": "22 Datensätze auf data.gv.at",
+      "url": "https://www.data.gv.at/datasets?locale=de&query=Irdning-Donnersbachtal",
+      "count": 22
+    },
+    {
+      "kind": "publisher",
+      "name": "Klöch",
+      "title": "Klöch",
+      "description": "22 Datensätze auf data.gv.at",
+      "url": "https://www.data.gv.at/datasets?locale=de&query=Kl%C3%B6ch",
+      "count": 22
+    },
+    {
+      "kind": "publisher",
+      "name": "Leutschach an der Weinstraße",
+      "title": "Leutschach an der Weinstraße",
+      "description": "22 Datensätze auf data.gv.at",
+      "url": "https://www.data.gv.at/datasets?locale=de&query=Leutschach%20an%20der%20Weinstra%C3%9Fe",
+      "count": 22
+    },
+    {
+      "kind": "publisher",
+      "name": "Proleb",
+      "title": "Proleb",
+      "description": "22 Datensätze auf data.gv.at",
+      "url": "https://www.data.gv.at/datasets?locale=de&query=Proleb",
+      "count": 22
+    },
+    {
+      "kind": "publisher",
+      "name": "Stainz",
+      "title": "Stainz",
+      "description": "22 Datensätze auf data.gv.at",
+      "url": "https://www.data.gv.at/datasets?locale=de&query=Stainz",
+      "count": 22
+    },
+    {
+      "kind": "publisher",
+      "name": "Naas",
+      "title": "Naas",
+      "description": "21 Datensätze auf data.gv.at",
+      "url": "https://www.data.gv.at/datasets?locale=de&query=Naas",
+      "count": 21
+    },
+    {
+      "kind": "publisher",
+      "name": "Nestelbach bei Graz",
+      "title": "Nestelbach bei Graz",
+      "description": "20 Datensätze auf data.gv.at",
+      "url": "https://www.data.gv.at/datasets?locale=de&query=Nestelbach%20bei%20Graz",
+      "count": 20
+    },
+    {
+      "kind": "publisher",
+      "name": "Schwanberg",
+      "title": "Schwanberg",
+      "description": "19 Datensätze auf data.gv.at",
+      "url": "https://www.data.gv.at/datasets?locale=de&query=Schwanberg",
+      "count": 19
+    },
+    {
+      "kind": "publisher",
+      "name": "Straß in Steiermark",
+      "title": "Straß in Steiermark",
+      "description": "19 Datensätze auf data.gv.at",
+      "url": "https://www.data.gv.at/datasets?locale=de&query=Stra%C3%9F%20in%20Steiermark",
+      "count": 19
+    },
+    {
+      "kind": "publisher",
+      "name": "Bad Loipersdorf",
+      "title": "Bad Loipersdorf",
+      "description": "18 Datensätze auf data.gv.at",
+      "url": "https://www.data.gv.at/datasets?locale=de&query=Bad%20Loipersdorf",
+      "count": 18
+    },
+    {
+      "kind": "publisher",
+      "name": "Pöllauberg",
+      "title": "Pöllauberg",
+      "description": "15 Datensätze auf data.gv.at",
+      "url": "https://www.data.gv.at/datasets?locale=de&query=P%C3%B6llauberg",
+      "count": 15
+    },
+    {
+      "kind": "publisher",
+      "name": "Hengsberg",
+      "title": "Hengsberg",
+      "description": "14 Datensätze auf data.gv.at",
+      "url": "https://www.data.gv.at/datasets?locale=de&query=Hengsberg",
+      "count": 14
+    },
+    {
+      "kind": "publisher",
+      "name": "Sankt Lambrecht",
+      "title": "Sankt Lambrecht",
+      "description": "14 Datensätze auf data.gv.at",
+      "url": "https://www.data.gv.at/datasets?locale=de&query=Sankt%20Lambrecht",
+      "count": 14
+    },
+    {
+      "kind": "publisher",
+      "name": "Wagna",
+      "title": "Wagna",
+      "description": "14 Datensätze auf data.gv.at",
+      "url": "https://www.data.gv.at/datasets?locale=de&query=Wagna",
+      "count": 14
+    },
+    {
+      "kind": "publisher",
+      "name": "Neudau",
+      "title": "Neudau",
+      "description": "13 Datensätze auf data.gv.at",
+      "url": "https://www.data.gv.at/datasets?locale=de&query=Neudau",
+      "count": 13
+    },
+    {
+      "kind": "publisher",
+      "name": "Seiersberg-Pirka",
+      "title": "Seiersberg-Pirka",
+      "description": "13 Datensätze auf data.gv.at",
+      "url": "https://www.data.gv.at/datasets?locale=de&query=Seiersberg-Pirka",
+      "count": 13
+    },
+    {
+      "kind": "publisher",
+      "name": "Rottenmann",
+      "title": "Rottenmann",
+      "description": "12 Datensätze auf data.gv.at",
+      "url": "https://www.data.gv.at/datasets?locale=de&query=Rottenmann",
+      "count": 12
+    },
+    {
+      "kind": "publisher",
+      "name": "Groß Sankt Florian",
+      "title": "Groß Sankt Florian",
+      "description": "11 Datensätze auf data.gv.at",
+      "url": "https://www.data.gv.at/datasets?locale=de&query=Gro%C3%9F%20Sankt%20Florian",
+      "count": 11
+    },
+    {
+      "kind": "publisher",
+      "name": "Großklein",
+      "title": "Großklein",
+      "description": "11 Datensätze auf data.gv.at",
+      "url": "https://www.data.gv.at/datasets?locale=de&query=Gro%C3%9Fklein",
+      "count": 11
+    },
+    {
+      "kind": "publisher",
+      "name": "Mitterdorf an der Raab",
+      "title": "Mitterdorf an der Raab",
+      "description": "11 Datensätze auf data.gv.at",
+      "url": "https://www.data.gv.at/datasets?locale=de&query=Mitterdorf%20an%20der%20Raab",
+      "count": 11
+    },
+    {
+      "kind": "publisher",
+      "name": "Sankt Andrä-Höch",
+      "title": "Sankt Andrä-Höch",
+      "description": "11 Datensätze auf data.gv.at",
+      "url": "https://www.data.gv.at/datasets?locale=de&query=Sankt%20Andr%C3%A4-H%C3%B6ch",
+      "count": 11
+    },
+    {
+      "kind": "publisher",
+      "name": "Schöder",
+      "title": "Schöder",
+      "description": "11 Datensätze auf data.gv.at",
+      "url": "https://www.data.gv.at/datasets?locale=de&query=Sch%C3%B6der",
+      "count": 11
+    },
+    {
+      "kind": "publisher",
+      "name": "Niederwölz",
+      "title": "Niederwölz",
+      "description": "10 Datensätze auf data.gv.at",
+      "url": "https://www.data.gv.at/datasets?locale=de&query=Niederw%C3%B6lz",
+      "count": 10
+    },
+    {
+      "kind": "publisher",
+      "name": "Sankt Josef (Weststeiermark)",
+      "title": "Sankt Josef (Weststeiermark)",
+      "description": "10 Datensätze auf data.gv.at",
+      "url": "https://www.data.gv.at/datasets?locale=de&query=Sankt%20Josef%20(Weststeiermark)",
+      "count": 10
+    },
+    {
+      "kind": "publisher",
+      "name": "Floing",
+      "title": "Floing",
+      "description": "9 Datensätze auf data.gv.at",
+      "url": "https://www.data.gv.at/datasets?locale=de&query=Floing",
+      "count": 9
+    },
+    {
+      "kind": "publisher",
+      "name": "Straden",
+      "title": "Straden",
+      "description": "9 Datensätze auf data.gv.at",
+      "url": "https://www.data.gv.at/datasets?locale=de&query=Straden",
+      "count": 9
+    },
+    {
+      "kind": "publisher",
+      "name": "Wundschuh",
+      "title": "Wundschuh",
+      "description": "9 Datensätze auf data.gv.at",
+      "url": "https://www.data.gv.at/datasets?locale=de&query=Wundschuh",
+      "count": 9
+    },
+    {
+      "kind": "publisher",
+      "name": "Mettersdorf am Saßbach",
+      "title": "Mettersdorf am Saßbach",
+      "description": "8 Datensätze auf data.gv.at",
+      "url": "https://www.data.gv.at/datasets?locale=de&query=Mettersdorf%20am%20Sa%C3%9Fbach",
+      "count": 8
+    },
+    {
+      "kind": "publisher",
+      "name": "Sankt Georgen ob Judenburg",
+      "title": "Sankt Georgen ob Judenburg",
+      "description": "8 Datensätze auf data.gv.at",
+      "url": "https://www.data.gv.at/datasets?locale=de&query=Sankt%20Georgen%20ob%20Judenburg",
+      "count": 8
+    },
+    {
+      "kind": "publisher",
+      "name": "Sankt Stefan ob Leoben",
+      "title": "Sankt Stefan ob Leoben",
+      "description": "8 Datensätze auf data.gv.at",
+      "url": "https://www.data.gv.at/datasets?locale=de&query=Sankt%20Stefan%20ob%20Leoben",
+      "count": 8
+    },
+    {
+      "kind": "publisher",
+      "name": "Tragöß-Sankt Katharein",
+      "title": "Tragöß-Sankt Katharein",
+      "description": "8 Datensätze auf data.gv.at",
+      "url": "https://www.data.gv.at/datasets?locale=de&query=Trag%C3%B6%C3%9F-Sankt%20Katharein",
+      "count": 8
+    },
+    {
+      "kind": "publisher",
+      "name": "Bad Blumau",
+      "title": "Bad Blumau",
+      "description": "7 Datensätze auf data.gv.at",
+      "url": "https://www.data.gv.at/datasets?locale=de&query=Bad%20Blumau",
+      "count": 7
+    },
+    {
+      "kind": "publisher",
+      "name": "Gersdorf an der Feistritz",
+      "title": "Gersdorf an der Feistritz",
+      "description": "7 Datensätze auf data.gv.at",
+      "url": "https://www.data.gv.at/datasets?locale=de&query=Gersdorf%20an%20der%20Feistritz",
+      "count": 7
+    },
+    {
+      "kind": "publisher",
+      "name": "Lebring-Sankt Margarethen",
+      "title": "Lebring-Sankt Margarethen",
+      "description": "7 Datensätze auf data.gv.at",
+      "url": "https://www.data.gv.at/datasets?locale=de&query=Lebring-Sankt%20Margarethen",
+      "count": 7
+    },
+    {
+      "kind": "publisher",
+      "name": "Werndorf",
+      "title": "Werndorf",
+      "description": "7 Datensätze auf data.gv.at",
+      "url": "https://www.data.gv.at/datasets?locale=de&query=Werndorf",
+      "count": 7
+    },
+    {
+      "kind": "publisher",
+      "name": "Altenmarkt bei Sankt Gallen",
+      "title": "Altenmarkt bei Sankt Gallen",
+      "description": "6 Datensätze auf data.gv.at",
+      "url": "https://www.data.gv.at/datasets?locale=de&query=Altenmarkt%20bei%20Sankt%20Gallen",
+      "count": 6
+    },
+    {
+      "kind": "publisher",
+      "name": "Kainbach bei Graz",
+      "title": "Kainbach bei Graz",
+      "description": "6 Datensätze auf data.gv.at",
+      "url": "https://www.data.gv.at/datasets?locale=de&query=Kainbach%20bei%20Graz",
+      "count": 6
+    },
+    {
+      "kind": "publisher",
+      "name": "Eibiswald",
+      "title": "Eibiswald",
+      "description": "2 Datensätze auf data.gv.at",
+      "url": "https://www.data.gv.at/datasets?locale=de&query=Eibiswald",
+      "count": 2
+    },
+    {
+      "kind": "publisher",
+      "name": "Söding-Sankt Johann",
+      "title": "Söding-Sankt Johann",
+      "description": "1 Datensatz auf data.gv.at",
+      "url": "https://www.data.gv.at/datasets?locale=de&query=S%C3%B6ding-Sankt%20Johann",
+      "count": 1
+    }
+  ]
+}

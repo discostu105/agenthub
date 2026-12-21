@@ -1,0 +1,743 @@
+{
+  "fetched": "2026-12-21T14:26:17.972Z",
+  "sources": [
+    {
+      "kind": "datagvat-publishers",
+      "url": "https://www.data.gv.at/api/hub/search/search?filter=dataset",
+      "level": "gemeinde",
+      "land": "Vorarlberg",
+      "ok": true,
+      "count": 91
+    }
+  ],
+  "resources": [
+    {
+      "kind": "publisher",
+      "name": "Hohenems",
+      "title": "Hohenems",
+      "description": "56 Datensätze auf data.gv.at",
+      "url": "https://www.data.gv.at/datasets?locale=de&query=Hohenems",
+      "count": 56
+    },
+    {
+      "kind": "publisher",
+      "name": "Bregenz",
+      "title": "Bregenz",
+      "description": "51 Datensätze auf data.gv.at",
+      "url": "https://www.data.gv.at/datasets?locale=de&query=Bregenz",
+      "count": 51
+    },
+    {
+      "kind": "publisher",
+      "name": "Frastanz",
+      "title": "Frastanz",
+      "description": "49 Datensätze auf data.gv.at",
+      "url": "https://www.data.gv.at/datasets?locale=de&query=Frastanz",
+      "count": 49
+    },
+    {
+      "kind": "publisher",
+      "name": "Rankweil",
+      "title": "Rankweil",
+      "description": "48 Datensätze auf data.gv.at",
+      "url": "https://www.data.gv.at/datasets?locale=de&query=Rankweil",
+      "count": 48
+    },
+    {
+      "kind": "publisher",
+      "name": "Lauterach",
+      "title": "Lauterach",
+      "description": "47 Datensätze auf data.gv.at",
+      "url": "https://www.data.gv.at/datasets?locale=de&query=Lauterach",
+      "count": 47
+    },
+    {
+      "kind": "publisher",
+      "name": "Schwarzenberg",
+      "title": "Schwarzenberg",
+      "description": "47 Datensätze auf data.gv.at",
+      "url": "https://www.data.gv.at/datasets?locale=de&query=Schwarzenberg",
+      "count": 47
+    },
+    {
+      "kind": "publisher",
+      "name": "Satteins",
+      "title": "Satteins",
+      "description": "46 Datensätze auf data.gv.at",
+      "url": "https://www.data.gv.at/datasets?locale=de&query=Satteins",
+      "count": 46
+    },
+    {
+      "kind": "publisher",
+      "name": "Düns",
+      "title": "Düns",
+      "description": "45 Datensätze auf data.gv.at",
+      "url": "https://www.data.gv.at/datasets?locale=de&query=D%C3%BCns",
+      "count": 45
+    },
+    {
+      "kind": "publisher",
+      "name": "Feldkirch",
+      "title": "Feldkirch",
+      "description": "45 Datensätze auf data.gv.at",
+      "url": "https://www.data.gv.at/datasets?locale=de&query=Feldkirch",
+      "count": 45
+    },
+    {
+      "kind": "publisher",
+      "name": "Gaschurn",
+      "title": "Gaschurn",
+      "description": "45 Datensätze auf data.gv.at",
+      "url": "https://www.data.gv.at/datasets?locale=de&query=Gaschurn",
+      "count": 45
+    },
+    {
+      "kind": "publisher",
+      "name": "Lustenau",
+      "title": "Lustenau",
+      "description": "45 Datensätze auf data.gv.at",
+      "url": "https://www.data.gv.at/datasets?locale=de&query=Lustenau",
+      "count": 45
+    },
+    {
+      "kind": "publisher",
+      "name": "Schoppernau",
+      "title": "Schoppernau",
+      "description": "45 Datensätze auf data.gv.at",
+      "url": "https://www.data.gv.at/datasets?locale=de&query=Schoppernau",
+      "count": 45
+    },
+    {
+      "kind": "publisher",
+      "name": "Schröcken",
+      "title": "Schröcken",
+      "description": "45 Datensätze auf data.gv.at",
+      "url": "https://www.data.gv.at/datasets?locale=de&query=Schr%C3%B6cken",
+      "count": 45
+    },
+    {
+      "kind": "publisher",
+      "name": "Götzis",
+      "title": "Götzis",
+      "description": "44 Datensätze auf data.gv.at",
+      "url": "https://www.data.gv.at/datasets?locale=de&query=G%C3%B6tzis",
+      "count": 44
+    },
+    {
+      "kind": "publisher",
+      "name": "Tschagguns",
+      "title": "Tschagguns",
+      "description": "44 Datensätze auf data.gv.at",
+      "url": "https://www.data.gv.at/datasets?locale=de&query=Tschagguns",
+      "count": 44
+    },
+    {
+      "kind": "publisher",
+      "name": "Vandans",
+      "title": "Vandans",
+      "description": "44 Datensätze auf data.gv.at",
+      "url": "https://www.data.gv.at/datasets?locale=de&query=Vandans",
+      "count": 44
+    },
+    {
+      "kind": "publisher",
+      "name": "Weiler",
+      "title": "Weiler",
+      "description": "44 Datensätze auf data.gv.at",
+      "url": "https://www.data.gv.at/datasets?locale=de&query=Weiler",
+      "count": 44
+    },
+    {
+      "kind": "publisher",
+      "name": "Lingenau",
+      "title": "Lingenau",
+      "description": "43 Datensätze auf data.gv.at",
+      "url": "https://www.data.gv.at/datasets?locale=de&query=Lingenau",
+      "count": 43
+    },
+    {
+      "kind": "publisher",
+      "name": "St. Gallenkirch",
+      "title": "St. Gallenkirch",
+      "description": "43 Datensätze auf data.gv.at",
+      "url": "https://www.data.gv.at/datasets?locale=de&query=St.%20Gallenkirch",
+      "count": 43
+    },
+    {
+      "kind": "publisher",
+      "name": "Zwischenwasser",
+      "title": "Zwischenwasser",
+      "description": "43 Datensätze auf data.gv.at",
+      "url": "https://www.data.gv.at/datasets?locale=de&query=Zwischenwasser",
+      "count": 43
+    },
+    {
+      "kind": "publisher",
+      "name": "Röthis",
+      "title": "Röthis",
+      "description": "42 Datensätze auf data.gv.at",
+      "url": "https://www.data.gv.at/datasets?locale=de&query=R%C3%B6this",
+      "count": 42
+    },
+    {
+      "kind": "publisher",
+      "name": "Schnepfau",
+      "title": "Schnepfau",
+      "description": "42 Datensätze auf data.gv.at",
+      "url": "https://www.data.gv.at/datasets?locale=de&query=Schnepfau",
+      "count": 42
+    },
+    {
+      "kind": "publisher",
+      "name": "Silbertal",
+      "title": "Silbertal",
+      "description": "42 Datensätze auf data.gv.at",
+      "url": "https://www.data.gv.at/datasets?locale=de&query=Silbertal",
+      "count": 42
+    },
+    {
+      "kind": "publisher",
+      "name": "Bartholomäberg",
+      "title": "Bartholomäberg",
+      "description": "41 Datensätze auf data.gv.at",
+      "url": "https://www.data.gv.at/datasets?locale=de&query=Bartholom%C3%A4berg",
+      "count": 41
+    },
+    {
+      "kind": "publisher",
+      "name": "Dünserberg",
+      "title": "Dünserberg",
+      "description": "41 Datensätze auf data.gv.at",
+      "url": "https://www.data.gv.at/datasets?locale=de&query=D%C3%BCnserberg",
+      "count": 41
+    },
+    {
+      "kind": "publisher",
+      "name": "Hard",
+      "title": "Hard",
+      "description": "41 Datensätze auf data.gv.at",
+      "url": "https://www.data.gv.at/datasets?locale=de&query=Hard",
+      "count": 41
+    },
+    {
+      "kind": "publisher",
+      "name": "Klaus",
+      "title": "Klaus",
+      "description": "41 Datensätze auf data.gv.at",
+      "url": "https://www.data.gv.at/datasets?locale=de&query=Klaus",
+      "count": 41
+    },
+    {
+      "kind": "publisher",
+      "name": "Koblach",
+      "title": "Koblach",
+      "description": "41 Datensätze auf data.gv.at",
+      "url": "https://www.data.gv.at/datasets?locale=de&query=Koblach",
+      "count": 41
+    },
+    {
+      "kind": "publisher",
+      "name": "Sulz",
+      "title": "Sulz",
+      "description": "41 Datensätze auf data.gv.at",
+      "url": "https://www.data.gv.at/datasets?locale=de&query=Sulz",
+      "count": 41
+    },
+    {
+      "kind": "publisher",
+      "name": "Andelsbuch",
+      "title": "Andelsbuch",
+      "description": "40 Datensätze auf data.gv.at",
+      "url": "https://www.data.gv.at/datasets?locale=de&query=Andelsbuch",
+      "count": 40
+    },
+    {
+      "kind": "publisher",
+      "name": "Au",
+      "title": "Au",
+      "description": "40 Datensätze auf data.gv.at",
+      "url": "https://www.data.gv.at/datasets?locale=de&query=Au",
+      "count": 40
+    },
+    {
+      "kind": "publisher",
+      "name": "Egg",
+      "title": "Egg",
+      "description": "40 Datensätze auf data.gv.at",
+      "url": "https://www.data.gv.at/datasets?locale=de&query=Egg",
+      "count": 40
+    },
+    {
+      "kind": "publisher",
+      "name": "Fraxern",
+      "title": "Fraxern",
+      "description": "40 Datensätze auf data.gv.at",
+      "url": "https://www.data.gv.at/datasets?locale=de&query=Fraxern",
+      "count": 40
+    },
+    {
+      "kind": "publisher",
+      "name": "Gaißau",
+      "title": "Gaißau",
+      "description": "40 Datensätze auf data.gv.at",
+      "url": "https://www.data.gv.at/datasets?locale=de&query=Gai%C3%9Fau",
+      "count": 40
+    },
+    {
+      "kind": "publisher",
+      "name": "Klösterle",
+      "title": "Klösterle",
+      "description": "40 Datensätze auf data.gv.at",
+      "url": "https://www.data.gv.at/datasets?locale=de&query=Kl%C3%B6sterle",
+      "count": 40
+    },
+    {
+      "kind": "publisher",
+      "name": "Laterns",
+      "title": "Laterns",
+      "description": "40 Datensätze auf data.gv.at",
+      "url": "https://www.data.gv.at/datasets?locale=de&query=Laterns",
+      "count": 40
+    },
+    {
+      "kind": "publisher",
+      "name": "Reuthe",
+      "title": "Reuthe",
+      "description": "40 Datensätze auf data.gv.at",
+      "url": "https://www.data.gv.at/datasets?locale=de&query=Reuthe",
+      "count": 40
+    },
+    {
+      "kind": "publisher",
+      "name": "Schwarzach",
+      "title": "Schwarzach",
+      "description": "40 Datensätze auf data.gv.at",
+      "url": "https://www.data.gv.at/datasets?locale=de&query=Schwarzach",
+      "count": 40
+    },
+    {
+      "kind": "publisher",
+      "name": "Lorüns",
+      "title": "Lorüns",
+      "description": "39 Datensätze auf data.gv.at",
+      "url": "https://www.data.gv.at/datasets?locale=de&query=Lor%C3%BCns",
+      "count": 39
+    },
+    {
+      "kind": "publisher",
+      "name": "Schnifis",
+      "title": "Schnifis",
+      "description": "39 Datensätze auf data.gv.at",
+      "url": "https://www.data.gv.at/datasets?locale=de&query=Schnifis",
+      "count": 39
+    },
+    {
+      "kind": "publisher",
+      "name": "Brand",
+      "title": "Brand",
+      "description": "38 Datensätze auf data.gv.at",
+      "url": "https://www.data.gv.at/datasets?locale=de&query=Brand",
+      "count": 38
+    },
+    {
+      "kind": "publisher",
+      "name": "Bürserberg",
+      "title": "Bürserberg",
+      "description": "38 Datensätze auf data.gv.at",
+      "url": "https://www.data.gv.at/datasets?locale=de&query=B%C3%BCrserberg",
+      "count": 38
+    },
+    {
+      "kind": "publisher",
+      "name": "Dornbirn",
+      "title": "Dornbirn",
+      "description": "38 Datensätze auf data.gv.at",
+      "url": "https://www.data.gv.at/datasets?locale=de&query=Dornbirn",
+      "count": 38
+    },
+    {
+      "kind": "publisher",
+      "name": "Hittisau",
+      "title": "Hittisau",
+      "description": "38 Datensätze auf data.gv.at",
+      "url": "https://www.data.gv.at/datasets?locale=de&query=Hittisau",
+      "count": 38
+    },
+    {
+      "kind": "publisher",
+      "name": "Hörbranz",
+      "title": "Hörbranz",
+      "description": "38 Datensätze auf data.gv.at",
+      "url": "https://www.data.gv.at/datasets?locale=de&query=H%C3%B6rbranz",
+      "count": 38
+    },
+    {
+      "kind": "publisher",
+      "name": "Lochau",
+      "title": "Lochau",
+      "description": "38 Datensätze auf data.gv.at",
+      "url": "https://www.data.gv.at/datasets?locale=de&query=Lochau",
+      "count": 38
+    },
+    {
+      "kind": "publisher",
+      "name": "Nenzing",
+      "title": "Nenzing",
+      "description": "38 Datensätze auf data.gv.at",
+      "url": "https://www.data.gv.at/datasets?locale=de&query=Nenzing",
+      "count": 38
+    },
+    {
+      "kind": "publisher",
+      "name": "Wolfurt",
+      "title": "Wolfurt",
+      "description": "38 Datensätze auf data.gv.at",
+      "url": "https://www.data.gv.at/datasets?locale=de&query=Wolfurt",
+      "count": 38
+    },
+    {
+      "kind": "publisher",
+      "name": "Altach",
+      "title": "Altach",
+      "description": "37 Datensätze auf data.gv.at",
+      "url": "https://www.data.gv.at/datasets?locale=de&query=Altach",
+      "count": 37
+    },
+    {
+      "kind": "publisher",
+      "name": "Doren",
+      "title": "Doren",
+      "description": "37 Datensätze auf data.gv.at",
+      "url": "https://www.data.gv.at/datasets?locale=de&query=Doren",
+      "count": 37
+    },
+    {
+      "kind": "publisher",
+      "name": "Eichenberg",
+      "title": "Eichenberg",
+      "description": "37 Datensätze auf data.gv.at",
+      "url": "https://www.data.gv.at/datasets?locale=de&query=Eichenberg",
+      "count": 37
+    },
+    {
+      "kind": "publisher",
+      "name": "Fontanella",
+      "title": "Fontanella",
+      "description": "37 Datensätze auf data.gv.at",
+      "url": "https://www.data.gv.at/datasets?locale=de&query=Fontanella",
+      "count": 37
+    },
+    {
+      "kind": "publisher",
+      "name": "Mäder",
+      "title": "Mäder",
+      "description": "37 Datensätze auf data.gv.at",
+      "url": "https://www.data.gv.at/datasets?locale=de&query=M%C3%A4der",
+      "count": 37
+    },
+    {
+      "kind": "publisher",
+      "name": "Meiningen",
+      "title": "Meiningen",
+      "description": "37 Datensätze auf data.gv.at",
+      "url": "https://www.data.gv.at/datasets?locale=de&query=Meiningen",
+      "count": 37
+    },
+    {
+      "kind": "publisher",
+      "name": "Sibratsgfäll",
+      "title": "Sibratsgfäll",
+      "description": "37 Datensätze auf data.gv.at",
+      "url": "https://www.data.gv.at/datasets?locale=de&query=Sibratsgf%C3%A4ll",
+      "count": 37
+    },
+    {
+      "kind": "publisher",
+      "name": "Sulzberg",
+      "title": "Sulzberg",
+      "description": "37 Datensätze auf data.gv.at",
+      "url": "https://www.data.gv.at/datasets?locale=de&query=Sulzberg",
+      "count": 37
+    },
+    {
+      "kind": "publisher",
+      "name": "Übersaxen",
+      "title": "Übersaxen",
+      "description": "37 Datensätze auf data.gv.at",
+      "url": "https://www.data.gv.at/datasets?locale=de&query=%C3%9Cbersaxen",
+      "count": 37
+    },
+    {
+      "kind": "publisher",
+      "name": "Hohenweiler",
+      "title": "Hohenweiler",
+      "description": "36 Datensätze auf data.gv.at",
+      "url": "https://www.data.gv.at/datasets?locale=de&query=Hohenweiler",
+      "count": 36
+    },
+    {
+      "kind": "publisher",
+      "name": "Möggers",
+      "title": "Möggers",
+      "description": "36 Datensätze auf data.gv.at",
+      "url": "https://www.data.gv.at/datasets?locale=de&query=M%C3%B6ggers",
+      "count": 36
+    },
+    {
+      "kind": "publisher",
+      "name": "Sonntag",
+      "title": "Sonntag",
+      "description": "36 Datensätze auf data.gv.at",
+      "url": "https://www.data.gv.at/datasets?locale=de&query=Sonntag",
+      "count": 36
+    },
+    {
+      "kind": "publisher",
+      "name": "Bludesch",
+      "title": "Bludesch",
+      "description": "35 Datensätze auf data.gv.at",
+      "url": "https://www.data.gv.at/datasets?locale=de&query=Bludesch",
+      "count": 35
+    },
+    {
+      "kind": "publisher",
+      "name": "Höchst",
+      "title": "Höchst",
+      "description": "35 Datensätze auf data.gv.at",
+      "url": "https://www.data.gv.at/datasets?locale=de&query=H%C3%B6chst",
+      "count": 35
+    },
+    {
+      "kind": "publisher",
+      "name": "Riefensberg",
+      "title": "Riefensberg",
+      "description": "35 Datensätze auf data.gv.at",
+      "url": "https://www.data.gv.at/datasets?locale=de&query=Riefensberg",
+      "count": 35
+    },
+    {
+      "kind": "publisher",
+      "name": "Bezau",
+      "title": "Bezau",
+      "description": "34 Datensätze auf data.gv.at",
+      "url": "https://www.data.gv.at/datasets?locale=de&query=Bezau",
+      "count": 34
+    },
+    {
+      "kind": "publisher",
+      "name": "Bludenz",
+      "title": "Bludenz",
+      "description": "34 Datensätze auf data.gv.at",
+      "url": "https://www.data.gv.at/datasets?locale=de&query=Bludenz",
+      "count": 34
+    },
+    {
+      "kind": "publisher",
+      "name": "Damüls",
+      "title": "Damüls",
+      "description": "34 Datensätze auf data.gv.at",
+      "url": "https://www.data.gv.at/datasets?locale=de&query=Dam%C3%BCls",
+      "count": 34
+    },
+    {
+      "kind": "publisher",
+      "name": "Raggal",
+      "title": "Raggal",
+      "description": "33 Datensätze auf data.gv.at",
+      "url": "https://www.data.gv.at/datasets?locale=de&query=Raggal",
+      "count": 33
+    },
+    {
+      "kind": "publisher",
+      "name": "St. Gerold",
+      "title": "St. Gerold",
+      "description": "33 Datensätze auf data.gv.at",
+      "url": "https://www.data.gv.at/datasets?locale=de&query=St.%20Gerold",
+      "count": 33
+    },
+    {
+      "kind": "publisher",
+      "name": "Thüringerberg",
+      "title": "Thüringerberg",
+      "description": "33 Datensätze auf data.gv.at",
+      "url": "https://www.data.gv.at/datasets?locale=de&query=Th%C3%BCringerberg",
+      "count": 33
+    },
+    {
+      "kind": "publisher",
+      "name": "Lech",
+      "title": "Lech",
+      "description": "31 Datensätze auf data.gv.at",
+      "url": "https://www.data.gv.at/datasets?locale=de&query=Lech",
+      "count": 31
+    },
+    {
+      "kind": "publisher",
+      "name": "Nüziders",
+      "title": "Nüziders",
+      "description": "29 Datensätze auf data.gv.at",
+      "url": "https://www.data.gv.at/datasets?locale=de&query=N%C3%BCziders",
+      "count": 29
+    },
+    {
+      "kind": "publisher",
+      "name": "Röns",
+      "title": "Röns",
+      "description": "25 Datensätze auf data.gv.at",
+      "url": "https://www.data.gv.at/datasets?locale=de&query=R%C3%B6ns",
+      "count": 25
+    },
+    {
+      "kind": "publisher",
+      "name": "Langenegg",
+      "title": "Langenegg",
+      "description": "23 Datensätze auf data.gv.at",
+      "url": "https://www.data.gv.at/datasets?locale=de&query=Langenegg",
+      "count": 23
+    },
+    {
+      "kind": "publisher",
+      "name": "Schlins",
+      "title": "Schlins",
+      "description": "23 Datensätze auf data.gv.at",
+      "url": "https://www.data.gv.at/datasets?locale=de&query=Schlins",
+      "count": 23
+    },
+    {
+      "kind": "publisher",
+      "name": "Schruns",
+      "title": "Schruns",
+      "description": "23 Datensätze auf data.gv.at",
+      "url": "https://www.data.gv.at/datasets?locale=de&query=Schruns",
+      "count": 23
+    },
+    {
+      "kind": "publisher",
+      "name": "Bildstein",
+      "title": "Bildstein",
+      "description": "22 Datensätze auf data.gv.at",
+      "url": "https://www.data.gv.at/datasets?locale=de&query=Bildstein",
+      "count": 22
+    },
+    {
+      "kind": "publisher",
+      "name": "Göfis",
+      "title": "Göfis",
+      "description": "22 Datensätze auf data.gv.at",
+      "url": "https://www.data.gv.at/datasets?locale=de&query=G%C3%B6fis",
+      "count": 22
+    },
+    {
+      "kind": "publisher",
+      "name": "Mellau",
+      "title": "Mellau",
+      "description": "22 Datensätze auf data.gv.at",
+      "url": "https://www.data.gv.at/datasets?locale=de&query=Mellau",
+      "count": 22
+    },
+    {
+      "kind": "publisher",
+      "name": "Viktorsberg",
+      "title": "Viktorsberg",
+      "description": "22 Datensätze auf data.gv.at",
+      "url": "https://www.data.gv.at/datasets?locale=de&query=Viktorsberg",
+      "count": 22
+    },
+    {
+      "kind": "publisher",
+      "name": "Kennelbach",
+      "title": "Kennelbach",
+      "description": "21 Datensätze auf data.gv.at",
+      "url": "https://www.data.gv.at/datasets?locale=de&query=Kennelbach",
+      "count": 21
+    },
+    {
+      "kind": "publisher",
+      "name": "Mittelberg",
+      "title": "Mittelberg",
+      "description": "18 Datensätze auf data.gv.at",
+      "url": "https://www.data.gv.at/datasets?locale=de&query=Mittelberg",
+      "count": 18
+    },
+    {
+      "kind": "publisher",
+      "name": "Langen bei Bregenz",
+      "title": "Langen bei Bregenz",
+      "description": "17 Datensätze auf data.gv.at",
+      "url": "https://www.data.gv.at/datasets?locale=de&query=Langen%20bei%20Bregenz",
+      "count": 17
+    },
+    {
+      "kind": "publisher",
+      "name": "Innerbraz",
+      "title": "Innerbraz",
+      "description": "16 Datensätze auf data.gv.at",
+      "url": "https://www.data.gv.at/datasets?locale=de&query=Innerbraz",
+      "count": 16
+    },
+    {
+      "kind": "publisher",
+      "name": "Alberschwende",
+      "title": "Alberschwende",
+      "description": "13 Datensätze auf data.gv.at",
+      "url": "https://www.data.gv.at/datasets?locale=de&query=Alberschwende",
+      "count": 13
+    },
+    {
+      "kind": "publisher",
+      "name": "Bizau",
+      "title": "Bizau",
+      "description": "13 Datensätze auf data.gv.at",
+      "url": "https://www.data.gv.at/datasets?locale=de&query=Bizau",
+      "count": 13
+    },
+    {
+      "kind": "publisher",
+      "name": "Buch",
+      "title": "Buch",
+      "description": "13 Datensätze auf data.gv.at",
+      "url": "https://www.data.gv.at/datasets?locale=de&query=Buch",
+      "count": 13
+    },
+    {
+      "kind": "publisher",
+      "name": "Fußach",
+      "title": "Fußach",
+      "description": "13 Datensätze auf data.gv.at",
+      "url": "https://www.data.gv.at/datasets?locale=de&query=Fu%C3%9Fach",
+      "count": 13
+    },
+    {
+      "kind": "publisher",
+      "name": "Ludesch",
+      "title": "Ludesch",
+      "description": "13 Datensätze auf data.gv.at",
+      "url": "https://www.data.gv.at/datasets?locale=de&query=Ludesch",
+      "count": 13
+    },
+    {
+      "kind": "publisher",
+      "name": "Stallehr",
+      "title": "Stallehr",
+      "description": "13 Datensätze auf data.gv.at",
+      "url": "https://www.data.gv.at/datasets?locale=de&query=Stallehr",
+      "count": 13
+    },
+    {
+      "kind": "publisher",
+      "name": "Blons",
+      "title": "Blons",
+      "description": "11 Datensätze auf data.gv.at",
+      "url": "https://www.data.gv.at/datasets?locale=de&query=Blons",
+      "count": 11
+    },
+    {
+      "kind": "publisher",
+      "name": "St. Anton im Montafon",
+      "title": "St. Anton im Montafon",
+      "description": "11 Datensätze auf data.gv.at",
+      "url": "https://www.data.gv.at/datasets?locale=de&query=St.%20Anton%20im%20Montafon",
+      "count": 11
+    }
+  ]
+}
