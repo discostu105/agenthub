@@ -1,4 +1,10 @@
 {
+  "adressservice-unterstuetzung-fuer-geocoder-php-bibliothek": {
+    "stars": 52,
+    "pushed": "2016-10-17T09:15:19Z",
+    "archived": false,
+    "license": "MIT"
+  },
   "amadeus": {
     "stars": 3,
     "pushed": "2026-10-28T18:59:44Z",
@@ -11,6 +17,12 @@
     "archived": false,
     "license": "NOASSERTION"
   },
+  "aquarinthia-alexa-skill": {
+    "stars": 1,
+    "pushed": "2017-01-20T10:38:48Z",
+    "archived": false,
+    "license": "MIT"
+  },
   "askviennamap": {
     "stars": 0,
     "pushed": "2026-07-06T19:19:35Z",
@@ -22,6 +34,18 @@
     "pushed": "2026-07-25T07:08:24Z",
     "archived": false,
     "license": "Apache-2.0"
+  },
+  "atparlpy": {
+    "stars": 3,
+    "pushed": "2026-04-20T12:57:31Z",
+    "archived": false,
+    "license": "MIT"
+  },
+  "austria-map-card-oesterreichkarte-fuer-home-assistant": {
+    "stars": 0,
+    "pushed": "2026-12-12T22:22:18Z",
+    "archived": false,
+    "license": "MIT"
   },
   "austria-post-and-area-code": {
     "stars": 8,
@@ -37,9 +61,15 @@
   },
   "austrian-law-lean": {
     "stars": 9,
-    "pushed": "2026-12-21T13:09:03Z",
+    "pushed": "2026-12-21T14:04:13Z",
     "archived": false,
     "license": "Apache-2.0"
+  },
+  "auswertungen-der-open-data-datensaetze-zum-bundesbudget-2024": {
+    "stars": 1,
+    "pushed": "2024-05-17T10:56:26Z",
+    "archived": false,
+    "license": null
   },
   "awesome-austria-apis": {
     "stars": 3,
@@ -47,17 +77,47 @@
     "archived": false,
     "license": "NOASSERTION"
   },
+  "basemap-google-maps": {
+    "stars": 6,
+    "pushed": "2023-05-25T08:54:08Z",
+    "archived": false,
+    "license": null
+  },
+  "baumkataster-wien-query": {
+    "stars": 3,
+    "pushed": "2019-07-05T09:43:54Z",
+    "archived": false,
+    "license": "AGPL-3.0"
+  },
   "begutachtungs-monitor": {
     "stars": 3,
     "pushed": "2026-12-20T21:34:45Z",
     "archived": false,
     "license": "AGPL-3.0"
   },
+  "bevoelkerungsprognose-in-der-steiermark": {
+    "stars": 0,
+    "pushed": "2014-01-20T16:58:21Z",
+    "archived": false,
+    "license": null
+  },
   "blaulichtsms-api": {
     "stars": 26,
     "pushed": "2026-09-22T13:51:23Z",
     "archived": false,
     "license": "MIT"
+  },
+  "chronos-data-gv-at-ueber-die-zeit": {
+    "stars": 1,
+    "pushed": "2026-12-21T10:40:45Z",
+    "archived": false,
+    "license": null
+  },
+  "coceso-coordination-center-software": {
+    "stars": 12,
+    "pushed": "2026-04-14T18:39:44Z",
+    "archived": false,
+    "license": "GPL-3.0"
   },
   "datagvat-mcp": {
     "stars": 4,
@@ -76,6 +136,12 @@
     "pushed": "2026-12-20T00:52:08Z",
     "archived": false,
     "license": null
+  },
+  "epaper-eink-lawinenlagebericht-visualisierung": {
+    "stars": 1,
+    "pushed": "2024-01-26T18:39:03Z",
+    "archived": false,
+    "license": "MIT"
   },
   "erpnext-austria": {
     "stars": 15,
@@ -125,6 +191,12 @@
     "archived": false,
     "license": "Apache-2.0"
   },
+  "how-to-hosting-basemap-at-vector-tiles-offline": {
+    "stars": 12,
+    "pushed": "2020-04-19T15:13:43Z",
+    "archived": false,
+    "license": null
+  },
   "iobroker-weather-warnings": {
     "stars": 8,
     "pushed": "2026-12-16T03:20:02Z",
@@ -146,6 +218,12 @@
   "made-in-austria": {
     "stars": 19,
     "pushed": "2026-12-08T19:35:25Z",
+    "archived": false,
+    "license": "MIT"
+  },
+  "magicmirror-wiener-linien": {
+    "stars": 27,
+    "pushed": "2024-08-20T19:05:01Z",
     "archived": false,
     "license": "MIT"
   },
@@ -191,6 +269,12 @@
     "archived": false,
     "license": "AGPL-3.0"
   },
+  "open-data-radar-austria": {
+    "stars": 0,
+    "pushed": "2026-10-31T13:37:36Z",
+    "archived": false,
+    "license": "NOASSERTION"
+  },
   "open-law-austria": {
     "stars": 3,
     "pushed": "2026-11-13T12:43:25Z",
@@ -209,6 +293,18 @@
     "archived": false,
     "license": "CC0-1.0"
   },
+  "openvtpk": {
+    "stars": 58,
+    "pushed": "2022-12-10T05:41:30Z",
+    "archived": false,
+    "license": "MIT"
+  },
+  "optimize-png-mbtiles": {
+    "stars": 13,
+    "pushed": "2026-04-22T17:32:14Z",
+    "archived": false,
+    "license": null
+  },
   "pdf-over": {
     "stars": 68,
     "pushed": "2026-10-28T08:44:22Z",
@@ -226,6 +322,24 @@
     "pushed": "2026-12-21T02:21:57Z",
     "archived": false,
     "license": "MIT"
+  },
+  "raspberry-pi-dashboard": {
+    "stars": 6,
+    "pushed": "2026-10-24T08:01:55Z",
+    "archived": false,
+    "license": "MIT"
+  },
+  "raspberry-pi-real-time-public-transport-departure-monitor": {
+    "stars": 19,
+    "pushed": "2017-07-19T08:29:19Z",
+    "archived": false,
+    "license": "NOASSERTION"
+  },
+  "real-estate-transactions-in-vienna": {
+    "stars": 7,
+    "pushed": "2026-12-16T21:29:26Z",
+    "archived": false,
+    "license": null
   },
   "remote-sensing-crop-forecast": {
     "stars": 11,
@@ -311,6 +425,24 @@
     "archived": false,
     "license": "MIT"
   },
+  "vtpk2mbtiles": {
+    "stars": 26,
+    "pushed": "2022-12-08T09:51:59Z",
+    "archived": false,
+    "license": null
+  },
+  "wanderlust": {
+    "stars": 1,
+    "pushed": "2020-07-09T16:42:47Z",
+    "archived": false,
+    "license": "BSD-3-Clause"
+  },
+  "warpspeed": {
+    "stars": 0,
+    "pushed": "2021-12-15T08:34:58Z",
+    "archived": false,
+    "license": null
+  },
   "wiener-linien-api": {
     "stars": 11,
     "pushed": "2026-09-10T07:06:21Z",
@@ -323,9 +455,21 @@
     "archived": false,
     "license": null
   },
+  "wiener-linien-esp32-s3-public-transport-departure-monitor": {
+    "stars": 137,
+    "pushed": "2023-11-18T16:31:59Z",
+    "archived": false,
+    "license": null
+  },
   "wiener-linien-fuer-home-assistant": {
     "stars": 27,
     "pushed": "2026-12-16T10:51:55Z",
+    "archived": false,
+    "license": "MIT"
+  },
+  "wiener-linien-generator": {
+    "stars": 13,
+    "pushed": "2017-03-13T23:30:16Z",
     "archived": false,
     "license": "MIT"
   },
@@ -335,11 +479,35 @@
     "archived": false,
     "license": "MIT"
   },
+  "wiener-linien-rasperrypi-dashboard": {
+    "stars": 2,
+    "pushed": "2024-07-22T16:52:44Z",
+    "archived": false,
+    "license": null
+  },
   "wiener-luft-fuer-home-assistant": {
     "stars": 0,
     "pushed": "2026-11-14T07:09:53Z",
     "archived": false,
     "license": "MIT"
+  },
+  "wl-monitor-pi": {
+    "stars": 39,
+    "pushed": "2018-05-20T19:30:14Z",
+    "archived": false,
+    "license": "MIT"
+  },
+  "wl-monitor-pi-alexa": {
+    "stars": 2,
+    "pushed": "2018-05-20T19:48:28Z",
+    "archived": false,
+    "license": "MIT"
+  },
+  "wl-transit": {
+    "stars": 4,
+    "pushed": "2024-02-05T09:51:50Z",
+    "archived": false,
+    "license": "GPL-3.0"
   },
   "wlcli": {
     "stars": 0,
