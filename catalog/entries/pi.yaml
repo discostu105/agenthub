@@ -1,0 +1,26 @@
+id: pi
+name: Pi
+type: project
+summary: Minimaler, erweiterbarer Coding-Agent fürs Terminal. Vom Grazer Entwickler Mario Zechner gestartet, seit 2026 bei Earendil, wo er weiter daran arbeitet. Enthält auch Bausteine für eigene Agenten, etwa eine einheitliche Schnittstelle zu Sprachmodellen.
+provider:
+  name: Earendil
+  level: unternehmen
+commercial: false
+ai: true
+urls:
+  home: https://pi.dev/
+  docs: https://docs.earendil.com/pi/latest
+  repo: https://github.com/earendil-works/pi
+access:
+  auth: none
+  license: MIT
+region: AT
+tags:
+  - agenten
+  - coding
+  - cli
+since: 2025
+provenance:
+  source: seed
+  generated: llm
+  added: 2026-12-21
