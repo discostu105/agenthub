@@ -207,7 +207,7 @@
 
     clusters.forEach(function (c) {
       var on = !filt || (c.source && isOn(c.source, hl)) || c.list.some(function (p) { return isOn(p, hl); });
-      ribbon(c, on ? (S.sel && c.source === S.sel ? 0.62 : filt ? 0.42 : 0.3) : 0.05);
+      ribbon(c, on ? (S.sel && c.source === S.sel ? 0.62 : filt ? 0.42 : S.portrait ? 0.2 : 0.3) : 0.05);
     });
     // Further links only for the current selection: a project's second and third source, or a source built on another source.
     if (S.sel) {
@@ -256,6 +256,7 @@
     clusters.forEach(function (c) {
       if (c.x > box.r || c.x + c.cols * PITCH < box.l || c.y > box.b || c.y + c.h < box.t) return;
       var shownCount = visibleCount(c);
+      if (!shownCount) return;
       var color = c.source ? themeById[c.source.theme].color : MUTED;
       var labelOn = !filt || (c.source && isOn(c.source, hl)) || c.list.some(function (p) { return isOn(p, hl); });
       ctx.globalAlpha = !shownCount ? 0.25 : labelOn ? 1 : 0.2;
@@ -435,15 +436,17 @@
 
   function fitTo(x, y, w, h, margin) {
     var c = cam(), m = margin === undefined ? 24 : margin;
-    c.k = Math.min(12, Math.min((size.w - m * 2) / w, (size.h - m * 2) / h));
+    // The top strip stays free for the status line and the zoom buttons.
+    var top = 38;
+    c.k = Math.min(12, Math.min((size.w - m * 2) / w, (size.h - top - m * 2) / h));
     c.x = (size.w - w * c.k) / 2 - x * c.k;
-    c.y = (size.h - h * c.k) / 2 - y * c.k;
+    c.y = top + (size.h - top - h * c.k) / 2 - y * c.k;
     draw();
   }
   function fit() {
     var w = world(), c = cam();
     // The portrait Geflecht is a tall page: fit its width and start at the top, the rest is one swipe away.
-    if (S.portrait && S.view !== 'map') { c.k = (size.w - 24) / w.w; c.x = 12; c.y = 14; draw(); return; }
+    if (S.portrait && S.view !== 'map') { c.k = (size.w - 24) / w.w; c.x = 12; c.y = 48; draw(); return; }
     fitTo(0, 0, w.w, w.h);
   }
   function zoomAt(sx, sy, factor) {
@@ -563,6 +566,8 @@
     showPanel();
     resize();
     if (!cam().fitted) { cam().fitted = true; fit(); }
+    // On a tall screen the projects sit below the sources. The time view starts there, because that is where things appear.
+    if (view === 'time' && S.portrait && clusters.length) { cam().y = 48 - (clusters[0].y - 200) * cam().k; }
     if (S.words.length) search(); else { updateStatus(); draw(); }
   }
 

@@ -232,9 +232,14 @@ code { font-family: ui-monospace, "Cascadia Mono", Menlo, monospace; font-size: 
   .row { grid-template-columns: auto minmax(0, 1fr); }
   .use { grid-column: 2; margin-top: 0.4rem; text-align: left; }
   .use b { display: inline; font-size: 1rem; font-stretch: 100%; font-weight: 700; }
-  .facts { grid-template-columns: minmax(0, 1fr); }
   .tbl td:first-child { white-space: normal; overflow-wrap: anywhere; }
   .tbl td, .tbl th { padding-inline: 0.75rem; }
+}
+
+@media (max-width: 30rem) {
+  .facts { grid-template-columns: minmax(0, 1fr); }
+  .topin { padding-block: 0.7rem; }
+  .top nav { gap: 0.25rem 1rem; font-size: 0.875rem; }
 }
 
 @media (prefers-color-scheme: dark) {
@@ -253,13 +258,14 @@ code { font-family: ui-monospace, "Cascadia Mono", Menlo, monospace; font-size: 
 .atlas-page .top { border-bottom: 1px solid #232b40; }
 .atlas-page main.atlas { flex: 1; display: flex; flex-direction: column; min-height: 0; width: 100%; max-width: none; padding: 0; background: #0b1020; color: #e9edf5; }
 .abar { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem 1rem; padding: 0.6rem 1.25rem; border-bottom: 1px solid #232b40; }
-.ascroll { display: flex; flex-wrap: wrap; flex: 1 1 30rem; gap: 0.35rem 1rem; min-width: 0; }
+.ascroll { display: contents; }
 .ascroll button { flex: none; white-space: nowrap; }
 .asearch { flex: 1 1 14rem; max-width: 22rem; }
 .asearch input { width: 100%; padding: 0.42rem 0.8rem; border: 1px solid #47526d; border-radius: 0; background: #131a2e; color: #e9edf5; font: inherit; }
 .asearch input::placeholder { color: #8e99b0; }
 .azoom { position: absolute; right: 0.75rem; top: 0.75rem; display: flex; flex-direction: column; gap: 0.3rem; }
-.azoom button { width: 2.4rem; height: 2.4rem; padding: 0; background: #131a2e; font-size: 1.125rem; }
+.astage .azoom button { width: 2.4rem; height: 2.4rem; padding: 0; background: #131a2e; font-size: 1.125rem; }
+.astage .azoom button:hover { background: #26304f; }
 .azoom button, .atheme, .aclose, .atabs button, .apresets button, .atime button { padding: 0.4rem 0.75rem; border: 1px solid #47526d; border-radius: 0; background: transparent; color: #e9edf5; font: inherit; font-size: 0.9375rem; cursor: pointer; }
 .azoom button:hover, .atheme:hover, .aclose:hover, .atabs button:hover, .apresets button:hover, .atime button:hover { background: #1b2340; }
 .astatus { position: absolute; left: 0.75rem; top: 0.75rem; margin: 0; max-width: calc(100% - 5rem); padding: 0.25rem 0.55rem; background: rgb(11 16 32 / 0.8); color: #aab4c8; font-size: 0.875rem; pointer-events: none; }
@@ -276,7 +282,7 @@ code { font-family: ui-monospace, "Cascadia Mono", Menlo, monospace; font-size: 
 .atime output { min-width: 3.2rem; text-align: right; font-size: 1.5rem; font-weight: 700; font-stretch: 85%; font-variant-numeric: tabular-nums; color: #ffffff; }
 .atip { position: absolute; margin: 0; max-width: 15rem; padding: 0.25rem 0.5rem; background: #e9edf5; color: #0b1020; font-size: 0.875rem; pointer-events: none; }
 .alink { display: block; margin-top: 0.6rem; color: #c9d1e2; font-size: 0.9375rem; }
-.alegend { display: flex; flex-wrap: wrap; gap: 0.35rem; }
+.alegend { display: flex; flex-wrap: wrap; flex-basis: 100%; gap: 0.35rem; }
 .atheme { display: inline-flex; align-items: center; gap: 0.45rem; }
 .atheme::before { content: ""; width: 0.7rem; height: 0.7rem; background: var(--c); }
 .atheme[aria-pressed="true"] { border-color: var(--c); background: #1b2340; }
@@ -298,8 +304,8 @@ code { font-family: ui-monospace, "Cascadia Mono", Menlo, monospace; font-size: 
   .atabs { flex: 1 1 100%; }
   .atabs button { flex: 1; }
   .asearch { flex: 1 1 100%; max-width: none; }
-  .ascroll { flex-basis: 100%; flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; }
-  .alegend { flex-wrap: nowrap; }
+  .ascroll { display: flex; flex-basis: 100%; gap: 0.35rem 0.75rem; min-width: 0; overflow-x: auto; scrollbar-width: none; }
+  .alegend { flex-wrap: nowrap; flex-basis: auto; }
   .apanel { left: 0.5rem; right: 0.5rem; bottom: 0.5rem; width: auto; max-height: 55%; }
   .atime { bottom: 0.5rem; }
 }

@@ -122,6 +122,11 @@ function page({ title, description, root, body, bodyClass = '', active = '' }) {
 <title>${esc(title)}</title>
 <meta name="description" content="${esc(description)}">
 <meta name="theme-color" content="#0b1020">
+<meta property="og:title" content="${esc(title)}">
+<meta property="og:description" content="${esc(description)}">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="de_AT">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 3 3'%3E%3Cpath fill='%23c8102e' d='M0 0h3v3H0z'/%3E%3Cpath fill='%23fff' d='M0 1h3v1H0z'/%3E%3C/svg%3E">
 <link rel="stylesheet" href="${asset(root, 'style.css')}">
 <link rel="alternate" type="application/json" href="${root}api/v1/catalog.json" title="Katalog als JSON">
 </head>
@@ -160,10 +165,11 @@ const builders = (n) => (n === 1 ? '1 Eintrag baut darauf' : `${n} Einträge bau
 function starts(items) {
   const top = (list) => list.slice(0, 5);
   const newest = Math.max(...items.map((e) => e.year ?? 0));
+  const fresh = top(items.filter((e) => e.year === newest));
   const blocks = [
     { title: 'Meistgenutzte Quellen', more: ['?sort=nutzung#katalog', 'Alle nach Nutzung'], list: top([...items].filter((e) => e.used_by.length).sort((a, b) => b.used_by.length - a.used_by.length)), meta: (e) => `${e.used_by.length} Projekte` },
-    { title: `Neu im Jahr ${newest}`, more: ['?sort=neu#katalog', 'Alle nach Jahr'], list: top(items.filter((e) => e.year === newest)), meta: (e) => e.provider.name },
-    { title: 'Mit KI-Bezug', more: ['?ki=1#katalog', 'Alle mit KI-Bezug'], list: top(items.filter((e) => e.ai)), meta: (e) => TYPE_LABEL[e.type] },
+    { title: `Neu im Jahr ${newest}`, more: ['?sort=neu#katalog', 'Alle nach Jahr'], list: fresh, meta: (e) => e.provider.name },
+    { title: 'Mit KI-Bezug', more: ['?ki=1#katalog', 'Alle mit KI-Bezug'], list: top(items.filter((e) => e.ai && !fresh.includes(e))), meta: (e) => e.provider.name },
   ].filter((b) => b.list.length);
   return `<section class="starts" id="starts" aria-label="Einstiege">
 ${blocks.map((b) => `  <div class="start">
@@ -333,7 +339,8 @@ ${row('api/v1/atlas.json', 'Die Daten hinter der Karte: Einträge, Themen, Gemei
 ${row('api/v1/schema.json', 'JSON Schema eines Eintrags')}
 </tbody>
 </table>
-<pre><code>curl -s ${SITE_URL}/api/v1/catalog.json | jq '.entries[] | select(.type == "api") | .name'</code></pre>
+<pre><code>curl -s ${SITE_URL}/api/v1/catalog.json \\
+  | jq '.entries[] | select(.type == "api") | .name'</code></pre>
 <p>Die Adressen unter <code>/api/v1/</code> bleiben stabil. Neue Felder können dazukommen, bestehende werden nicht umbenannt.</p>
 
 <h2 id="llms">llms.txt</h2>
@@ -448,7 +455,7 @@ export function atlasData(items) {
 
 function atlasPage(items, resourceCount) {
   return page({
-    title: `Atlas | ${config.title}`,
+    title: `Karte | ${config.title}`,
     description: 'Drei Ansichten auf den Katalog: wer worauf aufbaut, wo in Österreich offene Daten entstehen, und wie alles seit 2012 gewachsen ist.',
     root: '../',
     bodyClass: 'atlas-page',
@@ -562,6 +569,7 @@ if (import.meta.url === `file://${process.argv[1]}`) {
   }
   mkdirSync(join(DIST, 'atlas'), { recursive: true });
   writeFileSync(join(DIST, 'atlas', 'index.html'), atlasPage(items, index.length));
+  writeFileSync(join(DIST, '404.html'), page({ title: `Nicht gefunden | ${config.title}`, description: 'Diese Seite gibt es nicht.', root: `${new URL(SITE_URL).pathname.replace(/\/$/, '')}/`, body: `<main class="entry prose" id="inhalt"><h1>Diese Seite gibt es nicht</h1><p class="lede">Vielleicht wurde der Eintrag archiviert, weil seine Adresse 30 Tage lang nicht erreichbar war.</p><ul class="links"><li><a class="primary" href="${new URL(SITE_URL).pathname.replace(/\/$/, '')}/#katalog">Zum Katalog</a></li><li><a href="${new URL(SITE_URL).pathname.replace(/\/$/, '')}/atlas/">Zur Karte</a></li></ul></main>` }));
   if (config.imprint_html) {
     mkdirSync(join(DIST, 'impressum'), { recursive: true });
     writeFileSync(join(DIST, 'impressum', 'index.html'), page({ title: `Impressum | ${config.title}`, description: 'Impressum', root: '../', body: `<main class="entry prose" id="inhalt"><h1>Impressum</h1>${config.imprint_html}</main>` }));
