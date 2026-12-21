@@ -44,11 +44,13 @@ export function candidateKey(url) {
 }
 
 // Puts submissions at the front of the queue, since a person asked for them; addresses already queued are not added twice.
-export function mergeSubmissions(queue, submissions) {
+// Submissions that arrive at the same time can each pass the check in submit.mjs, so the cap is applied again here.
+export function mergeSubmissions(queue, submissions, max = Infinity) {
   const keys = new Set(queue.map((c) => candidateKey(c.url)));
   const fresh = [];
   for (const c of submissions) {
     if (!c?.url || keys.has(candidateKey(c.url))) continue;
+    if (queue.length + fresh.length >= max) break;
     keys.add(candidateKey(c.url));
     fresh.push(c);
   }

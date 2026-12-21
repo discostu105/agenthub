@@ -14,6 +14,7 @@ const REJECTED_FILE = join(CATALOG, 'rejected.json');
 const MAX_PER_RUN = Number(process.env.ENRICH_MAX ?? 5);
 const MODEL = process.env.ENRICH_MODEL ?? 'claude-haiku-5-5';
 const SOURCE_LIMIT = 12000;
+const MAX_QUEUE = 200;
 
 // Places plus a few organisations that exist only in Austria.
 const AUSTRIA = /(österreich|austria|wien|vienna|graz|linz|salzburg|innsbruck|klagenfurt|st\. pölten|tirol|steiermark|kärnten|vorarlberg|burgenland|öbb|oebb|asfinag|geosphere|zamg|finanzonline|\.gv\.at|\.at\b)/i;
@@ -54,6 +55,13 @@ export function afterFailure(candidate, err) {
   return (candidate.attempts ?? 0) + 1 < 3 ? 'retry' : 'reject';
 }
 
+// The model API's fault or the catalog's: key, permission, rate limit, outage, or a 400 about credit or billing.
+// Any other 400 may come from the candidate's text and must not stop every run.
+export function modelServiceFault(status, detail = '') {
+  if (status === 401 || status === 403 || status === 429 || status >= 500) return true;
+  return status === 400 && /credit|billing|balance|quota/i.test(detail);
+}
+
 async function githubApi(url, accept) {
   let res;
   try {
@@ -84,13 +92,13 @@ async function loadSource(candidate) {
       `Repository: ${info.full_name}`, `Description: ${info.description ?? ''}`, `Homepage: ${info.homepage ?? ''}`,
       `Topics: ${(info.topics ?? []).join(', ')}`, `License: ${info.license?.spdx_id ?? ''}`, `Stars: ${info.stargazers_count}`,
       '', readme,
-    ].join('\n').slice(0, SOURCE_LIMIT);
+    ].join('\n').slice(0, SOURCE_LIMIT).toWellFormed();
     const home = isPublicHttpsUrl(info.homepage) ? info.homepage : info.html_url;
     return { text, home, repo: info.html_url, owner: info.owner.login, fork: info.fork, archived: info.archived };
   }
   const res = await fetchWithTimeout(candidate.url, { redirect: 'follow' });
   if (!res.ok) throw new Error(`Seite nicht erreichbar (HTTP ${res.status})`);
-  const text = stripHtml((await res.text()).slice(0, 400000)).slice(0, SOURCE_LIMIT);
+  const text = stripHtml((await res.text()).slice(0, 400000)).slice(0, SOURCE_LIMIT).toWellFormed();
   return { text: `URL: ${candidate.url}\n\n${text}`, home: candidate.url };
 }
 
@@ -110,8 +118,12 @@ async function draftWithModel(source, knownIds) {
   } catch (err) {
     throw new ServiceError(`Modell-API nicht erreichbar (${err.message})`);
   }
-  // Every refusal of the model API is the catalog's problem: a bad key, no credit (that comes as HTTP 400), a rate limit.
-  if (!res.ok) throw new ServiceError(`Modell-API antwortet mit HTTP ${res.status}: ${(await res.text().catch(() => '')).slice(0, 200)}`);
+  if (!res.ok) {
+    const detail = (await res.text().catch(() => '')).slice(0, 200);
+    const message = `Modell-API antwortet mit HTTP ${res.status}: ${detail}`;
+    if (modelServiceFault(res.status, detail)) throw new ServiceError(message);
+    throw new Error(message);
+  }
   const body = await res.json();
   const text = (body.content ?? []).filter((b) => b.type === 'text').map((b) => b.text).join('');
   const start = text.indexOf('{');
@@ -198,7 +210,7 @@ if (import.meta.url === `file://${process.argv[1]}`) {
     process.exit(0);
   }
   const submitted = readSubmissions();
-  const queue = mergeSubmissions(readJson(QUEUE_FILE, []), submitted.map((s) => s.candidate));
+  const queue = mergeSubmissions(readJson(QUEUE_FILE, []), submitted.map((s) => s.candidate), MAX_QUEUE);
   const rejected = readJson(REJECTED_FILE, {});
   // id -> host or name that must appear in a source before builds_on is believed
   const existing = new Map(loadEntries().map(({ entry }) => {
@@ -220,7 +232,9 @@ if (import.meta.url === `file://${process.argv[1]}`) {
     } catch (err) {
       const next = afterFailure(candidate, err);
       if (next === 'stop') {
-        queue.unshift(...batch.slice(i));
+        // The candidate that hit the trouble goes behind the others, so no single candidate can hold the queue's head.
+        queue.unshift(...batch.slice(i + 1));
+        queue.push(candidate);
         console.log(`::warning::Anreicherung abgebrochen, ${batch.length - i} Kandidaten bleiben in der Warteschlange: ${err.message}`);
         break;
       }

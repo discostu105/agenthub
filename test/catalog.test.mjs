@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { loadEntries, catalogErrors, isPublicHttpsUrl, slugify, mergeSubmissions } from '../scripts/lib.mjs';
 import { classify, nextState } from '../scripts/check.mjs';
-import { gate, afterFailure, ServiceError } from '../scripts/enrich.mjs';
+import { gate, afterFailure, ServiceError, modelServiceFault } from '../scripts/enrich.mjs';
 import { extractUrl, decide } from '../scripts/submit.mjs';
 import { assemble, score, themeOf, locate } from '../scripts/build.mjs';
 import worker, { handleRpc, search, searchResources } from '../mcp/worker.mjs';
@@ -318,4 +318,19 @@ test('Import: nicht antwortende Adressen werden dreimal im Wochenabstand geprüf
   assert.equal(dueForCheck(dead('2026-12-14'), now), true, 'alter Eintrag ohne Zähler gilt als ein Versuch');
   assert.equal(dueForCheck(dead('2026-12-14', 2), now), true);
   assert.equal(dueForCheck(dead('2026-12-14', 3), now), false, 'nach drei Versuchen endgültig');
+});
+
+test('Nur Fehler der Modell-API auf Seiten des Katalogs halten den Lauf an', () => {
+  assert.equal(modelServiceFault(401), true);
+  assert.equal(modelServiceFault(429), true);
+  assert.equal(modelServiceFault(529), true);
+  assert.equal(modelServiceFault(400, '{"error":{"message":"Your credit balance is too low"}}'), true);
+  assert.equal(modelServiceFault(400, '{"error":{"message":"invalid request body"}}'), false, 'ein Kandidat darf den Lauf nicht dauerhaft blockieren');
+  assert.equal(modelServiceFault(413), false);
+});
+
+test('Die Obergrenze der Warteschlange gilt auch für gleichzeitig eingereichte Adressen', () => {
+  const queue = [{ url: 'https://a.at' }, { url: 'https://b.at' }];
+  const merged = mergeSubmissions(queue, [{ url: 'https://c.at' }, { url: 'https://d.at' }], 3);
+  assert.deepEqual(merged.map((c) => c.url), ['https://c.at', 'https://a.at', 'https://b.at']);
 });
