@@ -1,0 +1,38 @@
+id: vienna-poi-explorer-poi-map-android
+name: Vienna POI Explorer (poi-map-android)
+type: project
+summary: Eine Flutter-Android-App zum Entdecken von Sehenswürdigkeiten in Wien, die Daten aus dem WFS-Dienst der Open Government Data Wien (ogdwien:SEHENSWUERDIGOGD) als GeoJSON lädt. Man kann damit eine kartenbasierte Stadtführung mit Kategoriemarkierungen, Suche und lokal gespeicherten Favoriten entwickeln.
+provider:
+  name: Isiaka Mosudi
+  level: community
+commercial: false
+ai: false
+urls:
+  home: https://github.com/imosudi/poi-map-android
+  repo: https://github.com/imosudi/poi-map-android
+access:
+  auth: none
+  license: BSD-3-Clause
+  formats:
+    - GeoJSON
+    - WFS
+region: Wien
+tags:
+  - poi
+  - flutter
+  - open-data
+  - wien
+  - android
+keywords:
+  - vienna points of interest
+  - tourist sights vienna
+  - flutter map app
+  - android poi map
+  - open government data vienna
+  - wfs geojson
+  - city guide app
+  - vienna sights
+provenance:
+  source: github
+  generated: llm
+  added: 2026-12-21

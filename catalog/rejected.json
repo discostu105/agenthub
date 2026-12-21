@@ -50,5 +50,21 @@
   "https://github.com/FahrenheitResearch/bowecho": {
     "reason": "kein Österreich-Bezug",
     "date": "2026-12-21"
+  },
+  "https://github.com/monheritier/vienna-city-in-motion": {
+    "reason": "Schema: /summary must NOT have more than 320 characters",
+    "date": "2026-12-21"
+  },
+  "https://github.com/imosudi/vienna-poi-explorer": {
+    "reason": "Schema: /summary must NOT have more than 320 characters",
+    "date": "2026-12-21"
+  },
+  "https://github.com/cvzi/mensa": {
+    "reason": "Österreich-Bezug nicht belegbar",
+    "date": "2026-12-21"
+  },
+  "https://github.com/CodeBrauer/ha-urban-weather": {
+    "reason": "Österreich-Bezug nicht belegbar",
+    "date": "2026-12-21"
   }
 }
