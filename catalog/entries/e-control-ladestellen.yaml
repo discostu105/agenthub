@@ -1,0 +1,23 @@
+id: e-control-ladestellen
+name: Ladestellenverzeichnis
+type: api
+summary: Verzeichnis der öffentlich zugänglichen Ladestellen für Elektrofahrzeuge in Österreich. Die Schnittstelle liefert Standorte und Anschlussdaten für Karten und Routenplaner.
+provider:
+  name: E-Control
+  level: bund
+commercial: false
+urls:
+  home: https://www.ladestellen.at/
+access:
+  auth: api-key
+  formats:
+    - JSON
+region: AT
+tags:
+  - e-mobilität
+  - laden
+  - mobilität
+provenance:
+  source: seed
+  generated: llm
+  added: 2026-12-21

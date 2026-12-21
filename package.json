@@ -1,0 +1,22 @@
+{
+  "name": "ai-hub-austria",
+  "private": true,
+  "type": "module",
+  "description": "Automatisch gepflegter Katalog für APIs, Datendienste und Projekte mit Österreich-Bezug",
+  "engines": { "node": ">=22" },
+  "scripts": {
+    "validate": "node scripts/validate.mjs",
+    "check": "node scripts/check.mjs",
+    "metrics": "node scripts/metrics.mjs",
+    "discover": "node scripts/discover.mjs",
+    "enrich": "node scripts/enrich.mjs",
+    "build": "node scripts/build.mjs",
+    "test": "node --test"
+  },
+  "dependencies": {
+    "@fontsource-variable/archivo": "^5.0.0",
+    "ajv": "^8.17.0",
+    "ajv-formats": "^3.0.0",
+    "yaml": "^2.5.0"
+  }
+}

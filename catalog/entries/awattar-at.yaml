@@ -1,0 +1,25 @@
+id: awattar-at
+name: aWATTar Strompreis-API
+type: api
+summary: Stündliche Börsenstrompreise für Österreich, einen Tag im Voraus. Damit lassen sich Wärmepumpen, Wallboxen und Speicher nach dem günstigsten Zeitfenster steuern.
+provider:
+  name: aWATTar GmbH
+  level: unternehmen
+commercial: true
+urls:
+  home: https://www.awattar.at/
+  probe: https://api.awattar.at/v1/marketdata
+access:
+  auth: none
+  formats:
+    - JSON
+region: AT
+tags:
+  - energie
+  - strompreis
+  - smart-home
+example: curl "https://api.awattar.at/v1/marketdata"
+provenance:
+  source: seed
+  generated: llm
+  added: 2026-12-21

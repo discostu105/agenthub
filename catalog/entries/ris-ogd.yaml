@@ -1,0 +1,27 @@
+id: ris-ogd
+name: RIS OGD API
+type: api
+summary: Schnittstelle zum Rechtsinformationssystem des Bundes mit Bundes- und Landesrecht, Judikatur und Gesetzblättern. Geeignet für Rechtsrecherche-Tools und KI-Anwendungen auf österreichischem Recht.
+provider:
+  name: Bundeskanzleramt
+  level: bund
+commercial: false
+urls:
+  home: https://www.ris.bka.gv.at/
+  probe: https://data.bka.gv.at/ris/api/v2.6/Bundesrecht?Applikation=BrKons&Suchworte=Datenschutz
+access:
+  auth: none
+  license: CC BY 4.0
+  formats:
+    - JSON
+    - XML
+region: AT
+tags:
+  - recht
+  - gesetze
+  - judikatur
+example: curl "https://data.bka.gv.at/ris/api/v2.6/Bundesrecht?Applikation=BrKons&Suchworte=Datenschutz"
+provenance:
+  source: seed
+  generated: llm
+  added: 2026-12-21

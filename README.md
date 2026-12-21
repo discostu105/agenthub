@@ -1,0 +1,71 @@
+# AI Hub Austria
+
+Ein offener Katalog für APIs, Datendienste und Projekte mit Österreich-Bezug. Er zeigt, was es gibt und was darauf aufbaut,
+und er pflegt sich selbst: Einträge werden automatisch gefunden, beschrieben, geprüft und gereiht.
+
+- Website: https://discostu105.github.io/ai-hub-austria/
+- JSON-API: `api/v1/catalog.json`, `api/v1/entries/<id>.json`, `api/v1/schema.json`
+- Für Agenten: `llms.txt` und ein MCP-Server (`mcp/`)
+
+## Einen Eintrag vorschlagen
+
+Ein [Issue mit der Vorlage „Eintrag vorschlagen“](https://github.com/discostu105/ai-hub-austria/issues/new?template=eintrag.yml)
+anlegen und eine Adresse angeben. Mehr ist nicht nötig.
+
+## Wie es funktioniert
+
+```
+Quellen ──► Agent-Pipeline ──► Git-Repo ──► Build ──► Website, JSON-API, llms.txt
+(GitHub,     (beschreiben,      (eine YAML    (Status,     MCP-Server liest die JSON-API
+ Issues)      hart prüfen)       je Eintrag)   Reihung)
+```
+
+Der Workflow `.github/workflows/pipeline.yml` läuft täglich und bei jedem Push:
+
+| Schritt | Skript | Ergebnis |
+| --- | --- | --- |
+| Prüfen | `scripts/check.mjs` | `catalog/status.json`: erreichbar, gestört oder nicht erreichbar. Nach 30 Tagen ohne Antwort wird ein Eintrag archiviert. |
+| Messen | `scripts/metrics.mjs` | `catalog/metrics.json`: GitHub-Sterne und letzte Aktivität |
+| Finden | `scripts/discover.mjs` | `catalog/candidates.json`: neue Kandidaten aus der GitHub-Suche |
+| Beschreiben | `scripts/enrich.mjs` | neue Dateien in `catalog/entries/`, Ablehnungen in `catalog/rejected.json` |
+| Bauen | `scripts/build.mjs` | `dist/` mit Website und API |
+
+### Aufnahme ohne Review
+
+Ein Sprachmodell entwirft den Eintrag, entscheidet aber nicht über die Aufnahme. Das tun feste Prüfungen in `scripts/enrich.mjs`:
+
+- Die Adresse ist öffentlich, nutzt https und antwortet.
+- Der Österreich-Bezug ist belegt: `.at`-Adresse oder ein wörtliches Zitat aus der Quelle, das Österreich, ein Bundesland oder eine Stadt nennt.
+- Links auf Doku und Spezifikation müssen zur selben Website oder zum selben Repository gehören, sonst entfallen sie.
+- `builds_on` zählt nur, wenn die Quelle den anderen Eintrag tatsächlich nennt.
+- Die Beschreibung enthält keine Links und kein Markup.
+- Der Eintrag entspricht `catalog/schema.json`.
+
+Alles, was die Pipeline von fremden Seiten liest, gilt als Daten und nie als Anweisung.
+
+### Reihung
+
+Die Bewertung (0 bis 100) setzt sich zusammen aus Verfügbarkeit, der Zahl der Einträge, die darauf aufbauen, und bei
+Projekten mit Repository aus GitHub-Sternen und Aktivität. Details in `score()` in `scripts/build.mjs`.
+
+## Einrichten
+
+1. **GitHub Pages:** Settings > Pages > Source auf „GitHub Actions“ stellen. Bis dahin baut der Workflow die Website, veröffentlicht sie aber nicht.
+2. **Sprachmodell:** Unter Settings > Secrets and variables > Actions das Secret `ANTHROPIC_API_KEY` anlegen. Ohne Schlüssel läuft alles außer der Aufnahme neuer Einträge. Über die Variable `ENRICH_MAX` lässt sich begrenzen, wie viele Kandidaten pro Lauf verarbeitet werden (Standard 5).
+3. **Impressum:** In `site.config.json` das Feld `imprint_html` befüllen. Dann erscheint der Link im Seitenfuß.
+4. **MCP-Server:** `cd mcp && npx wrangler deploy` mit einem Cloudflare-Konto. Die Adresse danach in `site.config.json` unter `mcp_url` eintragen.
+
+## Lokal
+
+```sh
+npm ci
+npm test          # Schema, Prüfregeln, Reihung, MCP-Server
+npm run build     # schreibt dist/
+npx serve dist
+```
+
+## Datenmodell
+
+Ein Eintrag ist eine YAML-Datei in `catalog/entries/`. Pflichtfelder: `id`, `name`, `type`, `summary`, `provider`,
+`commercial`, `urls.home`, `access.auth`, `tags`, `provenance`. Das wichtigste optionale Feld ist `builds_on`: Es verknüpft
+Projekte mit den APIs und Daten, auf denen sie aufbauen. Das vollständige Schema steht in `catalog/schema.json`.

@@ -1,0 +1,6 @@
+name = "ai-hub-austria-mcp"
+main = "worker.mjs"
+compatibility_date = "2026-01-01"
+
+[vars]
+CATALOG_URL = "https://discostu105.github.io/ai-hub-austria/api/v1/catalog.json"

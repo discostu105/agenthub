@@ -1,0 +1,28 @@
+id: wien-ogd
+name: Stadt Wien Open Government Data
+type: api
+summary: Geodaten und Sachdaten der Stadt Wien, von Baumkataster über Verkehr bis zu öffentlichen Einrichtungen. Abrufbar über standardisierte Geodienste.
+provider:
+  name: Stadt Wien
+  level: gemeinde
+commercial: false
+urls:
+  home: https://www.data.wien.gv.at/
+  probe: https://data.wien.gv.at/daten/geo?service=WFS&request=GetCapabilities&version=1.1.0
+access:
+  auth: none
+  license: CC BY 4.0
+  formats:
+    - WFS
+    - WMS
+    - JSON
+    - CSV
+region: Wien
+tags:
+  - geodaten
+  - stadt
+  - open-data
+provenance:
+  source: seed
+  generated: llm
+  added: 2026-12-21

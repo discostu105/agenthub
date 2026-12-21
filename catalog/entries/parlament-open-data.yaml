@@ -1,0 +1,24 @@
+id: parlament-open-data
+name: Parlament Open Data
+type: api
+summary: Offene Daten des österreichischen Parlaments zu Abgeordneten, Sitzungen, Verhandlungsgegenständen und Abstimmungen. Geeignet für Transparenz-Tools und Analysen der Gesetzgebung.
+provider:
+  name: Parlamentsdirektion
+  level: bund
+commercial: false
+urls:
+  home: https://www.parlament.gv.at/recherchieren/open-data/
+access:
+  auth: none
+  license: CC BY 4.0
+  formats:
+    - JSON
+region: AT
+tags:
+  - parlament
+  - politik
+  - gesetzgebung
+provenance:
+  source: seed
+  generated: llm
+  added: 2026-12-21

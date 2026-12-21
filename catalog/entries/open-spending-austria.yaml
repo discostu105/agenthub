@@ -1,0 +1,22 @@
+id: open-spending-austria
+name: Open Spending Austria
+type: project
+summary: Quelloffenes Projekt zur Aufbereitung und Visualisierung öffentlicher Ausgaben in Österreich. Macht Haushaltsdaten für Bürgerinnen und Bürger nachvollziehbar.
+provider:
+  name: krabina
+  level: community
+commercial: false
+urls:
+  home: https://github.com/krabina/Open-Spending-Austria
+  repo: https://github.com/krabina/Open-Spending-Austria
+access:
+  auth: none
+region: AT
+tags:
+  - budget
+  - transparenz
+  - visualisierung
+provenance:
+  source: seed
+  generated: llm
+  added: 2026-12-21

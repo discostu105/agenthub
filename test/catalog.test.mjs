@@ -1,0 +1,124 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { loadEntries, catalogErrors, isPublicHttpsUrl, slugify } from '../scripts/lib.mjs';
+import { classify, nextState } from '../scripts/check.mjs';
+import { gate } from '../scripts/enrich.mjs';
+import { extractUrl } from '../scripts/submit.mjs';
+import { assemble, score } from '../scripts/build.mjs';
+import worker, { handleRpc, search } from '../mcp/worker.mjs';
+
+const entries = loadEntries().map((l) => l.entry);
+
+test('catalog is valid', () => {
+  assert.deepEqual(catalogErrors(loadEntries()), []);
+  assert.ok(entries.length > 10);
+});
+
+test('only public https addresses pass', () => {
+  assert.ok(isPublicHttpsUrl('https://www.data.gv.at/'));
+  for (const bad of ['http://data.gv.at', 'https://localhost/x', 'https://10.0.0.1/', 'https://[::1]/', 'https://user:pw@example.at/', 'https://intranet/', 'javascript:alert(1)']) {
+    assert.equal(isPublicHttpsUrl(bad), false, bad);
+  }
+});
+
+test('slugify handles umlauts', () => {
+  assert.equal(slugify('Öffi-Äpp für Graz!'), 'oeffi-aepp-fuer-graz');
+});
+
+test('health classification and archiving', () => {
+  assert.equal(classify(200, false), 'live');
+  assert.equal(classify(401, true), 'live');
+  assert.equal(classify(401, false), 'degraded');
+  assert.equal(classify(503, false), 'down');
+  const first = nextState(undefined, { status: 'down', http: 0, ms: 1 }, '2026-01-01T00:00:00Z');
+  assert.equal(first.archived, false);
+  const later = nextState(first, { status: 'down', http: 0, ms: 1 }, '2026-02-05T00:00:00Z');
+  assert.equal(later.archived, true);
+  const back = nextState(later, { status: 'live', http: 200, ms: 1 }, '2026-02-06T00:00:00Z');
+  assert.equal(back.archived, undefined);
+  assert.equal(back.down_since, undefined);
+});
+
+const source = {
+  text: 'Repository: someone/linz-tool\nDescription: Abfahrten der Linz AG Linien\nUses data from data.gv.at.',
+  home: 'https://github.com/someone/linz-tool', repo: 'https://github.com/someone/linz-tool', owner: 'someone',
+};
+const draft = {
+  name: 'Linz Tool', type: 'project', summary: 'Zeigt Abfahrten der Linz AG Linien an. Nützlich für eigene Abfahrtsmonitore.',
+  provider_name: 'someone', provider_level: 'community', commercial: false, ai: false, auth: 'none', license: 'MIT',
+  formats: [], region: 'Linz', tags: ['öffi', 'linz'], builds_on: ['data-gv-at', 'ris-ogd'], docs: 'https://evil.example/x',
+  spec: null, austria_evidence: 'Linz AG Linien',
+};
+const existing = new Map([['data-gv-at', 'data.gv.at'], ['ris-ogd', 'ris.bka.gv.at']]);
+
+test('gate accepts a supported draft and strips what it cannot verify', () => {
+  const { entry, reject } = gate(draft, source, { source: 'github' }, existing);
+  assert.equal(reject, undefined);
+  assert.equal(entry.id, 'linz-tool');
+  assert.equal(entry.urls.docs, undefined, 'foreign docs link is dropped');
+  assert.deepEqual(entry.builds_on, ['data-gv-at'], 'only dependencies named in the source are kept');
+  assert.equal(entry.provenance.generated, 'llm');
+});
+
+test('gate rejects missing Austria evidence, invented evidence, links in text and duplicates', () => {
+  const reason = (d, s = source, ex = existing) => gate(d, s, { source: 'github' }, ex).reject;
+  assert.match(reason({ ...draft, austria_evidence: 'made in Austria' }), /Österreich-Bezug/);
+  assert.match(reason({ ...draft, austria_evidence: 'Abfahrten' }), /Österreich-Bezug/);
+  assert.match(reason({ ...draft, summary: 'Siehe https://evil.example für mehr. Ganz toll.' }), /Links/);
+  assert.match(reason({ reject: 'kein Bezug' }), /Modell/);
+  assert.match(reason(draft, { ...source, fork: true }), /Fork/);
+  assert.match(reason(draft, source, new Map([...existing, ['linz-tool', 'x'], ['linz-tool-someone', 'y']])), /existiert/);
+  assert.match(reason({ ...draft, type: 'nonsense' }), /Schema/);
+});
+
+test('submission takes exactly one public https URL from untrusted text', () => {
+  assert.equal(extractUrl('### Adresse\n\nhttps://github.com/a/b.\n\n$(rm -rf /)'), 'https://github.com/a/b');
+  assert.equal(extractUrl('http://example.at only'), null);
+  assert.equal(extractUrl('https://127.0.0.1/admin'), null);
+  assert.equal(extractUrl(undefined), null);
+});
+
+test('score rewards availability and dependents', () => {
+  const e = entries[0];
+  assert.ok(score(e, 'live', null, 0) > score(e, 'unverified', null, 0));
+  assert.ok(score(e, 'live', null, 2) > score(e, 'live', null, 0));
+  assert.equal(score(e, 'live', null, 2), 100);
+  assert.equal(score(e, 'down', null, 0), 0);
+});
+
+const assembled = assemble(entries, {}, {});
+
+test('assemble links dependencies in both directions', () => {
+  const byId = new Map(assembled.map((e) => [e.id, e]));
+  assert.ok(byId.get('statistik-austria-ogd').used_by.includes('statcuber'));
+  assert.ok(byId.get('data-gv-at').used_by.includes('datagvat-mcp'));
+});
+
+test('MCP: initialize, tools/list, search, get_entry, errors', async () => {
+  const get = async () => assembled;
+  const init = await handleRpc({ jsonrpc: '2.0', id: 1, method: 'initialize', params: { protocolVersion: '2025-03-26' } }, get);
+  assert.equal(init.result.protocolVersion, '2025-03-26');
+  assert.equal(await handleRpc({ jsonrpc: '2.0', method: 'notifications/initialized' }, get), null);
+  const list = await handleRpc({ jsonrpc: '2.0', id: 2, method: 'tools/list' }, get);
+  assert.deepEqual(list.result.tools.map((t) => t.name), ['search_catalog', 'get_entry', 'list_related']);
+
+  const call = async (name, args) => handleRpc({ jsonrpc: '2.0', id: 3, method: 'tools/call', params: { name, arguments: args } }, get);
+  const found = JSON.parse((await call('search_catalog', { query: 'wetter' })).result.content[0].text);
+  assert.equal(found[0].id, 'geosphere-data-hub');
+  const one = JSON.parse((await call('get_entry', { id: 'ris-ogd' })).result.content[0].text);
+  assert.equal(one.name, 'RIS OGD API');
+  const related = JSON.parse((await call('list_related', { id: 'statistik-austria-ogd' })).result.content[0].text);
+  assert.ok(related.used_by.some((e) => e.id === 'statistik-austria-mcp'));
+  assert.equal((await call('get_entry', { id: 'nope' })).result.isError, true);
+  assert.equal((await handleRpc({ jsonrpc: '2.0', id: 4, method: 'nope' }, get)).error.code, -32601);
+  assert.equal(search(assembled, { ai_only: true }).every((e) => assembled.find((a) => a.id === e.id).ai), true);
+});
+
+test('MCP worker speaks HTTP', async () => {
+  assert.equal((await worker.fetch(new Request('https://x/mcp'), {})).status, 405);
+  assert.equal((await worker.fetch(new Request('https://x/mcp', { method: 'POST', body: '{' }), {})).status, 400);
+  const res = await worker.fetch(new Request('https://x/mcp', { method: 'POST', body: JSON.stringify({ jsonrpc: '2.0', id: 1, method: 'ping' }) }), {});
+  assert.deepEqual(await res.json(), { jsonrpc: '2.0', id: 1, result: {} });
+  const note = await worker.fetch(new Request('https://x/mcp', { method: 'POST', body: JSON.stringify({ jsonrpc: '2.0', method: 'notifications/initialized' }) }), {});
+  assert.equal(note.status, 202);
+});

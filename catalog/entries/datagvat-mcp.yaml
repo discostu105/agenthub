@@ -1,0 +1,25 @@
+id: datagvat-mcp
+name: data.gv.at MCP Server
+type: project
+summary: Inoffizieller MCP-Server für data.gv.at. KI-Assistenten können damit österreichische Verwaltungsdatensätze suchen, abrufen und erkunden.
+provider:
+  name: Julian-AT
+  level: community
+commercial: false
+ai: true
+urls:
+  home: https://github.com/Julian-AT/datagvat-mcp
+  repo: https://github.com/Julian-AT/datagvat-mcp
+access:
+  auth: none
+region: AT
+tags:
+  - mcp
+  - agenten
+  - open-data
+builds_on:
+  - data-gv-at
+provenance:
+  source: seed
+  generated: llm
+  added: 2026-12-21

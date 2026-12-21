@@ -1,0 +1,24 @@
+id: mobilitaetsverbuende-fahrplandaten
+name: Mobilitätsverbünde Österreich Fahrplandaten
+type: data-service
+summary: Österreichweite Fahrplandaten des öffentlichen Verkehrs aller Verkehrsverbünde. Nach Registrierung als Datensätze für Routing und Analysen beziehbar.
+provider:
+  name: Mobilitätsverbünde Österreich
+  level: land
+commercial: false
+urls:
+  home: https://data.mobilitaetsverbuende.at/
+access:
+  auth: registration
+  formats:
+    - GTFS
+    - NeTEx
+region: AT
+tags:
+  - öffi
+  - fahrplan
+  - mobilität
+provenance:
+  source: seed
+  generated: llm
+  added: 2026-12-21

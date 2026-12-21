@@ -1,0 +1,24 @@
+id: basemap-at
+name: basemap.at
+type: api
+summary: Amtliche Grundkarte von Österreich als Kachel- und Vektordienst, gespeist aus den Geodaten der Bundesländer. Als Hintergrundkarte in Web- und Mobil-Anwendungen einbindbar.
+provider:
+  name: geoland.at (Bundesländer)
+  level: land
+commercial: false
+urls:
+  home: https://basemap.at/
+access:
+  auth: none
+  license: CC BY 4.0
+  formats:
+    - WMTS
+    - Vector Tiles
+region: AT
+tags:
+  - karten
+  - geodaten
+provenance:
+  source: seed
+  generated: llm
+  added: 2026-12-21

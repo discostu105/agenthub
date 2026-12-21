@@ -1,0 +1,63 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Katalogeintrag",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["id", "name", "type", "summary", "provider", "commercial", "urls", "access", "tags", "provenance"],
+  "properties": {
+    "id": { "type": "string", "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$", "maxLength": 60 },
+    "name": { "type": "string", "minLength": 2, "maxLength": 80 },
+    "type": { "enum": ["api", "data-service", "project", "product"] },
+    "summary": { "type": "string", "minLength": 20, "maxLength": 320 },
+    "provider": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["name", "level"],
+      "properties": {
+        "name": { "type": "string", "minLength": 2, "maxLength": 100 },
+        "level": { "enum": ["bund", "land", "gemeinde", "forschung", "community", "unternehmen"] }
+      }
+    },
+    "commercial": { "type": "boolean" },
+    "ai": { "type": "boolean" },
+    "urls": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["home"],
+      "properties": {
+        "home": { "$ref": "#/$defs/url" },
+        "docs": { "$ref": "#/$defs/url" },
+        "spec": { "$ref": "#/$defs/url" },
+        "repo": { "$ref": "#/$defs/url" },
+        "probe": { "$ref": "#/$defs/url" }
+      }
+    },
+    "access": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["auth"],
+      "properties": {
+        "auth": { "enum": ["none", "api-key", "registration", "oauth", "unknown"] },
+        "license": { "type": "string", "maxLength": 60 },
+        "formats": { "type": "array", "maxItems": 8, "items": { "type": "string", "maxLength": 30 } }
+      }
+    },
+    "region": { "type": "string", "maxLength": 40 },
+    "tags": { "type": "array", "minItems": 1, "maxItems": 8, "items": { "type": "string", "pattern": "^[a-zäöüß0-9][a-zäöüß0-9.-]*$", "maxLength": 30 } },
+    "builds_on": { "type": "array", "maxItems": 10, "uniqueItems": true, "items": { "type": "string", "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$" } },
+    "example": { "type": "string", "maxLength": 300 },
+    "provenance": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["source", "generated", "added"],
+      "properties": {
+        "source": { "enum": ["seed", "github", "submission"] },
+        "generated": { "enum": ["llm", "human"] },
+        "added": { "type": "string", "format": "date" }
+      }
+    }
+  },
+  "$defs": {
+    "url": { "type": "string", "pattern": "^https://[^\\s]+$", "maxLength": 300 }
+  }
+}

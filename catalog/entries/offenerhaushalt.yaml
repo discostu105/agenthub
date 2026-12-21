@@ -1,0 +1,23 @@
+id: offenerhaushalt
+name: Offener Haushalt
+type: data-service
+summary: Finanzdaten österreichischer Gemeinden und Länder, aufbereitet und vergleichbar. Zeigt Einnahmen, Ausgaben und Schulden und stellt die Daten zum Weiterverwenden bereit.
+provider:
+  name: KDZ – Zentrum für Verwaltungsforschung
+  level: forschung
+commercial: false
+urls:
+  home: https://www.offenerhaushalt.at/
+access:
+  auth: none
+  formats:
+    - CSV
+region: AT
+tags:
+  - gemeindefinanzen
+  - budget
+  - transparenz
+provenance:
+  source: seed
+  generated: llm
+  added: 2026-12-21

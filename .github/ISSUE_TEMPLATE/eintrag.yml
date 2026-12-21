@@ -1,0 +1,17 @@
+name: Eintrag vorschlagen
+description: Eine API, einen Datendienst oder ein Projekt mit Österreich-Bezug vorschlagen
+title: "[Eintrag] "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Eine Adresse genügt. Beschreibung, Einordnung und Prüfung laufen automatisch beim nächsten täglichen Lauf.
+        Aufgenommen wird, was erreichbar ist und einen belegbaren Österreich-Bezug hat.
+  - type: input
+    id: url
+    attributes:
+      label: Adresse
+      description: Link zur Website, zur API-Dokumentation oder zum GitHub-Repository (https)
+      placeholder: https://github.com/name/projekt
+    validations:
+      required: true

@@ -1,0 +1,30 @@
+id: geosphere-data-hub
+name: GeoSphere Austria Data Hub
+type: api
+summary: "Wetter-, Klima- und Geodaten der GeoSphere Austria: Stationsmessungen, Vorhersagemodelle und Rasterdaten. Die API liefert Zeitreihen und Gitterdaten für eigene Auswertungen."
+provider:
+  name: GeoSphere Austria
+  level: bund
+commercial: false
+urls:
+  home: https://data.hub.geosphere.at/
+  docs: https://dataset.api.hub.geosphere.at/v1/docs/
+  spec: https://dataset.api.hub.geosphere.at/v1/openapi.json
+  probe: https://dataset.api.hub.geosphere.at/v1/datasets
+access:
+  auth: none
+  license: CC BY 4.0
+  formats:
+    - JSON
+    - CSV
+    - NetCDF
+region: AT
+tags:
+  - wetter
+  - klima
+  - geodaten
+example: curl "https://dataset.api.hub.geosphere.at/v1/datasets"
+provenance:
+  source: seed
+  generated: llm
+  added: 2026-12-21

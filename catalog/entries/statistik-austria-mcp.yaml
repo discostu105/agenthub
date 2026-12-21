@@ -1,0 +1,25 @@
+id: statistik-austria-mcp
+name: statistik-austria-mcp
+type: project
+summary: MCP-Server für das Open-Data-Portal der Statistik Austria. Macht amtliche Statistiken für KI-Assistenten direkt abfragbar.
+provider:
+  name: DV155
+  level: community
+commercial: false
+ai: true
+urls:
+  home: https://github.com/DV155/statistik-austria-mcp
+  repo: https://github.com/DV155/statistik-austria-mcp
+access:
+  auth: none
+region: AT
+tags:
+  - mcp
+  - agenten
+  - statistik
+builds_on:
+  - statistik-austria-ogd
+provenance:
+  source: seed
+  generated: llm
+  added: 2026-12-21

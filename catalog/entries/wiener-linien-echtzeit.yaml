@@ -1,0 +1,26 @@
+id: wiener-linien-echtzeit
+name: Wiener Linien Echtzeitdaten
+type: api
+summary: Abfahrtszeiten in Echtzeit, Störungsmeldungen und Aufzugsinfos für das Wiener Öffi-Netz. Geeignet für Abfahrtsmonitore, Smart-Home-Anzeigen und Routing.
+provider:
+  name: Wiener Linien
+  level: gemeinde
+commercial: false
+urls:
+  home: https://www.wienerlinien.at/open-data
+  probe: https://www.wienerlinien.at/ogd_realtime/monitor?stopId=147
+access:
+  auth: none
+  license: CC BY 4.0
+  formats:
+    - JSON
+region: Wien
+tags:
+  - öffi
+  - echtzeit
+  - mobilität
+example: curl "https://www.wienerlinien.at/ogd_realtime/monitor?stopId=147"
+provenance:
+  source: seed
+  generated: llm
+  added: 2026-12-21

@@ -1,0 +1,25 @@
+id: data-gv-at
+name: data.gv.at
+type: api
+summary: Zentraler Open-Data-Katalog der österreichischen Verwaltung mit Metadaten zu Datensätzen von Bund, Ländern und Gemeinden. Guter Startpunkt, um maschinenlesbare Verwaltungsdaten zu finden.
+provider:
+  name: Republik Österreich
+  level: bund
+commercial: false
+urls:
+  home: https://www.data.gv.at/
+access:
+  auth: none
+  license: CC BY 4.0
+  formats:
+    - JSON
+    - DCAT-AP
+region: AT
+tags:
+  - open-data
+  - katalog
+  - metadaten
+provenance:
+  source: seed
+  generated: llm
+  added: 2026-12-21

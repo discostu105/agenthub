@@ -1,0 +1,125 @@
+import { readFileSync, readdirSync, writeFileSync, existsSync, mkdirSync } from 'node:fs';
+import { join, dirname } from 'node:path';
+import { fileURLToPath } from 'node:url';
+import YAML from 'yaml';
+import Ajv from 'ajv/dist/2020.js';
+import addFormats from 'ajv-formats';
+
+export const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
+export const CATALOG = join(ROOT, 'catalog');
+export const ENTRIES_DIR = join(CATALOG, 'entries');
+export const USER_AGENT = 'ai-hub-austria-bot/1.0 (+https://github.com/discostu105/ai-hub-austria)';
+
+export function readJson(path, fallback) {
+  return existsSync(path) ? JSON.parse(readFileSync(path, 'utf8')) : fallback;
+}
+
+export function writeJson(path, data) {
+  mkdirSync(dirname(path), { recursive: true });
+  writeFileSync(path, JSON.stringify(data, null, 2) + '\n');
+}
+
+export function loadEntries() {
+  if (!existsSync(ENTRIES_DIR)) return [];
+  return readdirSync(ENTRIES_DIR)
+    .filter((f) => f.endsWith('.yaml'))
+    .sort()
+    .map((f) => ({ file: f, entry: YAML.parse(readFileSync(join(ENTRIES_DIR, f), 'utf8')) }));
+}
+
+export function writeEntry(entry) {
+  mkdirSync(ENTRIES_DIR, { recursive: true });
+  writeFileSync(join(ENTRIES_DIR, `${entry.id}.yaml`), YAML.stringify(entry, { lineWidth: 0 }));
+}
+
+const ajv = new Ajv({ allErrors: true });
+addFormats(ajv);
+const validateSchema = ajv.compile(readJson(join(CATALOG, 'schema.json')));
+
+// Hosts that must never be probed or linked: loopback, private ranges, bare IPs.
+export function isPublicHttpsUrl(value) {
+  let url;
+  try { url = new URL(value); } catch { return false; }
+  if (url.protocol !== 'https:' || url.username || url.password) return false;
+  const host = url.hostname.toLowerCase();
+  if (!host.includes('.') || host.endsWith('.local') || host.endsWith('.internal')) return false;
+  if (/^[\d.]+$/.test(host) || host.includes(':') || host.startsWith('[')) return false;
+  return true;
+}
+
+export function schemaErrors(entry) {
+  if (validateSchema(entry)) return [];
+  return validateSchema.errors.map((e) => `${e.instancePath || '/'} ${e.message}`);
+}
+
+export function entryErrors(entry) {
+  const errors = schemaErrors(entry);
+  for (const [key, value] of Object.entries(entry?.urls ?? {})) {
+    if (typeof value === 'string' && !isPublicHttpsUrl(value)) errors.push(`/urls/${key} ist keine öffentliche https-Adresse`);
+  }
+  return errors;
+}
+
+// Returns a list of human-readable problems across the whole catalog.
+export function catalogErrors(loaded) {
+  const problems = [];
+  const ids = new Set(loaded.map((l) => l.entry?.id));
+  const seen = new Set();
+  for (const { file, entry } of loaded) {
+    for (const e of entryErrors(entry)) problems.push(`${file}: ${e}`);
+    if (!entry) continue;
+    if (`${entry.id}.yaml` !== file) problems.push(`${file}: id "${entry.id}" passt nicht zum Dateinamen`);
+    if (seen.has(entry.id)) problems.push(`${file}: id "${entry.id}" ist doppelt`);
+    seen.add(entry.id);
+    for (const ref of entry.builds_on ?? []) {
+      if (ref === entry.id) problems.push(`${file}: builds_on verweist auf sich selbst`);
+      else if (!ids.has(ref)) problems.push(`${file}: builds_on verweist auf unbekannten Eintrag "${ref}"`);
+    }
+  }
+  return problems;
+}
+
+export function githubRepo(url) {
+  const m = /^https:\/\/github\.com\/([\w.-]+)\/([\w.-]+?)(?:\.git)?\/?$/.exec(url ?? '');
+  return m ? `${m[1]}/${m[2]}` : null;
+}
+
+export function slugify(text) {
+  return text.toLowerCase()
+    .replace(/ä/g, 'ae').replace(/ö/g, 'oe').replace(/ü/g, 'ue').replace(/ß/g, 'ss')
+    .normalize('NFKD').replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '').slice(0, 60).replace(/-+$/, '');
+}
+
+export async function fetchWithTimeout(url, options = {}, ms = 15000) {
+  const controller = new AbortController();
+  const timer = setTimeout(() => controller.abort(), ms);
+  try {
+    return await fetch(url, {
+      ...options,
+      signal: controller.signal,
+      headers: { 'user-agent': USER_AGENT, ...(options.headers ?? {}) },
+    });
+  } finally {
+    clearTimeout(timer);
+  }
+}
+
+export function githubHeaders() {
+  const headers = { accept: 'application/vnd.github+json', 'x-github-api-version': '2022-11-28' };
+  if (process.env.GITHUB_TOKEN) headers.authorization = `Bearer ${process.env.GITHUB_TOKEN}`;
+  return headers;
+}
+
+export async function mapLimit(items, limit, fn) {
+  const results = new Array(items.length);
+  let next = 0;
+  await Promise.all(Array.from({ length: Math.min(limit, items.length) }, async () => {
+    while (next < items.length) {
+      const i = next++;
+      results[i] = await fn(items[i], i);
+    }
+  }));
+  return results;
+}
+
+export const today = () => new Date().toISOString().slice(0, 10);
