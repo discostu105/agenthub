@@ -1,0 +1,23 @@
+id: land-steiermark-open-data
+name: Open Data Steiermark
+type: data-service
+summary: Offene Datensätze des Landes Steiermark, veröffentlicht über data.gv.at. Mehrere dort gemeldete Anwendungen bauen auf diesen Daten auf.
+provider:
+  name: Land Steiermark
+  level: land
+commercial: false
+urls:
+  home: https://www.data.gv.at/datasets?locale=de&query=Land%20Steiermark
+access:
+  auth: none
+  license: CC BY 4.0
+region: Steiermark
+tags:
+  - open-data
+  - land
+builds_on:
+  - data-gv-at
+provenance:
+  source: seed
+  generated: llm
+  added: 2026-12-21

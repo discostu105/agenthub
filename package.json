@@ -13,6 +13,7 @@
     "discover": "node scripts/discover.mjs",
     "enrich": "node scripts/enrich.mjs",
     "describe": "node scripts/describe.mjs",
+    "import-apps": "node scripts/import-apps.mjs",
     "build": "node scripts/build.mjs",
     "test": "node --test"
   },

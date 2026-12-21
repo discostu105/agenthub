@@ -24,7 +24,8 @@ export const THEMES = [
   { id: 'umwelt', label: 'Wetter und Umwelt', color: '#5ee0a0', tags: ['wetter', 'klima', 'wasser', 'pegel', 'umwelt', 'hochwasser', 'luftgüte', 'warnungen', 'hitze', 'landwirtschaft', 'fernerkundung'] },
   { id: 'geo', label: 'Karten und Geodaten', color: '#ffb454', tags: ['geodaten', 'karten', 'kataster', 'grundstücke', 'grenzen', 'adressen', 'verwaltungsgrenzen', 'flächenwidmung', 'raumordnung', 'postleitzahlen', 'vorwahlen'] },
   { id: 'energie', label: 'Energie', color: '#ffe66b', tags: ['energie', 'strompreis'] },
-  { id: 'verwaltung', label: 'Verwaltung und Finanzen', color: '#ff8fa3', tags: ['open-data', 'katalog', 'statistik', 'gemeinde', 'gemeinden', 'finanzen', 'budget', 'gemeindefinanzen', 'steuern', 'finanzonline', 'e-government', 'e-rechnung', 'signatur', 'stammdaten', 'bevölkerung', 'erp', 'buchhaltung', 'verwaltung', 'metadaten'] },
+  { id: 'verwaltung', label: 'Verwaltung und Finanzen', color: '#ff8fa3', tags: ['open-data', 'katalog', 'statistik', 'gemeinde', 'gemeinden', 'finanzen', 'budget', 'gemeindefinanzen', 'steuern', 'finanzonline', 'e-government', 'e-rechnung', 'signatur', 'stammdaten', 'bevölkerung', 'erp', 'buchhaltung', 'verwaltung', 'metadaten', 'wirtschaft', 'stadt'] },
+  { id: 'gesellschaft', label: 'Bildung und Gesellschaft', color: '#7ad7d0', tags: ['bildung', 'gesundheit', 'gesellschaft', 'kultur'] },
   { id: 'weiteres', label: 'Weiteres', color: '#9aa7bd', tags: [] },
 ];
 
@@ -253,7 +254,7 @@ ${resourcesSection(e)}
 ${neighbourSvg(e, byId)}
 ${e.builds_on?.length ? `<h2>Baut auf</h2><ul class="rel">${e.builds_on.map(link).join('')}</ul>` : ''}
 ${e.used_by.length ? `<h2>Wird genutzt von</h2><ul class="rel">${e.used_by.map(link).join('')}</ul>` : ''}
-<p class="note">${e.provenance.generated === 'llm' ? 'Diese Beschreibung wurde automatisch erstellt.' : ''}
+<p class="note">${e.provenance.generated === 'llm' ? 'Diese Beschreibung wurde automatisch erstellt.' : ''}${e.provenance.source === 'datagvat' ? 'Beschreibung übernommen aus der Meldung auf data.gv.at.' : ''}
 Aufgenommen am ${new Date(e.provenance.added).toLocaleDateString('de-AT')}.
 <a href="../../api/v1/entries/${e.id}.json">Eintrag als JSON</a> <a href="../../atlas/?e=${e.id}">Im Atlas zeigen</a></p>
 </main>`,

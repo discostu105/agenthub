@@ -6,6 +6,7 @@ import { gate } from '../scripts/enrich.mjs';
 import { extractUrl } from '../scripts/submit.mjs';
 import { assemble, score, themeOf, locate } from '../scripts/build.mjs';
 import worker, { handleRpc, search, searchResources } from '../mcp/worker.mjs';
+import { toEntry } from '../scripts/import-apps.mjs';
 import { parseOpenApi, parseWfs, parseWms, parseWmts, parseDataGvAt, clean } from '../scripts/describe.mjs';
 
 const entries = loadEntries().map((l) => l.entry);
@@ -171,4 +172,30 @@ test('themes and regions are derived from tags and region text', () => {
   assert.deepEqual(locate('Engerwitzdorf'), { land: 'Oberösterreich', place: 'Engerwitzdorf' });
   assert.deepEqual(locate('Mars'), { land: 'AT' });
   assert.ok(assembled.every((e) => e.theme && e.land));
+});
+
+test('import: a registered application becomes an entry, with its sources linked', () => {
+  const taken = { ids: new Set(['data-gv-at', 'linz-open-data', 'wien-ogd']), addresses: new Set(['https://schon-da.at']) };
+  const app = {
+    id: '724e3359-8fb5', title: { de: 'Linzer PolitikDashboard' }, endpoint_url: ['https://linz.politikdashboard.at/'], publisher: ['Stadt Linz', 'Unbekannt'],
+    description: { de: 'Bereitet <b>Sitzungsprotokolle</b> auf, siehe https://example.org/x und www.example.org. Mit KI durchsuchbar.' },
+    themes: ['GOVE'], application_type: ['web-app', 'unbekannt'],
+  };
+  const { entry } = toEntry(app, taken);
+  assert.equal(entry.id, 'linzer-politikdashboard');
+  assert.deepEqual(entry.builds_on, ['linz-open-data']);
+  assert.equal(entry.region, 'Linz');
+  assert.deepEqual(entry.tags, ['verwaltung', 'web-app']);
+  assert.equal(entry.ai, true);
+  assert.ok(!/https?:|www\.|</.test(entry.summary));
+  assert.equal(entry.urls.docs, 'https://www.data.gv.at/applications/724e3359-8fb5');
+  assert.equal(entry.provenance.source, 'datagvat');
+
+  const skip = (changes) => toEntry({ ...app, ...changes }, taken).skip;
+  assert.match(skip({ endpoint_url: ['http://unsicher.at'] }), /https/);
+  assert.match(skip({ endpoint_url: ['https://www.data.gv.at/wp-content/uploads/x.pdf'] }), /eigener Auftritt/);
+  assert.match(skip({ endpoint_url: ['https://schon-da.at/'] }), /bereits/);
+  assert.match(skip({ id: '../x' }), /Kennung/);
+  assert.match(skip({ title: '' }), /Titel/);
+  assert.deepEqual(toEntry({ ...app, publisher: ['Unbekannt'], description: '' }, taken).entry.builds_on, ['data-gv-at']);
 });

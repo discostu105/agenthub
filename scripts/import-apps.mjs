@@ -1,0 +1,162 @@
+// Imports the applications that people have registered on data.gv.at as built on Austrian open data.
+// No language model is involved: title and description come from the registration, and an application is only
+// taken over if its address is public, answers, and is not already in the catalog.
+// catalog/imported.json remembers every application that was looked at, so each one is probed only once.
+import { join } from 'node:path';
+import {
+  CATALOG, loadEntries, readJson, writeJson, writeEntry, entryErrors, fetchWithTimeout, isPublicHttpsUrl, slugify, mapLimit, today,
+} from './lib.mjs';
+import { clean } from './describe.mjs';
+
+const API = 'https://www.data.gv.at/api/hub/search/search?filter=resource_applications';
+const SEEN_FILE = join(CATALOG, 'imported.json');
+const MAX_NEW_PER_RUN = Number(process.env.IMPORT_MAX ?? 1200);
+
+// Publishers of the datasets an application uses, mapped to the catalog entry that stands for them.
+export const PUBLISHERS = {
+  'Stadt Wien': { entry: 'wien-ogd', region: 'Wien' },
+  'Geoland.at': { entry: 'basemap-at' },
+  'geoland.at': { entry: 'basemap-at' },
+  'Stadt Linz': { entry: 'linz-open-data', region: 'Linz' },
+  'Statistik Austria': { entry: 'statistik-austria-ogd' },
+  BEV: { entry: 'bev-stichtagsdaten' },
+  Parlament: { entry: 'parlament-open-data' },
+  ZAMG: { entry: 'geosphere-data-hub' },
+  'Land Oberösterreich': { entry: 'land-ooe-open-data', region: 'Oberösterreich' },
+  'Gemeinde Engerwitzdorf': { entry: 'engerwitzdorf-open-data', region: 'Engerwitzdorf' },
+  'Land Tirol': { entry: 'land-tirol-open-data', region: 'Tirol' },
+  'Land Salzburg': { entry: 'land-salzburg-open-data', region: 'Salzburg' },
+  'Land Kärnten': { entry: 'land-kaernten-open-data', region: 'Kärnten' },
+  'Land Steiermark': { entry: 'land-steiermark-open-data', region: 'Steiermark' },
+  'Land Niederösterreich': { entry: 'land-noe-open-data', region: 'Niederösterreich' },
+  'Land Vorarlberg': { entry: 'land-vorarlberg-open-data', region: 'Vorarlberg' },
+  'Stadt Graz': { entry: 'graz-open-data', region: 'Graz' },
+  'Stadt Innsbruck': { entry: 'innsbruck-open-data', region: 'Innsbruck' },
+  'Stadt Salzburg': { entry: 'stadt-salzburg-open-data', region: 'Salzburg (Stadt)' },
+};
+
+const THEME_TAGS = {
+  TRAN: 'mobilität', ENVI: 'umwelt', GOVE: 'verwaltung', REGI: 'stadt', HEAL: 'gesundheit', EDUC: 'bildung', SOCI: 'gesellschaft',
+  ECON: 'wirtschaft', AGRI: 'landwirtschaft', JUST: 'recht', ENER: 'energie', TECH: 'technologie',
+};
+const TYPE_TAGS = new Set(['visualisierung', 'web-app', 'mobile-app', 'datenaufbereitungstools', 'konzept', 'partizipation', 'tutorial', 'tool']);
+
+const pick = (value) => (value && typeof value === 'object' && !Array.isArray(value) ? value.de ?? value.en ?? Object.values(value)[0] : value);
+
+function summarize(title, description) {
+  const text = clean(String(description ?? '').replace(/https?:\/\/\S+/g, ' ').replace(/www\.\S+/g, ' '), 2000);
+  if (text.length < 20) return `${title}: eine auf data.gv.at gemeldete Anwendung auf Basis offener Daten.`.slice(0, 320);
+  if (text.length <= 320) return text;
+  const cut = text.slice(0, 319);
+  const end = Math.max(cut.lastIndexOf('. '), cut.lastIndexOf('! '), cut.lastIndexOf('? '));
+  return end > 120 ? cut.slice(0, end + 1) : `${cut.slice(0, cut.lastIndexOf(' '))}…`;
+}
+
+// Turns one registered application into a catalog entry, or says why not. `taken` holds ids and addresses already in use.
+export function toEntry(app, taken) {
+  const title = clean(pick(app.title), 80);
+  const home = (Array.isArray(app.endpoint_url) ? app.endpoint_url : [app.endpoint_url]).map((u) => String(u ?? '').trim()).find(isPublicHttpsUrl);
+  const appId = clean(app.id, 80);
+  if (!title || title.length < 2) return { skip: 'kein Titel' };
+  if (!/^[\w-]+$/.test(appId)) return { skip: 'keine gültige Kennung' };
+  if (!home || home.length > 300) return { skip: 'keine öffentliche https-Adresse' };
+  const host = new URL(home).hostname.replace(/^www\./, '');
+  if (host === 'data.gv.at') return { skip: 'kein eigener Auftritt' };
+  const address = home.replace(/\/+$/, '').toLowerCase();
+  if (taken.addresses.has(address)) return { skip: 'Adresse bereits im Katalog' };
+
+  const id = [slugify(title), slugify(`${title}-${appId.slice(0, 6)}`)].find((candidate) => candidate && !taken.ids.has(candidate));
+  if (!id) return { skip: 'Name bereits vergeben' };
+
+  const publishers = (app.publisher ?? []).map((p) => PUBLISHERS[p]).filter(Boolean);
+  const buildsOn = [...new Set(publishers.map((p) => p.entry))].filter((entry) => taken.ids.has(entry));
+  const region = publishers.map((p) => p.region).find(Boolean) ?? 'AT';
+  const themes = (app.themes ?? []).map((t) => THEME_TAGS[typeof t === 'string' ? t : t?.id]).filter(Boolean);
+  const types = (app.application_type ?? []).filter((t) => TYPE_TAGS.has(t));
+  const tags = [...new Set([...themes, ...types])].slice(0, 6);
+  const summary = summarize(title, pick(app.description));
+
+  const entry = {
+    id,
+    name: title,
+    type: 'project',
+    summary,
+    provider: { name: host.slice(0, 100), level: 'community' },
+    commercial: false,
+    ...(/\b(ki|ai|llm|gpt)\b|künstliche intelligenz|machine learning|chatbot|sprachmodell/i.test(`${title} ${summary}`) ? { ai: true } : {}),
+    urls: { home, docs: `https://www.data.gv.at/applications/${appId}` },
+    access: { auth: 'unknown' },
+    region,
+    tags: tags.length ? tags : ['anwendung'],
+    ...(buildsOn.length ? { builds_on: buildsOn } : taken.ids.has('data-gv-at') ? { builds_on: ['data-gv-at'] } : {}),
+    provenance: { source: 'datagvat', generated: 'human', added: today() },
+  };
+  const errors = entryErrors(entry);
+  if (errors.length) return { skip: `Schema: ${errors[0]}` };
+  return { entry, address };
+}
+
+async function fetchAll() {
+  const apps = [];
+  for (let page = 0; page < 30; page++) {
+    const res = await fetchWithTimeout(`${API}&limit=100&page=${page}`, { headers: { accept: 'application/json' } }, 45000);
+    if (!res.ok) throw new Error(`data.gv.at antwortet mit HTTP ${res.status}`);
+    const body = await res.json();
+    const items = body?.result?.results ?? [];
+    apps.push(...items);
+    if (items.length < 100 || apps.length >= (body?.result?.count ?? 0)) break;
+    await new Promise((r) => setTimeout(r, 400));
+  }
+  return apps;
+}
+
+async function isLive(url) {
+  try {
+    const res = await fetchWithTimeout(url, { redirect: 'follow' }, 9000);
+    await res.body?.cancel();
+    return (res.status >= 200 && res.status < 400) || res.status === 401 || res.status === 403 || res.status === 429;
+  } catch {
+    return false;
+  }
+}
+
+if (import.meta.url === `file://${process.argv[1]}`) {
+  const seen = readJson(SEEN_FILE, {});
+  const existing = loadEntries().map((l) => l.entry);
+  const taken = {
+    ids: new Set(existing.map((e) => e.id)),
+    addresses: new Set(existing.flatMap((e) => [e.urls.home, e.urls.repo]).filter(Boolean).map((u) => u.replace(/\/+$/, '').toLowerCase())),
+  };
+  let apps;
+  try {
+    apps = await fetchAll();
+  } catch (err) {
+    console.log(`Import übersprungen: ${err.message}`);
+    process.exit(0);
+  }
+  const fresh = apps.filter((a) => a?.id && !seen[a.id]).slice(0, MAX_NEW_PER_RUN);
+  const live = await mapLimit(fresh, 12, async (app) => {
+    const url = (Array.isArray(app.endpoint_url) ? app.endpoint_url : [app.endpoint_url]).map((u) => String(u ?? '').trim()).find(isPublicHttpsUrl);
+    return url ? isLive(url) : false;
+  });
+
+  const reasons = {};
+  let added = 0;
+  fresh.forEach((app, i) => {
+    let outcome = toEntry(app, taken);
+    if (outcome.entry && !live[i]) outcome = { skip: 'Adresse antwortet nicht' };
+    if (outcome.entry) {
+      writeEntry(outcome.entry);
+      taken.ids.add(outcome.entry.id);
+      taken.addresses.add(outcome.address);
+      seen[app.id] = { status: 'aufgenommen', entry: outcome.entry.id, date: today() };
+      added++;
+    } else {
+      seen[app.id] = { status: 'übersprungen', reason: outcome.skip, date: today() };
+      reasons[outcome.skip.replace(/^Schema:.*/, 'Schema')] = (reasons[outcome.skip.replace(/^Schema:.*/, 'Schema')] ?? 0) + 1;
+    }
+  });
+  writeJson(SEEN_FILE, Object.fromEntries(Object.entries(seen).sort(([a], [b]) => a.localeCompare(b))));
+  console.log(`${apps.length} Anwendungen auf data.gv.at, ${fresh.length} neu geprüft, ${added} aufgenommen.`);
+  for (const [reason, n] of Object.entries(reasons).sort((a, b) => b[1] - a[1])) console.log(`  ${n} übersprungen: ${reason}`);
+}

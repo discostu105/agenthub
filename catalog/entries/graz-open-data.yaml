@@ -1,0 +1,23 @@
+id: graz-open-data
+name: Open Data Graz
+type: data-service
+summary: Offene Datensätze der Stadt Graz, veröffentlicht über data.gv.at. Mehrere dort gemeldete Anwendungen bauen auf diesen Daten auf.
+provider:
+  name: Stadt Graz
+  level: gemeinde
+commercial: false
+urls:
+  home: https://www.data.gv.at/datasets?locale=de&query=Stadt%20Graz
+access:
+  auth: none
+  license: CC BY 4.0
+region: Graz
+tags:
+  - open-data
+  - stadt
+builds_on:
+  - data-gv-at
+provenance:
+  source: seed
+  generated: llm
+  added: 2026-12-21

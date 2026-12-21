@@ -1,0 +1,23 @@
+id: land-salzburg-open-data
+name: Open Data Land Salzburg
+type: data-service
+summary: Offene Datensätze des Landes Salzburg, veröffentlicht über data.gv.at. Mehrere dort gemeldete Anwendungen bauen auf diesen Daten auf.
+provider:
+  name: Land Salzburg
+  level: land
+commercial: false
+urls:
+  home: https://www.data.gv.at/datasets?locale=de&query=Land%20Salzburg
+access:
+  auth: none
+  license: CC BY 4.0
+region: Salzburg
+tags:
+  - open-data
+  - land
+builds_on:
+  - data-gv-at
+provenance:
+  source: seed
+  generated: llm
+  added: 2026-12-21

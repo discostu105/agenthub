@@ -20,7 +20,7 @@ concurrency:
 jobs:
   build:
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 45
     outputs:
       pages: ${{ steps.pages.outputs.enabled }}
     steps:
@@ -44,6 +44,7 @@ jobs:
           npm run metrics
           npm run describe
           npm run discover
+          npm run import-apps
           npm run enrich
           npm run validate
 
