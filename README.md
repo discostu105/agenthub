@@ -1,4 +1,4 @@
-# AI Hub Austria
+# Agent Hub Austria
 
 Ein offener Katalog für APIs, Datendienste und Projekte mit Österreich-Bezug. Er zeigt, was es gibt und was darauf aufbaut,
 und er pflegt sich selbst: Einträge werden automatisch gefunden, beschrieben, geprüft und gereiht.

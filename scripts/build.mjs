@@ -581,7 +581,7 @@ function aboutPage(items) {
   ].map(([id, label, text]) => [state(id), label, text]).filter(([count], i) => count || i < 4);
   return page({
     title: `Über | ${config.title}`,
-    description: 'Was der AI Hub Austria ist, wie Einträge hineinkommen, wie geprüft und wie gereiht wird.',
+    description: 'Was der Agent Hub Austria ist, wie Einträge hineinkommen, wie geprüft und wie gereiht wird.',
     root: '../',
     active: 'ueber',
     body: sub({
@@ -844,7 +844,7 @@ ${section('methode', 'Wie das gezählt wird', `<ul>
 const projectsUsing = (e, byId) => e.used_by.filter((id) => ['project', 'product'].includes(byId.get(id)?.type)).length;
 
 export function badgeSvg(count) {
-  const left = 'AI Hub Austria';
+  const left = 'Agent Hub Austria';
   const right = `${num(count)} ${count === 1 ? 'Projekt baut' : 'Projekte bauen'} darauf`;
   // Fonts differ between systems; textLength pins every text to the width the badge was laid out for.
   const width = (text) => Math.round(text.length * 6.4);
