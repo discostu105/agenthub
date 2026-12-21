@@ -3,7 +3,8 @@
 Ein offener Katalog für APIs, Datendienste und Projekte mit Österreich-Bezug. Er zeigt, was es gibt und was darauf aufbaut,
 und er pflegt sich selbst: Einträge werden automatisch gefunden, beschrieben, geprüft und gereiht.
 
-- Website: https://discostu105.github.io/ai-hub-austria/
+- Website: https://ai-hub-austria.c-neumueller.workers.dev/
+- MCP-Server: https://ai-hub-austria.c-neumueller.workers.dev/mcp
 - JSON-API: `api/v1/catalog.json`, `api/v1/entries/<id>.json`, `api/v1/schema.json`
 - Für Agenten: `llms.txt` und ein MCP-Server (`mcp/`)
 
