@@ -13,9 +13,11 @@ access:
   auth: unknown
 region: AT
 tags:
+  - firmenbuch
+  - unternehmen
   - recht
 builds_on:
-  - data-gv-at
+  - firmenbuch-hvd
 since: 2026
 provenance:
   source: datagvat

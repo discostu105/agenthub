@@ -1,0 +1,27 @@
+id: firmenbuch-hvd
+name: "Firmenbuch: offene Unternehmensdaten"
+type: api
+summary: "Webservice des Justizministeriums für die hochwertigen Datensätze des Firmenbuchs: Firmensuche, Kurzauszug mit Rechtsform, Sitz und Vertretung sowie Urkunden wie Jahresabschlüsse. Seit Jänner 2025 kostenlos, der Zugang wird über JustizOnline beantragt."
+provider:
+  name: Bundesministerium für Justiz
+  level: bund
+commercial: false
+urls:
+  home: https://www.bmj.gv.at/service/weiterverwendung-von-informationen.html
+  docs: https://www.data.gv.at/datasets/e91bd464-be86-453c-b693-2ab818e11df2
+access:
+  auth: registration
+  formats:
+    - XML
+    - SOAP
+region: AT
+tags:
+  - firmenbuch
+  - unternehmen
+  - wirtschaft
+  - recht
+since: 2025
+provenance:
+  source: seed
+  generated: llm
+  added: 2026-12-21

@@ -13,9 +13,10 @@ access:
   auth: unknown
 region: AT
 tags:
-  - anwendung
+  - firmenbuch
+  - unternehmen
 builds_on:
-  - data-gv-at
+  - firmenbuch-hvd
 since: 2026
 provenance:
   source: datagvat

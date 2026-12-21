@@ -15,6 +15,7 @@ const MAX_NEW_PER_RUN = Number(process.env.IMPORT_MAX ?? 1200);
 // Publishers of the datasets an application uses, mapped to the catalog entry that stands for them.
 export const PUBLISHERS = {
   'Stadt Wien': { entry: 'wien-ogd', region: 'Wien' },
+  'Bundesministerium für Justiz': { entry: 'firmenbuch-hvd' },
   'Geoland.at': { entry: 'basemap-at' },
   'geoland.at': { entry: 'basemap-at' },
   'Stadt Linz': { entry: 'linz-open-data', region: 'Linz' },
@@ -92,12 +93,14 @@ export function toEntry(app, taken) {
   if (!id) return { skip: 'Name bereits vergeben' };
 
   const publishers = (app.publisher ?? []).map((p) => PUBLISHERS[p]).filter(Boolean);
-  const buildsOn = [...new Set(publishers.map((p) => p.entry))].filter((entry) => taken.ids.has(entry));
+  const buildsOn = [...new Set([...publishers.map((p) => p.entry), ...(/firmenbuch/i.test(`${title} ${pick(app.description) ?? ''}`) ? ['firmenbuch-hvd'] : [])])].filter((entry) => taken.ids.has(entry));
   const region = publishers.map((p) => p.region).find(Boolean) ?? 'AT';
   const themes = (app.themes ?? []).map((t) => THEME_TAGS[typeof t === 'string' ? t : t?.id]).filter(Boolean);
   const types = (app.application_type ?? []).filter((t) => TYPE_TAGS.has(t));
-  const tags = [...new Set([...themes, ...types])].slice(0, 6);
   const summary = summarize(title, pick(app.description));
+  // Applications on the commercial register rarely name the ministry as publisher, so the title and description decide.
+  const register = /firmenbuch/i.test(`${title} ${summary}`);
+  const tags = [...new Set([...(register ? ['firmenbuch', 'unternehmen'] : []), ...themes, ...types])].slice(0, 6);
 
   const entry = {
     id,
