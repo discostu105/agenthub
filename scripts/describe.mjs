@@ -23,6 +23,9 @@ export function clean(value, max = 300) {
   return text.length > max ? `${text.slice(0, max - 1)}…` : text;
 }
 
+// Service layers often carry technical titles such as "FLWI_Widmungen_Linien"; underscores read better as spaces.
+const layerTitle = (value) => clean(value, 160).replace(/_/g, ' ');
+
 function resource(kind, fields) {
   const out = { kind };
   for (const [key, value] of Object.entries(fields)) {
@@ -49,7 +52,7 @@ export function parseOpenApi(spec) {
 export function parseWfs(text) {
   const doc = xml.parse(text);
   const types = doc?.WFS_Capabilities?.FeatureTypeList?.FeatureType ?? [];
-  return types.map((t) => resource('layer', { name: clean(t.Name, 160), title: clean(t.Title, 160), description: clean(t.Abstract) })).filter(Boolean);
+  return types.map((t) => resource('layer', { name: clean(t.Name, 160), title: layerTitle(t.Title), description: clean(t.Abstract) })).filter(Boolean);
 }
 
 export function parseWms(text) {
@@ -57,7 +60,7 @@ export function parseWms(text) {
   const out = [];
   const walk = (layers) => {
     for (const layer of layers ?? []) {
-      if (layer.Name) out.push(resource('layer', { name: clean(layer.Name, 160), title: clean(layer.Title, 160), description: clean(layer.Abstract) }));
+      if (layer.Name) out.push(resource('layer', { name: clean(layer.Name, 160), title: layerTitle(layer.Title), description: clean(layer.Abstract) }));
       walk(layer.Layer);
     }
   };
@@ -68,7 +71,7 @@ export function parseWms(text) {
 export function parseWmts(text) {
   const doc = xml.parse(text);
   const layers = doc?.Capabilities?.Contents?.Layer ?? [];
-  return layers.map((l) => resource('layer', { name: clean(l.Identifier, 160), title: clean(l.Title, 160), description: clean(l.Abstract) })).filter(Boolean);
+  return layers.map((l) => resource('layer', { name: clean(l.Identifier, 160), title: layerTitle(l.Title), description: clean(l.Abstract) })).filter(Boolean);
 }
 
 const pickLanguage = (value) => (value && typeof value === 'object' ? value.de ?? value.en ?? Object.values(value)[0] : value);

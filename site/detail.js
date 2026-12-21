@@ -27,6 +27,6 @@
   }
   if (initial) {
     apply(initial);
-    document.getElementById('inhalte').scrollIntoView();
+    location.hash = 'inhalte';
   }
 })();
