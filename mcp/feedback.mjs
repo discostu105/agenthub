@@ -6,6 +6,7 @@ const KEEP_DAYS = 30;
 const MAX_SUGGESTIONS_PER_DAY = 100;
 const MAX_WORDS_PER_DAY = 500;
 // What one sender may add per day, so nobody uses up the day for everyone.
+const MAX_SENDERS = 50000;
 const PER_SENDER = { report: 20, suggest: 5, words: 30 };
 
 export const PROBLEMS = {
@@ -80,7 +81,9 @@ export class Feedback {
     const key = `${kind} ${sender}`;
     const used = this.senders.used.get(key) ?? 0;
     const granted = Math.max(0, Math.min(wanted, PER_SENDER[kind] - used));
-    if (granted && (this.senders.used.size < 50000 || used)) this.senders.used.set(key, used + granted);
+    // With too many senders to keep track of, new ones have to wait.
+    if (!used && this.senders.used.size >= MAX_SENDERS) return 0;
+    if (granted) this.senders.used.set(key, used + granted);
     return granted;
   }
 
@@ -126,7 +129,14 @@ export class Feedback {
 }
 
 // An IPv6 sender usually owns a whole /64 network, so that is what counts.
-export const senderOf = (ip) => (ip?.includes(':') ? ip.split('::')[0].split(':').slice(0, 4).join(':') : ip ?? 'unknown');
+export function senderOf(ip) {
+  if (!ip?.includes(':')) return ip ?? 'unknown';
+  const mapped = /^::ffff:(\d+\.\d+\.\d+\.\d+)$/i.exec(ip);
+  if (mapped) return mapped[1];
+  const [head, tail] = ip.toLowerCase().split('::').map((part) => (part ? part.split(':') : []));
+  const groups = tail ? [...head, ...Array(Math.max(0, 8 - head.length - tail.length)).fill('0'), ...tail] : head;
+  return groups.slice(0, 4).map((g) => g.replace(/^0+(?=.)/, '')).join(':');
+}
 
 // The store as the worker uses it, or null where none is bound.
 export function feedbackStore(env, sender) {

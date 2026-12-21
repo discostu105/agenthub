@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { cleanUrl, missingWords, senderOf } from '../mcp/feedback.mjs';
+import { Feedback, cleanUrl, missingWords, senderOf } from '../mcp/feedback.mjs';
 import { takeSuggestions, sumReports } from '../scripts/feedback.mjs';
 
 test('only public addresses are kept, without anything personal in the query', () => {
@@ -30,7 +30,20 @@ test('reports are summed per entry and checked', () => {
 
 test('an IPv6 network counts as one sender', () => {
   assert.equal(senderOf('2001:db8:1:2:3:4:5:6'), senderOf('2001:db8:1:2:ffff::1'));
-  assert.equal(senderOf('2001:db8::1'), '2001:db8');
+  assert.equal(senderOf('2001:db8::1'), '2001:db8:0:0');
+  assert.equal(senderOf('2001:db8::1:2:3:4'), senderOf('2001:0DB8:0:0:9:9:9:9'));
+  assert.equal(senderOf('2001:db8:0:5::1'), '2001:db8:0:5');
+  assert.notEqual(senderOf('2001:db8:0:5::1'), senderOf('2001:db8:0:6::1'));
+  assert.equal(senderOf('::1'), '0:0:0:0');
+  assert.equal(senderOf('::ffff:203.0.113.7'), '203.0.113.7');
   assert.equal(senderOf('203.0.113.7'), '203.0.113.7');
   assert.equal(senderOf(null), 'unknown');
+});
+
+test('with too many senders new ones are refused, known ones keep their allowance', () => {
+  const store = new Feedback({ storage: { sql: { exec() {} } } });
+  for (let i = 0; i < 50000; i++) store.allowance('report', `s${i}`, 'd');
+  assert.equal(store.allowance('report', 'new', 'd'), 0);
+  assert.equal(store.allowance('report', 's1', 'd'), 1);
+  assert.equal(store.allowance('report', 'new', 'next day'), 1);
 });
