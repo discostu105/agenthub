@@ -50,5 +50,13 @@
   "https://github.com/FahrenheitResearch/bowecho": {
     "reason": "kein Österreich-Bezug",
     "date": "2026-12-21"
+  },
+  "https://github.com/CodeBrauer/ha-urban-weather": {
+    "reason": "Modell: Austria is only one of about 15 supported city networks (Wien via GeoSphere), so there is no clear relation to Austria",
+    "date": "2026-12-21"
+  },
+  "https://github.com/martincantcode/15-minutes": {
+    "reason": "Modell: No clear Austria focus: the tool is a generic pedestrian-accessibility map whose demo is Cologne, and Austria appears only in example commands (Vienna, Innsbruck) and a Tyrol elevation-data credit.",
+    "date": "2026-12-21"
   }
 }

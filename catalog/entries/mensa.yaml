@@ -1,0 +1,37 @@
+id: mensa
+name: mensa
+type: project
+summary: Parser-Sammlung, die Speisepläne von Mensen (u. a. mensen.at und der Wirtschaftsuniversität Wien) für openmensa.org als XML-Feeds aufbereitet. Damit lassen sich eigene Mensa-Apps oder Speiseplan-Anzeigen auf Basis der OpenMensa-Feeds bauen.
+provider:
+  name: cvzi
+  level: community
+commercial: false
+ai: false
+urls:
+  home: https://cvzi.github.io/mensa/
+  repo: https://github.com/cvzi/mensa
+  docs: https://cvzi.github.io/mensa/
+access:
+  auth: unknown
+  license: GPL-3.0
+  formats:
+    - XML
+region: AT
+tags:
+  - mensa
+  - openmensa
+  - speiseplan
+  - parser
+keywords:
+  - canteen menu
+  - university canteen
+  - cafeteria
+  - food menu feed
+  - openmensa parser
+  - mensen.at
+  - wu wien mensa
+  - github pages
+provenance:
+  source: github
+  generated: llm
+  added: 2026-12-21
