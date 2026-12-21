@@ -50,6 +50,16 @@ Alles, was die Pipeline von fremden Seiten liest, gilt als Daten und nie als Anw
 Die Bewertung (0 bis 100) setzt sich zusammen aus Verfügbarkeit, der Zahl der Einträge, die darauf aufbauen, und bei
 Projekten mit Repository aus GitHub-Sternen und Aktivität. Details in `score()` in `scripts/build.mjs`.
 
+### Suche und Filter
+
+Die Suche im Katalog läuft vollständig im Browser. `site/search.js` enthält die Logik ohne Zugriff auf die Seite (getestet in
+`test/search.test.mjs`), `site/app.js` verbindet sie mit der Oberfläche.
+
+- Umlaute, `oe`-Schreibweisen, Wortstämme, Synonyme und Tippfehler werden berücksichtigt. `"in Anführungszeichen"` sucht wörtlich, `-wort` schließt aus.
+- Getippte Wörter werden als Filter angeboten: „Mobilität API Wien“ wird zu Thema, Art und Region.
+- Jeder Filterwert zeigt, wie viele Einträge er übrig lässt, und lässt sich auch ausschließen.
+- Der Zustand steht in der Adresse, jede gefilterte Liste ist also verlinkbar: `?art=api&region=Tirol,-Wien&jahr=2020-2026`.
+
 ## Einrichten
 
 1. **Veröffentlichung auf Cloudflare:** Website und MCP-Server laufen als ein Worker (`wrangler.toml`, Code in

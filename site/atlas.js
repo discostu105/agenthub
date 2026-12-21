@@ -14,7 +14,7 @@
   var tabs = Array.prototype.slice.call(document.querySelectorAll('.atabs button'));
   var presets = Array.prototype.slice.call(document.querySelectorAll('.apresets button'));
 
-  var BG = '#0b1020', INK = '#e9edf5', MUTED = '#8e99b0', GROUP = '#c9d1e2', FONT = 'px Archivo, system-ui, sans-serif';
+  var BG = '#0b1020', INK = '#e9edf5', MUTED = '#8e99b0', GROUP = '#c9d1e2', FONT = 'px Plex, system-ui, sans-serif';
   var BLOCKW = 210, ROWH = 5, CAP = 60, HEAD = 30, PAD = 8, GAP = 22, LANEGAP = 80, LANEHEAD = 46;
   var PITCH = 22, DOT = 8, CLABEL = 34, CGAP = 26;
   var LEVELS = [

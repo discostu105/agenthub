@@ -1,5 +1,5 @@
 // Builds the static site, the JSON API and llms.txt into dist/.
-import { cpSync, mkdirSync, rmSync, writeFileSync, existsSync, readdirSync } from 'node:fs';
+import { cpSync, mkdirSync, rmSync, writeFileSync, readdirSync } from 'node:fs';
 import { join } from 'node:path';
 import { createHash } from 'node:crypto';
 import { readFileSync } from 'node:fs';
@@ -109,17 +109,45 @@ export function assemble(entries, statusMap, metricsMap) {
 
 // Asset addresses carry a short content hash so browsers pick up a new version right after a deploy.
 const assetVersion = {};
+const hash = (text) => createHash('sha256').update(text).digest('hex').slice(0, 10);
+function assetText(name) {
+  const text = readFileSync(join(ROOT, 'site', name), 'utf8');
+  // Imports between modules carry the version too, otherwise an old module could meet a new page.
+  return name.endsWith('.js') ? text.replace(/(from '\.\/)([\w-]+\.js)'/g, (_, start, file) => `${start}${file}?v=${hash(assetText(file))}'`) : text;
+}
 function asset(root, name) {
-  assetVersion[name] ??= createHash('sha256').update(readFileSync(join(ROOT, 'site', name))).digest('hex').slice(0, 10);
+  assetVersion[name] ??= hash(assetText(name));
   return `${root}assets/${name}?v=${assetVersion[name]}`;
 }
 
 const esc = (v) => String(v ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 
+// Line icons, one per theme plus a few for controls. They sit once in every page and are referenced with <use>.
+const ICONS = {
+  mobilitaet: '<rect x="5" y="3" width="14" height="14" rx="3"/><path d="M5 11h14M8.500 21l1.500-4M15.500 21 14 17M9 14h.01M15 14h.01"/>',
+  recht: '<path d="M12 4v16M8 20h8M5 7h14M5 7l-2.500 6a2.700 2.700 0 0 0 5 0zM19 7l-2.500 6a2.700 2.700 0 0 0 5 0z"/>',
+  umwelt: '<path d="M7 18.500h10a4 4 0 0 0 .7-7.940A6 6 0 0 0 6.200 11.600 3.500 3.500 0 0 0 7 18.500z"/>',
+  geo: '<path d="M9 4 3.500 6.500V20L9 17.500l6 2.500 5.500-2.500V4L15 6.500zM9 4v13.500M15 6.500V20"/>',
+  energie: '<path d="M13 3 5 14h6l-1 7 8-11h-6z"/>',
+  wirtschaft: '<rect x="3" y="8" width="18" height="12" rx="2"/><path d="M9 8V6a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v2M3 13h18"/>',
+  verwaltung: '<path d="M4 20h16M5 9.500h14L12 4zM7 9.500V17M12 9.500V17M17 9.500V17M5 17h14"/>',
+  bildung: '<path d="M2.500 9.500 12 5l9.500 4.500L12 14zM6.500 11.500V16c0 1.300 2.500 2.500 5.500 2.500s5.500-1.200 5.500-2.500v-4.500M21.500 9.500V15"/>',
+  sicherheit: '<path d="M12 3l7.500 2.500V11c0 4.800-3 8.200-7.500 10-4.500-1.800-7.500-5.200-7.500-10V5.500zM12 8v5M12 16.200h.01"/>',
+  gesellschaft: '<path d="M4 7h16a1 1 0 0 1 1 1v2.200a2 2 0 0 0 0 3.600V16a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1v-2.200a2 2 0 0 0 0-3.600V8a1 1 0 0 1 1-1zM14 7v2M14 11v2M14 15v2"/>',
+  weiteres: '<rect x="4" y="4" width="6.500" height="6.500" rx="1.500"/><rect x="13.500" y="4" width="6.500" height="6.500" rx="1.500"/><rect x="4" y="13.500" width="6.500" height="6.500" rx="1.500"/><rect x="13.500" y="13.500" width="6.500" height="6.500" rx="1.500"/>',
+  suche: '<circle cx="11" cy="11" r="6.500"/><path d="m20 20-4.300-4.300"/>',
+  filter: '<path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2"/><circle cx="9" cy="17" r="2"/>',
+  zu: '<path d="M6 6l12 12M18 6 6 18"/>',
+  plus: '<path d="M12 5v14M5 12h14"/>',
+  winkel: '<path d="m6 9 6 6 6-6"/>',
+};
+const icon = (name) => `<svg class="i" aria-hidden="true"><use href="#i-${name}"/></svg>`;
+const SPRITE = `<svg width="0" height="0" style="position:absolute" aria-hidden="true">${Object.entries(ICONS).map(([id, body]) => `<symbol id="i-${id}" viewBox="0 0 24 24">${body}</symbol>`).join('')}</svg>`;
+
 const NAV = [['karte', 'Karte', 'atlas/'], ['katalog', 'Katalog', '#katalog'], ['lebensdauer', 'Lebensdauer', 'lebensdauer/'], ['aenderungen', 'Änderungen', 'aenderungen/'], ['entwickler', 'Für Entwickler', 'entwickler/'], ['ueber', 'Über', 'ueber/']];
 
 function page({ title, description, root, body, bodyClass = '', active = '', head = '' }) {
-  const nav = NAV.map(([id, label, href]) => `<a href="${root}${href === '#katalog' && active === 'katalog' ? '#katalog' : href}"${id === active ? ' aria-current="page"' : ''}>${label}</a>`).join('\n    ');
+  const nav = NAV.map(([id, label, href]) => `<a href="${root}${href}"${id === active ? ' aria-current="page"' : ''}>${label}</a>`).join('\n    ');
   return `<!doctype html>
 <html lang="de">
 <head>
@@ -127,24 +155,27 @@ function page({ title, description, root, body, bodyClass = '', active = '', hea
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>${esc(title)}</title>
 <meta name="description" content="${esc(description)}">
-<meta name="theme-color" content="#0b1020">
+<meta name="theme-color" content="#0b1020" media="${/home|atlas-page/.test(bodyClass) ? 'all' : '(prefers-color-scheme: dark)'}">
 <meta property="og:title" content="${esc(title)}">
 <meta property="og:description" content="${esc(description)}">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="de_AT">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 3 3'%3E%3Cpath fill='%23c8102e' d='M0 0h3v3H0z'/%3E%3Cpath fill='%23fff' d='M0 1h3v1H0z'/%3E%3C/svg%3E">
+<link rel="preload" href="${root}assets/plex.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="${asset(root, 'style.css')}">
 <link rel="alternate" type="application/json" href="${root}api/v1/catalog.json" title="Katalog als JSON">
 <link rel="alternate" type="application/atom+xml" href="${root}aenderungen.xml" title="Änderungen an den Quellen">
 ${head}</head>
 <body${bodyClass ? ` class="${bodyClass}"` : ''}>
 <a class="skip" href="#inhalt">Zum Inhalt springen</a>
+${SPRITE}
 <header class="top">
   <div class="topin">
   <a class="brand" href="${root || './'}"><span class="flag" aria-hidden="true"></span>${esc(config.title)}</a>
   <nav aria-label="Hauptnavigation">
     ${nav}
-  </nav>
+  </nav>${/home|atlas-page/.test(bodyClass) ? '' : `
+  <form class="jump" action="${root || './'}" method="get" role="search">${icon('suche')}<input name="q" type="search" placeholder="Suchen" aria-label="Katalog durchsuchen" autocomplete="off" data-search><kbd aria-hidden="true">/</kbd></form>`}
   </div>
 </header>
 ${body}
@@ -154,6 +185,7 @@ ${body}
   <p><a href="${esc(config.repo)}/issues/new?template=eintrag.yml">Eintrag vorschlagen</a> <a href="${esc(config.repo)}/issues/new">Fehler melden</a> <a href="${esc(config.repo)}">Quellcode auf GitHub</a>${config.imprint_html ? ` <a href="${root}impressum/">Impressum</a>` : ''}</p>
   </div>
 </footer>
+<script src="${asset(root, 'keys.js')}" defer></script>
 </body>
 </html>
 `;
@@ -165,43 +197,97 @@ function statusBadge(e) {
 
 const themeColor = (id) => THEMES.find((t) => t.id === id).color;
 const themeLabel = (id) => THEMES.find((t) => t.id === id).label;
+const tile = (e) => `<span class="tile" style="--c:${themeColor(e.theme)}" title="${esc(themeLabel(e.theme))}">${icon(e.theme)}</span>`;
 const mark = (e) => `<span class="tmark" style="--c:${themeColor(e.theme)}" title="${esc(themeLabel(e.theme))}"></span>`;
 const builders = (n) => (n === 1 ? '1 Eintrag baut darauf' : `${n} Einträge bauen darauf`);
 
-// Three short ways into the catalog, shown above the full list.
-function starts(items) {
-  const top = (list) => list.slice(0, 5);
+const TYPE_PLURAL = { api: 'APIs', 'data-service': 'Datendienste', project: 'Projekte', product: 'Produkte' };
+const PROP_LABEL = { ki: 'Mit KI-Bezug', code: 'Quellcode offen', live: 'Zuletzt erreichbar', frei: 'Nicht kommerziell' };
+const isCode = (url) => /^https:\/\/(github|gitlab)\.com\//.test(url ?? '');
+export const propsOf = (e) => [e.ai && 'ki', (e.urls.repo || isCode(e.urls.home)) && 'code', e.status.state === 'live' && 'live', !e.commercial && 'frei'].filter(Boolean);
+
+// Other words for a filter value. The search field offers the filter when someone types one of them.
+const ALIASES = {
+  type: { api: ['API', 'Schnittstelle', 'Schnittstellen'], 'data-service': ['Datendienst', 'Datenportal', 'Datenportale'], project: ['Projekt', 'App', 'Apps', 'Anwendung', 'Anwendungen'], product: ['Produkt'] },
+  land: { AT: ['Österreich', 'bundesweit'], Wien: ['Vienna'], Niederösterreich: ['NÖ', 'St. Pölten'], Oberösterreich: ['OÖ', 'Linz'], Steiermark: ['Stmk', 'Graz'], Kärnten: ['Ktn', 'Klagenfurt'], Salzburg: ['Sbg'], Tirol: ['Innsbruck'], Vorarlberg: ['Vbg', 'Bregenz'], Burgenland: ['Bgld', 'Eisenstadt'] },
+  auth: { none: ['ohne Key', 'ohne Schlüssel', 'ohne Login', 'ohne Registrierung'], 'api-key': ['API-Key', 'Schlüssel'], registration: ['Registrierung', 'Anmeldung nötig'] },
+  level: { gemeinde: ['Gemeinde', 'Gemeinden', 'Städte'], land: ['Land', 'Bundesland', 'Bundesländer'], unternehmen: ['Firmen'], forschung: ['Universität', 'Uni'] },
+  prop: { ki: ['KI', 'AI', 'Künstliche Intelligenz'], code: ['Open Source', 'Quellcode', 'GitHub'], live: ['erreichbar'], frei: ['ohne kommerzielle'] },
+};
+
+// One tick box per value. Counts are those of the whole catalog; app.js keeps them current.
+function facetGroups(items) {
+  const values = (get) => {
+    const n = {};
+    for (const e of items) for (const v of get(e)) n[v] = (n[v] ?? 0) + 1;
+    return n;
+  };
+  const group = (key, title, get, options, extra = {}) => {
+    const n = values(get);
+    const list = (options ?? Object.entries(n).sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0], 'de')).map(([v]) => [v, v])).filter(([v]) => n[v]);
+    const rows = list.map(([value, label, lead = '']) => {
+      const names = [...new Set([label, value, ...(ALIASES[key]?.[value] ?? []), ...(extra.names?.(value) ?? [])])];
+      return `<li class="opt" data-value="${esc(value)}" data-names="${esc(names.join('|'))}"><label><input type="checkbox">${lead}<span class="ol">${esc(label)}</span></label><button type="button" class="not" aria-pressed="false" aria-label="${esc(label)} ausschließen">ohne</button><span class="on">${n[value]}</span></li>`;
+    }).join('');
+    const long = list.length > 9;
+    return `<details class="facet${extra.two ? ' two' : ''}" data-key="${key}" data-title="${esc(extra.short ?? title)}"${long ? ' data-long' : ''}${extra.closed ? '' : ' open'}>
+<summary>${title}<span class="fsel" hidden></span>${icon('winkel')}</summary>
+<div class="fbody">${extra.before ?? ''}${list.length > 14 ? `<input class="ffind" type="search" placeholder="${esc(extra.find)}" aria-label="${esc(extra.find)}" autocomplete="off">` : ''}
+<ul>${rows}</ul>${long ? '<p class="none" hidden>Nichts davon im aktuellen Ergebnis</p><button type="button" class="all" hidden></button>' : ''}</div>
+</details>`;
+  };
+  const dot = (t) => `<span class="tmark" style="--c:${t.color}"></span>`;
+  const names = new Map(items.map((e) => [e.id, e.name]));
+  const years = items.map((e) => e.year).filter(Boolean);
+  const [from, to] = [Math.min(...years), Math.max(...years)];
+  const yearFacet = `<details class="facet" data-key="years" data-title="Jahr" data-from="${from}" data-to="${to}" open>
+<summary>Jahr<span class="fsel" hidden></span>${icon('winkel')}</summary>
+<div class="fbody years"><div class="bars" aria-hidden="true">${Array.from({ length: to - from + 1 }, (_, i) => `<i data-year="${from + i}"><b></b></i>`).join('')}</div>
+<div class="range"><input type="range" id="yfrom" min="${from}" max="${to}" value="${from}" aria-label="Von Jahr"><input type="range" id="yto" min="${from}" max="${to}" value="${to}" aria-label="Bis Jahr"></div>
+<p class="ylabels" aria-hidden="true"><span>${from}</span><span>${to}</span></p></div>
+</details>`;
+  const vienna = project(PLACES.Wien ? [PLACES.Wien.lon, PLACES.Wien.lat] : [16.37, 48.21]);
+  // Vienna is too small to hit on a map of this size, so it is drawn as a circle on top.
+  const regionMap = `<svg class="landmap" viewBox="-6 -6 ${MAP.width + 12} ${MAP.height + 12}" aria-hidden="true">${Object.entries(GEO).filter(([land]) => land !== 'Wien').map(([land, rings]) => `<path data-land="${esc(land)}" fill-rule="evenodd" d="${rings.map((ring) => `M${ring.map((p) => project(p).map(Math.round).join(' ')).join('L')}Z`).join('')}"><title>${esc(land)}</title></path>`).join('')}<circle data-land="Wien" cx="${vienna[0]}" cy="${vienna[1]}" r="30"><title>Wien</title></circle></svg>`;
+  return [
+    group('type', 'Art', (e) => [e.type], Object.entries(TYPE_PLURAL)),
+    group('theme', 'Thema', (e) => [e.theme], THEMES.map((t) => [t.id, t.label, dot(t)]), { names: (id) => [...THEMES.find((t) => t.id === id).label.split(/, | und /), ...THEMES.find((t) => t.id === id).tags] }),
+    group('land', 'Region', (e) => [e.land], ['AT', ...Object.keys(GEO)].map((l) => [l, l === 'AT' ? 'Österreichweit' : l]), { before: regionMap, two: true }),
+    group('prop', 'Eigenschaften', propsOf, Object.entries(PROP_LABEL)),
+    group('source', 'Baut auf', (e) => e.builds_on ?? [], [...items].sort((a, b) => b.used_by.length - a.used_by.length).map((e) => [e.id, names.get(e.id)]), { find: 'Quelle finden' }),
+    yearFacet,
+    group('auth', 'Zugang', (e) => (e.access.auth === 'unknown' ? [] : [e.access.auth]), [['none', 'Ohne Anmeldung'], ['api-key', 'Mit API-Key'], ['registration', 'Mit Registrierung'], ['oauth', 'OAuth']]),
+    group('level', 'Wer es anbietet', (e) => [e.provider.level], Object.entries({ ...LEVEL_LABEL, gemeinde: 'Städte und Gemeinden' }), { short: 'Anbieter', closed: true }),
+    group('format', 'Format', (e) => e.access.formats ?? [], null, { find: 'Format finden', closed: true }),
+    group('tag', 'Schlagwort', (e) => e.tags, null, { find: 'Schlagwort finden', closed: true }),
+  ].join('\n');
+}
+
+// Shown under the search field while nothing is chosen. Each one is simply a set of filters.
+function presets(items) {
   const newest = Math.max(...items.map((e) => e.year ?? 0));
-  const fresh = top(items.filter((e) => e.year === newest));
-  const blocks = [
-    { title: 'Meistgenutzte Quellen', more: ['?sort=nutzung#katalog', 'Alle nach Nutzung'], list: top([...items].filter((e) => e.used_by.length).sort((a, b) => b.used_by.length - a.used_by.length)), meta: (e) => `${e.used_by.length} Projekte` },
-    { title: `Neu im Jahr ${newest}`, more: ['?sort=neu#katalog', 'Alle nach Jahr'], list: fresh, meta: (e) => e.provider.name },
-    { title: 'Mit KI-Bezug', more: ['?ki=1#katalog', 'Alle mit KI-Bezug'], list: top(items.filter((e) => e.ai && !fresh.includes(e))), meta: (e) => e.provider.name },
-  ].filter((b) => b.list.length);
-  return `<section class="starts" id="starts" aria-label="Einstiege">
-${blocks.map((b) => `  <div class="start">
-    <h2>${esc(b.title)}</h2>
-    <ol>${b.list.map((e) => `<li>${mark(e)}<a href="e/${e.id}/">${esc(e.name)}</a><span>${esc(b.meta(e))}</span></li>`).join('')}</ol>
-    <a class="startmore" href="${b.more[0]}">${b.more[1]}</a>
-  </div>`).join('\n')}
-</section>`;
+  const n = (f) => items.filter(f).length;
+  return [
+    ['APIs ohne Anmeldung', 'art=api&zugang=none', n((e) => e.type === 'api' && e.access.auth === 'none')],
+    ['Mit KI-Bezug', 'ki=1', n((e) => e.ai)],
+    [`Neu ${newest}`, `jahr=${newest}`, n((e) => e.year === newest)],
+    ['Projekte mit offenem Code', 'art=project&code=1', n((e) => e.type === 'project' && propsOf(e).includes('code'))],
+    ['Auf Wiener Daten gebaut', 'quelle=wien-ogd', n((e) => e.builds_on?.includes('wien-ogd'))],
+    ['Mobilität', 'thema=mobilitaet', n((e) => e.theme === 'mobilitaet')],
+  ].filter(([, , count]) => count).map(([label, query, count]) => `<a class="pill" href="?${esc(query)}#katalog">${esc(label)} <span>${num(count)}</span></a>`).join('');
 }
 
 function indexPage(items, resourceCount) {
   const rows = items.map((e) => `
-    <li class="row" data-id="${e.id}" data-level="${e.provider.level}" data-type="${e.type}" data-theme="${e.theme}" data-land="${esc(e.land)}" data-ai="${e.ai ? 1 : 0}" data-commercial="${e.commercial ? 1 : 0}" data-score="${e.score}" data-year="${e.year ?? 0}" data-used="${e.used_by.length}" data-tags="${esc([...e.tags, e.region ?? ''].join(' ').toLowerCase())}">
-      ${mark(e)}
+    <li class="row" data-id="${e.id}" data-type="${e.type}" data-theme="${e.theme}" data-level="${e.provider.level}" data-land="${esc(e.land)}" data-region="${esc(e.region === 'AT' ? '' : e.region ?? '')}" data-tags="${esc(e.tags.join(','))}" data-formats="${esc((e.access.formats ?? []).join(','))}" data-auth="${e.access.auth}" data-sources="${(e.builds_on ?? []).join(',')}" data-props="${propsOf(e).join(',')}" data-score="${e.score}" data-year="${e.year ?? ''}" data-used="${e.used_by.length}">
+      ${tile(e)}
       <div class="main">
-        <a class="name" href="e/${e.id}/">${esc(e.name)}</a>${e.commercial ? '<span class="mark">kommerziell</span>' : ''}${e.ai ? '<span class="mark">KI</span>' : ''}
+        <h3><a class="name" href="e/${e.id}/">${esc(e.name)}</a>${e.ai ? '<span class="badge">KI</span>' : ''}${e.commercial ? '<span class="badge">kommerziell</span>' : ''}</h3>
         <p class="summary">${esc(e.summary)}</p>
-        <p class="meta">${esc(e.provider.name)}, ${TYPE_LABEL[e.type]}${e.year ? `, seit ${e.year}` : ''}${e.status.state === 'live' ? '' : ` ${statusBadge(e)}`}</p>
+        <p class="meta"><span>${TYPE_LABEL[e.type]}</span><span class="prov">${esc(e.provider.name)}</span>${e.year ? `<span>seit ${e.year}</span>` : ''}${e.status.state === 'live' ? '' : statusBadge(e)}${e.tags.slice(0, 3).map((t) => `<a class="tag" href="?tag=${encodeURIComponent(t)}#katalog" data-tag="${esc(t)}">${esc(t)}</a>`).join('')}</p>
       </div>
-      ${e.used_by.length ? `<p class="use"><b>${e.used_by.length}</b> ${e.used_by.length === 1 ? 'Eintrag baut darauf' : 'bauen darauf'}</p>` : ''}
+      ${e.used_by.length ? `<p class="use"><b>${num(e.used_by.length)}</b> ${e.used_by.length === 1 ? 'baut darauf' : 'bauen darauf'}</p>` : ''}
     </li>`).join('');
-  const types = Object.entries(TYPE_LABEL).filter(([t]) => items.some((e) => e.type === t));
-  const levels = Object.entries(LEVEL_LABEL).filter(([l]) => items.some((e) => e.provider.level === l));
-  const lands = ['AT', ...Object.keys(GEO)].filter((l) => items.some((e) => e.land === l));
-  const themes = THEMES.filter((t) => items.some((e) => e.theme === t.id));
   const publishers = readJson(join(CATALOG, 'publishers.json'), []).filter((p) => p.level === 'gemeinde' && p.lon).length;
   return page({
     title: `${config.title}: APIs, Daten und Projekte aus Österreich`,
@@ -209,16 +295,14 @@ function indexPage(items, resourceCount) {
     root: '',
     active: 'katalog',
     bodyClass: 'home',
+    head: '<noscript><style>.facets,.finder,.toolbar .fld{display:none!important}.catalog{display:block}</style></noscript>\n',
     body: `<main id="inhalt">
 <section class="hero">
   <div class="heroin">
     <div class="herotext">
       <h1>Womit man in Österreich bauen kann</h1>
       <p class="lede">Öffentliche APIs, offene Daten und die Projekte, die daraus entstehen. Täglich automatisch geprüft.</p>
-      <label class="search"><span class="sr">Katalog durchsuchen</span>
-        <input id="q" type="search" placeholder="Suchen: Wetter, Öffi, Flächenwidmung, MCP" autocomplete="off">
-      </label>
-      <p class="figures"><a href="#katalog"><b>${num(items.length)}</b> Einträge</a><a href="atlas/"><b>${num(publishers)}</b> Gemeinden mit offenen Daten</a><a href="#katalog"><b>${num(resourceCount)}</b> durchsuchbare Inhalte</a></p>
+      <p class="figures"><a href="#katalog"><b>${num(items.length)}</b> Einträge</a><a href="entwickler/#api"><b>${num(resourceCount)}</b> Endpunkte, Ebenen und Datensätze</a><a href="atlas/"><b>${num(publishers)}</b> Gemeinden mit offenen Daten</a></p>
     </div>
     <a class="heromap" href="atlas/" aria-label="Karte öffnen: jede Gemeinde mit offenen Daten als Lichtpunkt">
       <canvas id="lights" width="${MAP.width}" height="${MAP.height}"></canvas>
@@ -226,44 +310,45 @@ function indexPage(items, resourceCount) {
     </a>
   </div>
 </section>
-${starts(items)}
+<div class="finder" id="finder">
+  <div class="finderin">
+    <div class="findrow">
+      <label class="find">${icon('suche')}<span class="sr">Katalog durchsuchen</span><input id="q" type="search" placeholder="z. B. Mobilität API Wien" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="search" data-search><kbd aria-hidden="true">/</kbd></label>
+      <button type="button" class="btn fopen" id="fopen" aria-haspopup="dialog">${icon('filter')}<span>Filter</span><b id="fnum" hidden></b></button>
+    </div>
+    <div class="strip" id="strip" role="group" aria-label="Filter">
+      <div class="presets" id="presets">${presets(items)}</div>
+      <div class="live" id="live"></div>
+    </div>
+  </div>
+</div>
 <section class="catalog" id="katalog" aria-label="Katalog">
-  <div class="toolbar">
-    <p class="count" id="count" aria-live="polite">${items.length} Einträge</p>
-    <button type="button" class="chip ftoggle" id="ftoggle" aria-expanded="false" aria-controls="fbox">Filter</button>
-    <label class="pick sortpick">Reihung
-      <select id="sort"><option value="">Empfohlen</option><option value="nutzung">Meistgenutzt</option><option value="neu">Neueste</option><option value="name">Name</option></select>
-    </label>
-  </div>
-  <div class="fbox" id="fbox">
-    <div class="filters" role="group" aria-label="Art">
-      <button type="button" class="chip" data-type="" aria-pressed="true">Alle Arten</button>
-      ${types.map(([t, label]) => `<button type="button" class="chip" data-type="${t}" aria-pressed="false">${label === 'API' ? 'APIs' : label + 'e'}</button>`).join('\n      ')}
+  <dialog class="facets" id="facets" aria-label="Filter">
+    <div class="fhead"><h2>Filter</h2><button type="button" class="link" data-reset hidden>Zurücksetzen</button><button type="button" class="iconbtn" id="fclose" aria-label="Schließen">${icon('zu')}</button></div>
+    <div class="fscroll">
+${facetGroups(items)}
     </div>
-    <div class="filters" role="group" aria-label="Thema">
-      <button type="button" class="chip" data-theme="" aria-pressed="true">Alle Themen</button>
-      ${themes.map((t) => `<button type="button" class="chip tchip" data-theme="${t.id}" style="--c:${t.color}" aria-pressed="false">${t.label}</button>`).join('\n      ')}
+    <div class="ffoot"><button type="button" class="btn primary" id="fdone">${num(items.length)} Einträge zeigen</button></div>
+  </dialog>
+  <div class="results">
+    <div class="toolbar">
+      <h2 class="count" id="count" aria-live="polite">${num(items.length)} Einträge</h2>
+      <label class="fld"><span>Reihung</span><select id="sort"><option value="">Empfohlen</option><option value="nutzung">Meistgenutzt</option><option value="neu">Neueste</option><option value="name">Name</option></select></label>
     </div>
-    <div class="filters">
-      <label class="pick">Ebene
-        <select id="level"><option value="">Alle</option>${levels.map(([l, label]) => `<option value="${l}">${label === 'Gemeinde' ? 'Städte und Gemeinden' : label}</option>`).join('')}</select>
-      </label>
-      <label class="pick">Region
-        <select id="land"><option value="">Alle</option>${lands.map((l) => `<option value="${esc(l)}">${l === 'AT' ? 'Österreichweit' : esc(l)}</option>`).join('')}</select>
-      </label>
-      <label class="check"><input type="checkbox" id="ai"> nur mit KI-Bezug</label>
-      <label class="check"><input type="checkbox" id="free"> ohne kommerzielle Angebote</label>
-      <button type="button" class="chip reset" id="reset" hidden>Filter zurücksetzen</button>
+    <p class="notice" id="notice" hidden></p>
+    <ol class="list" id="list">${rows}
+    </ol>
+    <p class="more"><button type="button" class="btn" id="more" hidden>Mehr anzeigen</button></p>
+    <div class="empty" id="empty" hidden>
+      <h3>Dazu gibt es keinen Eintrag</h3>
+      <div id="relax"></div>
+      <p>Fehlt etwas? <a href="${esc(config.repo)}/issues/new?template=eintrag.yml">Eintrag vorschlagen</a></p>
     </div>
   </div>
-  <ol class="list" id="list">${rows}
-  </ol>
-  <p class="more"><button type="button" class="chip" id="more" hidden>Mehr anzeigen</button></p>
-  <p class="empty" id="empty" hidden>Kein Eintrag passt zu dieser Suche. Fehlt etwas? <a href="${esc(config.repo)}/issues/new?template=eintrag.yml">Eintrag vorschlagen</a></p>
 </section>
 </main>
 <script src="${asset('', 'hero.js')}" defer></script>
-<script src="${asset('', 'app.js')}" defer></script>`,
+<script src="${asset('', 'app.js')}" type="module"></script>`,
   });
 }
 
@@ -284,6 +369,7 @@ function entryPage(e, byId, items, changeLog) {
   const checked = e.status.checked ? `, geprüft am ${new Date(e.status.checked).toLocaleDateString('de-AT', { timeZone: 'Europe/Vienna' })}` : '';
   const related = new Set([e.id, ...(e.builds_on ?? []), ...e.used_by]);
   const base = e.builds_on?.[0];
+  const filtered = (param, value, label) => `<a href="../../?${param}=${encodeURIComponent(value)}#katalog">${esc(label)}</a>`;
   const similar = items.filter((o) => !related.has(o.id) && o.theme === e.theme && o.type === e.type)
     .sort((a, b) => (b.builds_on?.[0] === base && base ? 1 : 0) - (a.builds_on?.[0] === base && base ? 1 : 0) || b.score - a.score).slice(0, 4);
   const LEVEL_ONE = { bund: 'Bund', land: 'Land', gemeinde: 'Stadt oder Gemeinde', forschung: 'Forschung', community: 'Community', unternehmen: 'Unternehmen' };
@@ -292,37 +378,43 @@ function entryPage(e, byId, items, changeLog) {
     description: e.summary,
     root: '../../',
     head: watchedFor(e, byId).length ? `<link rel="alternate" type="application/atom+xml" href="../../feeds/${e.id}.xml" title="Änderungen an den Quellen von ${esc(e.name)}">\n` : '',
-    body: `<main class="entry" id="inhalt">
-<p class="crumbs"><a href="../../#katalog">Katalog</a> <a href="../../?thema=${e.theme}#katalog">${mark(e)}${esc(themeLabel(e.theme))}</a></p>
-<h1>${esc(e.name)}</h1>
+    body: `<main class="entry detail" id="inhalt">
+<header class="dhead">
+<p class="crumbs"><a href="../../#katalog">Katalog</a> ${filtered('thema', e.theme, themeLabel(e.theme))}</p>
+<div class="dtitle">${tile(e)}<h1>${esc(e.name)}</h1></div>
 <p class="lede">${esc(e.summary)}</p>
 <ul class="links">${links}<li><a href="../../atlas/?e=${e.id}&amp;focus=1">Verknüpfungen im Atlas</a></li></ul>
+</header>
+<aside class="dside" aria-label="Eckdaten">
 <dl class="facts">
-  ${fact('Anbieter', esc(e.provider.name))}
-  ${fact('Ebene', LEVEL_ONE[e.provider.level])}
-  ${fact('Art', TYPE_LABEL[e.type] + (e.commercial ? ', kommerzielles Angebot' : '') + (e.ai ? ', mit KI-Bezug' : ''))}
-  ${fact('Zugang', e.access.auth === 'unknown' ? '' : AUTH_LABEL[e.access.auth])}
-  ${fact('Lizenz', esc(e.access.license ?? e.metrics?.license ?? ''))}
-  ${fact('Formate', esc((e.access.formats ?? []).join(', ')))}
-  ${fact('Region', esc(e.region === 'AT' ? 'Österreichweit' : e.region))}
-  ${fact('Seit', e.year ?? '')}
   ${fact('Status', `${statusBadge(e)}${checked}`)}
+  ${fact('Anbieter', esc(e.provider.name))}
+  ${fact('Ebene', filtered('ebene', e.provider.level, LEVEL_ONE[e.provider.level]))}
+  ${fact('Art', filtered('art', e.type, TYPE_LABEL[e.type]) + (e.commercial ? ', kommerzielles Angebot' : '') + (e.ai ? ', mit KI-Bezug' : ''))}
+  ${fact('Zugang', e.access.auth === 'unknown' ? '' : filtered('zugang', e.access.auth, AUTH_LABEL[e.access.auth]))}
+  ${fact('Lizenz', esc(e.access.license ?? e.metrics?.license ?? ''))}
+  ${fact('Formate', (e.access.formats ?? []).map((f) => filtered('format', f, f)).join(', '))}
+  ${fact('Region', e.region ? filtered('region', e.land, e.region === 'AT' ? 'Österreichweit' : e.region) : '')}
+  ${fact('Seit', e.year ?? '')}
   ${fact('GitHub', e.metrics ? `${num(e.metrics.stars)} Sterne` : '')}
-  ${fact('Reihung', `${e.score} von 100 <a class="why" href="../../ueber/#reihung">Wie das entsteht</a>`)}
-  ${fact('Schlagwörter', esc(e.tags.join(', ')))}
   ${fact('Inhalte', e.resources.length ? `<a href="#inhalte">${kindSummary(e.resources)}</a>` : '')}
+  ${fact('Reihung', `${e.score} von 100 <a class="why" href="../../ueber/#reihung">Wie das entsteht</a>`)}
+  ${fact('Schlagwörter', e.tags.map((t) => filtered('tag', t, t)).join(', '))}
 </dl>
+</aside>
+<div class="dmain">
 ${e.example ? `<h2>Beispielaufruf</h2><pre><code>${esc(e.example)}</code></pre>` : ''}
 ${e.builds_on?.length ? `<h2>Baut auf</h2>${cards(e.builds_on)}` : ''}
-${e.used_by.length ? `<h2 id="nutzer">${builders(e.used_by.length)}</h2>${cards(e.used_by)}` : ''}
+${e.used_by.length ? `<h2 id="nutzer">${builders(e.used_by.length)}</h2>${cards(e.used_by)}<p class="allin"><a href="../../?quelle=${e.id}#katalog">Im Katalog weiter filtern</a></p>` : ''}
 ${resourcesSection(e)}
 ${changesSection(e, byId, changeLog.events)}
 ${badgeSection(e, byId)}
 ${similar.length ? `<h2>Ähnliche Einträge</h2><ul class="cards">${similar.map((o) => card(o.id)).join('')}</ul>` : ''}
 <p class="note">${e.provenance.generated === 'llm' ? 'Diese Beschreibung wurde automatisch erstellt. ' : ''}${e.provenance.source === 'datagvat' ? 'Beschreibung übernommen aus der Meldung auf data.gv.at. ' : ''}Aufgenommen am ${new Date(e.provenance.added).toLocaleDateString('de-AT')}.
 <a href="../../api/v1/entries/${e.id}.json">Eintrag als JSON</a> <a href="${esc(config.repo)}/issues/new">Fehler melden</a></p>
+</div>
 </main>
-${e.resources.length ? `<script src="${asset('../../', 'detail.js')}" defer></script>` : ''}`,
+${e.resources.length ? `<script src="${asset('../../', 'detail.js')}" type="module"></script>` : ''}`,
   });
 }
 
@@ -426,7 +518,7 @@ function aboutPage(items) {
 <p>Etwas stimmt nicht? <a href="${esc(config.repo)}/issues/new">Fehler melden</a>.</p>
 
 <h2 id="dank">Daten und Dank</h2>
-<p>Datensatzzahlen und Anwendungen: <a href="https://www.data.gv.at" rel="noopener">data.gv.at</a>. Grenzen der Bundesländer und Lage der Gemeinden: Statistik Austria, vereinfacht von Flooh Perlot, CC BY 4.0. Schrift: Archivo.</p>
+<p>Datensatzzahlen und Anwendungen: <a href="https://www.data.gv.at" rel="noopener">data.gv.at</a>. Grenzen der Bundesländer und Lage der Gemeinden: Statistik Austria, vereinfacht von Flooh Perlot, CC BY 4.0. Schrift: IBM Plex Sans.</p>
 </main>`,
   });
 }
@@ -455,7 +547,7 @@ function resourcesSection(e) {
   }).join('\n');
   return `<h2 id="inhalte">Was es hier gibt</h2>
 <p class="rcount"><span id="rcount">${kindSummary(rs)}</span>, automatisch aus der Selbstbeschreibung der Quelle gelesen am ${new Date(e.resources_fetched).toLocaleDateString('de-AT', { timeZone: 'Europe/Vienna' })}.</p>
-${rs.length > 12 ? '<label class="search small"><span class="sr">Inhalte durchsuchen</span><input id="rq" type="search" placeholder="Inhalte durchsuchen" autocomplete="off"></label>' : ''}
+${rs.length > 12 ? `<label class="find small">${icon('suche')}<span class="sr">Inhalte durchsuchen</span><input id="rq" type="search" placeholder="Inhalte durchsuchen" autocomplete="off"></label>` : ''}
 <ul class="resources" id="resources">${items}</ul>
 <p class="empty" id="rempty" hidden>Kein Inhalt passt zu dieser Suche.</p>`;
 }
@@ -493,7 +585,7 @@ function atlasPage(items, resourceCount) {
     <button type="button" data-view="time" aria-pressed="false">Zeitreise</button>
   </div>
   <label class="asearch"><span class="sr">In der Karte suchen</span>
-    <input id="aq" type="search" placeholder="Gemeinde oder Eintrag suchen" autocomplete="off">
+    <input id="aq" type="search" placeholder="Gemeinde oder Eintrag suchen" autocomplete="off" data-search>
   </label>
   <div class="ascroll">
     <div class="apresets" role="group" aria-label="Einstiege">
@@ -797,12 +889,9 @@ if (import.meta.url === `file://${process.argv[1]}`) {
   const changeLog = readChanges();
   rmSync(DIST, { recursive: true, force: true });
   mkdirSync(join(DIST, 'assets'), { recursive: true });
-  cpSync(join(ROOT, 'site'), join(DIST, 'assets'), { recursive: true });
-  const fontDir = join(ROOT, 'node_modules', '@fontsource-variable', 'archivo', 'files');
-  const font = existsSync(fontDir) && readdirSync(fontDir).find((f) => /^archivo-latin-wdth-normal\.woff2$/.test(f));
-  if (font) cpSync(join(fontDir, font), join(DIST, 'assets', 'archivo.woff2'));
+  for (const name of readdirSync(join(ROOT, 'site'))) writeFileSync(join(DIST, 'assets', name), assetText(name));
+  cpSync(join(ROOT, 'node_modules', '@fontsource-variable', 'ibm-plex-sans', 'files', 'ibm-plex-sans-latin-wght-normal.woff2'), join(DIST, 'assets', 'plex.woff2'));
 
-  
   writeFileSync(join(DIST, '.nojekyll'), '');
   for (const e of items) {
     mkdirSync(join(DIST, 'e', e.id), { recursive: true });
