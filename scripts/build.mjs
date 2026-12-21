@@ -979,7 +979,7 @@ function llmsTxt(items) {
 Der gesamte Katalog liegt als JSON unter ${SITE_URL}/api/v1/catalog.json, das Schema eines Eintrags unter ${SITE_URL}/api/v1/schema.json.
 Felder je Eintrag: urls (home, docs, spec, repo), access (auth, license, formats), builds_on und used_by (Abhängigkeiten zwischen Einträgen), status, score.
 Einzelne Endpunkte, Kartenebenen und Datensätze der Quellen stehen im Feld resources der Einzeleinträge und gesammelt unter ${SITE_URL}/api/v1/resources.json.
-${MCP_URL ? `MCP-Server: ${MCP_URL}\n` : ''}
+${MCP_URL ? `MCP-Server: ${MCP_URL} (Katalogsuche und Live-Abfragen bei Wiener Linien, GeoSphere Austria und RIS)\n` : ''}
 ## Einträge
 
 ${lines.join('\n')}

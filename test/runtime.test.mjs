@@ -1,0 +1,54 @@
+// Runs the worker in the real Workers runtime (workerd). The upstream services are faked, so no network is needed.
+// Node accepts fetch options that Workers reject; only this test notices.
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { readdirSync } from 'node:fs';
+import { Miniflare, Response, convertV4MiniflareOptions } from 'miniflare';
+import { LIVE_TOOLS } from '../mcp/live.mjs';
+
+// The entry module has to come first.
+const MODULES = readdirSync('mcp').filter((f) => f.endsWith('.mjs')).sort((a, b) => (b === 'worker.mjs') - (a === 'worker.mjs'))
+  .map((f) => ({ type: 'ESModule', path: `mcp/${f}` }));
+const CSV = 'DIVA;PlatformText;Municipality;MunicipalityID;Longitude;Latitude\r\n60200657;Karlsplatz;Wien;49000001;16.3689484;48.2009554\r\n';
+const upstream = (request) => {
+  const { pathname } = new URL(request.url);
+  if (pathname.endsWith('.csv')) return new Response(CSV);
+  if (pathname.endsWith('/moved.html')) return new Response(null, { status: 302, headers: { location: 'https://example.com/' } });
+  if (pathname.includes('/Dokumente/')) return new Response('<p>&sect; 1</p>');
+  if (pathname.endsWith('/trafficInfoList')) return Response.json({ data: { trafficInfos: [] }, message: { value: 'OK', messageCode: 1 } });
+  return new Response('{}', { status: 503 });
+};
+
+async function start(t, limit = 1000) {
+  const mf = new Miniflare(convertV4MiniflareOptions({
+    modulesRoot: 'mcp', modules: MODULES, compatibilityDate: '2026-01-01',
+    outboundService: upstream, ratelimits: { LIVE_LIMIT: { namespace_id: '1', simple: { limit, period: 60 } } },
+  }));
+  t.after(() => mf.dispose());
+  return async (name, args) => {
+    const res = await mf.dispatchFetch('https://x/mcp', { method: 'POST', body: JSON.stringify({ jsonrpc: '2.0', id: 1, method: 'tools/call', params: { name, arguments: args } }) });
+    return (await res.json()).result;
+  };
+}
+
+test('Workers runtime: live tools reach their services, redirects are not followed', async (t) => {
+  const call = await start(t);
+  const stops = await call('wiener_linien_stops', { query: 'karlsplatz' });
+  assert.equal(stops.isError, undefined, stops.content[0].text);
+  assert.equal(JSON.parse(stops.content[0].text).stations[0].diva, '60200657');
+  const doc = 'https://ogd.ris.bka.gv.at/Dokumente/Bundesnormen';
+  assert.equal(JSON.parse((await call('ris_document', { url: `${doc}/x.html` })).content[0].text).text, '§ 1');
+  assert.match((await call('ris_document', { url: `${doc}/moved.html` })).content[0].text, /^RIS answered HTTP 302$/);
+  // No tool may fail before its request leaves the worker.
+  for (const { name } of LIVE_TOOLS) {
+    const res = await call(name, { query: 'x', diva: '60200657', lat: 48.2, lon: 16.4, url: `${doc}/y.html` });
+    assert.doesNotMatch(res.content[0].text, /network error/, name);
+  }
+});
+
+test('Workers runtime: live requests are limited per address', async (t) => {
+  const call = await start(t, 2);
+  await call('wiener_linien_disruptions', {});
+  await call('wiener_linien_disruptions', {});
+  assert.match((await call('wiener_linien_disruptions', {})).content[0].text, /Too many live requests/);
+});

@@ -142,7 +142,7 @@ test('MCP: initialize, tools/list, search, get_entry, errors', async () => {
   assert.equal(init.result.protocolVersion, '2025-03-26');
   assert.equal(await handleRpc({ jsonrpc: '2.0', method: 'notifications/initialized' }, get), null);
   const list = await handleRpc({ jsonrpc: '2.0', id: 2, method: 'tools/list' }, get);
-  assert.deepEqual(list.result.tools.map((t) => t.name), ['search_catalog', 'search_resources', 'get_entry', 'list_related']);
+  assert.deepEqual(list.result.tools.map((t) => t.name).slice(0, 4), ['search_catalog', 'search_resources', 'get_entry', 'list_related']);
 
   const call = async (name, args) => handleRpc({ jsonrpc: '2.0', id: 3, method: 'tools/call', params: { name, arguments: args } }, get);
   const found = JSON.parse((await call('search_catalog', { query: 'wetter' })).result.content[0].text);

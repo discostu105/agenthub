@@ -13,3 +13,9 @@ run_worker_first = ["/mcp"]
 
 # Own domain: once its DNS zone is in the same Cloudflare account, uncomment and set it here.
 # routes = [{ pattern = "example.at", custom_domain = true }]
+
+# Live tools: requests per client address. The period must be 10 or 60 seconds.
+[[ratelimits]]
+name = "LIVE_LIMIT"
+namespace_id = "4301"
+simple = { limit = 120, period = 60 }
