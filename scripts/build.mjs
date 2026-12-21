@@ -492,8 +492,8 @@ function atlasPage(items, resourceCount) {
     <button type="button" id="afit" aria-label="Alles zeigen" title="Alles zeigen">⤢</button>
   </div>
   <div id="agroup" class="agroup" role="group" aria-label="Gruppieren" hidden>
-    <button type="button" data-group="thema" aria-pressed="true">Nach Thema</button>
-    <button type="button" data-group="quelle" aria-pressed="false">Nach Quelle</button>
+    <button type="button" data-group="quelle" aria-pressed="true">Nach Quelle</button>
+    <button type="button" data-group="thema" aria-pressed="false">Nach Thema</button>
   </div>
   <div id="atime" class="atime" hidden>
     <button type="button" id="aplay">Abspielen</button>
