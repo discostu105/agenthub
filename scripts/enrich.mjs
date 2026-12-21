@@ -14,6 +14,8 @@ const QUEUE_FILE = join(CATALOG, 'candidates.json');
 const REJECTED_FILE = join(CATALOG, 'rejected.json');
 const MAX_PER_RUN = Number(process.env.ENRICH_MAX ?? 5);
 const SOURCE_LIMIT = 12000;
+// Covers the model's thinking as well as the answer. The answer alone needs about 600.
+const MAX_TOKENS = 8000;
 const MAX_QUEUE = 200;
 
 // Places plus a few organisations that exist only in Austria.
@@ -126,7 +128,7 @@ async function draftWithModel(source, knownIds, refused) {
       headers: { 'content-type': 'application/json', ...target.headers },
       body: JSON.stringify({
         model: target.model,
-        max_tokens: 1200,
+        max_tokens: MAX_TOKENS,
         system: SYSTEM,
         messages: [
           { role: 'user', content: `<known_entries>${knownIds.join(', ')}</known_entries>\n<source>\n${source.text}\n</source>` },
@@ -136,7 +138,7 @@ async function draftWithModel(source, knownIds, refused) {
           ] : []),
         ],
       }),
-    }, 60000);
+    }, 120000);
   } catch (err) {
     throw new ServiceError(`Modell-API nicht erreichbar (${err.message})`);
   }
@@ -146,11 +148,16 @@ async function draftWithModel(source, knownIds, refused) {
     if (modelServiceFault(res.status, detail)) throw new ServiceError(message);
     throw new Error(message);
   }
-  const body = await res.json();
+  return parseDraft(await res.json());
+}
+
+// The JSON object in the model's answer.
+export function parseDraft(body) {
+  if (body.stop_reason === 'max_tokens') throw new Error('Antwort des Modells abgeschnitten (max_tokens)');
   const text = (body.content ?? []).filter((b) => b.type === 'text').map((b) => b.text).join('');
   const start = text.indexOf('{');
   const end = text.lastIndexOf('}');
-  if (start < 0 || end <= start) throw new Error('Modell lieferte kein JSON');
+  if (start < 0 || end <= start) throw new Error(`Modell lieferte kein JSON (${body.stop_reason ?? 'ohne Grund'})`);
   return JSON.parse(text.slice(start, end + 1));
 }
 

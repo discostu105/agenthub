@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import { join } from 'node:path';
 import { CATALOG, ROOT, readJson, loadEntries, catalogErrors, apiErrors, isPublicHttpsUrl, slugify, mergeSubmissions } from '../scripts/lib.mjs';
 import { classify, nextState } from '../scripts/check.mjs';
-import { gate, draftEntry, proveApi, afterFailure, ServiceError, modelServiceFault, modelTarget } from '../scripts/enrich.mjs';
+import { gate, draftEntry, parseDraft, proveApi, afterFailure, ServiceError, modelServiceFault, modelTarget } from '../scripts/enrich.mjs';
 import { excerpt } from '../scripts/samples.mjs';
 import { extractUrl, decide } from '../scripts/submit.mjs';
 import { assemble, score, themeOf, locate, fateOf, survival, badgeSvg, nightSvg, viewOf } from '../scripts/build.mjs';
@@ -413,6 +413,13 @@ test('Ein Formfehler bekommt einen zweiten Versuch mit Begründung, eine Ablehnu
   assert.match((await run(long, long)).reject, /Schema/, 'nur ein zweiter Versuch');
   assert.match((await run({ ...good, austria_evidence: 'Vienna' }, { ...good, austria_evidence: 'Vienna, Austria' })).reject, /Österreich-Bezug/, 'die Prüfung bleibt streng');
   assert.equal((await run({ reject: 'kein Bezug' })).asked.length, 1);
+});
+
+test('Die Antwort des Modells wird auch neben Denkblöcken gelesen, eine abgeschnittene nicht', () => {
+  const thinking = { type: 'thinking', thinking: '' };
+  assert.deepEqual(parseDraft({ stop_reason: 'end_turn', content: [thinking, { type: 'text', text: '```json\n{"a":1}\n```' }] }), { a: 1 });
+  assert.throws(() => parseDraft({ stop_reason: 'max_tokens', content: [thinking, { type: 'text', text: '{"a":{"b":1}' }] }), /abgeschnitten/);
+  assert.throws(() => parseDraft({ stop_reason: 'refusal', content: [] }), /kein JSON \(refusal\)/);
 });
 
 test('Das Modell läuft über Anthropic oder OpenRouter, je nach Schlüssel', () => {
