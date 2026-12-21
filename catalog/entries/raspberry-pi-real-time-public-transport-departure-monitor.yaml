@@ -1,0 +1,23 @@
+id: raspberry-pi-real-time-public-transport-departure-monitor
+name: Raspberry Pi Real-Time Public Transport Departure Monitor
+type: project
+summary: Shows a real-time departure countdown for the Vienna public transport network (Wiener Linien). Minimize the waiting time at bus / tram / subway stops by knowing when to leave your apartment and getting there just in time!
+provider:
+  name: auf data.gv.at gemeldet
+  level: community
+commercial: false
+urls:
+  home: https://github.com/andijakl/raspberry-pi-public-transport
+  docs: https://www.data.gv.at/applications/ce8fd77e-b6bf-472d-96d6-dd01b69a043b
+  repo: https://github.com/andijakl/raspberry-pi-public-transport
+access:
+  auth: unknown
+region: Wien
+tags:
+  - anwendung
+builds_on:
+  - wien-ogd
+provenance:
+  source: datagvat
+  generated: human
+  added: 2026-12-21

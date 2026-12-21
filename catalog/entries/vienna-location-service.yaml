@@ -1,0 +1,27 @@
+id: vienna-location-service
+name: Vienna Location Service
+type: project
+summary: "Die ideale App um das nächste WC, Trinbrunnen, Fahrradabstellplatz, etc. zu finden. Die App für Wiener, die mit ihrem BlackBerry Gebrauch von den öffentlich zugänglichen Daten ihrer Stadt machen wollen. Am PlayBook: Du bist in Wien und weißt nicht, was du in den nächsten Tagen tun sollst?"
+provider:
+  name: mappau.com
+  level: community
+commercial: false
+urls:
+  home: https://mappau.com/?q=node/36
+  docs: https://www.data.gv.at/applications/48910881-1251-4f69-aa65-7d6acadfd2e1
+access:
+  auth: unknown
+region: Wien
+tags:
+  - verwaltung
+  - gesundheit
+  - bildung
+  - mobilität
+  - umwelt
+  - gesellschaft
+builds_on:
+  - wien-ogd
+provenance:
+  source: datagvat
+  generated: human
+  added: 2026-12-21

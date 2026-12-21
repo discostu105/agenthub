@@ -1,0 +1,24 @@
+id: auswertungen-der-open-data-datensaetze-zum-bundesbudget-2024
+name: Auswertungen der Open Data Datensätze zum Bundesbudget 2024
+type: project
+summary: Auswertungen der Open Data zum österreichischen Bundesbudget mit der Statistik-Software R zu Anschauungszwecken
+provider:
+  name: auf data.gv.at gemeldet
+  level: community
+commercial: false
+urls:
+  home: https://github.com/mschnetzer/open_data_budget
+  docs: https://www.data.gv.at/applications/3d76af33-8ee6-41b2-9003-7d4a051ff36f
+  repo: https://github.com/mschnetzer/open_data_budget
+access:
+  auth: unknown
+region: AT
+tags:
+  - verwaltung
+  - tutorial
+builds_on:
+  - data-gv-at
+provenance:
+  source: datagvat
+  generated: human
+  added: 2026-12-21

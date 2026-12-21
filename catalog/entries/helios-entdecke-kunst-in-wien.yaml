@@ -1,0 +1,23 @@
+id: helios-entdecke-kunst-in-wien
+name: Helios - Entdecke Kunst in Wien
+type: project
+summary: Der Ballon Helios nimmt Dich mit auf eine Reise - entdecke spielerisch Kunstwerke und erfahre mehr über Deine Stadt! Helios soll jungen StadtbewohnerInnen und BesucherInnen Kunstwerke im öffentlichen Raum auf spielerische Art und Weise näher bringen.
+provider:
+  name: mfg.fhstp.ac.at
+  level: community
+commercial: false
+urls:
+  home: https://mfg.fhstp.ac.at/helios/
+  docs: https://www.data.gv.at/applications/5c3ada09-1b54-451e-9421-46efa6cd8598
+access:
+  auth: unknown
+region: Wien
+tags:
+  - bildung
+  - mobile-app
+builds_on:
+  - wien-ogd
+provenance:
+  source: datagvat
+  generated: human
+  added: 2026-12-21

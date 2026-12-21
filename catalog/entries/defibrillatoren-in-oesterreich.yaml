@@ -1,0 +1,25 @@
+id: defibrillatoren-in-oesterreich
+name: Defibrillatoren in Österreich
+type: project
+summary: Visualisierung der im OpenStreetMap gespeicherten Informationen über die öffentlich zugänglichen Defibrillatoren in Österreich. Die Defibrillatoren-Standorte der Stadt Wien wurden am 2014-10-16 in die OpenStreetMap-Datenbank importiert und werden daher auch dargestellt.
+provider:
+  name: umleoben.borut.eu
+  level: community
+commercial: false
+urls:
+  home: https://umleoben.borut.eu/defi.htm
+  docs: https://www.data.gv.at/applications/964d3750-0341-4a04-ae2c-0d643f91963f
+access:
+  auth: unknown
+region: Wien
+tags:
+  - gesellschaft
+  - gesundheit
+  - verwaltung
+  - web-app
+builds_on:
+  - wien-ogd
+provenance:
+  source: datagvat
+  generated: human
+  added: 2026-12-21

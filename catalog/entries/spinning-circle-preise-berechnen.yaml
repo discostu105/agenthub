@@ -1,0 +1,24 @@
+id: spinning-circle-preise-berechnen
+name: Spinning Circle – Preise berechnen
+type: project
+summary: Spinning Circle, ein reiner Fahrradbotendienst, d.h. alle Botenfahrten werden nur mit dem Fahrrad durchgeführt, berechnet seine Preise abhängig von der Entfernung Luftlinie zwischen Abhol-Adresse und Zustellungs-Adresse.
+provider:
+  name: m.spinning-circle.at
+  level: community
+commercial: false
+urls:
+  home: https://m.spinning-circle.at
+  docs: https://www.data.gv.at/applications/b45a6730-59c5-415b-ae9b-2d712bdc323f
+access:
+  auth: unknown
+region: Wien
+tags:
+  - mobilität
+  - stadt
+  - web-app
+builds_on:
+  - wien-ogd
+provenance:
+  source: datagvat
+  generated: human
+  added: 2026-12-21

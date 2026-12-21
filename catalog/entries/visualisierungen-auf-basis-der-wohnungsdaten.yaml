@@ -1,0 +1,23 @@
+id: visualisierungen-auf-basis-der-wohnungsdaten
+name: Visualisierungen auf Basis der Wohnungsdaten
+type: project
+summary: Das Projekt Datamaps.eu erstellt die ersten Visualisierung von Linzer Daten mit Hilfe der Bezirkskarten. Die Stadt Linz stellt Daten zu der Anzahl der Mitwohnungen, der Genossenschaftswohnungen, der Eigentumswohnungen, der Hauseigentümer aufgeschlüsselt nach statistischen Bezirken zur Verfügung.
+provider:
+  name: datamaps.eu
+  level: community
+commercial: false
+urls:
+  home: https://www.datamaps.eu/2011/10/03/linz-open-data-visualisiert/
+  docs: https://www.data.gv.at/applications/4afc7184-1a64-435b-a444-d77e7f4068e1
+access:
+  auth: unknown
+region: Linz
+tags:
+  - stadt
+  - visualisierung
+builds_on:
+  - linz-open-data
+provenance:
+  source: datagvat
+  generated: human
+  added: 2026-12-21

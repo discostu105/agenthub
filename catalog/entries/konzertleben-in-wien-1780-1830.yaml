@@ -1,0 +1,24 @@
+id: konzertleben-in-wien-1780-1830
+name: Konzertleben in Wien 1780–1830
+type: project
+summary: This website presents the results of the ongoing WEAVE research project “Concert Life in Vienna, 1780–1830,” which is supported by the Austrian Science Fund (FWF) and the German Research Foundation (DFG). The task of the project is to document all known concerts that occurred during this epoch-making half century.
+provider:
+  name: viennaconcertlife.univie.ac.at
+  level: community
+commercial: false
+urls:
+  home: https://viennaconcertlife.univie.ac.at
+  docs: https://www.data.gv.at/applications/ef8ee101-bcf0-41d9-9c8c-34d069122626
+access:
+  auth: unknown
+region: Wien
+tags:
+  - bildung
+  - visualisierung
+  - web-app
+builds_on:
+  - wien-ogd
+provenance:
+  source: datagvat
+  generated: human
+  added: 2026-12-21

@@ -1,0 +1,25 @@
+id: f-online
+name: F-Online
+type: project
+summary: F-Online ist eine kostenlose Lernplattform für die theoretische Fahrprüfung in Österreich. Ob daheim oder unterwegs, beim Lernen mit unseren Lernapps kannst du die offiziellen Prüfungsfragen wiederholen und dich ideal auf die Prüfung vorbereiten.
+provider:
+  name: f-online.at
+  level: community
+commercial: false
+urls:
+  home: https://www.f-online.at
+  docs: https://www.data.gv.at/applications/b8543991-a276-4bfa-be73-0228340ffc56
+access:
+  auth: unknown
+region: AT
+tags:
+  - stadt
+  - mobile-app
+  - tutorial
+  - web-app
+builds_on:
+  - basemap-at
+provenance:
+  source: datagvat
+  generated: human
+  added: 2026-12-21

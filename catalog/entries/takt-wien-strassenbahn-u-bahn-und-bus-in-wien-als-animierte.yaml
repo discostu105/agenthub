@@ -1,0 +1,22 @@
+id: takt-wien-strassenbahn-u-bahn-und-bus-in-wien-als-animierte
+name: takt. wien – Strassenbahn, U-Bahn und Bus in Wien als animierte Fahrplankarte
+type: project
+summary: Jede Strassenbahn, jede U-Bahn und jeder Bus der Wiener Linien fährt minutengenau über die Karte von Wien – nach dem Fahrplan, in den Linienfarben, mit der Liniennummer auf jedem Fahrzeug. Die Badner Bahn ist auch dabei.
+provider:
+  name: takt.sirache.ch
+  level: community
+commercial: false
+urls:
+  home: https://takt.sirache.ch/wien/
+  docs: https://www.data.gv.at/applications/d9346dac-0977-41fd-834c-a6e9704f472d
+access:
+  auth: unknown
+region: Wien
+tags:
+  - mobilität
+builds_on:
+  - wien-ogd
+provenance:
+  source: datagvat
+  generated: human
+  added: 2026-12-21

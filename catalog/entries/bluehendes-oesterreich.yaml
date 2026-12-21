@@ -1,0 +1,23 @@
+id: bluehendes-oesterreich
+name: Blühendes Österreich
+type: project
+summary: Blühendes Österreich - REWE International gemeinnützige Privatstiftung setzt sich für eine gesunde Umwelt und ökologisch nachhaltige Landwirtschaft ein.
+provider:
+  name: bluehendesoesterreich.at
+  level: community
+commercial: false
+urls:
+  home: https://www.bluehendesoesterreich.at/naturerlebnisse/
+  docs: https://www.data.gv.at/applications/f65bb18c-ceeb-44aa-ab78-0efd7ee58303
+access:
+  auth: unknown
+region: AT
+tags:
+  - stadt
+  - visualisierung
+builds_on:
+  - basemap-at
+provenance:
+  source: datagvat
+  generated: human
+  added: 2026-12-21

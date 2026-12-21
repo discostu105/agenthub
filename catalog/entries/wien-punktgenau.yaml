@@ -1,0 +1,26 @@
+id: wien-punktgenau
+name: Wien Punktgenau
+type: project
+summary: Diese browserbasierte Karte stellt neben den Grundkarten (Straßenkarte, Satellit und Flächenwidmungsplan) auch viele andere Daten aus dem Datenkatalog der Stadt Wien bereit. Die Daten werden entweder als Rastergrafik oder als anklickbare Vektorgrafik dargestellt.
+provider:
+  name: ogd.mpitzer.at
+  level: community
+commercial: false
+urls:
+  home: https://ogd.mpitzer.at/
+  docs: https://www.data.gv.at/applications/752d0730-cee5-4e37-a22f-2bca939aa427
+access:
+  auth: unknown
+region: Wien
+tags:
+  - verwaltung
+  - umwelt
+  - mobilität
+  - stadt
+  - web-app
+builds_on:
+  - wien-ogd
+provenance:
+  source: datagvat
+  generated: human
+  added: 2026-12-21

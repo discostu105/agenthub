@@ -1,0 +1,22 @@
+id: pocket-austria-reale-staedte-in-virtueller-applikation
+name: "pocket Austria: reale Städte in virtueller Applikation"
+type: project
+summary: pocketAustria.at hat das Ziel reale Städte und virtuelle Applikationen auf einfache Art und Weise zu verbinden. Die Web-Applikation ermöglicht ein einfaches Navigieren und Auffinden von öffentlichen Plätzen und Einrichtungen, wie zum Beispiel Kindergärten, Schwimmbäder, öffentliche WCs, Museen, Citybike-Stationen…
+provider:
+  name: pocketaustria.at
+  level: community
+commercial: false
+urls:
+  home: https://www.pocketaustria.at
+  docs: https://www.data.gv.at/applications/84f62476-a2e0-4c66-99ca-8ac0611016b8
+access:
+  auth: unknown
+region: AT
+tags:
+  - web-app
+builds_on:
+  - data-gv-at
+provenance:
+  source: datagvat
+  generated: human
+  added: 2026-12-21

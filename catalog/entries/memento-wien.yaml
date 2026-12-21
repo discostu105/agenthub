@@ -1,0 +1,25 @@
+id: memento-wien
+name: Memento Wien
+type: project
+summary: "Memento Wien, ein für mobile Endgeräte (Tablets und Smartphones) optimiertes Online-Tool, bietet Informationen zu den Opfern der NS-Diktatur in weiten Teilen Wiens: Über den Stadtplan rückt diese mobile Website die letzten Wohnadressen der Ermordeten sowie eine Reihe von Archivdokumenten und Fotos zu Personen und…"
+provider:
+  name: memento.wien
+  level: community
+commercial: false
+urls:
+  home: https://www.memento.wien/
+  docs: https://www.data.gv.at/applications/44016a43-0efe-45c5-8318-015ac40a1236
+access:
+  auth: unknown
+region: AT
+tags:
+  - stadt
+  - datenaufbereitungstools
+  - visualisierung
+  - web-app
+builds_on:
+  - basemap-at
+provenance:
+  source: datagvat
+  generated: human
+  added: 2026-12-21

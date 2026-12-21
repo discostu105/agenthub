@@ -1,0 +1,26 @@
+id: elternvereine-an-tiroler-schulen
+name: Elternvereine an Tiroler Schulen
+type: project
+summary: Die Karte zeigt die räumliche Verteilung der Elternvereine an allen öffentlichen Schulen in Tirol. Der Landeselternverband Tirol unterstützt die Arbeit von Elternvereinen an öffentlichen Schulen und berät Eltern bei der Gründung eines solchen Vereins.
+provider:
+  name: landeselternverband.tirol
+  level: community
+commercial: false
+urls:
+  home: https://www.landeselternverband.tirol/aufgaben/
+  docs: https://www.data.gv.at/applications/5ab3df46-2b2e-4e94-8590-4a54ee250a6e
+access:
+  auth: unknown
+region: Tirol
+tags:
+  - stadt
+  - verwaltung
+  - visualisierung
+builds_on:
+  - basemap-at
+  - land-tirol-open-data
+  - bev-stichtagsdaten
+provenance:
+  source: datagvat
+  generated: human
+  added: 2026-12-21

@@ -1,0 +1,27 @@
+id: public-toilets-in-vienna
+name: Public Toilets in Vienna
+type: project
+summary: Public Toilets in Vienna zeigt dir alle verfügbaren Toiletten die es in deiner Nähe gibt. Die App achtet zudem penibel auf die Öffnungszeiten der WCs und ermöglicht es dir, alle Toiletten wegzufiltern, die im Moment geschlossen oder aus irgendeinem Grund unzugänglich sind.
+provider:
+  name: auf data.gv.at gemeldet
+  level: community
+commercial: false
+urls:
+  home: https://apps.apple.com/app/public-toilets-in-vienna/id1481007984
+  docs: https://www.data.gv.at/applications/a07f96f6-56f5-47d9-96d3-3c5dfb1cb311
+access:
+  auth: unknown
+region: Wien
+tags:
+  - stadt
+  - verwaltung
+  - datenaufbereitungstools
+  - mobile-app
+  - visualisierung
+builds_on:
+  - wien-ogd
+  - basemap-at
+provenance:
+  source: datagvat
+  generated: human
+  added: 2026-12-21

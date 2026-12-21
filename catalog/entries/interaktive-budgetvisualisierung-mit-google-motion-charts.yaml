@@ -1,0 +1,23 @@
+id: interaktive-budgetvisualisierung-mit-google-motion-charts
+name: Interaktive Budgetvisualisierung mit Google Motion Charts
+type: project
+summary: Diese Anwendung liefert eine interaktive Visualisierung der offenen Daten zum Budget der Stadt Wien. Die Daten zur Finanzgebarung und zum Rechnungsabschluss wurden in ein Google Spreadsheet übernommen und mittels der "Google Motion Charts" animiert.
+provider:
+  name: open3.at
+  level: community
+commercial: false
+urls:
+  home: https://www.open3.at/2011/05/open-data-wien-interaktive-budgetvisualisierung-mit-google-motion-charts
+  docs: https://www.data.gv.at/applications/25e7398e-1b04-4fc3-b5aa-78c9a5e90fcc
+access:
+  auth: unknown
+region: Wien
+tags:
+  - wirtschaft
+  - visualisierung
+builds_on:
+  - wien-ogd
+provenance:
+  source: datagvat
+  generated: human
+  added: 2026-12-21

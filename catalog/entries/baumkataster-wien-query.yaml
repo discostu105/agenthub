@@ -1,0 +1,25 @@
+id: baumkataster-wien-query
+name: Baumkataster Wien Query
+type: project
+summary: Eine einfache Webanwendung, die die Eintragungen des Baumkatasters nach Baumnummer auflistet.
+provider:
+  name: auf data.gv.at gemeldet
+  level: community
+commercial: false
+urls:
+  home: https://github.com/plepe/baumkataster-wien
+  docs: https://www.data.gv.at/applications/abb4b97f-7423-44d1-8a74-7510af58437e
+  repo: https://github.com/plepe/baumkataster-wien
+access:
+  auth: unknown
+region: Wien
+tags:
+  - umwelt
+  - web-app
+  - tool
+builds_on:
+  - wien-ogd
+provenance:
+  source: datagvat
+  generated: human
+  added: 2026-12-21

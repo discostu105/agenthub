@@ -1,0 +1,23 @@
+id: similio
+name: Similio
+type: project
+summary: Similio ist eine österreichische Internetplattform, die Geographie, Statistik, Themen und Point of Interests verbindet. Sämtliche Informationen werden in den unterschiedlichsten Granulierungen dargestellt und mittels Karten visualisiert.
+provider:
+  name: simil.io
+  level: community
+commercial: false
+urls:
+  home: https://simil.io/
+  docs: https://www.data.gv.at/applications/434ceaa0-1ec7-46ab-9ce2-6009123474f4
+access:
+  auth: unknown
+region: AT
+tags:
+  - stadt
+  - visualisierung
+builds_on:
+  - basemap-at
+provenance:
+  source: datagvat
+  generated: human
+  added: 2026-12-21

@@ -1,0 +1,25 @@
+id: free-maps
+name: Free Maps
+type: project
+summary: Auf der verlinkten Webseite finden Sie kostenlose Downloadlinks zu PDF-Postern (meist Format A1 - QUER) ausgewählter Gebiete Tirols zum Selbstausdrucken in voller Auflösung.
+provider:
+  name: egger-gis.at
+  level: community
+commercial: false
+urls:
+  home: https://www.egger-gis.at/free-maps/
+  docs: https://www.data.gv.at/applications/d18b15c2-2fbe-49bf-acf6-9bbd68603783
+access:
+  auth: unknown
+region: Tirol
+tags:
+  - stadt
+  - verwaltung
+  - visualisierung
+builds_on:
+  - land-tirol-open-data
+  - bev-stichtagsdaten
+provenance:
+  source: datagvat
+  generated: human
+  added: 2026-12-21

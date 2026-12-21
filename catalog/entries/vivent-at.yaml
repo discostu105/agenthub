@@ -1,0 +1,23 @@
+id: vivent-at
+name: vivent.at
+type: project
+summary: Das Portal für Kultur und Freizeit in Wien bietet Wissenswertes und Informationen zu Top-Locations wie Adresse, Öffnungszeiten und Preise auf einen Blick.
+provider:
+  name: vivent.at
+  level: community
+commercial: false
+urls:
+  home: https://vivent.at/
+  docs: https://www.data.gv.at/applications/23405b07-6f25-4367-aca5-e8e12d4cd49d
+access:
+  auth: unknown
+region: AT
+tags:
+  - stadt
+  - web-app
+builds_on:
+  - basemap-at
+provenance:
+  source: datagvat
+  generated: human
+  added: 2026-12-21

@@ -1,0 +1,24 @@
+id: brokanto-karte-fuer-second-hand-laeden-und-flohmaerkte
+name: Brokanto – Karte für Second-Hand-Läden und Flohmärkte
+type: project
+summary: Brokanto ist eine kostenlose Karte für Second-Hand-Läden, Flohmärkte, Tauschmärkte und Kinderbasare in Österreich. Für jeden Ort zeigt sie die Läden mit Öffnungszeiten und die nächsten Flohmarkt-Termine.
+provider:
+  name: brokanto.com
+  level: community
+commercial: false
+urls:
+  home: https://brokanto.com/de/
+  docs: https://www.data.gv.at/applications/96fa5efd-49f3-4ad3-944b-8f6b092f6605
+access:
+  auth: unknown
+region: Wien
+tags:
+  - wirtschaft
+  - bildung
+builds_on:
+  - wien-ogd
+  - linz-open-data
+provenance:
+  source: datagvat
+  generated: human
+  added: 2026-12-21

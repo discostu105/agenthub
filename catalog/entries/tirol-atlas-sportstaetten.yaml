@@ -1,0 +1,22 @@
+id: tirol-atlas-sportstaetten
+name: "Tirol Atlas: Sportstätten"
+type: project
+summary: Sportstätten und Freizeitanlagen der Tiroler Gemeinden mit weiterführenden Informationen zu jeder Anlage. Suchbar nach Gemeinde oder über Karten nach Freizeitaktivität.
+provider:
+  name: tirolatlas.uibk.ac.at
+  level: community
+commercial: false
+urls:
+  home: https://tirolatlas.uibk.ac.at/od/sports
+  docs: https://www.data.gv.at/applications/b1c1353d-4c8a-4a45-8cd2-c54b504d90f1
+access:
+  auth: unknown
+region: Innsbruck
+tags:
+  - anwendung
+builds_on:
+  - innsbruck-open-data
+provenance:
+  source: datagvat
+  generated: human
+  added: 2026-12-21

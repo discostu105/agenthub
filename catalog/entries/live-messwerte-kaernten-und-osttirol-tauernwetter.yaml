@@ -1,0 +1,22 @@
+id: live-messwerte-kaernten-und-osttirol-tauernwetter
+name: Live-Messwerte Kärnten und Osttirol — Tauernwetter
+type: project
+summary: "Interaktive Darstellung der aktuellen Messwerte aller GeoSphere-Wetterstationen in Kärnten und Osttirol: Temperatur, Niederschlag, Wind, Sonnenschein u. v. m., laufend aktualisiert (10-Minuten-Takt). Zu jeder Station gibt es eine eigene Detailseite mit Tagesverlauf, Extremwerten und Klimaeinordnung."
+provider:
+  name: auf data.gv.at gemeldet
+  level: community
+commercial: false
+urls:
+  home: https://apps.apple.com/at/app/tauernwetter/id6765600557
+  docs: https://www.data.gv.at/applications/56079cdd-74a3-4f6a-b429-259ef8d7b6c1
+access:
+  auth: unknown
+region: AT
+tags:
+  - anwendung
+builds_on:
+  - geosphere-data-hub
+provenance:
+  source: datagvat
+  generated: human
+  added: 2026-12-21

@@ -1,0 +1,26 @@
+id: touren-labut-at
+name: touren.labut.at
+type: project
+summary: In dem privaten Blog touren.labut.at werden Ideen für Wanderungen rund um Wien und Niederösterreich gesammelt. Neben den Stadtwanderwegen liegt ein Schwerpunkt auf Wasserwegen und dem Wienerwald. Den Besuchern wird neben OpenStreetMap auch eine Darstellung via basemap.at und basemap.at angeboten.
+provider:
+  name: touren.labut.at
+  level: community
+commercial: false
+urls:
+  home: https://touren.labut.at/
+  docs: https://www.data.gv.at/applications/8a8b8025-380a-4914-9d8a-e210ab36b598
+access:
+  auth: unknown
+region: Wien
+tags:
+  - bildung
+  - landwirtschaft
+  - stadt
+  - visualisierung
+builds_on:
+  - wien-ogd
+  - basemap-at
+provenance:
+  source: datagvat
+  generated: human
+  added: 2026-12-21

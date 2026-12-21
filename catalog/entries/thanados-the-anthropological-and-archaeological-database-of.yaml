@@ -1,0 +1,24 @@
+id: thanados-the-anthropological-and-archaeological-database-of
+name: THANADOS - The Anthropological and Archaeological Database of Sepultures
+type: project
+summary: The Anthropological and Archaeological Database of Sepultures Archäologisches und Anthropologisches Portal zu mittelalterlichen Grabfunden in Österreich Aus dem Gebiet des heutigen Österreichs kennt man mehrere hundert Gräberfelder und Friedhöfe aus dem Frühmittelalter (ca. 600 bis 1100 n.
+provider:
+  name: thanados.net
+  level: community
+commercial: false
+urls:
+  home: https://thanados.net
+  docs: https://www.data.gv.at/applications/13cc3b30-f836-492b-bd18-43550dfa1edc
+access:
+  auth: unknown
+region: AT
+tags:
+  - stadt
+  - web-app
+  - visualisierung
+builds_on:
+  - basemap-at
+provenance:
+  source: datagvat
+  generated: human
+  added: 2026-12-21

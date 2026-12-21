@@ -1,0 +1,25 @@
+id: wave
+name: Wave
+type: project
+summary: "Ob U-Bahn, Bim, Bus, City Bike oder Car2Go: Die neue App Wave kennt sich aus und führt den Benutzer verlässlich durch Wien. Mobilitätsinfos in Echtzeit und mit Spracherkennung – Fragen wie „Wann kommt die nächste U1?“, „Ich brauche ein City Bike!“ oder „Wo ist ein Car2Go?“ werden im Handumdrehen beantwortet."
+provider:
+  name: auf data.gv.at gemeldet
+  level: community
+commercial: false
+urls:
+  home: https://play.google.com/store/apps/details?id=at.creativeworkline.wave
+  docs: https://www.data.gv.at/applications/466cc59f-3e5f-4905-b1cb-d03c2d4b0d04
+access:
+  auth: unknown
+region: Wien
+tags:
+  - mobilität
+  - umwelt
+  - bildung
+  - mobile-app
+builds_on:
+  - wien-ogd
+provenance:
+  source: datagvat
+  generated: human
+  added: 2026-12-21

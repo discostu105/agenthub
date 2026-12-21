@@ -1,0 +1,26 @@
+id: wanderlust
+name: Wanderlust
+type: project
+summary: Wanderlust verwendet offene Daten der Stadt Wien und bietet die Wanderwege als einzelne GeoJSON und GPX-Dateien an.
+provider:
+  name: auf data.gv.at gemeldet
+  level: community
+commercial: false
+urls:
+  home: https://github.com/nitricware/Wanderlust
+  docs: https://www.data.gv.at/applications/cdb50c3b-1b3c-435c-a487-6d31944c5f0c
+  repo: https://github.com/nitricware/Wanderlust
+access:
+  auth: unknown
+region: Wien
+tags:
+  - landwirtschaft
+  - bildung
+  - web-app
+  - datenaufbereitungstools
+builds_on:
+  - wien-ogd
+provenance:
+  source: datagvat
+  generated: human
+  added: 2026-12-21

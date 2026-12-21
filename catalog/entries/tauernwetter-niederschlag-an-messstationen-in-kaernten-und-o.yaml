@@ -1,0 +1,23 @@
+id: tauernwetter-niederschlag-an-messstationen-in-kaernten-und-o
+name: Tauernwetter – Niederschlag an Messstationen in Kärnten und Osttirol
+type: project
+summary: Tauernwetter.at bereitet die Niederschlagsmesswerte an Messstationen in Kärnten und Osttirol auf und stellt sie übersichtlich dar. Grundlage sind die offenen Stationsdaten des Hydrographischen Dienstes von Kärnten und Tirol sowie der GeoSphere Austria.
+provider:
+  name: tauernwetter.at
+  level: community
+commercial: false
+urls:
+  home: https://tauernwetter.at/niederschlag
+  docs: https://www.data.gv.at/applications/54d60e00-93ec-418c-9c60-82bd532b2115
+access:
+  auth: unknown
+region: Tirol
+tags:
+  - anwendung
+builds_on:
+  - land-tirol-open-data
+  - land-kaernten-open-data
+provenance:
+  source: datagvat
+  generated: human
+  added: 2026-12-21

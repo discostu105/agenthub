@@ -1,0 +1,24 @@
+id: bing-maps
+name: Bing Maps
+type: project
+summary: Bing Maps ist ein kostenloser Online-Kartendienst von Microsoft, durch den sich verschiedene raumbezogene Daten betrachten und raumbezogene Dienste nutzen lassen. Es handelt sich um eine Weiterentwicklung des MSN Virtual Earth und ist Teil der Suchmaschine Bing.
+provider:
+  name: bing.com
+  level: community
+commercial: false
+urls:
+  home: https://www.bing.com/maps/transitcontentproviders
+  docs: https://www.data.gv.at/applications/26f1dc2d-d482-4901-8191-18477bc370cd
+access:
+  auth: unknown
+region: Wien
+tags:
+  - stadt
+  - mobilität
+  - web-app
+builds_on:
+  - wien-ogd
+provenance:
+  source: datagvat
+  generated: human
+  added: 2026-12-21

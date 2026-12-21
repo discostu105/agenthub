@@ -1,0 +1,29 @@
+id: openslopemap-die-hangneigungskarte
+name: OpenSlopeMap - Die Hangneigungskarte
+type: project
+summary: OpenSlopeMap bietet eine Hangneigungskarte für Österreich und Südtirol und soll helfen, alpine Unternehmungen ein Stück sicherer durchführen zu können. Die Karte kann sowohl online im Browser als auch für Offline-Nutzung (auf Android, iOS, Linux, Windows, macOS) heruntergeladen werden.
+provider:
+  name: openslopemap.org
+  level: community
+commercial: false
+urls:
+  home: https://www.openslopemap.org/
+  docs: https://www.data.gv.at/applications/a2769cb0-a096-4743-bcd3-8493ba1cea63
+access:
+  auth: unknown
+region: Wien
+tags:
+  - stadt
+  - visualisierung
+builds_on:
+  - wien-ogd
+  - basemap-at
+  - land-tirol-open-data
+  - land-noe-open-data
+  - land-steiermark-open-data
+  - land-kaernten-open-data
+  - land-salzburg-open-data
+provenance:
+  source: datagvat
+  generated: human
+  added: 2026-12-21

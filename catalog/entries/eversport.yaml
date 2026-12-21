@@ -1,0 +1,25 @@
+id: eversport
+name: Eversport
+type: project
+summary: Eversport erleichtert Menschen den Zugang zu Sport- und Freizeitaktivitäten in ihrer direkten Umgebung. Wir inspirieren Menschen dazu Sport zu treiben und sich mit Gleichgesinnten auszutauschen.
+provider:
+  name: eversport.at
+  level: community
+commercial: false
+urls:
+  home: https://www.eversport.at
+  docs: https://www.data.gv.at/applications/7170e71b-da13-45b4-838e-7274f964006e
+access:
+  auth: unknown
+region: Wien
+tags:
+  - gesellschaft
+  - bildung
+  - verwaltung
+  - web-app
+builds_on:
+  - wien-ogd
+provenance:
+  source: datagvat
+  generated: human
+  added: 2026-12-21

@@ -1,0 +1,28 @@
+id: stadt-wien-app
+name: Stadt Wien-App
+type: project
+summary: "Monumentalbrunnen Standorte Wien ================================ Die Stadt Wien-App liefert die richtigen Informationen zur richtigen Zeit für alle die in Wien leben: direkte Antworten, Stadtplan, Echtzeit-Mitteilungen, Nachrichten aus der Stadt."
+provider:
+  name: auf data.gv.at gemeldet
+  level: community
+commercial: false
+urls:
+  home: https://itunes.apple.com/at/app/wien.at-live/id1014988960?l=en&mt=8
+  docs: https://www.data.gv.at/applications/bc52a248-d015-4293-a4ac-e8decbcb1fc1
+access:
+  auth: unknown
+region: Wien
+tags:
+  - gesundheit
+  - stadt
+  - bildung
+  - wirtschaft
+  - mobilität
+  - umwelt
+builds_on:
+  - wien-ogd
+  - basemap-at
+provenance:
+  source: datagvat
+  generated: human
+  added: 2026-12-21

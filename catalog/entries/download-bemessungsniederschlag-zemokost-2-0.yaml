@@ -1,0 +1,24 @@
+id: download-bemessungsniederschlag-zemokost-2-0
+name: Download Bemessungsniederschlag ZEMOKOST 2.0
+type: project
+summary: Dieses Webtool vereinfacht die Integration des relevanten Bemessungsniederschlags in das hydrologische Models ZEMOKOST 2.0. Eine fehleranfällige, zeitaufwendige Rohdatenaufbereitung in Textverarbeitungsprogrammen (z.B. notepad) entfällt.
+provider:
+  name: maegger.github.io
+  level: community
+commercial: false
+urls:
+  home: https://maegger.github.io/zemokost.html
+  docs: https://www.data.gv.at/applications/e67ed21a-34d2-42bb-99e4-eb7f462d4008
+access:
+  auth: unknown
+region: AT
+tags:
+  - stadt
+  - web-app
+  - datenaufbereitungstools
+builds_on:
+  - basemap-at
+provenance:
+  source: datagvat
+  generated: human
+  added: 2026-12-21

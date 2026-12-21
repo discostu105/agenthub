@@ -1,0 +1,24 @@
+id: gesetzefinden-at
+name: GesetzeFinden.at
+type: project
+summary: GesetzeFinden.at bietet einen kostenfreien Zugang zum österreichischen Recht mit einem speziellen Fokus auf Benutzerfreundlichkeit. Für eine gesunde Demokratie braucht es einfachen Zugang zu Informationen.
+provider:
+  name: gesetzefinden.at
+  level: community
+commercial: false
+urls:
+  home: https://gesetzefinden.at
+  docs: https://www.data.gv.at/applications/3eaf6811-dc6e-439f-a9dc-20f96e9fa5d4
+access:
+  auth: unknown
+region: AT
+tags:
+  - verwaltung
+  - web-app
+  - datenaufbereitungstools
+builds_on:
+  - data-gv-at
+provenance:
+  source: datagvat
+  generated: human
+  added: 2026-12-21

@@ -1,0 +1,23 @@
+id: nextstop-wien-fuer-windows-phone
+name: Nextstop Wien für Windows Phone
+type: project
+summary: Nextstop Wien ist ein kostenloser Abfahrtsmonitor & Routenplaner für dein Smartphone. Der aktuelle Fahrplan von Öffis sowie alle Abfahrtszeiten werden unter Berücksichtigung eventueller Verspätungen und Störungen angezeigt.
+provider:
+  name: auf data.gv.at gemeldet
+  level: community
+commercial: false
+urls:
+  home: https://apps.microsoft.com/windows/de-at/app/nextstop-wien/9c82581a-0a01-4c2c-9841-1723218df9b5
+  docs: https://www.data.gv.at/applications/4d44dbad-7cb9-44e5-94ae-45e0ec54c9b6
+access:
+  auth: unknown
+region: Wien
+tags:
+  - mobilität
+  - mobile-app
+builds_on:
+  - wien-ogd
+provenance:
+  source: datagvat
+  generated: human
+  added: 2026-12-21

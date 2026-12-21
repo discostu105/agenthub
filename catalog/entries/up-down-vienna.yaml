@@ -1,0 +1,22 @@
+id: up-down-vienna
+name: Up Down Vienna
+type: project
+summary: Gemeinsam mit BIZEPS – Zentrum für Selbstbestimmtes Leben – wurde die Web-App „Up Down Vienna“ entwickelt. Ziel der App ist es, eine ortsunabhängige Information über Aufzugsstörungen bzw. Wartungen der Wiener Linien zu bekommen.
+provider:
+  name: updownvienna.com
+  level: community
+commercial: false
+urls:
+  home: https://www.updownvienna.com
+  docs: https://www.data.gv.at/applications/ace85cf3-641e-4250-a361-0077249becbd
+access:
+  auth: unknown
+region: Wien
+tags:
+  - anwendung
+builds_on:
+  - wien-ogd
+provenance:
+  source: datagvat
+  generated: human
+  added: 2026-12-21

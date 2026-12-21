@@ -1,0 +1,24 @@
+id: covid-19-austria-hotspots
+name: COVID-19 Austria Hotspots
+type: project
+summary: COVID-19 Modell, welches Schätzungen der Reproduktionszahl und eine 3-wöchige Projektion von Hotspots für alle 94 Bezirke in Österreich bietet.
+provider:
+  name: covid19model.at
+  level: community
+commercial: false
+urls:
+  home: https://covid19model.at/
+  docs: https://www.data.gv.at/applications/1dfdd71b-12c8-4f9f-9de6-12ae952ba219
+access:
+  auth: unknown
+region: AT
+tags:
+  - gesundheit
+  - web-app
+  - datenaufbereitungstools
+builds_on:
+  - data-gv-at
+provenance:
+  source: datagvat
+  generated: human
+  added: 2026-12-21

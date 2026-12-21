@@ -1,0 +1,23 @@
+id: cap4access
+name: CAP4Access
+type: project
+summary: Das von der EU geförderte Projekt CAP4Access möchte das Umfeld von Menschen mit Gehbehinderungen, insbesondere für Rollstuhlfahrer, erträglicher gestalten. CAP4Access bietet eine OSM-basierte Plattform zur kollaborativen Markierung von Orten in Bezug auf ihre Zugänglichkeit und zur Navigation.
+provider:
+  name: myaccessible.eu
+  level: community
+commercial: false
+urls:
+  home: https://myaccessible.eu/
+  docs: https://www.data.gv.at/applications/d09786ca-f4be-4302-b2db-807c68a161e2
+access:
+  auth: unknown
+region: Wien
+tags:
+  - mobilität
+  - mobile-app
+builds_on:
+  - wien-ogd
+provenance:
+  source: datagvat
+  generated: human
+  added: 2026-12-21

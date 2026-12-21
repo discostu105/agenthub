@@ -1,0 +1,22 @@
+id: geotraining
+name: GeoTraining
+type: project
+summary: Elektronische Helfer am Smartphone unterstützen uns immer mehr in unserem täglichen Tagesablauf. Dabei ist es aber trotzdem wichtig, dass gewisse Grundkenntnisse nicht verloren gehen. Z.B.
+provider:
+  name: geo-training.at
+  level: community
+commercial: false
+urls:
+  home: https://www.geo-training.at
+  docs: https://www.data.gv.at/applications/fdba9f4f-4685-4068-8cc6-edf2ce741c1e
+access:
+  auth: unknown
+region: AT
+tags:
+  - stadt
+builds_on:
+  - basemap-at
+provenance:
+  source: datagvat
+  generated: human
+  added: 2026-12-21

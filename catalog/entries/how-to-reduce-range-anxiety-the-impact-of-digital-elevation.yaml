@@ -1,0 +1,22 @@
+id: how-to-reduce-range-anxiety-the-impact-of-digital-elevation
+name: How to Reduce Range Anxiety? The Impact of Digital Elevation Model Quality on E…
+type: project
+summary: "Graser, A., Asamer, J., & Dragaschnig, M. (2014). How to Reduce Range Anxiety? The Impact of Digital Elevation Model Quality on Energy Estimates for Electric Vehicles. GI_Forum 2014, Salzburg, Austria. doi: 10.1553/giscience2014s165"
+provider:
+  name: underdark.files.wordpress.com
+  level: community
+commercial: false
+urls:
+  home: https://underdark.files.wordpress.com/2010/10/preprint_lbs2014_graseretal.pdf
+  docs: https://www.data.gv.at/applications/072240da-7374-4f93-ac7a-c1e74c3febd8
+access:
+  auth: unknown
+region: Wien
+tags:
+  - mobilität
+builds_on:
+  - wien-ogd
+provenance:
+  source: datagvat
+  generated: human
+  added: 2026-12-21

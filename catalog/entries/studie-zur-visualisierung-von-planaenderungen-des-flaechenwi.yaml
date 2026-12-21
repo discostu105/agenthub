@@ -1,0 +1,22 @@
+id: studie-zur-visualisierung-von-planaenderungen-des-flaechenwi
+name: Studie zur Visualisierung von Planänderungen des Flächenwidmungs- und Bebauungs…
+type: project
+summary: Änderungen im Flächenwidmungs- und Bebauungsplan sind für die Betroffenen, d.h. die Anrainer, aber auch für die Entscheidungsträger oft schwer zu lesen. Ein Grund liegt darin, dass es sich um 2D Pläne handelt, während etwa Hinweise auf die Bauklassen die dritte Dimension betreffen.
+provider:
+  name: dap.tuwien.ac.at
+  level: community
+commercial: false
+urls:
+  home: https://www.dap.tuwien.ac.at/files/flaeviz/flaeviz.html
+  docs: https://www.data.gv.at/applications/456b6f5d-3c8c-49f9-86cc-2c8657f13b5c
+access:
+  auth: unknown
+region: Wien
+tags:
+  - stadt
+builds_on:
+  - wien-ogd
+provenance:
+  source: datagvat
+  generated: human
+  added: 2026-12-21

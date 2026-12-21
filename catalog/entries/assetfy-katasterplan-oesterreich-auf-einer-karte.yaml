@@ -1,0 +1,22 @@
+id: assetfy-katasterplan-oesterreich-auf-einer-karte
+name: Assetfy – Katasterplan Österreich auf einer Karte
+type: project
+summary: "Assetfy zeigt den Katasterplan für Österreich auf einer schnellen & intuitiven Karte: rund 10 Millionen Grundstücke aus der Digitalen Katastralmappe des BEV, mit Grundstücksgrenzen, Fläche und Gebäuden."
+provider:
+  name: assetfy.com
+  level: community
+commercial: false
+urls:
+  home: https://assetfy.com/katasterplan/at
+  docs: https://www.data.gv.at/applications/94978c11-bf46-4603-8f9e-b7ca989fe5ed
+access:
+  auth: unknown
+region: AT
+tags:
+  - stadt
+builds_on:
+  - bev-stichtagsdaten
+provenance:
+  source: datagvat
+  generated: human
+  added: 2026-12-21

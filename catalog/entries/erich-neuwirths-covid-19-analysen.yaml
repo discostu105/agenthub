@@ -1,0 +1,23 @@
+id: erich-neuwirths-covid-19-analysen
+name: Erich Neuwirths COVID-19-Analysen
+type: project
+summary: Verschiedene vor allem grafische Auswertungen zu nationalen und internationalen Daten über COViD-19. Abrufbar unter Basisdaten Ampelkarten Ampelkartenanimation + Münchner Regelung zu Alkohol Österreich - Vergleich Bundesländer + Registrierte Infektionen - Registrierte Infektionen pro 100.000 + Registrierte…
+provider:
+  name: covidanalysen.at
+  level: community
+commercial: false
+urls:
+  home: https://www.covidanalysen.at
+  docs: https://www.data.gv.at/applications/93e654a2-8748-4f29-8483-ab37a1322255
+access:
+  auth: unknown
+region: AT
+tags:
+  - gesundheit
+  - visualisierung
+builds_on:
+  - data-gv-at
+provenance:
+  source: datagvat
+  generated: human
+  added: 2026-12-21

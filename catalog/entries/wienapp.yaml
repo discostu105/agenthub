@@ -1,0 +1,25 @@
+id: wienapp
+name: WienApp
+type: project
+summary: Die WienApp liefert Informationen über öffentliche Dienste, die von der Stadt Wien angeboten werden. Diese Dienste beinhalten Bereiche des öffentlichen Transportes, Haltestellen, Citybike- & Taxi Standplätze, Behindertenparkplätze und weitere Standorte des öffentlichen Lebens.
+provider:
+  name: auf data.gv.at gemeldet
+  level: community
+commercial: false
+urls:
+  home: https://apps.microsoft.com/webpdp/de-AT/app/wienapp/f8183dbb-0b68-4b36-b2c0-ab48735799ab
+  docs: https://www.data.gv.at/applications/cb3cc1fa-61ec-4cb8-aa5c-b101c57ad297
+access:
+  auth: unknown
+region: Wien
+tags:
+  - mobilität
+  - verwaltung
+  - bildung
+  - mobile-app
+builds_on:
+  - wien-ogd
+provenance:
+  source: datagvat
+  generated: human
+  added: 2026-12-21

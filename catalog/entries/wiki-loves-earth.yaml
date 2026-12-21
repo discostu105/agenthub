@@ -1,0 +1,22 @@
+id: wiki-loves-earth
+name: Wiki Loves Earth
+type: project
+summary: Fotowettbewerb der Wikimedia Foundation
+provider:
+  name: wikilovesearth.at
+  level: community
+commercial: false
+urls:
+  home: https://wikilovesearth.at
+  docs: https://www.data.gv.at/applications/941c3eba-bf08-4f32-afd8-5f26d04de6cb
+access:
+  auth: unknown
+region: Steiermark
+tags:
+  - partizipation
+builds_on:
+  - land-steiermark-open-data
+provenance:
+  source: datagvat
+  generated: human
+  added: 2026-12-21

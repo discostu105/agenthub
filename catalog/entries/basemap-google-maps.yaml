@@ -1,0 +1,24 @@
+id: basemap-google-maps
+name: basemap-google-maps
+type: project
+summary: Basemap.at Kartenkacheln mit Google Maps JavaScript API v3 verwenden
+provider:
+  name: auf data.gv.at gemeldet
+  level: community
+commercial: false
+urls:
+  home: https://github.com/rcknr/basemap-google-maps
+  docs: https://www.data.gv.at/applications/f57fe972-6c62-4fbb-9659-0b9e4578b978
+  repo: https://github.com/rcknr/basemap-google-maps
+access:
+  auth: unknown
+region: AT
+tags:
+  - stadt
+  - tutorial
+builds_on:
+  - basemap-at
+provenance:
+  source: datagvat
+  generated: human
+  added: 2026-12-21

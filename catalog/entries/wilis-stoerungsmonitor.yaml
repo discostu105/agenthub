@@ -1,0 +1,22 @@
+id: wilis-stoerungsmonitor
+name: Wilis Störungsmonitor
+type: project
+summary: Wilis Störungsmonitor ist ein Skill für Amazon Alexa. Nach Aufruf kann der User die aktuellen Störungen und Aufzugsinfos erfragen.
+provider:
+  name: amazon.de
+  level: community
+commercial: false
+urls:
+  home: https://www.amazon.de/dp/B0881VYGVH/ref=sr_1_7?__mk_de_DE=%C3%85M%C3%85%C5%BD%C3%95%C3%91&dchild=1&keywords=wiener+linien&qid=1588614600&s=digital-skills&sr=1-7
+  docs: https://www.data.gv.at/applications/7d98c0c4-ae53-4da8-b5cf-711e04c3079d
+access:
+  auth: unknown
+region: Wien
+tags:
+  - anwendung
+builds_on:
+  - wien-ogd
+provenance:
+  source: datagvat
+  generated: human
+  added: 2026-12-21

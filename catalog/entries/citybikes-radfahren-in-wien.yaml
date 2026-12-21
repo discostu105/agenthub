@@ -1,0 +1,22 @@
+id: citybikes-radfahren-in-wien
+name: "Citybikes: Radfahren in Wien"
+type: project
+summary: ☆ Echtzeit-Anzeige freier Räder und Stellplätze ☆ 121 Citybike Wien Stationen mit Aktivitäts- und Auslastungsanzeige ☆ Google Maps Karte mit deinem Standort (GPS Position) und umliegenden Fahrrad-Stationen ☆ Stationsbeschreibungen mit Aktualisierung in Echtzeit ☆ Animation wenn ein Rad ausgeliehen oder zurückgebracht…
+provider:
+  name: auf data.gv.at gemeldet
+  level: community
+commercial: false
+urls:
+  home: https://play.google.com/store/apps/details?id=tech.pertiller.citybikewien
+  docs: https://www.data.gv.at/applications/0a147c3d-31c7-4d4c-a4ec-b059b45c711b
+access:
+  auth: unknown
+region: AT
+tags:
+  - anwendung
+builds_on:
+  - data-gv-at
+provenance:
+  source: datagvat
+  generated: human
+  added: 2026-12-21

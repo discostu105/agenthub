@@ -1,0 +1,23 @@
+id: covid-19-bezirke-und-laender-mit-zeitreihe-und-min-max
+name: "COVID-19: Bezirke und Länder mit Zeitreihe und Min/Max"
+type: project
+summary: Einfärbung für Bezirke und Länder mit relativen Werten, Liniengrafik, Play Modus und Min/Max-Funktion positiv Getestete Anteil der Genesenen Erkrankte Anteil der Todesfälle Neue Fälle
+provider:
+  name: innosol.at
+  level: community
+commercial: false
+urls:
+  home: https://www.innosol.at/covid/district.html
+  docs: https://www.data.gv.at/applications/fbc9d554-d9b7-47ca-b8ac-dd929160b5a8
+access:
+  auth: unknown
+region: AT
+tags:
+  - gesundheit
+  - web-app
+builds_on:
+  - data-gv-at
+provenance:
+  source: datagvat
+  generated: human
+  added: 2026-12-21

@@ -1,0 +1,29 @@
+id: baulandradar-salzburg-bauland-check-fuer-ein-einzelnes-grund
+name: Baulandradar Salzburg – Bauland-Check für ein einzelnes Grundstück
+type: project
+summary: Seit 2023 hebt das Land Salzburg nach § 77b ROG 2009 einen Infrastruktur-Bereitstellungsbeitrag auf unbebautes Bauland ein. Baulandradar Salzburg rechnet ihn für ein einzelnes Grundstück aus und zeigt daneben, was mit dem Grundstück sonst möglich ist – kostenlos, ohne Anmeldung und ohne Verkaufsdruck.
+provider:
+  name: baulandradar.at
+  level: community
+commercial: false
+urls:
+  home: https://www.baulandradar.at
+  docs: https://www.data.gv.at/applications/c50d715b-18f6-4d69-8629-d39790fb16d0
+access:
+  auth: unknown
+region: Salzburg
+tags:
+  - bildung
+  - stadt
+  - energie
+  - gesellschaft
+  - landwirtschaft
+  - umwelt
+builds_on:
+  - bev-stichtagsdaten
+  - land-salzburg-open-data
+  - basemap-at
+provenance:
+  source: datagvat
+  generated: human
+  added: 2026-12-21

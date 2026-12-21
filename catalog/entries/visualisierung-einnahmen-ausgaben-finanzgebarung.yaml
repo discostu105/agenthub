@@ -1,0 +1,23 @@
+id: visualisierung-einnahmen-ausgaben-finanzgebarung
+name: Visualisierung Einnahmen - Ausgaben (Finanzgebarung)
+type: project
+summary: Eine weitere Visualisierung der Budgetdaten von Open Government Data Wien stellt die Finanzgebarung der Stadt Wien im Jahresvergleich dar. Anhand einer Mittelachse werden pro Budgetposten Einnahmen und Ausgaben der Jahre 2006 -2009 gegenübergestellt.
+provider:
+  name: openprocessing.org
+  level: community
+commercial: false
+urls:
+  home: https://www.openprocessing.org/visuals/?visualID=29813
+  docs: https://www.data.gv.at/applications/97ac80fb-9eab-4263-b4a6-7c78d44d43d7
+access:
+  auth: unknown
+region: Wien
+tags:
+  - wirtschaft
+  - visualisierung
+builds_on:
+  - wien-ogd
+provenance:
+  source: datagvat
+  generated: human
+  added: 2026-12-21

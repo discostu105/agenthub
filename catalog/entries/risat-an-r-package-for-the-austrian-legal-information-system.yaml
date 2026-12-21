@@ -1,0 +1,22 @@
+id: risat-an-r-package-for-the-austrian-legal-information-system
+name: risAT – An R package for the Austrian Legal Information System (RIS)
+type: project
+summary: The Austrian Legal Information System, RIS (Rechtsinformationssystem), is the central public repository of Austrian law and jurisprudence.
+provider:
+  name: werk.statt.codes
+  level: community
+commercial: false
+urls:
+  home: https://werk.statt.codes/posts/2026-06-30-risat-intro/
+  docs: https://www.data.gv.at/applications/1d2996fe-c1f8-4ac7-a48e-47bf5edaae61
+access:
+  auth: unknown
+region: AT
+tags:
+  - anwendung
+builds_on:
+  - data-gv-at
+provenance:
+  source: datagvat
+  generated: human
+  added: 2026-12-21

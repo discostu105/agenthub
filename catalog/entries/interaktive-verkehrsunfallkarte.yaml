@@ -1,0 +1,24 @@
+id: interaktive-verkehrsunfallkarte
+name: Interaktive Verkehrsunfallkarte
+type: project
+summary: "- Straßenverkehrsunfälle der letzten Jahre - Informationen zu Zeitpunkt, beteiligten Fahrzeugen, Unfalltyp, Wetter- und Lichtverhältnissen sowie Ort des Unfalls - Animationsfunktion veranschaulicht den Tagesverlauf der Einzelunfälle nach Stunden - Karte als Straßenansicht oder als Luftbild"
+provider:
+  name: statistik.at
+  level: community
+commercial: false
+urls:
+  home: https://www.statistik.at/web_de/statistiken/energie_umwelt_innovation_mobilitaet/verkehr/strasse/interaktive_verkehrsunfallkarte/index.html
+  docs: https://www.data.gv.at/applications/6c6bab17-43a2-404b-8926-f6f74f10cd79
+access:
+  auth: unknown
+region: AT
+tags:
+  - stadt
+  - web-app
+  - visualisierung
+builds_on:
+  - basemap-at
+provenance:
+  source: datagvat
+  generated: human
+  added: 2026-12-21

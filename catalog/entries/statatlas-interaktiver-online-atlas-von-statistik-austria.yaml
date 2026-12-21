@@ -1,0 +1,25 @@
+id: statatlas-interaktiver-online-atlas-von-statistik-austria
+name: STATatlas - interaktiver online Atlas von Statistik Austria
+type: project
+summary: Der STATatlas ist die zentrale Sammlung für online-Kartenprodukte von Statistik Austria und bietet eine breite Übersicht über verschiedenste statistische Produkte. Unterschiedlichste Themenbereiche können hier an einer Stelle umfassend erkundet werden.
+provider:
+  name: statistik.at
+  level: community
+commercial: false
+urls:
+  home: https://www.statistik.at/atlas/
+  docs: https://www.data.gv.at/applications/8f2913c8-5856-4b30-a52d-c2928f8bd7aa
+access:
+  auth: unknown
+region: AT
+tags:
+  - stadt
+  - web-app
+  - visualisierung
+builds_on:
+  - basemap-at
+  - statistik-austria-ogd
+provenance:
+  source: datagvat
+  generated: human
+  added: 2026-12-21

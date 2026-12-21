@@ -1,0 +1,24 @@
+id: windy
+name: Windy
+type: project
+summary: Windy stellt aktuelle und historische Windgeschwindigkeiten und Richtungen für die Region Niederösterreich in grafisch ansprechender Weise zur Verfügung. Modellflieger und alle anderen, die wissen möchten, wohin und wie stark der Wind weht, haben mit Windy einen einfachen und schnellen Zugang zu diesen Informationen.
+provider:
+  name: auf data.gv.at gemeldet
+  level: community
+commercial: false
+urls:
+  home: https://apps.microsoft.com/windows/de-at/app/windy/7ed00809-27a3-472d-ac45-7e56213a9999
+  docs: https://www.data.gv.at/applications/5ed3c889-1bcb-44b4-ad48-a752a9a95226
+access:
+  auth: unknown
+region: Niederösterreich
+tags:
+  - umwelt
+  - visualisierung
+  - mobile-app
+builds_on:
+  - land-noe-open-data
+provenance:
+  source: datagvat
+  generated: human
+  added: 2026-12-21

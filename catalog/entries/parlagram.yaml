@@ -1,0 +1,25 @@
+id: parlagram
+name: Parlagram
+type: project
+summary: Das Parlagram des Momentum Instituts macht die Debatten im österreichischen Nationalrat für die Vielen durchsuchbar. Worüber reden die gewählten Volksvertreterinnen und Volksvertreter im Parlament eigentlich? Welche Themen und Anliegen finden Gehör, was bleibt im wörtlichen Sinne unerwähnt? Finde es heraus.
+provider:
+  name: momentum-institut.at
+  level: community
+commercial: false
+urls:
+  home: https://www.momentum-institut.at/parlagram
+  docs: https://www.data.gv.at/applications/ff0728cb-e83f-4b89-989a-81653f54c347
+access:
+  auth: unknown
+region: AT
+tags:
+  - visualisierung
+  - web-app
+  - datenaufbereitungstools
+  - tool
+builds_on:
+  - data-gv-at
+provenance:
+  source: datagvat
+  generated: human
+  added: 2026-12-21

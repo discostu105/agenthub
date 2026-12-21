@@ -1,0 +1,22 @@
+id: planlauf-terrain
+name: planlauf/TERRAIN
+type: project
+summary: planlauf/TERRAIN's app for iOS displays 2D LiDAR maps that you can create with the desktop version of planlauf/TERRAIN. You can also purchase LiDAR maps for some regions in Europe. Together with your device’s GPS, you can use the app for hiking or exploring landscapes.
+provider:
+  name: auf data.gv.at gemeldet
+  level: community
+commercial: false
+urls:
+  home: https://apps.apple.com/de/app/planlauf-terrain/id1496316372
+  docs: https://www.data.gv.at/applications/c4516e05-9f78-4a0a-8379-0a4ccd686cdb
+access:
+  auth: unknown
+region: AT
+tags:
+  - mobile-app
+builds_on:
+  - data-gv-at
+provenance:
+  source: datagvat
+  generated: human
+  added: 2026-12-21

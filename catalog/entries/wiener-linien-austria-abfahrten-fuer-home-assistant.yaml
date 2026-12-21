@@ -1,0 +1,22 @@
+id: wiener-linien-austria-abfahrten-fuer-home-assistant
+name: Wiener Linien Austria – Abfahrten für Home Assistant
+type: project
+summary: "Kostenlose Open-Source-Integration für Home Assistant: Echtzeit-Abfahrten der Wiener Linien am eigenen Smart-Home-Dashboard."
+provider:
+  name: demo.rolandzeiner.at
+  level: community
+commercial: false
+urls:
+  home: https://demo.rolandzeiner.at/#wien
+  docs: https://www.data.gv.at/applications/083f9b7b-6def-4e7d-b491-4a86112141d9
+access:
+  auth: unknown
+region: Wien
+tags:
+  - mobilität
+builds_on:
+  - wien-ogd
+provenance:
+  source: datagvat
+  generated: human
+  added: 2026-12-21

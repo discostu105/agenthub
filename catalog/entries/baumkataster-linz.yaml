@@ -1,0 +1,23 @@
+id: baumkataster-linz
+name: Baumkataster Linz
+type: project
+summary: Karte zur Darstellung des Linzer Baumkatasters. Die Anwendung basiert auf dem Projekt Linz Pflückt, welches mehr als 2000 öffentliche Obstbäume der Stadt Linz zeigt. Die Basisdaten stammen von den Stadtgärten Linz und enthalten Informationen zu Art, Gattung, Baumhöhe.
+provider:
+  name: linz.pflueckt.at
+  level: community
+commercial: false
+urls:
+  home: https://linz.pflueckt.at/static/alle.html
+  docs: https://www.data.gv.at/applications/ae0f2558-2b79-4e18-8f74-4d9ce3871bda
+access:
+  auth: unknown
+region: Linz
+tags:
+  - umwelt
+  - visualisierung
+builds_on:
+  - linz-open-data
+provenance:
+  source: datagvat
+  generated: human
+  added: 2026-12-21

@@ -1,0 +1,24 @@
+id: pkw-zulassungen
+name: PKW-Zulassungen
+type: project
+summary: Anzeige der Zulassungen von Neu- und Gebrauchtwägen seit 2000. Auswahl der Grafikanzeige oder auch Entwicklersicht zum Selbst Erstellen. Dies soll einen ungefähren Trend der Zulassungen per Marke zeigen. Darstellung wird statisch aus einer anderen Anwendung generiert (siehe Aktualisiert in der linken oberen Seite)
+provider:
+  name: kienil.github.io
+  level: community
+commercial: false
+urls:
+  home: https://kienil.github.io/pkw-zulassung/
+  docs: https://www.data.gv.at/applications/93a942bb-3a39-42ee-a8ff-caeccce59fa6
+access:
+  auth: unknown
+region: AT
+tags:
+  - mobilität
+  - datenaufbereitungstools
+  - visualisierung
+builds_on:
+  - statistik-austria-ogd
+provenance:
+  source: datagvat
+  generated: human
+  added: 2026-12-21

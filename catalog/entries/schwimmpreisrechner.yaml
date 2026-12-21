@@ -1,0 +1,24 @@
+id: schwimmpreisrechner
+name: Schwimmpreisrechner
+type: project
+summary: Die Web-App „Schwimmpreisrechner“ zeigt, abhängig vom Standort der Benutzerin oder des Benutzers die nächstgelegenen Schwimmbäder in Wien an. Die Reihung erfolgt nach dem Eintrittspreis. Zu jedem Bad sind neben den Preisinformationen ein Anfahrtsplan und ein Link auf die Webseite eingebunden.
+provider:
+  name: bad.sonar1.mobi
+  level: community
+commercial: false
+urls:
+  home: https://bad.sonar1.mobi/
+  docs: https://www.data.gv.at/applications/3c681cf7-18aa-4789-b28f-cffff5db3304
+access:
+  auth: unknown
+region: Wien
+tags:
+  - bildung
+  - verwaltung
+  - web-app
+builds_on:
+  - wien-ogd
+provenance:
+  source: datagvat
+  generated: human
+  added: 2026-12-21

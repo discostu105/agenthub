@@ -1,0 +1,26 @@
+id: telefonvorwahlen-und-postleitzahlen
+name: Telefonvorwahlen und Postleitzahlen
+type: project
+summary: In dieser Karte können die Telefonvorwahlen und Postleitzahlen in den Nummernkreisen gesucht und betrachtet werden.
+provider:
+  name: kolmann.at
+  level: community
+commercial: false
+urls:
+  home: https://www.kolmann.at/austria-post-and-area-code/
+  docs: https://www.data.gv.at/applications/89038042-a878-4b47-88b2-2fd3e32a4f05
+access:
+  auth: unknown
+region: AT
+tags:
+  - verwaltung
+  - mobilität
+  - stadt
+  - visualisierung
+  - web-app
+builds_on:
+  - basemap-at
+provenance:
+  source: datagvat
+  generated: human
+  added: 2026-12-21

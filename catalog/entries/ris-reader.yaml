@@ -1,0 +1,23 @@
+id: ris-reader
+name: RIS Reader
+type: project
+summary: RIS Reader bringt das österreichische Rechtsinformationssystem des Bundes (RIS) optimiert auf das iPhone oder iPad. Damit hat man z.B. alle geltenden Gesetze und die Entscheidungen der Höchstgerichte bequem in der Tasche. Die Suchmasken, Ergebnislisten und Detailansichten sind auf das iOS-Device zugeschnitten.
+provider:
+  name: auf data.gv.at gemeldet
+  level: community
+commercial: false
+urls:
+  home: https://itunes.apple.com/at/app/ris-reader/id1294108405?mt=8
+  docs: https://www.data.gv.at/applications/baee6416-544a-4bfd-9aa3-8b417b39c1b7
+access:
+  auth: unknown
+region: AT
+tags:
+  - verwaltung
+  - mobile-app
+builds_on:
+  - data-gv-at
+provenance:
+  source: datagvat
+  generated: human
+  added: 2026-12-21

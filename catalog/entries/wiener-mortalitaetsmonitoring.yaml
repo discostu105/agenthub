@@ -1,0 +1,23 @@
+id: wiener-mortalitaetsmonitoring
+name: Wiener Mortalitätsmonitoring
+type: project
+summary: Die Landesstatistik Wien wertet wöchentlich die Sterblichkeit der Wiener Bevölkerung im laufenden Jahr und bis 2007 zurück in Hinblick auf ungewöhnliche Ereignisse aus.
+provider:
+  name: wien1x1.at
+  level: community
+commercial: false
+urls:
+  home: https://wien1x1.at/site/mortalitymonitor/
+  docs: https://www.data.gv.at/applications/af59bcfd-b020-49d1-9632-35aba28b8e5e
+access:
+  auth: unknown
+region: Wien
+tags:
+  - gesellschaft
+  - visualisierung
+builds_on:
+  - wien-ogd
+provenance:
+  source: datagvat
+  generated: human
+  added: 2026-12-21

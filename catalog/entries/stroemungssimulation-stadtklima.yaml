@@ -1,0 +1,23 @@
+id: stroemungssimulation-stadtklima
+name: Strömungssimulation & Stadtklima
+type: project
+summary: Wir verwenden ausgewählte Datensätze um Windlast und Mikroklima-Simulationen im urbanen Raum zu berechnen - siehe Beispiel im verlinkten Video.
+provider:
+  name: rheologic.net
+  level: community
+commercial: false
+urls:
+  home: https://rheologic.net/de
+  docs: https://www.data.gv.at/applications/6401d0d8-fd03-4bfc-b09c-4028a658e4e1
+access:
+  auth: unknown
+region: Wien
+tags:
+  - stadt
+  - visualisierung
+builds_on:
+  - wien-ogd
+provenance:
+  source: datagvat
+  generated: human
+  added: 2026-12-21

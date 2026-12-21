@@ -1,0 +1,22 @@
+id: estimation-of-exogenous-drivers-to-predict-covid-19-pandemic
+name: Estimation of exogenous drivers to predict COVID-19 pandemic using a method fro…
+type: project
+summary: The currently ongoing COVID-19 pandemic confronts governments and their health systems with great challenges for disease management. Epidemiological models play a crucial role, thereby assisting policymakers to predict the future course of infections and hospitalizations.
+provider:
+  name: link.springer.com
+  level: community
+commercial: false
+urls:
+  home: https://link.springer.com/article/10.1007/s11071-021-06811-7
+  docs: https://www.data.gv.at/applications/fe42f1f3-c1b6-4334-aff5-3198ee527cdd
+access:
+  auth: unknown
+region: AT
+tags:
+  - gesundheit
+builds_on:
+  - data-gv-at
+provenance:
+  source: datagvat
+  generated: human
+  added: 2026-12-21

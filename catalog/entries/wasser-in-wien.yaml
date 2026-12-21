@@ -1,0 +1,27 @@
+id: wasser-in-wien
+name: Wasser in Wien
+type: project
+summary: Wasser in Wien - Finde die nächsten öffentlichen Wasserstellen, Schwimmbäder, Badestellen, Toiletten, Trinkbrunnen, Sprühnebelduschen und Hundetrinkbrunnen in Wien.
+provider:
+  name: wasserin.wien
+  level: community
+commercial: false
+urls:
+  home: https://wasserin.wien/
+  docs: https://www.data.gv.at/applications/7ad20143-d96b-4176-8baf-ecbc60197e0a
+access:
+  auth: unknown
+region: Wien
+tags:
+  - umwelt
+  - bildung
+  - stadt
+  - gesundheit
+  - verwaltung
+builds_on:
+  - basemap-at
+  - wien-ogd
+provenance:
+  source: datagvat
+  generated: human
+  added: 2026-12-21

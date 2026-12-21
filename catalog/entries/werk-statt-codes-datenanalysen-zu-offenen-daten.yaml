@@ -1,0 +1,24 @@
+id: werk-statt-codes-datenanalysen-zu-offenen-daten
+name: werk.statt.codes - Datenanalysen zu offenen Daten
+type: project
+summary: Zuletzt zu offenen Daten des österreichischen Parlaments ( im Blog sind allerdings auch weitere Analysen zu finden.
+provider:
+  name: werk.statt.codes
+  level: community
+commercial: false
+urls:
+  home: https://werk.statt.codes/posts/2024-06-11-parliament-speech-length-limits/
+  docs: https://www.data.gv.at/applications/391ee3be-679d-4565-aae4-3510a7b4ec01
+access:
+  auth: unknown
+region: AT
+tags:
+  - verwaltung
+  - visualisierung
+  - tutorial
+builds_on:
+  - parlament-open-data
+provenance:
+  source: datagvat
+  generated: human
+  added: 2026-12-21

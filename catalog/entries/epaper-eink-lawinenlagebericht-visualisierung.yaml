@@ -1,0 +1,24 @@
+id: epaper-eink-lawinenlagebericht-visualisierung
+name: ePaper/eInk Lawinenlagebericht Visualisierung
+type: project
+summary: Das ePaper/eInk Display zeigt den aktuellen Lawinenlagebericht. Das Display wird durch eine 600mAH LiPo Batterie betrieben. Der ESP32 Mikrocontroller aktualisiert die Daten stündlich und ist sonst im Tiefschlafmodus, um Energie zu sparen.
+provider:
+  name: auf data.gv.at gemeldet
+  level: community
+commercial: false
+urls:
+  home: https://github.com/pixelEDI/epaper-avalanche-report
+  docs: https://www.data.gv.at/applications/77197743-2ceb-44f0-814e-a48803d8c447
+  repo: https://github.com/pixelEDI/epaper-avalanche-report
+access:
+  auth: unknown
+region: Tirol
+tags:
+  - bildung
+  - visualisierung
+builds_on:
+  - land-tirol-open-data
+provenance:
+  source: datagvat
+  generated: human
+  added: 2026-12-21

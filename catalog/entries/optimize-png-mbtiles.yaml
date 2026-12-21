@@ -1,0 +1,24 @@
+id: optimize-png-mbtiles
+name: optimize-png-mbtiles
+type: project
+summary: Kommandozeilenwerkzeuge zur Größenoptmierung der basemap.at Verwaltungskarte Raster(!) Offline. Mittels pngquant werden die PNG Raster Kacheln innerhalb der basemapat_standard16.MBTiles Datei in ihrer Größe reduziert.
+provider:
+  name: auf data.gv.at gemeldet
+  level: community
+commercial: false
+urls:
+  home: https://github.com/BergWerkGIS/optimize-png-mbtiles
+  docs: https://www.data.gv.at/applications/39591423-6c84-45d8-b198-1ea29551158c
+  repo: https://github.com/BergWerkGIS/optimize-png-mbtiles
+access:
+  auth: unknown
+region: AT
+tags:
+  - stadt
+  - datenaufbereitungstools
+builds_on:
+  - basemap-at
+provenance:
+  source: datagvat
+  generated: human
+  added: 2026-12-21

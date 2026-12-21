@@ -1,0 +1,25 @@
+id: pv-sol-premium
+name: PV*SOL premium
+type: project
+summary: Die Planungs- und Simulationssoftware für Photovoltaik-Systeme PV SOL premium ist ein dynamisches Simulationsprogramm mit 3D-Visualisierung und detaillierter Verschattungsanalyse zur Berechnung von Photovoltaik-Systemen in Kombination mit Verbrauchern, Batteriesystemen und Elektrofahrzeugen.
+provider:
+  name: valentin-software.com
+  level: community
+commercial: false
+urls:
+  home: https://valentin-software.com/produkte/pvsol-premium/
+  docs: https://www.data.gv.at/applications/da014105-3ac4-4eb9-982d-b89af002a53a
+access:
+  auth: unknown
+region: Wien
+tags:
+  - stadt
+  - umwelt
+  - visualisierung
+builds_on:
+  - wien-ogd
+  - land-tirol-open-data
+provenance:
+  source: datagvat
+  generated: human
+  added: 2026-12-21

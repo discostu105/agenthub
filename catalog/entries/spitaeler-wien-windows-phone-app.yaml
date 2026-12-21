@@ -1,0 +1,25 @@
+id: spitaeler-wien-windows-phone-app
+name: Spitäler Wien - Windows Phone App
+type: project
+summary: Die App für Windows Phone Endgeräte zeigt die Wiener Krankenhäuser in Listen- oder Kartendarstellung an.Der Standort der Benutzerin beziehungsweise des Benutzers kann dabei berücksichtigt werden. Verfügbarkeit Die Anwendung erfordert Windows Phone 7.5 oder höher.
+provider:
+  name: windowsphone.com
+  level: community
+commercial: false
+urls:
+  home: https://www.windowsphone.com/de-AT/apps/c5a5fc67-10fc-4a8c-af77-db1d3bff838e
+  docs: https://www.data.gv.at/applications/7723f849-230b-4871-9657-2bda9919d91a
+access:
+  auth: unknown
+region: Wien
+tags:
+  - gesellschaft
+  - gesundheit
+  - verwaltung
+  - mobile-app
+builds_on:
+  - wien-ogd
+provenance:
+  source: datagvat
+  generated: human
+  added: 2026-12-21

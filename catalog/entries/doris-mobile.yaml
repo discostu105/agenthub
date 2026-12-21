@@ -1,0 +1,22 @@
+id: doris-mobile
+name: DORIS mobile
+type: project
+summary: Mit "DORIS mobile" können Sie kostenlos alle jene Landkarten des Bundeslandes Oberösterreich nun auch auf ihrem Tablet-PC oder Smartphone nutzen, die Sie vielleicht schon von kennen.
+provider:
+  name: m.doris.at
+  level: community
+commercial: false
+urls:
+  home: https://m.doris.at/
+  docs: https://www.data.gv.at/applications/0ec5af23-2845-4e42-8566-9c2c867a1fca
+access:
+  auth: unknown
+region: AT
+tags:
+  - mobile-app
+builds_on:
+  - data-gv-at
+provenance:
+  source: datagvat
+  generated: human
+  added: 2026-12-21

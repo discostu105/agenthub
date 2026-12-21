@@ -1,0 +1,26 @@
+id: inside-cities-vr-urban-analysis
+name: Inside Cities - VR Urban Analysis
+type: project
+summary: Inside Cities ist ein VR-Tool für immersive städtebauliche Analysen. Durch die Nutzung von Daten aus Open Government Data und OpenStreetMap automatisiert das Tool die Sammlung, Verarbeitung und Darstellung von städtebaulichen Daten.
+provider:
+  name: repositum.tuwien.at
+  level: community
+commercial: false
+urls:
+  home: https://repositum.tuwien.at/handle/20.500.12708/193510
+  docs: https://www.data.gv.at/applications/0aedeed6-a8bb-4a8d-87e2-541d0e54c971
+access:
+  auth: unknown
+region: Wien
+tags:
+  - verwaltung
+  - stadt
+  - mobilität
+  - bildung
+  - visualisierung
+builds_on:
+  - wien-ogd
+provenance:
+  source: datagvat
+  generated: human
+  added: 2026-12-21

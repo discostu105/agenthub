@@ -1,0 +1,25 @@
+id: gpsinfo4zemokost-qgis-plugin-for-zemokost
+name: gpsinfo4zemokost - QGIS plugin for ZEMOKOST
+type: project
+summary: gpsinfo4zemokost ist in seiner Grundversion eine kostenlose, freie Erweiterung des GIS-Programms qgis, die benutzungsfreundlich einen Teil der Eingabedaten für das Hydrologie-Programm ZEMOKOST des Bundesforschungs- und Ausbildungszentrum für Wald, Naturgefahren und Landschaft (BFW) zusammenträgt.
+provider:
+  name: rechenraum.com
+  level: community
+commercial: false
+urls:
+  home: https://www.rechenraum.com/de/
+  docs: https://www.data.gv.at/applications/ea86ddda-75f2-4bcd-a0c5-00d289213459
+access:
+  auth: unknown
+region: Tirol
+tags:
+  - stadt
+  - datenaufbereitungstools
+  - konzept
+builds_on:
+  - land-tirol-open-data
+  - basemap-at
+provenance:
+  source: datagvat
+  generated: human
+  added: 2026-12-21

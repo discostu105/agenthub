@@ -1,0 +1,22 @@
+id: finapu-firmenbuch
+name: FinAPU Firmenbuch
+type: project
+summary: Das FinAPU Firmenbuch ist ein kostenfreier Online-Zugang zu strukturierten Unternehmensdaten aus dem österreichischen Firmenbuch. Öffentliche Registerinformationen werden übersichtlich aufbereitet, durchsuchbar gemacht und ohne Registrierung zur Verfügung gestellt – schnell, transparent und direkt nutzbar.
+provider:
+  name: firmenbuch.finapu.com
+  level: community
+commercial: false
+urls:
+  home: https://firmenbuch.finapu.com/
+  docs: https://www.data.gv.at/applications/4007abbc-1fa8-4908-9d25-5b76084d1cc5
+access:
+  auth: unknown
+region: AT
+tags:
+  - anwendung
+builds_on:
+  - data-gv-at
+provenance:
+  source: datagvat
+  generated: human
+  added: 2026-12-21

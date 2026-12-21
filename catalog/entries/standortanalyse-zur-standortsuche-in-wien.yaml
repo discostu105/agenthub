@@ -1,0 +1,27 @@
+id: standortanalyse-zur-standortsuche-in-wien
+name: Standortanalyse zur Standortsuche in Wien
+type: project
+summary: Die wichtigste Entscheidung im Leben eines/r (künftigen) Unternehmers/In ist die Entscheidung nach der Wahl des Standortes. Verschiedenste Faktoren wirken auf ein Unternehmen ein. Notwendige Passantenfrequenz, Kaufkraft, Einzugspotentiale, Wohnbevölkerung oder Infrastruktur um nur einige zu nennen.
+provider:
+  name: freielokale.at
+  level: community
+commercial: false
+urls:
+  home: https://www.freielokale.at
+  docs: https://www.data.gv.at/applications/05f867d2-16ea-4268-bcdd-b8612bf3d920
+access:
+  auth: unknown
+region: Wien
+tags:
+  - umwelt
+  - mobilität
+  - verwaltung
+  - gesellschaft
+  - bildung
+  - wirtschaft
+builds_on:
+  - wien-ogd
+provenance:
+  source: datagvat
+  generated: human
+  added: 2026-12-21

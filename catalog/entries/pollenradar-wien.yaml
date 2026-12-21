@@ -1,0 +1,23 @@
+id: pollenradar-wien
+name: Pollenradar Wien
+type: project
+summary: Pollenradar Wien stellt die allergieerzeugende Bäume und ihre Umgebung in Wien dar. Die App bietet wertvolle Informationen für alle, die Ausflüge, Sport oder Piknik im Freien planen, und gegen Pollen allergisch sind.
+provider:
+  name: androidappsbykiefer.blogspot.co.at
+  level: community
+commercial: false
+urls:
+  home: https://androidappsbykiefer.blogspot.co.at/2013/02/pollenradar-wien.html
+  docs: https://www.data.gv.at/applications/e783dd89-996f-4e2d-9747-5b4f08f96c14
+access:
+  auth: unknown
+region: Wien
+tags:
+  - umwelt
+  - mobile-app
+builds_on:
+  - wien-ogd
+provenance:
+  source: datagvat
+  generated: human
+  added: 2026-12-21

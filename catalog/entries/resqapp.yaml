@@ -1,0 +1,23 @@
+id: resqapp
+name: resqapp
+type: project
+summary: resqapp ist die ultimative mobile Anwendung, um Einsatzkräfte verschiedenster Behörden und Organisationen mit Sicherheitsaufgaben (BOS) zu verbinden. Mit resqapp können Sie Termine planen, Einsatzkräfte alarmieren und Benachrichtigungen senden, um alle in Echtzeit auf dem Laufenden zu halten.
+provider:
+  name: auf data.gv.at gemeldet
+  level: community
+commercial: false
+urls:
+  home: https://play.google.com/store/apps/details?id=net.resqapp.mobile
+  docs: https://www.data.gv.at/applications/c47a21ad-8b8d-4ac6-94d6-2757fc797111
+access:
+  auth: unknown
+region: Wien
+tags:
+  - stadt
+  - mobile-app
+builds_on:
+  - wien-ogd
+provenance:
+  source: datagvat
+  generated: human
+  added: 2026-12-21

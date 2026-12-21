@@ -1,0 +1,26 @@
+id: orf-at-wahl-app
+name: ORF.at Wahl-App
+type: project
+summary: Die Wahl-App von ORF.at hält die Leserschaft mit aktuellen Berichten stets über die öffentliche Debatte zu den wichtigsten anstehenden Wahlgängen auf dem Laufenden. Am Wahlabend präsentiert sie Ergebnisse und Analysen zeitnah und übersichtlich.
+provider:
+  name: orf.at
+  level: community
+commercial: false
+urls:
+  home: https://orf.at/stories/wahlapp/
+  docs: https://www.data.gv.at/applications/a6e8fa15-559f-43f2-bc59-275af22cc7b3
+access:
+  auth: unknown
+region: Wien
+tags:
+  - stadt
+  - verwaltung
+  - visualisierung
+  - mobile-app
+builds_on:
+  - basemap-at
+  - wien-ogd
+provenance:
+  source: datagvat
+  generated: human
+  added: 2026-12-21

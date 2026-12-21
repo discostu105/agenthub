@@ -1,0 +1,22 @@
+id: here-wego
+name: HERE WeGo
+type: project
+summary: WeGo HERE, Navigationskarten
+provider:
+  name: auf data.gv.at gemeldet
+  level: community
+commercial: false
+urls:
+  home: https://play.google.com/store/apps/details?id=com.here.app.maps&hl=en
+  docs: https://www.data.gv.at/applications/5dff82f8-41f7-495e-9119-73a7d7b4d03d
+access:
+  auth: unknown
+region: AT
+tags:
+  - datenaufbereitungstools
+builds_on:
+  - data-gv-at
+provenance:
+  source: datagvat
+  generated: human
+  added: 2026-12-21

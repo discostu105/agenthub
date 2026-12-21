@@ -1,0 +1,23 @@
+id: openfirmenbuch
+name: OpenFirmenbuch
+type: project
+summary: Nutzen Sie gratis Firmenbuch, um offizielle Firmeneinträge zu überprüfen. Egal ob Sie Geschäftspartner recherchieren oder Unternehmensdaten verifizieren möchten - mit OpenFirmenbuch haben Sie direkten Zugriff auf verlässliche und aktuelle Firmeninformationen.
+provider:
+  name: openfirmenbuch.at
+  level: community
+commercial: false
+urls:
+  home: https://openfirmenbuch.at/
+  docs: https://www.data.gv.at/applications/5dda5646-5755-4af2-b465-79d71f1f834d
+access:
+  auth: unknown
+region: AT
+tags:
+  - recht
+  - web-app
+builds_on:
+  - data-gv-at
+provenance:
+  source: datagvat
+  generated: human
+  added: 2026-12-21

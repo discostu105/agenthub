@@ -1,0 +1,23 @@
+id: geolantisneo
+name: GeolantisNEO
+type: project
+summary: GeolantisNEO ist eine Plattform zur Erfassung und Verwaltung von Geodaten für Vermessung, Leitungsdokumentation und Infrastruktur.
+provider:
+  name: auf data.gv.at gemeldet
+  level: community
+commercial: false
+urls:
+  home: https://apps.apple.com/at/app/geolantis-neo/id6760658229
+  docs: https://www.data.gv.at/applications/dc80d22b-9617-4c51-84cb-9460876693e0
+access:
+  auth: unknown
+region: Kärnten
+tags:
+  - stadt
+builds_on:
+  - basemap-at
+  - land-kaernten-open-data
+provenance:
+  source: datagvat
+  generated: human
+  added: 2026-12-21

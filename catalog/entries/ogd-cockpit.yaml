@@ -1,0 +1,24 @@
+id: ogd-cockpit
+name: OGD Cockpit
+type: project
+summary: Das OGD Cockpit bietet die Möglichkeit (interne) Datenkataloge zu erstellen, Daten einer Bewertung zu unterziehen und Veröffentlichungen zu planen.
+provider:
+  name: ogdcockpit.eu
+  level: community
+commercial: false
+urls:
+  home: https://www.ogdcockpit.eu/
+  docs: https://www.data.gv.at/applications/b450e231-2148-4f9e-9afb-149238cc937d
+access:
+  auth: unknown
+region: AT
+tags:
+  - verwaltung
+  - web-app
+  - konzept
+builds_on:
+  - data-gv-at
+provenance:
+  source: datagvat
+  generated: human
+  added: 2026-12-21

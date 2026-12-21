@@ -1,0 +1,22 @@
+id: echtzeitdaten-von-oeffis-via-mqtt-esp32-xiao-opendata
+name: Echtzeitdaten von Öffis via MQTT & ESP32 XIAO & OpenDATA
+type: project
+summary: Echtzeitdaten von den Wienerlinien werden in Node-RED aufbereitet und per MQTT an einen ESP32 gesendet. Inhalte werden auf einem 0,91" OLED Display dargestellt.
+provider:
+  name: auf data.gv.at gemeldet
+  level: community
+commercial: false
+urls:
+  home: https://github.com/pixelEDI/ESP32_XIAO/tree/main/08_Projekt_Haltestelle
+  docs: https://www.data.gv.at/applications/bd836e2c-70ac-44cc-8240-e93aa8ea676c
+access:
+  auth: unknown
+region: Wien
+tags:
+  - anwendung
+builds_on:
+  - wien-ogd
+provenance:
+  source: datagvat
+  generated: human
+  added: 2026-12-21

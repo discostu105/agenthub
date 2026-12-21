@@ -1,0 +1,24 @@
+id: wandelpad
+name: Wandelpad
+type: project
+summary: WandelPAD ist ein interaktives Dashboard, um Zuzüge und Abzüge der Bevölkerung der Stadt Wien zu explorieren. Download des zugehöriges Paper
+provider:
+  name: auf data.gv.at gemeldet
+  level: community
+commercial: false
+urls:
+  home: https://public.tableau.com/profile/dominic.b.hm#!/vizhome/WandelPAD/andelPAD
+  docs: https://www.data.gv.at/applications/4906cb00-f854-44e6-bd90-744cc2111887
+access:
+  auth: unknown
+region: Wien
+tags:
+  - gesellschaft
+  - datenaufbereitungstools
+  - visualisierung
+builds_on:
+  - wien-ogd
+provenance:
+  source: datagvat
+  generated: human
+  added: 2026-12-21

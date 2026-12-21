@@ -1,0 +1,23 @@
+id: hotspot-finder-auf-layar
+name: Hotspot Finder auf Layar
+type: project
+summary: Der Hotspot Finder visualisiert mittels Augmented Reality die Linzer WLAN Hotspots.
+provider:
+  name: open3.at
+  level: community
+commercial: false
+urls:
+  home: https://www.open3.at/2011/10/stadt-linz-oeffnet-datenbestaende
+  docs: https://www.data.gv.at/applications/7952e50f-2527-4085-b727-61095417682a
+access:
+  auth: unknown
+region: Linz
+tags:
+  - bildung
+  - mobile-app
+builds_on:
+  - linz-open-data
+provenance:
+  source: datagvat
+  generated: human
+  added: 2026-12-21

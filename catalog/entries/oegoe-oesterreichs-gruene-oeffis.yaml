@@ -1,0 +1,23 @@
+id: oegoe-oesterreichs-gruene-oeffis
+name: ÖGÖ – Österreichs Grüne Öffis
+type: project
+summary: Die Kartenapplikation schlägt umweltfreundliche Fortbewegungsmittel vor und fördert so die Nutzung öffentlicher Verkehrsmittel. Mit Filtern und Routenplaner können umweltfreundliche Fahrpläne zusammengestellt werden. Die Applikation ist im Rahmen des Projekts jugendhackt.at entstanden.
+provider:
+  name: toalba.github.io
+  level: community
+commercial: false
+urls:
+  home: https://toalba.github.io/OeGOe-Code/index1.html
+  docs: https://www.data.gv.at/applications/8bd6bc24-86f0-480c-842d-6f52d4b6589b
+access:
+  auth: unknown
+region: Linz
+tags:
+  - mobilität
+  - web-app
+builds_on:
+  - linz-open-data
+provenance:
+  source: datagvat
+  generated: human
+  added: 2026-12-21

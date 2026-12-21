@@ -1,0 +1,23 @@
+id: urban-trees
+name: Urban Trees
+type: project
+summary: Mit der Urban Trees App können, dank den Daten der Stadt Wien, alle öffentlichen Bäume in Wien identifiziert werden. Entweder ganz klassisch auf einer Karte, oder mittels Augmented Reality (AR). Bei AR werden die Namen der Bäume direkt im Live-Bild ihrer iPhone Kamera angezeigt.
+provider:
+  name: auf data.gv.at gemeldet
+  level: community
+commercial: false
+urls:
+  home: https://apps.apple.com/app/urban-trees/id1483392329
+  docs: https://www.data.gv.at/applications/e0bff65f-dbf2-4c85-be41-223af841c054
+access:
+  auth: unknown
+region: Wien
+tags:
+  - umwelt
+  - mobile-app
+builds_on:
+  - wien-ogd
+provenance:
+  source: datagvat
+  generated: human
+  added: 2026-12-21

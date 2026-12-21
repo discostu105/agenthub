@@ -1,0 +1,23 @@
+id: iusbote
+name: iusbote
+type: project
+summary: Monitoringlösung für neue Rechtsakte
+provider:
+  name: iusbote.at
+  level: community
+commercial: false
+urls:
+  home: https://www.iusbote.at/
+  docs: https://www.data.gv.at/applications/24a7e3b9-cd52-4c0f-b7b2-993f64538eb2
+access:
+  auth: unknown
+region: AT
+tags:
+  - verwaltung
+  - datenaufbereitungstools
+builds_on:
+  - parlament-open-data
+provenance:
+  source: datagvat
+  generated: human
+  added: 2026-12-21

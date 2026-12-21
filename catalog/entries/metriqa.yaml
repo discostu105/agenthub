@@ -1,0 +1,23 @@
+id: metriqa
+name: Metriqa
+type: project
+summary: SaaS-Lösung, die verstreute und unstrukturierte Daten aggregiert und daraus ein System macht, das Organisationen im privaten und öffentlichen Sektor zeigt, wo sie stehen, wo ihre Schwächen sind und was sie als nächstes tun sollten. Performance Analytics, Benchmarking, KI-gestützte Empfehlungen, ein einziges Dashboard.
+provider:
+  name: app.metriqa.io
+  level: community
+commercial: false
+ai: true
+urls:
+  home: https://app.metriqa.io
+  docs: https://www.data.gv.at/applications/9cbf5f8e-403a-475e-ad68-b99ea4b96d57
+access:
+  auth: unknown
+region: AT
+tags:
+  - anwendung
+builds_on:
+  - data-gv-at
+provenance:
+  source: datagvat
+  generated: human
+  added: 2026-12-21

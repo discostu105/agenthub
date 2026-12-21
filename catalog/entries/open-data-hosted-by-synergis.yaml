@@ -1,0 +1,28 @@
+id: open-data-hosted-by-synergis
+name: Open Data hosted by SynerGIS
+type: project
+summary: Im Portal „Open Data hosted by SynerGIS“ werden ausgewählte Open-Data-Datensätze aus Österreich als Feature Services gehostet und in mehreren Formaten zum Download bereitgestellt.
+provider:
+  name: doc.arcgis.com
+  level: community
+commercial: false
+urls:
+  home: https://doc.arcgis.com/de/open-data/consumer/find-data.htm
+  docs: https://www.data.gv.at/applications/e1434d41-7a02-4d60-a6db-0186f96df8b9
+access:
+  auth: unknown
+region: Kärnten
+tags:
+  - stadt
+  - verwaltung
+  - mobilität
+  - datenaufbereitungstools
+  - visualisierung
+  - web-app
+builds_on:
+  - land-kaernten-open-data
+  - bev-stichtagsdaten
+provenance:
+  source: datagvat
+  generated: human
+  added: 2026-12-21

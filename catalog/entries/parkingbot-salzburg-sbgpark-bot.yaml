@@ -1,0 +1,25 @@
+id: parkingbot-salzburg-sbgpark-bot
+name: Parkingbot Salzburg - @sbgpark_bot
+type: project
+summary: TelegramChatBot zum Abfragen der Parkinformationen der Stadt Salzburg. Es ist möglich sich die nächstgelegene Parkgarage anzeigen zu lassen, sämtliche Infos darüber abzurufen und sofern verfügbar auch die freien Plätze abzurufen. Weiteres kann auch einzeln nach einem Parkhaus gesucht werden.
+provider:
+  name: auf data.gv.at gemeldet
+  level: community
+commercial: false
+ai: true
+urls:
+  home: https://play.google.com/store/apps/details?id=org.telegram.messenger&hl=de
+  docs: https://www.data.gv.at/applications/780fa21e-38cf-4e53-a449-9fae3a2d1f36
+access:
+  auth: unknown
+region: Salzburg (Stadt)
+tags:
+  - mobilität
+  - mobile-app
+  - datenaufbereitungstools
+builds_on:
+  - stadt-salzburg-open-data
+provenance:
+  source: datagvat
+  generated: human
+  added: 2026-12-21

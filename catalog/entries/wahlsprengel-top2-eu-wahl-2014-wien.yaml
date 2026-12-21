@@ -1,0 +1,23 @@
+id: wahlsprengel-top2-eu-wahl-2014-wien
+name: Wahlsprengel-Top2 EU-Wahl 2014 Wien
+type: project
+summary: Visualisierung des Wahlergebnisses zur EU-Wahl 2014 in Wien auf Wahlsprengelebene. Jeder Wahlsprengel ist in den Farben der beiden meistgewählten Parteien dargestellt. Die Breite der Linien spiegelt das Verhältnis zwischen erst- und zweitgereihter Partei da. Die Farbintensität entspricht der Wählerzahl im Wahlsprengel.
+provider:
+  name: flickr.com
+  level: community
+commercial: false
+urls:
+  home: https://www.flickr.com/photos/48244569@N02/14307933395
+  docs: https://www.data.gv.at/applications/a0b099d7-2262-4506-9dae-3d91b16ee7b4
+access:
+  auth: unknown
+region: Wien
+tags:
+  - verwaltung
+  - visualisierung
+builds_on:
+  - wien-ogd
+provenance:
+  source: datagvat
+  generated: human
+  added: 2026-12-21

@@ -1,0 +1,23 @@
+id: hotspot-sonar-fuer-smartphones
+name: Hotspot Sonar für Smartphones
+type: project
+summary: Sindre Wimberger hat eine App für die Hotspots erstellt, die auf allen Smartphones mit GPS angewendet werden kann. Basierend auf dem aktuellen Standort berechnet es die Entfernung bis zum nächsten Hotspot Standort und zeigt diesen auf einer Karte an.
+provider:
+  name: hotspot.sonar1.mobi
+  level: community
+commercial: false
+urls:
+  home: https://hotspot.sonar1.mobi/
+  docs: https://www.data.gv.at/applications/fe3afed8-ae00-45c5-8600-53c5c6b51874
+access:
+  auth: unknown
+region: Linz
+tags:
+  - bildung
+  - web-app
+builds_on:
+  - linz-open-data
+provenance:
+  source: datagvat
+  generated: human
+  added: 2026-12-21

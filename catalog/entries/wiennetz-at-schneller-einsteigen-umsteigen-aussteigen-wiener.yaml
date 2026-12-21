@@ -1,0 +1,22 @@
+id: wiennetz-at-schneller-einsteigen-umsteigen-aussteigen-wiener
+name: wiennetz.at - schneller einsteigen - umsteigen - aussteigen - Wiener Linien Info
+type: project
+summary: "Echtzeitdaten und Stationspläne der Wiener Linien direkt auf dein iPhone! Interaktive Karte: Einfach in der Karte eine Station auswählen. Dort bekommst du gleich Infos und kannst diese Station als Ausgangspunkt für deine Route übernehmen. Wo ist der Lift in der Station?"
+provider:
+  name: auf data.gv.at gemeldet
+  level: community
+commercial: false
+urls:
+  home: https://itunes.apple.com/at/app/wiennetz.at-schneller-einsteigen/id965935122?mt=8
+  docs: https://www.data.gv.at/applications/293ba310-b55c-47dd-b8b2-992ef7593a37
+access:
+  auth: unknown
+region: Wien
+tags:
+  - anwendung
+builds_on:
+  - wien-ogd
+provenance:
+  source: datagvat
+  generated: human
+  added: 2026-12-21

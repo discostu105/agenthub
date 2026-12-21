@@ -1,0 +1,22 @@
+id: raceday-ski-skiwachs-empfehlung-auf-basis-berechneter-schnee
+name: raceday.ski – Skiwachs-Empfehlung auf Basis berechneter Schneetemperatur
+type: project
+summary: raceday.ski berechnet die Schneeoberflächentemperatur für einen konkreten Hang, eine Höhe und eine Startzeit physikalisch und leitet daraus eine passende Skiwachs-Empfehlung ab. Für österreichische Skigebiete werden die berechneten Werte laufend mit Live-Messwerten der Tiroler Wetterstationen abgeglichen.
+provider:
+  name: raceday.ski
+  level: community
+commercial: false
+urls:
+  home: https://raceday.ski
+  docs: https://www.data.gv.at/applications/bc75f9c3-fe3a-4d6a-a80f-dc2b994d3ca0
+access:
+  auth: unknown
+region: Tirol
+tags:
+  - anwendung
+builds_on:
+  - land-tirol-open-data
+provenance:
+  source: datagvat
+  generated: human
+  added: 2026-12-21

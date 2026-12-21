@@ -1,0 +1,27 @@
+id: allisearch-com
+name: ALLiSEARCH.com
+type: project
+summary: ALLiSEARCH.com liefert aktuelle und standortbezogene Informationen über eine Web-App für Smartphones und Desktoprechner. Die einzelnen Themengebiete werden kontinuierlich erweitert, dabei werden Open Government Daten mit Non-Government Inhalten kombiniert.
+provider:
+  name: allisearch.com
+  level: community
+commercial: false
+urls:
+  home: https://www.ALLiSEARCH.com
+  docs: https://www.data.gv.at/applications/f913c08d-c073-4163-8fe1-e3141380c3fe
+access:
+  auth: unknown
+region: Wien
+tags:
+  - bildung
+  - verwaltung
+  - umwelt
+  - mobilität
+  - gesundheit
+  - gesellschaft
+builds_on:
+  - wien-ogd
+provenance:
+  source: datagvat
+  generated: human
+  added: 2026-12-21

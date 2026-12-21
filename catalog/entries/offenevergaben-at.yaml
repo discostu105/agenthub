@@ -1,0 +1,26 @@
+id: offenevergaben-at
+name: OffeneVergaben.at
+type: project
+summary: OffeneVergaben.at versucht, Auftragsvergaben der öffentlichen Hand über €50.000 – mit einem Gesamtvolumen von Dutzenden Milliarden Euro pro Jahr – erstmals anhand von offenen Daten nachvollziehbar zu machen.
+provider:
+  name: netidee.at
+  level: community
+commercial: false
+urls:
+  home: https://netidee.at/offene-vergaben
+  docs: https://www.data.gv.at/applications/367f84c1-1ed7-4366-a9be-ac9bed17bc7f
+access:
+  auth: unknown
+region: AT
+tags:
+  - verwaltung
+  - bildung
+  - web-app
+  - datenaufbereitungstools
+  - visualisierung
+builds_on:
+  - data-gv-at
+provenance:
+  source: datagvat
+  generated: human
+  added: 2026-12-21

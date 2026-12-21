@@ -1,0 +1,22 @@
+id: inveni-wien
+name: Inveni Wien
+type: project
+summary: Konzept eines persönlichen, dynamischen und flexiblen Reiseführers für die Stadt Wien. Ziel ist es eine einfache, grüne Navigation mit POIs zu verknüpfen um sowohl dem Touristen, als auch den Wienern die Stadt näher zu bringen.
+provider:
+  name: mappau.com
+  level: community
+commercial: false
+urls:
+  home: https://mappau.com/media/seamlessMappau.pdf
+  docs: https://www.data.gv.at/applications/6dc7c1ae-adf9-4a4b-9ced-44f108167901
+access:
+  auth: unknown
+region: AT
+tags:
+  - konzept
+builds_on:
+  - data-gv-at
+provenance:
+  source: datagvat
+  generated: human
+  added: 2026-12-21

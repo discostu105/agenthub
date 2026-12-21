@@ -1,0 +1,24 @@
+id: orbis-city-map
+name: Orbis-City-Map
+type: project
+summary: Orbis City Map (OCM) bietet für Gemeinden eine Plattform um Ihre Einrichtungen, Sehenswürdigkeiten, Betriebe etc. auf einem digitalen Ortsplan über die Gemeindehomepage zu präsentieren. Außerdem kann zusätzlich eine textliche Beschreibung zu den Karteninhalten abgerufen werden.
+provider:
+  name: orbismaps.net
+  level: community
+commercial: false
+urls:
+  home: https://orbismaps.net/app/orbiscity/index.php?city=rabenstein
+  docs: https://www.data.gv.at/applications/666ba7e1-c561-47d9-8196-6b5a8a1eec24
+access:
+  auth: unknown
+region: AT
+tags:
+  - stadt
+  - web-app
+  - visualisierung
+builds_on:
+  - basemap-at
+provenance:
+  source: datagvat
+  generated: human
+  added: 2026-12-21

@@ -1,0 +1,23 @@
+id: gip-idf-parser-fuer-qgis
+name: GIP IDF-Parser für QGIS
+type: project
+summary: Mithilfe dieses Tools können GIP-Daten im IDF-Format in QGIS eingelesen werden.
+provider:
+  name: anitagraser.com
+  level: community
+commercial: false
+urls:
+  home: https://anitagraser.com/2015/07/23/open-source-idf-parser-for-qgis/
+  docs: https://www.data.gv.at/applications/1be9008d-f21b-4a67-ab6c-8d33a10a65cd
+access:
+  auth: unknown
+region: AT
+tags:
+  - mobilität
+  - datenaufbereitungstools
+builds_on:
+  - data-gv-at
+provenance:
+  source: datagvat
+  generated: human
+  added: 2026-12-21

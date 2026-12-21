@@ -1,0 +1,25 @@
+id: imgraetzl-at
+name: imGrätzl.at
+type: project
+summary: Unser Ziel ist es, mit imGrätzl zur Stadtteilbelebung beizutragen und das Miteinander, lokales und kooperatives Wirtschaften im Stadtteil zu fördern und zu stärken. Wir glauben an Gemeinschaft und daran, dass man zusammen mehr erreichen kann.
+provider:
+  name: imgraetzl.at
+  level: community
+commercial: false
+urls:
+  home: https://www.imgraetzl.at
+  docs: https://www.data.gv.at/applications/473f9ed0-8bc4-4b6e-bd9a-9791dfb0bbb1
+access:
+  auth: unknown
+region: Wien
+tags:
+  - stadt
+  - visualisierung
+  - partizipation
+  - web-app
+builds_on:
+  - wien-ogd
+provenance:
+  source: datagvat
+  generated: human
+  added: 2026-12-21

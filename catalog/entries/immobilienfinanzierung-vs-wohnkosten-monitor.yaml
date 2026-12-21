@@ -1,0 +1,22 @@
+id: immobilienfinanzierung-vs-wohnkosten-monitor
+name: Immobilienfinanzierung vs. Wohnkosten Monitor
+type: project
+summary: Der Wohnkosten-Monitor von kredit123.at zeigt auf Basis von offenen Daten wie stark Wohnkosten (als Miete) in Österreich tatsächlich gestiegen sind – und schätzt ein welche Kaufsumme für einen Immobilienkauf eine aktuelle Miete als Immobilienkredit-Rate heute finanzieren könnte.
+provider:
+  name: kredit123.at
+  level: community
+commercial: false
+urls:
+  home: https://kredit123.at/wohnkosten-zins-monitor
+  docs: https://www.data.gv.at/applications/37e52e2a-12e8-4453-a7a9-df6e6854e41c
+access:
+  auth: unknown
+region: AT
+tags:
+  - anwendung
+builds_on:
+  - statistik-austria-ogd
+provenance:
+  source: datagvat
+  generated: human
+  added: 2026-12-21

@@ -1,0 +1,23 @@
+id: ki-datensatz-zur-bevoelkerung-der-oesterreichischen-gemeinde
+name: KI-Datensatz zur Bevölkerung der österreichischen Gemeinden
+type: project
+summary: 41 Dialoge zum Trainieren oder Testen eines KI-Assistenten mit den amtlichen Bevölkerungszahlen von Statistik Austria (1.1.2026, 2.114 Gemeinden).
+provider:
+  name: contextetech.com
+  level: community
+commercial: false
+ai: true
+urls:
+  home: https://contextetech.com/de/datensaetze/assistent-gemeinden-oesterreich-szpess
+  docs: https://www.data.gv.at/applications/1a050f44-a363-4ef8-be68-404646294aa9
+access:
+  auth: unknown
+region: AT
+tags:
+  - gesellschaft
+builds_on:
+  - statistik-austria-ogd
+provenance:
+  source: datagvat
+  generated: human
+  added: 2026-12-21

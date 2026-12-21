@@ -1,0 +1,23 @@
+id: oberoesterreichs-naturdenkmaeler-und-oekoflaechen
+name: Oberösterreichs Naturdenkmäler und Ökoflächen
+type: project
+summary: Die Applikation stellt eine Visualisierung der Open Data Datensätze Naturdenkmäler und Ökoflächen des Landes Oberösterreich für Browser und mobile Geräte dar.
+provider:
+  name: openweb.cc
+  level: community
+commercial: false
+urls:
+  home: https://openweb.cc/ooe/
+  docs: https://www.data.gv.at/applications/602f14ba-cc30-4d29-8b93-1ed308311562
+access:
+  auth: unknown
+region: AT
+tags:
+  - stadt
+  - web-app
+builds_on:
+  - basemap-at
+provenance:
+  source: datagvat
+  generated: human
+  added: 2026-12-21

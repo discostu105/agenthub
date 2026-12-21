@@ -1,0 +1,27 @@
+id: a-story-about-vienna
+name: A story about Vienna
+type: project
+summary: Ziel der Visualisierung ist es, Website-Besuchern eine informative und visuelle Zusammenfassung der Eigenschaften, die Wien zur lebenswertesten Stadt der Welt machen, zu geben, um im weiteren Verlauf das Interesse, die Stadt näher kennenzulernen, zu wecken.
+provider:
+  name: patrick-wied.at
+  level: community
+commercial: false
+urls:
+  home: https://www.patrick-wied.at/projects/a-story-about-vienna/
+  docs: https://www.data.gv.at/applications/615b86a3-0011-4530-b31e-26361cc43c52
+access:
+  auth: unknown
+region: Wien
+tags:
+  - wirtschaft
+  - verwaltung
+  - bildung
+  - gesellschaft
+  - mobilität
+  - visualisierung
+builds_on:
+  - wien-ogd
+provenance:
+  source: datagvat
+  generated: human
+  added: 2026-12-21

@@ -1,0 +1,24 @@
+id: badezeit-welches-wiener-bad-hat-offen
+name: Badezeit – welches Wiener Bad hat offen?
+type: project
+summary: "Welches Wiener Hallenbad und welche Sauna hat gerade offen? - Einlass bis, Badeschluss und Entfernung auf einen Blick - Auslastung und Sperren der Stadt Wien - Sauna-Filter für Frauen, Männer oder gemischt - kostenlos, ohne Anmeldung, ohne Tracking Daten: Öffnungszeiten von wien.gv.at, Auslastung aus „Schwimmbäder…"
+provider:
+  name: badezeit.wien
+  level: community
+commercial: false
+urls:
+  home: https://badezeit.wien
+  docs: https://www.data.gv.at/applications/80afcf0f-8c8b-4812-8625-67d9b36e638b
+access:
+  auth: unknown
+region: Wien
+tags:
+  - verwaltung
+  - stadt
+  - bildung
+builds_on:
+  - wien-ogd
+provenance:
+  source: datagvat
+  generated: human
+  added: 2026-12-21

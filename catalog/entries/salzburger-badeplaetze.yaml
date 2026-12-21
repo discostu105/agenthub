@@ -1,0 +1,23 @@
+id: salzburger-badeplaetze
+name: Salzburger Badeplätze
+type: project
+summary: Öffentliche Badeplätze werden mit den Wassertemperaturen (wenn verfügbar) in einer Liste und auf Maps dargestellt.
+provider:
+  name: auf data.gv.at gemeldet
+  level: community
+commercial: false
+urls:
+  home: https://play.google.com/store/apps/details?id=at.althuber.swimming
+  docs: https://www.data.gv.at/applications/923839b2-4e69-40f9-ac7c-64f493188aab
+access:
+  auth: unknown
+region: Salzburg
+tags:
+  - bildung
+  - mobile-app
+builds_on:
+  - land-salzburg-open-data
+provenance:
+  source: datagvat
+  generated: human
+  added: 2026-12-21

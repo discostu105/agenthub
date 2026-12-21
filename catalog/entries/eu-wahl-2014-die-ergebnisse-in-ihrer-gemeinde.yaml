@@ -1,0 +1,24 @@
+id: eu-wahl-2014-die-ergebnisse-in-ihrer-gemeinde
+name: EU-Wahl 2014 - Die Ergebnisse in Ihrer Gemeinde
+type: project
+summary: Wie Ihre Region bei der EU-Wahl 2014 abgestimmt hat - hier finden Sie die Wahlbeteiligung und Wahlergebnisse der einzelnen Gemeinden und Bezirke.
+provider:
+  name: derstandard.at
+  level: community
+commercial: false
+urls:
+  home: https://derstandard.at/2000001541951/Die-Ergebnisse-in-Ihrer-Gemeinde
+  docs: https://www.data.gv.at/applications/4166cc23-eae0-49b2-88fe-7b79868f131b
+access:
+  auth: unknown
+region: Steiermark
+tags:
+  - verwaltung
+  - stadt
+  - visualisierung
+builds_on:
+  - land-steiermark-open-data
+provenance:
+  source: datagvat
+  generated: human
+  added: 2026-12-21

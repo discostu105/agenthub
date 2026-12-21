@@ -1,0 +1,22 @@
+id: gewerbecheck-gewerbe-in-oesterreich-voraussetzungen-marktdic
+name: "GewerbeCheck – Gewerbe in Österreich: Voraussetzungen, Marktdichte, offene API"
+type: project
+summary: GewerbeCheck zeigt für jedes der 75 reglementierten Gewerbe Österreichs, was die Gewerbeordnung 1994 verlangt (Befähigungsnachweis, Anmeldung, zuständige Behörde, Unterlagen, jeweils mit RIS-Fundstelle und Prüfdatum), und rechnet aus dem GISA-Datensatz „Aufrechte Gewerbeberechtigungen“ die Marktdichte je Sparte,…
+provider:
+  name: app.gewerbecheck.at
+  level: community
+commercial: false
+urls:
+  home: https://app.gewerbecheck.at/
+  docs: https://www.data.gv.at/applications/7da29ccd-ad85-4a80-b488-4711002a13b4
+access:
+  auth: unknown
+region: Wien
+tags:
+  - anwendung
+builds_on:
+  - wien-ogd
+provenance:
+  source: datagvat
+  generated: human
+  added: 2026-12-21

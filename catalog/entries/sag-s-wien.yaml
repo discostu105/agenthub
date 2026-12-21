@@ -1,0 +1,24 @@
+id: sag-s-wien
+name: Sag's Wien
+type: project
+summary: "Sag's Wien - Die App für Ihre Anliegen an die Stadt Jederzeit von unterwegs ein Anliegen, eine Gefahrenstelle oder eine Störung via Smartphone an die Wiener Stadtverwaltung melden: Das ermöglicht die neue App \"Sag's Wien\"."
+provider:
+  name: wien.gv.at
+  level: community
+commercial: false
+urls:
+  home: https://www.wien.gv.at/sagswien/
+  docs: https://www.data.gv.at/applications/2b73ded2-1db1-4bbe-b555-ad451eba1870
+access:
+  auth: unknown
+region: Wien
+tags:
+  - stadt
+  - partizipation
+builds_on:
+  - basemap-at
+  - wien-ogd
+provenance:
+  source: datagvat
+  generated: human
+  added: 2026-12-21

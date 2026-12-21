@@ -1,0 +1,22 @@
+id: isochrone-karte-wien
+name: Isochrone Karte Wien
+type: project
+summary: "Wie lange braucht man mit öffentlichen Verkehrsmitteln oder zu Fuß quer durch die Stadt? Diese Visualisierung gibt auf einen Blick Auskunft darüber. (Anmerkung: diese Applikation ist ein Prototyp und verwendet Daten aus einem veralteten Datensatz."
+provider:
+  name: rgiersig.github.io
+  level: community
+commercial: false
+urls:
+  home: https://rgiersig.github.io/IsochroneMap/
+  docs: https://www.data.gv.at/applications/baa53d7b-5cbb-4d9f-b147-d562fb7b35b8
+access:
+  auth: unknown
+region: Wien
+tags:
+  - anwendung
+builds_on:
+  - wien-ogd
+provenance:
+  source: datagvat
+  generated: human
+  added: 2026-12-21

@@ -1,0 +1,25 @@
+id: benvenuti-a-vienna
+name: Benvenuti a Vienna
+type: project
+summary: Italian community in Vienna The website 1. collects news from the City of Vienna and translates them to Italian language 2. collects events within vienna and translates them to Italian language 3. it has also a set of useful links 4. it has a number of whatsapp groups and a telegram community for Italians
+provider:
+  name: benvenutiavienna.it
+  level: community
+commercial: false
+urls:
+  home: https://www.benvenutiavienna.it/
+  docs: https://www.data.gv.at/applications/38a2c8ec-b087-4d49-be33-e940387894a1
+access:
+  auth: unknown
+region: Wien
+tags:
+  - bildung
+  - stadt
+  - datenaufbereitungstools
+  - visualisierung
+builds_on:
+  - wien-ogd
+provenance:
+  source: datagvat
+  generated: human
+  added: 2026-12-21

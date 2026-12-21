@@ -1,0 +1,23 @@
+id: linz-pflueckt
+name: Linz Pflückt
+type: project
+summary: Linz Pflückt zeigt mehr als 2000 öffentliche Obstbäume der Stadt. Die Basisdaten stammen von den Stadtgärten Linz und enthalten Informationen zu Art, Gattung, Baumhöhe usw. ergänzt um Informationen wie Reifezeit und Früchtekategorie.
+provider:
+  name: linz.pflueckt.at
+  level: community
+commercial: false
+urls:
+  home: https://linz.pflueckt.at/
+  docs: https://www.data.gv.at/applications/371cf88f-9152-4bcf-a085-f49676e9c1b1
+access:
+  auth: unknown
+region: Linz
+tags:
+  - umwelt
+  - web-app
+builds_on:
+  - linz-open-data
+provenance:
+  source: datagvat
+  generated: human
+  added: 2026-12-21

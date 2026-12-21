@@ -1,0 +1,23 @@
+id: florian-und-jessica-muhammed-und-leonie-vornamen-in-wien
+name: "Florian und Jessica, Muhammed und Leonie: Vornamen in Wien"
+type: project
+summary: In der Visualisierung werden die häufigst vergebenen Vornamen in Wien der Jahre 2001 bis 2011 dargestellt.
+provider:
+  name: derstandard.at
+  level: community
+commercial: false
+urls:
+  home: https://derstandard.at/1341845196023/Florian-und-Jessica-Muhammed-und-Leonie-Vornamen-in-Wien
+  docs: https://www.data.gv.at/applications/3a23400f-1b23-46de-9e54-9cb6fe8ad127
+access:
+  auth: unknown
+region: Wien
+tags:
+  - gesellschaft
+  - visualisierung
+builds_on:
+  - wien-ogd
+provenance:
+  source: datagvat
+  generated: human
+  added: 2026-12-21

@@ -1,0 +1,23 @@
+id: kultur-app
+name: Kultur;App
+type: project
+summary: Wohin in Wien? Das Veranstaltungsangebot der Bundestheater, Bundesmuseen und von ausgewählten Wiener Theatern der kommenden 7 Tage auf einen Blick. Die Kultur;App bietet Informationen zu Konzerten, Opernaufführungen, Theaterstücken und Ausstellungen und vieles mehr.
+provider:
+  name: auf data.gv.at gemeldet
+  level: community
+commercial: false
+urls:
+  home: https://apps.microsoft.com/windows/de-at/app/d94c7d6e-66f0-4814-b49a-6c4c4334e501
+  docs: https://www.data.gv.at/applications/823747bd-2dc1-4828-919b-b8a242fefd71
+access:
+  auth: unknown
+region: Wien
+tags:
+  - bildung
+  - mobile-app
+builds_on:
+  - wien-ogd
+provenance:
+  source: datagvat
+  generated: human
+  added: 2026-12-21

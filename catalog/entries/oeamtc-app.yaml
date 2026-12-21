@@ -1,0 +1,23 @@
+id: oeamtc-app
+name: ÖAMTC App
+type: project
+summary: Neben dem aktuellen Verkehrslagebild für das komplette österreichische Straßennetz, Tankstellen inklusive aktueller Treibstoffpreise und direktem Zugang zur ÖAMTC-Nothilfe bietet die iPhone- und Android-App des ÖAMTC auch Informationen zu rund 700 Park & Ride-Anlagen sowie Parkgaragen in allen größeren heimischen…
+provider:
+  name: auf data.gv.at gemeldet
+  level: community
+commercial: false
+urls:
+  home: https://play.google.com/store/apps/details?id=at.oeamtc.android
+  docs: https://www.data.gv.at/applications/ea52760b-1cf5-4a53-9688-a0f704c285f3
+access:
+  auth: unknown
+region: Wien
+tags:
+  - mobilität
+  - mobile-app
+builds_on:
+  - wien-ogd
+provenance:
+  source: datagvat
+  generated: human
+  added: 2026-12-21

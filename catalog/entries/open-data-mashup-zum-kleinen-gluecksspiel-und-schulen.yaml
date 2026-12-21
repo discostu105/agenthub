@@ -1,0 +1,26 @@
+id: open-data-mashup-zum-kleinen-gluecksspiel-und-schulen
+name: Open Data-Mashup zum kleinen Glücksspiel und Schulen
+type: project
+summary: "Interaktive Kartenvisualisierung, welche die Standorte der kleines Glücksspielautomaten in Wien vor 1.1.2015 zeigt (Datenquelle: dossier.at) und diese mit den Standorten der Schulen der Stadt Wien (Datenquelle: OGD Wien) verschränkt, inkl. Anzeige der bis dahin geforderten Pufferzone von 150m."
+provider:
+  name: open3.at
+  level: community
+commercial: false
+urls:
+  home: https://www.open3.at/gluecksspiel
+  docs: https://www.data.gv.at/applications/fa5f22d6-643c-4b0a-bb08-60e23f5b2450
+access:
+  auth: unknown
+region: Wien
+tags:
+  - stadt
+  - bildung
+  - verwaltung
+  - visualisierung
+builds_on:
+  - basemap-at
+  - wien-ogd
+provenance:
+  source: datagvat
+  generated: human
+  added: 2026-12-21

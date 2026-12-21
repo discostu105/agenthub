@@ -1,0 +1,26 @@
+id: oesterreich-gv-at-digitales-amt
+name: oesterreich.gv.at/Digitales Amt
+type: project
+summary: "Website und App mit Services für Bürger: Hauptwohnsitz melden, Geburt melden, Reisepass Benachrichtigungen, Wahlkarten beantragen, PDFs signieren, etc."
+provider:
+  name: auf data.gv.at gemeldet
+  level: community
+commercial: false
+urls:
+  home: https://play.google.com/store/apps/details?id=at.gv.oe.app&hl=de_AT&gl=US
+  docs: https://www.data.gv.at/applications/cbc409f8-b88d-4068-bd2b-90863d283aa9
+access:
+  auth: unknown
+region: AT
+tags:
+  - verwaltung
+  - bildung
+  - wirtschaft
+  - mobile-app
+  - web-app
+builds_on:
+  - data-gv-at
+provenance:
+  source: datagvat
+  generated: human
+  added: 2026-12-21

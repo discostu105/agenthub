@@ -1,0 +1,23 @@
+id: apple-maps-integration-der-wiener-linien-gtfs-verkehrsdaten
+name: Apple Maps Integration der Wiener Linien GTFS Verkehrsdaten
+type: project
+summary: In Apple Karten werden bei Routen in Wien seit November 2020 auch Öffi-Verbindungen angezeigt.
+provider:
+  name: futurezone.at
+  level: community
+commercial: false
+urls:
+  home: https://futurezone.at/apps/apple-integriert-oeffi-daten-der-wiener-linien-in-maps/401106858
+  docs: https://www.data.gv.at/applications/a57afd59-1c38-4208-b100-0eff9ccf7e91
+access:
+  auth: unknown
+region: Wien
+tags:
+  - mobilität
+  - mobile-app
+builds_on:
+  - wien-ogd
+provenance:
+  source: datagvat
+  generated: human
+  added: 2026-12-21

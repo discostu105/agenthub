@@ -1,0 +1,23 @@
+id: frag-wien
+name: fRAG Wien
+type: project
+summary: Ich liebe Wien, und fRAG Wien macht Wiens Geschichte interaktiv erlebbar! Historische Orte, Personen und Ereignisse lassen sich auf einer Karte und in einem Wissensnetz entdecken. Die KI beantwortet Fragen auf Grundlage des Wien Geschichte Wikis.
+provider:
+  name: frag.wien
+  level: community
+commercial: false
+ai: true
+urls:
+  home: https://frag.wien/
+  docs: https://www.data.gv.at/applications/67f9ae05-c676-4ef9-b226-b4014d7600bc
+access:
+  auth: unknown
+region: Wien
+tags:
+  - anwendung
+builds_on:
+  - wien-ogd
+provenance:
+  source: datagvat
+  generated: human
+  added: 2026-12-21

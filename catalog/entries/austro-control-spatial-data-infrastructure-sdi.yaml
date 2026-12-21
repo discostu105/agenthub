@@ -1,0 +1,24 @@
+id: austro-control-spatial-data-infrastructure-sdi
+name: Austro Control – Spatial Data Infrastructure (SDI)
+type: project
+summary: Austro Control SDI provides spatial data by means of metadata for searching, maps for viewing and in some cases also downloads for external usage. Currently some selected aeronautical data as well as charts published in the AIP Austria are provided on a daily basis.
+provider:
+  name: sdimd-free.austrocontrol.at
+  level: community
+commercial: false
+urls:
+  home: https://sdimd-free.austrocontrol.at/geonetwork
+  docs: https://www.data.gv.at/applications/443ca540-5cb3-47f9-821f-6a7e25ae01af
+access:
+  auth: unknown
+region: AT
+tags:
+  - stadt
+  - datenaufbereitungstools
+  - visualisierung
+builds_on:
+  - basemap-at
+provenance:
+  source: datagvat
+  generated: human
+  added: 2026-12-21

@@ -1,0 +1,25 @@
+id: maptonap-standortanalyse-fuer-architektur-mit-bev-gelaendemo
+name: MapToNap – Standortanalyse für Architektur mit BEV-Geländemodell, Orthofoto und…
+type: project
+summary: "MapToNap ist ein Web-Werkzeug für architektonische Standortanalysen. Für einen gewählten Ort erzeugt es Analysepläne als Vektorgrafik (SVG/PNG): Schwarzplan, Topografie und Höhenlinien, Gebäude- und Vegetationshöhen, Besonnung, Wind, Grünraum, Flächenwidmung und Luftbild-Lesung."
+provider:
+  name: maptonap.com
+  level: community
+commercial: false
+urls:
+  home: https://maptonap.com/architecture-site-analysis/
+  docs: https://www.data.gv.at/applications/d5becca7-60b1-4abf-bd8b-f41d636a6953
+access:
+  auth: unknown
+region: Wien
+tags:
+  - umwelt
+  - stadt
+builds_on:
+  - wien-ogd
+  - bev-stichtagsdaten
+  - basemap-at
+provenance:
+  source: datagvat
+  generated: human
+  added: 2026-12-21

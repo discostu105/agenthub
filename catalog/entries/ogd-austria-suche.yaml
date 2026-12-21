@@ -1,0 +1,22 @@
+id: ogd-austria-suche
+name: OGD Austria Suche
+type: project
+summary: Suchen Sie im Katalog der offenen Daten Österreichs und bleiben Sie stets über Neuigkeiten und Änderungen an Datensätzen informiert. Mittels Live Tiles werden auch am Startschirm die aktuellen Neuigkeiten dargestellt. Vorstellung der App am WindowsBlog unter <
+provider:
+  name: auf data.gv.at gemeldet
+  level: community
+commercial: false
+urls:
+  home: https://apps.microsoft.com/windows/de-DE/app/ogd-austria-suche/7ce4fe18-8665-45ad-9b94-2399ccde30cd
+  docs: https://www.data.gv.at/applications/47c31295-344f-458c-a0ba-9b37b1932226
+access:
+  auth: unknown
+region: AT
+tags:
+  - mobile-app
+builds_on:
+  - data-gv-at
+provenance:
+  source: datagvat
+  generated: human
+  added: 2026-12-21

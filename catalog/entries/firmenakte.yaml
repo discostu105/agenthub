@@ -1,0 +1,22 @@
+id: firmenakte
+name: Firmenakte
+type: project
+summary: Firmenakte führt Daten aus dem Firmenbuch zusammen und bereitet diese visuell auf. Darüber hinaus integrieren wir Informationen aus GISA/Gewerbe, zu Scheinunternehmen sowie aus Edikten und stellen diese gebündelt an einem zentralen Ort zur Verfügung.
+provider:
+  name: firmenakte.at
+  level: community
+commercial: false
+urls:
+  home: https://firmenakte.at
+  docs: https://www.data.gv.at/applications/29c69352-4125-4c0e-9401-23c65161e6fd
+access:
+  auth: unknown
+region: AT
+tags:
+  - anwendung
+builds_on:
+  - data-gv-at
+provenance:
+  source: datagvat
+  generated: human
+  added: 2026-12-21

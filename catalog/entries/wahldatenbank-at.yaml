@@ -1,0 +1,28 @@
+id: wahldatenbank-at
+name: wahldatenbank.at
+type: project
+summary: Die Datenbank enthält Teil- und Gesamtergebnisse sowie Mandatsverteilungen von Nationalrats-, EU-, Bundespräsidentschafts- und Landtagswahlen in Österreich seit 1945 und erlaubt neben der Ergebnisabfrage unterschiedliche Auswertungen und Vergleiche.
+provider:
+  name: wahldatenbank.at
+  level: community
+commercial: false
+urls:
+  home: https://www.wahldatenbank.at
+  docs: https://www.data.gv.at/applications/129be567-25c5-423f-8d31-c2166d38ad56
+access:
+  auth: unknown
+region: Steiermark
+tags:
+  - verwaltung
+  - gesellschaft
+  - web-app
+builds_on:
+  - land-steiermark-open-data
+  - land-tirol-open-data
+  - land-noe-open-data
+  - land-vorarlberg-open-data
+  - wien-ogd
+provenance:
+  source: datagvat
+  generated: human
+  added: 2026-12-21

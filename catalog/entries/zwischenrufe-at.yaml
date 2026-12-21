@@ -1,0 +1,24 @@
+id: zwischenrufe-at
+name: zwischenrufe.at
+type: project
+summary: Auf zwischenrufe.at kann nach Zwischenrufen der Abgeordneten des österreichischen Nationalrats gesucht werden. Die Zwischenrufe werden aus den Stenographischen Protokollen seit der 20. Gesetzgebungsperiode ausgelesen. Es kann nach Gesetzgebungsperiode und Sitzung gefiltert werden.
+provider:
+  name: zwischenrufe.at
+  level: community
+commercial: false
+urls:
+  home: https://www.zwischenrufe.at/
+  docs: https://www.data.gv.at/applications/d14eace4-6dce-46b9-8f32-78355b9b9e6a
+access:
+  auth: unknown
+region: AT
+tags:
+  - verwaltung
+  - datenaufbereitungstools
+  - web-app
+builds_on:
+  - parlament-open-data
+provenance:
+  source: datagvat
+  generated: human
+  added: 2026-12-21

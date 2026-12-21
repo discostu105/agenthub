@@ -1,0 +1,24 @@
+id: wiensprichtfrau
+name: WienSprichtFrau
+type: project
+summary: Ich bin ein Telegram-Bot und gebe dir zu deinen Texten Hinweise, wenn sie nicht gegendert sind. Schicke mir einfach einen Text. Mit /gender kannst du zu einem Begriff den OGD Gendervorschlag der Stadt Wien erhalten. Wenn du mich in Telegram in einen Gruppen-Chat einlädst, melde ich mich wenn ich einen Vorschlag habe.
+provider:
+  name: storebot.me
+  level: community
+commercial: false
+urls:
+  home: https://storebot.me/bot/wiensprichtfrau_bot
+  docs: https://www.data.gv.at/applications/3a4e5c88-c77b-4297-ad55-0e515e8ef981
+access:
+  auth: unknown
+region: Wien
+tags:
+  - gesellschaft
+  - konzept
+  - tutorial
+builds_on:
+  - wien-ogd
+provenance:
+  source: datagvat
+  generated: human
+  added: 2026-12-21

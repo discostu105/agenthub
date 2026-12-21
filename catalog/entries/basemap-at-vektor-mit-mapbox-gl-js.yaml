@@ -1,0 +1,24 @@
+id: basemap-at-vektor-mit-mapbox-gl-js
+name: basemap.at Vektor mit Mapbox GL JS
+type: project
+summary: Minimalistische Proof of Concept Demokarte für die Verwaltungskarte Vektor.
+provider:
+  name: bergwerkgis.github.io
+  level: community
+commercial: false
+urls:
+  home: https://bergwerkgis.github.io/vtbasemapat/map.html
+  docs: https://www.data.gv.at/applications/07fe8434-ccfa-453f-969a-d67a22e0d4e3
+access:
+  auth: unknown
+region: AT
+tags:
+  - stadt
+  - visualisierung
+  - konzept
+builds_on:
+  - basemap-at
+provenance:
+  source: datagvat
+  generated: human
+  added: 2026-12-21

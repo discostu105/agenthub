@@ -1,0 +1,22 @@
+id: ladezonen-zur-tourenoptimierung-in-wien
+name: Ladezonen zur Tourenoptimierung in Wien
+type: project
+summary: Bei der von der PROCON DATA Datenverarbeitung GmbH angebotenen Tourenoptimierung werden in Wien die Zeitfenster und die Fahrzeugkategorien der Ladezonen bei der Zuteilung der Touren und bei der Reihenfolgeplanung der Routen berücksichtigt.
+provider:
+  name: mobisoftvienna.blogspot.com
+  level: community
+commercial: false
+urls:
+  home: https://mobisoftvienna.blogspot.com/2019/12/open-data-nutzung-der-ladezonen-zur.html
+  docs: https://www.data.gv.at/applications/5bd511ac-c1ea-4e3b-8b4c-1dba49ee9838
+access:
+  auth: unknown
+region: Wien
+tags:
+  - mobilität
+builds_on:
+  - wien-ogd
+provenance:
+  source: datagvat
+  generated: human
+  added: 2026-12-21

@@ -1,0 +1,23 @@
+id: die-beliebtesten-vornamen-wiens-seit-2000
+name: Die beliebtesten Vornamen Wiens seit 2000
+type: project
+summary: "Mein Beitrag für angehende Eltern Wiens. Vielleicht hilft er ja bei der Namenswahl - zumindest wenn man entweder einen sehr beliebten Namen sucht oder genau das ausschließen will. Inhalt der Visualisierung: Die jeweils 100 beliebtesten Mädchen- und Bubennamen pro Jahr seit 2000 in Wien."
+provider:
+  name: auf data.gv.at gemeldet
+  level: community
+commercial: false
+urls:
+  home: https://public.tableau.com/views/DiebeliebtestenVornamenWiensseit2000/BeliebtesteWienerVornamenST?:embed=y&:display_count=yes
+  docs: https://www.data.gv.at/applications/1fcefced-27f7-43dc-8f54-1f2cb0272f35
+access:
+  auth: unknown
+region: Wien
+tags:
+  - gesellschaft
+  - visualisierung
+builds_on:
+  - wien-ogd
+provenance:
+  source: datagvat
+  generated: human
+  added: 2026-12-21

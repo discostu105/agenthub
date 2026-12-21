@@ -1,0 +1,25 @@
+id: problemstoffsammelstellen-in-graz
+name: Problemstoffsammelstellen in Graz
+type: project
+summary: Darstellung sämtlicher Problemstoffsammelstellen auf Google Maps.
+provider:
+  name: maps.google.com
+  level: community
+commercial: false
+urls:
+  home: https://maps.google.com/maps/ms?ie=UTF&msa=0&msid=218314471656100469521.0004dd995253381fd9268
+  docs: https://www.data.gv.at/applications/61446844-9d56-49bb-a194-bf3ae3131375
+access:
+  auth: unknown
+region: Graz
+tags:
+  - gesellschaft
+  - umwelt
+  - stadt
+  - visualisierung
+builds_on:
+  - graz-open-data
+provenance:
+  source: datagvat
+  generated: human
+  added: 2026-12-21

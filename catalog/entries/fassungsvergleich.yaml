@@ -1,0 +1,23 @@
+id: fassungsvergleich
+name: Fassungsvergleich
+type: project
+summary: Das Service richtet sich an juristisches Publikum und erlaubt Benutzern das Anlegen eigener Gesetzessammlungen sowie die Generierung druckfertiger PDFs dieser Gesetzessammlungen.
+provider:
+  name: fassungsvergleich.at
+  level: community
+commercial: false
+urls:
+  home: https://fassungsvergleich.at/
+  docs: https://www.data.gv.at/applications/d15a00cd-a85f-41fc-87e9-ebab5be89eec
+access:
+  auth: unknown
+region: AT
+tags:
+  - datenaufbereitungstools
+  - web-app
+builds_on:
+  - data-gv-at
+provenance:
+  source: datagvat
+  generated: human
+  added: 2026-12-21

@@ -1,0 +1,24 @@
+id: e-control-ladestellenverzeichnis
+name: E-Control Ladestellenverzeichnis
+type: project
+summary: Im Ladestellenverzeichnis der E-Control können Sie sich zu einem bestimmten Standort die nächstgelegenen zehn öffentlichen Stromladestellen anzeigen lassen. Die Ladestellen erscheinen auf einer Karte und in einer Liste, wo sie jeweils nach Entfernung (Luftlinie) zum Suchpunkt aufgelistet sortiert angezeigt werden.
+provider:
+  name: admin.ladestellen.at
+  level: community
+commercial: false
+urls:
+  home: https://admin.ladestellen.at/#/api/registrieren
+  docs: https://www.data.gv.at/applications/3dee85e4-d235-4fe9-9412-7f6e66b67cda
+access:
+  auth: unknown
+region: AT
+tags:
+  - mobilität
+  - stadt
+  - web-app
+builds_on:
+  - basemap-at
+provenance:
+  source: datagvat
+  generated: human
+  added: 2026-12-21

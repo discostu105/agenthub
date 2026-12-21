@@ -1,0 +1,28 @@
+id: corona-ampel-als-cartogram
+name: Corona Ampel als Cartogram
+type: project
+summary: Eine verzerrte Darstellung der Corona Ampel in dem mittels Cartogram auch die Bevölkerungsdichte mit einbezogen wurden, wodurch Ballungszentren an Raum gewinnen und periphäre Regionen weniger groß dargestellt werden.
+provider:
+  name: zahorka.at
+  level: community
+commercial: false
+urls:
+  home: https://www.zahorka.at/corona-ampel
+  docs: https://www.data.gv.at/applications/966b0a77-2a66-4382-8862-5fa3ce907805
+access:
+  auth: unknown
+region: AT
+tags:
+  - gesundheit
+  - verwaltung
+  - gesellschaft
+  - stadt
+  - visualisierung
+  - datenaufbereitungstools
+builds_on:
+  - bev-stichtagsdaten
+  - statistik-austria-ogd
+provenance:
+  source: datagvat
+  generated: human
+  added: 2026-12-21

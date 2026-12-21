@@ -1,0 +1,23 @@
+id: flux
+name: Flux
+type: project
+summary: Flux ist ein ChatBot, der weiß, ob es auf einer Linie der Wiener Linien zu Störungen kommt. Er gibt zu abgefragten Linien im Falle einer Störung die entsprechende Meldung zu diesen Linien aus, und kann auch Auskunft darüber geben, wo es gerade zu Störungen kommt.
+provider:
+  name: m.me
+  level: community
+commercial: false
+ai: true
+urls:
+  home: https://m.me/fluxviennabot
+  docs: https://www.data.gv.at/applications/fa695296-f6d6-4636-9b52-331c13b421db
+access:
+  auth: unknown
+region: Wien
+tags:
+  - anwendung
+builds_on:
+  - wien-ogd
+provenance:
+  source: datagvat
+  generated: human
+  added: 2026-12-21

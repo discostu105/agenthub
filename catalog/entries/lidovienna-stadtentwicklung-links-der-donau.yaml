@@ -1,0 +1,26 @@
+id: lidovienna-stadtentwicklung-links-der-donau
+name: lidovienna - Stadtentwicklung links der Donau
+type: project
+summary: Wie hat sich Wien links der Donau seit 1938 baulich verändert? Und welchen Einfluss hat die Stadtplanung darauf gehabt? Diesen Fragen geht das Forschungsprojekt TRANS form DANUBIEN nach.
+provider:
+  name: lidovienna.at
+  level: community
+commercial: false
+urls:
+  home: https://www.lidovienna.at
+  docs: https://www.data.gv.at/applications/af3703e3-8c05-4739-9d59-bbe6d581f24b
+access:
+  auth: unknown
+region: Wien
+tags:
+  - stadt
+  - mobilität
+  - web-app
+  - visualisierung
+builds_on:
+  - wien-ogd
+  - basemap-at
+provenance:
+  source: datagvat
+  generated: human
+  added: 2026-12-21

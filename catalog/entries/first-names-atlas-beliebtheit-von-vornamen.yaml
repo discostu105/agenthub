@@ -1,0 +1,22 @@
+id: first-names-atlas-beliebtheit-von-vornamen
+name: First Names Atlas – Beliebtheit von Vornamen
+type: project
+summary: First Names Atlas zeigt, wie beliebt ein Vorname in Österreich und sechs weiteren Ländern (USA, Frankreich, Polen, Spanien, Italien, Brasilien) ist – ausschließlich auf Basis offizieller offener Statistiken.
+provider:
+  name: firstnamesatlas.com
+  level: community
+commercial: false
+urls:
+  home: https://firstnamesatlas.com/de/
+  docs: https://www.data.gv.at/applications/981f6ae2-8e80-41c6-a603-aa8f1770c9b6
+access:
+  auth: unknown
+region: AT
+tags:
+  - gesellschaft
+builds_on:
+  - statistik-austria-ogd
+provenance:
+  source: datagvat
+  generated: human
+  added: 2026-12-21

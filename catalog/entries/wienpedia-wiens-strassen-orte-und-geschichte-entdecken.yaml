@@ -1,0 +1,22 @@
+id: wienpedia-wiens-strassen-orte-und-geschichte-entdecken
+name: Wienpedia – Wiens Straßen, Orte und Geschichte entdecken
+type: project
+summary: Wienpedia ist eine interaktive Webanwendung, die Wiens Straßen, historische Orte, Bauwerke und Sehenswürdigkeiten auf einer digitalen Karte zugänglich macht. Ziel des Projekts ist es, die Geschichte und kulturelle Vielfalt Wiens auf anschauliche und leicht zugängliche Weise erlebbar zu machen.
+provider:
+  name: wienpedia.com
+  level: community
+commercial: false
+urls:
+  home: https://wienpedia.com
+  docs: https://www.data.gv.at/applications/c3560026-41eb-4934-8222-84d51903dd11
+access:
+  auth: unknown
+region: Wien
+tags:
+  - verwaltung
+builds_on:
+  - wien-ogd
+provenance:
+  source: datagvat
+  generated: human
+  added: 2026-12-21

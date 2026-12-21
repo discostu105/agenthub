@@ -1,0 +1,23 @@
+id: atparlpy
+name: atparlpy
+type: project
+summary: Das Python-Modul atparlpy stellt eine einfache Schnittstelle für das REST-API des österreichischen Parlaments bereit.
+provider:
+  name: auf data.gv.at gemeldet
+  level: community
+commercial: false
+urls:
+  home: https://github.com/ralphmayr/atparlpy
+  docs: https://www.data.gv.at/applications/93f9b289-5f76-4cae-9586-31c0ebca7a98
+  repo: https://github.com/ralphmayr/atparlpy
+access:
+  auth: unknown
+region: AT
+tags:
+  - anwendung
+builds_on:
+  - parlament-open-data
+provenance:
+  source: datagvat
+  generated: human
+  added: 2026-12-21

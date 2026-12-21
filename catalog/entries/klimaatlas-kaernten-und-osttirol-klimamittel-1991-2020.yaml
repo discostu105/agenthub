@@ -1,0 +1,22 @@
+id: klimaatlas-kaernten-und-osttirol-klimamittel-1991-2020
+name: Klimaatlas Kärnten und Osttirol (Klimamittel 1991-2020)
+type: project
+summary: Interaktiver Klimaatlas mit rund 380 hochaufgelösten Klimakarten für Kärnten und Osttirol auf Basis der aktuellen Referenzperiode 1991–2020 — konzeptionell inspiriert vom Klimaatlas Kärnten (1971–2000) des Landes.
+provider:
+  name: tauernwetter.at
+  level: community
+commercial: false
+urls:
+  home: https://tauernwetter.at/klimaatlas
+  docs: https://www.data.gv.at/applications/7eb1817d-7651-4f52-9f0d-9ed5a693c48e
+access:
+  auth: unknown
+region: Kärnten
+tags:
+  - anwendung
+builds_on:
+  - land-kaernten-open-data
+provenance:
+  source: datagvat
+  generated: human
+  added: 2026-12-21

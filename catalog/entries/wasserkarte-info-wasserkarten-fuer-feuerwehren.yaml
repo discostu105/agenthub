@@ -1,0 +1,24 @@
+id: wasserkarte-info-wasserkarten-fuer-feuerwehren
+name: wasserkarte.info - Wasserkarten für Feuerwehren
+type: project
+summary: Wasserkarten und Hydrantenpläne sind im Feuerwehrwesen ein wichtiges Hilfsmittel, um schnell die nächste Wasserentnahmestelle zu finden. Bisher war die Erstellung dieser Karten mit viel Zeitaufwand verbunden.
+provider:
+  name: wasserkarte.info
+  level: community
+commercial: false
+urls:
+  home: https://wasserkarte.info
+  docs: https://www.data.gv.at/applications/3ae637c4-4286-411d-a1c6-cf12f926455a
+access:
+  auth: unknown
+region: Steiermark
+tags:
+  - stadt
+  - web-app
+builds_on:
+  - basemap-at
+  - land-steiermark-open-data
+provenance:
+  source: datagvat
+  generated: human
+  added: 2026-12-21

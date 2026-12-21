@@ -1,0 +1,23 @@
+id: trailshare-wander-app-mit-gipfelerkennung-huettenpanoramen-u
+name: TrailShare – Wander-App mit Gipfelerkennung, Hüttenpanoramen und eigener Wander…
+type: project
+summary: TrailShare ist eine Wander-App für Android und iOS mit einer Website. Für das Gelände verwenden wir das europäische Geländemodell von Sonny ("Digital LiDAR Terrain Models of Europe, 1 arcsecond, Version 25", CC BY 4.0).
+provider:
+  name: trailshare.app
+  level: community
+commercial: false
+urls:
+  home: https://trailshare.app/rifugi/regione/friuli-venezia-giulia
+  docs: https://www.data.gv.at/applications/acad3c1a-31cd-4751-b780-222f836fffec
+access:
+  auth: unknown
+region: Oberösterreich
+tags:
+  - stadt
+builds_on:
+  - land-ooe-open-data
+  - wien-ogd
+provenance:
+  source: datagvat
+  generated: human
+  added: 2026-12-21

@@ -1,0 +1,23 @@
+id: zeitlinie-graz
+name: Zeitlinie Graz
+type: project
+summary: Zeitlinie Graz stellt die Entwicklung des Grazer Straßenbahnnetzes von 1878 bis heute dar. Dabei werden aktuell ab 1911 alle Linien genau eingezeichnet, außerdem sind ebenfalls Planungen für zukünftige Streckenerweiterungen erhalten.
+provider:
+  name: graz.zeitlinie.at
+  level: community
+commercial: false
+urls:
+  home: https://graz.zeitlinie.at/
+  docs: https://www.data.gv.at/applications/983466ae-6b42-4808-87c1-e39cc7bfd11d
+access:
+  auth: unknown
+region: AT
+tags:
+  - stadt
+  - visualisierung
+builds_on:
+  - basemap-at
+provenance:
+  source: datagvat
+  generated: human
+  added: 2026-12-21

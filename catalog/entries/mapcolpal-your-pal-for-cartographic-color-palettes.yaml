@@ -1,0 +1,26 @@
+id: mapcolpal-your-pal-for-cartographic-color-palettes
+name: MapColPal - your pal for cartographic color palettes
+type: project
+summary: MapColPal ist eine Web-Anwendung, die beim Erstellen von Farbpaletten für die kartographische Visualisierung hilft. Daten von data.gv.at werden als Beispieldaten auf Stadt-Ebene genutzt.
+provider:
+  name: mapcolpal.org
+  level: community
+commercial: false
+urls:
+  home: https://mapcolpal.org/
+  docs: https://www.data.gv.at/applications/c262efdf-a46f-4d14-a9ba-abee05292c49
+access:
+  auth: unknown
+region: Wien
+tags:
+  - bildung
+  - verwaltung
+  - web-app
+  - visualisierung
+  - tool
+builds_on:
+  - wien-ogd
+provenance:
+  source: datagvat
+  generated: human
+  added: 2026-12-21

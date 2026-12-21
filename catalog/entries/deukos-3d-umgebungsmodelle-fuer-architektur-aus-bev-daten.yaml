@@ -1,0 +1,28 @@
+id: deukos-3d-umgebungsmodelle-fuer-architektur-aus-bev-daten
+name: DEUKOS – 3D-Umgebungsmodelle für Architektur aus BEV-Daten
+type: project
+summary: "DEUKOS ist ein Web-Werkzeug für Architektur- und Planungsbüros. Für einen gewählten Bereich entsteht ein Umgebungsmodell zum Weiterarbeiten im CAD: Gebäude mit Dachformen, Gelände, Bäume und Grundstücke, als IFC, DXF, Rhino-3DM, OBJ/GLB und PDF, dazu Umgebungspläne, Schnitte und Ansichten."
+provider:
+  name: deukos.de
+  level: community
+commercial: false
+urls:
+  home: https://deukos.de/orte/oesterreich
+  docs: https://www.data.gv.at/applications/bb3c3323-af5b-43f7-a423-67fd0305a4c0
+access:
+  auth: unknown
+region: Wien
+tags:
+  - verwaltung
+  - umwelt
+  - gesellschaft
+  - gesundheit
+  - energie
+  - technologie
+builds_on:
+  - bev-stichtagsdaten
+  - wien-ogd
+provenance:
+  source: datagvat
+  generated: human
+  added: 2026-12-21

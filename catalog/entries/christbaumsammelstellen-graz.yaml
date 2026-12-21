@@ -1,0 +1,25 @@
+id: christbaumsammelstellen-graz
+name: Christbaumsammelstellen Graz
+type: project
+summary: Google Map mit sämtlichen Christbaumsammelstellen in Graz
+provider:
+  name: maps.google.com
+  level: community
+commercial: false
+urls:
+  home: https://maps.google.com/maps/ms?ie=UTF&msa=0&msid=218314471656100469521.0004dd98f80115e97b2ad
+  docs: https://www.data.gv.at/applications/fb507f93-9c0f-406f-803b-1acfe56076ba
+access:
+  auth: unknown
+region: Graz
+tags:
+  - gesellschaft
+  - stadt
+  - umwelt
+  - web-app
+builds_on:
+  - graz-open-data
+provenance:
+  source: datagvat
+  generated: human
+  added: 2026-12-21

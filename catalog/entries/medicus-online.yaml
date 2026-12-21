@@ -1,0 +1,23 @@
+id: medicus-online
+name: Medicus Online
+type: project
+summary: Der Medicus-Online ist eine interaktive Ärztesuche der Ärztekammer für Vorarlberg. Patientinnen und Patienten können auf dieser Plattform die offiziellen Kontaktdaten der Vorarlberger Ärztinnen und Ärzte abrufen.
+provider:
+  name: medicus-online.at
+  level: community
+commercial: false
+urls:
+  home: https://www.medicus-online.at/aek/public/medicus-info
+  docs: https://www.data.gv.at/applications/49878c29-0a92-4a7d-a668-8e7c2dbfbc79
+access:
+  auth: unknown
+region: AT
+tags:
+  - stadt
+  - web-app
+builds_on:
+  - bev-stichtagsdaten
+provenance:
+  source: datagvat
+  generated: human
+  added: 2026-12-21

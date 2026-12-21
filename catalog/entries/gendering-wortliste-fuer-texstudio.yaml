@@ -1,0 +1,23 @@
+id: gendering-wortliste-fuer-texstudio
+name: Gendering Wortliste für TeXstudio
+type: project
+summary: Die Wörterliste bietet eine Möglichkeit, nicht genderneutrale Begriffe in TeXstudio als "Bad Words" zu markieren. Sie werden von dem Programm anschließend automatisch während dem Schreiben des Textes abgeglichen und als solche markiert (meistens mit Hilfe einer durchgezogenen Linie).
+provider:
+  name: nielstron.de
+  level: community
+commercial: false
+urls:
+  home: https://nielstron.de/utilities/
+  docs: https://www.data.gv.at/applications/9b773665-f50f-4272-9a40-a4966cec8f13
+access:
+  auth: unknown
+region: Wien
+tags:
+  - gesellschaft
+  - tutorial
+builds_on:
+  - wien-ogd
+provenance:
+  source: datagvat
+  generated: human
+  added: 2026-12-21

@@ -1,0 +1,23 @@
+id: gemeindeergebnisse-eu-wahl-2019
+name: Gemeindeergebnisse EU-Wahl 2019
+type: project
+summary: Die Visualisierung fasst die Gemeindeergebnisse der EU-Wahl 2019 in Österreich zusammen und zeigt, wie diese Einzelergebnisse bei den Parteien unterschiedlich verteilt sind.
+provider:
+  name: drawingdata.net
+  level: community
+commercial: false
+urls:
+  home: https://www.drawingdata.net/eu2019/
+  docs: https://www.data.gv.at/applications/98769f16-60c3-4b20-b70d-cabf2d3e3f77
+access:
+  auth: unknown
+region: AT
+tags:
+  - verwaltung
+  - visualisierung
+builds_on:
+  - data-gv-at
+provenance:
+  source: datagvat
+  generated: human
+  added: 2026-12-21

@@ -1,0 +1,23 @@
+id: wiener-linien-rasperrypi-dashboard
+name: Wiener Linien RasperryPI dashboard
+type: project
+summary: Info table/dashboard for RaspberryPI 5 with e-ink display (Waveshare 2in7 V2) with necessary information like weather, home temperature and info about departures on surrounding stations
+provider:
+  name: auf data.gv.at gemeldet
+  level: community
+commercial: false
+urls:
+  home: https://github.com/vladmacaron/Raspi5Dashboard
+  docs: https://www.data.gv.at/applications/e429d1b0-1cd9-4cb6-86d3-0747eb6c5b30
+  repo: https://github.com/vladmacaron/Raspi5Dashboard
+access:
+  auth: unknown
+region: Wien
+tags:
+  - anwendung
+builds_on:
+  - wien-ogd
+provenance:
+  source: datagvat
+  generated: human
+  added: 2026-12-21

@@ -1,0 +1,26 @@
+id: feuerwehreinsatz-info
+name: Feuerwehreinsatz.info
+type: project
+summary: feuerwehreinsatz.info ist ein Service der FF Kuchl, Saalfelden und St. Johann und stellt in Echtzeit die notwendigen Informationen bei Alarmeinsätzen zur Verfügung. Dadurch kann der Einsatzort schneller aufgefunden werden.
+provider:
+  name: feuerwehreinsatz.info
+  level: community
+commercial: false
+urls:
+  home: https://feuerwehreinsatz.info
+  docs: https://www.data.gv.at/applications/2f6e2695-6b1b-4d94-8033-3f25769c2f5b
+access:
+  auth: unknown
+region: Salzburg
+tags:
+  - stadt
+  - mobile-app
+  - web-app
+builds_on:
+  - basemap-at
+  - land-salzburg-open-data
+  - bev-stichtagsdaten
+provenance:
+  source: datagvat
+  generated: human
+  added: 2026-12-21

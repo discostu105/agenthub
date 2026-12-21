@@ -1,0 +1,23 @@
+id: meine-wildtiersichtungen-in-oesterreich
+name: Meine Wildtiersichtungen in Österreich
+type: project
+summary: "Bestimmungsbuch für Säugetiere, Vögel, Schmetterlinge, Reptilien und Amphibien in Österreich. Aussagekräftigen Fotos unterstützen bei der Bestimmung, und für jede Art findet man Platz, um eigene Beobachtungen zu dokumentieren: Wann und wo das Tier gesehen wurde, unter welchen Bedingungen – und was dabei empfunden…"
+provider:
+  name: amazon.de
+  level: community
+commercial: false
+urls:
+  home: https://www.amazon.de/gp/product/3950588302
+  docs: https://www.data.gv.at/applications/6f2ece6b-1b0e-440e-92b4-aee2d2ad9929
+access:
+  auth: unknown
+region: AT
+tags:
+  - umwelt
+  - visualisierung
+builds_on:
+  - data-gv-at
+provenance:
+  source: datagvat
+  generated: human
+  added: 2026-12-21

@@ -1,0 +1,23 @@
+id: muell-checker
+name: Müll-Checker
+type: project
+summary: "Die App unterstützt beim richtigen Trennen von Müll und zeigt auch, wie Sie auf diesem Wege Geld sparen können: Denn in Salzburg tritt eine neue Müllgebührenverordnung in Kraft, die Abfalltrennung und -vermeidung – im Gegensatz zum aktuellen Modell – finanziell belohnen wird."
+provider:
+  name: app.offenerhaushalt.at
+  level: community
+commercial: false
+urls:
+  home: https://app.offenerhaushalt.at/salzburg/abfall/
+  docs: https://www.data.gv.at/applications/697bde21-4295-4daf-a579-e21f5bcd8423
+access:
+  auth: unknown
+region: Salzburg (Stadt)
+tags:
+  - umwelt
+  - web-app
+builds_on:
+  - stadt-salzburg-open-data
+provenance:
+  source: datagvat
+  generated: human
+  added: 2026-12-21

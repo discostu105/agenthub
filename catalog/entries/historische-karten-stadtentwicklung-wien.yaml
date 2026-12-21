@@ -1,0 +1,23 @@
+id: historische-karten-stadtentwicklung-wien
+name: Historische Karten & Stadtentwicklung Wien
+type: project
+summary: Schulprojekt zur Darstellung der Veränderung der Stadt Wien für die 4. Klasse einer Wiener Volksschule. Realisiert = konfiguriert mit dem WebAppBuilder von ArcGIS
+provider:
+  name: arcg.is
+  level: community
+commercial: false
+urls:
+  home: https://arcg.is/0OO4aO
+  docs: https://www.data.gv.at/applications/c2b5576b-0729-40f8-91b9-e449c3f84a7f
+access:
+  auth: unknown
+region: AT
+tags:
+  - stadt
+  - web-app
+builds_on:
+  - basemap-at
+provenance:
+  source: datagvat
+  generated: human
+  added: 2026-12-21

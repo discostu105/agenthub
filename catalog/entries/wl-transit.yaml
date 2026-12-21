@@ -1,0 +1,23 @@
+id: wl-transit
+name: wl-transit
+type: project
+summary: Wl-tranit ist eine simple Browser-Page, weiters gedacht als PWA, mit der man alle Abfahrtzeiten von Öffis der Wiener Linien in einem bestimmten Radius auf einen Blick sehen kann.
+provider:
+  name: auf data.gv.at gemeldet
+  level: community
+commercial: false
+urls:
+  home: https://github.com/hapqe/wl-transit
+  docs: https://www.data.gv.at/applications/0378ddff-be95-4e34-a74f-1963ba6e85a1
+  repo: https://github.com/hapqe/wl-transit
+access:
+  auth: unknown
+region: Wien
+tags:
+  - anwendung
+builds_on:
+  - wien-ogd
+provenance:
+  source: datagvat
+  generated: human
+  added: 2026-12-21

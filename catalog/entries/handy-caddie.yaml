@@ -1,0 +1,22 @@
+id: handy-caddie
+name: Handy Caddie
+type: project
+summary: Handy Caddie ist eine Golf-App für iPhone und Apple Watch. Sie kennt die Carry-Länge jedes Schlägers, zeigt die Entfernung zum Grün und führt die Scorekarte.
+provider:
+  name: handy-caddie.com
+  level: community
+commercial: false
+urls:
+  home: https://handy-caddie.com/
+  docs: https://www.data.gv.at/applications/1fe02ff2-3f8e-4d2c-ab52-0ce89fbfcadc
+access:
+  auth: unknown
+region: AT
+tags:
+  - stadt
+builds_on:
+  - basemap-at
+provenance:
+  source: datagvat
+  generated: human
+  added: 2026-12-21

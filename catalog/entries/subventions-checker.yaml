@@ -1,0 +1,23 @@
+id: subventions-checker
+name: Subventions-Checker
+type: project
+summary: Für die Darstellung der Subventionen und Förderungen der Städte Salzburg, Linz, Bregenz, Wels, Eisenstadt, Villach, Innsbruck und Graz wurde ein Datensatz mit Daten aus mehreren Jahren zusammengestellt. Die Darstellung erfolgt in Form einer Netzwerkgrafik.
+provider:
+  name: offenerhaushalt.at
+  level: community
+commercial: false
+urls:
+  home: https://www.offenerhaushalt.at/subventionen
+  docs: https://www.data.gv.at/applications/5c510c10-a576-43e4-9ba2-e157696a1810
+access:
+  auth: unknown
+region: Salzburg (Stadt)
+tags:
+  - wirtschaft
+  - visualisierung
+builds_on:
+  - stadt-salzburg-open-data
+provenance:
+  source: datagvat
+  generated: human
+  added: 2026-12-21

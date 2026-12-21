@@ -1,0 +1,28 @@
+id: mein-wien
+name: Mein Wien
+type: project
+summary: Mein Wien ist die individualisierte und personalisierte Service-Plattform für die Wienerinnen und Wiener. Hauptkategorien von Mein Wien sind "Mein Grätzl" - eine Zusammenfassung der angebotenen locationbased Services und "Meine Amtswege" - eine Zusammenfassung von modernen one-touch bzw.
+provider:
+  name: mein.wien.gv.at
+  level: community
+commercial: false
+urls:
+  home: https://mein.wien.gv.at
+  docs: https://www.data.gv.at/applications/009c5216-e203-480d-9e5b-a1a7a17456b7
+access:
+  auth: unknown
+region: Wien
+tags:
+  - bildung
+  - gesellschaft
+  - stadt
+  - wirtschaft
+  - gesundheit
+  - umwelt
+builds_on:
+  - basemap-at
+  - wien-ogd
+provenance:
+  source: datagvat
+  generated: human
+  added: 2026-12-21

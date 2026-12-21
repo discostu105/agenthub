@@ -1,0 +1,27 @@
+id: baederampel-wien
+name: Bäderampel Wien
+type: project
+summary: Im Sommer 2020 ist die Anzahl der verfügbaren Plätze pro Bad begrenzt. Die Bäderampel zeigt an, welche Bäder noch freie Plätze haben.
+provider:
+  name: wien.gv.at
+  level: community
+commercial: false
+urls:
+  home: https://www.wien.gv.at/baederampel
+  docs: https://www.data.gv.at/applications/bf4875ce-93db-4563-a214-dd24db5b12a1
+access:
+  auth: unknown
+region: Wien
+tags:
+  - bildung
+  - verwaltung
+  - stadt
+  - visualisierung
+  - web-app
+builds_on:
+  - wien-ogd
+  - basemap-at
+provenance:
+  source: datagvat
+  generated: human
+  added: 2026-12-21

@@ -1,0 +1,27 @@
+id: poibase
+name: POIbase
+type: project
+summary: POIbase ist eine kostenlose PC Software zur einfachen Installation von POIs auf dem Navigationssystem. POIbase erkennt automatisch das angeschlossene Navigationssystem und installiert genau das benötigte POI-Format. Die Software kann über die POIbase Webseite < heruntergeladen werden.
+provider:
+  name: pocketnavigation.de
+  level: community
+commercial: false
+urls:
+  home: https://www.pocketnavigation.de/pois/pois-der-stadt-wien/
+  docs: https://www.data.gv.at/applications/e28bc145-6da7-4402-a162-0f3b8521f9ad
+access:
+  auth: unknown
+region: Wien
+tags:
+  - mobilität
+  - wirtschaft
+  - umwelt
+  - bildung
+  - gesellschaft
+  - landwirtschaft
+builds_on:
+  - wien-ogd
+provenance:
+  source: datagvat
+  generated: human
+  added: 2026-12-21

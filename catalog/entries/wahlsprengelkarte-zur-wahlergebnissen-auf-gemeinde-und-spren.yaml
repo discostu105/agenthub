@@ -1,0 +1,28 @@
+id: wahlsprengelkarte-zur-wahlergebnissen-auf-gemeinde-und-spren
+name: Wahlsprengelkarte zur Wahlergebnissen auf Gemeinde- und Sprengelebene
+type: project
+summary: Die Karte zeigt die Wahlergebnisse der Wahlen seit 2005 auf Sprengel-Ebene und ermöglicht mit verschiedenen Darstellungsformen die Analyse der Daten. Verfügbar sind Karten der Städte Graz, Innsbruck, Wien, Salzburg und Steyr, sowie von Steiermark, Oberösterreich, Niederösterreich und Tirol.
+provider:
+  name: drawingdata.net
+  level: community
+commercial: false
+urls:
+  home: https://drawingdata.net/sprengel/
+  docs: https://www.data.gv.at/applications/e5966ffb-b329-436e-bae3-12e74a6dc1cf
+access:
+  auth: unknown
+region: Innsbruck
+tags:
+  - stadt
+  - verwaltung
+  - visualisierung
+  - datenaufbereitungstools
+builds_on:
+  - innsbruck-open-data
+  - graz-open-data
+  - land-steiermark-open-data
+  - wien-ogd
+provenance:
+  source: datagvat
+  generated: human
+  added: 2026-12-21

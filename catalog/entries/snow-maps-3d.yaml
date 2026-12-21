@@ -1,0 +1,24 @@
+id: snow-maps-3d
+name: Snow Maps 3D
+type: project
+summary: Snow Maps 3D bietet Ski- und Snowboarders eine detaillierte 3D-Landkarte mit Pisten- und Liftinformationen sowie Informationen zu POIs (ab der Saison 2018/2019) aktuell für über 150 Skigebiete weltweit. Mit dieser App findest du dich in jedem Skigebiet zurecht.
+provider:
+  name: auf data.gv.at gemeldet
+  level: community
+commercial: false
+urls:
+  home: https://itunes.apple.com/at/app/snow-maps-3d/id1159799940?l=de&mt=8
+  docs: https://www.data.gv.at/applications/c6d918f0-deb2-4abc-91aa-c94af5d12af1
+access:
+  auth: unknown
+region: Tirol
+tags:
+  - bildung
+  - mobile-app
+builds_on:
+  - land-tirol-open-data
+  - land-salzburg-open-data
+provenance:
+  source: datagvat
+  generated: human
+  added: 2026-12-21

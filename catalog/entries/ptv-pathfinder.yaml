@@ -1,0 +1,24 @@
+id: ptv-pathfinder
+name: PTV-Pathfinder
+type: project
+summary: Die gratis Anwendung beinhaltet eine komplette Linien- und Stationsübersicht der öffentlichen Verkehrsmittel in Wien. Autobus, Straßenbahn, U-Bahn und Lokalbahn! Mit der integrierten Echtzeitabfrage erhält man immer die aktuellen Abfahrtszeiten direkt auf sein Handy.
+provider:
+  name: eniex.at
+  level: community
+commercial: false
+urls:
+  home: https://www.eniex.at/ptv/
+  docs: https://www.data.gv.at/applications/da464e01-7b63-4f70-a452-30c2473ab4fc
+access:
+  auth: unknown
+region: Wien
+tags:
+  - mobilität
+  - web-app
+  - mobile-app
+builds_on:
+  - wien-ogd
+provenance:
+  source: datagvat
+  generated: human
+  added: 2026-12-21

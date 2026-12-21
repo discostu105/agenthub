@@ -1,0 +1,23 @@
+id: corona-ampel-des-sc-marchegg
+name: Corona-Ampel des SC Marchegg
+type: project
+summary: Auf den Seiten des Sportvereins wird den Besuchern der aktuelle Status der Corona-Ampel für sämtliche Orte, welche sich in der selben Spielklasse wie der SC Marchegg befinden, angezeigt.
+provider:
+  name: sc-marchegg.at
+  level: community
+commercial: false
+urls:
+  home: https://www.sc-marchegg.at/
+  docs: https://www.data.gv.at/applications/1f5b50c8-7bbe-4ab8-896d-05d8c91e28e1
+access:
+  auth: unknown
+region: AT
+tags:
+  - gesundheit
+  - visualisierung
+builds_on:
+  - data-gv-at
+provenance:
+  source: datagvat
+  generated: human
+  added: 2026-12-21

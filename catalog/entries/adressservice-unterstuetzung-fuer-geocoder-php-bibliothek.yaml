@@ -1,0 +1,24 @@
+id: adressservice-unterstuetzung-fuer-geocoder-php-bibliothek
+name: Adressservice-Unterstützung für geocoder-php Bibliothek
+type: project
+summary: Geocoder ist eine PHP Bibliothek, die bei der Entwicklung von geobasierten Applikationen unterstützt. Sie bietet einen Abstraktionslayer für Geokodierungs-Operationen sowie eine umfangreiche API. Um auch das OGD Wien Adressservice damit nutzen zu können, wurde die Bibliothek um einen zusätzlichen Adapter erweitert.
+provider:
+  name: auf data.gv.at gemeldet
+  level: community
+commercial: false
+urls:
+  home: https://github.com/geocoder-php/geocoder-extra
+  docs: https://www.data.gv.at/applications/54b95af9-e99e-4aa9-9aa3-0f991c351ec8
+  repo: https://github.com/geocoder-php/geocoder-extra
+access:
+  auth: unknown
+region: Wien
+tags:
+  - stadt
+  - tool
+builds_on:
+  - wien-ogd
+provenance:
+  source: datagvat
+  generated: human
+  added: 2026-12-21
