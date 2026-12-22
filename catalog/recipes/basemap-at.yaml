@@ -17,6 +17,26 @@ calls:
     returns:
       Bild: JPEG mit der Kachel
     expect_type: image/jpeg
+  - name: Kachel der grauen Karte
+    url: https://mapsneu.wien.gv.at/basemap/bmapgrau/normal/google3857/{z}/{y}/{x}.png
+    params:
+      z: { hint: "Zoomstufe, 0 bis 20.", example: 14 }
+      y: { hint: "Zeile der Kachel.", example: 5677 }
+      x: { hint: "Spalte der Kachel.", example: 8936 }
+    returns:
+      Bild: "PNG mit der Kachel, gut als ruhiger Hintergrund für eigene Daten"
+    expect_type: image/png
+  - name: Kachel des Geländes
+    url: https://mapsneu.wien.gv.at/basemap/bmapgelaende/grau/google3857/{z}/{y}/{x}.jpeg
+    params:
+      z: { hint: Zoomstufe., example: 14 }
+      y: { hint: "Zeile der Kachel.", example: 5677 }
+      x: { hint: "Spalte der Kachel.", example: 8936 }
+    returns:
+      Bild: JPEG mit dem schattierten Gelände
+    expect_type: image/jpeg
 pitfalls:
+  - Beim Gelände steht grau statt normal in der Adresse, sonst kommt 404.
+  - Außerhalb von Österreich gibt es keine Kacheln, der Server antwortet mit 404.
   - Die Zeile y steht vor der Spalte x. Die meisten anderen Kartendienste machen es umgekehrt.
   - Die Straßenkarte kommt als png, das Luftbild als jpeg. Die falsche Endung führt ins Leere.

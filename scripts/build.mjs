@@ -7,7 +7,7 @@ import { ROOT, CATALOG, loadEntries, catalogErrors, readJson, writeJson, slugify
 import { readChanges } from './changes.mjs';
 import { buildIndex } from '../mcp/search.mjs';
 import { LIVE_FOR } from '../mcp/live.mjs';
-import { loadRecipes, publishedCalls } from './recipes.mjs';
+import { loadRecipes, publishedCalls, guideMarkdown } from './recipes.mjs';
 
 const DIST = join(ROOT, 'dist');
 const config = readJson(join(ROOT, 'site.config.json'));
@@ -476,6 +476,7 @@ ${params.length ? `<h4>Angaben</h4>${list(params)}` : ''}
 ${tested(c)}`;
   }).join('\n')}
 ${e.pitfalls.length ? `<h3>Worauf man achten muss</h3><ul>${e.pitfalls.map((p) => `<li>${esc(p)}</li>`).join('')}</ul>` : ''}
+<p><a href="anleitung.md">Anleitung als Markdown</a>, zum Beispiel für einen KI-Agenten</p>
 </section>`;
 }
 
@@ -597,6 +598,7 @@ ${section('rueckmeldung', 'Rückmeldungen von Agenten', `<p>Mit <code>report_pro
 ${section('api', 'JSON-API', `<dl class="paths">
 ${row('api/v1/catalog.json', `Alle ${num(items.length)} Einträge mit Beschreibung, Adressen, Zugang, Status, Reihung und Verknüpfungen (<code>builds_on</code>, <code>used_by</code>)`)}
 ${row(`api/v1/entries/${sample.id}.json`, 'Ein einzelner Eintrag samt seiner Inhalte im Feld <code>resources</code> und fertiger Abfragen im Feld <code>calls</code>, falls es welche gibt. Die Kennung steht in der Adresse jeder Eintragsseite')}
+${row('e/geosphere-data-hub/anleitung.md', `Kurzanleitung als Markdown: getestete Abfragen, Parameter, Fallen und Lizenz. Gibt es für ${num(items.filter((e) => e.calls).length)} Quellen, auf deren Seite sie verlinkt ist`)}
 ${row('api/v1/resources.json', `Alle ${num(resourceCount)} Endpunkte, Kartenebenen und Datensätze der Quellen als kompakte Liste`)}
 ${row('api/v1/atlas.json', 'Die Daten hinter der Karte: Einträge, Themen, Gemeinden mit Koordinaten und Datensatzzahl')}
 ${row('api/v1/schema.json', 'JSON Schema eines Eintrags')}
@@ -1107,6 +1109,7 @@ function llmsTxt(items, full) {
 ## How to use it
 ${ask}
 - One entry with address pattern, access, licence, contents and, for many APIs, tested calls with pitfalls: ${SITE_URL}/api/v1/entries/{id}.json
+- Short guide in Markdown (tested calls, parameters, pitfalls, licence): ${SITE_URL}/e/{id}/anleitung.md, for ${items.filter((e) => e.calls).map((e) => e.id).join(', ')}
 - Everything at once: ${SITE_URL}/api/v1/catalog.json (about 1 MB, too large for most contexts; prefer the search). Schema: ${SITE_URL}/api/v1/schema.json
 - All ${num(items.reduce((n, e) => n + e.resources.length, 0))} endpoints, map layers and datasets of the sources: ${SITE_URL}/api/v1/resources.json
 
@@ -1160,6 +1163,7 @@ if (import.meta.url === `file://${process.argv[1]}`) {
   for (const e of items) {
     mkdirSync(join(DIST, 'e', e.id), { recursive: true });
     writeFileSync(join(DIST, 'e', e.id, 'index.html'), entryPage(e, byId, items, changeLog));
+    if (e.calls) writeFileSync(join(DIST, 'e', e.id, 'anleitung.md'), guideMarkdown(e, `${SITE_URL}/e/${e.id}/`));
     writeJson(join(DIST, 'api', 'v1', 'entries', `${e.id}.json`), e);
   }
   const slim = items.map(({ resources, sample, ...rest }) => rest);

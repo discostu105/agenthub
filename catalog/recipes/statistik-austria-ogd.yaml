@@ -1,0 +1,54 @@
+calls:
+  - name: Datensatz suchen
+    url: https://www.data.gv.at/api/hub/search/search?q={suchwort}&filter=dataset&facets=%7B%22publisher%22%3A%5B%22Statistik%20Austria%22%5D%7D&limit={anzahl}&includes=id,title,modified,distributions.access_url
+    params:
+      suchwort: { hint: "Wörter auf Deutsch. AND in Großbuchstaben dazwischen, sonst genügt eines davon.", example: verbraucherpreisindex AND 2025 }
+      anzahl: { hint: "Höchstzahl der Treffer, bis 1000.", example: 5 }
+    returns:
+      result.results[].title.de: Titel
+      result.results[].distributions[].access_url: "Adressen der Dateien. Die Kennung des Datensatzes ist der Dateiname ohne .csv, zum Beispiel OGD_vpi25c18_VPI_2025COICOP18_1"
+    expect: [result.count, result.results.0.title.de, result.results.0.distributions.0.access_url.0]
+  - name: Dateien eines Datensatzes auflisten
+    url: https://data.statistik.gv.at/ogd/json?dataset={datensatz}
+    params:
+      datensatz: { hint: Kennung aus der Suche., example: OGD_vpi25c18_VPI_2025COICOP18_1 }
+    returns:
+      title: Titel
+      notes: Was der Datensatz enthält
+      resources[].url: "Adressen aller Dateien: Daten, Spalten (_HEADER) und je eine Liste der Codes (_C-…)"
+      resources[].last_modified: Letzte Änderung
+    expect: [title, resources.0.url, resources.0.last_modified]
+  - name: Daten abrufen
+    url: https://data.statistik.gv.at/data/{datensatz}.csv
+    params:
+      datensatz: { hint: Kennung aus der Suche., example: OGD_vpi25c18_VPI_2025COICOP18_1 }
+    returns:
+      C-…: Spalten mit Codes, zum Beispiel VPIZR-202611 für November 2026
+      F-…: Spalten mit Werten, zum Beispiel F-VPIPZVJM für die Veränderung zum Vorjahresmonat in Prozent
+    expect_text: C-VPIZR-0;C-VPICOICOP18_5-0;F-VPIMZBM
+  - name: Bedeutung der Spalten
+    url: https://data.statistik.gv.at/data/{datensatz}_HEADER.csv
+    params:
+      datensatz: { hint: Kennung aus der Suche., example: OGD_vpi25c18_VPI_2025COICOP18_1 }
+    returns:
+      code: Name der Spalte in der Datendatei
+      name: Bedeutung auf Deutsch
+      en_name: Bedeutung auf Englisch
+    expect_text: F-VPIPZVJM;Prozent Vorjahresmonat
+  - name: Bedeutung der Codes einer Spalte
+    url: https://data.statistik.gv.at/data/{datensatz}_{spalte}.csv
+    params:
+      datensatz: { hint: Kennung aus der Suche., example: OGD_vpi25c18_VPI_2025COICOP18_1 }
+      spalte: { hint: Name einer Spalte mit C- am Anfang., example: C-VPICOICOP18_5-0 }
+    returns:
+      code: Code, wie er in den Daten steht
+      name: Bedeutung auf Deutsch
+      FK: Übergeordneter Code, falls es einen gibt
+    expect_text: VPICOICOP18-0;GESAMTINDEX
+pitfalls:
+  - Die Daten enthalten nur Codes. Ohne die Dateien _HEADER und _C-… ist nicht erkennbar, was eine Zeile bedeutet.
+  - Trennzeichen ist der Strichpunkt, Kommazahlen haben ein Komma (100,60000).
+  - Der Bevölkerungsstand enthält keine Summen. Die Einwohnerzahl einer Gemeinde ergibt sich erst aus der Summe über Alter und Geschlecht, und Wien ist in seine Bezirke zerlegt (GRGEMAKT-90101 und weitere).
+  - Manche Dateien sind groß. Der Bevölkerungsstand eines Jahres hat rund 18 MB und fast 400.000 Zeilen, einen Filter gibt es nicht.
+  - Der Bevölkerungsstand ist für jedes Jahr ein eigener Datensatz, etwa OGD_bevstandjbab2002_BevStand_2026.
+  - Bei einer unbekannten Kennung antwortet /ogd/json mit HTTP 200 und leerem Inhalt, /data mit 404.

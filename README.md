@@ -124,6 +124,7 @@ Der Zwischenspeicher lebt nur im Speicher einer Worker-Instanz. Live-Abfragen si
 
 - `npm run recipes` ruft täglich jedes Beispiel auf und prüft, ob die versprochenen Felder noch da sind. Das Ergebnis steht in `catalog/recipe-status.json`.
 - `get_entry` liefert sie in den Feldern `calls` und `pitfalls`, die Eintragsseite zeigt sie unter „Fertige Abfragen“.
+- Der Build schreibt jede Anleitung auch als Markdown nach `e/<kennung>/anleitung.md`. `llms.txt` nennt, für welche Quellen es sie gibt.
 - In `pitfalls` gehört nur, was jemand an der echten API nachgeprüft hat.
 
 **Rückmeldungen** (`mcp/feedback.mjs`): `report_problem` und `suggest_entry` schreiben in einen kleinen Speicher (Durable Object), den die tägliche Pipeline über `GET /api/v1/feedback` liest (`scripts/feedback.mjs`).

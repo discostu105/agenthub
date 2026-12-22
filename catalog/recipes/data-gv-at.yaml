@@ -2,8 +2,8 @@ calls:
   - name: Datensätze suchen
     url: https://www.data.gv.at/api/hub/search/search?q={suchwort}&filter=dataset&limit={anzahl}&page={seite}&includes=id,title,description,distributions.access_url,distributions.format
     params:
-      suchwort: { hint: Ein oder mehrere Wörter auf Deutsch., example: baumkataster graz }
-      anzahl: { hint: Treffer je Seite., example: 3 }
+      suchwort: { hint: "Wörter auf Deutsch. AND in Großbuchstaben dazwischen, wenn alle vorkommen müssen.", example: baumkataster AND graz }
+      anzahl: { hint: "Treffer je Seite, höchstens 1000.", example: 3 }
       seite: { hint: Beginnt bei 0., example: 0 }
     returns:
       result.count: Zahl aller Treffer
@@ -12,6 +12,17 @@ calls:
       result.results[].distributions[].access_url: Adressen der Dateien oder Dienste, als Liste
       result.results[].distributions[].format.label: Dateiformat
     expect: [result.count, result.results.0.id, result.results.0.title.de, result.results.0.distributions.0.access_url.0]
+  - name: Datensätze einer Stelle suchen
+    url: https://www.data.gv.at/api/hub/search/search?q={suchwort}&filter=dataset&facets=%7B%22publisher%22%3A%5B%22{stelle}%22%5D%7D&limit={anzahl}&includes=id,title,distributions.access_url,distributions.format
+    params:
+      suchwort: { hint: Wörter auf Deutsch., example: baum }
+      stelle: { hint: "Name der Stelle, genau wie im Portal geschrieben.", example: Stadt Wien }
+      anzahl: { hint: "Höchstzahl der Treffer, bis 1000.", example: 3 }
+    returns:
+      result.count: Zahl aller Treffer
+      result.results[].title.de: Titel
+      result.results[].distributions[].access_url: Adressen der Dateien oder Dienste, als Liste
+    expect: [result.count, result.results.0.id, result.results.0.distributions.0.access_url.0]
   - name: Einen Datensatz abrufen
     url: https://www.data.gv.at/api/hub/search/datasets/{id}
     params:
@@ -21,5 +32,8 @@ calls:
       result.distributions[]: Dateien und Dienste mit Adresse, Format und Lizenz
     expect: [result.title.de, result.distributions.0.access_url]
 pitfalls:
+  - Mehrere Wörter sind mit ODER verknüpft. „baumkataster graz“ findet über 1.200 Datensätze, „baumkataster AND graz“ genau einen. Kleingeschriebenes and wirkt nicht.
+  - Eine falsch geschriebene Stelle liefert null Treffer, keinen Fehler.
+  - Manche Titel gibt es nur unter title.en, title.de fehlt dann.
   - Mit includes bleibt die Antwort klein. Die lange Liste facets kommt trotzdem mit und kann ignoriert werden.
   - Das Portal verlinkt nur. Die Daten liegen bei den Stellen, die sie anbieten, und manche Links sind veraltet.
