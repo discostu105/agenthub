@@ -1,0 +1,38 @@
+id: geosphere-austria-plus
+name: GeoSphere Austria Plus
+type: project
+summary: Home-Assistant-Integration für Wetterbedingungen, Stunden- und Tagesvorhersagen, Unwetterwarnungen und Luftqualität in Österreich auf Basis des GeoSphere Austria DataHub. Damit lassen sich Wetteranzeigen, Unwetter-Benachrichtigungen und PV-Steuerungen in Home Assistant bauen.
+provider:
+  name: coding-pagro
+  level: community
+commercial: false
+ai: false
+urls:
+  home: https://github.com/coding-pagro/GeoSphere-Austria-Plus
+  repo: https://github.com/coding-pagro/GeoSphere-Austria-Plus
+access:
+  auth: none
+  license: MIT
+  formats:
+    - JSON
+    - YAML
+region: AT
+tags:
+  - home-assistant
+  - wetter
+  - geosphere
+  - weather-forecast
+  - hacs
+keywords:
+  - weather forecast
+  - home assistant
+  - weather warnings
+  - air quality
+  - tawes weather station
+  - precipitation
+  - weather integration
+  - hacs integration
+provenance:
+  source: github
+  generated: llm
+  added: 2026-12-22

@@ -1,0 +1,36 @@
+id: martas-magpys-automated-real-time-acquisition-system
+name: MARTAS - MagPys Automated Real Time Acquisition System
+type: project
+summary: MARTAS ist ein Python-Paket für zuverlässige Echtzeit-Datenerfassung und -übertragung von Zeitreihen-Messgeräten, besonders für geomagnetische Observatorien. Damit lassen sich Messnetze mit Überwachung, Datenkennzeichnung, Benachrichtigungen und Archivierung aufbauen.
+provider:
+  name: geomagpy (R. Leonhardt, R. Mandl, R. Bailey; Codebeiträge u. a. GeoSphere Austria)
+  level: forschung
+commercial: false
+ai: false
+urls:
+  home: https://github.com/geomagpy/MARTAS
+  repo: https://github.com/geomagpy/MARTAS
+  docs: https://geomagpy.github.io/MARTAS
+access:
+  auth: none
+  license: GPL-3.0
+region: AT
+tags:
+  - echtzeitdaten
+  - geomagnetik
+  - sensornetz
+  - python
+  - zeitreihen
+keywords:
+  - real-time data acquisition
+  - geomagnetic observatory
+  - sensor network
+  - timeseries monitoring
+  - data logging
+  - python package
+  - data archiving
+  - geophysics
+provenance:
+  source: github
+  generated: llm
+  added: 2026-12-22

@@ -1,0 +1,35 @@
+id: predstorm
+name: Predstorm
+type: project
+summary: Python-Code zur Vorhersage des Sonnenwinds und geomagnetischer Stürme, basierend auf Raumsonden am Sonne-Erde-Lagrange-Punkt L1 und L5. Damit lassen sich Prognosen für Dst-, Kp- und Polarlichtleistung erstellen.
+provider:
+  name: Austrian Space Weather Office (Helio4Cast), GeoSphere Austria
+  level: forschung
+commercial: false
+ai: false
+urls:
+  home: https://github.com/helioforecast/Predstorm
+  repo: https://github.com/helioforecast/Predstorm
+access:
+  auth: none
+  license: MIT
+  formats:
+    - pickle
+region: AT
+tags:
+  - weltraumwetter
+  - sonnenwind
+  - space-weather
+keywords:
+  - space weather
+  - solar wind forecast
+  - geomagnetic storm
+  - dst index
+  - kp index
+  - aurora forecast
+  - heliophysics
+  - python
+provenance:
+  source: github
+  generated: llm
+  added: 2026-12-22

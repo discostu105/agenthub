@@ -1,0 +1,40 @@
+id: heliocats
+name: heliocats
+type: project
+summary: Python-Code zur Erstellung und Analyse von Katalogen interplanetarer koronaler Massenauswürfe (ICMEs) und HI-CME-Ankunftskatalogen. Damit lassen sich Weltraumwetter-Ereignisse auswerten und die ICMECAT-Daten in Formaten wie CSV, JSON oder XLSX weiterverarbeiten.
+provider:
+  name: Christian Möstl, Emma Davies, Eva Weiler (Austrian Space Weather Office, GeoSphere Austria)
+  level: forschung
+commercial: false
+ai: false
+urls:
+  home: https://github.com/cmoestl/heliocats
+  repo: https://github.com/cmoestl/heliocats
+access:
+  auth: none
+  license: MIT
+  formats:
+    - csv
+    - json
+    - xlsx
+    - html
+    - hdf5
+region: AT
+tags:
+  - heliophysik
+  - weltraumwetter
+  - solarstürme
+  - forschung
+keywords:
+  - space weather
+  - solar storms
+  - coronal mass ejections
+  - icme catalog
+  - heliophysics
+  - python
+  - geosphere austria
+  - solar wind
+provenance:
+  source: github
+  generated: llm
+  added: 2026-12-22

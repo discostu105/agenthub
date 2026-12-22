@@ -62,5 +62,65 @@
   "https://github.com/monheritier/vienna-city-in-motion": {
     "reason": "Modell: Research atlas and scenario study (PDF plus supporting QGIS files); it is not primarily a software project, API or data service",
     "date": "2026-12-21"
+  },
+  "https://github.com/earthobservations/wetterdienst": {
+    "reason": "Modell: No clear Austria focus: Wetterdienst is a worldwide weather library covering 24 national services, with GeoSphere Austria as only one provider among many, and its examples centre on DWD (Germany).",
+    "date": "2026-12-22"
+  },
+  "https://github.com/seevee/weather_alerts_card": {
+    "reason": "Modell: Multi-provider Home Assistant weather card with no Austria focus; GeoSphere Austria is only one of about fourteen alert sources",
+    "date": "2026-12-22"
+  },
+  "https://github.com/Pat0chat/meteocompare": {
+    "reason": "Modell: Keine klare Österreich-Bindung: Die Android-App vergleicht Wettermodelle weltweit, und Österreich wird nur einmal am Rande als nicht eingebundenes Modell (GeoSphere AROME Austria) erwähnt.",
+    "date": "2026-12-22"
+  },
+  "https://github.com/fhempy/fhempy": {
+    "reason": "Modell: General-purpose FHEM smart-home binding; Austrian integrations (GeoSphere, Wiener Linien, Wiener Netze, energie.gv.at) are only a few of 94 modules, so there is no clear Austria focus",
+    "date": "2026-12-22"
+  },
+  "https://github.com/clemensv/real-time-sources": {
+    "reason": "Modell: Multi-source collection of feeders for many countries; no clear Austria relation (Austria not evidently covered) and it is a general repository of real-time feeders rather than an Austrian project",
+    "date": "2026-12-22"
+  },
+  "https://github.com/HenrysCat/CYD-Weather-Dashboard": {
+    "reason": "Modell: Kein klarer Österreich-Bezug: Das Projekt ist eine allgemeine Wetter-Firmware für ein ESP32-Display, Österreich wird nur als eine von 20 Wetterdatenquellen (GeoSphere) erwähnt.",
+    "date": "2026-12-22"
+  },
+  "https://github.com/bartkrauler/Regenschirm": {
+    "reason": "Modell: Global weather app covering about 30 countries; Austria is only one of many providers, so there is no clear Austria focus",
+    "date": "2026-12-22"
+  },
+  "https://github.com/KaHu85/HA-Hofman-Energy-Dashboard-avarma-heatpump": {
+    "reason": "Modell: Kein klarer Österreich-Bezug: Die Home-Assistant-Integration für Avarma-Wärmepumpen ist nicht österreichspezifisch, Österreich wird nur einmal beiläufig bei der Wetterdienst-Empfehlung erwähnt.",
+    "date": "2026-12-22"
+  },
+  "https://github.com/roe-dl/weewx-DWD": {
+    "reason": "Modell: Kein klarer Österreich-Bezug: Das Werkzeug ist auf Deutschland (DWD) ausgerichtet, GeoSphere Austria/ZAMG ist nur einer von vielen internationalen Datenanbietern.",
+    "date": "2026-12-22"
+  },
+  "https://github.com/SysAdminDoc/ZeusWatch": {
+    "reason": "Modell: Global Android weather app; Austria appears only as one of many forecast sources (GeoSphere Austria), so there is no clear Austria focus",
+    "date": "2026-12-22"
+  },
+  "https://github.com/M3Works/metloom": {
+    "reason": "Modell: No clear Austria relation: metloom is a general Python library focused mainly on US snow and weather sources, and GEOSPHERE Austria is only one of about eleven listed data sources.",
+    "date": "2026-12-22"
+  },
+  "https://github.com/juju35/ha-weather-card": {
+    "reason": "Modell: No clear Austria relation: a generic Home Assistant weather card focused on French services, where GeoSphere Austria is only one of many optional warning sources.",
+    "date": "2026-12-22"
+  },
+  "https://github.com/seevee/cap_alerts": {
+    "reason": "Modell: Kein klarer Österreichbezug: Österreich ist nur einer von rund neun Anbietern (GeoSphere) in einer global ausgerichteten Home-Assistant-Integration für Wetter- und Gefahrenwarnungen.",
+    "date": "2026-12-22"
+  },
+  "https://github.com/paperlesspaper/integrations": {
+    "reason": "Modell: General ePaper integration collection (paperlesspaper, Germany-focused); Austria is only one minor integration among many, so there is no clear Austria relation for this repository.",
+    "date": "2026-12-22"
+  },
+  "https://github.com/dandjo/openhab-widgets": {
+    "reason": "Modell: No clear Austria relation: general openHAB UI widgets from a personal installation; GeoSphere Austria appears only as one weather-warning data source among many.",
+    "date": "2026-12-22"
   }
 }

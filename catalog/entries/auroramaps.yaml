@@ -1,0 +1,37 @@
+id: auroramaps
+name: auroramaps
+type: project
+summary: Python-Implementierung des Polarlicht-Modells OVATION Prime 2010, die Vorhersagen aus Sonnenwinddaten berechnet. Damit lassen sich Polarlicht-Karten und Animationen für Nordhemisphäre, Europa und Nordamerika erzeugen.
+provider:
+  name: Austrian Space Weather Office, GeoSphere Austria
+  level: forschung
+commercial: false
+ai: false
+urls:
+  home: https://github.com/helioforecast/auroramaps
+  repo: https://github.com/helioforecast/auroramaps
+access:
+  auth: none
+  license: LGPL-3.0
+  formats:
+    - gif
+    - mp4
+region: AT
+tags:
+  - polarlicht
+  - weltraumwetter
+  - python
+  - sonnenwind
+keywords:
+  - aurora forecast
+  - northern lights
+  - space weather
+  - solar wind
+  - polar lights
+  - ovation prime
+  - geomagnetic
+  - python
+provenance:
+  source: github
+  generated: llm
+  added: 2026-12-22

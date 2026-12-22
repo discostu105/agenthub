@@ -1,0 +1,34 @@
+id: geosphere-austria-forecast-home-assistant-integration-fuer-w
+name: GeoSphere Austria Forecast – Home-Assistant-Integration für Wetterprognosen
+type: project
+summary: Home-Assistant-Integration mit stündlichen Wetterprognosen des GeoSphere-Austria-Modells (ca. 1 km Auflösung) für beliebige Orte in Österreich. Damit lassen sich Dashboards und Automationen bauen, etwa zum Einfahren von Markisen bei Windböen.
+provider:
+  name: Ziykuna
+  level: community
+commercial: false
+ai: false
+urls:
+  home: https://github.com/Ziykuna/ha-geosphere-austria-forecast
+  repo: https://github.com/Ziykuna/ha-geosphere-austria-forecast
+access:
+  auth: none
+  license: Apache-2.0
+region: AT
+tags:
+  - home-assistant
+  - wetter
+  - geosphere
+  - prognose
+keywords:
+  - weather forecast
+  - home assistant
+  - austria weather
+  - hourly forecast
+  - geosphere
+  - zamg
+  - smart home
+  - weather integration
+provenance:
+  source: github
+  generated: llm
+  added: 2026-12-22

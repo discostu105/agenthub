@@ -1,0 +1,41 @@
+id: openwebmap
+name: OpenWebMap
+type: project
+summary: Open-Source-Kartendienst auf OpenStreetMap mit Suche, Routing und Live-Verkehr für mehrere Länder, darunter Österreich. Für Österreich gibt es Wetterwarnungen von GeoSphere Austria, aber noch keinen Live-Verkehr.
+provider:
+  name: JannikHerter
+  level: community
+commercial: false
+ai: false
+urls:
+  home: https://openwebmap.org
+  repo: https://github.com/JannikHerter/openwebmap
+  docs: https://openwebmap.org
+access:
+  auth: none
+  license: AGPL-3.0
+  formats:
+    - PMTiles
+    - GTFS
+    - DATEX II
+    - GBFS
+region: AT
+tags:
+  - openstreetmap
+  - routing
+  - karte
+  - verkehr
+  - open-source
+keywords:
+  - web map
+  - openstreetmap
+  - routing
+  - live traffic
+  - weather warnings
+  - geosphere austria
+  - public transport
+  - offline maps
+provenance:
+  source: github
+  generated: llm
+  added: 2026-12-22
