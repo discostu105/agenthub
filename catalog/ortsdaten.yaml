@@ -189,6 +189,7 @@ questions:
       Finde heraus, was ein Haushalt in {name} für Wasser, Kanal und Müll zahlt. Suche die neuesten Gebührenverordnungen
       und lies die Beträge aus dem Text. Gebühren stehen manchmal auch in einer „Hebesatzverordnung“. Nimm die Sätze, die als Nächstes gelten oder gerade gelten, und sag dazu, ab wann.
       Vergleiche sie mit den genannten Gemeinden und rechne Wasser und Kanal für 100 Kubikmeter im Jahr, mit Zähler- und Grundgebühren und mit Umsatzsteuer.
+      Verrechnet eine Gemeinde auch nach Wohnfläche, nimm 150 Quadratmeter an und sag das dazu.
       Steht nicht da, ob sie enthalten ist, sag das. Beim Müll nenne nur die Tarife, weil jede Gemeinde anders abrechnet. Zeige auch, was sich gegenüber der vorigen Verordnung ändert, wenn sie im RIS steht.
   - text: Wie steht es um die Finanzen, verglichen mit ähnlich großen Gemeinden?
     needs: [haushalt]
