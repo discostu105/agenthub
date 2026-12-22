@@ -11,6 +11,7 @@ import { placesCsv, PLACE_CREDIT } from '../mcp/orte.mjs';
 import { loadPlaceData, placeFinder } from './gemeinden.mjs';
 import { loadFigures } from './kennzahlen.mjs';
 import { finder, placeData, placeOf, placeIndex, placePage, placeSlugs } from './ortsseiten.mjs';
+import { exampleIndex, examplePages } from './beispielseiten.mjs';
 import { loadRecipes, publishedCalls, guideMarkdown } from './recipes.mjs';
 
 const DIST = join(ROOT, 'dist');
@@ -204,10 +205,9 @@ ${body}
 </main>`;
 }
 
-const NAV = [['katalog', 'Katalog', '#katalog'], ['ort', 'Orte', 'ort/'], ['karte', 'Karte', 'atlas/'], ['entwickler', 'Für Entwickler', 'entwickler/'], ['ueber', 'Über', 'ueber/']];
+const NAV = [['katalog', 'Katalog', '#katalog'], ['ort', 'Orte', 'ort/'], ['karte', 'Karte', 'atlas/'], ['beispiele', 'Beispiele', 'beispiele/'], ['entwickler', 'Für Entwickler', 'entwickler/'], ['ueber', 'Über', 'ueber/']];
 // Side pages about the data itself. They are linked from the foot of every page and explained on "Über", not in the menu.
 const REPORTS = [
-  ['beispiele', 'Beispiel: Trinkbrunnen je Bezirk', 'Wie man Quellen über die Gemeindekennziffer verbindet, mit fertigem Code.'],
   ['lebensdauer', 'Was aus den Apps wurde', 'Wie viele der auf data.gv.at gemeldeten Anwendungen heute noch antworten.'],
   ['tote-links', 'Tote Links auf data.gv.at', 'Welche Datensätze auf Server verweisen, die es nicht gibt.'],
   ['aenderungen', 'Änderungen an den Quellen', 'Was die Quellen neu anbieten oder nicht mehr anbieten, auch als Feed.'],
@@ -1055,13 +1055,14 @@ function examplePage({ run, rows }, code) {
   return page({
     title: `Trinkbrunnen je Einwohner in Wien | ${config.title}`,
     description: 'Ein Beispiel, das Geodaten der Stadt Wien mit Einwohnerzahlen der Statistik Austria verbindet. Mit fertigem Python-Code.',
-    root: '../',
+    root: '../../',
     active: 'beispiele',
     body: sub({
-      root: '../',
+      root: '../../',
+      crumbs: '<a href="../">Beispiele</a>',
       title: 'Trinkbrunnen je Einwohner in Wien',
       lede: `Im ${n1}. Bezirk (${esc(first)}) kommen ${de(rows[0].per_10000, 1)} Trinkbrunnen auf 10.000 Einwohner, im ${n2}. (${esc(last)}) nur ${de(rows.at(-1).per_10000, 1)}. Das Beispiel zeigt, wie man zwei Anbieter über einen gemeinsamen Schlüssel verbindet.`,
-      links: LINKS([['Code herunterladen', 'trinkbrunnen.py'], ['Ergebnis als JSON', '../api/v1/beispiele.json']]),
+      links: LINKS([['Code herunterladen', '../trinkbrunnen.py'], ['Ergebnis als JSON', '../../api/v1/beispiele.json']]),
       body: `${section('ergebnis', 'Ergebnis', `<table class="tbl">
 <thead><tr><th>Bezirk</th><th class="n">Brunnen</th><th class="n">Einwohner</th><th class="n">je 10.000</th></tr></thead>
 <tbody>
@@ -1071,9 +1072,9 @@ ${rows.map((r) => `<tr><td>${esc(parts(r).join('. '))}</td><td class="n">${de(r.
 </table>
 <p>Gerechnet am ${new Date(run).toLocaleDateString('de-AT')}. Quellen: Stadt Wien – data.wien.gv.at, Statistik Austria – data.statistik.gv.at, beide CC BY 4.0.</p>`)}
 ${section('weg', 'So hängt es zusammen', `<ol>
-<li>Die Stadt Wien liefert <a href="../e/wien-ogd/">Brunnen und Bezirksgrenzen</a>. Ein Brunnen kennt seinen Bezirk nicht, also prüft das Programm, in welcher Fläche er liegt.</li>
-<li>Jede Bezirksgrenze trägt im Feld <code>STATAUSTRIA_GEM_CODE</code> die Gemeindekennziffer der <a href="../e/statistik-austria-ogd/">Statistik Austria</a>, etwa 90701 für Neubau.</li>
-<li>Unter derselben Kennziffer steht die Einwohnerzahl in <a href="../api/v1/orte.json"><code>orte.json</code></a>.</li>
+<li>Die Stadt Wien liefert <a href="../../e/wien-ogd/">Brunnen und Bezirksgrenzen</a>. Ein Brunnen kennt seinen Bezirk nicht, also prüft das Programm, in welcher Fläche er liegt.</li>
+<li>Jede Bezirksgrenze trägt im Feld <code>STATAUSTRIA_GEM_CODE</code> die Gemeindekennziffer der <a href="../../e/statistik-austria-ogd/">Statistik Austria</a>, etwa 90701 für Neubau.</li>
+<li>Unter derselben Kennziffer steht die Einwohnerzahl in <a href="../../api/v1/orte.json"><code>orte.json</code></a>.</li>
 </ol>`)}
 ${section('fallen', 'Worauf man achten muss', `<ul>
 <li>Die Ebene heißt Trinkbrunnen, enthält aber auch Zierbrunnen, Spielbrunnen und Nebelduschen. Gezählt werden hier nur Trinkbrunnen und Trinkhydranten. Auslaufbrunnen sind nicht dabei.</li>
@@ -1263,8 +1264,16 @@ if (import.meta.url === `file://${process.argv[1]}`) {
   const examples = readJson(join(CATALOG, 'beispiele.json'));
   writeJson(join(DIST, 'api', 'v1', 'beispiele.json'), examples);
   mkdirSync(join(DIST, 'beispiele'), { recursive: true });
-  cpSync(join(ROOT, 'beispiele', 'trinkbrunnen.py'), join(DIST, 'beispiele', 'trinkbrunnen.py'));
-  writeFileSync(join(DIST, 'beispiele', 'index.html'), examplePage(examples.trinkbrunnen, readFileSync(join(ROOT, 'beispiele', 'trinkbrunnen.py'), 'utf8')));
+  const code = (id) => readFileSync(join(ROOT, 'beispiele', `${id}.py`), 'utf8');
+  const prompt = (gkz, question) => placeData(orte.places.find((p) => p.code === gkz), { orte, data: placeInfo, definitions, slugs, items, ready }).questions.find((q) => q.question === question).prompt;
+  const examplesShown = [...examplePages({ h, examples, code, prompt, siteUrl: SITE_URL }),
+    { id: 'trinkbrunnen', title: 'Trinkbrunnen je Einwohner in Wien', short: 'Karten der Stadt Wien mit den Einwohnerzahlen der Statistik Austria verbunden.', html: examplePage(examples.trinkbrunnen, code('trinkbrunnen')) }];
+  for (const e of examplesShown) {
+    writeFileSync(join(DIST, 'beispiele', `${e.id}.py`), code(e.id));
+    mkdirSync(join(DIST, 'beispiele', e.id), { recursive: true });
+    writeFileSync(join(DIST, 'beispiele', e.id, 'index.html'), e.html);
+  }
+  writeFileSync(join(DIST, 'beispiele', 'index.html'), exampleIndex(examplesShown, { h }));
   writeFileSync(join(DIST, 'llms.txt'), llmsTxt(items, false));
   writeFileSync(join(DIST, 'llms-full.txt'), llmsTxt(items, true));
   writeFileSync(join(DIST, 'api', 'v1', 'atlas.json'), JSON.stringify(atlasData(items)));

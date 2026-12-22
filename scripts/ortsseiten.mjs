@@ -33,7 +33,7 @@ export function spans(years) {
 }
 
 const sh = (text) => `'${text.replaceAll("'", "'\\''")}'`;
-export const commandFor = (url, pattern) => (pattern ? `curl -s ${sh(url)} | sed -nE -e 1p -e ${sh(`/${pattern}/p`)}` : `curl -s ${sh(url)}`);
+export const commandFor = (url, pattern, headless) => (pattern ? `curl -s ${sh(url)} | sed -nE ${headless ? '' : '-e 1p '}-e ${sh(`/${pattern}/p`)}` : `curl -s ${sh(url)}`);
 
 function promptFor(q, p, used, peers, asOf) {
   const list = used.map((s, i) => `${i + 1}. ${s.name} (${s.years ?? 'laufend'}): ${s.text}
@@ -55,7 +55,7 @@ export function placeData(p, { orte, data, definitions, slugs, items, ready }) {
     const station = s.station && near(orte[s.station], p)[0];
     return {
       id: s.id, theme: s.theme, name: s.name, text: s.text, years: s.years, source: s.entry, url, size: s.size,
-      filter: s.row ? rowPattern(s, p) : undefined, command: s.type ? undefined : commandFor(url, s.row && rowPattern(s, p)),
+      filter: s.row ? rowPattern(s, p) : undefined, command: s.type ? undefined : commandFor(url, s.row && rowPattern(s, p), s.headless),
       station: station ? { name: station.name, distance_km: station.distance_km, altitude_m: station.altitude_m } : undefined,
       note: s.note, failing: data.failing[s.id] ? true : undefined,
     };

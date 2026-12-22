@@ -209,6 +209,28 @@ a.heromap:hover .heromapcta { border-color: #fff; background: #fff; color: var(-
   .curve text { font-size: 25px; }
 }
 
+/* One bar per year, on the pages of the examples */
+.ybars { display: block; width: 100%; height: auto; overflow: visible; }
+.ybars text { fill: var(--ink); font-size: 10.5px; font-weight: 550; font-variant-numeric: tabular-nums; }
+.ybars .year { fill: var(--muted); font-weight: 400; }
+.ybars .base { stroke: var(--edge-2); }
+.ybars .pt { outline: none; }
+.ybars .hit { fill: transparent; }
+.ybars .bar { fill: var(--acc); }
+.ybars .pale .bar { opacity: 0.38; }
+.ybars .tip { opacity: 0; pointer-events: none; }
+.ybars .pt:is(:hover, :focus-visible) .tip { opacity: 1; }
+.ybars .pt:is(:hover, :focus-visible) .bar { fill: var(--ink); opacity: 1; }
+.ybars:has(.pt:is(:hover, :focus-visible)) .ends { opacity: 0; }
+.flegend i.pale { opacity: 0.38; }
+.chart .note { margin: 0.9rem 0 0; font-size: 0.875rem; color: var(--muted); }
+.examples { display: grid; gap: 0.6rem; margin: 0; padding: 0; list-style: none; }
+.examples a { display: grid; gap: 0.15rem; padding: 0.9rem 1.1rem; border: 1px solid var(--edge); border-radius: 12px; background: var(--raise); color: var(--ink); text-decoration: none; }
+.examples a:hover { border-color: var(--edge-2); background: var(--hover); }
+.examples b { font-weight: 600; }
+.examples span { color: var(--muted); }
+@media (max-width: 40rem) { .ybars text { font-size: 24px; } }
+
 /* A municipality: questions and sources, each folded to one line */
 .place h3 { margin: 2rem 0 0.6rem; font-size: 1.0625rem; font-weight: 600; }
 .place h3:first-child { margin-top: 0; }

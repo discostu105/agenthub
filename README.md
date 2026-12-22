@@ -133,7 +133,7 @@ Der Zwischenspeicher lebt nur im Speicher einer Worker-Instanz. Live-Abfragen si
 - Die ganze Liste gibt es als `api/v1/orte.json` und für Tabellenprogramme als `api/v1/orte.csv`.
 - Postleitzahlen und Ortsteile fehlen absichtlich: Sie passen nicht eindeutig zu Gemeinden.
 
-**Beispiele** (`beispiele/`): Programme, die mehrere Quellen verbinden. `npm run beispiele` führt sie täglich aus und schreibt das Ergebnis nach `catalog/beispiele.json`, die Website zeigt es unter `/beispiele/`.
+**Beispiele** (`beispiele/`): Programme, die mehrere Quellen verbinden. `npm run beispiele` läuft täglich, führt fällige Programme aus und schreibt das Ergebnis nach `catalog/beispiele.json`. Schlägt eines fehl, bleibt das letzte Ergebnis stehen. Die Website zeigt die Beispiele unter `/beispiele/`, gebaut in `scripts/beispielseiten.mjs`. Die Gebühren im Beispiel `verordnungen` sind von Hand aus den Verordnungen übernommen und geprüft, sie erneuern sich nicht von selbst.
 
 **Gemeindeseiten** (`/ort/<name>/`, `api/v1/orte/<kennziffer>.json`): zeigen je Gemeinde und Wiener Bezirk, welche Daten es gibt, was fehlt und welche Fragen man damit beantworten kann.
 

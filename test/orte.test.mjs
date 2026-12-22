@@ -5,7 +5,7 @@ import { CATALOG, readJson } from '../scripts/lib.mjs';
 import { describePlace, resolvePlace, placesCsv } from '../mcp/orte.mjs';
 import { handleRpc } from '../mcp/worker.mjs';
 import { boundsOf, reporting, sumPopulation, toPlaces } from '../scripts/orte.mjs';
-import { readRows } from '../scripts/beispiele.mjs';
+import { readClimate, readPupils, readRows } from '../scripts/beispiele.mjs';
 
 const data = readJson(join(CATALOG, 'orte.json'));
 const codes = (query, limit) => resolvePlace(data, { query, limit }).matches.map((m) => m.code);
@@ -87,4 +87,15 @@ test('a place leads to its page and to everything known about it', () => {
   const m = describePlace(p, { ...data, site: 'https://x.at' }, []);
   assert.equal(m.data, `https://x.at/api/v1/orte/${p.code}.json`);
   assert.equal(m.page, 'https://x.at/ort/bregenz/');
+});
+
+test('results of the examples are read or refused', () => {
+  const years = Array.from({ length: 92 }, (_, i) => `${1931 + i},365,5,80,3202`).join('\n');
+  assert.deepEqual(readClimate(`kopf\n${years}`)[0], { year: 1931, days: 365, hot: 5, frost: 80, site: '3202' });
+  assert.throws(() => readClimate('kopf\n1931,365,5,80,3202'));
+  assert.throws(() => readClimate('kopf\n<html>'));
+  const classes = Array.from({ length: 20 }, (_, i) => `${2006 + i},20,Kinder in der ersten Klasse`);
+  const next = Array.from({ length: 6 }, (_, i) => `${2026 + i},12.7,"Kinder im Ort, die schulpflichtig werden"`);
+  assert.deepEqual(readPupils(['kopf', ...classes, ...next].join('\n')).at(-1), { year: 2031, children: 12.7, expected: true });
+  assert.throws(() => readPupils(['kopf', ...classes].join('\n')));
 });

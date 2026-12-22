@@ -81,6 +81,7 @@ test('every place gets its own address and complete questions', () => {
 test('years and commands read well', () => {
   assert.equal(spans([2004, 2005, 2006, 2008]), '2004–2006, 2008');
   assert.equal(commandFor('https://x.at/a.csv', '^A;70333;'), "curl -s 'https://x.at/a.csv' | sed -nE -e 1p -e '/^A;70333;/p'");
+  assert.ok(!commandFor('https://x.at/a.csv', 'A', true).includes('1p'));
 });
 
 test('the catalog search leads to the municipality', () => {

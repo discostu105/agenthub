@@ -4,6 +4,7 @@
 #   vienna:  whole = the file knows only Vienna as a whole, none = nothing about Vienna
 #   expect:  text that the answer must contain; type: content type instead
 #   huge:    too large to check regularly
+#   headless: the file has no line with column names
 themes:
   - { id: menschen, label: Menschen }
   - { id: geld, label: Geld }
@@ -27,7 +28,7 @@ sources:
     url: https://data.statistik.gv.at/data/OGDEXT_AEST_GEMTAB_1.csv
     row: "^[0-9]{4};{code};"
     size: 3 MB
-    note: Prozentwerte haben ein Komma. AUSPENDLER ist der Anteil an den Erwerbstätigen am Wohnort, keine Zahl von Personen.
+    note: Prozentwerte haben ein Komma. AUSPENDLER ist der Anteil an den Erwerbstätigen am Wohnort, keine Zahl von Personen. EDU_15_SEK ist der Anteil der ab 15-Jährigen mit Lehre, mittlerer oder höherer Schule als höchstem Abschluss, EDU_15_TER der mit Hochschule, Akademie oder Kolleg. Stichtag ist der 31. Oktober.
   - id: bevoelkerung
     theme: menschen
     name: Einwohner nach Alter und Geschlecht
@@ -37,28 +38,29 @@ sources:
     url: https://data.statistik.gv.at/data/OGD_bevstandjbab2002_BevStand_2026.csv
     row: ";GRGEMAKT-{code};"
     size: 18 MB
-    note: Eine Gesamtzahl steht nicht darin, sie ist die Summe aller Zeilen.
+    note: Eine Gesamtzahl steht nicht darin, sie ist die Summe aller Zeilen. GALTEJ112-1 heißt 0 Jahre, GALTEJ112-7 also 6 Jahre. Für andere Jahre die Jahreszahl in der Adresse tauschen.
   - id: bevoelkerung-seit-1869
     theme: menschen
     name: Einwohner seit 1869
     text: Die Zahl der Einwohner bei jeder Volkszählung.
-    years: ab 1869
+    years: 1869–2011
     entry: statistik-austria-ogd
     url: https://data.statistik.gv.at/data/OGD_f0743_VZ_HIS_GEM_3.csv
     row: "^GRGEMAKT-{code};"
     size: 1 MB
-    note: Die Jahre stehen als Code wie H88-1. Die Bedeutung liefert dieselbe Adresse mit _C-H88-0.csv am Ende.
+    note: Die Jahre stehen als Code wie H88-1. Was sie bedeuten, steht in https://data.statistik.gv.at/data/OGD_f0743_VZ_HIS_GEM_3_C-H88-0.csv
   - id: umzuege
     theme: menschen
     name: Umzüge innerhalb Österreichs
     text: Woher Menschen in die Gemeinde ziehen und wohin sie gehen, Gemeinde für Gemeinde.
-    years: ab 2002
+    years: 2002–2024
     entry: statistik-austria-ogd
     url: https://data.statistik.gv.at/data/OGDEXT_BINNENWAND_1.csv
     row: ";GRGEMAKT-{code};"
     size: 220 MB
     huge: true
-    note: Die zweite Spalte ist die alte Gemeinde, die dritte die neue.
+    headless: true
+    note: Ohne Kopfzeile. Die Spalten sind Jahr, alte Gemeinde, neue Gemeinde, Staatsangehörigkeit, Geschlecht und Anzahl. Sind alte und neue Gemeinde gleich, war es ein Umzug im Ort. Wien steht nach Bezirken darin (Kennziffern mit 9 am Anfang). Namen zu den Kennziffern stehen in https://agenthub.at/api/v1/orte.json
   - id: ausland
     theme: menschen
     name: Zuzug aus dem Ausland und Wegzug dorthin
@@ -78,7 +80,7 @@ sources:
     row: "^A10-[0-9]+;{code};"
     vienna: whole
     size: 4 MB
-    note: Beträge in Euro. F-SUMME_1 sind die ordentlichen Ausgaben, F-SUMME_2 die ordentlichen Einnahmen, F-SCHU_SUMME ist der Schuldenstand.
+    note: Beträge in Euro. F-SUMME_1 sind die ordentlichen Ausgaben, F-SUMME_2 die ordentlichen Einnahmen, F-SCHU_SUMME ist der Schuldenstand, F-SEIN_SUMME die Gemeindeabgaben, F-SEIN_GEBUEHREN die Gebühren und F-SEIN_ERTRAG die Ertragsanteile. F-EINWOHNER ändert sich erst ab 2011 jedes Jahr, davor nur alle paar Jahre. Werte je Einwohner springen dadurch, ohne dass sich am Geld etwas geändert hat.
   - id: verordnungen
     theme: regeln
     name: Kundgemachte Verordnungen
@@ -87,7 +89,7 @@ sources:
     url: https://data.bka.gv.at/ris/api/v2.6/Gemeinden?Applikation=GrA&Gemeinde={name}&DokumenteProSeite=OneHundred
     expect: OgdDocumentReference
     vienna: none
-    note: Nicht jede Gemeinde verlautbart im RIS, dann ist die Zahl der Treffer 0. Gesucht wird nach dem Namen. Ob ein Treffer zur richtigen Gemeinde gehört, zeigt die Kennziffer in der ID.
+    note: Nicht jede Gemeinde verlautbart im RIS, dann ist die Zahl der Treffer 0. Gesucht wird nach dem Namen. Ob ein Treffer zur richtigen Gemeinde gehört, zeigt die Kennziffer in der ID. Der Inhalt steht nicht in der Liste, sondern in den Dateien dahinter (ContentUrl), meist als PDF. ContentReference ist bei einer Datei ein Objekt, bei mehreren eine Liste.
   - id: gemeinderecht
     theme: regeln
     name: Gemeinderecht im RIS
@@ -114,7 +116,7 @@ sources:
     url: https://data.statistik.gv.at/data/OGD_schuel_SCHUELER_1.csv
     row: "^[0-9]{4};GEMEINDE-{code};"
     size: 8 MB
-    note: Gezählt wird am Ort der Schule, nicht am Wohnort.
+    note: Gezählt wird am Ort der Schule, nicht am Wohnort. Schulstufe 01 ist die erste Klasse Volksschule, 00 die Vorschulstufe.
   - id: warnungen
     theme: umwelt
     name: Wetterwarnungen
@@ -141,7 +143,7 @@ sources:
     url: https://dataset.api.hub.geosphere.at/v1/station/historical/klima-v2-1d?parameters=tlmin,tlmax,rr&start=2026-01-01&end=2026-11-30&output_format=csv&station_ids={climate}
     expect: tlmax
     station: climate
-    note: Der Zeitraum steht in der Adresse und lässt sich ändern. Ab wann es Werte gibt (valid_from), steht je Station unter https://dataset.api.hub.geosphere.at/v1/station/historical/klima-v2-1d/metadata
+    note: Der Zeitraum steht in der Adresse und lässt sich ändern. Ab wann es die Station gibt (valid_from), steht unter https://dataset.api.hub.geosphere.at/v1/station/historical/klima-v2-1d/metadata. Temperaturen können später beginnen, dann sind die Felder leer. Wechselt der Wert in der Spalte substation, wurde die Station verlegt oder ersetzt.
   - id: wildbach
     theme: umwelt
     name: Wildbäche, Lawinen und Rutschungen
@@ -185,35 +187,40 @@ questions:
     peers: true
     ask: >-
       Finde heraus, was ein Haushalt in {name} für Wasser, Kanal und Müll zahlt. Suche die neuesten Gebührenverordnungen
-      und lies die Beträge aus dem Text. Vergleiche sie mit den genannten Gemeinden und rechne für einen Haushalt mit 100 Kubikmetern Wasser im Jahr.
+      und lies die Beträge aus dem Text. Gebühren stehen manchmal auch in einer „Hebesatzverordnung“. Nimm die Sätze, die als Nächstes gelten oder gerade gelten, und sag dazu, ab wann.
+      Vergleiche sie mit den genannten Gemeinden und rechne Wasser und Kanal für 100 Kubikmeter im Jahr, mit Zähler- und Grundgebühren und mit Umsatzsteuer.
+      Steht nicht da, ob sie enthalten ist, sag das. Beim Müll nenne nur die Tarife, weil jede Gemeinde anders abrechnet. Zeige auch, was sich gegenüber der vorigen Verordnung ändert, wenn sie im RIS steht.
   - text: Wie steht es um die Finanzen, verglichen mit ähnlich großen Gemeinden?
     needs: [haushalt]
     peers: true
     ask: >-
       Zeige, wie sich Einnahmen, Ausgaben und Schulden von {name} je Einwohner entwickelt haben, und vergleiche sie mit den genannten Gemeinden.
-      Wo weicht {name} deutlich ab? Neuere Zahlen als 2019 stehen auf offenerhaushalt.at. Die Seite lässt nur Menschen im Browser zu, bitte mich also um die Datei, wenn du sie brauchst.
+      Wo weicht {name} deutlich ab, also um mehr als ein Fünftel vom mittleren Wert der anderen? Neuere Zahlen als 2019 stehen auf offenerhaushalt.at. Die Seite lässt nur Menschen im Browser zu, bitte mich also um die Datei, wenn du sie brauchst.
   - text: Ziehen mehr Menschen her oder weg, und woher kommen sie?
     needs: [umzuege, ausland]
     ask: >-
       Werte aus, ob in den letzten zehn Jahren mehr Menschen nach {name} gezogen oder weggezogen sind. Nenne die fünf Gemeinden,
       aus denen die meisten kommen, und die fünf, in die die meisten gehen. Zeige den Zuzug aus dem Ausland getrennt.
+      Nimm die letzten zehn Jahre, die in beiden Quellen stehen. Lass Umzüge im Ort weg und zähle die Wiener Bezirke als eine Stadt.
   - text: Wie viele Kinder kommen in den nächsten Jahren in die Volksschule?
     needs: [bevoelkerung, schueler, schulen]
     ask: >-
-      Schätze, wie viele Kinder in {name} in den nächsten fünf Jahren in die erste Klasse kommen. Nimm dafür die Kinder, die heute null bis fünf Jahre alt sind,
-      und vergleiche mit den Schülerzahlen der letzten Jahre. Weise darauf hin, dass Zuzug und Schulen in Nachbargemeinden nicht enthalten sind.
+      Schätze, wie viele Kinder in {name} in den nächsten fünf Jahren in die erste Klasse kommen. Nimm dafür die Kinder, die am Stichtag der Daten null bis fünf Jahre alt waren.
+      Schulpflichtig wird, wer bis 31. August sechs ist, also mische je zwei Lebensjahre. Vergleiche mit der ersten Schulstufe der letzten Jahre. Weise darauf hin, dass Zuzug und Schulen in Nachbargemeinden nicht enthalten sind.
   - text: Wie hat sich der Ort seit 1869 verändert?
     needs: [bevoelkerung-seit-1869, kennzahlen]
     ask: >-
-      Beschreibe, wie sich die Einwohnerzahl von {name} seit 1869 entwickelt hat, und zeichne die Kurve. Ergänze, wie sich Alter, Bildung und
+      Beschreibe, wie sich die Einwohnerzahl von {name} seit 1869 entwickelt hat, und zeichne die Kurve. Die Volkszählungen enden 2011, für die Jahre danach nimm die Bevölkerung aus der zweiten Quelle. Ergänze, wie sich Alter, Bildung und
       Auspendeln seit 2011 verändert haben. Trenne klar, was die Daten zeigen und was du nur vermutest.
   - text: Was hat die Gemeinde zuletzt beschlossen?
     needs: [verordnungen]
     ask: >-
-      Liste die neuesten Verordnungen von {name} mit Datum auf und erkläre jede in ein bis zwei einfachen Sätzen: Was ändert sich, für wen und ab wann?
+      Liste die Verordnungen von {name} aus den letzten zwölf Monaten mit Datum auf und erkläre jede in ein bis zwei einfachen Sätzen: Was gilt, für wen und ab wann?
+      Lies dafür die Dateien, nicht nur die Titel. Was sich geändert hat, sag nur, wenn die vorige Fassung auch im RIS steht. Bei Plänen, die nur als Zeichnung vorliegen, genügt der Hinweis darauf.
       Verlinke jeweils den Text im RIS.
   - text: Wird es hier heißer?
     needs: [klima]
     ask: >-
-      Zähle für die Wetterstation, die {name} am nächsten liegt, die Tage über 30 Grad und die Frosttage je Jahr, so weit die Werte zurückreichen.
+      Zähle für die Wetterstation, die {name} am nächsten liegt, die Hitzetage (mindestens 30 Grad) und die Frosttage (unter 0 Grad) je Jahr, so weit die Werte zurückreichen.
       Sieh zuerst in der Stationsliste nach, ab wann es Werte gibt, und passe den Zeitraum in der Adresse an. Vergleiche die Zeit bis 1990 mit den letzten zehn Jahren, wenn beide vorhanden sind.
+      Lass Jahre mit Lücken aus den Durchschnitten weg und sag, ob die Station in der Zwischenzeit verlegt wurde.
