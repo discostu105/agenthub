@@ -317,6 +317,10 @@ test('Atlas-Daten enthalten jeden Eintrag und nur bekannte Verknüpfungen', asyn
   for (const e of atlas.entries) for (const ref of [...e.builds_on, ...e.used_by]) assert.ok(ids.has(ref), `${e.id} -> ${ref}`);
   for (const place of Object.values(atlas.capitals)) assert.ok(atlas.places[place], place);
   assert.equal(Object.keys(atlas.capitals).length, 9);
+  // Every municipality can be clicked and leads to its page.
+  assert.ok(atlas.towns.length > 2050);
+  assert.equal(new Set(atlas.towns.map((t) => t[5])).size, atlas.towns.length);
+  assert.equal(atlas.towns.find((t) => t[0] === 'Engerwitzdorf')[5], 'engerwitzdorf');
   assert.equal(atlas.entries.find((e) => e.id === 'data-gv-at').year, 2011);
 });
 

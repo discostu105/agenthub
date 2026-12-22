@@ -1,6 +1,6 @@
 // Atlas: three views on the same catalog.
 //   Geflecht  - sources as blocks, the projects built on them as dots, joined by ribbons whose width is the number of projects
-//   Landkarte - Austria at night: every municipality with open data is a light, entries sit where they belong
+//   Landkarte - Austria at night: every municipality is a light, brighter the more it publishes; each leads to its page
 //   Zeitreise - the Geflecht view with a year control, so the catalog can be watched growing
 // Everything is drawn on one canvas so that thousands of marks stay smooth while panning and zooming.
 (function () {
@@ -62,7 +62,7 @@
       n.used = n.used.filter(function (id) { return byId[id]; });
       counts.links += n.builds.length;
     });
-    pubs = atlas.publishers.map(function (p) { return { name: p[0], land: p[1], lon: p[2], lat: p[3], count: p[4], text: p[0].toLowerCase(), hit: false }; });
+    pubs = atlas.towns.map(function (p) { return { name: p[0], land: p[1], lon: p[2], lat: p[3], count: p[4], slug: p[5], district: p[6], people: p[7], text: p[0].toLowerCase(), hit: false }; });
     var years = projects.map(function (n) { return n.year; }).filter(Boolean);
     S.maxYear = years.length ? Math.max.apply(null, years) : new Date().getFullYear();
     S.minYear = years.length ? Math.max(2010, Math.min.apply(null, years)) : S.maxYear;
@@ -415,13 +415,15 @@
     pubs.forEach(function (p) {
       if (p.x < box.l - 30 || p.x > box.r + 30 || p.y < box.t - 30 || p.y > box.b + 30) return;
       ctx.globalAlpha = (searching && !p.hit) || S.sel ? 0.2 : 1;
+      // No data of its own: an unlit dot.
+      if (!p.count) { ctx.fillStyle = 'rgba(142,153,176,0.75)'; ctx.beginPath(); ctx.arc(p.x, p.y, 1.3 * s, 0, 6.2832); ctx.fill(); return; }
       ctx.fillStyle = 'rgba(255,196,100,0.16)'; ctx.beginPath(); ctx.arc(p.x, p.y, p.r * 2.7 * s, 0, 6.2832); ctx.fill();
       ctx.fillStyle = 'rgba(255,236,190,0.95)'; ctx.beginPath(); ctx.arc(p.x, p.y, (p.r * 0.5 + 0.7) * s, 0, 6.2832); ctx.fill();
     });
     ctx.globalCompositeOperation = 'source-over';
     pubs.forEach(function (p) {
       if (!(p.hit || S.pub === p)) return;
-      ctx.globalAlpha = 1; ctx.strokeStyle = '#ffffff'; ctx.lineWidth = Math.max(1.6, 1.6 / k);
+      ctx.globalAlpha = 1; ctx.strokeStyle = '#ffffff'; ctx.lineWidth = 2 / k;
       ctx.beginPath(); ctx.arc(p.x, p.y, p.r * s + 5 / k, 0, 6.2832); ctx.stroke();
     });
 
@@ -468,8 +470,8 @@
   function pickMap(p, k) {
     var best = null, bestD = 10 / k + (k > 1 ? 1 : 3);
     nodes.forEach(function (n) { var d = Math.hypot(n.mx - p.x, n.my - p.y) / (n.ms || 1); if (d < bestD) { bestD = d; best = { node: n }; } });
-    if (best) return best;
-    bestD = 1e9;
+    // Whatever lies closer to the pointer wins, an entry or a municipality.
+    if (!best) bestD = 1e9;
     pubs.forEach(function (pub) { var d = Math.hypot(pub.x - p.x, pub.y - p.y); if (d < pub.r * (k > 1 ? Math.pow(k, -0.7) : 1) + 8 / k && d < bestD) { bestD = d; best = { pub: pub }; } });
     return best;
   }
@@ -742,7 +744,7 @@
     var max = size.w < 700 ? 3 : 8;
     return list.length > max ? list.slice(0, max).join(', ') + ' und ' + (list.length - max) + ' weitere' : list.join(', ');
   }
-  function slug(text) { return text.toLowerCase().replace(/ä/g, 'ae').replace(/ö/g, 'oe').replace(/ü/g, 'ue').replace(/ß/g, 'ss').replace(/[^a-z0-9]+/g, '-'); }
+  function ownData(p) { return p.count.toLocaleString('de-AT') + (p.count === 1 ? ' eigener Datensatz' : ' eigene Datensätze'); }
 
   function showPanel() {
     panel.textContent = '';
@@ -753,16 +755,12 @@
     panel.appendChild(close);
     if (S.pub) {
       var p = S.pub;
-      panel.appendChild(el('p', 'Gemeinde in ' + p.land, 'ameta'));
+      panel.appendChild(el('p', p.name === 'Wien' ? 'Stadt und Land' : p.district + ', ' + p.land, 'ameta'));
       panel.appendChild(el('h2', p.name));
-      panel.appendChild(el('p', p.count + (p.count === 1 ? ' Datensatz' : ' Datensätze') + ' auf data.gv.at. Bei den meisten Gemeinden sind das vor allem Budgetdaten, bei aktiven kommen eigene Daten dazu.'));
-      var own = nodes.filter(function (n) { return n.place === p.name; })[0];
-      var a = el('a', own ? 'Eintrag öffnen' : 'Alle Gemeinden in ' + p.land, 'aopen');
-      a.href = own ? '../e/' + own.id + '/' : '../e/gemeinden-' + slug(p.land) + '/?q=' + encodeURIComponent(p.name);
+      panel.appendChild(el('p', p.people.toLocaleString('de-AT') + ' Einwohner, ' + (p.count ? ownData(p) : 'keine eigenen Datensätze') + '. Kennzahlen, Datenquellen und Fragen zum Ort stehen auf seiner Seite.'));
+      var a = el('a', 'Alles über ' + p.name, 'aopen');
+      a.href = '../ort/' + p.slug + '/';
       panel.appendChild(a);
-      var ext = el('a', 'Datensätze auf data.gv.at', 'alink');
-      ext.href = 'https://www.data.gv.at/datasets?locale=de&query=' + encodeURIComponent(p.name); ext.rel = 'noopener';
-      panel.appendChild(ext);
     } else {
       var n = S.sel;
       panel.appendChild(el('p', themeById[n.theme].label + ', ' + TYPE[n.type] + (n.year ? ', seit ' + n.year : '') + ', ' + n.provider, 'ameta'));
@@ -787,11 +785,17 @@
   function updateStatus(extra) {
     var text;
     if (extra) text = extra;
-    else if (S.view === 'map') text = pubs.length.toLocaleString('de-AT') + ' Gemeinden mit offenen Daten, ' + nodes.length + ' Einträge';
+    else if (S.view === 'map') text = pubs.length.toLocaleString('de-AT') + ' Gemeinden, davon ' + pubs.filter(function (p) { return p.count; }).length.toLocaleString('de-AT') + ' mit eigenen Datensätzen, ' + nodes.length + ' Einträge';
     else if (S.view === 'time') text = projects.filter(inTime).length + ' Projekte bis ' + S.year;
     else if (S.view === 'galaxy') text = nodes.length + ' Einträge in ' + gclusters.length + ' Gruppen';
     else text = sources.length + ' Quellen, ' + projects.length + ' Projekte, ' + counts.resources.toLocaleString('de-AT') + ' Inhalte';
     status.textContent = text;
+  }
+
+  function showTown(p) {
+    S.pub = p; S.sel = null; showPanel();
+    fitTo(p.x - 130, p.y - 80, 260, 160, 0);
+    if (size.w < 700) { cam().y -= size.h * 0.22; draw(); }
   }
 
   function search() {
@@ -810,7 +814,7 @@
       updateStatus(pubHits.length ? pubHits.length + (pubHits.length === 1 ? ' Gemeinde' : ' Gemeinden') + ' und ' + entryTotal + (entryTotal === 1 ? ' Eintrag' : ' Einträge') + ' gefunden' : entryTotal ? entryTotal + (entryTotal === 1 ? ' Eintrag' : ' Einträge') + ' gefunden' : 'Keine Gemeinde und kein Eintrag mit diesem Namen.');
       // A clear winner is brought into view: an exact name, or the only match.
       var exact = pubHits.filter(function (p) { return p.text === w.join(' '); })[0] || (pubHits.length === 1 ? pubHits[0] : null);
-      if (exact) { S.pub = exact; S.sel = null; showPanel(); fitTo(exact.x - 130, exact.y - 80, 260, 160, 0); if (size.w < 700) { cam().y -= size.h * 0.22; draw(); } return; }
+      if (exact) { showTown(exact); return; }
     } else updateStatus(entryTotal ? entryTotal + (entryTotal === 1 ? ' Eintrag' : ' Einträge') + ' und ' + rowTotal + ' Inhalte leuchten auf' : 'Nichts gefunden. Die Suche prüft Namen, Beschreibungen und alle Inhalte.');
     if (S.sel) showPanel();
     draw();
@@ -909,7 +913,7 @@
       // Hovering with a mouse names what is under the pointer.
       if (e.pointerType !== 'mouse') return;
       var hit = pick(now.x, now.y);
-      var text = hit ? (hit.pub ? hit.pub.name + ', ' + hit.pub.count + ' Datensätze' : hit.row ? hit.row.label : hit.node.name) : '';
+      var text = hit ? (hit.pub ? hit.pub.name + (hit.pub.count ? ', ' + ownData(hit.pub) : '') : hit.row ? hit.row.label : hit.node.name) : '';
       tip.hidden = !text; tip.textContent = text;
       tip.style.left = Math.min(size.w - 240, now.x + 14) + 'px'; tip.style.top = (now.y + 16) + 'px';
       canvas.style.cursor = text ? 'pointer' : 'grab';
@@ -1000,6 +1004,8 @@
     setView(view === 'flow' || view === 'time' || view === 'map' || view === 'galaxy' ? view : byId[params.get('e')] ? 'flow' : 'map');
     if (params.get('year')) setYear(Number(params.get('year')));
     if (params.get('q')) { q.value = params.get('q'); search(); }
+    var town = pubs.filter(function (p) { return p.slug === params.get('ort'); })[0];
+    if (town) showTown(town);
     var pre = byId[params.get('e')];
     if (pre) { S.sel = pre; showPanel(); if (params.get('focus')) focusOn(pre); else draw(); }
     if (document.fonts && document.fonts.ready) document.fonts.ready.then(draw);

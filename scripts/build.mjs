@@ -8,7 +8,7 @@ import { readChanges } from './changes.mjs';
 import { buildIndex } from '../mcp/search.mjs';
 import { LIVE_FOR } from '../mcp/live.mjs';
 import { placesCsv, PLACE_CREDIT } from '../mcp/orte.mjs';
-import { loadPlaceData } from './gemeinden.mjs';
+import { loadPlaceData, placeFinder } from './gemeinden.mjs';
 import { loadFigures } from './kennzahlen.mjs';
 import { finder, placeData, placeOf, placeIndex, placePage, placeSlugs } from './ortsseiten.mjs';
 import { loadRecipes, publishedCalls, guideMarkdown } from './recipes.mjs';
@@ -514,7 +514,7 @@ ${to.length ? `${lines(to, shown.length + (more ? 1 : 0), true)}<ul class="rto" 
 </section>`;
 }
 
-function entryPage(e, byId, items, changeLog, town) {
+function entryPage(e, byId, items, changeLog, town, pageOf) {
   const card = (id) => {
     const o = byId.get(id);
     return `<li><a href="../${id}/">${mark(o)}<b>${esc(o.name)}</b><span>${TYPE_LABEL[o.type]}, ${esc(o.provider.name)}</span></a></li>`;
@@ -569,7 +569,7 @@ ${e.api ? apiSection(e) : ''}
 ${!e.api && e.example ? codeBox('Beispielaufruf', e.example) : ''}
 ${recipesSection(e)}
 ${relations(e, byId)}
-${resourcesSection(e)}
+${resourcesSection(e, pageOf)}
 ${changesSection(e, byId, changeLog.events)}
 ${similar.length ? `<h2>Ähnliche Einträge</h2><ul class="cards">${similar.map((o) => card(o.id)).join('')}</ul>` : ''}
 ${badgeSection(e, byId)}
@@ -699,16 +699,17 @@ function kindSummary(resources) {
 }
 
 // The individual endpoints, layers or datasets a source describes itself with. All text here comes from the source and is escaped.
-function resourcesSection(e) {
+function resourcesSection(e, pageOf) {
   const rs = e.resources;
   if (!rs.length) return '';
   const items = rs.map((r) => {
     const label = esc(r.title || r.name);
+    const town = r.kind === 'publisher' ? pageOf?.(r.name) : null;
     const meta = [(r.formats ?? []).join(', '), r.updated ? `aktualisiert ${new Date(r.updated).toLocaleDateString('de-AT')}` : ''].filter(Boolean).join(', ');
     return `<li data-text="${esc([r.name, r.title, r.description].filter(Boolean).join(' ').toLowerCase())}">
-      <span class="rtitle">${r.url ? `<a href="${esc(r.url)}" rel="noopener">${label}</a>` : label}</span>
+      <span class="rtitle">${town ? `<a href="../../ort/${town}/">${label}</a>` : r.url ? `<a href="${esc(r.url)}" rel="noopener">${label}</a>` : label}</span>
       ${r.title && r.name && r.kind !== 'dataset' && r.kind !== 'publisher' ? `<code>${esc(r.name)}</code>` : ''}
-      ${r.description && r.description !== r.title ? `<p>${esc(r.description)}</p>` : ''}
+      ${r.description && r.description !== r.title ? `<p>${town && r.url ? `<a href="${esc(r.url)}" rel="noopener">${esc(r.description)}</a>` : esc(r.description)}</p>` : ''}
       ${meta ? `<span class="rmeta">${esc(meta)}</span>` : ''}
     </li>`;
   }).join('\n');
@@ -722,13 +723,15 @@ ${rs.length > 12 ? `<label class="find small">${icon('suche')}<span class="sr">I
 
 // Everything the atlas draws, in one compact file.
 export function atlasData(items) {
-  const publishers = readJson(join(CATALOG, 'publishers.json'), []).filter((p) => p.level === 'gemeinde' && p.lon).map((p) => [p.name, p.land, p.lon, p.lat, p.count]);
+  // Every municipality has a page, so every one is on the map, also those that publish nothing themselves.
+  const { places } = readJson(join(CATALOG, 'orte.json')), own = readJson(join(CATALOG, 'gemeinde-daten.json')).places, slugs = placeSlugs(places);
+  const towns = places.filter((p) => p.code[0] !== '9' || p.code === '90001').map((p) => [p.name, p.state, p.lon, p.lat, own[p.code]?.total ?? 0, slugs.get(p.code), p.district, p.population]);
   return {
     themes: THEMES.map(({ id, label, color }) => ({ id, label, color })),
     laender: GEO,
     places: PLACES,
     capitals: Object.fromEntries(Object.entries(CAPITALS).filter(([, place]) => PLACES[place])),
-    publishers,
+    towns,
     entries: items.map((e) => ({ id: e.id, name: e.name, type: e.type, theme: e.theme, level: e.provider.level, provider: e.provider.name, land: e.land, place: e.place ?? null, ai: e.ai === true, score: e.score, year: e.year, summary: e.summary, builds_on: e.builds_on ?? [], used_by: e.used_by })),
   };
 }
@@ -1223,10 +1226,11 @@ if (import.meta.url === `file://${process.argv[1]}`) {
   writeFileSync(join(DIST, '.nojekyll'), '');
   const orte = readJson(join(CATALOG, 'orte.json'));
   const slugs = placeSlugs(orte.places);
+  const findPlace = placeFinder(orte.places);
   for (const e of items) {
     mkdirSync(join(DIST, 'e', e.id), { recursive: true });
     const town = placeOf(e, orte.places);
-    writeFileSync(join(DIST, 'e', e.id, 'index.html'), entryPage(e, byId, items, changeLog, town && { name: town.name, slug: slugs.get(town.code) }));
+    writeFileSync(join(DIST, 'e', e.id, 'index.html'), entryPage(e, byId, items, changeLog, town && { name: town.name, slug: slugs.get(town.code) }, (name) => slugs.get(findPlace(name))));
     if (e.calls) writeFileSync(join(DIST, 'e', e.id, 'anleitung.md'), guideMarkdown(e, `${SITE_URL}/e/${e.id}/`));
     writeJson(join(DIST, 'api', 'v1', 'entries', `${e.id}.json`), e);
   }

@@ -190,7 +190,7 @@ ${t.id === 'geld' && money.length ? '<p>Rechnungsabschlüsse und Voranschläge l
       crumbs: `<a href="../">Orte</a><a href="../#${slugify(d.state)}">${esc(d.state)}</a>`,
       title: esc(d.name),
       lede,
-      links: LINKS([['Was kann ich fragen?', '#fragen'], ['Welche Daten gibt es?', '#daten'], ['Alles als JSON', `${root}api/v1/orte/${d.code}.json`]]),
+      links: LINKS([['Was kann ich fragen?', '#fragen'], ['Welche Daten gibt es?', '#daten'], ...(district ? [] : [['Auf der Karte', `${root}atlas/?ort=${d.slug}`]]), ['Alles als JSON', `${root}api/v1/orte/${d.code}.json`]]),
       view: h.viewAt(d),
       cls: 'place',
       body: `${d.figures ? section('ueberblick', 'Auf einen Blick', glance(d, esc)) : ''}
@@ -227,6 +227,7 @@ export function placeIndex(places, slugs, { h }) {
       root: '../',
       title: 'Was gibt es über deine Gemeinde?',
       lede: 'Für jede Gemeinde Österreichs und jeden Wiener Bezirk: welche offenen Daten es gibt, was fehlt und welche Fragen man damit beantworten kann.',
+      links: h.LINKS([['Auf der Karte suchen', '../atlas/']]),
       cls: 'place',
       body: `${h.section('suche', 'Ort suchen', finder(h, '../', 'Name der Gemeinde'))}
 ${states.map((s) => h.section(slugify(s), h.esc(s), inState(s))).join('\n')}
