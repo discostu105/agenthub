@@ -52,6 +52,8 @@ jobs:
           npm run samples
           npm run recipes
           npm run links
+          npm run orte
+          npm run beispiele
           npm run validate
 
       - name: Änderungen committen

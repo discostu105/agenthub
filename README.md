@@ -67,7 +67,7 @@ Die Suche im Katalog läuft vollständig im Browser. `site/search.js` enthält d
 ## Einrichten
 
 1. **Veröffentlichung auf Cloudflare:** Website und MCP-Server laufen als ein Worker (`wrangler.toml`, Code in
-   `mcp/worker.mjs`). Statische Dateien kommen direkt aus `dist/`, nur `/mcp`, `/api/v1/search` und `/api/v1/feedback` laufen durch den Worker. Der Free-Plan reicht.
+   `mcp/worker.mjs`). Statische Dateien kommen direkt aus `dist/`, nur `/mcp`, `/api/v1/search`, `/api/v1/ort` und `/api/v1/feedback` laufen durch den Worker. Der Free-Plan reicht.
    - Unter Settings > Secrets and variables > Actions die Secrets `CLOUDFLARE_API_TOKEN` (Vorlage „Edit Cloudflare Workers“)
      und `CLOUDFLARE_ACCOUNT_ID` anlegen. Ab dann veröffentlicht die Pipeline auf Cloudflare statt auf GitHub Pages.
    - Ohne eigene Domain: `routes` aus `wrangler.toml` nehmen und die Variable `SITE_URL` auf die workers.dev-Adresse setzen,
@@ -126,6 +126,14 @@ Der Zwischenspeicher lebt nur im Speicher einer Worker-Instanz. Live-Abfragen si
 - `get_entry` liefert sie in den Feldern `calls` und `pitfalls`, die Eintragsseite zeigt sie unter „Fertige Abfragen“.
 - Der Build schreibt jede Anleitung auch als Markdown nach `e/<kennung>/anleitung.md`. `llms.txt` nennt, für welche Quellen es sie gibt.
 - In `pitfalls` gehört nur, was jemand an der echten API nachgeprüft hat.
+
+**Orte** (`mcp/orte.mjs`): `resolve_place` und `GET /api/v1/ort?q=…` machen aus dem Namen einer Gemeinde oder eines Wiener Bezirks die Schlüssel, die andere Quellen verlangen: Gemeindekennziffer, Koordinaten in beiden Reihenfolgen, Ausschnitt, Stationsnummern.
+
+- Die Daten stehen in `catalog/orte.json`. `npm run orte` holt Gebiete und Einwohner einmal im Jahr von der Statistik Austria und die Stationen alle 30 Tage von der GeoSphere. Es zählen nur Stationen, die zuletzt Temperaturen gemeldet haben; viele gelten als aktiv, liefern aber nichts. Fällt ein Dienst aus, bleibt der alte Stand.
+- Die ganze Liste gibt es als `api/v1/orte.json` und für Tabellenprogramme als `api/v1/orte.csv`.
+- Postleitzahlen und Ortsteile fehlen absichtlich: Sie passen nicht eindeutig zu Gemeinden.
+
+**Beispiele** (`beispiele/`): Programme, die mehrere Quellen verbinden. `npm run beispiele` führt sie täglich aus und schreibt das Ergebnis nach `catalog/beispiele.json`, die Website zeigt es unter `/beispiele/`.
 
 **Rückmeldungen** (`mcp/feedback.mjs`): `report_problem` und `suggest_entry` schreiben in einen kleinen Speicher (Durable Object), den die tägliche Pipeline über `GET /api/v1/feedback` liest (`scripts/feedback.mjs`).
 

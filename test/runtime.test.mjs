@@ -56,7 +56,8 @@ test('Workers runtime: live requests are limited per address', async (t) => {
 
 test('Workers runtime: the search answers over plain HTTP', async (t) => {
   const docs = [{ id: 'a', name: 'Wetter', type: 'api', summary: 'x', provider: { name: 'p' }, tags: ['wetter'], urls: { home: 'h' }, access: { auth: 'none' }, status: { state: 'live' }, score: 1, land: 'AT' }];
-  const files = { 'search-index.json': { index: buildIndex(docs, [], {}) }, 'resources.json': { resources: [] } };
+  const orte = { as_of: '2026-01-01', places: [{ code: '60101', name: 'Graz', district: 'Graz (Stadt)', state: 'Steiermark', lat: 47.066, lon: 15.436, bbox: [15.3, 47, 15.6, 47.2], population: 1 }], current: [], climate: [] };
+  const files = { 'search-index.json': { index: buildIndex(docs, [], {}) }, 'resources.json': { resources: [] }, 'orte.json': orte };
   const mf = new Miniflare(convertV4MiniflareOptions({
     modulesRoot: '.', modules: MODULES, compatibilityDate: '2026-01-01', bindings: { CATALOG_URL: 'https://catalog.test/catalog.json' },
     outboundService: (request) => Response.json(files[new URL(request.url).pathname.slice(1)]),
@@ -65,6 +66,11 @@ test('Workers runtime: the search answers over plain HTTP', async (t) => {
   const res = await mf.dispatchFetch('https://x/api/v1/search?q=weather%20forecast%20vienna');
   assert.equal(res.headers.get('access-control-allow-origin'), '*');
   assert.equal((await res.json()).results[0].id, 'a');
+  // Places: found, not found and missing question are all proper JSON answers.
+  const place = async (query) => { const r = await mf.dispatchFetch(`https://x/api/v1/ort${query}`); return [r.status, await r.json()]; };
+  assert.equal((await place('?q=graz'))[1].matches[0].code, '60101');
+  assert.deepEqual((await place('?q=Tirol')).map((x) => x.total ?? x), [200, 0]);
+  assert.equal((await place(''))[0], 400);
 });
 
 test('Workers runtime: feedback is stored without data about the sender', async (t) => {

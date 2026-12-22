@@ -1,0 +1,168 @@
+{
+  "trinkbrunnen": {
+    "run": "2026-12-22",
+    "rows": [
+      {
+        "code": "90101",
+        "district": "1., Innere Stadt",
+        "fountains": 56,
+        "population": 15879,
+        "per_10000": 35.3
+      },
+      {
+        "code": "90701",
+        "district": "7., Neubau",
+        "fountains": 57,
+        "population": 31394,
+        "per_10000": 18.2
+      },
+      {
+        "code": "90601",
+        "district": "6., Mariahilf",
+        "fountains": 55,
+        "population": 31070,
+        "per_10000": 17.7
+      },
+      {
+        "code": "91501",
+        "district": "15., Rudolfsheim-Fünfhaus",
+        "fountains": 98,
+        "population": 75384,
+        "per_10000": 13
+      },
+      {
+        "code": "90401",
+        "district": "4., Wieden",
+        "fountains": 40,
+        "population": 33450,
+        "per_10000": 12
+      },
+      {
+        "code": "91601",
+        "district": "16., Ottakring",
+        "fountains": 103,
+        "population": 101599,
+        "per_10000": 10.1
+      },
+      {
+        "code": "90301",
+        "district": "3., Landstraße",
+        "fountains": 98,
+        "population": 99954,
+        "per_10000": 9.8
+      },
+      {
+        "code": "90801",
+        "district": "8., Josefstadt",
+        "fountains": 23,
+        "population": 24232,
+        "per_10000": 9.5
+      },
+      {
+        "code": "91801",
+        "district": "18., Währing",
+        "fountains": 48,
+        "population": 51177,
+        "per_10000": 9.4
+      },
+      {
+        "code": "91301",
+        "district": "13., Hietzing",
+        "fountains": 49,
+        "population": 56496,
+        "per_10000": 8.7
+      },
+      {
+        "code": "90501",
+        "district": "5., Margareten",
+        "fountains": 46,
+        "population": 54060,
+        "per_10000": 8.5
+      },
+      {
+        "code": "90201",
+        "district": "2., Leopoldstadt",
+        "fountains": 91,
+        "population": 114122,
+        "per_10000": 8
+      },
+      {
+        "code": "92201",
+        "district": "22., Donaustadt",
+        "fountains": 181,
+        "population": 235361,
+        "per_10000": 7.7
+      },
+      {
+        "code": "90901",
+        "district": "9., Alsergrund",
+        "fountains": 32,
+        "population": 41782,
+        "per_10000": 7.7
+      },
+      {
+        "code": "91901",
+        "district": "19., Döbling",
+        "fountains": 55,
+        "population": 76203,
+        "per_10000": 7.2
+      },
+      {
+        "code": "91701",
+        "district": "17., Hernals",
+        "fountains": 37,
+        "population": 56652,
+        "per_10000": 6.5
+      },
+      {
+        "code": "91201",
+        "district": "12., Meidling",
+        "fountains": 66,
+        "population": 102344,
+        "per_10000": 6.4
+      },
+      {
+        "code": "92101",
+        "district": "21., Floridsdorf",
+        "fountains": 113,
+        "population": 191527,
+        "per_10000": 5.9
+      },
+      {
+        "code": "91401",
+        "district": "14., Penzing",
+        "fountains": 57,
+        "population": 99469,
+        "per_10000": 5.7
+      },
+      {
+        "code": "91101",
+        "district": "11., Simmering",
+        "fountains": 63,
+        "population": 112214,
+        "per_10000": 5.6
+      },
+      {
+        "code": "92001",
+        "district": "20., Brigittenau",
+        "fountains": 46,
+        "population": 86686,
+        "per_10000": 5.3
+      },
+      {
+        "code": "91001",
+        "district": "10., Favoriten",
+        "fountains": 103,
+        "population": 225013,
+        "per_10000": 4.6
+      },
+      {
+        "code": "92301",
+        "district": "23., Liesing",
+        "fountains": 46,
+        "population": 124846,
+        "per_10000": 3.7
+      }
+    ]
+  }
+}

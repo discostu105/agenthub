@@ -1,6 +1,6 @@
 # Website and MCP server as one Cloudflare Worker. Deployed by .github/workflows/pipeline.yml.
 # Static files from dist/ are served directly (free, not counted as requests);
-# only /mcp, /api/v1/search and /api/v1/feedback run the worker code in mcp/worker.mjs.
+# only /mcp, /api/v1/search, /api/v1/ort and /api/v1/feedback run the worker code in mcp/worker.mjs.
 name = "ai-hub-austria"
 main = "mcp/worker.mjs"
 compatibility_date = "2026-01-01"
@@ -17,7 +17,7 @@ routes = [
 directory = "./dist"
 binding = "ASSETS"
 not_found_handling = "404-page"
-run_worker_first = ["/mcp", "/api/v1/search", "/api/v1/feedback"]
+run_worker_first = ["/mcp", "/api/v1/search", "/api/v1/ort", "/api/v1/feedback"]
 
 # Live tools: requests per client address. The period must be 10 or 60 seconds.
 [[ratelimits]]
