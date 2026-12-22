@@ -8,7 +8,7 @@ export { Feedback } from './feedback.mjs';
 // Read-only: it serves the published catalog and needs no API key.
 // Deployed together with the website (wrangler.toml): only /mcp, /api/v1/search and /api/v1/feedback reach this code,
 // every other path is a static file from dist/. The catalog then comes from the deployed assets themselves.
-const DEFAULT_CATALOG = 'https://ai-hub-austria.c-neumueller.workers.dev/api/v1/catalog.json';
+const DEFAULT_CATALOG = 'https://agenthub.at/api/v1/catalog.json';
 const PROTOCOLS = ['2025-06-18', '2025-03-26', '2024-11-05'];
 const CORS = {
   'access-control-allow-origin': '*',

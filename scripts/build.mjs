@@ -206,6 +206,18 @@ const REPORTS = [
   ['aenderungen', 'Änderungen an den Quellen', 'Was die Quellen neu anbieten oder nicht mehr anbieten, auch als Feed.'],
 ];
 
+// The site answers at several addresses (own domain, www, workers.dev). Every page names the one search engines should use.
+export function canonical(html, address) {
+  return html.includes('rel="canonical"') ? html : html.replace('</head>', `<link rel="canonical" href="${esc(address)}">\n<meta property="og:url" content="${esc(address)}">\n</head>`);
+}
+function addCanonical(dir, site) {
+  for (const file of readdirSync(dir, { recursive: true })) {
+    if (!/(^|\/)index\.html$/.test(file)) continue;
+    const path = join(dir, file);
+    writeFileSync(path, canonical(readFileSync(path, 'utf8'), `${site}/${file.replace(/index\.html$/, '')}`));
+  }
+}
+
 function page({ title, description, root, body, bodyClass = '', active = '', head = '' }) {
   const nav = NAV.map(([id, label, href]) => `<a href="${root}${href}"${id === active ? ' aria-current="page"' : ''}>${label}</a>`).join('\n    ');
   return `<!doctype html>
@@ -1205,5 +1217,6 @@ if (import.meta.url === `file://${process.argv[1]}`) {
     mkdirSync(join(DIST, 'impressum'), { recursive: true });
     writeFileSync(join(DIST, 'impressum', 'index.html'), page({ title: `Impressum | ${config.title}`, description: 'Impressum', root: '../', body: sub({ root: '../', title: 'Impressum', body: `<div class="sec"><span></span><div class="secbody">${config.imprint_html}</div></div>` }) }));
   }
+  addCanonical(DIST, SITE_URL);
   console.log(`${items.length} Einträge mit ${index.length} Inhalten gebaut${all.length > items.length ? `, ${all.length - items.length} archiviert` : ''}.`);
 }

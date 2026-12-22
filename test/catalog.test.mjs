@@ -6,7 +6,7 @@ import { classify, nextState } from '../scripts/check.mjs';
 import { gate, draftEntry, parseDraft, proveApi, afterFailure, ServiceError, modelServiceFault, modelTarget } from '../scripts/enrich.mjs';
 import { excerpt } from '../scripts/samples.mjs';
 import { extractUrl, decide } from '../scripts/submit.mjs';
-import { assemble, score, themeOf, locate, fateOf, survival, badgeSvg, nightSvg, viewOf } from '../scripts/build.mjs';
+import { assemble, score, themeOf, locate, fateOf, survival, badgeSvg, nightSvg, viewOf, canonical } from '../scripts/build.mjs';
 import { diffDetails, recordChange, complete } from '../scripts/changes.mjs';
 import worker, { handleRpc, searchCatalog } from '../mcp/worker.mjs';
 import { buildIndex } from '../mcp/search.mjs';
@@ -523,4 +523,10 @@ test('the header band shows the place, then the state, otherwise the whole count
   assert.equal(viewOf({ land: 'Tirol' }).label, 'Tirol');
   assert.ok(viewOf({ land: 'Tirol' }).x < viewOf({ land: 'Wien' }).x);
   assert.equal(viewOf({ land: 'AT' }).label, undefined);
+});
+
+test('Jede Seite nennt genau eine Adresse für Suchmaschinen', () => {
+  const once = canonical('<head><title>x</title></head>', 'https://agenthub.at/e/a/');
+  assert.match(once, /<link rel="canonical" href="https:\/\/agenthub\.at\/e\/a\/">/);
+  assert.equal(canonical(once, 'https://other.at/'), once);
 });

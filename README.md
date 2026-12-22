@@ -3,8 +3,8 @@
 Ein offener Katalog für APIs, Datendienste und Projekte mit Österreich-Bezug. Er zeigt, was es gibt und was darauf aufbaut,
 und er pflegt sich selbst: Einträge werden automatisch gefunden, beschrieben, geprüft und gereiht.
 
-- Website: https://ai-hub-austria.c-neumueller.workers.dev/
-- MCP-Server: https://ai-hub-austria.c-neumueller.workers.dev/mcp
+- Website: https://agenthub.at/
+- MCP-Server: https://agenthub.at/mcp
 - JSON-API: `api/v1/catalog.json`, `api/v1/entries/<id>.json`, `api/v1/schema.json`
 - Für Agenten: `llms.txt` und ein MCP-Server (`mcp/`)
 
@@ -70,9 +70,9 @@ Die Suche im Katalog läuft vollständig im Browser. `site/search.js` enthält d
    `mcp/worker.mjs`). Statische Dateien kommen direkt aus `dist/`, nur `/mcp`, `/api/v1/search` und `/api/v1/feedback` laufen durch den Worker. Der Free-Plan reicht.
    - Unter Settings > Secrets and variables > Actions die Secrets `CLOUDFLARE_API_TOKEN` (Vorlage „Edit Cloudflare Workers“)
      und `CLOUDFLARE_ACCOUNT_ID` anlegen. Ab dann veröffentlicht die Pipeline auf Cloudflare statt auf GitHub Pages.
-   - Solange es keine eigene Domain gibt: die Variable `SITE_URL` auf die workers.dev-Adresse setzen,
+   - Ohne eigene Domain: `routes` aus `wrangler.toml` nehmen und die Variable `SITE_URL` auf die workers.dev-Adresse setzen,
      z. B. `https://ai-hub-austria.<konto>.workers.dev`. Sie hat Vorrang vor `url` in `site.config.json`.
-   - Mit eigener Domain: die DNS-Zone ins selbe Cloudflare-Konto holen, in `wrangler.toml` die Zeile `routes` aktivieren,
+   - Mit eigener Domain: die DNS-Zone ins selbe Cloudflare-Konto holen, in `wrangler.toml` unter `routes` eintragen,
      in `site.config.json` `url` setzen und die Variable `SITE_URL` löschen. Die Adresse des MCP-Servers ist dann `<url>/mcp`.
    - Ohne Cloudflare-Secret veröffentlicht die Pipeline wie bisher auf GitHub Pages (Settings > Pages > Source: „GitHub Actions“).
 2. **Sprachmodell:** Unter Settings > Secrets and variables > Actions das Secret `ANTHROPIC_API_KEY` oder `OPENROUTER_API_KEY` anlegen. Sind beide da, gilt das erste. Ohne Schlüssel läuft alles außer der Aufnahme neuer Einträge. Über die Variable `ENRICH_MAX` lässt sich begrenzen, wie viele Kandidaten pro Lauf verarbeitet werden (Standard 5).
