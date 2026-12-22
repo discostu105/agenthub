@@ -38,6 +38,8 @@ calls:
       parameters[]: Kürzel, Beschreibung und Einheit
     expect: [stations.0.id, stations.0.valid_from, parameters.0.name]
 pitfalls:
+  - Stationen mit is_active liefern nicht immer Werte. Graz Universität (16412) gilt als aktiv, bei tlmax kommt aber null.
+  - Bei den Tageswerten steht in geometry.coordinates die Breite vor der Länge, bei den aktuellen Messwerten umgekehrt.
   - Das ältere Modell nwp-v1-1h-2500m antwortet noch mit HTTP 200, aber ohne Werte. Für Vorhersagen nwp-v2-1h-1km nehmen, dort heißen die Werte anders.
   - Alle Zeiten sind Weltzeit. In Österreich kommt im Winter eine Stunde dazu, im Sommer zwei.
   - Die aktuellen Messwerte antworten zeitweise erst nach über einer halben Minute oder mit HTTP 503. Später noch einmal versuchen.

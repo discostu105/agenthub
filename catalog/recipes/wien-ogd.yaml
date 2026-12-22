@@ -27,6 +27,7 @@ calls:
       numberOfFeatures: Zahl der Objekte, als Attribut in einer kurzen XML-Antwort
     expect_text: numberOfFeatures="
 pitfalls:
+  - TRINKBRUNNENOGD enthält auch Zierbrunnen, Spielbrunnen und Nebelduschen. Die Art steht in BASIS_TYP_TXT.
   - Große Ebenen zuerst zählen. Der Baumkataster hat über 230.000 Objekte.
   - Fehlt hinter dem Ausschnitt EPSG:4326, kommt eine leere Liste statt eines Fehlers.
   - Mit outputFormat=csv kommt eine Tabelle, die Lage steht dann als Text in der Spalte SHAPE.

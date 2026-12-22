@@ -7,6 +7,7 @@ import { ROOT, CATALOG, loadEntries, catalogErrors, readJson, writeJson, slugify
 import { readChanges } from './changes.mjs';
 import { buildIndex } from '../mcp/search.mjs';
 import { LIVE_FOR } from '../mcp/live.mjs';
+import { placesCsv, PLACE_CREDIT } from '../mcp/orte.mjs';
 import { loadRecipes, publishedCalls, guideMarkdown } from './recipes.mjs';
 
 const DIST = join(ROOT, 'dist');
@@ -201,6 +202,7 @@ ${body}
 const NAV = [['katalog', 'Katalog', '#katalog'], ['karte', 'Karte', 'atlas/'], ['entwickler', 'Für Entwickler', 'entwickler/'], ['ueber', 'Über', 'ueber/']];
 // Side pages about the data itself. They are linked from the foot of every page and explained on "Über", not in the menu.
 const REPORTS = [
+  ['beispiele', 'Beispiel: Trinkbrunnen je Bezirk', 'Wie man Quellen über die Gemeindekennziffer verbindet, mit fertigem Code.'],
   ['lebensdauer', 'Was aus den Apps wurde', 'Wie viele der auf data.gv.at gemeldeten Anwendungen heute noch antworten.'],
   ['tote-links', 'Tote Links auf data.gv.at', 'Welche Datensätze auf Server verweisen, die es nicht gibt.'],
   ['aenderungen', 'Änderungen an den Quellen', 'Was die Quellen neu anbieten oder nicht mehr anbieten, auch als Feed.'],
@@ -593,6 +595,9 @@ ${MCP_URL ? `${codeBox('Claude Code', `claude mcp add --transport http ${key} ${
 ${codeBox('Konfiguration als JSON', JSON.stringify({ mcpServers: { [key]: { type: 'http', url: MCP_URL } } }, null, 2))}` : `<p>Der Server liegt im <a href="${esc(config.repo)}/tree/main/mcp">Repository</a> und lässt sich selbst betreiben.</p>`}`)}
 ${MCP_URL ? section('suche', 'Suche ohne MCP', `<p>Dieselbe Suche als einfacher Aufruf. Neben <code>q</code> gibt es <code>type</code>, <code>auth</code> und <code>limit</code>.</p>
 ${codeBox('Shell', `curl -s "${new URL('/api/v1/search', MCP_URL)}?q=Wettervorhersage+Graz&auth=none"`)}`) : ''}
+${MCP_URL ? section('orte', 'Orte zu Schlüsseln', `<p>Jede Quelle benennt Orte anders. Dieser Aufruf nimmt den Namen einer Gemeinde oder eines Wiener Bezirks und liefert Gemeindekennziffer, Koordinaten in beiden Reihenfolgen, Ausschnitt, Einwohnerzahl und die nächsten Wetterstationen. Für Agenten gibt es dasselbe als <code>resolve_place</code>.</p>
+${codeBox('Shell', `curl -s "${new URL('/api/v1/ort', MCP_URL)}?q=Graz"`)}
+<p>Passen mehrere Orte, steht <code>unique</code> auf <code>false</code>. Das Bundesland dahinter macht es eindeutig, etwa „Krumbach Vorarlberg“. Postleitzahlen und Ortsteile kennt die Abfrage nicht. Wie man damit Quellen verbindet, zeigt ein <a href="../beispiele/">Beispiel</a>.</p>`) : ''}
 ${section('rueckmeldung', 'Rückmeldungen von Agenten', `<p>Mit <code>report_problem</code> meldet ein Agent, dass bei einem Eintrag etwas nicht stimmt, mit <code>suggest_entry</code> schlägt er eine fehlende Adresse vor. Beides ändert den Katalog nicht direkt: Vorschläge durchlaufen dieselbe Prüfung wie alle anderen.</p>
 <p>Gespeichert wird höchstens 30 Tage lang und ohne Angaben zum Absender: der gemeldete Eintrag mit Art des Problems und Tag, die vorgeschlagene Adresse mit Tag. Beides ist unter <code>/api/v1/feedback</code> öffentlich. Findet eine Suche gar nichts, werden ihre einzelnen Wörter gezählt, nie die ganze Frage. Diese Wörter werden nicht veröffentlicht. Damit niemand den Speicher füllt, zählt der Server Meldungen je IP-Adresse und Tag, aber nur im Arbeitsspeicher.</p>`)}
 ${section('api', 'JSON-API', `<dl class="paths">
@@ -600,6 +605,8 @@ ${row('api/v1/catalog.json', `Alle ${num(items.length)} Einträge mit Beschreibu
 ${row(`api/v1/entries/${sample.id}.json`, 'Ein einzelner Eintrag samt seiner Inhalte im Feld <code>resources</code> und fertiger Abfragen im Feld <code>calls</code>, falls es welche gibt. Die Kennung steht in der Adresse jeder Eintragsseite')}
 ${row('e/geosphere-data-hub/anleitung.md', `Kurzanleitung als Markdown: getestete Abfragen, Parameter, Fallen und Lizenz. Gibt es für ${num(items.filter((e) => e.calls).length)} Quellen, auf deren Seite sie verlinkt ist`)}
 ${row('api/v1/resources.json', `Alle ${num(resourceCount)} Endpunkte, Kartenebenen und Datensätze der Quellen als kompakte Liste`)}
+${row('api/v1/orte.csv', 'Alle Gemeinden und Wiener Bezirke mit Kennziffer, Einwohnerzahl, Koordinaten und nächster Wetterstation, für Tabellenprogramme')}
+${row('api/v1/orte.json', 'Dasselbe als JSON, dazu Ausschnitte und die Listen der Stationen')}
 ${row('api/v1/atlas.json', 'Die Daten hinter der Karte: Einträge, Themen, Gemeinden mit Koordinaten und Datensatzzahl')}
 ${row('api/v1/schema.json', 'JSON Schema eines Eintrags')}
 ${row('api/v1/changes.json', 'Was die beobachteten Quellen neu anbieten oder nicht mehr anbieten, neueste zuerst')}
@@ -1025,6 +1032,48 @@ function changesSection(e, byId, events) {
 ${mine.length ? mine.map((ev) => changeArticle(ev, byId, '../../')).join('\n') : '<p>Seit Beginn der Beobachtung wurde keine Änderung festgestellt.</p>'}`;
 }
 
+// A worked example: what comes out, how the sources fit together, and the script to run.
+function examplePage({ run, rows }, code) {
+  const de = (n, digits = 0) => n.toLocaleString('de-AT', { minimumFractionDigits: digits, maximumFractionDigits: digits });
+  const total = rows.reduce((n, r) => n + r.fountains, 0), people = rows.reduce((n, r) => n + r.population, 0);
+  // "7., Neubau" -> number and name
+  const parts = (r) => r.district.split('., ');
+  const [[n1, first], [n2, last]] = [rows[0], rows.at(-1)].map(parts);
+  return page({
+    title: `Trinkbrunnen je Einwohner in Wien | ${config.title}`,
+    description: 'Ein Beispiel, das Geodaten der Stadt Wien mit Einwohnerzahlen der Statistik Austria verbindet. Mit fertigem Python-Code.',
+    root: '../',
+    active: 'beispiele',
+    body: sub({
+      root: '../',
+      title: 'Trinkbrunnen je Einwohner in Wien',
+      lede: `Im ${n1}. Bezirk (${esc(first)}) kommen ${de(rows[0].per_10000, 1)} Trinkbrunnen auf 10.000 Einwohner, im ${n2}. (${esc(last)}) nur ${de(rows.at(-1).per_10000, 1)}. Das Beispiel zeigt, wie man zwei Anbieter über einen gemeinsamen Schlüssel verbindet.`,
+      links: LINKS([['Code herunterladen', 'trinkbrunnen.py'], ['Ergebnis als JSON', '../api/v1/beispiele.json']]),
+      body: `${section('ergebnis', 'Ergebnis', `<table class="tbl">
+<thead><tr><th>Bezirk</th><th class="n">Brunnen</th><th class="n">Einwohner</th><th class="n">je 10.000</th></tr></thead>
+<tbody>
+${rows.map((r) => `<tr><td>${esc(parts(r).join('. '))}</td><td class="n">${de(r.fountains)}</td><td class="n">${de(r.population)}</td><td class="n">${de(r.per_10000, 1)}</td></tr>`).join('\n')}
+<tr><td>Wien</td><td class="n">${de(total)}</td><td class="n">${de(people)}</td><td class="n">${de((total / people) * 10000, 1)}</td></tr>
+</tbody>
+</table>
+<p>Gerechnet am ${new Date(run).toLocaleDateString('de-AT')}. Quellen: Stadt Wien – data.wien.gv.at, Statistik Austria – data.statistik.gv.at, beide CC BY 4.0.</p>`)}
+${section('weg', 'So hängt es zusammen', `<ol>
+<li>Die Stadt Wien liefert <a href="../e/wien-ogd/">Brunnen und Bezirksgrenzen</a>. Ein Brunnen kennt seinen Bezirk nicht, also prüft das Programm, in welcher Fläche er liegt.</li>
+<li>Jede Bezirksgrenze trägt im Feld <code>STATAUSTRIA_GEM_CODE</code> die Gemeindekennziffer der <a href="../e/statistik-austria-ogd/">Statistik Austria</a>, etwa 90701 für Neubau.</li>
+<li>Unter derselben Kennziffer steht die Einwohnerzahl in <a href="../api/v1/orte.json"><code>orte.json</code></a>.</li>
+</ol>`)}
+${section('fallen', 'Worauf man achten muss', `<ul>
+<li>Die Ebene heißt Trinkbrunnen, enthält aber auch Zierbrunnen, Spielbrunnen und Nebelduschen. Gezählt werden hier nur Trinkbrunnen und Trinkhydranten. Auslaufbrunnen sind nicht dabei.</li>
+<li>Ob ein Brunnen gerade in Betrieb ist, steht nicht in den Daten.</li>
+<li>Im 1. Bezirk wohnen wenige Menschen, aber viele sind untertags dort. Je Einwohner steht er deshalb besonders gut da.</li>
+</ul>`)}
+${section('code', 'Der Code', `<p>Braucht nur Python ab 3.9 und schreibt eine CSV-Tabelle. Dauert etwa 15 Sekunden.</p>
+${codeBox('Ausführen', `curl -sO ${SITE_URL}/beispiele/trinkbrunnen.py\npython3 trinkbrunnen.py > trinkbrunnen.csv`)}
+${codeBox('trinkbrunnen.py', code)}`)}`,
+    }),
+  });
+}
+
 function changesPage(items, byId, events, since) {
   const watched = items.filter((e) => e.resources_fetched).sort((a, b) => b.used_by.length - a.used_by.length || a.name.localeCompare(b.name, 'de'));
   const reuse = watched.filter((e) => e.used_by.length), rest = watched.filter((e) => !e.used_by.length);
@@ -1108,6 +1157,7 @@ function llmsTxt(items, full) {
 
 ## How to use it
 ${ask}
+- Municipalities and Vienna districts with official code, coordinates, population: ${SITE_URL}/api/v1/orte.csv${MCP_URL ? ` or one place: GET ${new URL('/api/v1/ort', MCP_URL)}?q=Graz` : ''}
 - One entry with address pattern, access, licence, contents and, for many APIs, tested calls with pitfalls: ${SITE_URL}/api/v1/entries/{id}.json
 - Short guide in Markdown (tested calls, parameters, pitfalls, licence): ${SITE_URL}/e/{id}/anleitung.md, for ${items.filter((e) => e.calls).map((e) => e.id).join(', ')}
 - Everything at once: ${SITE_URL}/api/v1/catalog.json (about 1 MB, too large for most contexts; prefer the search). Schema: ${SITE_URL}/api/v1/schema.json
@@ -1174,6 +1224,16 @@ if (import.meta.url === `file://${process.argv[1]}`) {
   // Words of all entries and resources, looked up by the MCP server and /api/v1/search.
   writeFileSync(join(DIST, 'api', 'v1', 'search-index.json'), JSON.stringify({ generated: new Date().toISOString(), index: buildIndex(items, index, PLACES) }));
   cpSync(join(CATALOG, 'schema.json'), join(DIST, 'api', 'v1', 'schema.json'));
+  const orte = readJson(join(CATALOG, 'orte.json'));
+  const datasets = new Map(readJson(join(CATALOG, 'publishers.json'), []).filter((p) => p.level === 'gemeinde' && p.land).map((p) => [`${p.place}|${p.land}`, p.count]));
+  orte.places = orte.places.map((p) => ({ ...p, datasets: datasets.get(`${p.name}|${p.state}`) }));
+  writeFileSync(join(DIST, 'api', 'v1', 'orte.json'), JSON.stringify({ source: PLACE_CREDIT, ...orte }));
+  writeFileSync(join(DIST, 'api', 'v1', 'orte.csv'), placesCsv(orte));
+  const examples = readJson(join(CATALOG, 'beispiele.json'));
+  writeJson(join(DIST, 'api', 'v1', 'beispiele.json'), examples);
+  mkdirSync(join(DIST, 'beispiele'), { recursive: true });
+  cpSync(join(ROOT, 'beispiele', 'trinkbrunnen.py'), join(DIST, 'beispiele', 'trinkbrunnen.py'));
+  writeFileSync(join(DIST, 'beispiele', 'index.html'), examplePage(examples.trinkbrunnen, readFileSync(join(ROOT, 'beispiele', 'trinkbrunnen.py'), 'utf8')));
   writeFileSync(join(DIST, 'llms.txt'), llmsTxt(items, false));
   writeFileSync(join(DIST, 'llms-full.txt'), llmsTxt(items, true));
   writeFileSync(join(DIST, 'api', 'v1', 'atlas.json'), JSON.stringify(atlasData(items)));
