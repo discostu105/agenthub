@@ -171,4 +171,6 @@ Beleg, woher die API bekannt ist (`evidence`). Das vollständige Schema steht in
 
 ## Lizenz
 
-Der Programmcode steht unter der [Apache License 2.0](LICENSE). Daten und Texte anderer Anbieter in `catalog/` und `geo/` behalten die Bedingungen ihrer Quellen.
+Der Programmcode steht unter der [Apache License 2.0](LICENSE).
+Die eigenen Katalogtexte und Auswertungen stehen unter [CC BY 4.0](LICENSE-CC-BY-4.0): Jeder darf sie verwenden und ändern, wenn „Agent Hub Austria, agenthub.at“ als Quelle dabeisteht.
+Daten und Texte anderer Anbieter in `catalog/` und `geo/` behalten die Bedingungen ihrer Quellen.
