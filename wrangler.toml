@@ -5,14 +5,19 @@ name = "ai-hub-austria"
 main = "mcp/worker.mjs"
 compatibility_date = "2026-01-01"
 
+# Own domain. Its DNS zone is in the same Cloudflare account; the deployment creates the DNS records and certificates.
+# The workers.dev address stays, so existing links and MCP connections keep working.
+workers_dev = true
+routes = [
+  { pattern = "agenthub.at", custom_domain = true },
+  { pattern = "www.agenthub.at", custom_domain = true },
+]
+
 [assets]
 directory = "./dist"
 binding = "ASSETS"
 not_found_handling = "404-page"
 run_worker_first = ["/mcp", "/api/v1/search", "/api/v1/feedback"]
-
-# Own domain: once its DNS zone is in the same Cloudflare account, uncomment and set it here.
-# routes = [{ pattern = "example.at", custom_domain = true }]
 
 # Live tools: requests per client address. The period must be 10 or 60 seconds.
 [[ratelimits]]
