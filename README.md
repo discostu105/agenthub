@@ -140,6 +140,7 @@ Der Zwischenspeicher lebt nur im Speicher einer Worker-Instanz. Live-Abfragen si
 - `catalog/ortsdaten.yaml` beschreibt die österreichweiten Quellen mit Adresse und Filter sowie die Fragen. Eine neue Quelle ist dort ein Eintrag, der Rest ergibt sich.
 - `npm run gemeinden` schreibt `catalog/gemeinde-daten.json`: wöchentlich die Datensätze der Gemeinden auf data.gv.at, alle 30 Tage, welche Gemeinden in den Dateien wirklich vorkommen, und ob die Abrufe noch antworten. Eine Quelle ohne Daten zur Gemeinde erscheint dort nicht.
 - Jahresreihen werden zu einer Zeile zusammengefasst. Ist unklar, zu welcher von zwei gleichnamigen Gemeinden ein Datensatz gehört, wird nicht geraten.
+- `npm run kennzahlen` schreibt `catalog/kennzahlen.json`: Anteile, Schulden und Einwohner seit 1869 aus drei Dateien der Statistik Austria. Werte für Bezirk und Land werden daraus beim Bauen berechnet, gewichtet nach den Menschen, auf die sich ein Anteil bezieht.
 - `scripts/ortsseiten.mjs` baut daraus die Seiten.
 
 **Rückmeldungen** (`mcp/feedback.mjs`): `report_problem` und `suggest_entry` schreiben in einen kleinen Speicher (Durable Object), den die tägliche Pipeline über `GET /api/v1/feedback` liest (`scripts/feedback.mjs`).

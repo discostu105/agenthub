@@ -9,6 +9,7 @@ import { buildIndex } from '../mcp/search.mjs';
 import { LIVE_FOR } from '../mcp/live.mjs';
 import { placesCsv, PLACE_CREDIT } from '../mcp/orte.mjs';
 import { loadPlaceData } from './gemeinden.mjs';
+import { loadFigures } from './kennzahlen.mjs';
 import { finder, placeData, placeOf, placeIndex, placePage, placeSlugs } from './ortsseiten.mjs';
 import { loadRecipes, publishedCalls, guideMarkdown } from './recipes.mjs';
 
@@ -1245,10 +1246,11 @@ if (import.meta.url === `file://${process.argv[1]}`) {
   writeFileSync(join(DIST, 'api', 'v1', 'ortsnamen.json'), JSON.stringify(orte.places.map((p) => [p.name, p.slug, p.code[0] === '9' ? 'Wien' : `${p.district}, ${p.state}`, p.population])));
   const h = { page, sub, section, codeBox, LINKS, esc, icon, asset, dateDe, viewAt, config };
   const definitions = loadPlaceData();
+  const ready = loadFigures(orte);
   const entryNames = new Map(items.map((e) => [e.id, e.name]));
   mkdirSync(join(DIST, 'api', 'v1', 'orte'), { recursive: true });
   for (const p of orte.places) {
-    const d = placeData(p, { orte, data: placeInfo, definitions, slugs, items });
+    const d = placeData(p, { orte, data: placeInfo, definitions, slugs, items, ready });
     writeFileSync(join(DIST, 'api', 'v1', 'orte', `${p.code}.json`), JSON.stringify(d));
     mkdirSync(join(DIST, 'ort', p.slug), { recursive: true });
     writeFileSync(join(DIST, 'ort', p.slug, 'index.html'), placePage(d, { h, definitions, names: entryNames, twins: orte.places.filter((o) => o.name === p.name).length > 1, viennaSlug: slugs.get('90001') }));
