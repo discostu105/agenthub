@@ -4,7 +4,7 @@ const mean = (list) => list.reduce((n, v) => n + v, 0) / list.length;
 
 // Fees of Navis and its neighbours in size, copied from the ordinances and compared with their text by hand on 22 December 2026.
 const ris = (id) => `https://ogd.ris.bka.gv.at/Dokument.wxe?Abfrage=GemeinderechtAuth&Dokumentnummer=GEMREA_TI_${id}`;
-const FEES = {
+export const FEES = {
   checked: '2026-12-22',
   changes: [
     { label: 'Restmüll', unit: 'je Kilo', old: 0.41, now: 0.43, before: '70333_20251218_5', after: '70333_20261222_4' },
@@ -20,6 +20,19 @@ const FEES = {
     { name: 'Sillian', slug: 'sillian', water: [1.35, '70728_20261203_19'], sewage: [3.08, '70728_20261203_21'] },
   ],
 };
+
+// The numbers that the page and its preview image both show.
+export function climateFacts(rows) {
+  const full = rows.filter((r) => r.days >= 365);
+  const between = (a, b, key) => mean(full.filter((r) => r.year >= a && r.year <= b).map((r) => r[key]));
+  const lastFull = full.at(-1).year, from = lastFull - 9;
+  const of = (a, b) => ({ hot: between(a, b, 'hot'), frost: between(a, b, 'frost') });
+  return { from, lastFull, now: rows.at(-1), record: [...rows].sort((a, b) => b.hot - a.hot)[0], early: of(1931, 1990), first: of(1993, 2002), late: of(from, lastFull) };
+}
+export function schoolFacts(rows) {
+  const past = rows.filter((r) => !r.expected);
+  return { past, recent: mean(past.slice(-5).map((r) => r.children)), end: rows.filter((r) => r.expected).at(-1) };
+}
 
 // One bar per year. pale marks bars that mean something else (named in the legend) and stay out of the averages.
 function bars(rows, { esc, title, unit, label, ticks }) {
@@ -44,7 +57,7 @@ export function examplePages({ h, examples, code, prompt, siteUrl }) {
   const make = (id, { title, short, description, lede, links = [], body }) => ({
     id, title, short,
     html: page({
-      title: `${title} | ${config.title}`, description, root: '../../', active: 'beispiele',
+      title: `${title} | ${config.title}`, description, root: '../../', active: 'beispiele', image: id,
       body: sub({ root: '../../', crumbs: '<a href="../">Beispiele</a>', title, lede, cls: 'over', links: LINKS([...links, ['Code herunterladen', `../${id}.py`]]), body }),
     }),
   });
@@ -92,16 +105,13 @@ ${run('verordnungen', 'Navis', 'verordnungen.txt', 'Holt alle Verordnungen einer
 
   // ---- hot days ----
   const { rows: climate, run: climateRun } = examples.hitzetage;
-  const full = climate.filter((r) => r.days >= 365);
-  const between = (a, b, key) => mean(full.filter((r) => r.year >= a && r.year <= b).map((r) => r[key]));
-  const lastFull = full.at(-1).year, from = lastFull - 9, now = climate.at(-1);
-  const record = [...climate].sort((a, b) => b.hot - a.hot)[0];
+  const { from, lastFull, now, record, early, first, late } = climateFacts(climate);
   const running = now.days < 365;
   const hot = make('hitzetage', {
     title: 'Hitzetage in Linz seit 1931',
     short: 'Eine Messreihe über mehr als 90 Jahre, mit einem Aufruf geladen und ausgezählt.',
-    description: `Bis 1990 hatte Linz im Schnitt ${de(between(1931, 1990, 'hot'), 1)} Hitzetage im Jahr, von ${from} bis ${lastFull} waren es ${de(between(from, lastFull, 'hot'), 1)}. Mit Auftrag und Code für jede Gemeinde.`,
-    lede: `Bis 1990 gab es an der Station Linz Stadt im Schnitt ${de(between(1931, 1990, 'hot'), 1)} Tage im Jahr mit mindestens 30 Grad. Von ${from} bis ${lastFull} waren es ${de(between(from, lastFull, 'hot'), 1)}. Die meisten bisher hatte ${record.year}: ${record.hot}.`,
+    description: `Bis 1990 hatte Linz im Schnitt ${de(early.hot, 1)} Hitzetage im Jahr, von ${from} bis ${lastFull} waren es ${de(late.hot, 1)}. Mit Auftrag und Code für jede Gemeinde.`,
+    lede: `Bis 1990 gab es an der Station Linz Stadt im Schnitt ${de(early.hot, 1)} Tage im Jahr mit mindestens 30 Grad. Von ${from} bis ${lastFull} waren es ${de(late.hot, 1)}. Die meisten bisher hatte ${record.year}: ${record.hot}.`,
     body: `<section class="chart" id="ergebnis">
 <h2>Tage mit mindestens 30 Grad</h2>
 <p>Station Linz Stadt, ${climate[0].year} bis ${running ? `Dezember ${now.year}`.replace('Dezember', new Date(climateRun).toLocaleDateString('de-AT', { month: 'long' })) : now.year}</p>
@@ -110,9 +120,9 @@ ${bars(climate.map((r) => ({ year: r.year, value: r.hot, pale: r.days < 365 && r
 ${asTable(['Jahr', 'Hitzetage', 'Frosttage', 'Tage mit Werten'], [...climate].reverse().map((r) => [r.year, r.hot, r.frost, r.days]))}
 </section>
 <div class="stats">
-  <p><b>${de(between(1993, 2002, 'hot'), 1)}</b> Hitzetage im Jahr von 1993 bis 2002</p>
-  <p><b>${de(between(from, lastFull, 'hot'), 1)}</b> von ${from} bis ${lastFull}, am selben Messort</p>
-  <p><b>${de(between(1931, 1990, 'frost'))} → ${de(between(from, lastFull, 'frost'))}</b> Frosttage im Jahr, bis 1990 und von ${from} bis ${lastFull}</p>
+  <p><b>${de(first.hot, 1)}</b> Hitzetage im Jahr von 1993 bis 2002</p>
+  <p><b>${de(late.hot, 1)}</b> von ${from} bis ${lastFull}, am selben Messort</p>
+  <p><b>${de(early.frost)} → ${de(late.frost)}</b> Frosttage im Jahr, bis 1990 und von ${from} bis ${lastFull}</p>
 </div>
 ${section('weg', 'So kam die Antwort zustande', `<p>Die Frage war „Wird es hier heißer?“, gestellt für Engerwitzdorf bei Linz.</p><ol>
 <li><strong>Station finden.</strong> Die <a href="../../entwickler/">Ortssuche</a> kennt zu jeder Gemeinde die nächste Station mit Tageswerten. Für Engerwitzdorf ist das Linz Stadt, 9,9 km entfernt.</li>
@@ -131,8 +141,7 @@ ${run('hitzetage', 'Engerwitzdorf', 'hitzetage.csv')}`,
 
   // ---- first class ----
   const { rows: pupils, run: pupilsRun } = examples['erste-klasse'];
-  const past = pupils.filter((r) => !r.expected), next = pupils.filter((r) => r.expected);
-  const recent = mean(past.slice(-5).map((r) => r.children)), end = next.at(-1);
+  const { past, recent, end } = schoolFacts(pupils);
   const school = make('erste-klasse', {
     title: 'Wie viele Kinder in Navis in die Schule kommen',
     short: 'Zwei Statistiken über die Gemeindekennziffer verbunden, ergibt einen Blick fünf Jahre voraus.',

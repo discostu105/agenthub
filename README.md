@@ -135,6 +135,8 @@ Der Zwischenspeicher lebt nur im Speicher einer Worker-Instanz. Live-Abfragen si
 
 **Beispiele** (`beispiele/`): Programme, die mehrere Quellen verbinden. `npm run beispiele` läuft täglich, führt fällige Programme aus und schreibt das Ergebnis nach `catalog/beispiele.json`. Schlägt eines fehl, bleibt das letzte Ergebnis stehen. Die Website zeigt die Beispiele unter `/beispiele/`, gebaut in `scripts/beispielseiten.mjs`. Die Gebühren im Beispiel `verordnungen` sind von Hand aus den Verordnungen übernommen und geprüft, sie erneuern sich nicht von selbst.
 
+**Vorschaubilder** (`scripts/vorschau.mjs`): Beim Bauen entstehen unter `/vorschau/` die Bilder, die X, WhatsApp und andere beim Teilen eines Links zeigen: eines für jedes Beispiel und ein allgemeines für alle übrigen Seiten.
+
 **Gemeindeseiten** (`/ort/<name>/`, `api/v1/orte/<kennziffer>.json`): zeigen je Gemeinde und Wiener Bezirk, welche Daten es gibt, was fehlt und welche Fragen man damit beantworten kann.
 
 - `catalog/ortsdaten.yaml` beschreibt die österreichweiten Quellen mit Adresse und Filter sowie die Fragen. Eine neue Quelle ist dort ein Eintrag, der Rest ergibt sich.

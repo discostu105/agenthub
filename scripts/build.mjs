@@ -12,6 +12,7 @@ import { loadPlaceData, placeFinder } from './gemeinden.mjs';
 import { loadFigures } from './kennzahlen.mjs';
 import { finder, placeData, placeOf, placeIndex, placePage, placeSlugs } from './ortsseiten.mjs';
 import { exampleIndex, examplePages } from './beispielseiten.mjs';
+import { SIZE, previewSvgs, renderPreviews } from './vorschau.mjs';
 import { legalPages, sitemap } from './rechtliches.mjs';
 import { loadRecipes, publishedCalls, guideMarkdown } from './recipes.mjs';
 
@@ -226,7 +227,19 @@ function addCanonical(dir, site) {
   }
 }
 
-function page({ title, description, root, body, bodyClass = '', active = '', head = '' }) {
+// Preview images are drawn once per build. Services keep an image by its address, so a new one gets a new address.
+let previews = {};
+function previewTags(id) {
+  const p = previews[id];
+  return p ? `<meta property="og:image" content="${SITE_URL}/vorschau/${id}.png?v=${p.version}">
+<meta property="og:image:width" content="${SIZE.width}">
+<meta property="og:image:height" content="${SIZE.height}">
+<meta property="og:image:alt" content="${esc(p.alt)}">
+<meta name="twitter:card" content="summary_large_image">
+` : '';
+}
+
+function page({ title, description, root, body, bodyClass = '', active = '', head = '', image = 'start' }) {
   const nav = NAV.map(([id, label, href]) => `<a href="${root}${href}"${id === active ? ' aria-current="page"' : ''}>${label}</a>`).join('\n    ');
   return `<!doctype html>
 <html lang="de">
@@ -240,7 +253,7 @@ function page({ title, description, root, body, bodyClass = '', active = '', hea
 <meta property="og:description" content="${esc(description)}">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="de_AT">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 3 3'%3E%3Cpath fill='%23c8102e' d='M0 0h3v3H0z'/%3E%3Cpath fill='%23fff' d='M0 1h3v1H0z'/%3E%3C/svg%3E">
+${previewTags(image)}<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 3 3'%3E%3Cpath fill='%23c8102e' d='M0 0h3v3H0z'/%3E%3Cpath fill='%23fff' d='M0 1h3v1H0z'/%3E%3C/svg%3E">
 <link rel="preload" href="${root}assets/plex.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="${asset(root, 'style.css')}">
 <link rel="alternate" type="application/json" href="${root}api/v1/catalog.json" title="Katalog als JSON">
@@ -1057,6 +1070,7 @@ function examplePage({ run, rows }, code) {
     title: `Trinkbrunnen je Einwohner in Wien | ${config.title}`,
     description: 'Ein Beispiel, das Geodaten der Stadt Wien mit Einwohnerzahlen der Statistik Austria verbindet. Mit fertigem Python-Code.',
     root: '../../',
+    image: 'trinkbrunnen',
     active: 'beispiele',
     body: sub({
       root: '../../',
@@ -1228,6 +1242,12 @@ if (import.meta.url === `file://${process.argv[1]}`) {
   cpSync(join(ROOT, 'node_modules', '@fontsource-variable', 'ibm-plex-sans', 'LICENSE'), join(DIST, 'assets', 'plex-LICENSE.txt'));
 
   writeFileSync(join(DIST, '.nojekyll'), '');
+  previews = renderPreviews(previewSvgs({ examples: readJson(join(CATALOG, 'beispiele.json')), count: items.length, map: assetText('nacht.svg') }));
+  mkdirSync(join(DIST, 'vorschau'), { recursive: true });
+  for (const [id, p] of Object.entries(previews)) {
+    p.version = hash(p.png);
+    writeFileSync(join(DIST, 'vorschau', `${id}.png`), p.png);
+  }
   const orte = readJson(join(CATALOG, 'orte.json'));
   const slugs = placeSlugs(orte.places);
   const findPlace = placeFinder(orte.places);
