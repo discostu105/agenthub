@@ -1,6 +1,7 @@
 {
   "name": "agenthub",
   "private": true,
+  "license": "Apache-2.0",
   "type": "module",
   "description": "Automatisch gepflegter Katalog für APIs, Datendienste und Projekte mit Österreich-Bezug",
   "engines": {

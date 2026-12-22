@@ -3,5 +3,9 @@
   "url": "https://agenthub.at",
   "repo": "https://github.com/discostu105/agenthub",
   "mcp_url": "https://agenthub.at/mcp",
-  "imprint_html": ""
+  "owner": {
+    "name": "Christoph Neumüller",
+    "address": ["Am Rothenbühl 50", "4209 Engerwitzdorf", "Österreich"],
+    "email": "hallo@agenthub.at"
+  }
 }

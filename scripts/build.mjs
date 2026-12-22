@@ -12,6 +12,7 @@ import { loadPlaceData, placeFinder } from './gemeinden.mjs';
 import { loadFigures } from './kennzahlen.mjs';
 import { finder, placeData, placeOf, placeIndex, placePage, placeSlugs } from './ortsseiten.mjs';
 import { exampleIndex, examplePages } from './beispielseiten.mjs';
+import { legalPages, sitemap } from './rechtliches.mjs';
 import { loadRecipes, publishedCalls, guideMarkdown } from './recipes.mjs';
 
 const DIST = join(ROOT, 'dist');
@@ -263,7 +264,7 @@ ${body}
   <div class="footin">
   <p>Einträge werden automatisch gefunden und täglich geprüft. Beschreibungen können Fehler enthalten.</p>
   <p>${REPORTS.map(([id, label]) => `<a href="${root}${id}/"${id === active ? ' aria-current="page"' : ''}>${label}</a>`).join(' ')}</p>
-  <p><a href="${esc(config.repo)}/issues/new?template=eintrag.yml">Eintrag vorschlagen</a> <a href="${esc(config.repo)}/issues/new">Fehler melden</a> <a href="${esc(config.repo)}">Quellcode auf GitHub</a>${config.imprint_html ? ` <a href="${root}impressum/">Impressum</a>` : ''}</p>
+  <p><a href="${esc(config.repo)}/issues/new?template=eintrag.yml">Eintrag vorschlagen</a> <a href="${esc(config.repo)}/issues/new">Fehler melden</a> <a href="${esc(config.repo)}">Quellcode auf GitHub</a>${config.owner ? ` <a href="${root}impressum/">Impressum</a> <a href="${root}datenschutz/">Datenschutz</a>` : ''}</p>
   </div>
 </footer>
 <script src="${asset(root, 'keys.js')}" defer></script>
@@ -1223,6 +1224,7 @@ if (import.meta.url === `file://${process.argv[1]}`) {
   for (const name of readdirSync(join(ROOT, 'site'))) writeFileSync(join(DIST, 'assets', name), assetText(name));
   writeFileSync(join(DIST, 'assets', 'nacht.svg'), assetText('nacht.svg'));
   cpSync(join(ROOT, 'node_modules', '@fontsource-variable', 'ibm-plex-sans', 'files', 'ibm-plex-sans-latin-wght-normal.woff2'), join(DIST, 'assets', 'plex.woff2'));
+  cpSync(join(ROOT, 'node_modules', '@fontsource-variable', 'ibm-plex-sans', 'LICENSE'), join(DIST, 'assets', 'plex-LICENSE.txt'));
 
   writeFileSync(join(DIST, '.nojekyll'), '');
   const orte = readJson(join(CATALOG, 'orte.json'));
@@ -1317,10 +1319,12 @@ if (import.meta.url === `file://${process.argv[1]}`) {
       body: '',
     }),
   }));
-  if (config.imprint_html) {
-    mkdirSync(join(DIST, 'impressum'), { recursive: true });
-    writeFileSync(join(DIST, 'impressum', 'index.html'), page({ title: `Impressum | ${config.title}`, description: 'Impressum', root: '../', body: sub({ root: '../', title: 'Impressum', body: `<div class="sec"><span></span><div class="secbody">${config.imprint_html}</div></div>` }) }));
+  if (config.owner) for (const { id, html } of legalPages({ h, owner: config.owner })) {
+    mkdirSync(join(DIST, id), { recursive: true });
+    writeFileSync(join(DIST, id, 'index.html'), html);
   }
   addCanonical(DIST, SITE_URL);
+  writeFileSync(join(DIST, 'sitemap.xml'), sitemap(SITE_URL, readdirSync(DIST, { recursive: true }).filter((f) => f === 'index.html' || f.endsWith('/index.html')).sort()));
+  writeFileSync(join(DIST, 'robots.txt'), `User-agent: *\nAllow: /\n\nSitemap: ${SITE_URL}/sitemap.xml\n`);
   console.log(`${items.length} Einträge mit ${index.length} Inhalten gebaut${all.length > items.length ? `, ${all.length - items.length} archiviert` : ''}.`);
 }
