@@ -1,0 +1,37 @@
+id: wiener-netze-smart-meter-for-home-assistant
+name: Wiener Netze Smart Meter for Home Assistant
+type: project
+summary: Home-Assistant-Integration, die Stromverbrauchs-, PV- und Einspeisedaten aus dem Wiener Netze Smart-Meter-Portal als stündliche Statistiken für das Energy Dashboard importiert. Damit lassen sich Netzbezug, Eigendeckung und Einspeisung im eigenen Smart Home getrennt auswerten.
+provider:
+  name: slettmayer
+  level: community
+commercial: false
+ai: false
+urls:
+  home: https://github.com/slettmayer/wiener-netze-smart-meter
+  repo: https://github.com/slettmayer/wiener-netze-smart-meter
+access:
+  auth: registration
+  license: MIT
+  formats:
+    - yaml
+region: Wien
+tags:
+  - home-assistant
+  - smart-meter
+  - energy-dashboard
+  - photovoltaik
+  - wien
+keywords:
+  - smart meter
+  - electricity consumption
+  - solar pv
+  - feed-in
+  - energy community
+  - home automation
+  - vienna electricity
+  - energy monitoring
+provenance:
+  source: github
+  generated: llm
+  added: 2026-12-22

@@ -2,4205 +2,4201 @@
   "2019-austrian-general-election-results": {
     "status": "live",
     "http": 200,
-    "ms": 585,
-    "checked": "2026-12-22T10:21:54.104Z"
+    "ms": 715,
+    "checked": "2026-12-22T18:14:57.157Z"
   },
   "48er-app": {
     "status": "live",
     "http": 200,
-    "ms": 99,
-    "checked": "2026-12-22T10:21:54.104Z"
+    "ms": 174,
+    "checked": "2026-12-22T18:14:57.157Z"
   },
   "a-story-about-vienna": {
     "status": "live",
     "http": 200,
-    "ms": 523,
-    "checked": "2026-12-22T10:21:54.104Z"
+    "ms": 1027,
+    "checked": "2026-12-22T18:14:57.157Z"
   },
   "abfahrtsmonitor-wien-echtzeit-abfahrten-als-display-fuer-zu": {
     "status": "live",
     "http": 200,
-    "ms": 464,
-    "checked": "2026-12-22T10:21:54.104Z"
+    "ms": 654,
+    "checked": "2026-12-22T18:14:57.157Z"
   },
   "adressservice-unterstuetzung-fuer-geocoder-php-bibliothek": {
     "status": "live",
     "http": 200,
-    "ms": 615,
-    "checked": "2026-12-22T10:21:54.104Z"
+    "ms": 876,
+    "checked": "2026-12-22T18:14:57.157Z"
   },
   "advolist": {
     "status": "live",
     "http": 200,
-    "ms": 1839,
-    "checked": "2026-12-22T10:21:54.104Z"
+    "ms": 1959,
+    "checked": "2026-12-22T18:14:57.157Z"
   },
   "agentic-firmenbuch-das-firmenbuch-fuer-ki-agenten": {
     "status": "live",
     "http": 200,
-    "ms": 503,
-    "checked": "2026-12-22T10:21:54.104Z"
+    "ms": 767,
+    "checked": "2026-12-22T18:14:57.157Z"
   },
   "alarms": {
     "status": "live",
     "http": 200,
-    "ms": 196,
-    "checked": "2026-12-22T10:21:54.104Z"
+    "ms": 262,
+    "checked": "2026-12-22T18:14:57.157Z"
   },
   "allisearch-com": {
     "status": "blocked",
     "http": 401,
-    "ms": 438,
-    "checked": "2026-12-22T10:21:54.104Z"
+    "ms": 519,
+    "checked": "2026-12-22T18:14:57.157Z"
   },
   "ama-flaechenauswertung": {
     "status": "live",
     "http": 200,
-    "ms": 561,
-    "checked": "2026-12-22T10:21:54.104Z"
+    "ms": 693,
+    "checked": "2026-12-22T18:14:57.157Z"
   },
   "amadeus": {
     "status": "live",
     "http": 200,
-    "ms": 454,
-    "checked": "2026-12-22T10:21:54.104Z"
+    "ms": 544,
+    "checked": "2026-12-22T18:14:57.157Z"
   },
   "ams-arbeitsmarktdatenbank": {
     "status": "live",
     "http": 200,
-    "ms": 579,
-    "checked": "2026-12-22T10:21:54.104Z"
+    "ms": 2171,
+    "checked": "2026-12-22T18:14:57.157Z"
   },
   "amtsblick": {
     "status": "live",
     "http": 200,
-    "ms": 443,
-    "checked": "2026-12-22T10:21:54.104Z"
+    "ms": 707,
+    "checked": "2026-12-22T18:14:57.157Z"
   },
   "anagrammio-anagramme-der-vornamen": {
     "status": "live",
     "http": 200,
-    "ms": 484,
-    "checked": "2026-12-22T10:21:54.104Z"
+    "ms": 744,
+    "checked": "2026-12-22T18:14:57.157Z"
   },
   "analyse-der-toten-und-das-verhaeltnis-zu-covid": {
     "status": "live",
     "http": 200,
-    "ms": 250,
-    "checked": "2026-12-22T10:21:54.104Z"
+    "ms": 587,
+    "checked": "2026-12-22T18:14:57.157Z"
   },
   "antville": {
     "status": "live",
     "http": 200,
-    "ms": 506,
-    "checked": "2026-12-22T10:21:54.104Z"
+    "ms": 619,
+    "checked": "2026-12-22T18:14:57.157Z"
   },
   "apg-transparency": {
     "status": "down",
     "http": 0,
-    "ms": 20535,
-    "checked": "2026-12-22T10:21:54.104Z",
+    "ms": 20842,
+    "checked": "2026-12-22T18:14:57.157Z",
     "down_since": "2026-12-21T20:10:42.459Z",
     "archived": false
   },
   "app-sharedmobility-ai": {
     "status": "live",
     "http": 200,
-    "ms": 298,
-    "checked": "2026-12-22T10:21:54.104Z"
+    "ms": 1036,
+    "checked": "2026-12-22T18:14:57.157Z"
   },
   "apple-maps-integration-der-wiener-linien-gtfs-verkehrsdaten": {
     "status": "live",
     "http": 200,
-    "ms": 136,
-    "checked": "2026-12-22T10:21:54.104Z"
+    "ms": 777,
+    "checked": "2026-12-22T18:14:57.157Z"
   },
   "aquarinthia-alexa-skill": {
     "status": "live",
     "http": 200,
-    "ms": 478,
-    "checked": "2026-12-22T10:21:54.104Z"
+    "ms": 534,
+    "checked": "2026-12-22T18:14:57.157Z"
   },
   "arbeitio-stellenmarkt-oesterreich-mit-amtlicher-gehaltsrefer": {
     "status": "live",
     "http": 200,
-    "ms": 258,
-    "checked": "2026-12-22T10:21:54.104Z"
+    "ms": 335,
+    "checked": "2026-12-22T18:14:57.157Z"
   },
   "arbeitsmarktdaten-oesterreich": {
     "status": "live",
     "http": 200,
-    "ms": 973,
-    "checked": "2026-12-22T10:21:54.104Z"
+    "ms": 3875,
+    "checked": "2026-12-22T18:14:57.157Z"
   },
   "arche": {
     "status": "live",
     "http": 200,
-    "ms": 1701,
-    "checked": "2026-12-22T10:21:54.104Z"
+    "ms": 1156,
+    "checked": "2026-12-22T18:14:57.157Z"
   },
   "arriva-vienna": {
     "status": "live",
     "http": 200,
-    "ms": 100,
-    "checked": "2026-12-22T10:21:54.104Z"
+    "ms": 136,
+    "checked": "2026-12-22T18:14:57.157Z"
   },
   "askviennamap": {
     "status": "live",
     "http": 200,
-    "ms": 566,
-    "checked": "2026-12-22T10:21:54.104Z"
+    "ms": 541,
+    "checked": "2026-12-22T18:14:57.157Z"
   },
   "assetfy-katasterplan-oesterreich-auf-einer-karte": {
     "status": "live",
     "http": 200,
-    "ms": 609,
-    "checked": "2026-12-22T10:21:54.104Z"
+    "ms": 2622,
+    "checked": "2026-12-22T18:14:57.157Z"
   },
   "asyl-recht-navigator": {
     "status": "live",
     "http": 200,
-    "ms": 1590,
-    "checked": "2026-12-22T10:21:54.104Z"
+    "ms": 1882,
+    "checked": "2026-12-22T18:14:57.157Z"
   },
   "at-ris-mcp": {
     "status": "live",
     "http": 200,
-    "ms": 27,
-    "checked": "2026-12-22T10:21:54.104Z"
+    "ms": 62,
+    "checked": "2026-12-22T18:14:57.157Z"
   },
   "atenas": {
     "status": "live",
     "http": 200,
-    "ms": 457,
-    "checked": "2026-12-22T10:21:54.104Z"
+    "ms": 638,
+    "checked": "2026-12-22T18:14:57.157Z"
   },
   "atlas-art-by-craftyourmap": {
     "status": "live",
     "http": 200,
-    "ms": 417,
-    "checked": "2026-12-22T10:21:54.104Z"
+    "ms": 507,
+    "checked": "2026-12-22T18:14:57.157Z"
   },
   "atlas-der-sterbefaelle": {
     "status": "live",
     "http": 200,
-    "ms": 643,
-    "checked": "2026-12-22T10:21:54.104Z"
+    "ms": 715,
+    "checked": "2026-12-22T18:14:57.157Z"
   },
   "atparlpy": {
     "status": "live",
     "http": 200,
-    "ms": 555,
-    "checked": "2026-12-22T10:21:54.104Z"
+    "ms": 629,
+    "checked": "2026-12-22T18:14:57.157Z"
   },
   "auroramaps": {
     "status": "live",
     "http": 200,
-    "ms": 477,
-    "checked": "2026-12-22T10:21:54.104Z"
+    "ms": 654,
+    "checked": "2026-12-22T18:14:57.157Z"
   },
   "auskunftsbegehren-adressdatenbank": {
     "status": "live",
     "http": 200,
-    "ms": 742,
-    "checked": "2026-12-22T10:21:54.104Z"
+    "ms": 1046,
+    "checked": "2026-12-22T18:14:57.157Z"
   },
   "aussda-dataverse": {
     "status": "live",
     "http": 200,
-    "ms": 754,
-    "checked": "2026-12-22T10:21:54.104Z"
+    "ms": 1159,
+    "checked": "2026-12-22T18:14:57.157Z"
   },
   "austria-map-card-oesterreichkarte-fuer-home-assistant": {
     "status": "live",
     "http": 200,
-    "ms": 702,
-    "checked": "2026-12-22T10:21:54.104Z"
+    "ms": 1256,
+    "checked": "2026-12-22T18:14:57.157Z"
   },
   "austria-parliament-mcp-server": {
     "status": "live",
     "http": 200,
-    "ms": 441,
-    "checked": "2026-12-22T10:21:54.104Z"
+    "ms": 616,
+    "checked": "2026-12-22T18:14:57.157Z"
   },
   "austria-post-and-area-code": {
     "status": "live",
     "http": 200,
-    "ms": 507,
-    "checked": "2026-12-22T10:21:54.104Z"
+    "ms": 604,
+    "checked": "2026-12-22T18:14:57.157Z"
   },
   "austria-public-transport-fuer-home-assistant": {
     "status": "live",
     "http": 200,
-    "ms": 674,
-    "checked": "2026-12-22T10:21:54.104Z"
+    "ms": 600,
+    "checked": "2026-12-22T18:14:57.157Z"
   },
   "austria-s-skies-mapped": {
     "status": "live",
     "http": 200,
-    "ms": 267,
-    "checked": "2026-12-22T10:21:54.104Z"
+    "ms": 569,
+    "checked": "2026-12-22T18:14:57.157Z"
   },
   "austrian-asylum-corpus": {
     "status": "live",
     "http": 200,
-    "ms": 540,
-    "checked": "2026-12-22T10:21:54.104Z"
+    "ms": 217,
+    "checked": "2026-12-22T18:14:57.157Z"
   },
   "austrian-elevation-service": {
     "status": "live",
     "http": 200,
-    "ms": 40,
-    "checked": "2026-12-22T10:21:54.104Z"
+    "ms": 101,
+    "checked": "2026-12-22T18:14:57.157Z"
   },
   "austrian-law-lean": {
     "status": "live",
     "http": 200,
-    "ms": 177,
-    "checked": "2026-12-22T10:21:54.104Z"
+    "ms": 742,
+    "checked": "2026-12-22T18:14:57.157Z"
   },
   "austrianelevation1m": {
     "status": "blocked",
     "http": 403,
-    "ms": 467,
-    "checked": "2026-12-22T10:21:54.104Z"
+    "ms": 272,
+    "checked": "2026-12-22T18:14:57.157Z"
   },
   "austrians-in-spain-moves-by-year-and-municipal-register": {
     "status": "live",
     "http": 200,
-    "ms": 317,
-    "checked": "2026-12-22T10:21:54.104Z"
+    "ms": 311,
+    "checked": "2026-12-22T18:14:57.157Z"
   },
   "austro-control-spatial-data-infrastructure-sdi": {
     "status": "live",
     "http": 200,
-    "ms": 910,
-    "checked": "2026-12-22T10:21:54.104Z"
+    "ms": 1423,
+    "checked": "2026-12-22T18:14:57.157Z"
   },
   "auswertungen-der-open-data-datensaetze-zum-bundesbudget-2024": {
     "status": "live",
     "http": 200,
-    "ms": 481,
-    "checked": "2026-12-22T10:21:54.104Z"
+    "ms": 539,
+    "checked": "2026-12-22T18:14:57.157Z"
   },
   "av-alanche-da-ta-vis-ualization": {
     "status": "live",
     "http": 200,
-    "ms": 93,
-    "checked": "2026-12-22T10:21:54.104Z"
+    "ms": 196,
+    "checked": "2026-12-22T18:14:57.157Z"
   },
   "avact-austrian-vaccination-age-case-trends": {
     "status": "live",
     "http": 200,
-    "ms": 136,
-    "checked": "2026-12-22T10:21:54.104Z"
+    "ms": 142,
+    "checked": "2026-12-22T18:14:57.157Z"
   },
   "avalanche-report": {
     "status": "live",
     "http": 200,
-    "ms": 1174,
-    "checked": "2026-12-22T10:21:54.104Z"
+    "ms": 2199,
+    "checked": "2026-12-22T18:14:57.157Z"
   },
   "awattar-at": {
     "status": "live",
     "http": 200,
-    "ms": 146,
-    "checked": "2026-12-22T10:21:54.104Z"
+    "ms": 316,
+    "checked": "2026-12-22T18:14:57.157Z"
   },
   "awesome-austria-apis": {
     "status": "live",
     "http": 200,
-    "ms": 517,
-    "checked": "2026-12-22T10:21:54.104Z"
+    "ms": 533,
+    "checked": "2026-12-22T18:14:57.157Z"
   },
   "babyvornamen-at": {
     "status": "live",
     "http": 200,
-    "ms": 661,
-    "checked": "2026-12-22T10:21:54.104Z"
+    "ms": 973,
+    "checked": "2026-12-22T18:14:57.157Z"
   },
   "badegewaesser-app": {
     "status": "live",
     "http": 200,
-    "ms": 106,
-    "checked": "2026-12-22T10:21:54.104Z"
+    "ms": 281,
+    "checked": "2026-12-22T18:14:57.157Z"
   },
   "badegewaesser-austria-wasserqualitaet-fuer-home-assistant": {
     "status": "blocked",
     "http": 403,
-    "ms": 51,
-    "checked": "2026-12-22T10:21:54.104Z"
+    "ms": 238,
+    "checked": "2026-12-22T18:14:57.157Z"
   },
   "badezeit-welches-wiener-bad-hat-offen": {
     "status": "live",
     "http": 200,
-    "ms": 577,
-    "checked": "2026-12-22T10:21:54.104Z"
+    "ms": 661,
+    "checked": "2026-12-22T18:14:57.157Z"
   },
   "baederampel-wien": {
     "status": "live",
     "http": 200,
-    "ms": 1649,
-    "checked": "2026-12-22T10:21:54.104Z"
+    "ms": 1603,
+    "checked": "2026-12-22T18:14:57.157Z"
   },
   "baeume-in-wien": {
     "status": "live",
     "http": 200,
-    "ms": 442,
-    "checked": "2026-12-22T10:21:54.104Z"
+    "ms": 674,
+    "checked": "2026-12-22T18:14:57.157Z"
   },
   "barrierefreiheitserklaerung-generator-oesterreich": {
     "status": "live",
     "http": 200,
-    "ms": 159,
-    "checked": "2026-12-22T10:21:54.104Z"
+    "ms": 334,
+    "checked": "2026-12-22T18:14:57.157Z"
   },
   "basemap-at-vektor-mit-mapbox-gl-js": {
     "status": "live",
     "http": 200,
-    "ms": 51,
-    "checked": "2026-12-22T10:21:54.104Z"
+    "ms": 117,
+    "checked": "2026-12-22T18:14:57.157Z"
   },
   "basemap-at": {
     "status": "live",
     "http": 200,
-    "ms": 1051,
-    "checked": "2026-12-22T10:21:54.104Z"
+    "ms": 818,
+    "checked": "2026-12-22T18:14:57.157Z"
   },
   "basemap-google-maps": {
     "status": "live",
     "http": 200,
-    "ms": 424,
-    "checked": "2026-12-22T10:21:54.104Z"
+    "ms": 636,
+    "checked": "2026-12-22T18:14:57.157Z"
   },
   "baukoerpermodell-wien-visualisierung": {
     "status": "live",
     "http": 200,
-    "ms": 700,
-    "checked": "2026-12-22T10:21:54.104Z"
+    "ms": 824,
+    "checked": "2026-12-22T18:14:57.157Z"
   },
   "baulandradar-salzburg-bauland-check-fuer-ein-einzelnes-grund": {
     "status": "live",
     "http": 200,
-    "ms": 156,
-    "checked": "2026-12-22T10:21:54.104Z"
+    "ms": 255,
+    "checked": "2026-12-22T18:14:57.157Z"
   },
   "baumkarte-wien": {
     "status": "live",
     "http": 200,
-    "ms": 612,
-    "checked": "2026-12-22T10:21:54.104Z"
+    "ms": 1057,
+    "checked": "2026-12-22T18:14:57.157Z"
   },
   "baumkataster-linz": {
     "status": "live",
     "http": 200,
-    "ms": 536,
-    "checked": "2026-12-22T10:21:54.104Z"
+    "ms": 1040,
+    "checked": "2026-12-22T18:14:57.157Z"
   },
   "baumkataster-wien-query": {
     "status": "live",
     "http": 200,
-    "ms": 477,
-    "checked": "2026-12-22T10:21:54.104Z"
+    "ms": 602,
+    "checked": "2026-12-22T18:14:57.157Z"
   },
   "bbqly": {
     "status": "live",
     "http": 200,
-    "ms": 187,
-    "checked": "2026-12-22T10:21:54.104Z"
+    "ms": 196,
+    "checked": "2026-12-22T18:14:57.157Z"
   },
   "begutachtungs-monitor": {
     "status": "live",
     "http": 200,
-    "ms": 2628,
-    "checked": "2026-12-22T10:21:54.104Z"
+    "ms": 2686,
+    "checked": "2026-12-22T18:14:57.157Z"
   },
   "behindertenparkplaetze-in-graz": {
     "status": "live",
     "http": 200,
-    "ms": 514,
-    "checked": "2026-12-22T10:21:54.104Z"
+    "ms": 406,
+    "checked": "2026-12-22T18:14:57.157Z"
   },
   "benvenuti-a-vienna": {
     "status": "live",
     "http": 200,
-    "ms": 1218,
-    "checked": "2026-12-22T10:21:54.104Z"
+    "ms": 1347,
+    "checked": "2026-12-22T18:14:57.157Z"
   },
   "bergfex-at": {
     "status": "blocked",
     "http": 403,
-    "ms": 177,
-    "checked": "2026-12-22T10:21:54.104Z"
+    "ms": 361,
+    "checked": "2026-12-22T18:14:57.157Z"
   },
   "bev-katasterservice": {
     "status": "live",
     "http": 200,
-    "ms": 674,
-    "checked": "2026-12-22T10:21:54.104Z"
+    "ms": 896,
+    "checked": "2026-12-22T18:14:57.157Z"
   },
   "bev-stichtagsdaten": {
     "status": "live",
     "http": 200,
-    "ms": 1020,
-    "checked": "2026-12-22T10:21:54.104Z"
+    "ms": 1286,
+    "checked": "2026-12-22T18:14:57.157Z"
   },
   "bevoelkerungsprognose-in-der-steiermark": {
     "status": "live",
     "http": 200,
-    "ms": 453,
-    "checked": "2026-12-22T10:21:54.104Z"
+    "ms": 432,
+    "checked": "2026-12-22T18:14:57.157Z"
   },
   "bevoelkerungszahlen-und-dichte-in-wien-nach-zaehlbezirken": {
     "status": "live",
     "http": 200,
-    "ms": 468,
-    "checked": "2026-12-22T10:21:54.104Z"
+    "ms": 451,
+    "checked": "2026-12-22T18:14:57.157Z"
   },
   "bim-bim": {
-    "status": "blocked",
-    "http": 403,
-    "ms": 395,
-    "checked": "2026-12-22T10:21:54.104Z"
+    "status": "live",
+    "http": 200,
+    "ms": 1293,
+    "checked": "2026-12-22T18:14:57.157Z"
   },
   "bimbambus": {
     "status": "live",
     "http": 200,
-    "ms": 516,
-    "checked": "2026-12-22T10:21:54.104Z"
+    "ms": 800,
+    "checked": "2026-12-22T18:14:57.157Z"
   },
   "bing-maps": {
     "status": "live",
     "http": 200,
-    "ms": 79,
-    "checked": "2026-12-22T10:21:54.104Z"
+    "ms": 131,
+    "checked": "2026-12-22T18:14:57.157Z"
   },
   "blaulichtsms-api": {
     "status": "live",
     "http": 200,
-    "ms": 1014,
-    "checked": "2026-12-22T10:21:54.104Z"
+    "ms": 1598,
+    "checked": "2026-12-22T18:14:57.157Z"
   },
   "blickwinkel-2040": {
     "status": "live",
     "http": 200,
-    "ms": 1811,
-    "checked": "2026-12-22T10:21:54.104Z"
+    "ms": 3010,
+    "checked": "2026-12-22T18:14:57.157Z"
   },
   "bluehendes-oesterreich": {
     "status": "live",
     "http": 200,
-    "ms": 830,
-    "checked": "2026-12-22T10:21:54.104Z"
+    "ms": 1101,
+    "checked": "2026-12-22T18:14:57.157Z"
   },
   "bodenpreise-at": {
     "status": "live",
     "http": 200,
-    "ms": 427,
-    "checked": "2026-12-22T10:21:54.104Z"
+    "ms": 508,
+    "checked": "2026-12-22T18:14:57.157Z"
   },
   "breitbandatlas": {
     "status": "live",
     "http": 200,
-    "ms": 1167,
-    "checked": "2026-12-22T10:21:54.104Z"
+    "ms": 1377,
+    "checked": "2026-12-22T18:14:57.157Z"
   },
   "brokanto-karte-fuer-second-hand-laeden-und-flohmaerkte": {
     "status": "live",
     "http": 200,
-    "ms": 211,
-    "checked": "2026-12-22T10:21:54.104Z"
+    "ms": 304,
+    "checked": "2026-12-22T18:14:57.157Z"
   },
   "budgetvisualisierung-kremsmuenster": {
     "status": "live",
     "http": 200,
-    "ms": 1364,
-    "checked": "2026-12-22T10:21:54.104Z"
+    "ms": 2089,
+    "checked": "2026-12-22T18:14:57.157Z"
   },
   "buergermeldungen": {
     "status": "live",
     "http": 200,
-    "ms": 637,
-    "checked": "2026-12-22T10:21:54.104Z"
+    "ms": 643,
+    "checked": "2026-12-22T18:14:57.157Z"
   },
   "bundeslaendergrenzen-oesterreich": {
     "status": "live",
     "http": 200,
-    "ms": 266,
-    "checked": "2026-12-22T10:21:54.104Z"
+    "ms": 754,
+    "checked": "2026-12-22T18:14:57.157Z"
   },
   "bundesstellen-open-data": {
     "status": "live",
     "http": 200,
-    "ms": 801,
-    "checked": "2026-12-22T10:21:54.104Z"
+    "ms": 694,
+    "checked": "2026-12-22T18:14:57.157Z"
   },
   "busminute-abfahrten-der-wiener-linien-je-haltestelle": {
     "status": "live",
     "http": 200,
-    "ms": 106,
-    "checked": "2026-12-22T10:21:54.104Z"
+    "ms": 258,
+    "checked": "2026-12-22T18:14:57.157Z"
   },
   "campus-alpen-adria-universitaet": {
-    "status": "live",
-    "http": 200,
-    "ms": 1133,
-    "checked": "2026-12-22T10:21:54.104Z"
+    "status": "down",
+    "http": 0,
+    "ms": 22055,
+    "checked": "2026-12-22T18:14:57.157Z",
+    "down_since": "2026-12-22T18:14:57.157Z",
+    "archived": false
   },
   "campus-wu-wien": {
     "status": "live",
     "http": 200,
-    "ms": 543,
-    "checked": "2026-12-22T10:21:54.104Z"
+    "ms": 580,
+    "checked": "2026-12-22T18:14:57.157Z"
   },
   "cap4access": {
-    "status": "live",
-    "http": 200,
-    "ms": 683,
-    "checked": "2026-12-22T10:21:54.104Z"
+    "status": "down",
+    "http": 503,
+    "ms": 2114,
+    "checked": "2026-12-22T18:14:57.157Z",
+    "down_since": "2026-12-22T18:14:57.157Z",
+    "archived": false
   },
   "ccd-guide": {
     "status": "live",
     "http": 200,
-    "ms": 3915,
-    "checked": "2026-12-22T10:21:54.104Z"
+    "ms": 3450,
+    "checked": "2026-12-22T18:14:57.157Z"
   },
   "ced-atlas-darmplus": {
     "status": "live",
     "http": 200,
-    "ms": 1728,
-    "checked": "2026-12-22T10:21:54.104Z"
+    "ms": 1847,
+    "checked": "2026-12-22T18:14:57.157Z"
   },
   "cherry-blossom-map-wo-finde-ich-japanische-kirschbluetenbaeu": {
     "status": "live",
     "http": 200,
-    "ms": 418,
-    "checked": "2026-12-22T10:21:54.104Z"
+    "ms": 428,
+    "checked": "2026-12-22T18:14:57.157Z"
   },
   "christbaumsammelstellen-graz": {
     "status": "live",
     "http": 200,
-    "ms": 379,
-    "checked": "2026-12-22T10:21:54.104Z"
+    "ms": 331,
+    "checked": "2026-12-22T18:14:57.157Z"
   },
   "chronos-data-gv-at-ueber-die-zeit": {
     "status": "live",
     "http": 200,
-    "ms": 644,
-    "checked": "2026-12-22T10:21:54.104Z"
+    "ms": 963,
+    "checked": "2026-12-22T18:14:57.157Z"
   },
   "citybike-alexa-skill": {
     "status": "down",
     "http": 503,
-    "ms": 118,
-    "checked": "2026-12-22T10:21:54.104Z",
+    "ms": 265,
+    "checked": "2026-12-22T18:14:57.157Z",
     "down_since": "2026-12-21T20:10:42.459Z",
     "archived": false
   },
   "citybikes-radfahren-in-wien": {
     "status": "live",
     "http": 200,
-    "ms": 129,
-    "checked": "2026-12-22T10:21:54.104Z"
+    "ms": 124,
+    "checked": "2026-12-22T18:14:57.157Z"
   },
   "citybikes-vienna": {
     "status": "live",
     "http": 200,
-    "ms": 166,
-    "checked": "2026-12-22T10:21:54.104Z"
+    "ms": 160,
+    "checked": "2026-12-22T18:14:57.157Z"
   },
   "cityhikes-wiener-stadtwanderwege": {
     "status": "live",
     "http": 200,
-    "ms": 107,
-    "checked": "2026-12-22T10:21:54.104Z"
+    "ms": 887,
+    "checked": "2026-12-22T18:14:57.157Z"
   },
   "citymapper": {
     "status": "live",
     "http": 200,
-    "ms": 2416,
-    "checked": "2026-12-22T10:21:54.104Z"
+    "ms": 1701,
+    "checked": "2026-12-22T18:14:57.157Z"
   },
   "citypulse-das-passende-viertel-zum-wohnen-finden": {
     "status": "live",
     "http": 200,
-    "ms": 545,
-    "checked": "2026-12-22T10:21:54.104Z"
+    "ms": 781,
+    "checked": "2026-12-22T18:14:57.157Z"
   },
   "coceso-coordination-center-software": {
     "status": "live",
     "http": 200,
-    "ms": 625,
-    "checked": "2026-12-22T10:21:54.104Z"
+    "ms": 463,
+    "checked": "2026-12-22T18:14:57.157Z"
   },
   "companydesk-firmen-und-bilanzdaten-auch-mit-anbindung-an-wor": {
     "status": "blocked",
     "http": 403,
-    "ms": 387,
-    "checked": "2026-12-22T10:21:54.104Z"
+    "ms": 537,
+    "checked": "2026-12-22T18:14:57.157Z"
   },
   "corona-ampel-als-cartogram": {
     "status": "live",
     "http": 200,
-    "ms": 5003,
-    "checked": "2026-12-22T10:21:54.104Z"
+    "ms": 4900,
+    "checked": "2026-12-22T18:14:57.157Z"
   },
   "corona-ampel-des-complexity-science-hub-vienna": {
     "status": "live",
     "http": 200,
-    "ms": 2571,
-    "checked": "2026-12-22T10:21:54.104Z"
+    "ms": 2653,
+    "checked": "2026-12-22T18:14:57.157Z"
   },
   "corona-ampel-des-sc-marchegg": {
     "status": "live",
     "http": 200,
-    "ms": 1046,
-    "checked": "2026-12-22T10:21:54.104Z"
+    "ms": 934,
+    "checked": "2026-12-22T18:14:57.157Z"
   },
   "corona-ampel-region-wiener-neustadt": {
     "status": "live",
     "http": 200,
-    "ms": 715,
-    "checked": "2026-12-22T10:21:54.104Z"
+    "ms": 1104,
+    "checked": "2026-12-22T18:14:57.157Z"
   },
   "corona-dashboard-002c85": {
     "status": "live",
     "http": 200,
-    "ms": 62,
-    "checked": "2026-12-22T10:21:54.104Z"
+    "ms": 141,
+    "checked": "2026-12-22T18:14:57.157Z"
   },
   "corona-dashboard": {
     "status": "live",
     "http": 200,
-    "ms": 96,
-    "checked": "2026-12-22T10:21:54.104Z"
+    "ms": 109,
+    "checked": "2026-12-22T18:14:57.157Z"
   },
   "corona-information-bezirk-schwaz": {
     "status": "live",
     "http": 200,
-    "ms": 4081,
-    "checked": "2026-12-22T10:21:54.104Z"
+    "ms": 3250,
+    "checked": "2026-12-22T18:14:57.157Z"
   },
   "coronavirus-covid-19-faelle-in-oesterreich": {
     "status": "live",
     "http": 200,
-    "ms": 656,
-    "checked": "2026-12-22T10:21:54.104Z"
+    "ms": 628,
+    "checked": "2026-12-22T18:14:57.157Z"
   },
   "covid-19-2020-im-rueckblick": {
     "status": "live",
     "http": 200,
-    "ms": 835,
-    "checked": "2026-12-22T10:21:54.104Z"
+    "ms": 1399,
+    "checked": "2026-12-22T18:14:57.157Z"
   },
   "covid-19-anzahl-der-personen-positiv-getestet": {
-    "status": "down",
-    "http": 0,
-    "ms": 20530,
-    "checked": "2026-12-22T10:21:54.104Z",
-    "down_since": "2026-12-22T10:21:54.104Z",
-    "archived": false
+    "status": "live",
+    "http": 200,
+    "ms": 700,
+    "checked": "2026-12-22T18:14:57.157Z"
   },
   "covid-19-austria-hotspots": {
     "status": "live",
     "http": 200,
-    "ms": 114,
-    "checked": "2026-12-22T10:21:54.104Z"
+    "ms": 246,
+    "checked": "2026-12-22T18:14:57.157Z"
   },
   "covid-19-bezirke-und-laender-mit-zeitreihe-und-min-max": {
     "status": "live",
     "http": 200,
-    "ms": 1428,
-    "checked": "2026-12-22T10:21:54.104Z"
+    "ms": 1398,
+    "checked": "2026-12-22T18:14:57.157Z"
   },
   "covid-19-genesene-erkrankte-verstorbene": {
     "status": "live",
     "http": 200,
-    "ms": 362,
-    "checked": "2026-12-22T10:21:54.104Z"
+    "ms": 703,
+    "checked": "2026-12-22T18:14:57.157Z"
   },
   "covid-19-impfungen-nach-altersgruppen-im-zeitverlauf": {
     "status": "live",
     "http": 200,
-    "ms": 1528,
-    "checked": "2026-12-22T10:21:54.104Z"
+    "ms": 1945,
+    "checked": "2026-12-22T18:14:57.157Z"
   },
   "covid-19-inzidenz-aus-mehreren-quellen-in-einem-diagramm": {
     "status": "live",
     "http": 200,
-    "ms": 1134,
-    "checked": "2026-12-22T10:21:54.104Z"
+    "ms": 1515,
+    "checked": "2026-12-22T18:14:57.157Z"
   },
   "covid-19-schutzimpfungen-in-oesterreich": {
     "status": "live",
     "http": 200,
-    "ms": 594,
-    "checked": "2026-12-22T10:21:54.104Z"
+    "ms": 851,
+    "checked": "2026-12-22T18:14:57.157Z"
   },
   "covid-19-spike-map-der-faelle-bezirk": {
     "status": "live",
     "http": 200,
-    "ms": 357,
-    "checked": "2026-12-22T10:21:54.104Z"
+    "ms": 725,
+    "checked": "2026-12-22T18:14:57.157Z"
   },
   "covid-19-vollimmunisierungsgrad-oesterreichs-nach-gemeinden": {
     "status": "live",
     "http": 200,
-    "ms": 231,
-    "checked": "2026-12-22T10:21:54.104Z"
+    "ms": 322,
+    "checked": "2026-12-22T18:14:57.157Z"
   },
   "covid-daten-regional-mit-zeitreihe": {
     "status": "live",
     "http": 200,
-    "ms": 502,
-    "checked": "2026-12-22T10:21:54.104Z"
+    "ms": 392,
+    "checked": "2026-12-22T18:14:57.157Z"
   },
   "csh-health-care-info-point": {
     "status": "live",
     "http": 200,
-    "ms": 6004,
-    "checked": "2026-12-22T10:21:54.104Z"
+    "ms": 1718,
+    "checked": "2026-12-22T18:14:57.157Z"
   },
   "current-corona-statistics": {
     "status": "live",
     "http": 200,
-    "ms": 821,
-    "checked": "2026-12-22T10:21:54.104Z"
+    "ms": 864,
+    "checked": "2026-12-22T18:14:57.157Z"
   },
   "darfi-was-steht-im-bebauungsplan-fuer-mein-grundstueck": {
     "status": "live",
     "http": 200,
-    "ms": 699,
-    "checked": "2026-12-22T10:21:54.104Z"
+    "ms": 939,
+    "checked": "2026-12-22T18:14:57.157Z"
   },
   "das-gipfelbuch": {
     "status": "live",
     "http": 200,
-    "ms": 601,
-    "checked": "2026-12-22T10:21:54.104Z"
+    "ms": 953,
+    "checked": "2026-12-22T18:14:57.157Z"
   },
   "dashboard-zur-corona-schutzimpfung-des-bmsgpk": {
     "status": "live",
     "http": 200,
-    "ms": 1692,
-    "checked": "2026-12-22T10:21:54.104Z"
+    "ms": 1910,
+    "checked": "2026-12-22T18:14:57.157Z"
   },
   "data-gv-at": {
     "status": "live",
     "http": 200,
-    "ms": 2584,
-    "checked": "2026-12-22T10:21:54.104Z"
+    "ms": 1088,
+    "checked": "2026-12-22T18:14:57.157Z"
   },
   "datagvat-mcp": {
     "status": "live",
     "http": 200,
-    "ms": 566,
-    "checked": "2026-12-22T10:21:54.104Z"
+    "ms": 698,
+    "checked": "2026-12-22T18:14:57.157Z"
   },
   "datenrepublik": {
     "status": "live",
     "http": 200,
-    "ms": 422,
-    "checked": "2026-12-22T10:21:54.104Z"
+    "ms": 531,
+    "checked": "2026-12-22T18:14:57.157Z"
   },
   "datenschutzerklaerung-generator-oesterreich": {
     "status": "live",
     "http": 200,
-    "ms": 164,
-    "checked": "2026-12-22T10:21:54.104Z"
+    "ms": 261,
+    "checked": "2026-12-22T18:14:57.157Z"
   },
   "datenspaziergang-rund-um-die-urania": {
     "status": "live",
     "http": 200,
-    "ms": 18,
-    "checked": "2026-12-22T10:21:54.104Z"
+    "ms": 43,
+    "checked": "2026-12-22T18:14:57.157Z"
   },
   "datte-detection-of-attic-extensions": {
     "status": "live",
     "http": 200,
-    "ms": 492,
-    "checked": "2026-12-22T10:21:54.104Z"
+    "ms": 588,
+    "checked": "2026-12-22T18:14:57.157Z"
   },
   "dec112": {
     "status": "live",
     "http": 200,
-    "ms": 504,
-    "checked": "2026-12-22T10:21:54.104Z"
+    "ms": 730,
+    "checked": "2026-12-22T18:14:57.157Z"
   },
   "deermapper-digitale-jagdverwaltung": {
     "status": "live",
     "http": 200,
-    "ms": 1938,
-    "checked": "2026-12-22T10:21:54.104Z"
+    "ms": 3467,
+    "checked": "2026-12-22T18:14:57.157Z"
   },
   "defibrillatoren-in-oesterreich": {
     "status": "live",
     "http": 200,
-    "ms": 725,
-    "checked": "2026-12-22T10:21:54.104Z"
+    "ms": 604,
+    "checked": "2026-12-22T18:14:57.157Z"
   },
   "deins-finde-was-dir-zusteht": {
     "status": "live",
     "http": 200,
-    "ms": 4217,
-    "checked": "2026-12-22T10:21:54.104Z"
+    "ms": 489,
+    "checked": "2026-12-22T18:14:57.157Z"
   },
   "demographic-indicators-vienna": {
     "status": "live",
     "http": 200,
-    "ms": 304,
-    "checked": "2026-12-22T10:21:54.104Z"
+    "ms": 676,
+    "checked": "2026-12-22T18:14:57.157Z"
   },
   "deukos-3d-umgebungsmodelle-fuer-architektur-aus-bev-daten": {
     "status": "live",
     "http": 200,
-    "ms": 450,
-    "checked": "2026-12-22T10:21:54.104Z"
+    "ms": 482,
+    "checked": "2026-12-22T18:14:57.157Z"
   },
   "dianacht-topo": {
     "status": "live",
     "http": 200,
-    "ms": 538,
-    "checked": "2026-12-22T10:21:54.104Z"
+    "ms": 574,
+    "checked": "2026-12-22T18:14:57.157Z"
   },
   "die-beliebtesten-vornamen-wiens-seit-2000": {
     "status": "live",
     "http": 200,
-    "ms": 270,
-    "checked": "2026-12-22T10:21:54.104Z"
+    "ms": 340,
+    "checked": "2026-12-22T18:14:57.157Z"
   },
   "die-daten-von-data-gv-at": {
     "status": "live",
     "http": 200,
-    "ms": 599,
-    "checked": "2026-12-22T10:21:54.104Z"
+    "ms": 762,
+    "checked": "2026-12-22T18:14:57.157Z"
   },
   "digi-cycle": {
     "status": "live",
     "http": 200,
-    "ms": 124,
-    "checked": "2026-12-22T10:21:54.104Z"
+    "ms": 149,
+    "checked": "2026-12-22T18:14:57.157Z"
   },
   "digital-austria-data-exchange-dadex": {
     "status": "live",
     "http": 200,
-    "ms": 1260,
-    "checked": "2026-12-22T10:21:54.104Z"
+    "ms": 2344,
+    "checked": "2026-12-22T18:14:57.157Z"
   },
   "digitale-bodenkarte-ebod": {
     "status": "live",
     "http": 200,
-    "ms": 647,
-    "checked": "2026-12-22T10:21:54.104Z"
+    "ms": 881,
+    "checked": "2026-12-22T18:14:57.157Z"
   },
   "doris-geodienste": {
     "status": "live",
     "http": 200,
-    "ms": 765,
-    "checked": "2026-12-22T10:21:54.104Z"
+    "ms": 938,
+    "checked": "2026-12-22T18:14:57.157Z"
   },
   "doris-mobile": {
     "status": "live",
     "http": 200,
-    "ms": 2103,
-    "checked": "2026-12-22T10:21:54.104Z"
+    "ms": 2309,
+    "checked": "2026-12-22T18:14:57.157Z"
   },
   "download-bemessungsniederschlag-zemokost-2-0": {
     "status": "live",
     "http": 200,
-    "ms": 48,
-    "checked": "2026-12-22T10:21:54.104Z"
+    "ms": 143,
+    "checked": "2026-12-22T18:14:57.157Z"
   },
   "e-control-ladestellen": {
     "status": "live",
     "http": 200,
-    "ms": 499,
-    "checked": "2026-12-22T10:21:54.104Z"
+    "ms": 655,
+    "checked": "2026-12-22T18:14:57.157Z"
   },
   "e-control-ladestellenverzeichnis": {
     "status": "live",
     "http": 200,
-    "ms": 347,
-    "checked": "2026-12-22T10:21:54.104Z"
+    "ms": 874,
+    "checked": "2026-12-22T18:14:57.157Z"
   },
   "e-control-spritpreisrechner": {
     "status": "live",
     "http": 200,
-    "ms": 355,
-    "checked": "2026-12-22T10:21:54.104Z"
+    "ms": 705,
+    "checked": "2026-12-22T18:14:57.157Z"
   },
   "ebinterface-standards": {
     "status": "live",
     "http": 200,
-    "ms": 469,
-    "checked": "2026-12-22T10:21:54.104Z"
+    "ms": 492,
+    "checked": "2026-12-22T18:14:57.157Z"
   },
   "echtzeitdaten-von-oeffis-via-mqtt-esp32-xiao-opendata": {
     "status": "live",
     "http": 200,
-    "ms": 436,
-    "checked": "2026-12-22T10:21:54.104Z"
+    "ms": 630,
+    "checked": "2026-12-22T18:14:57.157Z"
   },
   "ediktekarte": {
     "status": "live",
     "http": 200,
-    "ms": 527,
-    "checked": "2026-12-22T10:21:54.104Z"
+    "ms": 578,
+    "checked": "2026-12-22T18:14:57.157Z"
   },
   "ehyd": {
     "status": "live",
     "http": 200,
-    "ms": 648,
-    "checked": "2026-12-22T10:21:54.104Z"
+    "ms": 911,
+    "checked": "2026-12-22T18:14:57.157Z"
   },
   "elasticsearch-wiener-linien-data": {
     "status": "live",
     "http": 200,
-    "ms": 1987,
-    "checked": "2026-12-22T10:21:54.104Z"
+    "ms": 3259,
+    "checked": "2026-12-22T18:14:57.157Z"
   },
   "elternvereine-an-tiroler-schulen": {
     "status": "live",
     "http": 200,
-    "ms": 702,
-    "checked": "2026-12-22T10:21:54.104Z"
+    "ms": 1455,
+    "checked": "2026-12-22T18:14:57.157Z"
   },
   "embedding-vienna-the-1st-district-in-a-manifold": {
     "status": "live",
     "http": 200,
-    "ms": 74,
-    "checked": "2026-12-22T10:21:54.104Z"
+    "ms": 453,
+    "checked": "2026-12-22T18:14:57.157Z"
   },
   "energy-ahead": {
     "status": "live",
     "http": 200,
-    "ms": 140,
-    "checked": "2026-12-22T10:21:54.104Z"
+    "ms": 133,
+    "checked": "2026-12-22T18:14:57.157Z"
   },
   "energy-charts": {
     "status": "live",
     "http": 200,
-    "ms": 468,
-    "checked": "2026-12-22T10:21:54.104Z"
+    "ms": 1287,
+    "checked": "2026-12-22T18:14:57.157Z"
   },
   "energy-monitor-explore": {
     "status": "live",
     "http": 200,
-    "ms": 659,
-    "checked": "2026-12-22T10:21:54.104Z"
+    "ms": 1368,
+    "checked": "2026-12-22T18:14:57.157Z"
   },
   "engerwitzdorf-open-data": {
     "status": "live",
     "http": 200,
-    "ms": 357,
-    "checked": "2026-12-22T10:21:54.104Z"
+    "ms": 1698,
+    "checked": "2026-12-22T18:14:57.157Z"
   },
   "entwicklung-der-7-tages-inzidenz-zu-covid-19-in-oesterreichs": {
     "status": "live",
     "http": 200,
-    "ms": 363,
-    "checked": "2026-12-22T10:21:54.104Z"
+    "ms": 1214,
+    "checked": "2026-12-22T18:14:57.157Z"
   },
   "entwicklung-von-ogd": {
     "status": "live",
     "http": 200,
-    "ms": 82,
-    "checked": "2026-12-22T10:21:54.104Z"
+    "ms": 491,
+    "checked": "2026-12-22T18:14:57.157Z"
   },
   "eo-widget-agriapp-ogd-austria": {
     "status": "live",
     "http": 200,
-    "ms": 777,
-    "checked": "2026-12-22T10:21:54.104Z"
+    "ms": 1242,
+    "checked": "2026-12-22T18:14:57.157Z"
   },
   "eor-scope-arbeitgeberkosten-in-oesterreich-neben-den-sektork": {
     "status": "live",
     "http": 200,
-    "ms": 77,
-    "checked": "2026-12-22T10:21:54.104Z"
+    "ms": 131,
+    "checked": "2026-12-22T18:14:57.157Z"
   },
   "epaper-eink-lawinenlagebericht-visualisierung": {
     "status": "live",
     "http": 200,
-    "ms": 383,
-    "checked": "2026-12-22T10:21:54.104Z"
+    "ms": 561,
+    "checked": "2026-12-22T18:14:57.157Z"
   },
   "erdbebenvisualisierung": {
     "status": "live",
     "http": 200,
-    "ms": 763,
-    "checked": "2026-12-22T10:21:54.104Z"
+    "ms": 601,
+    "checked": "2026-12-22T18:14:57.157Z"
   },
   "ergebnisblueten-der-nationalratswahl-2024": {
     "status": "live",
     "http": 200,
-    "ms": 350,
-    "checked": "2026-12-22T10:21:54.104Z"
+    "ms": 762,
+    "checked": "2026-12-22T18:14:57.157Z"
   },
   "ergebnisverlauf-und-auszaehlungsgrad-nrw-2017": {
     "status": "live",
     "http": 200,
-    "ms": 364,
-    "checked": "2026-12-22T10:21:54.104Z"
+    "ms": 647,
+    "checked": "2026-12-22T18:14:57.157Z"
   },
   "erich-neuwirths-covid-19-analysen": {
     "status": "live",
     "http": 200,
-    "ms": 1659,
-    "checked": "2026-12-22T10:21:54.104Z"
+    "ms": 2680,
+    "checked": "2026-12-22T18:14:57.157Z"
   },
   "erpnext-austria": {
     "status": "live",
     "http": 200,
-    "ms": 505,
-    "checked": "2026-12-22T10:21:54.104Z"
+    "ms": 586,
+    "checked": "2026-12-22T18:14:57.157Z"
   },
   "erreichbarkeit-der-gratis-covid-teststationen": {
     "status": "live",
     "http": 200,
-    "ms": 177,
-    "checked": "2026-12-22T10:21:54.104Z"
+    "ms": 573,
+    "checked": "2026-12-22T18:14:57.157Z"
   },
   "estimation-of-exogenous-drivers-to-predict-covid-19-pandemic": {
     "status": "live",
     "http": 200,
-    "ms": 492,
-    "checked": "2026-12-22T10:21:54.104Z"
+    "ms": 521,
+    "checked": "2026-12-22T18:14:57.157Z"
   },
   "eu-wahl-2014-die-ergebnisse-in-ihrer-gemeinde": {
     "status": "live",
     "http": 200,
-    "ms": 708,
-    "checked": "2026-12-22T10:21:54.104Z"
+    "ms": 1442,
+    "checked": "2026-12-22T18:14:57.157Z"
   },
   "eversport": {
     "status": "blocked",
     "http": 403,
-    "ms": 307,
-    "checked": "2026-12-22T10:21:54.104Z"
+    "ms": 680,
+    "checked": "2026-12-22T18:14:57.157Z"
   },
   "f-online": {
     "status": "live",
     "http": 200,
-    "ms": 556,
-    "checked": "2026-12-22T10:21:54.104Z"
+    "ms": 1150,
+    "checked": "2026-12-22T18:14:57.157Z"
   },
   "fachglossar-oesterreichische-verwaltung": {
     "status": "live",
     "http": 200,
-    "ms": 666,
-    "checked": "2026-12-22T10:21:54.104Z"
+    "ms": 1103,
+    "checked": "2026-12-22T18:14:57.157Z"
   },
   "farming-software": {
     "status": "live",
     "http": 200,
-    "ms": 1066,
-    "checked": "2026-12-22T10:21:54.104Z"
+    "ms": 1414,
+    "checked": "2026-12-22T18:14:57.157Z"
   },
   "fassungsvergleich": {
     "status": "live",
     "http": 200,
-    "ms": 541,
-    "checked": "2026-12-22T10:21:54.104Z"
+    "ms": 5032,
+    "checked": "2026-12-22T18:14:57.157Z"
   },
   "feiertage": {
     "status": "live",
     "http": 200,
-    "ms": 361,
-    "checked": "2026-12-22T10:21:54.104Z"
+    "ms": 680,
+    "checked": "2026-12-22T18:14:57.157Z"
   },
   "feuerwehreinsatz-info": {
     "status": "live",
     "http": 200,
-    "ms": 868,
-    "checked": "2026-12-22T10:21:54.104Z"
+    "ms": 1316,
+    "checked": "2026-12-22T18:14:57.157Z"
   },
   "finapu-firmenbuch": {
     "status": "live",
     "http": 200,
-    "ms": 377,
-    "checked": "2026-12-22T10:21:54.104Z"
+    "ms": 388,
+    "checked": "2026-12-22T18:14:57.157Z"
   },
   "fire-where": {
     "status": "live",
     "http": 200,
-    "ms": 455,
-    "checked": "2026-12-22T10:21:54.104Z"
+    "ms": 591,
+    "checked": "2026-12-22T18:14:57.157Z"
   },
   "fireyak-wasserentnahmestellen": {
     "status": "live",
     "http": 200,
-    "ms": 93,
-    "checked": "2026-12-22T10:21:54.104Z"
+    "ms": 453,
+    "checked": "2026-12-22T18:14:57.157Z"
   },
   "firmen-a-z": {
     "status": "live",
     "http": 200,
-    "ms": 813,
-    "checked": "2026-12-22T10:21:54.104Z"
+    "ms": 1685,
+    "checked": "2026-12-22T18:14:57.157Z"
   },
   "firmenakte": {
     "status": "live",
     "http": 200,
-    "ms": 654,
-    "checked": "2026-12-22T10:21:54.104Z"
+    "ms": 786,
+    "checked": "2026-12-22T18:14:57.157Z"
   },
   "firmenatlas-com": {
     "status": "live",
     "http": 200,
-    "ms": 136,
-    "checked": "2026-12-22T10:21:54.104Z"
+    "ms": 471,
+    "checked": "2026-12-22T18:14:57.157Z"
   },
   "firmenbuch-abfrage-kostenlos": {
     "status": "live",
     "http": 200,
-    "ms": 1282,
-    "checked": "2026-12-22T10:21:54.104Z"
+    "ms": 1274,
+    "checked": "2026-12-22T18:14:57.157Z"
   },
   "firmenbuch-ai": {
     "status": "blocked",
     "http": 403,
-    "ms": 57,
-    "checked": "2026-12-22T10:21:54.104Z"
+    "ms": 325,
+    "checked": "2026-12-22T18:14:57.157Z"
   },
   "firmenbuch-app": {
     "status": "live",
     "http": 200,
-    "ms": 54,
-    "checked": "2026-12-22T10:21:54.104Z"
+    "ms": 367,
+    "checked": "2026-12-22T18:14:57.157Z"
   },
   "firmenbuch-hvd": {
     "status": "live",
     "http": 200,
-    "ms": 924,
-    "checked": "2026-12-22T10:21:54.104Z"
+    "ms": 900,
+    "checked": "2026-12-22T18:14:57.157Z"
   },
   "firmenbuch-statistik-oesterreich-interaktive-auswertungen": {
     "status": "live",
     "http": 200,
-    "ms": 869,
-    "checked": "2026-12-22T10:21:54.104Z"
+    "ms": 973,
+    "checked": "2026-12-22T18:14:57.157Z"
   },
   "firmenbuchdaten-at": {
     "status": "blocked",
     "http": 403,
-    "ms": 165,
-    "checked": "2026-12-22T10:21:54.104Z"
+    "ms": 218,
+    "checked": "2026-12-22T18:14:57.157Z"
   },
   "firmenbuchsuche-mcp": {
     "status": "live",
     "http": 200,
-    "ms": 587,
-    "checked": "2026-12-22T10:21:54.104Z"
+    "ms": 619,
+    "checked": "2026-12-22T18:14:57.157Z"
   },
   "firmenmonitor": {
     "status": "live",
     "http": 200,
-    "ms": 257,
-    "checked": "2026-12-22T10:21:54.104Z"
+    "ms": 400,
+    "checked": "2026-12-22T18:14:57.157Z"
   },
   "firmensicht-firmenbuch-suche-oesterreich": {
     "status": "live",
     "http": 200,
-    "ms": 653,
-    "checked": "2026-12-22T10:21:54.104Z"
+    "ms": 1001,
+    "checked": "2026-12-22T18:14:57.157Z"
   },
   "first-names-atlas-beliebtheit-von-vornamen": {
     "status": "live",
     "http": 200,
-    "ms": 70,
-    "checked": "2026-12-22T10:21:54.104Z"
+    "ms": 156,
+    "checked": "2026-12-22T18:14:57.157Z"
   },
   "flexlex": {
     "status": "live",
     "http": 200,
-    "ms": 1876,
-    "checked": "2026-12-22T10:21:54.104Z"
+    "ms": 1409,
+    "checked": "2026-12-22T18:14:57.157Z"
   },
   "florian-und-jessica-muhammed-und-leonie-vornamen-in-wien": {
     "status": "live",
     "http": 200,
-    "ms": 336,
-    "checked": "2026-12-22T10:21:54.104Z"
+    "ms": 562,
+    "checked": "2026-12-22T18:14:57.157Z"
   },
   "flux": {
     "status": "live",
     "http": 200,
-    "ms": 283,
-    "checked": "2026-12-22T10:21:54.104Z"
+    "ms": 549,
+    "checked": "2026-12-22T18:14:57.157Z"
   },
   "flyforfun-at": {
     "status": "live",
     "http": 200,
-    "ms": 2848,
-    "checked": "2026-12-22T10:21:54.104Z"
+    "ms": 3059,
+    "checked": "2026-12-22T18:14:57.157Z"
   },
   "fogis-fonds-geo-informations-system": {
     "status": "live",
     "http": 200,
-    "ms": 404,
-    "checked": "2026-12-22T10:21:54.104Z"
+    "ms": 495,
+    "checked": "2026-12-22T18:14:57.157Z"
   },
   "fon-api": {
     "status": "blocked",
     "http": 403,
-    "ms": 20,
-    "checked": "2026-12-22T10:21:54.104Z"
+    "ms": 72,
+    "checked": "2026-12-22T18:14:57.157Z"
   },
   "frag-wien": {
     "status": "live",
     "http": 200,
-    "ms": 537,
-    "checked": "2026-12-22T10:21:54.104Z"
+    "ms": 578,
+    "checked": "2026-12-22T18:14:57.157Z"
   },
   "fragdenstaat-at": {
     "status": "live",
     "http": 200,
-    "ms": 648,
-    "checked": "2026-12-22T10:21:54.104Z"
+    "ms": 1095,
+    "checked": "2026-12-22T18:14:57.157Z"
   },
   "free-maps": {
     "status": "live",
     "http": 200,
-    "ms": 256,
-    "checked": "2026-12-22T10:21:54.104Z"
+    "ms": 354,
+    "checked": "2026-12-22T18:14:57.157Z"
   },
   "freeflight": {
     "status": "live",
     "http": 200,
-    "ms": 446,
-    "checked": "2026-12-22T10:21:54.104Z"
+    "ms": 725,
+    "checked": "2026-12-22T18:14:57.157Z"
   },
   "frey-tag-at": {
     "status": "live",
     "http": 200,
-    "ms": 815,
-    "checked": "2026-12-22T10:21:54.104Z"
+    "ms": 942,
+    "checked": "2026-12-22T18:14:57.157Z"
   },
   "fundtiere-wien-gefundene-tiere-auf-der-karte": {
     "status": "live",
     "http": 200,
-    "ms": 353,
-    "checked": "2026-12-22T10:21:54.104Z"
+    "ms": 569,
+    "checked": "2026-12-22T18:14:57.157Z"
   },
   "furrow-wert-von-agrarflaechen-auf-der-karte": {
     "status": "live",
     "http": 200,
-    "ms": 266,
-    "checked": "2026-12-22T10:21:54.104Z"
+    "ms": 543,
+    "checked": "2026-12-22T18:14:57.157Z"
   },
   "furtbot": {
     "status": "live",
     "http": 200,
-    "ms": 644,
-    "checked": "2026-12-22T10:21:54.104Z"
+    "ms": 1116,
+    "checked": "2026-12-22T18:14:57.157Z"
   },
   "fw-info": {
     "status": "live",
     "http": 200,
-    "ms": 130,
-    "checked": "2026-12-22T10:21:54.104Z"
+    "ms": 142,
+    "checked": "2026-12-22T18:14:57.157Z"
   },
   "fwf-open-api": {
     "status": "live",
     "http": 200,
-    "ms": 591,
-    "checked": "2026-12-22T10:21:54.104Z"
+    "ms": 596,
+    "checked": "2026-12-22T18:14:57.157Z"
   },
   "gassi-treff": {
     "status": "live",
     "http": 200,
-    "ms": 610,
-    "checked": "2026-12-22T10:21:54.104Z"
+    "ms": 716,
+    "checked": "2026-12-22T18:14:57.157Z"
   },
   "gefoerderte-neubau-sanierungsprojekte-in-wien": {
     "status": "live",
     "http": 200,
-    "ms": 753,
-    "checked": "2026-12-22T10:21:54.104Z"
+    "ms": 790,
+    "checked": "2026-12-22T18:14:57.157Z"
   },
   "gehaltsvergleich-oesterreich-was-arbeitgeber-zahlen": {
     "status": "blocked",
     "http": 403,
-    "ms": 136,
-    "checked": "2026-12-22T10:21:54.104Z"
+    "ms": 218,
+    "checked": "2026-12-22T18:14:57.157Z"
   },
   "gem2go-web": {
     "status": "live",
     "http": 200,
-    "ms": 434,
-    "checked": "2026-12-22T10:21:54.104Z"
+    "ms": 559,
+    "checked": "2026-12-22T18:14:57.157Z"
   },
   "gemeindeapp-oesterreich": {
     "status": "live",
     "http": 200,
-    "ms": 95,
-    "checked": "2026-12-22T10:21:54.104Z"
+    "ms": 581,
+    "checked": "2026-12-22T18:14:57.157Z"
   },
   "gemeindeergebnisse-eu-wahl-2019": {
     "status": "live",
     "http": 200,
-    "ms": 352,
-    "checked": "2026-12-22T10:21:54.104Z"
+    "ms": 696,
+    "checked": "2026-12-22T18:14:57.157Z"
   },
   "gemeinden-burgenland": {
     "status": "live",
     "http": 200,
-    "ms": 1014,
-    "checked": "2026-12-22T10:21:54.104Z"
+    "ms": 883,
+    "checked": "2026-12-22T18:14:57.157Z"
   },
   "gemeinden-kaernten": {
     "status": "live",
     "http": 200,
-    "ms": 770,
-    "checked": "2026-12-22T10:21:54.104Z"
+    "ms": 1143,
+    "checked": "2026-12-22T18:14:57.157Z"
   },
   "gemeinden-niederoesterreich": {
     "status": "live",
     "http": 200,
-    "ms": 356,
-    "checked": "2026-12-22T10:21:54.104Z"
+    "ms": 700,
+    "checked": "2026-12-22T18:14:57.157Z"
   },
   "gemeinden-oberoesterreich": {
     "status": "live",
     "http": 200,
-    "ms": 919,
-    "checked": "2026-12-22T10:21:54.104Z"
+    "ms": 915,
+    "checked": "2026-12-22T18:14:57.157Z"
   },
   "gemeinden-salzburg": {
     "status": "live",
     "http": 200,
-    "ms": 633,
-    "checked": "2026-12-22T10:21:54.104Z"
+    "ms": 1280,
+    "checked": "2026-12-22T18:14:57.157Z"
   },
   "gemeinden-steiermark": {
     "status": "live",
     "http": 200,
-    "ms": 120,
-    "checked": "2026-12-22T10:21:54.104Z"
+    "ms": 129,
+    "checked": "2026-12-22T18:14:57.157Z"
   },
   "gemeinden-tirol": {
     "status": "live",
     "http": 200,
-    "ms": 118,
-    "checked": "2026-12-22T10:21:54.104Z"
+    "ms": 524,
+    "checked": "2026-12-22T18:14:57.157Z"
   },
   "gemeinden-vorarlberg": {
     "status": "live",
     "http": 200,
-    "ms": 119,
-    "checked": "2026-12-22T10:21:54.104Z"
+    "ms": 359,
+    "checked": "2026-12-22T18:14:57.157Z"
   },
   "gemeinderatswahl-graz-2012-bezirksrueckblick": {
     "status": "live",
     "http": 200,
-    "ms": 576,
-    "checked": "2026-12-22T10:21:54.104Z"
+    "ms": 837,
+    "checked": "2026-12-22T18:14:57.157Z"
   },
   "gendering-wortliste-fuer-texstudio": {
-    "status": "live",
-    "http": 200,
-    "ms": 576,
-    "checked": "2026-12-22T10:21:54.104Z"
+    "status": "down",
+    "http": 500,
+    "ms": 830,
+    "checked": "2026-12-22T18:14:57.157Z",
+    "down_since": "2026-12-22T18:14:57.157Z",
+    "archived": false
   },
   "geodaten-visualisierung": {
     "status": "live",
     "http": 200,
-    "ms": 1228,
-    "checked": "2026-12-22T10:21:54.104Z"
+    "ms": 1255,
+    "checked": "2026-12-22T18:14:57.157Z"
   },
   "geodemographics": {
     "status": "live",
     "http": 202,
     "ms": 1234,
-    "checked": "2026-12-22T10:21:54.104Z"
+    "checked": "2026-12-22T18:14:57.157Z"
   },
   "geojson-topojson-austria": {
     "status": "live",
     "http": 200,
-    "ms": 394,
-    "checked": "2026-12-22T10:21:54.104Z"
+    "ms": 555,
+    "checked": "2026-12-22T18:14:57.157Z"
   },
   "geolantisneo": {
     "status": "live",
     "http": 200,
-    "ms": 232,
-    "checked": "2026-12-22T10:21:54.104Z"
+    "ms": 262,
+    "checked": "2026-12-22T18:14:57.157Z"
   },
   "geospatial-open-data-visualization": {
     "status": "live",
     "http": 200,
-    "ms": 42,
-    "checked": "2026-12-22T10:21:54.104Z"
+    "ms": 142,
+    "checked": "2026-12-22T18:14:57.157Z"
   },
   "geosphere-austria-forecast-home-assistant-integration-fuer-w": {
     "status": "live",
     "http": 200,
-    "ms": 538,
-    "checked": "2026-12-22T10:21:54.104Z"
+    "ms": 842,
+    "checked": "2026-12-22T18:14:57.157Z"
   },
   "geosphere-austria-plus": {
     "status": "live",
     "http": 200,
-    "ms": 622,
-    "checked": "2026-12-22T10:21:54.104Z"
+    "ms": 759,
+    "checked": "2026-12-22T18:14:57.157Z"
   },
   "geosphere-data-hub": {
     "status": "live",
     "http": 200,
-    "ms": 529,
-    "checked": "2026-12-22T10:21:54.104Z"
+    "ms": 930,
+    "checked": "2026-12-22T18:14:57.157Z"
   },
   "geosphere-erdbebendienst": {
     "status": "live",
     "http": 200,
-    "ms": 1040,
-    "checked": "2026-12-22T10:21:54.104Z"
+    "ms": 1085,
+    "checked": "2026-12-22T18:14:57.157Z"
   },
   "geosphere-mcp-server": {
     "status": "live",
     "http": 200,
-    "ms": 544,
-    "checked": "2026-12-22T10:21:54.104Z"
+    "ms": 751,
+    "checked": "2026-12-22T18:14:57.157Z"
   },
   "geosphere-next-fuer-home-assistant": {
     "status": "live",
     "http": 200,
-    "ms": 597,
-    "checked": "2026-12-22T10:21:54.104Z"
+    "ms": 682,
+    "checked": "2026-12-22T18:14:57.157Z"
   },
   "geosphere-warnungen": {
     "status": "live",
     "http": 200,
-    "ms": 637,
-    "checked": "2026-12-22T10:21:54.104Z"
+    "ms": 709,
+    "checked": "2026-12-22T18:14:57.157Z"
   },
   "geotraining": {
     "status": "live",
     "http": 200,
-    "ms": 314,
-    "checked": "2026-12-22T10:21:54.104Z"
+    "ms": 284,
+    "checked": "2026-12-22T18:14:57.157Z"
   },
   "german-legal-mcp": {
     "status": "live",
     "http": 200,
-    "ms": 357,
-    "checked": "2026-12-22T10:21:54.104Z"
+    "ms": 475,
+    "checked": "2026-12-22T18:14:57.157Z"
   },
   "gesetzefinden-at": {
     "status": "blocked",
     "http": 429,
-    "ms": 29,
-    "checked": "2026-12-22T10:21:54.104Z"
+    "ms": 212,
+    "checked": "2026-12-22T18:14:57.157Z"
   },
   "getstat-vergabeanalysen-fuer-oesterreich": {
     "status": "live",
     "http": 200,
-    "ms": 317,
-    "checked": "2026-12-22T10:21:54.104Z"
+    "ms": 550,
+    "checked": "2026-12-22T18:14:57.157Z"
   },
   "gewerbecheck-gewerbe-in-oesterreich-voraussetzungen-marktdic": {
     "status": "live",
     "http": 200,
-    "ms": 284,
-    "checked": "2026-12-22T10:21:54.104Z"
+    "ms": 311,
+    "checked": "2026-12-22T18:14:57.157Z"
   },
   "gip-idf-parser-fuer-qgis": {
     "status": "live",
     "http": 200,
-    "ms": 23,
-    "checked": "2026-12-22T10:21:54.104Z"
+    "ms": 145,
+    "checked": "2026-12-22T18:14:57.157Z"
   },
   "gip-idf-router-fuer-qgis": {
     "status": "live",
     "http": 200,
-    "ms": 15,
-    "checked": "2026-12-22T10:21:54.104Z"
+    "ms": 188,
+    "checked": "2026-12-22T18:14:57.157Z"
   },
   "gis-steiermark-ogd": {
     "status": "live",
     "http": 200,
-    "ms": 777,
-    "checked": "2026-12-22T10:21:54.104Z"
+    "ms": 967,
+    "checked": "2026-12-22T18:14:57.157Z"
   },
   "gisa-schnittstelle": {
     "status": "live",
     "http": 200,
-    "ms": 1330,
-    "checked": "2026-12-22T10:21:54.104Z"
+    "ms": 1593,
+    "checked": "2026-12-22T18:14:57.157Z"
   },
   "git-einsatz-ooe": {
     "status": "live",
     "http": 200,
-    "ms": 566,
-    "checked": "2026-12-22T10:21:54.104Z"
+    "ms": 579,
+    "checked": "2026-12-22T18:14:57.157Z"
   },
   "gladys-wiener-linien": {
     "status": "live",
     "http": 200,
-    "ms": 137,
-    "checked": "2026-12-22T10:21:54.104Z"
+    "ms": 458,
+    "checked": "2026-12-22T18:14:57.157Z"
   },
   "gleif-lei": {
     "status": "live",
     "http": 200,
-    "ms": 458,
-    "checked": "2026-12-22T10:21:54.104Z"
+    "ms": 1116,
+    "checked": "2026-12-22T18:14:57.157Z"
   },
   "google-dataset-search": {
     "status": "live",
     "http": 200,
-    "ms": 272,
-    "checked": "2026-12-22T10:21:54.104Z"
+    "ms": 403,
+    "checked": "2026-12-22T18:14:57.157Z"
   },
   "google-public-data-explorer": {
-    "status": "blocked",
-    "http": 403,
-    "ms": 209,
-    "checked": "2026-12-22T10:21:54.104Z"
+    "status": "live",
+    "http": 200,
+    "ms": 236,
+    "checked": "2026-12-22T18:14:57.157Z"
   },
   "gpsinfo4zemokost-qgis-plugin-for-zemokost": {
     "status": "live",
     "http": 200,
-    "ms": 492,
-    "checked": "2026-12-22T10:21:54.104Z"
+    "ms": 530,
+    "checked": "2026-12-22T18:14:57.157Z"
   },
   "graz-geodaten-wfs": {
     "status": "live",
     "http": 200,
-    "ms": 1257,
-    "checked": "2026-12-22T10:21:54.104Z"
+    "ms": 1764,
+    "checked": "2026-12-22T18:14:57.157Z"
   },
   "graz-open-data": {
     "status": "live",
     "http": 200,
-    "ms": 119,
-    "checked": "2026-12-22T10:21:54.104Z"
+    "ms": 684,
+    "checked": "2026-12-22T18:14:57.157Z"
   },
   "grenzstein-datenbank-oesterreich-catastrum": {
     "status": "live",
     "http": 200,
-    "ms": 1665,
-    "checked": "2026-12-22T10:21:54.104Z"
+    "ms": 2024,
+    "checked": "2026-12-22T18:14:57.157Z"
   },
   "gueltige-impfzertifikate-nach-gemeinden": {
     "status": "live",
     "http": 200,
-    "ms": 84,
-    "checked": "2026-12-22T10:21:54.104Z"
+    "ms": 494,
+    "checked": "2026-12-22T18:14:57.157Z"
   },
   "guteluft-info": {
     "status": "live",
     "http": 200,
-    "ms": 488,
-    "checked": "2026-12-22T10:21:54.104Z"
+    "ms": 593,
+    "checked": "2026-12-22T18:14:57.157Z"
   },
   "haiku-aus-dem-nationalrat": {
     "status": "live",
     "http": 200,
-    "ms": 98,
-    "checked": "2026-12-22T10:21:54.104Z"
+    "ms": 349,
+    "checked": "2026-12-22T18:14:57.157Z"
   },
   "hallo-baum-unsere-strassenbaeume-kennenlernen": {
     "status": "live",
     "http": 200,
-    "ms": 516,
-    "checked": "2026-12-22T10:21:54.104Z"
+    "ms": 454,
+    "checked": "2026-12-22T18:14:57.157Z"
   },
   "handy-caddie": {
     "status": "live",
     "http": 200,
-    "ms": 495,
-    "checked": "2026-12-22T10:21:54.104Z"
+    "ms": 680,
+    "checked": "2026-12-22T18:14:57.157Z"
   },
   "hassio-blaulichtsms": {
     "status": "live",
     "http": 200,
-    "ms": 681,
-    "checked": "2026-12-22T10:21:54.104Z"
+    "ms": 677,
+    "checked": "2026-12-22T18:14:57.157Z"
   },
   "heliocats": {
     "status": "live",
     "http": 200,
-    "ms": 464,
-    "checked": "2026-12-22T10:21:54.104Z"
+    "ms": 429,
+    "checked": "2026-12-22T18:14:57.157Z"
   },
   "helios-entdecke-kunst-in-wien": {
     "status": "live",
     "http": 200,
-    "ms": 1057,
-    "checked": "2026-12-22T10:21:54.104Z"
+    "ms": 848,
+    "checked": "2026-12-22T18:14:57.157Z"
   },
   "here-wego": {
     "status": "live",
     "http": 200,
-    "ms": 103,
-    "checked": "2026-12-22T10:21:54.104Z"
+    "ms": 290,
+    "checked": "2026-12-22T18:14:57.157Z"
   },
   "hexplace-klima-nahversorgung-und-naturgefahren-fuer-1187-ort": {
     "status": "blocked",
     "http": 403,
-    "ms": 35,
-    "checked": "2026-12-22T10:21:54.104Z"
+    "ms": 289,
+    "checked": "2026-12-22T18:14:57.157Z"
   },
   "hfcs-international-key-figures-dashboard": {
     "status": "live",
     "http": 202,
-    "ms": 953,
-    "checked": "2026-12-22T10:21:54.104Z"
+    "ms": 1147,
+    "checked": "2026-12-22T18:14:57.157Z"
   },
   "historische-karten-stadtentwicklung-wien": {
     "status": "live",
     "http": 200,
-    "ms": 135,
-    "checked": "2026-12-22T10:21:54.104Z"
+    "ms": 287,
+    "checked": "2026-12-22T18:14:57.157Z"
   },
   "historischer-moorkataster-1911-story-map": {
     "status": "live",
     "http": 200,
-    "ms": 326,
-    "checked": "2026-12-22T10:21:54.104Z"
+    "ms": 411,
+    "checked": "2026-12-22T18:14:57.157Z"
   },
   "hochrechnung-bis-zur-vollimmunisierung": {
     "status": "blocked",
     "http": 403,
-    "ms": 654,
-    "checked": "2026-12-22T10:21:54.104Z"
+    "ms": 689,
+    "checked": "2026-12-22T18:14:57.157Z"
   },
   "hochschulen-api": {
-    "status": "down",
-    "http": 0,
-    "ms": 20669,
-    "checked": "2026-12-22T10:21:54.104Z",
-    "down_since": "2026-12-22T10:21:54.104Z",
-    "archived": false
+    "status": "live",
+    "http": 200,
+    "ms": 879,
+    "checked": "2026-12-22T18:14:57.157Z"
   },
   "hotspot-finder-auf-layar": {
     "status": "live",
     "http": 200,
-    "ms": 765,
-    "checked": "2026-12-22T10:21:54.104Z"
+    "ms": 817,
+    "checked": "2026-12-22T18:14:57.157Z"
   },
   "hotspot-sonar-fuer-smartphones": {
     "status": "live",
     "http": 200,
-    "ms": 690,
-    "checked": "2026-12-22T10:21:54.104Z"
+    "ms": 1229,
+    "checked": "2026-12-22T18:14:57.157Z"
   },
   "how-to-hosting-basemap-at-vector-tiles-offline": {
     "status": "live",
     "http": 200,
-    "ms": 539,
-    "checked": "2026-12-22T10:21:54.104Z"
+    "ms": 540,
+    "checked": "2026-12-22T18:14:57.157Z"
   },
   "how-to-reduce-range-anxiety-the-impact-of-digital-elevation": {
     "status": "live",
     "http": 200,
-    "ms": 30,
-    "checked": "2026-12-22T10:21:54.104Z"
+    "ms": 82,
+    "checked": "2026-12-22T18:14:57.157Z"
   },
   "hundeparks-in-wien": {
     "status": "live",
     "http": 200,
-    "ms": 272,
-    "checked": "2026-12-22T10:21:54.104Z"
+    "ms": 234,
+    "checked": "2026-12-22T18:14:57.157Z"
   },
   "hydro-ooe": {
     "status": "live",
     "http": 200,
-    "ms": 431,
-    "checked": "2026-12-22T10:21:54.104Z"
+    "ms": 606,
+    "checked": "2026-12-22T18:14:57.157Z"
   },
   "hydrogeo-wien": {
     "status": "live",
     "http": 200,
-    "ms": 1000,
-    "checked": "2026-12-22T10:21:54.104Z"
+    "ms": 1668,
+    "checked": "2026-12-22T18:14:57.157Z"
   },
   "ihs-economic-high-frequency-monitor": {
     "status": "live",
     "http": 200,
-    "ms": 698,
-    "checked": "2026-12-22T10:21:54.104Z"
+    "ms": 1085,
+    "checked": "2026-12-22T18:14:57.157Z"
   },
   "imgraetzl-at": {
     "status": "live",
     "http": 200,
-    "ms": 663,
-    "checked": "2026-12-22T10:21:54.104Z"
+    "ms": 1403,
+    "checked": "2026-12-22T18:14:57.157Z"
   },
   "immobilienfinanzierung-kredit-leistbarkeit": {
     "status": "live",
     "http": 200,
-    "ms": 396,
-    "checked": "2026-12-22T10:21:54.104Z"
+    "ms": 992,
+    "checked": "2026-12-22T18:14:57.157Z"
   },
   "immobilienfinanzierung-vs-wohnkosten-monitor": {
     "status": "live",
     "http": 200,
-    "ms": 224,
-    "checked": "2026-12-22T10:21:54.104Z"
+    "ms": 562,
+    "checked": "2026-12-22T18:14:57.157Z"
   },
   "immobilienrecht-ez-kg-und-grundbuchgericht-finder": {
     "status": "live",
     "http": 200,
-    "ms": 463,
-    "checked": "2026-12-22T10:21:54.104Z"
+    "ms": 470,
+    "checked": "2026-12-22T18:14:57.157Z"
   },
   "immobilienseiten-oesterreich": {
     "status": "live",
     "http": 200,
-    "ms": 574,
-    "checked": "2026-12-22T10:21:54.104Z"
+    "ms": 812,
+    "checked": "2026-12-22T18:14:57.157Z"
   },
   "import-baumkataster-wien-in-open-street-map": {
     "status": "live",
     "http": 200,
-    "ms": 632,
-    "checked": "2026-12-22T10:21:54.104Z"
+    "ms": 585,
+    "checked": "2026-12-22T18:14:57.157Z"
   },
   "impressum-generator-oesterreich": {
     "status": "live",
     "http": 200,
-    "ms": 43,
-    "checked": "2026-12-22T10:21:54.104Z"
+    "ms": 223,
+    "checked": "2026-12-22T18:14:57.157Z"
   },
   "infizierte-at": {
     "status": "live",
     "http": 200,
-    "ms": 329,
-    "checked": "2026-12-22T10:21:54.104Z"
+    "ms": 454,
+    "checked": "2026-12-22T18:14:57.157Z"
   },
   "innsbruck-open-data": {
     "status": "live",
     "http": 200,
-    "ms": 385,
-    "checked": "2026-12-22T10:21:54.104Z"
+    "ms": 580,
+    "checked": "2026-12-22T18:14:57.157Z"
   },
   "inside-cities-vr-urban-analysis": {
     "status": "live",
     "http": 200,
-    "ms": 548,
-    "checked": "2026-12-22T10:21:54.104Z"
+    "ms": 1150,
+    "checked": "2026-12-22T18:14:57.157Z"
   },
   "inspire-geoportal": {
     "status": "live",
     "http": 200,
-    "ms": 1110,
-    "checked": "2026-12-22T10:21:54.104Z"
+    "ms": 1844,
+    "checked": "2026-12-22T18:14:57.157Z"
   },
   "interaktive-budgetvisualisierung-mit-google-motion-charts": {
     "status": "live",
     "http": 200,
-    "ms": 529,
-    "checked": "2026-12-22T10:21:54.104Z"
+    "ms": 538,
+    "checked": "2026-12-22T18:14:57.157Z"
   },
   "interaktive-grafiken-covid-19-struktur-und-umfang-der-finanz": {
     "status": "live",
     "http": 200,
-    "ms": 660,
-    "checked": "2026-12-22T10:21:54.104Z"
+    "ms": 1136,
+    "checked": "2026-12-22T18:14:57.157Z"
   },
   "interaktive-verkehrsunfallkarte": {
     "status": "live",
     "http": 200,
-    "ms": 926,
-    "checked": "2026-12-22T10:21:54.104Z"
+    "ms": 1132,
+    "checked": "2026-12-22T18:14:57.157Z"
   },
   "inveni-wien": {
     "status": "blocked",
     "http": 403,
-    "ms": 901,
-    "checked": "2026-12-22T10:21:54.104Z"
+    "ms": 739,
+    "checked": "2026-12-22T18:14:57.157Z"
   },
   "inzidenz-und-intensivbetten": {
     "status": "live",
     "http": 200,
-    "ms": 362,
-    "checked": "2026-12-22T10:21:54.104Z"
+    "ms": 606,
+    "checked": "2026-12-22T18:14:57.157Z"
   },
   "iobroker-weather-warnings": {
     "status": "live",
     "http": 200,
     "ms": 632,
-    "checked": "2026-12-22T10:21:54.104Z"
+    "checked": "2026-12-22T18:14:57.157Z"
   },
   "isochrone-karte-wien": {
     "status": "live",
     "http": 200,
-    "ms": 47,
-    "checked": "2026-12-22T10:21:54.104Z"
+    "ms": 97,
+    "checked": "2026-12-22T18:14:57.157Z"
   },
   "iusbote": {
     "status": "live",
     "http": 200,
-    "ms": 2619,
-    "checked": "2026-12-22T10:21:54.104Z"
+    "ms": 3251,
+    "checked": "2026-12-22T18:14:57.157Z"
   },
   "ivie-wien-city-guide": {
     "status": "live",
     "http": 200,
-    "ms": 112,
-    "checked": "2026-12-22T10:21:54.104Z"
+    "ms": 1028,
+    "checked": "2026-12-22T18:14:57.157Z"
   },
   "jede-stimme-at": {
     "status": "live",
     "http": 200,
-    "ms": 319,
-    "checked": "2026-12-22T10:21:54.104Z"
+    "ms": 1278,
+    "checked": "2026-12-22T18:14:57.157Z"
   },
   "justimmo-die-maklersoftware": {
     "status": "live",
     "http": 200,
-    "ms": 500,
-    "checked": "2026-12-22T10:21:54.104Z"
+    "ms": 573,
+    "checked": "2026-12-22T18:14:57.157Z"
   },
   "kappazunder-kennenlernen": {
     "status": "live",
     "http": 200,
     "ms": 9,
-    "checked": "2026-12-22T10:21:54.104Z"
+    "checked": "2026-12-22T18:14:57.157Z"
   },
   "kappazunder-wien-3d-gaussian-splatting": {
     "status": "live",
     "http": 200,
-    "ms": 39,
-    "checked": "2026-12-22T10:21:54.104Z"
+    "ms": 112,
+    "checked": "2026-12-22T18:14:57.157Z"
   },
   "kartenmaterial-fuer-den-youtube-kanal-flutterby": {
     "status": "live",
     "http": 200,
-    "ms": 473,
-    "checked": "2026-12-22T10:21:54.104Z"
+    "ms": 669,
+    "checked": "2026-12-22T18:14:57.157Z"
   },
   "kartogramm-mit-wahlergebnissen-nrw-2024": {
     "status": "live",
     "http": 200,
-    "ms": 319,
-    "checked": "2026-12-22T10:21:54.104Z"
+    "ms": 294,
+    "checked": "2026-12-22T18:14:57.157Z"
   },
   "kfz-kennzeichen": {
     "status": "live",
     "http": 200,
-    "ms": 664,
-    "checked": "2026-12-22T10:21:54.104Z"
+    "ms": 408,
+    "checked": "2026-12-22T18:14:57.157Z"
   },
   "ki-datensatz-zur-bevoelkerung-der-oesterreichischen-gemeinde": {
     "status": "live",
     "http": 200,
-    "ms": 40,
-    "checked": "2026-12-22T10:21:54.104Z"
+    "ms": 196,
+    "checked": "2026-12-22T18:14:57.157Z"
   },
   "klimaatlas-kaernten-und-osttirol-klimamittel-1991-2020": {
     "status": "live",
     "http": 200,
-    "ms": 736,
-    "checked": "2026-12-22T10:21:54.104Z"
+    "ms": 705,
+    "checked": "2026-12-22T18:14:57.157Z"
   },
   "klimadashboard": {
     "status": "live",
     "http": 200,
-    "ms": 636,
-    "checked": "2026-12-22T10:21:54.104Z"
+    "ms": 1761,
+    "checked": "2026-12-22T18:14:57.157Z"
   },
   "konzertleben-in-wien-1780-1830": {
     "status": "live",
     "http": 200,
-    "ms": 473,
-    "checked": "2026-12-22T10:21:54.104Z"
+    "ms": 1122,
+    "checked": "2026-12-22T18:14:57.157Z"
   },
   "krankenanstalten-finder-oesterreich": {
     "status": "live",
     "http": 200,
-    "ms": 167,
-    "checked": "2026-12-22T10:21:54.104Z"
+    "ms": 247,
+    "checked": "2026-12-22T18:14:57.157Z"
   },
   "kultur-app": {
     "status": "live",
     "http": 200,
-    "ms": 269,
-    "checked": "2026-12-22T10:21:54.104Z"
+    "ms": 1169,
+    "checked": "2026-12-22T18:14:57.157Z"
   },
   "kulturpool": {
     "status": "live",
     "http": 200,
-    "ms": 1590,
-    "checked": "2026-12-22T10:21:54.104Z"
+    "ms": 1071,
+    "checked": "2026-12-22T18:14:57.157Z"
   },
   "kurzparken-in-wien": {
     "status": "live",
     "http": 200,
-    "ms": 1110,
-    "checked": "2026-12-22T10:21:54.104Z"
+    "ms": 1585,
+    "checked": "2026-12-22T18:14:57.157Z"
   },
   "kurzparkzonen-wien": {
     "status": "live",
     "http": 200,
-    "ms": 444,
-    "checked": "2026-12-22T10:21:54.104Z"
+    "ms": 446,
+    "checked": "2026-12-22T18:14:57.157Z"
   },
   "kybe-io": {
     "status": "blocked",
     "http": 403,
-    "ms": 560,
-    "checked": "2026-12-22T10:21:54.104Z"
+    "ms": 828,
+    "checked": "2026-12-22T18:14:57.157Z"
   },
   "ladezonen-wien": {
     "status": "live",
     "http": 200,
-    "ms": 389,
-    "checked": "2026-12-22T10:21:54.104Z"
+    "ms": 435,
+    "checked": "2026-12-22T18:14:57.157Z"
   },
   "ladezonen-zur-tourenoptimierung-in-wien": {
-    "status": "live",
-    "http": 200,
-    "ms": 243,
-    "checked": "2026-12-22T10:21:54.104Z"
+    "status": "blocked",
+    "http": 429,
+    "ms": 431,
+    "checked": "2026-12-22T18:14:57.157Z"
   },
   "lagekarte-info": {
     "status": "live",
     "http": 200,
-    "ms": 971,
-    "checked": "2026-12-22T10:21:54.104Z"
+    "ms": 1177,
+    "checked": "2026-12-22T18:14:57.157Z"
   },
   "lagekarte-online-oegek": {
     "status": "live",
     "http": 200,
-    "ms": 853,
-    "checked": "2026-12-22T10:21:54.104Z"
+    "ms": 1147,
+    "checked": "2026-12-22T18:14:57.157Z"
   },
   "laketheory": {
     "status": "blocked",
     "http": 403,
-    "ms": 57,
-    "checked": "2026-12-22T10:21:54.104Z"
+    "ms": 311,
+    "checked": "2026-12-22T18:14:57.157Z"
   },
   "lametric-abfahrtsmonitor": {
     "status": "live",
     "http": 200,
-    "ms": 1327,
-    "checked": "2026-12-22T10:21:54.104Z"
+    "ms": 1315,
+    "checked": "2026-12-22T18:14:57.157Z"
   },
   "land-burgenland-open-data": {
     "status": "live",
     "http": 200,
-    "ms": 608,
-    "checked": "2026-12-22T10:21:54.104Z"
+    "ms": 699,
+    "checked": "2026-12-22T18:14:57.157Z"
   },
   "land-kaernten-open-data": {
     "status": "live",
     "http": 200,
-    "ms": 343,
-    "checked": "2026-12-22T10:21:54.104Z"
+    "ms": 1139,
+    "checked": "2026-12-22T18:14:57.157Z"
   },
   "land-noe-open-data": {
     "status": "live",
     "http": 200,
-    "ms": 356,
-    "checked": "2026-12-22T10:21:54.104Z"
+    "ms": 1415,
+    "checked": "2026-12-22T18:14:57.157Z"
   },
   "land-ooe-open-data": {
     "status": "live",
     "http": 200,
-    "ms": 430,
-    "checked": "2026-12-22T10:21:54.104Z"
+    "ms": 703,
+    "checked": "2026-12-22T18:14:57.157Z"
   },
   "land-salzburg-open-data": {
     "status": "live",
     "http": 200,
-    "ms": 119,
-    "checked": "2026-12-22T10:21:54.104Z"
+    "ms": 123,
+    "checked": "2026-12-22T18:14:57.157Z"
   },
   "land-steiermark-open-data": {
     "status": "live",
     "http": 200,
-    "ms": 323,
-    "checked": "2026-12-22T10:21:54.104Z"
+    "ms": 124,
+    "checked": "2026-12-22T18:14:57.157Z"
   },
   "land-tirol-open-data": {
     "status": "live",
     "http": 200,
-    "ms": 119,
-    "checked": "2026-12-22T10:21:54.104Z"
+    "ms": 124,
+    "checked": "2026-12-22T18:14:57.157Z"
   },
   "land-vorarlberg-open-data": {
     "status": "live",
     "http": 200,
-    "ms": 119,
-    "checked": "2026-12-22T10:21:54.104Z"
+    "ms": 124,
+    "checked": "2026-12-22T18:14:57.157Z"
   },
   "landnutzen-at-grundstuecksbericht-fuer-oesterreich": {
     "status": "live",
     "http": 200,
-    "ms": 386,
-    "checked": "2026-12-22T10:21:54.104Z"
+    "ms": 281,
+    "checked": "2026-12-22T18:14:57.157Z"
   },
   "landtagswahl-niederoesterreich-2023": {
     "status": "live",
     "http": 200,
-    "ms": 678,
-    "checked": "2026-12-22T10:21:54.104Z"
+    "ms": 926,
+    "checked": "2026-12-22T18:14:57.157Z"
   },
   "lawthek-legal-database": {
     "status": "live",
     "http": 200,
-    "ms": 584,
-    "checked": "2026-12-22T10:21:54.104Z"
+    "ms": 833,
+    "checked": "2026-12-22T18:14:57.157Z"
   },
   "legalize-at": {
     "status": "live",
     "http": 200,
-    "ms": 143,
-    "checked": "2026-12-22T10:21:54.104Z"
+    "ms": 324,
+    "checked": "2026-12-22T18:14:57.157Z"
   },
   "lexlint": {
     "status": "live",
     "http": 200,
-    "ms": 257,
-    "checked": "2026-12-22T10:21:54.104Z"
+    "ms": 930,
+    "checked": "2026-12-22T18:14:57.157Z"
   },
   "lexploris-neue-rechtsaenderungen-aus-dem-ris": {
     "status": "live",
     "http": 200,
-    "ms": 536,
-    "checked": "2026-12-22T10:21:54.104Z"
+    "ms": 963,
+    "checked": "2026-12-22T18:14:57.157Z"
   },
   "lfrz-inspire-geodienste": {
     "status": "live",
     "http": 200,
-    "ms": 611,
-    "checked": "2026-12-22T10:21:54.104Z"
+    "ms": 616,
+    "checked": "2026-12-22T18:14:57.157Z"
   },
   "lidovienna-stadtentwicklung-links-der-donau": {
     "status": "live",
     "http": 200,
-    "ms": 461,
-    "checked": "2026-12-22T10:21:54.104Z"
+    "ms": 880,
+    "checked": "2026-12-22T18:14:57.157Z"
   },
   "linde-digital-gesetzgebung": {
     "status": "live",
     "http": 200,
-    "ms": 1475,
-    "checked": "2026-12-22T10:21:54.104Z"
+    "ms": 1683,
+    "checked": "2026-12-22T18:14:57.157Z"
   },
   "linz-ag-linien-efa": {
     "status": "live",
     "http": 200,
-    "ms": 586,
-    "checked": "2026-12-22T10:21:54.104Z"
+    "ms": 892,
+    "checked": "2026-12-22T18:14:57.157Z"
   },
   "linz-linien-austria-abfahrten-fuer-home-assistant": {
     "status": "blocked",
     "http": 403,
-    "ms": 35,
-    "checked": "2026-12-22T10:21:54.104Z"
+    "ms": 235,
+    "checked": "2026-12-22T18:14:57.157Z"
   },
   "linz-open-data": {
     "status": "live",
     "http": 200,
-    "ms": 771,
-    "checked": "2026-12-22T10:21:54.104Z"
+    "ms": 837,
+    "checked": "2026-12-22T18:14:57.157Z"
   },
   "linz-pflueckt": {
     "status": "live",
     "http": 200,
-    "ms": 860,
-    "checked": "2026-12-22T10:21:54.104Z"
+    "ms": 965,
+    "checked": "2026-12-22T18:14:57.157Z"
   },
   "linzer-politikdashboard": {
     "status": "live",
     "http": 200,
-    "ms": 1368,
-    "checked": "2026-12-22T10:21:54.104Z"
+    "ms": 1290,
+    "checked": "2026-12-22T18:14:57.157Z"
   },
   "linzwiki-at": {
     "status": "live",
     "http": 200,
-    "ms": 2628,
-    "checked": "2026-12-22T10:21:54.104Z"
+    "ms": 2569,
+    "checked": "2026-12-22T18:14:57.157Z"
   },
   "little-knight": {
     "status": "live",
     "http": 200,
-    "ms": 480,
-    "checked": "2026-12-22T10:21:54.104Z"
+    "ms": 502,
+    "checked": "2026-12-22T18:14:57.157Z"
   },
   "live-messwerte-kaernten-und-osttirol-tauernwetter": {
     "status": "live",
     "http": 200,
-    "ms": 361,
-    "checked": "2026-12-22T10:21:54.104Z"
+    "ms": 321,
+    "checked": "2026-12-22T18:14:57.157Z"
   },
   "locus-map-multifunctional-outdoor-navigation-app": {
     "status": "live",
     "http": 200,
-    "ms": 228,
-    "checked": "2026-12-22T10:21:54.104Z"
+    "ms": 365,
+    "checked": "2026-12-22T18:14:57.157Z"
   },
   "lokale-suche-von-apotheken": {
     "status": "live",
     "http": 200,
-    "ms": 530,
-    "checked": "2026-12-22T10:21:54.104Z"
+    "ms": 708,
+    "checked": "2026-12-22T18:14:57.157Z"
   },
   "made-in-austria": {
     "status": "live",
     "http": 200,
-    "ms": 1300,
-    "checked": "2026-12-22T10:21:54.104Z"
+    "ms": 780,
+    "checked": "2026-12-22T18:14:57.157Z"
   },
   "magicmirror-wiener-linien": {
     "status": "live",
     "http": 200,
-    "ms": 601,
-    "checked": "2026-12-22T10:21:54.104Z"
+    "ms": 666,
+    "checked": "2026-12-22T18:14:57.157Z"
   },
   "make-vienna-cool": {
     "status": "live",
     "http": 200,
-    "ms": 122,
-    "checked": "2026-12-22T10:21:54.104Z"
+    "ms": 360,
+    "checked": "2026-12-22T18:14:57.157Z"
   },
   "mapcolpal-your-pal-for-cartographic-color-palettes": {
     "status": "live",
     "http": 200,
-    "ms": 554,
-    "checked": "2026-12-22T10:21:54.104Z"
+    "ms": 672,
+    "checked": "2026-12-22T18:14:57.157Z"
   },
   "mapnificent-vienna": {
     "status": "live",
     "http": 200,
-    "ms": 337,
-    "checked": "2026-12-22T10:21:54.104Z"
+    "ms": 548,
+    "checked": "2026-12-22T18:14:57.157Z"
   },
   "maptonap-standortanalyse-fuer-architektur-mit-bev-gelaendemo": {
     "status": "live",
     "http": 200,
-    "ms": 170,
-    "checked": "2026-12-22T10:21:54.104Z"
+    "ms": 212,
+    "checked": "2026-12-22T18:14:57.157Z"
   },
   "martas-magpys-automated-real-time-acquisition-system": {
     "status": "live",
     "http": 200,
-    "ms": 537,
-    "checked": "2026-12-22T10:21:54.104Z"
+    "ms": 1427,
+    "checked": "2026-12-22T18:14:57.157Z"
   },
   "mathematik-anwenden-hak-hum-muendliche-reife-und-diplompruef": {
     "status": "live",
     "http": 200,
-    "ms": 1007,
-    "checked": "2026-12-22T10:21:54.104Z"
+    "ms": 2289,
+    "checked": "2026-12-22T18:14:57.157Z"
   },
   "matsim-model-vienna": {
     "status": "live",
     "http": 200,
-    "ms": 582,
-    "checked": "2026-12-22T10:21:54.104Z"
+    "ms": 622,
+    "checked": "2026-12-22T18:14:57.157Z"
   },
   "mcp-scotty": {
     "status": "live",
     "http": 200,
-    "ms": 435,
-    "checked": "2026-12-22T10:21:54.104Z"
+    "ms": 710,
+    "checked": "2026-12-22T18:14:57.157Z"
   },
   "medicus-online": {
     "status": "live",
     "http": 200,
-    "ms": 546,
-    "checked": "2026-12-22T10:21:54.104Z"
+    "ms": 1248,
+    "checked": "2026-12-22T18:14:57.157Z"
   },
   "medien-transparenz-at": {
     "status": "live",
     "http": 200,
-    "ms": 596,
-    "checked": "2026-12-22T10:21:54.104Z"
+    "ms": 842,
+    "checked": "2026-12-22T18:14:57.157Z"
   },
   "mein-wien": {
     "status": "live",
     "http": 200,
-    "ms": 887,
-    "checked": "2026-12-22T10:21:54.104Z"
+    "ms": 1365,
+    "checked": "2026-12-22T18:14:57.157Z"
   },
   "meine-wildtiersichtungen-in-oesterreich": {
     "status": "down",
     "http": 503,
-    "ms": 111,
-    "checked": "2026-12-22T10:21:54.104Z",
+    "ms": 534,
+    "checked": "2026-12-22T18:14:57.157Z",
     "down_since": "2026-12-21T20:10:42.459Z",
     "archived": false
   },
   "memento-wien": {
     "status": "live",
     "http": 200,
-    "ms": 262,
-    "checked": "2026-12-22T10:21:54.104Z"
+    "ms": 613,
+    "checked": "2026-12-22T18:14:57.157Z"
   },
   "mensa": {
     "status": "live",
     "http": 200,
-    "ms": 57,
-    "checked": "2026-12-22T10:21:54.104Z"
+    "ms": 118,
+    "checked": "2026-12-22T18:14:57.157Z"
   },
   "meteoalarm-oesterreich": {
     "status": "live",
     "http": 200,
-    "ms": 554,
-    "checked": "2026-12-22T10:21:54.104Z"
+    "ms": 629,
+    "checked": "2026-12-22T18:14:57.157Z"
   },
   "metriqa": {
     "status": "live",
     "http": 200,
-    "ms": 476,
-    "checked": "2026-12-22T10:21:54.104Z"
+    "ms": 486,
+    "checked": "2026-12-22T18:14:57.157Z"
   },
   "mitradzurbahn": {
     "status": "live",
     "http": 200,
-    "ms": 2443,
-    "checked": "2026-12-22T10:21:54.104Z"
+    "ms": 2393,
+    "checked": "2026-12-22T18:14:57.157Z"
   },
   "mobilitaetsverbuende-fahrplandaten": {
     "status": "live",
     "http": 200,
-    "ms": 823,
-    "checked": "2026-12-22T10:21:54.104Z"
+    "ms": 683,
+    "checked": "2026-12-22T18:14:57.157Z"
   },
   "mobilitydata-gv-at": {
     "status": "live",
     "http": 200,
-    "ms": 651,
-    "checked": "2026-12-22T10:21:54.104Z"
+    "ms": 776,
+    "checked": "2026-12-22T18:14:57.157Z"
   },
   "mountain-peaks-comparison": {
     "status": "live",
     "http": 200,
-    "ms": 231,
-    "checked": "2026-12-22T10:21:54.104Z"
+    "ms": 156,
+    "checked": "2026-12-22T18:14:57.157Z"
   },
   "muell-checker": {
     "status": "blocked",
     "http": 403,
-    "ms": 132,
-    "checked": "2026-12-22T10:21:54.104Z"
+    "ms": 393,
+    "checked": "2026-12-22T18:14:57.157Z"
   },
   "museum-in-progress": {
     "status": "live",
     "http": 200,
-    "ms": 717,
-    "checked": "2026-12-22T10:21:54.104Z"
+    "ms": 718,
+    "checked": "2026-12-22T18:14:57.157Z"
   },
   "musikschule-vorarlberg-dashboard": {
     "status": "live",
     "http": 200,
-    "ms": 461,
-    "checked": "2026-12-22T10:21:54.104Z"
+    "ms": 613,
+    "checked": "2026-12-22T18:14:57.157Z"
   },
   "nationalratswahl-2013-a-nerdseye-view": {
     "status": "live",
     "http": 200,
-    "ms": 69,
-    "checked": "2026-12-22T10:21:54.104Z"
+    "ms": 120,
+    "checked": "2026-12-22T18:14:57.157Z"
   },
   "neue-basemap-kartenstile-als-qgis-projekt": {
     "status": "live",
     "http": 200,
-    "ms": 350,
-    "checked": "2026-12-22T10:21:54.104Z"
+    "ms": 417,
+    "checked": "2026-12-22T18:14:57.157Z"
   },
   "next-wien-wo-ist-der-naechste": {
     "status": "live",
     "http": 200,
-    "ms": 1342,
-    "checked": "2026-12-22T10:21:54.104Z"
+    "ms": 1770,
+    "checked": "2026-12-22T18:14:57.157Z"
   },
   "nextdeparturedisplay": {
     "status": "live",
     "http": 200,
-    "ms": 307,
-    "checked": "2026-12-22T10:21:54.104Z"
+    "ms": 592,
+    "checked": "2026-12-22T18:14:57.157Z"
   },
   "nextstop-wien-fuer-windows-phone": {
     "status": "live",
     "http": 200,
-    "ms": 255,
-    "checked": "2026-12-22T10:21:54.104Z"
+    "ms": 690,
+    "checked": "2026-12-22T18:14:57.157Z"
   },
   "noe-geoserver": {
     "status": "live",
     "http": 200,
-    "ms": 596,
-    "checked": "2026-12-22T10:21:54.104Z"
+    "ms": 747,
+    "checked": "2026-12-22T18:14:57.157Z"
   },
   "oberoesterreich-guide": {
     "status": "live",
     "http": 200,
-    "ms": 97,
-    "checked": "2026-12-22T10:21:54.104Z"
+    "ms": 230,
+    "checked": "2026-12-22T18:14:57.157Z"
   },
   "oberoesterreichs-naturdenkmaeler-und-oekoflaechen": {
     "status": "live",
     "http": 200,
-    "ms": 673,
-    "checked": "2026-12-22T10:21:54.104Z"
+    "ms": 762,
+    "checked": "2026-12-22T18:14:57.157Z"
   },
   "oe-gemeinden": {
     "status": "live",
     "http": 200,
-    "ms": 648,
-    "checked": "2026-12-22T10:21:54.104Z"
+    "ms": 463,
+    "checked": "2026-12-22T18:14:57.157Z"
   },
   "oeamtc-app": {
     "status": "live",
     "http": 200,
-    "ms": 114,
-    "checked": "2026-12-22T10:21:54.104Z"
+    "ms": 1051,
+    "checked": "2026-12-22T18:14:57.157Z"
   },
   "oebb-fahrplanauskunft": {
     "status": "live",
     "http": 200,
-    "ms": 580,
-    "checked": "2026-12-22T10:21:54.104Z"
+    "ms": 724,
+    "checked": "2026-12-22T18:14:57.157Z"
   },
   "oebb-hafas": {
     "status": "live",
     "http": 200,
-    "ms": 531,
-    "checked": "2026-12-22T10:21:54.104Z"
+    "ms": 507,
+    "checked": "2026-12-22T18:14:57.157Z"
   },
   "oebb-mcp-server": {
     "status": "live",
     "http": 200,
-    "ms": 27,
-    "checked": "2026-12-22T10:21:54.104Z"
+    "ms": 56,
+    "checked": "2026-12-22T18:14:57.157Z"
   },
   "oebb-open-data": {
     "status": "live",
     "http": 200,
-    "ms": 922,
-    "checked": "2026-12-22T10:21:54.104Z"
+    "ms": 798,
+    "checked": "2026-12-22T18:14:57.157Z"
   },
   "oeffi": {
     "status": "live",
     "http": 200,
-    "ms": 216,
-    "checked": "2026-12-22T10:21:54.104Z"
+    "ms": 304,
+    "checked": "2026-12-22T18:14:57.157Z"
   },
   "oeffibot": {
     "status": "live",
     "http": 200,
-    "ms": 195,
-    "checked": "2026-12-22T10:21:54.104Z"
+    "ms": 336,
+    "checked": "2026-12-22T18:14:57.157Z"
   },
   "oeffimonitor-f96cd8": {
     "status": "live",
     "http": 200,
-    "ms": 829,
-    "checked": "2026-12-22T10:21:54.104Z"
+    "ms": 1186,
+    "checked": "2026-12-22T18:14:57.157Z"
   },
   "oeffimonitor": {
     "status": "live",
     "http": 200,
-    "ms": 457,
-    "checked": "2026-12-22T10:21:54.104Z"
+    "ms": 518,
+    "checked": "2026-12-22T18:14:57.157Z"
   },
   "oegoe-oesterreichs-gruene-oeffis": {
     "status": "live",
     "http": 200,
-    "ms": 50,
-    "checked": "2026-12-22T10:21:54.104Z"
+    "ms": 150,
+    "checked": "2026-12-22T18:14:57.157Z"
   },
   "oenb-statistik-webservice": {
     "status": "live",
     "http": 200,
-    "ms": 568,
-    "checked": "2026-12-22T10:21:54.104Z"
+    "ms": 740,
+    "checked": "2026-12-22T18:14:57.157Z"
   },
   "oesterreich-gv-at-digitales-amt": {
     "status": "live",
     "http": 200,
-    "ms": 5094,
-    "checked": "2026-12-22T10:21:54.104Z"
+    "ms": 188,
+    "checked": "2026-12-22T18:14:57.157Z"
   },
   "oesterreichs-covid-19-hilfsmassnahmen-tableau-visualisierung": {
     "status": "live",
     "http": 200,
-    "ms": 278,
-    "checked": "2026-12-22T10:21:54.104Z"
+    "ms": 378,
+    "checked": "2026-12-22T18:14:57.157Z"
   },
   "ofaa-maps-offene-glasfasernetze-in-oesterreich": {
     "status": "live",
     "http": 200,
-    "ms": 213,
-    "checked": "2026-12-22T10:21:54.104Z"
+    "ms": 295,
+    "checked": "2026-12-22T18:14:57.157Z"
   },
   "off-we-gooo-badegewaesserqualitaet-im-reisefuehrer": {
     "status": "live",
     "http": 200,
-    "ms": 151,
-    "checked": "2026-12-22T10:21:54.104Z"
+    "ms": 225,
+    "checked": "2026-12-22T18:14:57.157Z"
   },
   "offenerhaushalt": {
     "status": "blocked",
     "http": 403,
-    "ms": 138,
-    "checked": "2026-12-22T10:21:54.104Z"
+    "ms": 204,
+    "checked": "2026-12-22T18:14:57.157Z"
   },
   "offenevergaben-at": {
     "status": "live",
     "http": 200,
-    "ms": 1038,
-    "checked": "2026-12-22T10:21:54.104Z"
+    "ms": 2141,
+    "checked": "2026-12-22T18:14:57.157Z"
   },
   "ogd-austria-suche": {
     "status": "live",
     "http": 200,
-    "ms": 263,
-    "checked": "2026-12-22T10:21:54.104Z"
+    "ms": 298,
+    "checked": "2026-12-22T18:14:57.157Z"
   },
   "ogd-cockpit": {
     "status": "live",
     "http": 200,
-    "ms": 725,
-    "checked": "2026-12-22T10:21:54.104Z"
+    "ms": 2386,
+    "checked": "2026-12-22T18:14:57.157Z"
   },
   "ogd-lab": {
-    "status": "blocked",
-    "http": 403,
-    "ms": 241,
-    "checked": "2026-12-22T10:21:54.104Z"
+    "status": "live",
+    "http": 200,
+    "ms": 389,
+    "checked": "2026-12-22T18:14:57.157Z"
   },
   "online-praesenz-von-betrieben-nach-bundesland-2026": {
     "status": "live",
     "http": 200,
-    "ms": 658,
-    "checked": "2026-12-22T10:21:54.104Z"
+    "ms": 1135,
+    "checked": "2026-12-22T18:14:57.157Z"
   },
   "ooe-lfv-einsatz-feeds": {
     "status": "live",
     "http": 200,
-    "ms": 566,
-    "checked": "2026-12-22T10:21:54.104Z"
+    "ms": 1326,
+    "checked": "2026-12-22T18:14:57.157Z"
   },
   "open-data-browser-austria": {
     "status": "live",
     "http": 200,
-    "ms": 62,
-    "checked": "2026-12-22T10:21:54.104Z"
+    "ms": 177,
+    "checked": "2026-12-22T18:14:57.157Z"
   },
   "open-data-hosted-by-synergis": {
     "status": "live",
     "http": 200,
-    "ms": 539,
-    "checked": "2026-12-22T10:21:54.104Z"
+    "ms": 795,
+    "checked": "2026-12-22T18:14:57.157Z"
   },
   "open-data-mashup-zum-kleinen-gluecksspiel-und-schulen": {
     "status": "live",
     "http": 200,
-    "ms": 1275,
-    "checked": "2026-12-22T10:21:54.104Z"
+    "ms": 2229,
+    "checked": "2026-12-22T18:14:57.157Z"
   },
   "open-data-radar-austria": {
     "status": "live",
     "http": 200,
-    "ms": 309,
-    "checked": "2026-12-22T10:21:54.104Z"
+    "ms": 509,
+    "checked": "2026-12-22T18:14:57.157Z"
   },
   "open-einsatzmonitor": {
     "status": "live",
     "http": 200,
-    "ms": 532,
-    "checked": "2026-12-22T10:21:54.104Z"
+    "ms": 638,
+    "checked": "2026-12-22T18:14:57.157Z"
   },
   "open-law-austria": {
     "status": "live",
     "http": 200,
-    "ms": 489,
-    "checked": "2026-12-22T10:21:54.104Z"
+    "ms": 556,
+    "checked": "2026-12-22T18:14:57.157Z"
   },
   "open-spending-austria": {
     "status": "live",
     "http": 200,
-    "ms": 434,
-    "checked": "2026-12-22T10:21:54.104Z"
+    "ms": 497,
+    "checked": "2026-12-22T18:14:57.157Z"
   },
   "opendata-buddy-die-magie-von-ki-zum-finden-offener-datensaet": {
     "status": "live",
     "http": 200,
-    "ms": 529,
-    "checked": "2026-12-22T10:21:54.104Z"
+    "ms": 1689,
+    "checked": "2026-12-22T18:14:57.157Z"
   },
   "openfirmenbuch": {
     "status": "live",
     "http": 200,
-    "ms": 537,
-    "checked": "2026-12-22T10:21:54.104Z"
+    "ms": 621,
+    "checked": "2026-12-22T18:14:57.157Z"
   },
   "openfootball-austria": {
     "status": "live",
     "http": 200,
-    "ms": 442,
-    "checked": "2026-12-22T10:21:54.104Z"
+    "ms": 529,
+    "checked": "2026-12-22T18:14:57.157Z"
   },
   "openplz-api": {
     "status": "live",
     "http": 200,
-    "ms": 411,
-    "checked": "2026-12-22T10:21:54.104Z"
+    "ms": 500,
+    "checked": "2026-12-22T18:14:57.157Z"
   },
   "openslopemap-die-hangneigungskarte": {
     "status": "live",
     "http": 200,
-    "ms": 1559,
-    "checked": "2026-12-22T10:21:54.104Z"
+    "ms": 2287,
+    "checked": "2026-12-22T18:14:57.157Z"
   },
   "opentrees-org": {
     "status": "live",
     "http": 200,
-    "ms": 79,
-    "checked": "2026-12-22T10:21:54.104Z"
+    "ms": 158,
+    "checked": "2026-12-22T18:14:57.157Z"
   },
   "openvtpk": {
     "status": "live",
     "http": 200,
-    "ms": 512,
-    "checked": "2026-12-22T10:21:54.104Z"
+    "ms": 557,
+    "checked": "2026-12-22T18:14:57.157Z"
   },
   "openwebmap": {
     "status": "live",
     "http": 200,
-    "ms": 349,
-    "checked": "2026-12-22T10:21:54.104Z"
+    "ms": 371,
+    "checked": "2026-12-22T18:14:57.157Z"
   },
   "operation-point": {
     "status": "live",
     "http": 200,
-    "ms": 340,
-    "checked": "2026-12-22T10:21:54.104Z"
+    "ms": 415,
+    "checked": "2026-12-22T18:14:57.157Z"
   },
   "optimize-png-mbtiles": {
     "status": "live",
     "http": 200,
-    "ms": 521,
-    "checked": "2026-12-22T10:21:54.104Z"
+    "ms": 476,
+    "checked": "2026-12-22T18:14:57.157Z"
   },
   "orbis-city-map": {
-    "status": "down",
-    "http": 0,
-    "ms": 632,
-    "checked": "2026-12-22T10:21:54.104Z",
-    "down_since": "2026-12-22T10:21:54.104Z",
-    "archived": false
+    "status": "live",
+    "http": 200,
+    "ms": 801,
+    "checked": "2026-12-22T18:14:57.157Z"
   },
   "orf-at-wahl-app": {
     "status": "live",
     "http": 200,
-    "ms": 632,
-    "checked": "2026-12-22T10:21:54.104Z"
+    "ms": 1069,
+    "checked": "2026-12-22T18:14:57.157Z"
   },
   "ortskundig-standortdaten-sonne-am-fenster-und-dach-pv-fuer-j": {
     "status": "live",
     "http": 200,
-    "ms": 613,
-    "checked": "2026-12-22T10:21:54.104Z"
+    "ms": 717,
+    "checked": "2026-12-22T18:14:57.157Z"
   },
   "ozon": {
     "status": "live",
     "http": 200,
-    "ms": 644,
-    "checked": "2026-12-22T10:21:54.104Z"
+    "ms": 939,
+    "checked": "2026-12-22T18:14:57.157Z"
   },
   "ozonwerte-oesterreich": {
     "status": "live",
     "http": 200,
-    "ms": 63,
-    "checked": "2026-12-22T10:21:54.104Z"
+    "ms": 533,
+    "checked": "2026-12-22T18:14:57.157Z"
   },
   "palm-4u-modell-fuer-wien": {
     "status": "live",
     "http": 200,
-    "ms": 880,
-    "checked": "2026-12-22T10:21:54.104Z"
+    "ms": 1231,
+    "checked": "2026-12-22T18:14:57.157Z"
   },
   "parken-in-graz": {
     "status": "live",
     "http": 200,
-    "ms": 399,
-    "checked": "2026-12-22T10:21:54.104Z"
+    "ms": 1158,
+    "checked": "2026-12-22T18:14:57.157Z"
   },
   "parken-wien-kurzparkzonen-wien-mit-sms-parkticket": {
     "status": "live",
     "http": 200,
-    "ms": 377,
-    "checked": "2026-12-22T10:21:54.104Z"
+    "ms": 789,
+    "checked": "2026-12-22T18:14:57.157Z"
   },
   "parkingbot-salzburg-sbgpark-bot": {
     "status": "live",
     "http": 200,
-    "ms": 224,
-    "checked": "2026-12-22T10:21:54.104Z"
+    "ms": 346,
+    "checked": "2026-12-22T18:14:57.157Z"
   },
   "parkplatzsuche-at": {
     "status": "live",
     "http": 200,
-    "ms": 648,
-    "checked": "2026-12-22T10:21:54.104Z"
+    "ms": 2615,
+    "checked": "2026-12-22T18:14:57.157Z"
   },
   "parlagram": {
     "status": "live",
     "http": 200,
-    "ms": 846,
-    "checked": "2026-12-22T10:21:54.104Z"
+    "ms": 1639,
+    "checked": "2026-12-22T18:14:57.157Z"
   },
   "parlament-fyi": {
     "status": "blocked",
     "http": 429,
-    "ms": 116,
-    "checked": "2026-12-22T10:21:54.104Z"
+    "ms": 335,
+    "checked": "2026-12-22T18:14:57.157Z"
   },
   "parlament-open-data": {
     "status": "live",
     "http": 200,
-    "ms": 815,
-    "checked": "2026-12-22T10:21:54.104Z"
+    "ms": 1295,
+    "checked": "2026-12-22T18:14:57.157Z"
   },
   "parlat-accessing-open-data-of-the-austrian-parliament-with-r": {
     "status": "live",
     "http": 200,
-    "ms": 56,
-    "checked": "2026-12-22T10:21:54.104Z"
+    "ms": 501,
+    "checked": "2026-12-22T18:14:57.157Z"
   },
   "pawtrify-europaweite-gassikarte": {
     "status": "blocked",
     "http": 403,
-    "ms": 56,
-    "checked": "2026-12-22T10:21:54.104Z"
+    "ms": 565,
+    "checked": "2026-12-22T18:14:57.157Z"
   },
   "pdf-over": {
     "status": "live",
     "http": 200,
-    "ms": 885,
-    "checked": "2026-12-22T10:21:54.104Z"
+    "ms": 1410,
+    "checked": "2026-12-22T18:14:57.157Z"
   },
   "pegelalarm": {
     "status": "live",
     "http": 200,
-    "ms": 967,
-    "checked": "2026-12-22T10:21:54.104Z"
+    "ms": 1548,
+    "checked": "2026-12-22T18:14:57.157Z"
   },
   "pendlerrechner": {
     "status": "live",
     "http": 200,
-    "ms": 1262,
-    "checked": "2026-12-22T10:21:54.104Z"
+    "ms": 1563,
+    "checked": "2026-12-22T18:14:57.157Z"
   },
   "pi": {
     "status": "live",
     "http": 200,
-    "ms": 99,
-    "checked": "2026-12-22T10:21:54.104Z"
+    "ms": 181,
+    "checked": "2026-12-22T18:14:57.157Z"
   },
   "pkw-zulassungen": {
     "status": "live",
     "http": 200,
-    "ms": 58,
-    "checked": "2026-12-22T10:21:54.104Z"
+    "ms": 216,
+    "checked": "2026-12-22T18:14:57.157Z"
   },
   "planlauf-terrain": {
     "status": "live",
     "http": 200,
-    "ms": 299,
-    "checked": "2026-12-22T10:21:54.104Z"
+    "ms": 241,
+    "checked": "2026-12-22T18:14:57.157Z"
   },
   "pocket-austria-reale-staedte-in-virtueller-applikation": {
     "status": "live",
     "http": 200,
-    "ms": 493,
-    "checked": "2026-12-22T10:21:54.104Z"
+    "ms": 579,
+    "checked": "2026-12-22T18:14:57.157Z"
   },
   "poibase": {
     "status": "live",
     "http": 200,
-    "ms": 1161,
-    "checked": "2026-12-22T10:21:54.104Z"
+    "ms": 1264,
+    "checked": "2026-12-22T18:14:57.157Z"
   },
   "pointly-s-city-inventory-classifier-3d-point-cloud": {
     "status": "live",
     "http": 200,
-    "ms": 338,
-    "checked": "2026-12-22T10:21:54.104Z"
+    "ms": 374,
+    "checked": "2026-12-22T18:14:57.157Z"
   },
   "politikdashboard": {
     "status": "live",
     "http": 200,
-    "ms": 232,
-    "checked": "2026-12-22T10:21:54.104Z"
+    "ms": 279,
+    "checked": "2026-12-22T18:14:57.157Z"
   },
   "polizei-dienststellen-finder": {
     "status": "live",
     "http": 200,
-    "ms": 522,
-    "checked": "2026-12-22T10:21:54.104Z"
+    "ms": 691,
+    "checked": "2026-12-22T18:14:57.157Z"
   },
   "polizei-wien-windows-phone-app": {
     "status": "live",
     "http": 200,
-    "ms": 182,
-    "checked": "2026-12-22T10:21:54.104Z"
+    "ms": 824,
+    "checked": "2026-12-22T18:14:57.157Z"
   },
   "polizeidienststellen-oesterreich": {
     "status": "live",
     "http": 200,
-    "ms": 684,
-    "checked": "2026-12-22T10:21:54.104Z"
+    "ms": 1093,
+    "checked": "2026-12-22T18:14:57.157Z"
   },
   "polleninformation-api": {
     "status": "live",
     "http": 200,
-    "ms": 543,
-    "checked": "2026-12-22T10:21:54.104Z"
+    "ms": 799,
+    "checked": "2026-12-22T18:14:57.157Z"
   },
   "pollenradar-wien": {
-    "status": "live",
-    "http": 200,
-    "ms": 279,
-    "checked": "2026-12-22T10:21:54.104Z"
+    "status": "blocked",
+    "http": 429,
+    "ms": 602,
+    "checked": "2026-12-22T18:14:57.157Z"
   },
   "polytender-oeffentliche-ausschreibungen-finden-und-automatis": {
     "status": "live",
     "http": 200,
-    "ms": 847,
-    "checked": "2026-12-22T10:21:54.104Z"
+    "ms": 1314,
+    "checked": "2026-12-22T18:14:57.157Z"
   },
   "postal-codes-json-xml-csv": {
     "status": "live",
     "http": 200,
-    "ms": 405,
-    "checked": "2026-12-22T10:21:54.104Z"
+    "ms": 438,
+    "checked": "2026-12-22T18:14:57.157Z"
   },
   "predstorm": {
     "status": "live",
     "http": 200,
-    "ms": 520,
-    "checked": "2026-12-22T10:21:54.104Z"
+    "ms": 549,
+    "checked": "2026-12-22T18:14:57.157Z"
   },
   "problemstoffsammelstellen-in-graz": {
     "status": "live",
     "http": 200,
-    "ms": 360,
-    "checked": "2026-12-22T10:21:54.104Z"
+    "ms": 316,
+    "checked": "2026-12-22T18:14:57.157Z"
   },
   "produktsicherheit-in-oesterreich-marktueberwachung-und-warnm": {
     "status": "live",
     "http": 200,
-    "ms": 442,
-    "checked": "2026-12-22T10:21:54.104Z"
+    "ms": 850,
+    "checked": "2026-12-22T18:14:57.157Z"
   },
   "prooffice-baum-mobil": {
-    "status": "blocked",
-    "http": 429,
-    "ms": 398,
-    "checked": "2026-12-22T10:21:54.104Z"
+    "status": "live",
+    "http": 200,
+    "ms": 744,
+    "checked": "2026-12-22T18:14:57.157Z"
   },
   "propcorn-ai": {
     "status": "live",
     "http": 200,
-    "ms": 403,
-    "checked": "2026-12-22T10:21:54.104Z"
+    "ms": 534,
+    "checked": "2026-12-22T18:14:57.157Z"
   },
   "ptv-pathfinder": {
     "status": "live",
     "http": 200,
-    "ms": 528,
-    "checked": "2026-12-22T10:21:54.104Z"
+    "ms": 608,
+    "checked": "2026-12-22T18:14:57.157Z"
   },
   "public-toilets-in-vienna": {
     "status": "live",
     "http": 200,
-    "ms": 356,
-    "checked": "2026-12-22T10:21:54.104Z"
+    "ms": 462,
+    "checked": "2026-12-22T18:14:57.157Z"
   },
   "pv-sol-premium": {
     "status": "live",
     "http": 200,
-    "ms": 729,
-    "checked": "2026-12-22T10:21:54.104Z"
+    "ms": 831,
+    "checked": "2026-12-22T18:14:57.157Z"
   },
   "python-zamg": {
     "status": "live",
     "http": 200,
-    "ms": 95,
-    "checked": "2026-12-22T10:21:54.104Z"
+    "ms": 38,
+    "checked": "2026-12-22T18:14:57.157Z"
   },
   "qgis-opendata-plugin": {
     "status": "blocked",
     "http": 403,
-    "ms": 679,
-    "checked": "2026-12-22T10:21:54.104Z"
+    "ms": 229,
+    "checked": "2026-12-22T18:14:57.157Z"
   },
   "qneat3": {
     "status": "live",
     "http": 200,
-    "ms": 63,
-    "checked": "2026-12-22T10:21:54.104Z"
+    "ms": 89,
+    "checked": "2026-12-22T18:14:57.157Z"
   },
   "raceday-ski-skiwachs-empfehlung-auf-basis-berechneter-schnee": {
     "status": "live",
     "http": 200,
-    "ms": 354,
-    "checked": "2026-12-22T10:21:54.104Z"
+    "ms": 1038,
+    "checked": "2026-12-22T18:14:57.157Z"
   },
   "radaraddress-adresspruefung-fuer-oesterreichische-adressen": {
     "status": "live",
     "http": 200,
-    "ms": 518,
-    "checked": "2026-12-22T10:21:54.104Z"
+    "ms": 641,
+    "checked": "2026-12-22T18:14:57.157Z"
   },
   "radatlas-oesterreich": {
     "status": "live",
     "http": 200,
-    "ms": 562,
-    "checked": "2026-12-22T10:21:54.104Z"
+    "ms": 908,
+    "checked": "2026-12-22T18:14:57.157Z"
   },
   "radwege-in-wien": {
     "status": "live",
     "http": 200,
-    "ms": 36,
-    "checked": "2026-12-22T10:21:54.104Z"
+    "ms": 129,
+    "checked": "2026-12-22T18:14:57.157Z"
   },
   "rainbow-road": {
     "status": "live",
     "http": 200,
-    "ms": 581,
-    "checked": "2026-12-22T10:21:54.104Z"
+    "ms": 599,
+    "checked": "2026-12-22T18:14:57.157Z"
   },
   "raspberry-pi-dashboard": {
     "status": "live",
     "http": 200,
-    "ms": 546,
-    "checked": "2026-12-22T10:21:54.104Z"
+    "ms": 552,
+    "checked": "2026-12-22T18:14:57.157Z"
   },
   "raspberry-pi-real-time-public-transport-departure-monitor": {
     "status": "live",
     "http": 200,
-    "ms": 446,
-    "checked": "2026-12-22T10:21:54.104Z"
+    "ms": 503,
+    "checked": "2026-12-22T18:14:57.157Z"
   },
   "real-estate-transactions-in-vienna": {
     "status": "live",
     "http": 200,
-    "ms": 415,
-    "checked": "2026-12-22T10:21:54.104Z"
+    "ms": 649,
+    "checked": "2026-12-22T18:14:57.157Z"
   },
   "realtime-monitor-wiener-linien": {
     "status": "live",
     "http": 200,
-    "ms": 516,
-    "checked": "2026-12-22T10:21:54.104Z"
+    "ms": 1819,
+    "checked": "2026-12-22T18:14:57.157Z"
   },
   "rechnungsheld-rechnungen-erstellen-mit-automatischer-firmens": {
     "status": "live",
     "http": 200,
-    "ms": 275,
-    "checked": "2026-12-22T10:21:54.104Z"
+    "ms": 612,
+    "checked": "2026-12-22T18:14:57.157Z"
   },
   "rechteasy-at": {
     "status": "live",
     "http": 200,
-    "ms": 1241,
-    "checked": "2026-12-22T10:21:54.104Z"
+    "ms": 1398,
+    "checked": "2026-12-22T18:14:57.157Z"
   },
   "rechtgpt-at": {
     "status": "live",
     "http": 200,
-    "ms": 1057,
-    "checked": "2026-12-22T10:21:54.104Z"
+    "ms": 944,
+    "checked": "2026-12-22T18:14:57.157Z"
   },
   "rechtsanwalt-gender-pay-gap-ampel": {
     "status": "live",
     "http": 200,
-    "ms": 481,
-    "checked": "2026-12-22T10:21:54.104Z"
+    "ms": 341,
+    "checked": "2026-12-22T18:14:57.157Z"
   },
   "remote-sensing-crop-forecast": {
     "status": "live",
     "http": 200,
-    "ms": 654,
-    "checked": "2026-12-22T10:21:54.104Z"
+    "ms": 386,
+    "checked": "2026-12-22T18:14:57.157Z"
   },
   "rental-monitor": {
     "status": "live",
     "http": 200,
-    "ms": 471,
-    "checked": "2026-12-22T10:21:54.104Z"
+    "ms": 377,
+    "checked": "2026-12-22T18:14:57.157Z"
   },
   "repeater-db": {
     "status": "live",
     "http": 200,
-    "ms": 603,
-    "checked": "2026-12-22T10:21:54.104Z"
+    "ms": 1000,
+    "checked": "2026-12-22T18:14:57.157Z"
   },
   "resqapp": {
     "status": "live",
     "http": 200,
-    "ms": 106,
-    "checked": "2026-12-22T10:21:54.104Z"
+    "ms": 939,
+    "checked": "2026-12-22T18:14:57.157Z"
   },
   "ris-api-wrapper-in-python": {
     "status": "live",
     "http": 200,
-    "ms": 497,
-    "checked": "2026-12-22T10:21:54.104Z"
+    "ms": 496,
+    "checked": "2026-12-22T18:14:57.157Z"
   },
   "ris-austria-mcp-server": {
     "status": "blocked",
     "http": 403,
     "ms": 18,
-    "checked": "2026-12-22T10:21:54.104Z"
+    "checked": "2026-12-22T18:14:57.157Z"
   },
   "ris-mcp-server-honeyfield": {
     "status": "live",
     "http": 200,
-    "ms": 589,
-    "checked": "2026-12-22T10:21:54.104Z"
+    "ms": 389,
+    "checked": "2026-12-22T18:14:57.157Z"
   },
   "ris-mcp": {
     "status": "live",
     "http": 200,
-    "ms": 413,
-    "checked": "2026-12-22T10:21:54.104Z"
+    "ms": 451,
+    "checked": "2026-12-22T18:14:57.157Z"
   },
   "ris-ogd": {
     "status": "live",
     "http": 200,
-    "ms": 689,
-    "checked": "2026-12-22T10:21:54.104Z"
+    "ms": 1327,
+    "checked": "2026-12-22T18:14:57.157Z"
   },
   "ris-reader": {
     "status": "live",
     "http": 200,
-    "ms": 344,
-    "checked": "2026-12-22T10:21:54.104Z"
+    "ms": 331,
+    "checked": "2026-12-22T18:14:57.157Z"
   },
   "ris-zitierhelfer": {
     "status": "live",
     "http": 200,
-    "ms": 676,
-    "checked": "2026-12-22T10:21:54.104Z"
+    "ms": 724,
+    "checked": "2026-12-22T18:14:57.157Z"
   },
   "ris": {
     "status": "live",
     "http": 200,
-    "ms": 501,
-    "checked": "2026-12-22T10:21:54.104Z"
+    "ms": 767,
+    "checked": "2026-12-22T18:14:57.157Z"
   },
   "risat-an-r-package-for-the-austrian-legal-information-system": {
     "status": "live",
     "http": 200,
-    "ms": 771,
-    "checked": "2026-12-22T10:21:54.104Z"
+    "ms": 900,
+    "checked": "2026-12-22T18:14:57.157Z"
   },
   "rms4biz": {
     "status": "live",
     "http": 200,
-    "ms": 1603,
-    "checked": "2026-12-22T10:21:54.104Z"
+    "ms": 2199,
+    "checked": "2026-12-22T18:14:57.157Z"
   },
   "road-me-reisekostenrechner-und-routenplaner-fuer-autoreisen": {
     "status": "live",
     "http": 200,
-    "ms": 6823,
-    "checked": "2026-12-22T10:21:54.104Z"
+    "ms": 145,
+    "checked": "2026-12-22T18:14:57.157Z"
   },
   "rooftowatts-photovoltaik-auf-einem-wiener-dach-planen": {
     "status": "live",
     "http": 200,
-    "ms": 356,
-    "checked": "2026-12-22T10:21:54.104Z"
+    "ms": 490,
+    "checked": "2026-12-22T18:14:57.157Z"
   },
   "route-lw1-at": {
     "status": "live",
     "http": 200,
-    "ms": 499,
-    "checked": "2026-12-22T10:21:54.104Z"
+    "ms": 710,
+    "checked": "2026-12-22T18:14:57.157Z"
   },
   "rtr-ai-act-chatbot": {
     "status": "live",
     "http": 200,
-    "ms": 964,
-    "checked": "2026-12-22T10:21:54.104Z"
+    "ms": 1746,
+    "checked": "2026-12-22T18:14:57.157Z"
   },
   "rtr-netztest": {
     "status": "live",
     "http": 200,
-    "ms": 157,
-    "checked": "2026-12-22T10:21:54.104Z"
+    "ms": 186,
+    "checked": "2026-12-22T18:14:57.157Z"
   },
   "rtr-open-data": {
     "status": "live",
     "http": 200,
-    "ms": 918,
-    "checked": "2026-12-22T10:21:54.104Z"
+    "ms": 1228,
+    "checked": "2026-12-22T18:14:57.157Z"
   },
   "rundumadum-android-app": {
     "status": "live",
     "http": 200,
-    "ms": 162,
-    "checked": "2026-12-22T10:21:54.104Z"
+    "ms": 835,
+    "checked": "2026-12-22T18:14:57.157Z"
   },
   "sag-s-wien": {
     "status": "live",
     "http": 200,
-    "ms": 1267,
-    "checked": "2026-12-22T10:21:54.104Z"
+    "ms": 1733,
+    "checked": "2026-12-22T18:14:57.157Z"
   },
   "sagis-geodienste": {
     "status": "live",
     "http": 200,
-    "ms": 3097,
-    "checked": "2026-12-22T10:21:54.104Z"
+    "ms": 2211,
+    "checked": "2026-12-22T18:14:57.157Z"
   },
   "salzburger-badeplaetze": {
     "status": "live",
     "http": 200,
-    "ms": 99,
-    "checked": "2026-12-22T10:21:54.104Z"
+    "ms": 163,
+    "checked": "2026-12-22T18:14:57.157Z"
   },
   "sari-dashboard": {
     "status": "live",
     "http": 200,
-    "ms": 578,
-    "checked": "2026-12-22T10:21:54.104Z"
+    "ms": 823,
+    "checked": "2026-12-22T18:14:57.157Z"
   },
   "schulen-in-oesterreich": {
     "status": "live",
     "http": 200,
-    "ms": 391,
-    "checked": "2026-12-22T10:21:54.104Z"
+    "ms": 431,
+    "checked": "2026-12-22T18:14:57.157Z"
   },
   "schulfinder": {
     "status": "live",
     "http": 200,
-    "ms": 60,
-    "checked": "2026-12-22T10:21:54.104Z"
+    "ms": 172,
+    "checked": "2026-12-22T18:14:57.157Z"
   },
   "schwimmpreisrechner": {
     "status": "live",
     "http": 200,
-    "ms": 2193,
-    "checked": "2026-12-22T10:21:54.104Z"
+    "ms": 1220,
+    "checked": "2026-12-22T18:14:57.157Z"
   },
   "scriptable-vaccination-stats-widget": {
     "status": "live",
     "http": 200,
-    "ms": 578,
-    "checked": "2026-12-22T10:21:54.104Z"
+    "ms": 609,
+    "checked": "2026-12-22T18:14:57.157Z"
   },
   "seestadt-city-bot": {
     "status": "live",
     "http": 200,
-    "ms": 288,
-    "checked": "2026-12-22T10:21:54.104Z"
+    "ms": 587,
+    "checked": "2026-12-22T18:14:57.157Z"
   },
   "shadowmap-your-interface-to-the-sun": {
     "status": "live",
     "http": 200,
-    "ms": 477,
-    "checked": "2026-12-22T10:21:54.104Z"
+    "ms": 697,
+    "checked": "2026-12-22T18:14:57.157Z"
   },
   "shinymig-ooe": {
     "status": "live",
     "http": 202,
-    "ms": 963,
-    "checked": "2026-12-22T10:21:54.104Z"
+    "ms": 1090,
+    "checked": "2026-12-22T18:14:57.157Z"
   },
   "shrinkwrap-legal": {
     "status": "live",
     "http": 200,
-    "ms": 321,
-    "checked": "2026-12-22T10:21:54.104Z"
+    "ms": 1136,
+    "checked": "2026-12-22T18:14:57.157Z"
   },
   "siedlungsgeschichte-innsbruck-und-marthadoerfer": {
     "status": "live",
     "http": 200,
-    "ms": 160,
-    "checked": "2026-12-22T10:21:54.104Z"
+    "ms": 564,
+    "checked": "2026-12-22T18:14:57.157Z"
   },
   "similio": {
     "status": "blocked",
     "http": 403,
-    "ms": 68,
-    "checked": "2026-12-22T10:21:54.104Z"
+    "ms": 173,
+    "checked": "2026-12-22T18:14:57.157Z"
   },
   "site-humanization-intelligence-tuerkenschanzpark-aus-offenen": {
     "status": "live",
     "http": 200,
-    "ms": 175,
-    "checked": "2026-12-22T10:21:54.104Z"
+    "ms": 285,
+    "checked": "2026-12-22T18:14:57.157Z"
   },
   "smart-meter-austria-fuer-home-assistant": {
     "status": "live",
     "http": 200,
-    "ms": 378,
-    "checked": "2026-12-22T10:21:54.104Z"
+    "ms": 744,
+    "checked": "2026-12-22T18:14:57.157Z"
   },
   "smart-water-city": {
     "status": "live",
     "http": 200,
-    "ms": 562,
-    "checked": "2026-12-22T10:21:54.104Z"
+    "ms": 722,
+    "checked": "2026-12-22T18:14:57.157Z"
   },
   "snow-maps-3d": {
     "status": "live",
     "http": 200,
-    "ms": 452,
-    "checked": "2026-12-22T10:21:54.104Z"
+    "ms": 630,
+    "checked": "2026-12-22T18:14:57.157Z"
   },
   "snowsafe": {
     "status": "live",
     "http": 200,
-    "ms": 104,
-    "checked": "2026-12-22T10:21:54.104Z"
+    "ms": 125,
+    "checked": "2026-12-22T18:14:57.157Z"
   },
   "somes-plattform-fuer-politische-transparenz": {
     "status": "live",
     "http": 200,
-    "ms": 1037,
-    "checked": "2026-12-22T10:21:54.104Z"
+    "ms": 1023,
+    "checked": "2026-12-22T18:14:57.157Z"
   },
   "spinning-circle-preise-berechnen": {
     "status": "blocked",
     "http": 403,
-    "ms": 508,
-    "checked": "2026-12-22T10:21:54.104Z"
+    "ms": 663,
+    "checked": "2026-12-22T18:14:57.157Z"
   },
   "spitaeler-wien-windows-phone-app": {
     "status": "live",
     "http": 200,
-    "ms": 176,
-    "checked": "2026-12-22T10:21:54.104Z"
+    "ms": 404,
+    "checked": "2026-12-22T18:14:57.157Z"
   },
   "spotz-freie-parkplaetze-in-echtzeit-u-a-stadt-salzburg": {
     "status": "live",
     "http": 200,
-    "ms": 321,
-    "checked": "2026-12-22T10:21:54.104Z"
+    "ms": 453,
+    "checked": "2026-12-22T18:14:57.157Z"
   },
   "stadt-krems-an-der-donau": {
     "status": "live",
     "http": 200,
-    "ms": 621,
-    "checked": "2026-12-22T10:21:54.104Z"
+    "ms": 903,
+    "checked": "2026-12-22T18:14:57.157Z"
   },
   "stadt-salzburg-maps": {
     "status": "live",
     "http": 200,
-    "ms": 2073,
-    "checked": "2026-12-22T10:21:54.104Z"
+    "ms": 3585,
+    "checked": "2026-12-22T18:14:57.157Z"
   },
   "stadt-salzburg-open-data": {
     "status": "live",
     "http": 200,
-    "ms": 688,
-    "checked": "2026-12-22T10:21:54.104Z"
+    "ms": 1277,
+    "checked": "2026-12-22T18:14:57.157Z"
   },
   "stadt-wien-app": {
     "status": "live",
     "http": 200,
-    "ms": 431,
-    "checked": "2026-12-22T10:21:54.104Z"
+    "ms": 755,
+    "checked": "2026-12-22T18:14:57.157Z"
   },
   "stadtkatalog-org": {
     "status": "live",
     "http": 200,
-    "ms": 289,
-    "checked": "2026-12-22T10:21:54.104Z"
+    "ms": 806,
+    "checked": "2026-12-22T18:14:57.157Z"
   },
   "stadtplan3d": {
     "status": "live",
     "http": 200,
-    "ms": 183,
-    "checked": "2026-12-22T10:21:54.104Z"
+    "ms": 406,
+    "checked": "2026-12-22T18:14:57.157Z"
   },
   "standortanalyse-zur-standortsuche-in-wien": {
     "status": "live",
     "http": 200,
-    "ms": 1585,
-    "checked": "2026-12-22T10:21:54.104Z"
+    "ms": 2444,
+    "checked": "2026-12-22T18:14:57.157Z"
   },
   "standortkompass-at-die-webplattform-fuer-betriebsansiedlunge": {
     "status": "live",
     "http": 200,
-    "ms": 1171,
-    "checked": "2026-12-22T10:21:54.104Z"
+    "ms": 1939,
+    "checked": "2026-12-22T18:14:57.157Z"
   },
   "startwerk-at-firmensuche-standortanalyse-und-businessplan-en": {
     "status": "blocked",
     "http": 403,
-    "ms": 483,
-    "checked": "2026-12-22T10:21:54.104Z"
+    "ms": 972,
+    "checked": "2026-12-22T18:14:57.157Z"
   },
   "statatlas-interaktiver-online-atlas-von-statistik-austria": {
     "status": "live",
     "http": 200,
-    "ms": 225,
-    "checked": "2026-12-22T10:21:54.104Z"
+    "ms": 235,
+    "checked": "2026-12-22T18:14:57.157Z"
   },
   "statcuber": {
     "status": "live",
     "http": 200,
-    "ms": 416,
-    "checked": "2026-12-22T10:21:54.104Z"
+    "ms": 602,
+    "checked": "2026-12-22T18:14:57.157Z"
   },
   "statistik-austria-mcp": {
     "status": "live",
     "http": 200,
-    "ms": 430,
-    "checked": "2026-12-22T10:21:54.104Z"
+    "ms": 819,
+    "checked": "2026-12-22T18:14:57.157Z"
   },
   "statistik-austria-ogd": {
     "status": "live",
     "http": 200,
-    "ms": 1630,
-    "checked": "2026-12-22T10:21:54.104Z"
+    "ms": 1351,
+    "checked": "2026-12-22T18:14:57.157Z"
   },
   "statistik-austria-regionale-gliederungen": {
     "status": "live",
     "http": 200,
-    "ms": 758,
-    "checked": "2026-12-22T10:21:54.104Z"
+    "ms": 637,
+    "checked": "2026-12-22T18:14:57.157Z"
   },
   "statistik-austria-unfallatlas": {
     "status": "live",
     "http": 200,
-    "ms": 401,
-    "checked": "2026-12-22T10:21:54.104Z"
+    "ms": 419,
+    "checked": "2026-12-22T18:14:57.157Z"
   },
   "steine-der-erinnerung-uebersichtskarte-und-datenbank": {
     "status": "live",
     "http": 200,
-    "ms": 1312,
-    "checked": "2026-12-22T10:21:54.104Z"
+    "ms": 1385,
+    "checked": "2026-12-22T18:14:57.157Z"
   },
   "stellenradar-arbeitsmarkt-nach-beruf-und-region": {
     "status": "live",
     "http": 200,
-    "ms": 164,
-    "checked": "2026-12-22T10:21:54.104Z"
+    "ms": 229,
+    "checked": "2026-12-22T18:14:57.157Z"
   },
   "story-hunter": {
     "status": "live",
     "http": 200,
-    "ms": 335,
-    "checked": "2026-12-22T10:21:54.104Z"
+    "ms": 786,
+    "checked": "2026-12-22T18:14:57.157Z"
   },
   "straba-01": {
     "status": "live",
     "http": 200,
-    "ms": 786,
-    "checked": "2026-12-22T10:21:54.104Z"
+    "ms": 898,
+    "checked": "2026-12-22T18:14:57.157Z"
   },
   "stroemungssimulation-stadtklima": {
     "status": "live",
     "http": 200,
-    "ms": 735,
-    "checked": "2026-12-22T10:21:54.104Z"
+    "ms": 2263,
+    "checked": "2026-12-22T18:14:57.157Z"
   },
   "studie-zur-visualisierung-von-planaenderungen-des-flaechenwi": {
     "status": "live",
     "http": 200,
-    "ms": 503,
-    "checked": "2026-12-22T10:21:54.104Z"
+    "ms": 677,
+    "checked": "2026-12-22T18:14:57.157Z"
   },
   "subregion-derivation": {
     "status": "live",
     "http": 200,
-    "ms": 513,
-    "checked": "2026-12-22T10:21:54.104Z"
+    "ms": 559,
+    "checked": "2026-12-22T18:14:57.157Z"
   },
   "subventions-checker": {
     "status": "blocked",
     "http": 403,
-    "ms": 21,
-    "checked": "2026-12-22T10:21:54.104Z"
+    "ms": 92,
+    "checked": "2026-12-22T18:14:57.157Z"
   },
   "suche-wirtschafts-compass": {
     "status": "live",
     "http": 200,
-    "ms": 553,
-    "checked": "2026-12-22T10:21:54.104Z"
+    "ms": 690,
+    "checked": "2026-12-22T18:14:57.157Z"
   },
   "suploris-lieferanten-mit-firmenbuchdaten-pruefen": {
     "status": "live",
     "http": 200,
-    "ms": 603,
-    "checked": "2026-12-22T10:21:54.104Z"
+    "ms": 995,
+    "checked": "2026-12-22T18:14:57.157Z"
   },
   "sv-und-steuer-rechner": {
     "status": "live",
     "http": 200,
-    "ms": 250,
-    "checked": "2026-12-22T10:21:54.104Z"
+    "ms": 707,
+    "checked": "2026-12-22T18:14:57.157Z"
   },
   "taeglich-gemeldete-covid-19-faelle-pro-bezirk": {
     "status": "live",
     "http": 200,
-    "ms": 508,
-    "checked": "2026-12-22T10:21:54.104Z"
+    "ms": 1216,
+    "checked": "2026-12-22T18:14:57.157Z"
   },
   "takt-wien-strassenbahn-u-bahn-und-bus-in-wien-als-animierte": {
     "status": "live",
     "http": 200,
-    "ms": 420,
-    "checked": "2026-12-22T10:21:54.104Z"
+    "ms": 837,
+    "checked": "2026-12-22T18:14:57.157Z"
   },
   "tankpirat-spritpreise-aller-tankstellen-in-oesterreich": {
     "status": "live",
     "http": 200,
-    "ms": 426,
-    "checked": "2026-12-22T10:21:54.104Z"
+    "ms": 651,
+    "checked": "2026-12-22T18:14:57.157Z"
   },
   "tankstellen-austria-fuer-home-assistant": {
     "status": "live",
     "http": 200,
-    "ms": 468,
-    "checked": "2026-12-22T10:21:54.104Z"
+    "ms": 730,
+    "checked": "2026-12-22T18:14:57.157Z"
   },
   "tarife-at-speedmap": {
     "status": "live",
     "http": 200,
-    "ms": 395,
-    "checked": "2026-12-22T10:21:54.104Z"
+    "ms": 592,
+    "checked": "2026-12-22T18:14:57.157Z"
   },
   "tauernwetter-niederschlag-an-messstationen-in-kaernten-und-o": {
     "status": "live",
     "http": 200,
-    "ms": 558,
-    "checked": "2026-12-22T10:21:54.104Z"
+    "ms": 510,
+    "checked": "2026-12-22T18:14:57.157Z"
   },
   "tax-gpt-steuer-chatbot": {
     "status": "live",
     "http": 200,
-    "ms": 795,
-    "checked": "2026-12-22T10:21:54.104Z"
+    "ms": 1015,
+    "checked": "2026-12-22T18:14:57.157Z"
   },
   "telefonvorwahlen-und-postleitzahlen": {
     "status": "live",
     "http": 200,
-    "ms": 730,
-    "checked": "2026-12-22T10:21:54.104Z"
+    "ms": 507,
+    "checked": "2026-12-22T18:14:57.157Z"
   },
   "tendera": {
     "status": "live",
     "http": 200,
-    "ms": 697,
-    "checked": "2026-12-22T10:21:54.104Z"
+    "ms": 574,
+    "checked": "2026-12-22T18:14:57.157Z"
   },
   "tesseyla-map": {
-    "status": "down",
-    "http": 0,
-    "ms": 849,
-    "checked": "2026-12-22T10:21:54.104Z",
-    "down_since": "2026-12-22T10:21:54.104Z",
-    "archived": false
+    "status": "live",
+    "http": 200,
+    "ms": 918,
+    "checked": "2026-12-22T18:14:57.157Z"
   },
   "thanados-the-anthropological-and-archaeological-database-of": {
     "status": "live",
     "http": 200,
-    "ms": 9294,
-    "checked": "2026-12-22T10:21:54.104Z"
+    "ms": 5533,
+    "checked": "2026-12-22T18:14:57.157Z"
   },
   "time-to-leave": {
     "status": "live",
     "http": 200,
-    "ms": 220,
-    "checked": "2026-12-22T10:21:54.104Z"
+    "ms": 342,
+    "checked": "2026-12-22T18:14:57.157Z"
   },
   "tiny-maps": {
     "status": "blocked",
     "http": 403,
-    "ms": 133,
-    "checked": "2026-12-22T10:21:54.104Z"
+    "ms": 254,
+    "checked": "2026-12-22T18:14:57.157Z"
   },
   "tirex": {
     "status": "live",
     "http": 200,
-    "ms": 64,
-    "checked": "2026-12-22T10:21:54.104Z"
+    "ms": 132,
+    "checked": "2026-12-22T18:14:57.157Z"
   },
   "tiris-geodienste": {
-    "status": "down",
-    "http": 0,
-    "ms": 20764,
-    "checked": "2026-12-22T10:21:54.104Z",
-    "down_since": "2026-12-22T06:15:41.680Z",
-    "archived": false
+    "status": "live",
+    "http": 200,
+    "ms": 1462,
+    "checked": "2026-12-22T18:14:57.157Z"
   },
   "tirol-atlas-gemeindefinanzen": {
     "status": "live",
     "http": 200,
-    "ms": 850,
-    "checked": "2026-12-22T10:21:54.104Z"
+    "ms": 1381,
+    "checked": "2026-12-22T18:14:57.157Z"
   },
   "tirol-atlas-sportstaetten": {
     "status": "live",
     "http": 200,
-    "ms": 485,
-    "checked": "2026-12-22T10:21:54.104Z"
+    "ms": 1105,
+    "checked": "2026-12-22T18:14:57.157Z"
   },
   "tischtennis-wien-app": {
     "status": "live",
     "http": 200,
-    "ms": 734,
-    "checked": "2026-12-22T10:21:54.104Z"
+    "ms": 1057,
+    "checked": "2026-12-22T18:14:57.157Z"
   },
   "tiss-api": {
     "status": "live",
     "http": 200,
-    "ms": 1734,
-    "checked": "2026-12-22T10:21:54.104Z"
+    "ms": 1198,
+    "checked": "2026-12-22T18:14:57.157Z"
   },
   "toilet-map-vienna-augmented-reality-app": {
     "status": "live",
     "http": 200,
-    "ms": 910,
-    "checked": "2026-12-22T10:21:54.104Z"
+    "ms": 785,
+    "checked": "2026-12-22T18:14:57.157Z"
   },
   "topolines-generator-fuer-hoehenlinienkarten": {
     "status": "live",
     "http": 200,
-    "ms": 54,
-    "checked": "2026-12-22T10:21:54.104Z"
+    "ms": 203,
+    "checked": "2026-12-22T18:14:57.157Z"
   },
   "touren-labut-at": {
     "status": "live",
     "http": 200,
-    "ms": 758,
-    "checked": "2026-12-22T10:21:54.104Z"
+    "ms": 1010,
+    "checked": "2026-12-22T18:14:57.157Z"
   },
   "tourism-austria-in-tableau": {
     "status": "live",
     "http": 200,
-    "ms": 131,
-    "checked": "2026-12-22T10:21:54.104Z"
+    "ms": 419,
+    "checked": "2026-12-22T18:14:57.157Z"
   },
   "trailshare-wander-app-mit-gipfelerkennung-huettenpanoramen-u": {
     "status": "live",
     "http": 200,
-    "ms": 74,
-    "checked": "2026-12-22T10:21:54.104Z"
+    "ms": 83,
+    "checked": "2026-12-22T18:14:57.157Z"
   },
   "transitland": {
     "status": "blocked",
     "http": 403,
-    "ms": 64,
-    "checked": "2026-12-22T10:21:54.104Z"
+    "ms": 324,
+    "checked": "2026-12-22T18:14:57.157Z"
   },
   "travic": {
     "status": "live",
     "http": 200,
-    "ms": 203,
-    "checked": "2026-12-22T10:21:54.104Z"
+    "ms": 834,
+    "checked": "2026-12-22T18:14:57.157Z"
   },
   "treealive-vienna-s-commemorative-plaques-on-historical-maps": {
     "status": "blocked",
     "http": 429,
-    "ms": 36,
-    "checked": "2026-12-22T10:21:54.104Z"
+    "ms": 105,
+    "checked": "2026-12-22T18:14:57.157Z"
   },
   "trekkingtrails-de": {
     "status": "live",
     "http": 200,
-    "ms": 1961,
-    "checked": "2026-12-22T10:21:54.104Z"
+    "ms": 1099,
+    "checked": "2026-12-22T18:14:57.157Z"
   },
   "tyrolean-map": {
     "status": "live",
     "http": 200,
-    "ms": 132,
-    "checked": "2026-12-22T10:21:54.104Z"
+    "ms": 509,
+    "checked": "2026-12-22T18:14:57.157Z"
   },
   "unidata-hochschulstatistik": {
-    "status": "down",
-    "http": 0,
-    "ms": 20566,
-    "checked": "2026-12-22T10:21:54.104Z",
-    "down_since": "2026-12-22T10:21:54.104Z",
-    "archived": false
+    "status": "live",
+    "http": 200,
+    "ms": 1015,
+    "checked": "2026-12-22T18:14:57.157Z"
   },
   "up-down-vienna": {
     "status": "live",
     "http": 200,
-    "ms": 421,
-    "checked": "2026-12-22T10:21:54.104Z"
+    "ms": 497,
+    "checked": "2026-12-22T18:14:57.157Z"
   },
   "urban-trees": {
     "status": "live",
     "http": 200,
-    "ms": 427,
-    "checked": "2026-12-22T10:21:54.104Z"
+    "ms": 471,
+    "checked": "2026-12-22T18:14:57.157Z"
   },
   "usp-ausschreibungssuche": {
     "status": "live",
     "http": 200,
-    "ms": 1084,
-    "checked": "2026-12-22T10:21:54.104Z"
+    "ms": 1310,
+    "checked": "2026-12-22T18:14:57.157Z"
   },
   "vergabewecker-ausschreibungs-alarm-fuer-oesterreich": {
     "status": "live",
     "http": 200,
-    "ms": 228,
-    "checked": "2026-12-22T10:21:54.104Z"
+    "ms": 352,
+    "checked": "2026-12-22T18:14:57.157Z"
   },
   "vergleich-der-benutzung-oeffentlicher-verkehrsmittel-vs-pkw": {
     "status": "live",
     "http": 202,
-    "ms": 921,
-    "checked": "2026-12-22T10:21:54.104Z"
+    "ms": 1195,
+    "checked": "2026-12-22T18:14:57.157Z"
   },
   "verkehrsauskunft-oesterreich-vao": {
     "status": "live",
     "http": 200,
-    "ms": 247,
-    "checked": "2026-12-22T10:21:54.104Z"
+    "ms": 358,
+    "checked": "2026-12-22T18:14:57.157Z"
   },
   "verkehrsunfall-statistik-fuer-oesterreich": {
     "status": "live",
     "http": 200,
-    "ms": 241,
-    "checked": "2026-12-22T10:21:54.104Z"
+    "ms": 368,
+    "checked": "2026-12-22T18:14:57.157Z"
   },
   "verlauf-der-reproduktionszahl": {
     "status": "live",
     "http": 200,
-    "ms": 178,
-    "checked": "2026-12-22T10:21:54.104Z"
+    "ms": 238,
+    "checked": "2026-12-22T18:14:57.157Z"
   },
   "veroeffentlichungsportal-einfache-veroeffentlichung-von-vero": {
     "status": "live",
     "http": 200,
-    "ms": 487,
-    "checked": "2026-12-22T10:21:54.104Z"
+    "ms": 568,
+    "checked": "2026-12-22T18:14:57.157Z"
   },
   "vienna-finder": {
     "status": "live",
     "http": 200,
-    "ms": 389,
-    "checked": "2026-12-22T10:21:54.104Z"
+    "ms": 1019,
+    "checked": "2026-12-22T18:14:57.157Z"
   },
   "vienna-living-map": {
     "status": "live",
     "http": 200,
-    "ms": 240,
-    "checked": "2026-12-22T10:21:54.104Z"
+    "ms": 189,
+    "checked": "2026-12-22T18:14:57.157Z"
   },
   "vienna-location-service": {
     "status": "blocked",
     "http": 403,
-    "ms": 882,
-    "checked": "2026-12-22T10:21:54.104Z"
+    "ms": 653,
+    "checked": "2026-12-22T18:14:57.157Z"
   },
   "vienna-mobility-map": {
     "status": "live",
     "http": 200,
-    "ms": 574,
-    "checked": "2026-12-22T10:21:54.104Z"
+    "ms": 643,
+    "checked": "2026-12-22T18:14:57.157Z"
   },
   "vienna-poi-explorer-poi-map-android": {
     "status": "live",
     "http": 200,
-    "ms": 512,
-    "checked": "2026-12-22T10:21:54.104Z"
+    "ms": 645,
+    "checked": "2026-12-22T18:14:57.157Z"
   },
   "vienna-poi-explorer": {
     "status": "live",
     "http": 200,
-    "ms": 523,
-    "checked": "2026-12-22T10:21:54.104Z"
+    "ms": 638,
+    "checked": "2026-12-22T18:14:57.157Z"
   },
   "vienna-routenplaner": {
     "status": "live",
     "http": 200,
-    "ms": 58,
-    "checked": "2026-12-22T10:21:54.104Z"
+    "ms": 237,
+    "checked": "2026-12-22T18:14:57.157Z"
   },
   "vienna-traffic-monitor": {
     "status": "live",
     "http": 200,
-    "ms": 37,
-    "checked": "2026-12-22T10:21:54.104Z"
+    "ms": 119,
+    "checked": "2026-12-22T18:14:57.157Z"
   },
   "viennatransport-api": {
     "status": "live",
     "http": 200,
-    "ms": 1008,
-    "checked": "2026-12-22T10:21:54.104Z"
+    "ms": 1126,
+    "checked": "2026-12-22T18:14:57.157Z"
   },
   "viran-vergabedaten-aufbereiten-und-ausschreibungen-bewerten": {
     "status": "live",
     "http": 200,
-    "ms": 124,
-    "checked": "2026-12-22T10:21:54.104Z"
+    "ms": 1025,
+    "checked": "2026-12-22T18:14:57.157Z"
   },
   "virus-atlas-oesterreich": {
     "status": "blocked",
     "http": 401,
-    "ms": 789,
-    "checked": "2026-12-22T10:21:54.104Z"
+    "ms": 472,
+    "checked": "2026-12-22T18:14:57.157Z"
   },
   "visualisierung-einnahmen-ausgaben-finanzgebarung": {
     "status": "blocked",
     "http": 403,
-    "ms": 59,
-    "checked": "2026-12-22T10:21:54.104Z"
+    "ms": 182,
+    "checked": "2026-12-22T18:14:57.157Z"
   },
   "visualisierung-nationalratswahl-2019-aehnliche-bezirke": {
     "status": "live",
     "http": 200,
-    "ms": 364,
-    "checked": "2026-12-22T10:21:54.104Z"
+    "ms": 717,
+    "checked": "2026-12-22T18:14:57.157Z"
   },
   "visualisierung-wohnadressen-auf-basis-des-steinhausenplans-v": {
     "status": "live",
     "http": 200,
-    "ms": 46,
-    "checked": "2026-12-22T10:21:54.104Z"
+    "ms": 156,
+    "checked": "2026-12-22T18:14:57.157Z"
   },
   "visualisierungen-auf-basis-der-wohnungsdaten": {
     "status": "live",
     "http": 200,
-    "ms": 994,
-    "checked": "2026-12-22T10:21:54.104Z"
+    "ms": 1944,
+    "checked": "2026-12-22T18:14:57.157Z"
   },
   "visualisierungen-von-bevoelkerungsstatistiken": {
     "status": "live",
     "http": 200,
-    "ms": 560,
-    "checked": "2026-12-22T10:21:54.104Z"
+    "ms": 1697,
+    "checked": "2026-12-22T18:14:57.157Z"
   },
   "vivent-at": {
     "status": "live",
     "http": 200,
-    "ms": 779,
-    "checked": "2026-12-22T10:21:54.104Z"
+    "ms": 686,
+    "checked": "2026-12-22T18:14:57.157Z"
   },
   "vogis-geoserver": {
     "status": "live",
     "http": 200,
-    "ms": 382,
-    "checked": "2026-12-22T10:21:54.104Z"
+    "ms": 512,
+    "checked": "2026-12-22T18:14:57.157Z"
   },
   "vorausschau-at": {
     "status": "live",
     "http": 200,
-    "ms": 271,
-    "checked": "2026-12-22T10:21:54.104Z"
+    "ms": 362,
+    "checked": "2026-12-22T18:14:57.157Z"
   },
   "vtpk2mbtiles": {
     "status": "live",
     "http": 200,
-    "ms": 517,
-    "checked": "2026-12-22T10:21:54.104Z"
+    "ms": 461,
+    "checked": "2026-12-22T18:14:57.157Z"
   },
   "wahldatenbank-at": {
     "status": "live",
     "http": 200,
-    "ms": 652,
-    "checked": "2026-12-22T10:21:54.104Z"
+    "ms": 841,
+    "checked": "2026-12-22T18:14:57.157Z"
   },
   "wahlsprengel-top2-eu-wahl-2014-wien": {
     "status": "live",
     "http": 200,
-    "ms": 205,
-    "checked": "2026-12-22T10:21:54.104Z"
+    "ms": 520,
+    "checked": "2026-12-22T18:14:57.157Z"
   },
   "wahlsprengelkarte-zur-wahlergebnissen-auf-gemeinde-und-spren": {
     "status": "live",
     "http": 200,
-    "ms": 479,
-    "checked": "2026-12-22T10:21:54.104Z"
+    "ms": 760,
+    "checked": "2026-12-22T18:14:57.157Z"
   },
   "wahlsystem-in-wien": {
     "status": "live",
     "http": 200,
-    "ms": 693,
-    "checked": "2026-12-22T10:21:54.104Z"
+    "ms": 814,
+    "checked": "2026-12-22T18:14:57.157Z"
   },
   "wandelpad": {
     "status": "live",
     "http": 200,
-    "ms": 235,
-    "checked": "2026-12-22T10:21:54.104Z"
+    "ms": 289,
+    "checked": "2026-12-22T18:14:57.157Z"
   },
   "wanderlust": {
     "status": "live",
     "http": 200,
-    "ms": 565,
-    "checked": "2026-12-22T10:21:54.104Z"
+    "ms": 570,
+    "checked": "2026-12-22T18:14:57.157Z"
   },
   "wanderview-kameras-wetter-android": {
     "status": "live",
     "http": 200,
-    "ms": 107,
-    "checked": "2026-12-22T10:21:54.104Z"
+    "ms": 105,
+    "checked": "2026-12-22T18:14:57.157Z"
   },
   "wann-deine-abfahrten-sofort": {
     "status": "live",
     "http": 200,
-    "ms": 1538,
-    "checked": "2026-12-22T10:21:54.104Z"
+    "ms": 1652,
+    "checked": "2026-12-22T18:14:57.157Z"
   },
   "warpspeed": {
     "status": "live",
     "http": 200,
-    "ms": 461,
-    "checked": "2026-12-22T10:21:54.104Z"
+    "ms": 592,
+    "checked": "2026-12-22T18:14:57.157Z"
   },
   "wasser-in-wien": {
     "status": "live",
     "http": 200,
-    "ms": 569,
-    "checked": "2026-12-22T10:21:54.104Z"
+    "ms": 566,
+    "checked": "2026-12-22T18:14:57.157Z"
   },
   "wasserkarte-info-wasserkarten-fuer-feuerwehren": {
     "status": "live",
     "http": 200,
-    "ms": 140,
-    "checked": "2026-12-22T10:21:54.104Z"
+    "ms": 358,
+    "checked": "2026-12-22T18:14:57.157Z"
   },
   "wassertemperatur-at": {
     "status": "live",
     "http": 200,
-    "ms": 1001,
-    "checked": "2026-12-22T10:21:54.104Z"
+    "ms": 700,
+    "checked": "2026-12-22T18:14:57.157Z"
   },
   "wassertemperatur-in-oesterreich": {
     "status": "live",
     "http": 200,
-    "ms": 121,
-    "checked": "2026-12-22T10:21:54.104Z"
+    "ms": 111,
+    "checked": "2026-12-22T18:14:57.157Z"
   },
   "watrify-wo-ist-der-naechste-trinkbrunnen": {
     "status": "live",
     "http": 200,
-    "ms": 158,
-    "checked": "2026-12-22T10:21:54.104Z"
+    "ms": 655,
+    "checked": "2026-12-22T18:14:57.157Z"
   },
   "wave": {
     "status": "live",
     "http": 200,
-    "ms": 101,
-    "checked": "2026-12-22T10:21:54.104Z"
+    "ms": 864,
+    "checked": "2026-12-22T18:14:57.157Z"
   },
   "weather-bzed-org": {
     "status": "blocked",
     "http": 403,
-    "ms": 83,
-    "checked": "2026-12-22T10:21:54.104Z"
+    "ms": 144,
+    "checked": "2026-12-22T18:14:57.157Z"
   },
   "web-applikation-zu-corine-land-cover-oesterreich": {
     "status": "live",
     "http": 200,
-    "ms": 22,
-    "checked": "2026-12-22T10:21:54.104Z"
+    "ms": 141,
+    "checked": "2026-12-22T18:14:57.157Z"
   },
   "web-csv-diff": {
     "status": "live",
     "http": 200,
-    "ms": 196,
-    "checked": "2026-12-22T10:21:54.104Z"
+    "ms": 257,
+    "checked": "2026-12-22T18:14:57.157Z"
   },
   "website-widget-des-corona-ampel-status-fuer-hallein": {
     "status": "live",
     "http": 200,
-    "ms": 1000,
-    "checked": "2026-12-22T10:21:54.104Z"
+    "ms": 1513,
+    "checked": "2026-12-22T18:14:57.157Z"
   },
   "webuntis": {
     "status": "live",
     "http": 200,
-    "ms": 663,
-    "checked": "2026-12-22T10:21:54.104Z"
+    "ms": 851,
+    "checked": "2026-12-22T18:14:57.157Z"
   },
   "weitere-herausgeber-open-data": {
     "status": "live",
     "http": 200,
-    "ms": 778,
-    "checked": "2026-12-22T10:21:54.104Z"
+    "ms": 574,
+    "checked": "2026-12-22T18:14:57.157Z"
   },
   "welche-gesetzesinitiativen-sind-erfolgreich": {
     "status": "live",
     "http": 200,
-    "ms": 1193,
-    "checked": "2026-12-22T10:21:54.104Z"
+    "ms": 1053,
+    "checked": "2026-12-22T18:14:57.157Z"
   },
   "welcheswindrad-karte-der-windraeder-in-oesterreich": {
     "status": "live",
     "http": 200,
-    "ms": 357,
-    "checked": "2026-12-22T10:21:54.104Z"
+    "ms": 404,
+    "checked": "2026-12-22T18:14:57.157Z"
   },
   "werk-statt-codes-datenanalysen-zu-offenen-daten": {
     "status": "live",
     "http": 200,
-    "ms": 4189,
-    "checked": "2026-12-22T10:21:54.104Z"
+    "ms": 4623,
+    "checked": "2026-12-22T18:14:57.157Z"
   },
   "wie-breit-sind-wiens-fahrrad-einbahnen": {
     "status": "live",
     "http": 200,
-    "ms": 95,
-    "checked": "2026-12-22T10:21:54.104Z"
+    "ms": 72,
+    "checked": "2026-12-22T18:14:57.157Z"
   },
   "wie-steil-sind-wiens-radstrecken": {
     "status": "live",
     "http": 200,
-    "ms": 44,
-    "checked": "2026-12-22T10:21:54.104Z"
+    "ms": 52,
+    "checked": "2026-12-22T18:14:57.157Z"
   },
   "wie-veraendert-sich-die-zusammensetzung-des-nationalrats": {
     "status": "live",
     "http": 200,
-    "ms": 399,
-    "checked": "2026-12-22T10:21:54.104Z"
+    "ms": 631,
+    "checked": "2026-12-22T18:14:57.157Z"
   },
   "wien-ogd": {
     "status": "live",
     "http": 200,
-    "ms": 723,
-    "checked": "2026-12-22T10:21:54.104Z"
+    "ms": 938,
+    "checked": "2026-12-22T18:14:57.157Z"
   },
   "wien-pois": {
     "status": "live",
     "http": 200,
-    "ms": 2263,
-    "checked": "2026-12-22T10:21:54.104Z"
+    "ms": 2733,
+    "checked": "2026-12-22T18:14:57.157Z"
   },
   "wien-punktgenau": {
     "status": "live",
     "http": 200,
-    "ms": 384,
-    "checked": "2026-12-22T10:21:54.104Z"
+    "ms": 753,
+    "checked": "2026-12-22T18:14:57.157Z"
   },
   "wien-verkehr-aktuelle-stoerungen-der-wiener-linien": {
     "status": "live",
     "http": 200,
-    "ms": 1083,
-    "checked": "2026-12-22T10:21:54.104Z"
+    "ms": 876,
+    "checked": "2026-12-22T18:14:57.157Z"
   },
   "wien-wmts": {
     "status": "live",
     "http": 200,
-    "ms": 582,
-    "checked": "2026-12-22T10:21:54.104Z"
+    "ms": 606,
+    "checked": "2026-12-22T18:14:57.157Z"
   },
   "wienapp": {
     "status": "live",
     "http": 200,
-    "ms": 142,
-    "checked": "2026-12-22T10:21:54.104Z"
+    "ms": 82,
+    "checked": "2026-12-22T18:14:57.157Z"
   },
   "wiener-baeder-ampel-alexa-skill": {
     "status": "down",
     "http": 503,
-    "ms": 114,
-    "checked": "2026-12-22T10:21:54.104Z",
+    "ms": 126,
+    "checked": "2026-12-22T18:14:57.157Z",
     "down_since": "2026-12-21T20:10:42.459Z",
     "archived": false
   },
   "wiener-baumdichte-waben": {
     "status": "live",
     "http": 200,
-    "ms": 62,
-    "checked": "2026-12-22T10:21:54.104Z"
+    "ms": 115,
+    "checked": "2026-12-22T18:14:57.157Z"
   },
   "wiener-linien-api": {
     "status": "live",
     "http": 200,
-    "ms": 115,
-    "checked": "2026-12-22T10:21:54.104Z"
+    "ms": 284,
+    "checked": "2026-12-22T18:14:57.157Z"
   },
   "wiener-linien-austria-abfahrten-fuer-home-assistant": {
     "status": "blocked",
     "http": 403,
-    "ms": 33,
-    "checked": "2026-12-22T10:21:54.104Z"
+    "ms": 75,
+    "checked": "2026-12-22T18:14:57.157Z"
   },
   "wiener-linien-dashboard": {
     "status": "blocked",
     "http": 403,
-    "ms": 61,
-    "checked": "2026-12-22T10:21:54.104Z"
+    "ms": 168,
+    "checked": "2026-12-22T18:14:57.157Z"
   },
   "wiener-linien-echtzeit": {
     "status": "live",
     "http": 200,
-    "ms": 670,
-    "checked": "2026-12-22T10:21:54.104Z"
+    "ms": 832,
+    "checked": "2026-12-22T18:14:57.157Z"
   },
   "wiener-linien-esp32-s3-public-transport-departure-monitor": {
     "status": "live",
     "http": 200,
-    "ms": 465,
-    "checked": "2026-12-22T10:21:54.104Z"
+    "ms": 373,
+    "checked": "2026-12-22T18:14:57.157Z"
   },
   "wiener-linien-fuer-home-assistant": {
     "status": "live",
     "http": 200,
-    "ms": 683,
-    "checked": "2026-12-22T10:21:54.104Z"
+    "ms": 641,
+    "checked": "2026-12-22T18:14:57.157Z"
   },
   "wiener-linien-generator": {
     "status": "live",
     "http": 200,
-    "ms": 495,
-    "checked": "2026-12-22T10:21:54.104Z"
+    "ms": 463,
+    "checked": "2026-12-22T18:14:57.157Z"
   },
   "wiener-linien-ha-dashboard": {
     "status": "live",
     "http": 200,
-    "ms": 501,
-    "checked": "2026-12-22T10:21:54.104Z"
+    "ms": 513,
+    "checked": "2026-12-22T18:14:57.157Z"
   },
   "wiener-linien-rasperrypi-dashboard": {
     "status": "live",
     "http": 200,
-    "ms": 532,
-    "checked": "2026-12-22T10:21:54.104Z"
+    "ms": 562,
+    "checked": "2026-12-22T18:14:57.157Z"
   },
   "wiener-luft-fuer-home-assistant": {
     "status": "live",
     "http": 200,
-    "ms": 473,
-    "checked": "2026-12-22T10:21:54.104Z"
+    "ms": 542,
+    "checked": "2026-12-22T18:14:57.157Z"
   },
   "wiener-mietenrechner": {
     "status": "live",
     "http": 200,
-    "ms": 1612,
-    "checked": "2026-12-22T10:21:54.104Z"
+    "ms": 1521,
+    "checked": "2026-12-22T18:14:57.157Z"
   },
   "wiener-mortalitaetsmonitoring": {
     "status": "live",
     "http": 200,
-    "ms": 1598,
-    "checked": "2026-12-22T10:21:54.104Z"
+    "ms": 1861,
+    "checked": "2026-12-22T18:14:57.157Z"
   },
   "wiener-netze-smartmeter": {
     "status": "live",
     "http": 200,
-    "ms": 375,
-    "checked": "2026-12-22T10:21:54.104Z"
+    "ms": 398,
+    "checked": "2026-12-22T18:14:57.157Z"
   },
   "wiener-parkplaetze": {
     "status": "live",
     "http": 200,
-    "ms": 375,
-    "checked": "2026-12-22T10:21:54.104Z"
+    "ms": 49,
+    "checked": "2026-12-22T18:14:57.157Z"
   },
   "wiener-punkte": {
     "status": "live",
     "http": 200,
-    "ms": 456,
-    "checked": "2026-12-22T10:21:54.104Z"
+    "ms": 338,
+    "checked": "2026-12-22T18:14:57.157Z"
   },
   "wiener-strassenbaeume": {
     "status": "live",
     "http": 200,
-    "ms": 42,
-    "checked": "2026-12-22T10:21:54.104Z"
+    "ms": 140,
+    "checked": "2026-12-22T18:14:57.157Z"
   },
   "wiener-strassenquartett": {
     "status": "live",
     "http": 200,
-    "ms": 47,
-    "checked": "2026-12-22T10:21:54.104Z"
+    "ms": 80,
+    "checked": "2026-12-22T18:14:57.157Z"
   },
   "wiener-weihnachtsmaerkte-und-silvesterstaende-2026": {
     "status": "live",
     "http": 200,
-    "ms": 88,
-    "checked": "2026-12-22T10:21:54.104Z"
+    "ms": 223,
+    "checked": "2026-12-22T18:14:57.157Z"
   },
   "wiennetz-at-schneller-einsteigen-umsteigen-aussteigen-wiener": {
     "status": "live",
     "http": 200,
-    "ms": 467,
-    "checked": "2026-12-22T10:21:54.104Z"
+    "ms": 4179,
+    "checked": "2026-12-22T18:14:57.157Z"
   },
   "wienpedia-wiens-strassen-orte-und-geschichte-entdecken": {
     "status": "live",
     "http": 200,
-    "ms": 248,
-    "checked": "2026-12-22T10:21:54.104Z"
+    "ms": 246,
+    "checked": "2026-12-22T18:14:57.157Z"
   },
   "wiensprichtfrau": {
-    "status": "live",
-    "http": 202,
-    "ms": 61,
-    "checked": "2026-12-22T10:21:54.104Z"
+    "status": "degraded",
+    "http": 404,
+    "ms": 431,
+    "checked": "2026-12-22T18:14:57.157Z",
+    "down_since": "2026-12-22T18:14:57.157Z",
+    "archived": false
   },
   "wiki-loves-earth": {
     "status": "live",
     "http": 200,
-    "ms": 917,
-    "checked": "2026-12-22T10:21:54.104Z"
+    "ms": 870,
+    "checked": "2026-12-22T18:14:57.157Z"
   },
   "wilis-stoerungsmonitor": {
     "status": "down",
     "http": 503,
-    "ms": 102,
-    "checked": "2026-12-22T10:21:54.104Z",
+    "ms": 117,
+    "checked": "2026-12-22T18:14:57.157Z",
     "down_since": "2026-12-21T20:10:42.459Z",
     "archived": false
   },
   "willi-wiener-linien": {
     "status": "live",
     "http": 200,
-    "ms": 359,
-    "checked": "2026-12-22T10:21:54.104Z"
+    "ms": 553,
+    "checked": "2026-12-22T18:14:57.157Z"
   },
   "windy": {
     "status": "live",
     "http": 200,
-    "ms": 79,
-    "checked": "2026-12-22T10:21:54.104Z"
+    "ms": 55,
+    "checked": "2026-12-22T18:14:57.157Z"
   },
   "wird-redezeit-gleich-auf-maenner-und-frauen-verteilt": {
     "status": "live",
     "http": 200,
-    "ms": 870,
-    "checked": "2026-12-22T10:21:54.104Z"
+    "ms": 938,
+    "checked": "2026-12-22T18:14:57.157Z"
   },
   "wl-monitor-pi-alexa": {
     "status": "live",
     "http": 200,
-    "ms": 500,
-    "checked": "2026-12-22T10:21:54.104Z"
+    "ms": 471,
+    "checked": "2026-12-22T18:14:57.157Z"
   },
   "wl-monitor-pi": {
     "status": "live",
     "http": 200,
-    "ms": 418,
-    "checked": "2026-12-22T10:21:54.104Z"
+    "ms": 373,
+    "checked": "2026-12-22T18:14:57.157Z"
   },
   "wl-rbl-search": {
     "status": "live",
     "http": 200,
-    "ms": 702,
-    "checked": "2026-12-22T10:21:54.104Z"
+    "ms": 594,
+    "checked": "2026-12-22T18:14:57.157Z"
   },
   "wl-transit": {
     "status": "live",
     "http": 200,
-    "ms": 463,
-    "checked": "2026-12-22T10:21:54.104Z"
+    "ms": 556,
+    "checked": "2026-12-22T18:14:57.157Z"
   },
   "wlcli": {
     "status": "live",
     "http": 200,
-    "ms": 685,
-    "checked": "2026-12-22T10:21:54.104Z"
+    "ms": 732,
+    "checked": "2026-12-22T18:14:57.157Z"
   },
   "wmts-hoehenmodell-oesterreich-10m": {
     "status": "live",
     "http": 200,
-    "ms": 798,
-    "checked": "2026-12-22T10:21:54.104Z"
+    "ms": 1109,
+    "checked": "2026-12-22T18:14:57.157Z"
   },
   "wo-und-wann-waren-welche-namen-populaer": {
     "status": "live",
     "http": 200,
-    "ms": 254,
-    "checked": "2026-12-22T10:21:54.104Z"
+    "ms": 950,
+    "checked": "2026-12-22T18:14:57.157Z"
   },
   "wobahn": {
     "status": "live",
     "http": 200,
-    "ms": 439,
-    "checked": "2026-12-22T10:21:54.104Z"
+    "ms": 530,
+    "checked": "2026-12-22T18:14:57.157Z"
   },
   "woher-kommt-das-geld-des-landes-oberoesterreich": {
     "status": "live",
     "http": 200,
-    "ms": 115,
-    "checked": "2026-12-22T10:21:54.104Z"
+    "ms": 216,
+    "checked": "2026-12-22T18:14:57.157Z"
   },
   "wohnwahn-ehrliche-wohnungssuche-fuer-oesterreichs-staedte": {
     "status": "live",
     "http": 200,
-    "ms": 586,
-    "checked": "2026-12-22T10:21:54.104Z"
+    "ms": 217,
+    "checked": "2026-12-22T18:14:57.157Z"
   },
   "woody": {
     "status": "live",
     "http": 200,
-    "ms": 110,
-    "checked": "2026-12-22T10:21:54.104Z"
+    "ms": 1192,
+    "checked": "2026-12-22T18:14:57.157Z"
   },
   "woparkeich": {
     "status": "live",
     "http": 200,
-    "ms": 626,
-    "checked": "2026-12-22T10:21:54.104Z"
+    "ms": 711,
+    "checked": "2026-12-22T18:14:57.157Z"
   },
   "wordpress-plugin-maps-marker-pro": {
     "status": "live",
     "http": 200,
-    "ms": 715,
-    "checked": "2026-12-22T10:21:54.104Z"
+    "ms": 749,
+    "checked": "2026-12-22T18:14:57.157Z"
   },
   "xctrack": {
     "status": "live",
     "http": 200,
-    "ms": 185,
-    "checked": "2026-12-22T10:21:54.104Z"
+    "ms": 169,
+    "checked": "2026-12-22T18:14:57.157Z"
   },
   "xlstm": {
     "status": "live",
     "http": 200,
-    "ms": 496,
-    "checked": "2026-12-22T10:21:54.104Z"
+    "ms": 422,
+    "checked": "2026-12-22T18:14:57.157Z"
   },
   "yatmo-umgebungskarte-und-lageinformationen-fuer-immobilien": {
     "status": "live",
     "http": 200,
-    "ms": 436,
-    "checked": "2026-12-22T10:21:54.104Z"
+    "ms": 509,
+    "checked": "2026-12-22T18:14:57.157Z"
   },
   "yepoleb-s-breitbandatlas-a1": {
     "status": "live",
     "http": 200,
-    "ms": 436,
-    "checked": "2026-12-22T10:21:54.104Z"
+    "ms": 483,
+    "checked": "2026-12-22T18:14:57.157Z"
   },
   "zeiten-at": {
     "status": "live",
     "http": 200,
-    "ms": 143,
-    "checked": "2026-12-22T10:21:54.104Z"
+    "ms": 257,
+    "checked": "2026-12-22T18:14:57.157Z"
   },
   "zeitlinie-graz": {
     "status": "live",
     "http": 200,
-    "ms": 1264,
-    "checked": "2026-12-22T10:21:54.104Z"
+    "ms": 1816,
+    "checked": "2026-12-22T18:14:57.157Z"
   },
   "zoomsquare": {
     "status": "live",
     "http": 200,
-    "ms": 762,
-    "checked": "2026-12-22T10:21:54.104Z"
+    "ms": 1452,
+    "checked": "2026-12-22T18:14:57.157Z"
   },
   "zuugle": {
     "status": "live",
     "http": 200,
-    "ms": 538,
-    "checked": "2026-12-22T10:21:54.104Z"
+    "ms": 602,
+    "checked": "2026-12-22T18:14:57.157Z"
   },
   "zwischenrufe-at": {
     "status": "live",
     "http": 200,
-    "ms": 413,
-    "checked": "2026-12-22T10:21:54.104Z"
+    "ms": 638,
+    "checked": "2026-12-22T18:14:57.157Z"
   }
 }

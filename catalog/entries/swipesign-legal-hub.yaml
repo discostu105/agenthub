@@ -1,0 +1,26 @@
+id: swipesign-legal-hub
+name: swipesign Legal Hub
+type: project
+summary: Mit dem swipesign Legal Hub identifizieren Kanzleien und Unternehmen ihre Vertragspartner, bearbeiten Dokumente und unterschreiben sie fortgeschritten oder qualifiziert nach eIDAS. Firmendaten kommen direkt aus den offenen Firmenbuch-Daten der Justiz, Rechtsinformationen aus dem RIS.
+provider:
+  name: swipesign.at
+  level: community
+commercial: false
+urls:
+  home: https://www.swipesign.at
+  docs: https://www.data.gv.at/applications/555dbac2-3bc2-4c2a-b6a5-2295e931c414
+access:
+  auth: unknown
+region: AT
+tags:
+  - firmenbuch
+  - unternehmen
+  - verwaltung
+  - recht
+builds_on:
+  - firmenbuch-hvd
+since: 2026
+provenance:
+  source: datagvat
+  generated: human
+  added: 2026-12-22
