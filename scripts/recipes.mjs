@@ -71,6 +71,32 @@ export function publishedCalls({ calls }, status = {}) {
   });
 }
 
+// One guide as Markdown, for people and agents that read a file rather than the JSON.
+export function guideMarkdown(e, page) {
+  const day = (iso) => iso.slice(0, 10);
+  const rows = (pairs) => pairs.map(([k, v]) => `- \`${k}\`: ${v}`).join('\n');
+  const state = (c) => (c.works === undefined ? '' : c.works ? `Funktioniert, zuletzt getestet am ${day(c.tested)}.` : `Achtung: beim letzten Test am ${day(c.tested)} fehlgeschlagen (${c.problem}).`);
+  const call = (c) => [
+    `### ${c.name}`,
+    `\`\`\`\n${c.method} ${c.url}\n${c.body ? `\n${c.body}\n` : ''}\`\`\``,
+    Object.keys(c.params ?? {}).length ? `Angaben:\n\n${rows(Object.entries(c.params).map(([k, p]) => [k, `${p.hint}${p.values ? ` Möglich: ${p.values.join(', ')}.` : ''} Beispiel: \`${p.example}\``]))}` : '',
+    `Beispiel: <${c.example_url}>${c.example_body ? `\n\n\`\`\`json\n${c.example_body}\n\`\`\`` : ''}`,
+    `Antwort:\n\n${rows(Object.entries(c.returns))}`,
+    state(c),
+  ].filter(Boolean).join('\n\n');
+  const access = { none: 'ohne Anmeldung', 'api-key': 'mit API-Schlüssel', registration: 'nach Registrierung', oauth: 'mit OAuth' }[e.access.auth];
+  const facts = [['Anbieter', e.provider.name], ['Zugang', access], ['Lizenz', e.access.license], ['Dokumentation', e.urls.docs], ['Spezifikation', e.urls.spec], ['Website', e.urls.home], ['Katalogeintrag', page]];
+  return `${[
+    `# ${e.name}: Kurzanleitung`,
+    e.summary,
+    facts.filter(([, v]) => v).map(([k, v]) => `- ${k}: ${v}`).join('\n'),
+    e.pitfalls?.length ? `## Worauf man achten muss\n\n${e.pitfalls.map((p) => `- ${p}`).join('\n')}` : '',
+    '## Abfragen',
+    'Teile in {geschweiften Klammern} ersetzen und für die Adresse kodieren.',
+    ...e.calls.map(call),
+  ].filter(Boolean).join('\n\n')}\n`;
+}
+
 const at = (data, path) => path.split('.').reduce((v, key) => v?.[key], data);
 
 // Compares an answer with what the recipe promises. Returns null or what is wrong.

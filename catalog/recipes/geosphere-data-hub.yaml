@@ -1,4 +1,23 @@
 calls:
+  - name: Vorhersage für einen Punkt
+    url: https://dataset.api.hub.geosphere.at/v1/timeseries/forecast/nwp-v2-1h-1km?parameters={werte}&lat_lon={punkt}
+    params:
+      werte: { hint: "2t für die Temperatur, tp für den Niederschlag der letzten Stunde, 10u und 10v für den Wind, tcc für die Bewölkung. Mit Komma getrennt.", example: "2t,tp" }
+      punkt: { hint: "Breite,Länge in Grad.", example: "48.208,16.374" }
+    returns:
+      timestamps[]: Stunden in Weltzeit (UTC)
+      features[].properties.parameters.{wert}.data[]: Werte in der Reihenfolge der Stunden
+      reference_time: Beginn des Rechenlaufs
+    expect: [timestamps.0, features.0.properties.parameters.2t.data.0, features.0.properties.parameters.tp.data.0]
+  - name: Aktuelle Messwerte einer Station
+    url: https://dataset.api.hub.geosphere.at/v1/station/current/tawes-v1-10min?parameters={werte}&station_ids={station}
+    params:
+      werte: { hint: "TL für die Temperatur, RR für den Niederschlag, FF für den Wind, RF für die Feuchte. Mit Komma getrennt.", example: "TL,RR,FF" }
+      station: { hint: "Nummer der Station, etwa 11035 für Wien Hohe Warte. Alle stehen unter /station/current/tawes-v1-10min/metadata.", example: 11035 }
+    returns:
+      timestamps[]: Zeitpunkt der Messung in Weltzeit (UTC)
+      features[].properties.parameters.{wert}.data[]: Messwert der letzten zehn Minuten
+    expect: [timestamps.0, features.0.properties.parameters.TL.data.0]
   - name: Tageswerte einer Station aus der Vergangenheit
     url: https://dataset.api.hub.geosphere.at/v1/station/historical/klima-v2-1d?parameters={werte}&station_ids={station}&start={von}&end={bis}
     params:
@@ -19,6 +38,9 @@ calls:
       parameters[]: Kürzel, Beschreibung und Einheit
     expect: [stations.0.id, stations.0.valid_from, parameters.0.name]
 pitfalls:
+  - Das ältere Modell nwp-v1-1h-2500m antwortet noch mit HTTP 200, aber ohne Werte. Für Vorhersagen nwp-v2-1h-1km nehmen, dort heißen die Werte anders.
+  - Alle Zeiten sind Weltzeit. In Österreich kommt im Winter eine Stunde dazu, im Sommer zwei.
+  - Die aktuellen Messwerte antworten zeitweise erst nach über einer halben Minute oder mit HTTP 503. Später noch einmal versuchen.
   - Beim Tagesniederschlag rr heißt -1 kein Niederschlag und 0 weniger als 0,1 mm.
   - Die Stationsnummern der Tageswerte sind andere als die der aktuellen Messwerte.
   - Für aktuelles Wetter und Vorhersage gibt es hier die Werkzeuge geosphere_current und geosphere_forecast.

@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { loadEntries } from '../scripts/lib.mjs';
-import { loadRecipes, recipeErrors, exampleCall, judge, publishedCalls, readText, settled } from '../scripts/recipes.mjs';
+import { loadRecipes, recipeErrors, exampleCall, judge, publishedCalls, readText, settled, guideMarkdown } from '../scripts/recipes.mjs';
 
 const call = { name: 'x', url: 'https://a.at/{art}?q={wort}', params: { art: { hint: 'h', example: 'ä b' }, wort: { hint: 'h', example: "n='1'&x" } }, returns: { a: 'b' }, expect: ['a.0.b'] };
 
@@ -40,6 +40,13 @@ test('an answer is judged by its content', () => {
 test('a failed test is published as such', () => {
   const [c] = publishedCalls({ calls: [call] }, { x: { ok: false, checked: '2026-12-21', problem: 'HTTP 500' } });
   assert.deepEqual([c.works, c.problem, c.method], [false, 'HTTP 500', 'GET']);
+});
+
+test('a guide as Markdown carries call, example, pitfalls and licence', () => {
+  const calls = publishedCalls({ calls: [call, { ...call, name: 'y', method: 'POST', body: '{"q":"{wort}"}' }] }, { x: { ok: true, checked: '2026-12-22T03:00:00Z' }, y: { ok: false, checked: '2026-12-22T03:00:00Z', problem: 'HTTP 500' } });
+  const md = guideMarkdown({ name: 'Dienst', summary: 'Text.', provider: { name: 'Stelle' }, access: { auth: 'none', license: 'CC BY 4.0' }, urls: { home: 'https://a.at/' }, calls, pitfalls: ['Obacht.'] }, 'https://x/e/a/');
+  for (const part of ['# Dienst: Kurzanleitung', '- Zugang: ohne Anmeldung', '- Lizenz: CC BY 4.0', '- Obacht.', 'GET https://a.at/{art}?q={wort}', '<https://a.at/%C3%A4%20b?', '{"q":"{wort}"}', 'zuletzt getestet am 2026-12-22', 'fehlgeschlagen (HTTP 500)']) assert.ok(md.includes(part), part);
+  assert.ok(!md.includes('undefined') && !md.includes('Dokumentation'));
 });
 
 test('a large answer is cut off by its real size', async () => {

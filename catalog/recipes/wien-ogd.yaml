@@ -19,7 +19,17 @@ calls:
       features[].geometry: Punkt, Linie oder Fläche, Länge vor Breite
       features[].properties: Eigenschaften, je Ebene andere Felder
     expect: [features.0.geometry.coordinates, features.0.properties.HTXT]
+  - name: Objekte einer Ebene zählen
+    url: https://data.wien.gv.at/daten/geo?service=WFS&version=1.1.0&request=GetFeature&typeName=ogdwien:{ebene}&resultType=hits
+    params:
+      ebene: { hint: Kennung der Ebene., example: BAUMKATOGD }
+    returns:
+      numberOfFeatures: Zahl der Objekte, als Attribut in einer kurzen XML-Antwort
+    expect_text: numberOfFeatures="
 pitfalls:
+  - Große Ebenen zuerst zählen. Der Baumkataster hat über 230.000 Objekte.
+  - Fehlt hinter dem Ausschnitt EPSG:4326, kommt eine leere Liste statt eines Fehlers.
+  - Mit outputFormat=csv kommt eine Tabelle, die Lage steht dann als Text in der Spalte SHAPE.
   - Ohne srsName=EPSG:4326 kommen die Koordinaten in einem österreichischen Meternetz statt in Grad.
   - cql_filter ist unzuverlässig. Dieselbe Abfrage liefert einmal Daten und einmal XML mit „Invalid Parameter“, beides mit HTTP 200. Besser alles oder einen Ausschnitt holen und selbst filtern.
   - bbox und cql_filter schließen einander aus. Nur eines von beiden mitschicken.
