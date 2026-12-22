@@ -36,7 +36,7 @@ const sh = (text) => `'${text.replaceAll("'", "'\\''")}'`;
 export const commandFor = (url, pattern, headless) => (pattern ? `curl -s ${sh(url)} | sed -nE ${headless ? '' : '-e 1p '}-e ${sh(`/${pattern}/p`)}` : `curl -s ${sh(url)}`);
 
 function promptFor(q, p, used, peers, asOf) {
-  const list = used.map((s, i) => `${i + 1}. ${s.name} (${s.years ?? 'laufend'}): ${s.text}
+  const list = used.map((s, i) => `${i + 1}. ${s.name} (${s.years ?? 'laufend'}): ${s.text}${s.station ? ` Nächste Station: ${s.station.name}, ${s.station.distance_km.toLocaleString('de-AT')} km entfernt.` : ''}
    ${s.command}${s.note ? `\n   Hinweis: ${s.note}` : ''}`).join('\n');
   return `${q.ask.replaceAll('{name}', p.name)}
 

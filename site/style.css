@@ -699,7 +699,7 @@ code { font-family: ui-monospace, "Cascadia Mono", Menlo, monospace; font-size: 
   .landmap { max-width: 24rem; margin-inline: auto; }
   .ffoot { display: block; padding: 0.75rem 1.25rem max(0.9rem, env(safe-area-inset-bottom)); border-top: 1px solid var(--edge); }
   .ffoot .btn { width: 100%; min-height: 3rem; }
-  .tbl td, .tbl th { padding-inline: 0.75rem; }
+  .tbl td, .tbl th { padding-inline: 0.4rem; font-size: 0.875rem; }
   .hosts td + td, .hosts th + th { padding-left: 0; }
 }
 @keyframes up { from { transform: translateY(60px); opacity: 0; } }

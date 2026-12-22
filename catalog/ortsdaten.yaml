@@ -143,7 +143,7 @@ sources:
     url: https://dataset.api.hub.geosphere.at/v1/station/historical/klima-v2-1d?parameters=tlmin,tlmax,rr&start=2026-01-01&end=2026-11-30&output_format=csv&station_ids={climate}
     expect: tlmax
     station: climate
-    note: Der Zeitraum steht in der Adresse und lässt sich ändern. Ab wann es die Station gibt (valid_from), steht unter https://dataset.api.hub.geosphere.at/v1/station/historical/klima-v2-1d/metadata. Temperaturen können später beginnen, dann sind die Felder leer. Wechselt der Wert in der Spalte substation, wurde die Station verlegt oder ersetzt.
+    note: Der Zeitraum steht in der Adresse und lässt sich ändern. Ab wann es die Station gibt (valid_from), steht unter https://dataset.api.hub.geosphere.at/v1/station/historical/klima-v2-1d/metadata. Temperaturen können später beginnen, dann sind die Felder leer. Wechselt die Nummer in der Spalte substation, wurde die Station verlegt oder ersetzt, ein leeres Feld bedeutet nur eine Lücke.
   - id: wildbach
     theme: umwelt
     name: Wildbäche, Lawinen und Rutschungen
@@ -200,7 +200,7 @@ questions:
     needs: [umzuege, ausland]
     ask: >-
       Werte aus, ob in den letzten zehn Jahren mehr Menschen nach {name} gezogen oder weggezogen sind. Nenne die fünf Gemeinden,
-      aus denen die meisten kommen, und die fünf, in die die meisten gehen. Zeige den Zuzug aus dem Ausland getrennt.
+      aus denen die meisten kommen, und die fünf, in die die meisten gehen. Zeige Zuzug aus dem Ausland und Wegzug dorthin getrennt.
       Nimm die letzten zehn Jahre, die in beiden Quellen stehen. Lass Umzüge im Ort weg und zähle die Wiener Bezirke als eine Stadt.
   - text: Wie viele Kinder kommen in den nächsten Jahren in die Volksschule?
     needs: [bevoelkerung, schueler, schulen]
