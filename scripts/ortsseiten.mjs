@@ -7,6 +7,8 @@ import { slugify } from './lib.mjs';
 const de = (n) => n.toLocaleString('de-AT');
 // geo/places.json writes "St. Pölten" and "Salzburg (Stadt)", the official list "Sankt Pölten" and "Salzburg".
 const samePlace = (a, b) => { const key = (s) => slugify(s.replace(/ \(Stadt\)$/, '').replace(/^Sankt /, 'St. ')); return key(a) === key(b); };
+// The municipality an entry of the catalog belongs to.
+export const placeOf = (e, places) => (e.place ? places.find((p) => p.state === e.land && samePlace(e.place, p.name)) : undefined);
 const isDistrict = (p) => p.code[0] === '9' && p.code !== '90001';
 
 // Names that exist twice carry the state, so that neither address stands for both.

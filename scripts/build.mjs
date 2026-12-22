@@ -9,7 +9,7 @@ import { buildIndex } from '../mcp/search.mjs';
 import { LIVE_FOR } from '../mcp/live.mjs';
 import { placesCsv, PLACE_CREDIT } from '../mcp/orte.mjs';
 import { loadPlaceData } from './gemeinden.mjs';
-import { finder, placeData, placeIndex, placePage, placeSlugs } from './ortsseiten.mjs';
+import { finder, placeData, placeOf, placeIndex, placePage, placeSlugs } from './ortsseiten.mjs';
 import { loadRecipes, publishedCalls, guideMarkdown } from './recipes.mjs';
 
 const DIST = join(ROOT, 'dist');
@@ -418,6 +418,7 @@ ${facetGroups(items)}
       <a class="how" href="ueber/#reihung">So wird gereiht</a>
     </div>
     <p class="notice" id="notice" hidden></p>
+    <div class="orthits" id="orte" hidden></div>
     <ol class="list" id="list">${rows}
     </ol>
     <p class="more"><button type="button" class="btn" id="more" hidden>Mehr anzeigen</button></p>
@@ -512,7 +513,7 @@ ${to.length ? `${lines(to, shown.length + (more ? 1 : 0), true)}<ul class="rto" 
 </section>`;
 }
 
-function entryPage(e, byId, items, changeLog) {
+function entryPage(e, byId, items, changeLog, town) {
   const card = (id) => {
     const o = byId.get(id);
     return `<li><a href="../${id}/">${mark(o)}<b>${esc(o.name)}</b><span>${TYPE_LABEL[o.type]}, ${esc(o.provider.name)}</span></a></li>`;
@@ -523,6 +524,7 @@ function entryPage(e, byId, items, changeLog) {
     : [['Website', e.urls.home], ['Dokumentation', e.urls.docs], ['Spezifikation', e.urls.spec], ['Quellcode', e.urls.repo]])
     .filter(([, url]) => url)
     .map(([label, url]) => [label, url, ' rel="noopener"']);
+  if (town) links.push([`Alles über ${esc(town.name)}`, `../../ort/${town.slug}/`]);
   const checked = e.status.checked ? `, geprüft am ${new Date(e.status.checked).toLocaleDateString('de-AT', { timeZone: 'Europe/Vienna' })}` : '';
   const related = new Set([e.id, ...(e.builds_on ?? []), ...e.used_by]);
   const base = e.builds_on?.[0];
@@ -1218,9 +1220,12 @@ if (import.meta.url === `file://${process.argv[1]}`) {
   cpSync(join(ROOT, 'node_modules', '@fontsource-variable', 'ibm-plex-sans', 'files', 'ibm-plex-sans-latin-wght-normal.woff2'), join(DIST, 'assets', 'plex.woff2'));
 
   writeFileSync(join(DIST, '.nojekyll'), '');
+  const orte = readJson(join(CATALOG, 'orte.json'));
+  const slugs = placeSlugs(orte.places);
   for (const e of items) {
     mkdirSync(join(DIST, 'e', e.id), { recursive: true });
-    writeFileSync(join(DIST, 'e', e.id, 'index.html'), entryPage(e, byId, items, changeLog));
+    const town = placeOf(e, orte.places);
+    writeFileSync(join(DIST, 'e', e.id, 'index.html'), entryPage(e, byId, items, changeLog, town && { name: town.name, slug: slugs.get(town.code) }));
     if (e.calls) writeFileSync(join(DIST, 'e', e.id, 'anleitung.md'), guideMarkdown(e, `${SITE_URL}/e/${e.id}/`));
     writeJson(join(DIST, 'api', 'v1', 'entries', `${e.id}.json`), e);
   }
@@ -1232,8 +1237,6 @@ if (import.meta.url === `file://${process.argv[1]}`) {
   // Words of all entries and resources, looked up by the MCP server and /api/v1/search.
   writeFileSync(join(DIST, 'api', 'v1', 'search-index.json'), JSON.stringify({ generated: new Date().toISOString(), index: buildIndex(items, index, PLACES) }));
   cpSync(join(CATALOG, 'schema.json'), join(DIST, 'api', 'v1', 'schema.json'));
-  const orte = readJson(join(CATALOG, 'orte.json'));
-  const slugs = placeSlugs(orte.places);
   const placeInfo = readJson(join(CATALOG, 'gemeinde-daten.json'));
   orte.site = SITE_URL;
   orte.places = orte.places.map((p) => ({ ...p, slug: slugs.get(p.code), datasets: placeInfo.places[p.code]?.total }));

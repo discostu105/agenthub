@@ -171,6 +171,15 @@ a.heromap:hover .heromapcta { border-color: #fff; background: #fff; color: var(-
 .ortfind li a:hover, .ortfind li[aria-selected="true"] a { background: var(--hover); }
 .ortfind .none { padding: 0.5rem 0.75rem; color: var(--muted); font-size: 0.9375rem; }
 
+/* Municipalities named in a catalog search, above the entries */
+.orthits { display: grid; gap: 0.5rem; margin: 0.5rem 0 0.75rem; }
+.orthits[hidden] { display: none; }
+.orthits a { display: flex; flex-wrap: wrap; gap: 0.1rem 0.75rem; align-items: baseline; padding: 0.8rem 1.25rem; border: 1px solid var(--acc-ink); border-radius: var(--r-card); background: var(--card); color: var(--ink); text-decoration: none; }
+.orthits a:hover { background: var(--hover); }
+.orthits b { color: var(--acc-ink); font-size: 1.0625rem; font-weight: 600; }
+.orthits span { color: var(--muted); font-size: 0.9375rem; }
+.orthits .what { flex-basis: 100%; }
+
 /* A municipality: questions and sources, each folded to one line */
 .place h3 { margin: 2rem 0 0.6rem; font-size: 1.0625rem; font-weight: 600; }
 .place h3:first-child { margin-top: 0; }

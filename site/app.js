@@ -1,6 +1,7 @@
 // The catalog on the start page: connects the search and filter engine with the page.
 // Without JavaScript the full, server-rendered list stays visible.
 import { FACETS, activeFilters, bare, createEngine, emptyState, fold, fromQuery, marks, toQuery, toggle, without } from './search.js';
+import { loadPlaces, placesIn } from './orte.js';
 
 const $ = (id) => document.getElementById(id);
 const el = (tag, props = {}, ...children) => {
@@ -92,8 +93,10 @@ function toResults(reveal) {
 // ---- Contents of the sources: loaded once, when a search begins ----
 
 let loading = null;
+let places = null;
 let failed = false;
 function loadResources() {
+  if (!places) { places = []; loadPlaces('').then((list) => { places = list; if (state.q) drawPlaces(); }); }
   loading ??= fetch('api/v1/resources.json').then((r) => {
     if (!r.ok) throw new Error(`HTTP ${r.status}`);
     return r.json();
@@ -255,6 +258,15 @@ function drawStrip() {
 }
 const clear = () => change({ ...emptyState(), q: state.q, sort: state.sort });
 
+// A search that names a municipality leads to its page first.
+function drawPlaces() {
+  const hits = state.q ? placesIn(places ?? [], state.q) : [];
+  const node = $('orte');
+  node.hidden = !hits.length;
+  node.replaceChildren(...hits.map((p) => el('a', { href: `ort/${p.slug}/` },
+    el('b', { textContent: p.name }), el('span', { textContent: p.area }), el('span', { className: 'what', textContent: 'Welche Daten es über den Ort gibt und was man damit herausfinden kann' }))));
+}
+
 function drawEmpty() {
   const ways = engine.relax(state);
   $('relax').replaceChildren(...(ways.length ? [
@@ -269,6 +281,7 @@ function render() {
   drawRows(result);
   drawFacets(result);
   drawStrip();
+  drawPlaces();
   const all = rows.size;
   $('count').textContent = total === all ? `${num(all)} Einträge` : `${num(total)} von ${num(all)} Einträgen`;
   $('fdone').textContent = total ? `${total === 1 ? '1 Eintrag' : `${num(total)} Einträge`} zeigen` : 'Kein Eintrag passt';

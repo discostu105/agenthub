@@ -1,25 +1,13 @@
 // Finds a municipality by name and opens its page. Works for every form.ortfind; the list of names is loaded on first use.
-import { fold } from './search.js';
+import { findPlaces, loadPlaces, norm } from './orte.js';
 
 const MAX = 8;
-// "St. Pölten", "Sankt Poelten" and "st pölten" are the same name.
-const norm = (text) => fold(text).replace(/ae/g, 'a').replace(/oe/g, 'o').replace(/ue/g, 'u').replace(/\bsankt\b/g, 'st').replace(/[^\p{L}\p{N}]+/gu, ' ').trim();
-
 for (const form of document.querySelectorAll('.ortfind')) {
   const input = form.querySelector('input'), box = form.querySelector('ul'), root = form.dataset.root;
-  let names = null, hits = [], at = -1;
+  let hits = [], at = -1;
 
-  const load = () => (names ??= fetch(`${root}api/v1/ortsnamen.json`).then((r) => { if (!r.ok) throw new Error(r.status); return r.json(); })
-    .then((list) => list.map(([name, slug, area, people]) => ({ name, slug, area, people, key: norm(name) })))
-    .catch(() => { names = null; return []; }));
+  const load = () => loadPlaces(root);
   const href = (hit) => `${root}ort/${hit.slug}/`;
-
-  function find(list, text) {
-    const asked = norm(text);
-    if (!asked) return [];
-    const rank = (o) => (o.key === asked ? 4 : o.key.startsWith(asked) ? 3 : ` ${o.key}`.includes(` ${asked}`) ? 2 : asked.length > 2 && o.key.includes(asked) ? 1 : 0);
-    return list.map((o) => ({ o, r: rank(o) })).filter((x) => x.r).sort((a, b) => b.r - a.r || b.o.people - a.o.people).slice(0, MAX).map((x) => x.o);
-  }
 
   function select(i) {
     at = i;
@@ -32,7 +20,7 @@ for (const form of document.querySelectorAll('.ortfind')) {
     const text = input.value;
     const list = await load();
     if (text !== input.value) return;
-    hits = find(list, text);
+    hits = findPlaces(list, text, MAX);
     box.replaceChildren(...hits.map((hit, i) => {
       const li = document.createElement('li'), a = document.createElement('a'), area = document.createElement('span');
       li.id = `ort-${i}`; li.setAttribute('role', 'option');

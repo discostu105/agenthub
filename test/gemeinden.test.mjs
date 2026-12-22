@@ -3,6 +3,7 @@ import assert from 'node:assert/strict';
 import { join } from 'node:path';
 import { CATALOG, loadEntries, readJson } from '../scripts/lib.mjs';
 import { condense, covers, fill, loadPlaceData, placeFinder, rowPattern } from '../scripts/gemeinden.mjs';
+import { findPlaces, placesIn, toNames } from '../site/orte.js';
 import { commandFor, peersOf, placeData, placeSlugs, spans } from '../scripts/ortsseiten.mjs';
 
 const orte = readJson(join(CATALOG, 'orte.json'));
@@ -80,4 +81,19 @@ test('every place gets its own address and complete questions', () => {
 test('years and commands read well', () => {
   assert.equal(spans([2004, 2005, 2006, 2008]), '2004–2006, 2008');
   assert.equal(commandFor('https://x.at/a.csv', '^A;70333;'), "curl -s 'https://x.at/a.csv' | sed -nE -e 1p -e '/^A;70333;/p'");
+});
+
+test('the catalog search leads to the municipality', () => {
+  const list = toNames(orte.places.map((p) => [p.name, slugs.get(p.code), p.state, p.population]));
+  const hits = (q) => placesIn(list, q).map((p) => p.name);
+  assert.deepEqual(hits('engerwitzdorf'), ['Engerwitzdorf']);
+  assert.deepEqual(hits('engerwitz'), ['Engerwitzdorf']);
+  assert.deepEqual(hits('Budget Engerwitzdorf'), ['Engerwitzdorf']);
+  assert.deepEqual(hits('Hart bei Graz'), ['Hart bei Graz']);
+  assert.deepEqual(hits('Krumbach'), ['Krumbach', 'Krumbach']);
+  assert.deepEqual(hits('leopoldstadt'), ['Wien-Leopoldstadt']);
+  assert.deepEqual(hits('Sankt Pölten'), hits('st. poelten'));
+  assert.deepEqual(hits('wetter'), []);
+  assert.deepEqual(hits(''), []);
+  assert.equal(findPlaces(list, 'Graz')[0].name, 'Graz');
 });
