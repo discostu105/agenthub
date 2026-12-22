@@ -9,6 +9,7 @@ import { buildIndex } from '../mcp/search.mjs';
 import { LIVE_FOR } from '../mcp/live.mjs';
 import { placesCsv, PLACE_CREDIT } from '../mcp/orte.mjs';
 import { loadPlaceData, placeFinder } from './gemeinden.mjs';
+import { COLUMNS, indexInfo } from './datensaetze.mjs';
 import { loadFigures } from './kennzahlen.mjs';
 import { finder, placeData, placeOf, placeIndex, placePage, placeSlugs } from './ortsseiten.mjs';
 import { exampleIndex, examplePages } from './beispielseiten.mjs';
@@ -595,7 +596,26 @@ ${e.resources.length ? `<script src="${asset('../../', 'detail.js')}" type="modu
   });
 }
 
-function developersPage(items, resourceCount) {
+// How to ask questions of the index of all datasets. The queries run as they are in DuckDB.
+export function datasetIndexSection({ rows, date, bytes }) {
+  const url = `${SITE_URL}/api/v1/datensaetze.parquet`;
+  return section('datensaetze', 'Alle Datensätze auf data.gv.at', `<p>Eine Datei mit allen ${num(rows)} Datensätzen, eine Zeile je Datensatz: <a href="../api/v1/datensaetze.parquet"><code>datensaetze.parquet</code></a>, ${num(Math.round(bytes / 1e5) / 10)} MB, Stand ${new Date(date).toLocaleDateString('de-AT')}, wöchentlich neu. Lesen können sie <a href="https://duckdb.org" rel="noopener">DuckDB</a>, pandas, Polars und R.</p>
+<p>Diese Abfrage sucht Baumkataster und nimmt die Einwohnerzahl aus der Liste der Gemeinden dazu. Beide Dateien haben die Spalte <code>gkz</code>.</p>
+${codeBox('SQL für DuckDB', `SELECT gemeinde, einwohner, titel, daten_url
+FROM '${url}'
+JOIN '${SITE_URL}/api/v1/orte.csv' USING (gkz)
+WHERE titel ILIKE '%baumkataster%' AND NOT links_tot
+ORDER BY einwohner DESC;`)}
+<p>Gut zwei Drittel der Zeilen sind Gemeindebudgets von offenerhaushalt.at. Diese Abfrage lässt sie weg und zählt, wer sonst am meisten veröffentlicht:</p>
+${codeBox('SQL für DuckDB', `SELECT herausgeber, count(*) AS datensaetze
+FROM '${url}'
+WHERE katalog NOT IN ('offenerhaushalt-at', 'harvest-oh-old')
+GROUP BY ALL ORDER BY datensaetze DESC LIMIT 20;`)}
+<dl class="paths">${COLUMNS.map(([name, , what]) => `<div><dt><code>${name}</code></dt><dd>${esc(what)}</dd></div>`).join('')}</dl>
+<p>Die Angaben stammen von data.gv.at. Wie du die Daten selbst verwenden darfst, sagt die Spalte <code>lizenz</code>.</p>`);
+}
+
+function developersPage(items, resourceCount, datasetIndex) {
   const sample = items.find((e) => e.id === 'wiener-linien-echtzeit') ?? items[0];
   // Long addresses may break after a slash, never inside a word.
   const row = (path, what) => `<div><dt><a href="../${path}"><code>/${path.replaceAll('/', '/<wbr>')}</code></a></dt><dd>${what}</dd></div>`;
@@ -638,6 +658,7 @@ ${row('api/v1/lebensdauer.json', 'Wie viele der auf data.gv.at gemeldeten Anwend
 ${row('api/v1/tote-links.json', 'Welche Datensätze auf data.gv.at auf Server zeigen, die es nicht gibt, und was die Stichprobe bei den übrigen fand')}
 </dl>
 <p>Die Adressen unter <code>/api/v1/</code> bleiben stabil. Neue Felder können dazukommen, bestehende werden nicht umbenannt.</p>`)}
+${datasetIndex ? datasetIndexSection(datasetIndex) : ''}
 ${section('llms', 'llms.txt', `<p>Unter <a href="../llms.txt"><code>/llms.txt</code></a> steht der Katalog als Textdatei: zuerst, wie man sucht, dann je API und Datendienst eine Zeile. Mit allen Projekten: <a href="../llms-full.txt"><code>/llms-full.txt</code></a>. Gedacht für Sprachmodelle, die sich schnell einen Überblick holen.</p>`)}
 ${section('feeds', 'Feeds und Abzeichen', `<p>Unter <a href="../aenderungen.xml"><code>/aenderungen.xml</code></a> stehen alle <a href="../aenderungen/">Änderungen an den Quellen</a> als Atom-Feed. Jeder Eintrag, der selbst beobachtet wird oder auf einer beobachteten Quelle aufbaut, hat einen eigenen Feed unter <code>/feeds/&lt;kennung&gt;.xml</code>. Wer ein Projekt betreibt, abonniert also am besten den Feed des eigenen Eintrags.</p>
 <p>Quellen, auf denen Projekte aufbauen, haben ein Abzeichen unter <code>/badge/&lt;kennung&gt;.svg</code>, das die Zahl dieser Projekte zeigt. Den fertigen Code zum Einbinden gibt es auf der jeweiligen Eintragsseite.</p>`)}
@@ -1170,7 +1191,7 @@ ${items}
 }
 
 // llms.txt stays short enough to read in one go: how to ask, then the sources. llms-full.txt adds the projects.
-function llmsTxt(items, full) {
+function llmsTxt(items, full, datasetIndex) {
   const line = (e) => `- [${e.name}](${SITE_URL}/api/v1/entries/${e.id}.json): ${TYPE_LABEL[e.type]}, ${e.provider.name}, ${AUTH_LABEL[e.access.auth]}. ${e.summary}`;
   const sources = items.filter((e) => e.type === 'api' || e.type === 'data-service');
   const projects = items.filter((e) => !sources.includes(e));
@@ -1192,7 +1213,8 @@ ${ask}
 - Short guide in Markdown (tested calls, parameters, pitfalls, licence): ${SITE_URL}/e/{id}/anleitung.md, for ${items.filter((e) => e.calls).map((e) => e.id).join(', ')}
 - Everything at once: ${SITE_URL}/api/v1/catalog.json (about 1 MB, too large for most contexts; prefer the search). Schema: ${SITE_URL}/api/v1/schema.json
 - Licence: texts and evaluations of this catalog are CC BY 4.0, credit "Agent Hub Austria, agenthub.at". The sources keep their own licences, see each entry.
-- All ${num(items.reduce((n, e) => n + e.resources.length, 0))} endpoints, map layers and datasets of the sources: ${SITE_URL}/api/v1/resources.json
+- All ${num(items.reduce((n, e) => n + e.resources.length, 0))} endpoints, map layers and datasets of the sources: ${SITE_URL}/api/v1/resources.json${datasetIndex ? `
+- All ${num(datasetIndex.rows)} datasets at data.gv.at as one Parquet file for SQL (DuckDB, pandas), one row each with publisher, municipality code gkz, dates, licence and links: ${SITE_URL}/api/v1/datensaetze.parquet. Columns: ${COLUMNS.map(([name]) => name).join(', ')}` : ''}
 
 ## APIs and data services
 
@@ -1297,8 +1319,12 @@ if (import.meta.url === `file://${process.argv[1]}`) {
     writeFileSync(join(DIST, 'beispiele', e.id, 'index.html'), e.html);
   }
   writeFileSync(join(DIST, 'beispiele', 'index.html'), exampleIndex(examplesShown, { h }));
-  writeFileSync(join(DIST, 'llms.txt'), llmsTxt(items, false));
-  writeFileSync(join(DIST, 'llms-full.txt'), llmsTxt(items, true));
+  // Kept outside the repository. Without the file the site is complete, only this offer is missing.
+  const datasetIndex = indexInfo();
+  if (datasetIndex) cpSync(datasetIndex.file, join(DIST, 'api', 'v1', 'datensaetze.parquet'));
+  else console.log('Kein Datensatz-Index vorhanden, die Website entsteht ohne ihn (npm run links legt ihn an).');
+  writeFileSync(join(DIST, 'llms.txt'), llmsTxt(items, false, datasetIndex));
+  writeFileSync(join(DIST, 'llms-full.txt'), llmsTxt(items, true, datasetIndex));
   writeFileSync(join(DIST, 'api', 'v1', 'atlas.json'), JSON.stringify(atlasData(items)));
   writeFileSync(join(DIST, 'api', 'v1', 'lights.json'), JSON.stringify(lightsData()));
   writeFileSync(join(DIST, 'index.html'), indexPage(items, index.length));
@@ -1318,7 +1344,7 @@ if (import.meta.url === `file://${process.argv[1]}`) {
   writeJson(join(DIST, 'api', 'v1', 'lebensdauer.json'), { generated: new Date().toISOString(), ...lifespan });
   const deadLinks = readJson(join(CATALOG, 'links.json'));
   writeJson(join(DIST, 'api', 'v1', 'tote-links.json'), deadLinks);
-  for (const [dir, html] of [['entwickler', developersPage(items, index.length)], ['ueber', aboutPage(items)], ['lebensdauer', lifespanPage(lifespan)], ['tote-links', deadLinksPage(deadLinks)], ['aenderungen', changesPage(items, byId, events, changeLog.since)]]) {
+  for (const [dir, html] of [['entwickler', developersPage(items, index.length, datasetIndex)], ['ueber', aboutPage(items)], ['lebensdauer', lifespanPage(lifespan)], ['tote-links', deadLinksPage(deadLinks)], ['aenderungen', changesPage(items, byId, events, changeLog.since)]]) {
     mkdirSync(join(DIST, dir), { recursive: true });
     writeFileSync(join(DIST, dir, 'index.html'), html);
   }

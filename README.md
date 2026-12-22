@@ -32,8 +32,17 @@ Der Workflow `.github/workflows/pipeline.yml` läuft täglich und bei jedem Push
 | Lesen | `scripts/describe.mjs` | `catalog/details/`: Endpunkte, Ebenen und Datensätze der Quellen, wöchentlich. Was dazukommt oder wegfällt, landet in `catalog/changes.json` |
 | Beschreiben | `scripts/enrich.mjs` | neue Dateien in `catalog/entries/`, Ablehnungen in `catalog/rejected.json` |
 | Abrufen | `scripts/samples.mjs` | `catalog/samples.json`: der Anfang einer echten Antwort je API, wöchentlich |
-| Links prüfen | `scripts/links.mjs` | `catalog/links.json`: welche Datensätze auf data.gv.at auf Server zeigen, die es nicht gibt, dazu eine Stichprobe von Links je Server, wöchentlich |
+| Links prüfen | `scripts/links.mjs` | `catalog/links.json`: welche Datensätze auf data.gv.at auf Server zeigen, die es nicht gibt, dazu eine Stichprobe von Links je Server, wöchentlich. Aus demselben Durchgang entsteht der Index aller Datensätze |
 | Bauen | `scripts/build.mjs` | `dist/` mit Website und API, Atom-Feeds der Änderungen, Abzeichen für Quellen und den Auswertungen „Was aus den Apps wurde“ und „Tote Links auf data.gv.at“ |
+
+### Index aller Datensätze
+
+`scripts/datensaetze.mjs` schreibt alle Datensätze von data.gv.at in eine Parquet-Datei, eine Zeile je Datensatz. Auf der Website
+liegt sie unter `api/v1/datensaetze.parquet`, die Spalten beschreibt die Seite „Für Entwickler“.
+
+- Die Datei steht nicht im Git-Repository, weil sie jede Woche als Ganzes neu entsteht. Die Pipeline hebt sie im Release `datensatz-index` auf und holt sie vor jedem Bau.
+- Lokal legt `npm run links` sie unter `index/` an. Das dauert einige Minuten. Ohne sie wird die Website trotzdem gebaut, nur ohne diese Datei.
+- `daten_url` lässt Codelisten, Spaltenbeschreibungen und Dokumente aus, wenn es daneben eine Datei mit Daten gibt.
 
 ### Aufnahme ohne Review
 

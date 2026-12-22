@@ -2,13 +2,17 @@
 // asks the DNS for every host behind them and calls a sample of links on the hosts that exist.
 // Writes catalog/links.json. A link counts as dead only on hard evidence: its host has no address, or the server
 // itself says the page is gone. Time-outs, bot protection and certificate problems prove nothing and stay open.
+// The same reading also gives the index of all datasets (datensaetze.mjs).
 import { createHash } from 'node:crypto';
 import { Resolver, lookup } from 'node:dns/promises';
 import { BlockList, isIP } from 'node:net';
 import { join } from 'node:path';
-import { CATALOG, USER_AGENT, readJson, writeJson, mapLimit, isPublicHttpsUrl } from './lib.mjs';
+import { CATALOG, USER_AGENT, readJson, writeJson, mapLimit } from './lib.mjs';
 import { looksMissing } from './check.mjs';
 import { clean, normalizePublisher } from './describe.mjs';
+import { FIELDS, filesOf, german, indexInfo, isPublicUrl, writeIndex } from './datensaetze.mjs';
+
+export { isPublicUrl };
 
 const LINKS_FILE = join(CATALOG, 'links.json');
 const API = 'https://www.data.gv.at/api/hub/search';
@@ -24,11 +28,6 @@ const NAMESERVERS = [['1.1.1.1', '1.0.0.1'], ['9.9.9.9', '149.112.112.112'], ['8
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 // The limit covers the body too. One server that stalls halfway through an answer must not hold up the whole pipeline.
 const call = (url, accept, ms) => fetch(url, { redirect: 'manual', signal: AbortSignal.timeout(ms), headers: { 'user-agent': USER_AGENT, accept } });
-const first = (v) => (Array.isArray(v) ? v : [v]).filter((x) => typeof x === 'string' && x.trim());
-const german = (t) => (typeof t === 'string' ? t : t?.de ?? Object.values(t ?? {})[0] ?? '');
-
-// Many datasets still link to plain http. The rules for public addresses are the same.
-export const isPublicUrl = (url) => isPublicHttpsUrl(String(url).replace(/^http:/i, 'https:'));
 
 // The links are written by strangers. A public name or a redirect can still lead into the network this script runs in,
 // so every address is resolved before it is called, and nothing that is not on the public internet is called at all.
@@ -57,13 +56,11 @@ async function isPublicTarget(url) {
 
 // One dataset in the form the report needs: every address once, only those that can be called.
 export function toDataset(raw) {
-  const urls = new Set();
-  for (const d of raw.distributions ?? []) for (const u of [...first(d.access_url), ...first(d.download_url)]) if (isPublicUrl(u.trim())) urls.add(u.trim());
   return {
     id: String(raw.id),
     title: clean(german(raw.title), 140),
     publisher: normalizePublisher(raw.publisher?.name)?.name ?? '',
-    urls: [...urls],
+    urls: filesOf(raw).map((f) => f.url),
   };
 }
 
@@ -81,12 +78,11 @@ async function api(path) {
 }
 
 async function loadDatasets() {
-  const fields = 'id,title,publisher.name,distributions.access_url,distributions.download_url';
-  let page = await api(`search?filter=dataset&limit=${PAGE}&scroll=true&aggregation=false&includes=${fields}`);
+  let page = await api(`search?filter=dataset&limit=${PAGE}&scroll=true&aggregation=false&includes=${FIELDS}`);
   const total = page.count;
   const byId = new Map();
   while (page.results?.length) {
-    for (const raw of page.results) byId.set(raw.id, toDataset(raw));
+    for (const raw of page.results) byId.set(raw.id, raw);
     if (byId.size >= total) break;
     page = await api(`scroll?scrollId=${encodeURIComponent(page.scrollId)}`);
   }
@@ -278,17 +274,33 @@ export async function checkLinks(datasets, previous, date) {
 if (import.meta.url === `file://${process.argv[1]}`) {
   const previous = readJson(LINKS_FILE, null);
   const now = new Date();
-  if (!process.argv.includes('--force') && previous && now - Date.parse(previous.checked) < MAX_AGE_DAYS * 86400000) {
+  const date = now.toISOString().slice(0, 10);
+  const due = process.argv.includes('--force') || !previous || now - Date.parse(previous.checked) >= MAX_AGE_DAYS * 86400000;
+  if (!due && indexInfo()) {
     console.log(`Links zuletzt am ${previous.checked} geprüft, nächste Prüfung nach ${MAX_AGE_DAYS} Tagen.`);
   } else {
+    let raws = [];
+    let result = previous;
     try {
-      const result = await checkLinks(await loadDatasets(), previous, now.toISOString().slice(0, 10));
-      writeJson(LINKS_FILE, result);
-      console.log(`${result.dead_links} von ${result.links} Links zeigen auf ${result.hosts.gone} Server, die es nicht gibt. ${result.dead_datasets} Datensätze sind dadurch ohne Daten.`);
-      console.log(`Stichprobe: ${result.sampled.weg} von ${result.sampled.links} Links melden „nicht gefunden“, ${result.sampled.offen} nicht prüfbar.`);
+      raws = await loadDatasets();
+      if (due) {
+        result = await checkLinks(raws.map(toDataset), previous, date);
+        writeJson(LINKS_FILE, result);
+        console.log(`${result.dead_links} von ${result.links} Links zeigen auf ${result.hosts.gone} Server, die es nicht gibt. ${result.dead_datasets} Datensätze sind dadurch ohne Daten.`);
+        console.log(`Stichprobe: ${result.sampled.weg} von ${result.sampled.links} Links melden „nicht gefunden“, ${result.sampled.offen} nicht prüfbar.`);
+      }
     } catch (err) {
       // The report is an extra. If the portal is down, the last one stays and shows its date.
       console.log(`Linkprüfung nicht möglich, alter Stand bleibt: ${err.message}`);
+    }
+    // The datasets may have been read even though the check of the servers failed. Then the last known servers count.
+    if (raws.length) {
+      try {
+        const index = writeIndex(raws, new Set((result?.gone ?? []).map((g) => g.host)), date);
+        console.log(`Index mit ${index.rows} Datensätzen geschrieben, ${(index.bytes / 1e6).toFixed(1)} MB.`);
+      } catch (err) {
+        console.log(`Index nicht geschrieben, alter Stand bleibt: ${err.message}`);
+      }
     }
   }
 }
