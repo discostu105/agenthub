@@ -162,6 +162,39 @@ h2, h3 { letter-spacing: -0.01em; }
 .heromapcta { position: absolute; right: 0; bottom: 0.5rem; padding: 0.4rem 0.85rem; border: 1px solid rgb(255 255 255 / 0.2); border-radius: var(--r); background: rgb(19 26 46 / 0.85); color: var(--night-ink); font-size: 0.9375rem; font-weight: 500; }
 a.heromap:hover .heromapcta { border-color: #fff; background: #fff; color: var(--night); }
 
+/* Search for a municipality, on the start page and under /ort/ */
+.ortfind { position: relative; z-index: 5; max-width: 26rem; }
+.hero .ortfind { margin-top: 1.5rem; color: var(--ink); }
+.ortfind ul { position: absolute; inset: calc(100% + 0.35rem) 0 auto; margin: 0; padding: 0.35rem; border: 1px solid var(--edge-2); border-radius: var(--r-card); background: var(--field); box-shadow: var(--float); list-style: none; }
+.ortfind li a { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0 0.75rem; padding: 0.5rem 0.75rem; border-radius: var(--r); color: var(--ink); font-weight: 550; text-decoration: none; }
+.ortfind li span { color: var(--muted); font-size: 0.875rem; font-weight: 400; }
+.ortfind li a:hover, .ortfind li[aria-selected="true"] a { background: var(--hover); }
+.ortfind .none { padding: 0.5rem 0.75rem; color: var(--muted); font-size: 0.9375rem; }
+
+/* A municipality: questions and sources, each folded to one line */
+.place h3 { margin: 2rem 0 0.6rem; font-size: 1.0625rem; font-weight: 600; }
+.place h3:first-child { margin-top: 0; }
+.src { border: 1px solid var(--edge); border-radius: var(--r); background: var(--card); }
+.src + .src { margin-top: 0.4rem; }
+.src summary { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0 1rem; padding: 0.65rem 1rem; border-radius: var(--r); cursor: pointer; list-style: none; }
+.src summary::-webkit-details-marker { display: none; }
+.src summary:hover { background: var(--hover); }
+.src summary b { font-weight: 550; }
+.src summary span { color: var(--muted); font-size: 0.875rem; }
+.place .secbody .src > :not(summary) { margin-inline: 1rem; }
+.src .from { display: flex; flex-wrap: wrap; gap: 0 1.25rem; color: var(--muted); font-size: 0.9375rem; }
+.src .warn { color: var(--amber); }
+.ask pre { max-height: 24rem; color-scheme: dark; }
+.place .mine { margin: 1rem 0 0.3rem; color: var(--muted); font-size: 0.9375rem; }
+.own { max-width: none !important; margin: 0 0 0.75rem; padding: 0; list-style: none; }
+.own li { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0 1rem; padding: 0.45rem 0; border-bottom: 1px solid var(--edge); }
+.own li a { overflow-wrap: anywhere; text-decoration: none; }
+.own li a:hover, .towns a:hover { text-decoration: underline; }
+.own li span { color: var(--muted); font-size: 0.875rem; font-variant-numeric: tabular-nums; }
+.rest > summary { padding: 0.6rem 0; color: var(--acc-ink); font-weight: 550; cursor: pointer; }
+.towns { display: flex; flex-wrap: wrap; gap: 0.35rem 1.1rem; max-width: none !important; padding-top: 0.25rem; }
+.towns a { text-decoration: none; }
+
 /* Every other page opens with a slice of the same night, moved to the region the page is about. */
 .sub { display: flex; flex-direction: column; flex: 1; }
 .band { position: relative; overflow: hidden; margin-top: calc(-1 * var(--head)); padding-top: var(--head); background: radial-gradient(50rem 18rem at 60% 125%, rgb(57 135 229 / 0.2), transparent 70%), var(--night); color: var(--night-ink); }

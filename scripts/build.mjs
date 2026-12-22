@@ -8,6 +8,8 @@ import { readChanges } from './changes.mjs';
 import { buildIndex } from '../mcp/search.mjs';
 import { LIVE_FOR } from '../mcp/live.mjs';
 import { placesCsv, PLACE_CREDIT } from '../mcp/orte.mjs';
+import { loadPlaceData } from './gemeinden.mjs';
+import { finder, placeData, placeIndex, placePage, placeSlugs } from './ortsseiten.mjs';
 import { loadRecipes, publishedCalls, guideMarkdown } from './recipes.mjs';
 
 const DIST = join(ROOT, 'dist');
@@ -86,6 +88,8 @@ export function viewOf({ land, place }) {
   if (land && land !== 'AT' && PLACES[CAPITALS[land]]) return { ...spot(CAPITALS[land]), zoom: 2.2, label: land };
   return { x: 0.5, y: 0.5, zoom: 0.95 };
 }
+
+const viewAt = ({ name, lon, lat }) => { const [x, y] = project([lon, lat]); return { x: x / MAP.width, y: y / MAP.height, zoom: 3, label: name }; };
 
 // Ranking. Availability scales everything; on top come reuse by other entries, how well the entry documents itself,
 // how recent it is and, for repositories, GitHub stars. Explained for readers on the page "Über".
@@ -199,7 +203,7 @@ ${body}
 </main>`;
 }
 
-const NAV = [['katalog', 'Katalog', '#katalog'], ['karte', 'Karte', 'atlas/'], ['entwickler', 'Für Entwickler', 'entwickler/'], ['ueber', 'Über', 'ueber/']];
+const NAV = [['katalog', 'Katalog', '#katalog'], ['ort', 'Orte', 'ort/'], ['karte', 'Karte', 'atlas/'], ['entwickler', 'Für Entwickler', 'entwickler/'], ['ueber', 'Über', 'ueber/']];
 // Side pages about the data itself. They are linked from the foot of every page and explained on "Über", not in the menu.
 const REPORTS = [
   ['beispiele', 'Beispiel: Trinkbrunnen je Bezirk', 'Wie man Quellen über die Gemeindekennziffer verbindet, mit fertigem Code.'],
@@ -378,6 +382,7 @@ function indexPage(items, resourceCount) {
     <div class="herotext">
       <h1>Womit man in Österreich bauen kann</h1>
       <p class="lede">Öffentliche APIs, offene Daten und die Projekte, die daraus entstehen. Täglich automatisch geprüft.</p>
+      ${finder({ icon }, '', 'Deine Gemeinde')}
       <p class="figures"><a href="#katalog"><b>${num(items.length)}</b> Einträge</a><a href="entwickler/#api"><b>${num(resourceCount)}</b> Endpunkte, Ebenen und Datensätze</a><a href="atlas/"><b>${num(publishers)}</b> Gemeinden mit offenen Daten</a></p>
     </div>
     <a class="heromap" href="atlas/" aria-label="Karte öffnen: jede Gemeinde mit offenen Daten als Lichtpunkt">
@@ -425,7 +430,8 @@ ${facetGroups(items)}
 </section>
 </main>
 <script src="${asset('', 'hero.js')}" defer></script>
-<script src="${asset('', 'app.js')}" type="module"></script>`,
+<script src="${asset('', 'app.js')}" type="module"></script>
+<script src="${asset('', 'ort.js')}" type="module"></script>`,
   });
 }
 
@@ -607,6 +613,7 @@ ${row('e/geosphere-data-hub/anleitung.md', `Kurzanleitung als Markdown: getestet
 ${row('api/v1/resources.json', `Alle ${num(resourceCount)} Endpunkte, Kartenebenen und Datensätze der Quellen als kompakte Liste`)}
 ${row('api/v1/orte.csv', 'Alle Gemeinden und Wiener Bezirke mit Kennziffer, Einwohnerzahl, Koordinaten und nächster Wetterstation, für Tabellenprogramme')}
 ${row('api/v1/orte.json', 'Dasselbe als JSON, dazu Ausschnitte und die Listen der Stationen')}
+${row('api/v1/orte/41605.json', 'Alles zu einer Gemeinde: fertige Abrufe, Fragen, eigene Datensätze. Die Zahl ist die Kennziffer')}
 ${row('api/v1/atlas.json', 'Die Daten hinter der Karte: Einträge, Themen, Gemeinden mit Koordinaten und Datensatzzahl')}
 ${row('api/v1/schema.json', 'JSON Schema eines Eintrags')}
 ${row('api/v1/changes.json', 'Was die beobachteten Quellen neu anbieten oder nicht mehr anbieten, neueste zuerst')}
@@ -1158,6 +1165,7 @@ function llmsTxt(items, full) {
 ## How to use it
 ${ask}
 - Municipalities and Vienna districts with official code, coordinates, population: ${SITE_URL}/api/v1/orte.csv${MCP_URL ? ` or one place: GET ${new URL('/api/v1/ort', MCP_URL)}?q=Graz` : ''}
+- What data exists about one municipality, with ready-made calls and questions: ${SITE_URL}/api/v1/orte/{code}.json, for people ${SITE_URL}/ort/{name}/
 - One entry with address pattern, access, licence, contents and, for many APIs, tested calls with pitfalls: ${SITE_URL}/api/v1/entries/{id}.json
 - Short guide in Markdown (tested calls, parameters, pitfalls, licence): ${SITE_URL}/e/{id}/anleitung.md, for ${items.filter((e) => e.calls).map((e) => e.id).join(', ')}
 - Everything at once: ${SITE_URL}/api/v1/catalog.json (about 1 MB, too large for most contexts; prefer the search). Schema: ${SITE_URL}/api/v1/schema.json
@@ -1225,10 +1233,24 @@ if (import.meta.url === `file://${process.argv[1]}`) {
   writeFileSync(join(DIST, 'api', 'v1', 'search-index.json'), JSON.stringify({ generated: new Date().toISOString(), index: buildIndex(items, index, PLACES) }));
   cpSync(join(CATALOG, 'schema.json'), join(DIST, 'api', 'v1', 'schema.json'));
   const orte = readJson(join(CATALOG, 'orte.json'));
-  const datasets = new Map(readJson(join(CATALOG, 'publishers.json'), []).filter((p) => p.level === 'gemeinde' && p.land).map((p) => [`${p.place}|${p.land}`, p.count]));
-  orte.places = orte.places.map((p) => ({ ...p, datasets: datasets.get(`${p.name}|${p.state}`) }));
+  const slugs = placeSlugs(orte.places);
+  const placeInfo = readJson(join(CATALOG, 'gemeinde-daten.json'));
+  orte.site = SITE_URL;
+  orte.places = orte.places.map((p) => ({ ...p, slug: slugs.get(p.code), datasets: placeInfo.places[p.code]?.total }));
   writeFileSync(join(DIST, 'api', 'v1', 'orte.json'), JSON.stringify({ source: PLACE_CREDIT, ...orte }));
   writeFileSync(join(DIST, 'api', 'v1', 'orte.csv'), placesCsv(orte));
+  writeFileSync(join(DIST, 'api', 'v1', 'ortsnamen.json'), JSON.stringify(orte.places.map((p) => [p.name, p.slug, p.code[0] === '9' ? 'Wien' : `${p.district}, ${p.state}`, p.population])));
+  const h = { page, sub, section, codeBox, LINKS, esc, icon, asset, dateDe, viewAt, config };
+  const definitions = loadPlaceData();
+  const entryNames = new Map(items.map((e) => [e.id, e.name]));
+  mkdirSync(join(DIST, 'api', 'v1', 'orte'), { recursive: true });
+  for (const p of orte.places) {
+    const d = placeData(p, { orte, data: placeInfo, definitions, slugs, items });
+    writeFileSync(join(DIST, 'api', 'v1', 'orte', `${p.code}.json`), JSON.stringify(d));
+    mkdirSync(join(DIST, 'ort', p.slug), { recursive: true });
+    writeFileSync(join(DIST, 'ort', p.slug, 'index.html'), placePage(d, { h, definitions, names: entryNames, twins: orte.places.filter((o) => o.name === p.name).length > 1, viennaSlug: slugs.get('90001') }));
+  }
+  writeFileSync(join(DIST, 'ort', 'index.html'), placeIndex(orte.places, slugs, { h }));
   const examples = readJson(join(CATALOG, 'beispiele.json'));
   writeJson(join(DIST, 'api', 'v1', 'beispiele.json'), examples);
   mkdirSync(join(DIST, 'beispiele'), { recursive: true });

@@ -1,0 +1,219 @@
+# Nationwide sources that can be asked about a single municipality. Shown on every page under /ort/ with the place filled in.
+# scripts/gemeinden.mjs checks them. Every statement here was checked against the real answer.
+#   row:     regular expression for the lines of a CSV file that belong to the place ({code} = Gemeindekennziffer)
+#   vienna:  whole = the file knows only Vienna as a whole, none = nothing about Vienna
+#   expect:  text that the answer must contain; type: content type instead
+#   huge:    too large to check regularly
+themes:
+  - { id: menschen, label: Menschen }
+  - { id: geld, label: Geld }
+  - { id: regeln, label: Regeln und Verwaltung }
+  - { id: bildung, label: Schulen }
+  - { id: umwelt, label: Wetter und Natur }
+  - { id: verkehr, label: Verkehr }
+  - { id: karte, label: Karten }
+  - { id: weiteres, label: Weiteres }
+
+# Subjects on data.gv.at (EU vocabulary) to the themes above
+categories: { SOCI: menschen, HEAL: menschen, ECON: geld, GOVE: regeln, JUST: regeln, EDUC: bildung, ENVI: umwelt, AGRI: umwelt, ENER: umwelt, TRAN: verkehr, REGI: karte }
+
+sources:
+  - id: kennzahlen
+    theme: menschen
+    name: Kennzahlen der Gemeinde
+    text: Anteil der Kinder und der Älteren, Erwerbstätige, Arbeitslose, Bildung, Auspendler, Haushalte, Betriebe und Beschäftigte.
+    years: 2011–2024
+    entry: statistik-austria-ogd
+    url: https://data.statistik.gv.at/data/OGDEXT_AEST_GEMTAB_1.csv
+    row: "^[0-9]{4};{code};"
+    size: 3 MB
+    note: Prozentwerte haben ein Komma. AUSPENDLER ist der Anteil an den Erwerbstätigen am Wohnort, keine Zahl von Personen.
+  - id: bevoelkerung
+    theme: menschen
+    name: Einwohner nach Alter und Geschlecht
+    text: Jedes Lebensjahr einzeln, zum 1. Jänner.
+    years: 2002–2026, je Jahr eine Datei
+    entry: statistik-austria-ogd
+    url: https://data.statistik.gv.at/data/OGD_bevstandjbab2002_BevStand_2026.csv
+    row: ";GRGEMAKT-{code};"
+    size: 18 MB
+    note: Eine Gesamtzahl steht nicht darin, sie ist die Summe aller Zeilen.
+  - id: bevoelkerung-seit-1869
+    theme: menschen
+    name: Einwohner seit 1869
+    text: Die Zahl der Einwohner bei jeder Volkszählung.
+    years: ab 1869
+    entry: statistik-austria-ogd
+    url: https://data.statistik.gv.at/data/OGD_f0743_VZ_HIS_GEM_3.csv
+    row: "^GRGEMAKT-{code};"
+    size: 1 MB
+    note: Die Jahre stehen als Code wie H88-1. Die Bedeutung liefert dieselbe Adresse mit _C-H88-0.csv am Ende.
+  - id: umzuege
+    theme: menschen
+    name: Umzüge innerhalb Österreichs
+    text: Woher Menschen in die Gemeinde ziehen und wohin sie gehen, Gemeinde für Gemeinde.
+    years: ab 2002
+    entry: statistik-austria-ogd
+    url: https://data.statistik.gv.at/data/OGDEXT_BINNENWAND_1.csv
+    row: ";GRGEMAKT-{code};"
+    size: 220 MB
+    huge: true
+    note: Die zweite Spalte ist die alte Gemeinde, die dritte die neue.
+  - id: ausland
+    theme: menschen
+    name: Zuzug aus dem Ausland und Wegzug dorthin
+    text: Nach Altersgruppe und Staatsangehörigkeit.
+    years: 2015–2025
+    entry: statistik-austria-ogd
+    url: https://data.statistik.gv.at/data/OGD_bevwan020_AUSSENWAND_202.csv
+    row: ";GRGEMAKT-{code};"
+    size: 30 MB
+  - id: haushalt
+    theme: geld
+    name: Einnahmen, Ausgaben und Schulden
+    text: Die Summen des Gemeindehaushalts, dazu Abgaben, Gebühren und Ertragsanteile. Eine Zeile je Jahr.
+    years: 2000–2019
+    entry: statistik-austria-ogd
+    url: https://data.statistik.gv.at/data/OGD_gem_basis_quer1_GemHH_BQ_1.csv
+    row: "^A10-[0-9]+;{code};"
+    vienna: whole
+    size: 4 MB
+    note: Beträge in Euro. F-SUMME_1 sind die ordentlichen Ausgaben, F-SUMME_2 die ordentlichen Einnahmen, F-SCHU_SUMME ist der Schuldenstand.
+  - id: verordnungen
+    theme: regeln
+    name: Kundgemachte Verordnungen
+    text: Gebühren für Wasser, Kanal und Müll, Flächenwidmung, Hundeabgabe und anderes, so wie die Gemeinde sie im RIS verlautbart.
+    entry: ris-ogd
+    url: https://data.bka.gv.at/ris/api/v2.6/Gemeinden?Applikation=GrA&Gemeinde={name}&DokumenteProSeite=OneHundred
+    expect: OgdDocumentReference
+    vienna: none
+    note: Nicht jede Gemeinde verlautbart im RIS, dann ist die Zahl der Treffer 0. Gesucht wird nach dem Namen. Ob ein Treffer zur richtigen Gemeinde gehört, zeigt die Kennziffer in der ID.
+  - id: gemeinderecht
+    theme: regeln
+    name: Gemeinderecht im RIS
+    text: Eine zweite Sammlung des Gemeinderechts im RIS, neben den kundgemachten Verordnungen.
+    entry: ris-ogd
+    url: https://data.bka.gv.at/ris/api/v2.6/Gemeinden?Applikation=Gr&Gemeinde={name}&DokumenteProSeite=OneHundred
+    expect: OgdSearchResult
+    vienna: none
+    note: Viele Gemeinden haben hier keinen Eintrag.
+  - id: schulen
+    theme: bildung
+    name: Schulstandorte
+    text: Name, Schulart, Schulkennzahl und Lage jeder Schule.
+    years: Schuljahr 2024/25
+    entry: schulen-in-oesterreich
+    url: https://www.statistik.at/gs-open/ATLAS_SCHULE_OPEN/ows?service=WFS&version=2.0.0&request=GetFeature&typeNames=ATLAS_SCHULE_OPEN:SCHULEN_2024_25&outputFormat=application/json&srsName=EPSG:4326&cql_filter=GMNR%20{codes}
+    expect: BEZEICHNUNG
+  - id: schueler
+    theme: bildung
+    name: Schülerinnen und Schüler je Schulstufe
+    text: Wie viele Kinder in der Gemeinde zur Schule gehen.
+    years: ab 2006
+    entry: statistik-austria-ogd
+    url: https://data.statistik.gv.at/data/OGD_schuel_SCHUELER_1.csv
+    row: "^[0-9]{4};GEMEINDE-{code};"
+    size: 8 MB
+    note: Gezählt wird am Ort der Schule, nicht am Wohnort.
+  - id: warnungen
+    theme: umwelt
+    name: Wetterwarnungen
+    text: Amtliche Warnungen vor Sturm, Schnee, Hitze oder Gewitter, die gerade gelten.
+    years: jetzt
+    entry: geosphere-warnungen
+    url: https://warnungen.zamg.at/wsapp/api/getWarningsForCoords?lon={lon}&lat={lat}&lang=de
+    expect: gemeindenr
+    note: Eine leere Liste heißt, dass keine Warnung gilt.
+  - id: messwerte
+    theme: umwelt
+    name: Messwerte der nächsten Wetterstation
+    text: Temperatur, Niederschlag und Wind der letzten zehn Minuten.
+    years: jetzt
+    entry: geosphere-data-hub
+    url: https://dataset.api.hub.geosphere.at/v1/station/current/tawes-v1-10min?parameters=TL,RR,FF&station_ids={station}
+    expect: timestamps
+    station: current
+  - id: klima
+    theme: umwelt
+    name: Tageswerte aus der Vergangenheit
+    text: Höchsttemperatur, Tiefsttemperatur und Niederschlag je Tag.
+    entry: geosphere-data-hub
+    url: https://dataset.api.hub.geosphere.at/v1/station/historical/klima-v2-1d?parameters=tlmin,tlmax,rr&start=2026-01-01&end=2026-11-30&output_format=csv&station_ids={climate}
+    expect: tlmax
+    station: climate
+    note: Der Zeitraum steht in der Adresse und lässt sich ändern. Ab wann es Werte gibt (valid_from), steht je Station unter https://dataset.api.hub.geosphere.at/v1/station/historical/klima-v2-1d/metadata
+  - id: wildbach
+    theme: umwelt
+    name: Wildbäche, Lawinen und Rutschungen
+    text: Verzeichnete Ereignisse der Wildbach- und Lawinenverbauung mit Ort.
+    entry: lfrz-inspire-geodienste
+    url: https://gis.lfrz.gv.at/api/geodata/i000901/ogc/features/v1/collections/i000901:wlv_ereignisse/items?f=application/json&limit=500&bbox={w},{s},{e},{n}
+    expect: FeatureCollection
+    note: Gesucht wird in einem Rechteck um die Gemeinde. Manche Treffer liegen deshalb schon beim Nachbarn.
+  - id: unfaelle
+    theme: verkehr
+    name: Verkehrsunfälle mit Verletzten
+    text: Die Orte aller Unfälle als Kartenbild.
+    years: 2013–2025, je Jahr eine Ebene
+    entry: statistik-austria-unfallatlas
+    url: https://www.statistik.at/gs-open/ATLAS_UNFALL_OPEN/wms?service=WMS&version=1.3.0&request=GetMap&layers=unfall_koord_2025&styles=&crs=CRS:84&bbox={w},{s},{e},{n}&width=1000&height=700&format=image/png
+    type: image/png
+    note: Das Bild zeigt nur die Punkte, ohne Karte darunter.
+  - id: sprit
+    theme: verkehr
+    name: Spritpreise in der Nähe
+    text: Die günstigsten Tankstellen rund um die Gemeinde.
+    years: jetzt
+    entry: e-control-spritpreisrechner
+    url: https://api.e-control.at/sprit/1.0/search/gas-stations/by-address?latitude={lat}&longitude={lon}&fuelType=DIE&includeClosed=false
+    expect: location
+    note: DIE ist Diesel, SUP ist Super 95. Preise stehen nur bei den günstigsten Tankstellen.
+  - id: grenze
+    theme: karte
+    name: Gemeindegrenze
+    text: Die Fläche der Gemeinde als GeoJSON, zum Einzeichnen in eine Karte.
+    years: Stand 2026
+    entry: statistik-austria-regionale-gliederungen
+    url: https://www.statistik.at/gs-open/GEODATA/ows?service=WFS&version=2.0.0&request=GetFeature&typeNames=GEODATA:STATISTIK_AUSTRIA_GEM_20260101&outputFormat=application/json&srsName=EPSG:4326&cql_filter=g_id%20{codes}
+    expect: MultiPolygon
+
+# What one can do with it. A question appears only where every source it needs has data about the place.
+# peers: the prompt also names municipalities of similar size in the same state
+questions:
+  - text: Was zahlen wir für Wasser, Kanal und Müll, und ist das viel?
+    needs: [verordnungen]
+    peers: true
+    ask: >-
+      Finde heraus, was ein Haushalt in {name} für Wasser, Kanal und Müll zahlt. Suche die neuesten Gebührenverordnungen
+      und lies die Beträge aus dem Text. Vergleiche sie mit den genannten Gemeinden und rechne für einen Haushalt mit 100 Kubikmetern Wasser im Jahr.
+  - text: Wie steht es um die Finanzen, verglichen mit ähnlich großen Gemeinden?
+    needs: [haushalt]
+    peers: true
+    ask: >-
+      Zeige, wie sich Einnahmen, Ausgaben und Schulden von {name} je Einwohner entwickelt haben, und vergleiche sie mit den genannten Gemeinden.
+      Wo weicht {name} deutlich ab? Neuere Zahlen als 2019 stehen auf offenerhaushalt.at. Die Seite lässt nur Menschen im Browser zu, bitte mich also um die Datei, wenn du sie brauchst.
+  - text: Ziehen mehr Menschen her oder weg, und woher kommen sie?
+    needs: [umzuege, ausland]
+    ask: >-
+      Werte aus, ob in den letzten zehn Jahren mehr Menschen nach {name} gezogen oder weggezogen sind. Nenne die fünf Gemeinden,
+      aus denen die meisten kommen, und die fünf, in die die meisten gehen. Zeige den Zuzug aus dem Ausland getrennt.
+  - text: Wie viele Kinder kommen in den nächsten Jahren in die Volksschule?
+    needs: [bevoelkerung, schueler, schulen]
+    ask: >-
+      Schätze, wie viele Kinder in {name} in den nächsten fünf Jahren in die erste Klasse kommen. Nimm dafür die Kinder, die heute null bis fünf Jahre alt sind,
+      und vergleiche mit den Schülerzahlen der letzten Jahre. Weise darauf hin, dass Zuzug und Schulen in Nachbargemeinden nicht enthalten sind.
+  - text: Wie hat sich der Ort seit 1869 verändert?
+    needs: [bevoelkerung-seit-1869, kennzahlen]
+    ask: >-
+      Beschreibe, wie sich die Einwohnerzahl von {name} seit 1869 entwickelt hat, und zeichne die Kurve. Ergänze, wie sich Alter, Bildung und
+      Auspendeln seit 2011 verändert haben. Trenne klar, was die Daten zeigen und was du nur vermutest.
+  - text: Was hat die Gemeinde zuletzt beschlossen?
+    needs: [verordnungen]
+    ask: >-
+      Liste die neuesten Verordnungen von {name} mit Datum auf und erkläre jede in ein bis zwei einfachen Sätzen: Was ändert sich, für wen und ab wann?
+      Verlinke jeweils den Text im RIS.
+  - text: Wird es hier heißer?
+    needs: [klima]
+    ask: >-
+      Zähle für die Wetterstation, die {name} am nächsten liegt, die Tage über 30 Grad und die Frosttage je Jahr, so weit die Werte zurückreichen.
+      Sieh zuerst in der Stationsliste nach, ab wann es Werte gibt, und passe den Zeitraum in der Adresse an. Vergleiche die Zeit bis 1990 mit den letzten zehn Jahren, wenn beide vorhanden sind.

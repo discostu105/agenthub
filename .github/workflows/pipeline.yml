@@ -54,6 +54,7 @@ jobs:
           npm run links
           npm run orte
           npm run beispiele
+          npm run gemeinden
           npm run validate
 
       - name: Änderungen committen

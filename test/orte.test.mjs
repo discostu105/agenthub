@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { join } from 'node:path';
 import { CATALOG, readJson } from '../scripts/lib.mjs';
-import { resolvePlace, placesCsv } from '../mcp/orte.mjs';
+import { describePlace, resolvePlace, placesCsv } from '../mcp/orte.mjs';
 import { handleRpc } from '../mcp/worker.mjs';
 import { boundsOf, reporting, sumPopulation, toPlaces } from '../scripts/orte.mjs';
 import { readRows } from '../scripts/beispiele.mjs';
@@ -80,4 +80,11 @@ test('stations without values are left out', () => {
 test('the example result is read only if it is complete', () => {
   assert.throws(() => readRows('kopf\n90101,"1., Innere Stadt",56,15879,35.3\n'), /1 statt 23/);
   assert.throws(() => readRows('kopf\nkaputt\n'), /nicht lesbar/);
+});
+
+test('a place leads to its page and to everything known about it', () => {
+  const p = { ...data.places.find((o) => o.name === 'Bregenz'), slug: 'bregenz' };
+  const m = describePlace(p, { ...data, site: 'https://x.at' }, []);
+  assert.equal(m.data, `https://x.at/api/v1/orte/${p.code}.json`);
+  assert.equal(m.page, 'https://x.at/ort/bregenz/');
 });

@@ -135,6 +135,13 @@ Der Zwischenspeicher lebt nur im Speicher einer Worker-Instanz. Live-Abfragen si
 
 **Beispiele** (`beispiele/`): Programme, die mehrere Quellen verbinden. `npm run beispiele` führt sie täglich aus und schreibt das Ergebnis nach `catalog/beispiele.json`, die Website zeigt es unter `/beispiele/`.
 
+**Gemeindeseiten** (`/ort/<name>/`, `api/v1/orte/<kennziffer>.json`): zeigen je Gemeinde und Wiener Bezirk, welche Daten es gibt, was fehlt und welche Fragen man damit beantworten kann.
+
+- `catalog/ortsdaten.yaml` beschreibt die österreichweiten Quellen mit Adresse und Filter sowie die Fragen. Eine neue Quelle ist dort ein Eintrag, der Rest ergibt sich.
+- `npm run gemeinden` schreibt `catalog/gemeinde-daten.json`: wöchentlich die Datensätze der Gemeinden auf data.gv.at, alle 30 Tage, welche Gemeinden in den Dateien wirklich vorkommen, und ob die Abrufe noch antworten. Eine Quelle ohne Daten zur Gemeinde erscheint dort nicht.
+- Jahresreihen werden zu einer Zeile zusammengefasst. Ist unklar, zu welcher von zwei gleichnamigen Gemeinden ein Datensatz gehört, wird nicht geraten.
+- `scripts/ortsseiten.mjs` baut daraus die Seiten.
+
 **Rückmeldungen** (`mcp/feedback.mjs`): `report_problem` und `suggest_entry` schreiben in einen kleinen Speicher (Durable Object), den die tägliche Pipeline über `GET /api/v1/feedback` liest (`scripts/feedback.mjs`).
 
 - Vorschläge kommen in dieselbe Warteschlange wie Einreichungen, höchstens 30 gleichzeitig. Die Prüfregeln entscheiden.

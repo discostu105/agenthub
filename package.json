@@ -16,6 +16,7 @@
     "feedback": "node scripts/feedback.mjs",
     "orte": "node scripts/orte.mjs",
     "beispiele": "node scripts/beispiele.mjs",
+    "gemeinden": "node scripts/gemeinden.mjs",
     "samples": "node scripts/samples.mjs",
     "links": "node scripts/links.mjs",
     "describe": "node scripts/describe.mjs",

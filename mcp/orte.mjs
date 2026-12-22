@@ -4,7 +4,7 @@ import { distanceKm } from './live.mjs';
 
 export const PLACE_TOOLS = [{
   name: 'resolve_place',
-  description: 'Look up an Austrian municipality or Vienna district by name or official code (Gemeindekennziffer). Returns the ready-made keys other sources need: municipality code, the code used in Statistik Austria files, coordinates in both orders, bounding box, population, nearest weather stations with their numbers, and the catalog sources for that state. Use it before you combine sources.',
+  description: 'Look up an Austrian municipality or Vienna district by name or official code (Gemeindekennziffer). Returns the ready-made keys other sources need: municipality code, the code used in Statistik Austria files, coordinates in both orders, bounding box, population, nearest weather stations with their numbers, and the catalog sources for that state. The address in data leads to a JSON with everything known about the place: ready-made calls for each source, what the municipality publishes itself, and what is missing. Use it before you combine sources.',
   inputSchema: {
     type: 'object',
     properties: {
@@ -50,7 +50,7 @@ function rank(place, asked) {
   return 100 + whole * 10 + (own[0] === asked[0] ? 20 : own[0].startsWith(asked[0]) ? 10 : 0);
 }
 
-const near = (stations, { lat, lon }) => stations
+export const near = (stations, { lat, lon }) => stations
   .map((s) => ({ id: s.id, name: s.name, distance_km: Math.round(distanceKm(lat, lon, s.lat, s.lon) * 10) / 10, altitude_m: s.altitude_m }))
   .sort((a, b) => a.distance_km - b.distance_km).slice(0, 3);
 
@@ -69,6 +69,8 @@ export function describePlace(p, data, docs = []) {
     },
     stations: { current: near(data.current, p), climate: near(data.climate, p) },
     datasets_on_data_gv_at: p.datasets,
+    data: p.slug && `${data.site}/api/v1/orte/${p.code}.json`,
+    page: p.slug && `${data.site}/ort/${p.slug}/`,
     sources: docs.filter((d) => d.type !== 'project' && d.type !== 'product' && d.land === p.state && (!d.place || d.place === (vienna ? 'Wien' : p.name)))
       .sort((a, b) => b.score - a.score).slice(0, 8).map((d) => ({ id: d.id, name: d.name })),
   };
