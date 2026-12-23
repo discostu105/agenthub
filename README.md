@@ -29,7 +29,7 @@ Der Workflow `.github/workflows/pipeline.yml` läuft täglich und bei jedem Push
 | Prüfen | `scripts/check.mjs` | `catalog/status.json`: erreichbar, gestört, nicht erreichbar oder führt woandershin (`moved`, die Adresse leitet auf etwas anderes weiter). Nach 30 Tagen ohne Antwort wird ein Eintrag archiviert. Bekommt nur der Prüfrechner keine Verbindung, gilt `hand_checked` im Eintrag ein halbes Jahr lang: Tag, an dem jemand die Adresse von Österreich aus aufgerufen hat. |
 | Messen | `scripts/metrics.mjs` | `catalog/metrics.json`: GitHub-Sterne, Lizenz, Sprache und letzte Aktivität |
 | Bausteine | `scripts/bausteine.mjs` | `catalog/bausteine.json`: wie sich ein Projekt mit offener Lizenz einbinden lässt. Einen Paketbefehl gibt es nur, wenn PyPI oder npm nachweist, dass das Paket aus diesem Repository gebaut wurde |
-| Finden | `scripts/discover.mjs` | `catalog/candidates.json`: neue Kandidaten aus der GitHub-Suche |
+| Finden | `scripts/discover.mjs` | `catalog/candidates.json`: neue Kandidaten aus der GitHub-Suche, höchstens 20 je Lauf und reihum aus allen Suchanfragen. Projekte ohne Sterne brauchen eine Beschreibung. Ab 50 offenen Kandidaten pausiert die Suche, damit Einreichungen Platz haben |
 | Lesen | `scripts/describe.mjs` | `catalog/details/`: Endpunkte, Ebenen und Datensätze der Quellen, wöchentlich. Was dazukommt oder wegfällt, landet in `catalog/changes.json` |
 | Beschreiben | `scripts/enrich.mjs` | neue Dateien in `catalog/entries/`, Ablehnungen in `catalog/rejected.json` |
 | Abrufen | `scripts/samples.mjs` | `catalog/samples.json`: der Anfang einer echten Antwort je API, wöchentlich |
