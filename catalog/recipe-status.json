@@ -2,267 +2,265 @@
   "basemap-at": {
     "Kachel der Straßenkarte": {
       "ok": true,
-      "checked": "2026-12-22T18:19:28.735Z"
+      "checked": "2026-12-23T08:19:23.007Z"
     },
     "Kachel des Luftbilds": {
       "ok": true,
-      "checked": "2026-12-22T18:19:28.735Z"
+      "checked": "2026-12-23T08:19:23.007Z"
     },
     "Kachel der grauen Karte": {
       "ok": true,
-      "checked": "2026-12-22T18:19:28.735Z"
+      "checked": "2026-12-23T08:19:23.007Z"
     },
     "Kachel des Geländes": {
       "ok": true,
-      "checked": "2026-12-22T18:19:28.735Z"
+      "checked": "2026-12-23T08:19:23.007Z"
     }
   },
   "data-gv-at": {
     "Datensätze suchen": {
       "ok": true,
-      "checked": "2026-12-22T18:19:28.735Z"
+      "checked": "2026-12-23T08:19:23.007Z"
     },
     "Datensätze einer Stelle suchen": {
       "ok": true,
-      "checked": "2026-12-22T18:19:28.735Z"
+      "checked": "2026-12-23T08:19:23.007Z"
     },
     "Einen Datensatz abrufen": {
       "ok": true,
-      "checked": "2026-12-22T18:19:28.735Z"
+      "checked": "2026-12-23T08:19:23.007Z"
     }
   },
   "doris-geodienste": {
     "Objekte einer Ebene": {
       "ok": true,
-      "checked": "2026-12-22T18:19:28.735Z"
+      "checked": "2026-12-23T08:19:23.007Z"
     }
   },
   "geosphere-data-hub": {
     "Vorhersage für einen Punkt": {
       "ok": true,
-      "checked": "2026-12-22T18:19:28.735Z"
+      "checked": "2026-12-23T08:19:23.007Z"
     },
     "Aktuelle Messwerte einer Station": {
-      "ok": false,
-      "checked": "2026-12-22T18:19:28.735Z",
-      "problem": "Zeitüberschreitung",
-      "last_ok": null
+      "ok": true,
+      "checked": "2026-12-23T08:19:23.007Z"
     },
     "Tageswerte einer Station aus der Vergangenheit": {
       "ok": true,
-      "checked": "2026-12-22T18:19:28.735Z"
+      "checked": "2026-12-23T08:19:23.007Z"
     },
     "Liste der Stationen und Messgrößen": {
       "ok": true,
-      "checked": "2026-12-22T18:19:28.735Z"
+      "checked": "2026-12-23T08:19:23.007Z"
     }
   },
   "geosphere-erdbebendienst": {
     "Letzte Erdbeben": {
       "ok": true,
-      "checked": "2026-12-22T18:19:28.735Z"
+      "checked": "2026-12-23T08:19:23.007Z"
     }
   },
   "geosphere-warnungen": {
     "Wetterwarnungen für einen Ort": {
       "ok": true,
-      "checked": "2026-12-22T18:19:28.735Z"
+      "checked": "2026-12-23T08:19:23.007Z"
     },
     "Warnlage in ganz Österreich": {
       "ok": true,
-      "checked": "2026-12-22T18:19:28.735Z"
+      "checked": "2026-12-23T08:19:23.007Z"
     }
   },
   "gis-steiermark-ogd": {
     "Liste der Dienste": {
       "ok": true,
-      "checked": "2026-12-22T18:19:28.735Z"
+      "checked": "2026-12-23T08:19:23.007Z"
     },
     "Verkehrsstörungen auf Straßen in der Steiermark": {
       "ok": true,
-      "checked": "2026-12-22T18:19:28.735Z"
+      "checked": "2026-12-23T08:19:23.007Z"
     }
   },
   "graz-geodaten-wfs": {
     "Objekte einer Ebene": {
       "ok": true,
-      "checked": "2026-12-22T18:19:28.735Z"
+      "checked": "2026-12-23T08:19:23.007Z"
     }
   },
   "kulturpool": {
     "Kulturobjekte suchen": {
       "ok": true,
-      "checked": "2026-12-22T18:19:28.735Z"
+      "checked": "2026-12-23T08:19:23.007Z"
     },
     "Nur frei verwendbare Objekte": {
       "ok": true,
-      "checked": "2026-12-22T18:19:28.735Z"
+      "checked": "2026-12-23T08:19:23.007Z"
     }
   },
   "land-ooe-open-data": {
     "Kennungen aller Datensätze": {
       "ok": true,
-      "checked": "2026-12-22T18:19:28.735Z"
+      "checked": "2026-12-23T08:19:23.007Z"
     },
     "Einen Datensatz abrufen": {
       "ok": true,
-      "checked": "2026-12-22T18:19:28.735Z"
+      "checked": "2026-12-23T08:19:23.007Z"
     }
   },
   "lfrz-inspire-geodienste": {
     "Wildbach- und Lawinenereignisse in einem Ausschnitt": {
       "ok": true,
-      "checked": "2026-12-22T18:19:28.735Z"
+      "checked": "2026-12-23T08:19:23.007Z"
     },
     "Liste der Ebenen": {
       "ok": true,
-      "checked": "2026-12-22T18:19:28.735Z"
+      "checked": "2026-12-23T08:19:23.007Z"
     }
   },
   "linz-ag-linien-efa": {
     "Haltestelle suchen": {
       "ok": true,
-      "checked": "2026-12-22T18:19:28.735Z"
+      "checked": "2026-12-23T08:19:23.007Z"
     },
     "Nächste Abfahrten": {
       "ok": true,
-      "checked": "2026-12-22T18:19:28.735Z"
+      "checked": "2026-12-23T08:19:23.007Z"
     }
   },
   "meteoalarm-oesterreich": {
     "Alle Warnungen für Österreich": {
       "ok": true,
-      "checked": "2026-12-22T18:19:28.735Z"
+      "checked": "2026-12-23T08:19:23.007Z"
     }
   },
   "noe-geoserver": {
     "Objekte einer Ebene": {
       "ok": true,
-      "checked": "2026-12-22T18:19:28.735Z"
+      "checked": "2026-12-23T08:19:23.007Z"
     }
   },
   "oenb-statistik-webservice": {
     "Zeitreihe abrufen": {
       "ok": true,
-      "checked": "2026-12-22T18:19:28.735Z"
+      "checked": "2026-12-23T08:19:23.007Z"
     },
     "Zeitreihen einer Tabelle auflisten": {
       "ok": true,
-      "checked": "2026-12-22T18:19:28.735Z"
+      "checked": "2026-12-23T08:19:23.007Z"
     }
   },
   "ooe-lfv-einsatz-feeds": {
     "Laufende Feuerwehreinsätze": {
       "ok": true,
-      "checked": "2026-12-22T18:19:28.735Z"
+      "checked": "2026-12-23T08:19:23.007Z"
     },
     "Einsätze der letzten zwei Tage": {
       "ok": true,
-      "checked": "2026-12-22T18:19:28.735Z"
+      "checked": "2026-12-23T08:19:23.007Z"
     }
   },
   "operation-point": {
     "Feuerwehr suchen": {
       "ok": true,
-      "checked": "2026-12-22T18:19:28.735Z"
+      "checked": "2026-12-23T08:19:23.007Z"
     },
     "Einsätze eines Bundeslandes": {
       "ok": true,
-      "checked": "2026-12-22T18:19:28.735Z"
+      "checked": "2026-12-23T08:19:23.007Z"
     }
   },
   "parlament-open-data": {
     "Verhandlungsgegenstände filtern": {
       "ok": true,
-      "checked": "2026-12-22T18:19:28.735Z"
+      "checked": "2026-12-23T08:19:23.007Z"
     }
   },
   "rtr-open-data": {
     "Liste der Tabellen": {
       "ok": true,
-      "checked": "2026-12-22T18:19:28.735Z"
+      "checked": "2026-12-23T08:19:23.007Z"
     },
     "Zeilen einer Tabelle": {
       "ok": true,
-      "checked": "2026-12-22T18:19:28.735Z"
+      "checked": "2026-12-23T08:19:23.007Z"
     },
     "Zeilen nach einem Feld filtern": {
       "ok": true,
-      "checked": "2026-12-22T18:19:28.735Z"
+      "checked": "2026-12-23T08:19:23.007Z"
     }
   },
   "sagis-geodienste": {
     "Verkehrsdaten des Landes Salzburg": {
       "ok": true,
-      "checked": "2026-12-22T18:19:28.735Z"
+      "checked": "2026-12-23T08:19:23.007Z"
     }
   },
   "schulen-in-oesterreich": {
     "Schulen einer Gemeinde": {
       "ok": true,
-      "checked": "2026-12-22T18:19:28.735Z"
+      "checked": "2026-12-23T08:19:23.007Z"
     }
   },
   "statistik-austria-ogd": {
     "Datensatz suchen": {
       "ok": true,
-      "checked": "2026-12-22T18:19:28.735Z"
+      "checked": "2026-12-23T08:19:23.007Z"
     },
     "Dateien eines Datensatzes auflisten": {
       "ok": true,
-      "checked": "2026-12-22T18:19:28.735Z"
+      "checked": "2026-12-23T08:19:23.007Z"
     },
     "Daten abrufen": {
       "ok": true,
-      "checked": "2026-12-22T18:19:28.735Z"
+      "checked": "2026-12-23T08:19:23.007Z"
     },
     "Bedeutung der Spalten": {
       "ok": true,
-      "checked": "2026-12-22T18:19:28.735Z"
+      "checked": "2026-12-23T08:19:23.007Z"
     },
     "Bedeutung der Codes einer Spalte": {
       "ok": true,
-      "checked": "2026-12-22T18:19:28.735Z"
+      "checked": "2026-12-23T08:19:23.007Z"
     }
   },
   "statistik-austria-regionale-gliederungen": {
     "Gemeinde an einem Punkt": {
       "ok": true,
-      "checked": "2026-12-22T18:19:28.735Z"
+      "checked": "2026-12-23T08:19:23.007Z"
     },
     "Gemeinde nach Namen": {
       "ok": true,
-      "checked": "2026-12-22T18:19:28.735Z"
+      "checked": "2026-12-23T08:19:23.007Z"
     }
   },
   "tiss-api": {
     "Lehrveranstaltung abrufen": {
       "ok": true,
-      "checked": "2026-12-22T18:19:28.735Z"
+      "checked": "2026-12-23T08:19:23.007Z"
     },
     "Lehrveranstaltungen suchen": {
       "ok": true,
-      "checked": "2026-12-22T18:19:28.735Z"
+      "checked": "2026-12-23T08:19:23.007Z"
     }
   },
   "vogis-geoserver": {
     "Gemeinde an einem Punkt in Vorarlberg": {
       "ok": true,
-      "checked": "2026-12-22T18:19:28.735Z"
+      "checked": "2026-12-23T08:19:23.007Z"
     }
   },
   "wien-ogd": {
     "Objekte einer Ebene in einem Ausschnitt": {
       "ok": true,
-      "checked": "2026-12-22T18:19:28.735Z"
+      "checked": "2026-12-23T08:19:23.007Z"
     },
     "Alle Objekte einer Ebene": {
       "ok": true,
-      "checked": "2026-12-22T18:19:28.735Z"
+      "checked": "2026-12-23T08:19:23.007Z"
     },
     "Objekte einer Ebene zählen": {
       "ok": true,
-      "checked": "2026-12-22T18:19:28.735Z"
+      "checked": "2026-12-23T08:19:23.007Z"
     }
   }
 }
