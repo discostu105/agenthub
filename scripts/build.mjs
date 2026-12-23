@@ -607,7 +607,7 @@ export function datasetIndexSection(snapshots) {
     ['unklar', 'Unklar', 'Es fehlt die Angabe, was hinter dem Link steckt'],
     ['ohne_link', 'Ohne Link', 'Kein brauchbarer Link'],
   ];
-  return section('datensaetze', 'Alle Datensätze auf data.gv.at', `<p>Eine Datei mit allen ${num(rows)} Datensätzen, eine Zeile je Datensatz: <a href="${esc(newest)}"><code>datensaetze.parquet</code></a>, ${num(Math.round(bytes / 1e5) / 10)} MB, Stand ${new Date(date).toLocaleDateString('de-AT')}. <a href="https://duckdb.org" rel="noopener">DuckDB</a> liest sie direkt von der Adresse, für pandas und Polars lädst du sie vorher herunter.</p>
+  return section('datensaetze', 'Alle Datensätze auf data.gv.at', `<p>Eine Datei mit allen ${num(rows)} Datensätzen, eine Zeile je Datensatz: <a href="${esc(newest)}"><code>datensaetze.parquet</code></a>, ${num(Math.round(bytes / 1e5) / 10)} MB, Stand ${new Date(date).toLocaleDateString('de-AT')}. <a href="https://duckdb.org" rel="noopener">DuckDB</a> und pandas lesen sie direkt von der Adresse, für Polars lädst du sie vorher herunter.</p>
 <p>Die Datei sagt, was es gibt und wo es liegt. Die Daten selbst enthält sie nicht. Das steckt hinter den Zeilen:</p>
 ${shares(kinds.filter(([k]) => art[k]).map(([k, label, text]) => [art[k], label, text]), rows, 'wide')}
 <p>Bei ${num(dead)} Zeilen gibt es die Server hinter den Links nicht mehr.</p>
