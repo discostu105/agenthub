@@ -24,6 +24,7 @@
     "links": "node scripts/links.mjs",
     "describe": "node scripts/describe.mjs",
     "import-apps": "node scripts/import-apps.mjs",
+    "osm": "node scripts/osm.mjs",
     "build": "node scripts/build.mjs",
     "test": "node --test"
   },

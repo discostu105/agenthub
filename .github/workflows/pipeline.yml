@@ -53,6 +53,7 @@ jobs:
           npm run samples
           npm run recipes
           npm run links
+          npm run osm
           npm run orte
           npm run beispiele
           npm run gemeinden

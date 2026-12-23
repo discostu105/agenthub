@@ -18,6 +18,7 @@ import { exampleIndex, examplePages } from './beispielseiten.mjs';
 import { introPage } from './einstieg.mjs';
 import { SIZE, previewSvgs, renderPreviews } from './vorschau.mjs';
 import { legalPages, sitemap } from './rechtliches.mjs';
+import { loadOsm, osmOf, OSM_LABEL } from './osm.mjs';
 import { loadRecipes, publishedCalls, guideMarkdown } from './recipes.mjs';
 
 const DIST = join(ROOT, 'dist');
@@ -589,6 +590,7 @@ function entryPage(e, byId, items, changeLog, town, pageOf) {
   ${fact('Art', filtered('art', shelfOf(e), TYPE_LABEL[shelfOf(e)]) + (e.commercial ? ', kommerzielles Angebot' : '') + (e.ai ? ', mit KI-Bezug' : ''))}
   ${fact('Zugang', e.access.auth === 'unknown' ? '' : filtered('zugang', e.access.auth, AUTH_LABEL[e.access.auth]))}
   ${fact('Lizenz', esc(e.access.license ?? e.metrics?.license ?? (isSource(e) ? 'keine gefunden, vor der Nutzung beim Anbieter fragen' : '')))}
+  ${fact('OpenStreetMap', e.osm ? `${OSM_LABEL[e.osm.state]}${['yes', 'partial'].includes(e.osm.state) ? ` (<a href="${esc(e.osm.proof)}" rel="noopener">Beleg</a>)` : ''}. ${e.osm.note ? `${esc(e.osm.note)} ` : ''}${e.osm.list_changed ? 'Die Liste im OSM-Wiki hat sich seither geändert. ' : ''}<a class="why" href="../../ueber/#osm">Was das heißt</a>` : '')}
   ${fact('Formate', (e.access.formats ?? []).map((f) => filtered('format', f, f)).join(', '))}
   ${fact('Region', e.region ? filtered('region', e.land, e.region === 'AT' ? 'Österreichweit' : e.region) : '')}
   ${fact('Seit', e.year ?? '')}
@@ -702,6 +704,22 @@ ${section('daten', 'Die Rohdaten', `<p>Quelle der Wahrheit ist das <a href="${es
 // A share per row: number, bar, name and what it means. The number stands beside the bar, colour carries nothing alone.
 const shares = (rows, total, cls = '') => `<ul class="shares${cls && ` ${cls}`}">${rows.map(([n, label, text]) => `<li><b>${num(n)}</b><span class="sbar" aria-hidden="true"><i style="--w:${(100 * n) / total}%"></i></span><p><strong>${label}.</strong> ${text}</p></li>`).join('')}</ul>`;
 
+// Which sources may go into OpenStreetMap, with the evidence for each.
+function osmSection(items) {
+  const listed = items.filter((e) => e.osm), of = (state) => listed.filter((e) => e.osm.state === state).sort((a, b) => a.name.localeCompare(b.name, 'de'));
+  if (!listed.length) return '';
+  const link = (e) => `<a href="../e/${e.id}/">${esc(e.name)}</a>`;
+  const { reviewed, source, list_changed: changed } = listed[0].osm;
+  return section('osm', 'Daten für OpenStreetMap', `<p>Die meisten offenen Daten in Österreich stehen unter CC BY. Für eigene Anwendungen genügt das. Wer sie in OpenStreetMap übernehmen will, braucht zusätzlich die <a href="https://blog.openstreetmap.org/2017/03/17/use-of-cc-by-data/" rel="noopener">Zustimmung des Anbieters</a>, weil OpenStreetMap eine andere Lizenz verwendet.</p>
+<h3>Freigegeben</h3>
+<ul>${[...of('yes'), ...of('partial')].map((e) => `<li>${link(e)}. ${esc(e.osm.note)} <a href="${esc(e.osm.proof)}" rel="noopener">Beleg</a></li>`).join('')}</ul>
+<h3>Unklar</h3>
+<ul>${of('unclear').map((e) => `<li>${link(e)}. ${esc(e.osm.note)}</li>`).join('')}</ul>
+<h3>Keine Freigabe bekannt</h3>
+<p>${of('no').map(link).join(', ')}</p>
+<p>Grundlage sind die <a href="${esc(source)}" rel="noopener">Liste im OSM-Wiki</a> und die dort verlinkten Schreiben, gelesen am ${dateDe(reviewed)}. ${changed ? `<strong>Die Liste wurde seither geändert (bemerkt am ${dateDe(changed)}), die Angaben hier können überholt sein.</strong>` : 'Ob sich die Liste ändert, wird täglich geprüft.'} Steht bei einem Eintrag nichts, wurde er nicht beurteilt. Das ist keine Rechtsauskunft, und auch bei einer Freigabe gelten die <a href="https://wiki.openstreetmap.org/wiki/Import/Guidelines" rel="noopener">Import-Regeln</a> von OpenStreetMap.</p>`);
+}
+
 function aboutPage(items) {
   const n = (f) => items.filter(f).length;
   const from = (source) => n((e) => e.provenance.source === source);
@@ -741,9 +759,10 @@ ${section('reihung', 'Wie gereiht wird', `<p>Die Reihung ist eine Zahl von 0 bis
     [WEIGHT.fresh, 'Aktualität', 'Bei Repositories der letzte Commit, bei gemeldeten Anwendungen das Meldejahr.'],
     [WEIGHT.stars, 'Zuspruch', 'Bei Repositories die GitHub-Sterne. Bei allem anderen entfällt dieser Teil.'],
   ].map(([w, label, text]) => `<li style="--w:${w}"><b>${label}</b><span>bis ${w} Punkte</span><p>${text}</p></li>`).join('')}</ol>
-<p>Die Summe wird auf 100 umgerechnet. Ist ein Eintrag nicht erreichbar, fällt die Zahl auf null. Zugriffszahlen dieser Seite fließen nicht ein, sie werden nicht erhoben.</p>`)}
+<p>Die Summe wird auf 100 umgerechnet. Ist ein Eintrag nicht erreichbar, fällt die Zahl auf null. Zugriffszahlen dieser Seite fließen nicht ein.</p>`)}
 ${section('auswertungen', 'Auswertungen', `<p>Beim täglichen Prüfen fällt mehr an, als in den Katalog passt. Drei Seiten zeigen es:</p>
 <ul>${REPORTS.map(([id, label, text]) => `<li><a href="../${id}/">${label}</a>. ${text}</li>`).join('')}</ul>`)}
+${osmSection(items)}
 ${section('grenzen', 'Was der Katalog nicht kann', `<ul>
 <li>Beschreibungen stammen aus den Quellen selbst oder wurden automatisch erstellt. Sie können Fehler enthalten.</li>
 <li>Die Markierung „KI-Bezug“ beruht auf Stichwörtern in der Beschreibung und ist unvollständig.</li>
@@ -1272,6 +1291,7 @@ if (import.meta.url === `file://${process.argv[1]}`) {
   if (problems.length) { console.error(problems.join('\n')); process.exit(1); }
 
   const samples = readJson(join(CATALOG, 'samples.json'), {});
+  const { osm, status: osmStatus } = loadOsm();
   const recipes = loadRecipes();
   const recipeStatus = readJson(join(CATALOG, 'recipe-status.json'), {});
   const all = assemble(loaded.map((l) => l.entry), readJson(join(CATALOG, 'status.json'), {}), readJson(join(CATALOG, 'metrics.json'), {}), readJson(BLOCKS_FILE, {}));
@@ -1288,6 +1308,7 @@ if (import.meta.url === `file://${process.argv[1]}`) {
     e.resource_count = e.resources.length;
     if (details) e.resources_fetched = details.fetched;
     delete e.describe;
+    e.osm = osmOf(e.id, osm, osmStatus);
     if (e.api?.test && samples[e.id]?.url === e.api.test) e.sample = samples[e.id];
     if (recipes[e.id]) {
       e.calls = publishedCalls(recipes[e.id], recipeStatus[e.id]);

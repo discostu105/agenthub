@@ -66,6 +66,11 @@ Alles, was die Pipeline von fremden Seiten liest, gilt als Daten und nie als Anw
 Die Bewertung (0 bis 100) setzt sich zusammen aus Verfügbarkeit, der Zahl der Einträge, die darauf aufbauen, und bei
 Projekten mit Repository aus GitHub-Sternen und Aktivität. Details in `score()` in `scripts/build.mjs`.
 
+### OpenStreetMap
+
+`catalog/osm.json` hält fest, welche Quellen für OpenStreetMap freigegeben sind (`yes`, `partial`, `unclear`, `no`). Die Datei wird von Hand gepflegt: Zählen soll das Schreiben des Anbieters, nicht nur die Liste im OSM-Wiki.
+`scripts/osm.mjs` vergleicht die Liste täglich mit dem geprüften Stand. Hat sie sich geändert, steht das auf der Website, bis jemand `catalog/osm.json` neu geprüft und `reviewed` und `fingerprint` angepasst hat. Den neuen Fingerabdruck nennt `npm run osm`.
+
 ### Suche und Filter
 
 Die Suche im Katalog läuft vollständig im Browser. `site/search.js` enthält die Logik ohne Zugriff auf die Seite (getestet in

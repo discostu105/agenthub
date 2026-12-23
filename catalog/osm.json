@@ -1,0 +1,102 @@
+{
+  "reviewed": "2026-12-23",
+  "fingerprint": "783ddb91f9496bbf",
+  "entries": {
+    "basemap-at": {
+      "state": "yes",
+      "note": "Schreiben der Stadt Wien für alle Partner von basemap.at (2019). Es regelt die Namensnennung, zum Kopierschutz-Verbot von CC BY sagt es nichts.",
+      "proof": "https://wiki.openstreetmap.org/w/images/1/1d/Permission_to_Incorporate_basemap.at_Into_OpenStreetMap_.pdf"
+    },
+    "bev-stichtagsdaten": {
+      "state": "partial",
+      "note": "Nur das Adressregister (Stichtagsdaten), laut Genehmigung des BEV von 2017. Kataster und Verwaltungsgrenzen sind nicht umfasst.",
+      "proof": "https://wiki.openstreetmap.org/w/images/c/c7/I4-006-2017_Open_Street_Map_Nutzungsgenehmigung_Adressregister.pdf"
+    },
+    "e-control-ladestellen": {
+      "state": "yes",
+      "note": "Erklärung der E-Control für das Ladestellenverzeichnis.",
+      "proof": "https://wiki.openstreetmap.org/w/images/6/6c/20241120_-_Austria_-_E-Control_-_Einverst%C3%A4ndniserkl%C3%A4rung_Ladestellenverzeichnis.pdf"
+    },
+    "mobilitaetsverbuende-fahrplandaten": {
+      "state": "yes",
+      "note": "E-Mail der Mobilitätsverbünde Österreich (2022) zu den Fahrplandaten. Sie bestätigt die Namensnennung über das OSM-Wiki.",
+      "proof": "https://wiki.openstreetmap.org/w/images/2/24/Erlaubnis_zur_Einbindung_von_CC_BY-Daten_in_OpenStreetMap.pdf"
+    },
+    "land-steiermark-open-data": {
+      "state": "unclear",
+      "note": "Das OSM-Wiki führt die Daten des Landes als nutzbar. Belegt ist das durch eine E-Mail von 2019, laut der eine eigene Zustimmung nicht notwendig sei. Eine förmliche Freigabe gibt es nicht.",
+      "proof": "https://wiki.openstreetmap.org/w/images/b/b2/Special_CC_BY-Statement_for_OpenStreetMap_.pdf"
+    },
+    "gis-steiermark-ogd": {
+      "state": "unclear",
+      "note": "Das OSM-Wiki führt die Daten des Landes als nutzbar. Belegt ist das durch eine E-Mail von 2019, laut der eine eigene Zustimmung nicht notwendig sei. Eine förmliche Freigabe gibt es nicht.",
+      "proof": "https://wiki.openstreetmap.org/w/images/b/b2/Special_CC_BY-Statement_for_OpenStreetMap_.pdf"
+    },
+    "wien-ogd": {
+      "state": "unclear",
+      "note": "Das OSM-Wiki führt die Daten der Stadt als nutzbar. Das dort verlinkte Schreiben nennt aber nur basemap.at.",
+      "proof": "https://wiki.openstreetmap.org/w/images/1/1d/Permission_to_Incorporate_basemap.at_Into_OpenStreetMap_.pdf"
+    },
+    "wien-wmts": {
+      "state": "unclear",
+      "note": "Das OSM-Wiki führt die Daten der Stadt als nutzbar. Das dort verlinkte Schreiben nennt aber nur basemap.at.",
+      "proof": "https://wiki.openstreetmap.org/w/images/1/1d/Permission_to_Incorporate_basemap.at_Into_OpenStreetMap_.pdf"
+    },
+    "land-vorarlberg-open-data": {
+      "state": "unclear",
+      "note": "Das OSM-Wiki führt die Daten des Landes als nutzbar, verlinkt dafür aber keine Zustimmung."
+    },
+    "vogis-geoserver": {
+      "state": "unclear",
+      "note": "Das OSM-Wiki führt die Daten des Landes als nutzbar, verlinkt dafür aber keine Zustimmung."
+    },
+    "data-gv-at": {
+      "state": "no",
+      "note": "Für das Portal insgesamt gibt es keine Freigabe. Es kommt auf den Herausgeber des Datensatzes an."
+    },
+    "land-ooe-open-data": {
+      "state": "no",
+      "note": "Laut OSM-Wiki hat das Land die Freigabe 2026 abgelehnt."
+    },
+    "doris-geodienste": {
+      "state": "no",
+      "note": "Laut OSM-Wiki hat das Land die Freigabe 2026 abgelehnt."
+    },
+    "land-burgenland-open-data": {
+      "state": "no"
+    },
+    "land-kaernten-open-data": {
+      "state": "no"
+    },
+    "land-noe-open-data": {
+      "state": "no"
+    },
+    "noe-geoserver": {
+      "state": "no"
+    },
+    "land-salzburg-open-data": {
+      "state": "no"
+    },
+    "land-tirol-open-data": {
+      "state": "no"
+    },
+    "tiris-geodienste": {
+      "state": "no"
+    },
+    "graz-open-data": {
+      "state": "no"
+    },
+    "graz-geodaten-wfs": {
+      "state": "no"
+    },
+    "linz-open-data": {
+      "state": "no"
+    },
+    "stadt-salzburg-open-data": {
+      "state": "no"
+    },
+    "umweltbundesamt-ozon": {
+      "state": "no"
+    }
+  }
+}
