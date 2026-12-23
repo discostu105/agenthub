@@ -242,6 +242,24 @@ test('electricity_prices: hourly means, cheapest window, Vienna days', async () 
   assert.equal(shapePrices({ unix_seconds: [0, 7200], price: [1, 1] }, 2).cheapest_window, undefined);
 });
 
+test('electricity_prices: aWATTar steps in, a complete day is fetched once', async () => {
+  const HOUR = 3600000, start = Date.parse('2026-12-20T23:00:00Z');
+  // One hour before and one after the day must not count.
+  const backup = { data: Array.from({ length: 26 }, (_, i) => ({ start_timestamp: start + (i - 1) * HOUR, end_timestamp: start + i * HOUR, marketprice: i === 0 || i === 25 ? -500 : 100 + i })) };
+  const busy = (then) => (url) => (url.hostname === 'api.energy-charts.info' ? new Response('Too Many Requests', { status: 429 }) : then());
+  const today = new Date('2026-12-21T12:00:00Z');
+  const first = await ask('electricity_prices', {}, busy(() => Response.json(backup)));
+  assert.deepEqual([first.body.hours.length, first.body.lowest, first.body.highest], [24, 10.1, 12.4]);
+  assert.match(first.body.source, /aWATTar/);
+  // The day is known now: another window needs no request.
+  const again = await handleRpc({ jsonrpc: '2.0', id: 1, method: 'tools/call', params: { name: 'electricity_prices', arguments: { window_hours: 5 } } }, { live: { fetchImpl: () => assert.fail('no request'), today } });
+  assert.deepEqual(JSON.parse(again.result.content[0].text).cheapest_window, { from: '00:00', to: '05:00', average: 10.3 });
+  // Both down, or no answer for a day that must have prices: name the failure, do not claim there are none.
+  assert.match((await ask('electricity_prices', {}, busy(() => new Response('', { status: 503 })))).error, /Energy-Charts answered HTTP 429/);
+  assert.match((await ask('electricity_prices', {}, busy(() => Response.json({ data: [] })))).error, /Energy-Charts answered HTTP 429/);
+  assert.match((await ask('electricity_prices', { day: 'tomorrow' }, busy(() => Response.json({ data: [] })))).error, /2026-12-22 are not published yet/);
+});
+
 test('fuel_prices: cheapest first, stations without price last', async () => {
   const station = (name, amount, distance) => ({ name, open: true, distance, location: { address: 'Weg 1', postalCode: '8020', city: 'Graz', latitude: 47, longitude: 15 }, prices: amount ? [{ fuelType: 'SUP', amount, label: 'Super 95' }] : [] });
   const { urls, body } = await ask('fuel_prices', { lat: 47.07071, lon: 15.4395, fuel: 'super95' }, () => Response.json([station('ohne', 0, 0.2), station('teuer', 1.6, 1), station('billig', 1.55, 2)]));

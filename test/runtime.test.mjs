@@ -47,6 +47,27 @@ test('Workers runtime: live tools reach their services, redirects are not follow
   }
 });
 
+test('Workers runtime: electricity prices are shared between instances', async (t) => {
+  const from = Date.parse('2026-11-30T23:00:00Z');
+  const day = { data: Array.from({ length: 24 }, (_, i) => ({ start_timestamp: from + i * 3600000, marketprice: 100 + i })) };
+  let requests = 0;
+  const mf = new Miniflare(convertV4MiniflareOptions({
+    modulesRoot: '.', modules: MODULES, compatibilityDate: '2026-01-01',
+    outboundService: (request) => { requests++; return request.url.includes('awattar') ? Response.json(day) : new Response('Too Many Requests', { status: 429 }); },
+  }));
+  t.after(() => mf.dispose());
+  const call = async (date) => JSON.parse((await (await mf.dispatchFetch('https://x/mcp', { method: 'POST', body: JSON.stringify({ jsonrpc: '2.0', id: 1, method: 'tools/call', params: { name: 'electricity_prices', arguments: { day: date } } }) })).json()).result.content[0].text);
+  assert.equal((await call('2026-12-01')).hours.length, 24);
+  assert.equal(requests, 2);
+  const shared = (await mf.getCaches()).default;
+  const kept = await shared.match('https://agenthub.at/cache/electricity/2026-12-01');
+  assert.ok(kept, 'the day is in the shared cache');
+  // What another instance has stored is used without asking anyone.
+  await shared.put('https://agenthub.at/cache/electricity/2026-12-02', new Response(await kept.text(), { headers: { 'cache-control': 'public, max-age=60' } }));
+  assert.equal((await call('2026-12-02')).average, 11.15);
+  assert.equal(requests, 2);
+});
+
 test('Workers runtime: live requests are limited per address', async (t) => {
   const call = await start(t, 2);
   await call('wiener_linien_disruptions', {});

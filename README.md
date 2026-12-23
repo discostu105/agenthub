@@ -116,19 +116,19 @@ Ohne MCP geht dieselbe Suche mit `GET /api/v1/search?q=…` (`type`, `auth`, `li
 | `geosphere_forecast` | GeoSphere Austria | stündliche Vorhersage für einen Punkt, bis 60 Stunden |
 | `ris_search` | RIS | Bundesrecht, Landesrecht und Judikatur (Justiz, VfGH, VwGH) durchsuchen |
 | `ris_document` | RIS | Text eines Paragraphen oder einer Entscheidung lesen |
-| `electricity_prices` | Energy-Charts | Börsenstrompreis je Stunde für heute, morgen oder einen vergangenen Tag, dazu die günstigsten Stunden am Stück |
+| `electricity_prices` | Energy-Charts, ersatzweise aWATTar | Börsenstrompreis je Stunde für heute, morgen oder einen vergangenen Tag, dazu die günstigsten Stunden am Stück |
 | `fuel_prices` | E-Control | Spritpreise rund um einen Punkt, günstigste zuerst |
 | `company_lookup` | GLEIF | Firma nach Name oder Firmenbuchnummer, nur Unternehmen mit LEI |
 
 Regeln für Live-Tools:
 
 - Die Zieladressen stehen fest im Code. Kein Tool ruft eine Adresse auf, die der Aufrufer vorgibt; `ris_document` nimmt nur Adressen unter `https://ogd.ris.bka.gv.at/Dokumente/`.
-- Antworten werden kurz zwischengespeichert (Abfahrten 20 Sekunden, Störungen 1 Minute, Messwerte 5 Minuten, Vorhersage 30 Minuten, RIS 10 bis 60 Minuten, Strompreise 15 Minuten, Spritpreise 10 Minuten, Firmen 1 Stunde), damit viele gleiche Fragen die Dienste nicht belasten.
+- Antworten werden kurz zwischengespeichert (Abfahrten 20 Sekunden, Störungen 1 Minute, Messwerte 5 Minuten, Vorhersage 30 Minuten, RIS 10 bis 60 Minuten, Strompreise eines vollständigen Tages bis zu einem Tag, Spritpreise 10 Minuten, Firmen 1 Stunde), damit viele gleiche Fragen die Dienste nicht belasten.
 - Jede Antwort nennt Quelle und Lizenz. Fast alle verlangen, dass die Quelle genannt wird, wenn jemand die Inhalte weitergibt. Die E-Control gibt keine Lizenz an.
 - Fehler der Dienste kommen als Tool-Fehler zurück, nicht als leere Ergebnisse.
 - Ein weiterer Dienst ist ein Eintrag in `LIVE_TOOLS` und `HANDLERS` plus ein Test mit einer echten, gekürzten Antwort in `test/live.test.mjs`.
 
-Der Zwischenspeicher lebt nur im Speicher einer Worker-Instanz. Live-Abfragen sind je Adresse auf 120 pro Minute begrenzt (`LIVE_LIMIT` in `wrangler.toml`).
+Der Zwischenspeicher lebt nur im Speicher einer Worker-Instanz. Ausnahme sind die Strompreise: Energy-Charts erlaubt nur wenige Anfragen hintereinander, deshalb liegen sie zusätzlich im Cache von Cloudflare. Live-Abfragen sind je Adresse auf 120 pro Minute begrenzt (`LIVE_LIMIT` in `wrangler.toml`).
 
 `test/runtime.test.mjs` führt den Server in der echten Workers-Laufzeit aus (Miniflare), mit nachgestellten Antworten der Dienste. Node allein verdeckt Unterschiede, etwa bei `fetch`.
 

@@ -5,6 +5,7 @@ const GEO = 'https://dataset.api.hub.geosphere.at/v1';
 const RIS = 'https://data.bka.gv.at/ris/api/v2.6';
 const RIS_DOCS = 'https://ogd.ris.bka.gv.at/Dokumente/';
 const PRICES = 'https://api.energy-charts.info/price';
+const PRICES_BACKUP = 'https://api.awattar.at/v1/marketdata';
 const FUEL = 'https://api.e-control.at/sprit/1.0/search/gas-stations/by-address';
 const LEI = 'https://api.gleif.org/api/v1/lei-records';
 const TIMEOUT_MS = 12000;
@@ -16,6 +17,7 @@ const CREDIT = {
   geo: { source: 'GeoSphere Austria, Data Hub', license: 'CC BY 4.0' },
   ris: { source: 'Rechtsinformationssystem des Bundes (RIS), Bundeskanzleramt', license: 'CC BY 4.0' },
   prices: { source: 'Bundesnetzagentur | SMARD.de, via Energy-Charts (Fraunhofer ISE)', license: 'CC BY 4.0' },
+  pricesBackup: { source: 'aWATTar, EPEX spot prices for Austria', license: 'not stated by aWATTar' },
   fuel: { source: 'E-Control, Spritpreisrechner', license: 'not stated by E-Control' },
   lei: { source: 'GLEIF, Global LEI Index', license: 'CC0 1.0' },
 };
@@ -172,13 +174,13 @@ export const isLiveTool = (name) => LIVE_TOOLS.some((t) => t.name === name);
 const cache = new Map();
 export const clearLiveCache = () => cache.clear();
 
-async function load(url, { ttl, as = 'json', fetchImpl, what }) {
+async function load(url, { ttl, as = 'json', fetchImpl, what, timeout = TIMEOUT_MS }) {
   const hit = cache.get(url);
   if (hit && Date.now() - hit.at < ttl) return hit.value;
   let res;
   try {
     // Workers know no redirect: 'error'. With 'manual' a redirect arrives as a 3xx answer and fails the check below.
-    res = await fetchImpl(url, { headers: { accept: as === 'json' ? 'application/json' : '*/*' }, signal: AbortSignal.timeout(TIMEOUT_MS), redirect: 'manual' });
+    res = await fetchImpl(url, { headers: { accept: as === 'json' ? 'application/json' : '*/*' }, signal: AbortSignal.timeout(timeout), redirect: 'manual' });
   } catch (err) {
     console.warn(`${what}: ${err}`);
     throw new Error(`${what} did not answer (${err.name === 'TimeoutError' ? 'timeout' : 'network error'}). Try again later.`);
@@ -195,8 +197,12 @@ async function load(url, { ttl, as = 'json', fetchImpl, what }) {
   if (as === 'json') {
     try { value = JSON.parse(text); } catch { throw new Error(`${what} did not answer with JSON.`); }
   }
+  return keep(url, value);
+}
+
+function keep(key, value) {
   if (cache.size >= 300) cache.delete(cache.keys().next().value);
-  cache.set(url, { at: Date.now(), value });
+  cache.set(key, { at: Date.now(), value });
   return value;
 }
 
@@ -575,6 +581,43 @@ export function shapePrices(body, windowHours) {
   };
 }
 
+// aWATTar takes milliseconds and answers per hour. Ask for a little more than the day, then keep what lies in it in Vienna.
+async function backupPrices(date, ctx) {
+  const from = Date.parse(`${date}T00:00:00Z`);
+  const body = await load(`${PRICES_BACKUP}?start=${from - 2 * 60 * MINUTE}&end=${from + 24 * 60 * MINUTE}`, { ...ctx, ttl: MINUTE, what: 'aWATTar' });
+  const hours = list(body.data).filter((h) => viennaDay(new Date(h.start_timestamp)) === date);
+  return { unix_seconds: hours.map((h) => h.start_timestamp / 1000), price: hours.map((h) => h.marketprice) };
+}
+
+// Energy-Charts allows few requests: on 23 December 2026 the third in a row got HTTP 429 with 29 seconds to wait. Published prices never change, so a complete day
+// is fetched once and kept: in memory, and in Cloudflare's cache for the other instances of this worker.
+const DAY_SECONDS = 24 * 60 * 60;
+async function dayPrices(date, ctx) {
+  const key = `https://agenthub.at/cache/electricity/${date}`;
+  const hit = cache.get(key);
+  if (hit) return hit.value;
+  const shared = globalThis.caches?.default;
+  const stored = await shared?.match(key).then((r) => r?.json()).catch(() => undefined);
+  if (stored) return keep(key, stored);
+  let found;
+  try {
+    found = { body: await load(`${PRICES}?bzn=AT&start=${date}&end=${date}`, { ...ctx, ttl: MINUTE, timeout: 4000, what: 'Energy-Charts' }), credit: CREDIT.prices };
+  } catch (err) {
+    if (err.status === 404) return null;
+    const body = await backupPrices(date, ctx).catch(() => null);
+    // Without an answer from either service nobody can say that there are no prices.
+    if (!body || (!body.price.length && date <= viennaDay(ctx.today))) throw err;
+    found = { body, credit: CREDIT.pricesBackup };
+  }
+  // The day on which summer time begins has 23 hours.
+  const hours = new Set(list(found.body.unix_seconds).filter((_, i) => typeof found.body.price?.[i] === 'number').map((t) => Math.floor(t / 3600)));
+  if (hours.size >= 23) {
+    keep(key, found);
+    await shared?.put(key, Response.json(found, { headers: { 'cache-control': `public, max-age=${DAY_SECONDS}` } })).catch(() => {});
+  }
+  return found;
+}
+
 async function electricityPrices(args, ctx) {
   const today = viennaDay(ctx.today);
   const next = new Date(`${today}T12:00:00Z`);
@@ -585,15 +628,10 @@ async function electricityPrices(args, ctx) {
   if (!/^\d{4}-\d{2}-\d{2}$/.test(date) || Number.isNaN(Date.parse(date))) throw new Error('day must be "today", "tomorrow" or a date such as "2026-12-01".');
   const missing = date >= tomorrow ? `Prices for ${date} are not published yet. Those for the next day appear in the early afternoon (Vienna time).` : `No prices found for ${date}.`;
   if (date > tomorrow) throw new Error(missing);
-  let body;
-  try {
-    body = await load(`${PRICES}?bzn=AT&start=${date}&end=${date}`, { ...ctx, ttl: 15 * MINUTE, what: 'Energy-Charts' });
-  } catch (err) {
-    throw err.status === 404 ? new Error(missing) : err;
-  }
-  const shaped = shapePrices(body, clampInt(args?.window_hours, 1, 12, 3));
+  const found = await dayPrices(date, ctx);
+  const shaped = found && shapePrices(found.body, clampInt(args?.window_hours, 1, 12, 3));
   if (!shaped) throw new Error(missing);
-  return { date, unit: 'ct/kWh', note: 'Wholesale price without grid fees, taxes and supplier margin. Times are Vienna time.', ...shaped, ...CREDIT.prices };
+  return { date, unit: 'ct/kWh', note: 'Wholesale price without grid fees, taxes and supplier margin. Times are Vienna time.', ...shaped, ...found.credit };
 }
 
 const FUELS = { diesel: 'DIE', super95: 'SUP', cng: 'GAS' };
