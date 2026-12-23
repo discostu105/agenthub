@@ -163,7 +163,7 @@ export function marks(text, terms, loose = false) {
 
 const WEIGHTS = { name: 10, tags: 6, provider: 4, region: 4, formats: 3, kind: 3, summary: 2 };
 // Searchable even where the text of an entry does not say it.
-const KIND = { api: 'API Schnittstelle', 'data-service': 'Datendienst Daten', project: 'Projekt', product: 'Produkt' };
+const KIND = { api: 'API Schnittstelle', 'data-service': 'Datendienst Daten', baustein: 'Baustein Bibliothek Paket Projekt', project: 'Anwendung App Projekt', product: 'Produkt' };
 
 // docs: { id, name, summary, provider, region, tags, formats, type, theme, land, level, auth, sources, props, year, used, score }
 export function createEngine(docs) {
@@ -318,7 +318,7 @@ export function createEngine(docs) {
       name: (a, b) => a.doc.name.localeCompare(b.doc.name, 'de'),
       neu: (a, b) => (b.doc.year ?? 0) - (a.doc.year ?? 0) || b.doc.score - a.doc.score,
       nutzung: (a, b) => b.doc.used - a.doc.used || b.doc.score - a.doc.score,
-    }[state.sort] ?? (searching ? (a, b) => b.rank - a.rank || b.doc.score - a.doc.score : null);
+    }[state.sort] ?? (searching ? (a, b) => b.rank - a.rank || (a.doc.type === 'project') - (b.doc.type === 'project') || b.doc.score - a.doc.score : null);
     if (order) hits.sort(order);
     return { hits, counts, years, terms: text.terms, corrections: text.corrections };
   }

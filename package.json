@@ -11,6 +11,7 @@
     "validate": "node scripts/validate.mjs",
     "check": "node scripts/check.mjs",
     "metrics": "node scripts/metrics.mjs",
+    "bausteine": "node scripts/bausteine.mjs",
     "discover": "node scripts/discover.mjs",
     "enrich": "node scripts/enrich.mjs",
     "recipes": "node scripts/recipes.mjs",

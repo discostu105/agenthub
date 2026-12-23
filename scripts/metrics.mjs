@@ -18,6 +18,7 @@ await mapLimit(entries, 4, async (entry) => {
       pushed: repo.pushed_at,
       archived: repo.archived,
       license: repo.license?.spdx_id ?? null,
+      language: repo.language ?? null,
     };
   } catch (err) {
     console.log(`  keine Metriken für ${entry.id}: ${err.message}`);

@@ -1,0 +1,476 @@
+{
+  "amadeus": {
+    "repo": "cpietsch/amadeus",
+    "checked": "2026-12-23",
+    "kind": "package",
+    "command": "pip install git+https://github.com/cpietsch/amadeus",
+    "registry": "GitHub",
+    "page": "https://github.com/cpietsch/amadeus"
+  },
+  "amtsblick": {
+    "repo": "haraldrohan/Amtsblick",
+    "checked": "2026-12-23",
+    "kind": "source",
+    "command": "git clone https://github.com/haraldrohan/Amtsblick.git"
+  },
+  "askviennamap": {
+    "repo": "cracketus/AskViennaMap",
+    "checked": "2026-12-23",
+    "kind": "source",
+    "command": "git clone https://github.com/cracketus/AskViennaMap.git"
+  },
+  "at-ris-mcp": {
+    "repo": "paragraflabs/at-ris-mcp",
+    "checked": "2026-12-23",
+    "kind": "package",
+    "command": "pip install at-ris-mcp",
+    "registry": "PyPI",
+    "page": "https://pypi.org/project/at-ris-mcp/",
+    "version": "1.1.0"
+  },
+  "atparlpy": {
+    "repo": "ralphmayr/atparlpy",
+    "checked": "2026-12-23",
+    "kind": "package",
+    "command": "pip install git+https://github.com/ralphmayr/atparlpy",
+    "registry": "GitHub",
+    "page": "https://github.com/ralphmayr/atparlpy"
+  },
+  "austria-map-card-oesterreichkarte-fuer-home-assistant": {
+    "repo": "rolandzeiner/austria-map-card",
+    "checked": "2026-12-23",
+    "kind": "home-assistant",
+    "registry": "HACS",
+    "page": "https://my.home-assistant.io/redirect/hacs_repository/?owner=rolandzeiner&repository=austria-map-card&category=plugin"
+  },
+  "austria-parliament-mcp-server": {
+    "repo": "cyanheads/austria-parliament-mcp-server",
+    "checked": "2026-12-23",
+    "kind": "package",
+    "command": "npx @cyanheads/austria-parliament-mcp-server",
+    "registry": "npm",
+    "page": "https://www.npmjs.com/package/@cyanheads/austria-parliament-mcp-server",
+    "version": "0.3.3"
+  },
+  "austria-public-transport-fuer-home-assistant": {
+    "repo": "slettmayer/austria-public-transport",
+    "checked": "2026-12-23",
+    "kind": "home-assistant",
+    "registry": "HACS",
+    "page": "https://my.home-assistant.io/redirect/hacs_repository/?owner=slettmayer&repository=austria-public-transport&category=integration"
+  },
+  "austrian-law-lean": {
+    "repo": "haraldschilly/austrian-law-lean",
+    "checked": "2026-12-23",
+    "kind": "source",
+    "command": "git clone https://github.com/haraldschilly/austrian-law-lean.git"
+  },
+  "begutachtungs-monitor": {
+    "repo": "viewyourstate-org/begutachtungs-monitor",
+    "checked": "2026-12-23",
+    "kind": "source",
+    "command": "git clone https://github.com/viewyourstate-org/begutachtungs-monitor.git"
+  },
+  "coceso-coordination-center-software": {
+    "repo": "wrk-fmd/CoCeSo",
+    "checked": "2026-12-23",
+    "kind": "source",
+    "command": "git clone https://github.com/wrk-fmd/CoCeSo.git"
+  },
+  "feiertage": {
+    "repo": "wlbr/feiertage",
+    "checked": "2026-12-23",
+    "kind": "package",
+    "command": "go get github.com/wlbr/feiertage",
+    "registry": "Go",
+    "page": "https://pkg.go.dev/github.com/wlbr/feiertage"
+  },
+  "fire-where": {
+    "repo": "JPromi/fire-where",
+    "checked": "2026-12-23",
+    "kind": "source",
+    "command": "git clone https://github.com/JPromi/fire-where.git"
+  },
+  "fon-api": {
+    "repo": "FlorianRauscha/fon-api",
+    "checked": "2026-12-23",
+    "kind": "package",
+    "command": "npx fon-api",
+    "registry": "npm",
+    "page": "https://www.npmjs.com/package/fon-api",
+    "version": "0.1.1"
+  },
+  "geosphere-austria-forecast-home-assistant-integration-fuer-w": {
+    "repo": "Ziykuna/ha-geosphere-austria-forecast",
+    "checked": "2026-12-23",
+    "kind": "home-assistant",
+    "registry": "HACS",
+    "page": "https://my.home-assistant.io/redirect/hacs_repository/?owner=Ziykuna&repository=ha-geosphere-austria-forecast&category=integration"
+  },
+  "geosphere-austria-plus": {
+    "repo": "coding-pagro/GeoSphere-Austria-Plus",
+    "checked": "2026-12-23",
+    "kind": "home-assistant",
+    "registry": "HACS",
+    "page": "https://my.home-assistant.io/redirect/hacs_repository/?owner=coding-pagro&repository=GeoSphere-Austria-Plus&category=integration"
+  },
+  "geosphere-mcp-server": {
+    "repo": "slettmayer/geosphere-mcp-server",
+    "checked": "2026-12-23",
+    "kind": "package",
+    "command": "pip install geosphere-mcp-server",
+    "registry": "PyPI",
+    "page": "https://pypi.org/project/geosphere-mcp-server/",
+    "version": "0.9.0"
+  },
+  "geosphere-next-fuer-home-assistant": {
+    "repo": "slettmayer/ha-geosphere-next",
+    "checked": "2026-12-23",
+    "kind": "home-assistant",
+    "registry": "HACS",
+    "page": "https://my.home-assistant.io/redirect/hacs_repository/?owner=slettmayer&repository=ha-geosphere-next&category=integration"
+  },
+  "german-legal-mcp": {
+    "repo": "metaneutrons/german-legal-mcp",
+    "checked": "2026-12-23",
+    "kind": "package",
+    "command": "npx @metaneutrons/german-legal-mcp",
+    "registry": "npm",
+    "page": "https://www.npmjs.com/package/@metaneutrons/german-legal-mcp",
+    "version": "4.3.4"
+  },
+  "git-einsatz-ooe": {
+    "repo": "CHH/git-einsatz-ooe",
+    "checked": "2026-12-23",
+    "kind": "source",
+    "command": "git clone https://github.com/CHH/git-einsatz-ooe.git"
+  },
+  "gladys-wiener-linien": {
+    "repo": "William-De71/gladys-wiener-linien",
+    "checked": "2026-12-23",
+    "kind": "source",
+    "command": "git clone https://github.com/William-De71/gladys-wiener-linien.git"
+  },
+  "hassio-blaulichtsms": {
+    "repo": "r00tat/hassio_blaulichtsms",
+    "checked": "2026-12-23",
+    "kind": "home-assistant",
+    "registry": "HACS",
+    "page": "https://my.home-assistant.io/redirect/hacs_repository/?owner=r00tat&repository=hassio_blaulichtsms&category=integration"
+  },
+  "heliocats": {
+    "repo": "cmoestl/heliocats",
+    "checked": "2026-12-23",
+    "kind": "package",
+    "command": "pip install heliocats",
+    "registry": "PyPI",
+    "page": "https://pypi.org/project/heliocats/",
+    "version": "1.2.1"
+  },
+  "iobroker-weather-warnings": {
+    "repo": "ticaki/ioBroker.weather-warnings",
+    "checked": "2026-12-23",
+    "kind": "package",
+    "command": "npm install iobroker.weather-warnings",
+    "registry": "npm",
+    "page": "https://www.npmjs.com/package/iobroker.weather-warnings",
+    "version": "1.0.0"
+  },
+  "made-in-austria": {
+    "repo": "IonicaBizau/made-in-austria",
+    "checked": "2026-12-23",
+    "kind": "package",
+    "command": "npm install made-in-austria",
+    "registry": "npm",
+    "page": "https://www.npmjs.com/package/made-in-austria",
+    "version": "2.0.0"
+  },
+  "make-vienna-cool": {
+    "repo": "tommasodesantis/Make_Vienna_Cool",
+    "checked": "2026-12-23",
+    "kind": "source",
+    "command": "git clone https://github.com/tommasodesantis/Make_Vienna_Cool.git"
+  },
+  "martas-magpys-automated-real-time-acquisition-system": {
+    "repo": "geomagpy/MARTAS",
+    "checked": "2026-12-23",
+    "kind": "package",
+    "command": "pip install git+https://github.com/geomagpy/MARTAS",
+    "registry": "GitHub",
+    "page": "https://github.com/geomagpy/MARTAS"
+  },
+  "mcp-scotty": {
+    "repo": "StefanOOEOrg/mcp-scotty",
+    "checked": "2026-12-23",
+    "kind": "package",
+    "command": "pip install git+https://github.com/StefanOOEOrg/mcp-scotty",
+    "registry": "GitHub",
+    "page": "https://github.com/StefanOOEOrg/mcp-scotty"
+  },
+  "mensa": {
+    "repo": "cvzi/mensa",
+    "checked": "2026-12-23",
+    "kind": "source",
+    "command": "git clone https://github.com/cvzi/mensa.git"
+  },
+  "oebb-hafas": {
+    "repo": "derhuerst/oebb-hafas",
+    "checked": "2026-12-23",
+    "kind": "package",
+    "command": "npm install oebb-hafas",
+    "registry": "npm",
+    "page": "https://www.npmjs.com/package/oebb-hafas",
+    "version": "5.0.0"
+  },
+  "oebb-mcp-server": {
+    "repo": "slettmayer/oebb-mcp-server",
+    "checked": "2026-12-23",
+    "kind": "package",
+    "command": "pip install oebb-mcp-server",
+    "registry": "PyPI",
+    "page": "https://pypi.org/project/oebb-mcp-server/",
+    "version": "0.3.0"
+  },
+  "oeffimonitor": {
+    "repo": "Metalab/oeffimonitor",
+    "checked": "2026-12-23",
+    "kind": "source",
+    "command": "git clone https://github.com/Metalab/oeffimonitor.git"
+  },
+  "open-einsatzmonitor": {
+    "repo": "maxibvh/open-einsatzmonitor",
+    "checked": "2026-12-23",
+    "kind": "source",
+    "command": "git clone https://github.com/maxibvh/open-einsatzmonitor.git"
+  },
+  "open-law-austria": {
+    "repo": "graceful-sesame/Open-Law-Austria",
+    "checked": "2026-12-23",
+    "kind": "source",
+    "command": "git clone https://github.com/graceful-sesame/Open-Law-Austria.git"
+  },
+  "openwebmap": {
+    "repo": "JannikHerter/openwebmap",
+    "checked": "2026-12-23",
+    "kind": "source",
+    "command": "git clone https://github.com/JannikHerter/openwebmap.git"
+  },
+  "pdf-over": {
+    "repo": "a-sit/PDF-Over",
+    "checked": "2026-12-23",
+    "kind": "source",
+    "command": "git clone https://github.com/a-sit/PDF-Over.git"
+  },
+  "pi": {
+    "repo": "earendil-works/pi",
+    "checked": "2026-12-23",
+    "kind": "package",
+    "command": "npx @earendil-works/pi-coding-agent",
+    "registry": "npm",
+    "page": "https://www.npmjs.com/package/@earendil-works/pi-coding-agent",
+    "version": "1.11.0"
+  },
+  "predstorm": {
+    "repo": "helioforecast/Predstorm",
+    "checked": "2026-12-23",
+    "kind": "package",
+    "command": "pip install predstorm",
+    "registry": "PyPI",
+    "page": "https://pypi.org/project/predstorm/",
+    "version": "0.1.1"
+  },
+  "python-zamg": {
+    "repo": "killer0071234/python-zamg",
+    "checked": "2026-12-23",
+    "kind": "package",
+    "command": "pip install zamg",
+    "registry": "PyPI",
+    "page": "https://pypi.org/project/zamg/",
+    "version": "0.8.0"
+  },
+  "raspberry-pi-dashboard": {
+    "repo": "RaederDev/iot-display",
+    "checked": "2026-12-23",
+    "kind": "source",
+    "command": "git clone https://github.com/RaederDev/iot-display.git"
+  },
+  "remote-sensing-crop-forecast": {
+    "repo": "philkas97/remote-sensing-crop-forecast",
+    "checked": "2026-12-23",
+    "kind": "package",
+    "command": "pip install git+https://github.com/philkas97/remote-sensing-crop-forecast",
+    "registry": "GitHub",
+    "page": "https://github.com/philkas97/remote-sensing-crop-forecast"
+  },
+  "rental-monitor": {
+    "repo": "madebyarthouse/rental-monitor",
+    "checked": "2026-12-23",
+    "kind": "source",
+    "command": "git clone https://github.com/madebyarthouse/rental-monitor.git"
+  },
+  "ris-austria-mcp-server": {
+    "repo": "cyanheads/ris-austria-mcp-server",
+    "checked": "2026-12-23",
+    "kind": "package",
+    "command": "npx @cyanheads/ris-austria-mcp-server",
+    "registry": "npm",
+    "page": "https://www.npmjs.com/package/@cyanheads/ris-austria-mcp-server",
+    "version": "0.6.9"
+  },
+  "ris-mcp": {
+    "repo": "HeinzTempl/ris-mcp",
+    "checked": "2026-12-23",
+    "kind": "package",
+    "command": "pip install git+https://github.com/HeinzTempl/ris-mcp",
+    "registry": "GitHub",
+    "page": "https://github.com/HeinzTempl/ris-mcp"
+  },
+  "ris-mcp-server-honeyfield": {
+    "repo": "Honeyfield-Org/ris-mcp-ts",
+    "checked": "2026-12-23",
+    "kind": "package",
+    "command": "npx ris-mcp-ts",
+    "registry": "npm",
+    "page": "https://www.npmjs.com/package/ris-mcp-ts",
+    "version": "1.10.0"
+  },
+  "rtr-ai-act-chatbot": {
+    "repo": "rtr-ai/aia-rag",
+    "checked": "2026-12-23",
+    "kind": "source",
+    "command": "git clone https://github.com/rtr-ai/aia-rag.git"
+  },
+  "schulfinder": {
+    "repo": "entttom/SchulFinder",
+    "checked": "2026-12-23",
+    "kind": "source",
+    "command": "git clone https://github.com/entttom/SchulFinder.git"
+  },
+  "statcuber": {
+    "repo": "statistikat/STATcubeR",
+    "checked": "2026-12-23",
+    "kind": "package",
+    "command": "remotes::install_github(\"statistikat/STATcubeR\")",
+    "registry": "GitHub, für R",
+    "page": "https://github.com/statistikat/STATcubeR"
+  },
+  "statistik-austria-mcp": {
+    "repo": "DV155/Statistik-Austria-MCP-Server",
+    "checked": "2026-12-23",
+    "kind": "package",
+    "command": "pip install statistik-austria-mcp",
+    "registry": "PyPI",
+    "page": "https://pypi.org/project/statistik-austria-mcp/",
+    "version": "1.1.0"
+  },
+  "subregion-derivation": {
+    "repo": "Geosphere-Austria/subregion-derivation",
+    "checked": "2026-12-23",
+    "kind": "source",
+    "command": "git clone https://github.com/Geosphere-Austria/subregion-derivation.git"
+  },
+  "sv-und-steuer-rechner": {
+    "repo": "hundert11/sv-steuer-rechner",
+    "checked": "2026-12-23",
+    "kind": "package",
+    "command": "npm install @hundert11/sv-steuer-rechner",
+    "registry": "npm",
+    "page": "https://www.npmjs.com/package/@hundert11/sv-steuer-rechner",
+    "version": "1.2.0"
+  },
+  "tankstellen-austria-fuer-home-assistant": {
+    "repo": "rolandzeiner/tankstellen-austria",
+    "checked": "2026-12-23",
+    "kind": "home-assistant",
+    "registry": "HACS",
+    "page": "https://my.home-assistant.io/redirect/hacs_repository/?owner=rolandzeiner&repository=tankstellen-austria&category=integration"
+  },
+  "time-to-leave": {
+    "repo": "moritzgloeckl/time-to-leave",
+    "checked": "2026-12-23",
+    "kind": "source",
+    "command": "git clone https://github.com/moritzgloeckl/time-to-leave.git"
+  },
+  "vienna-mobility-map": {
+    "repo": "hiulian69/vienna-mobility-map",
+    "checked": "2026-12-23",
+    "kind": "source",
+    "command": "git clone https://github.com/hiulian69/vienna-mobility-map.git"
+  },
+  "vienna-poi-explorer": {
+    "repo": "imosudi/vienna-poi-explorer",
+    "checked": "2026-12-23",
+    "kind": "source",
+    "command": "git clone https://github.com/imosudi/vienna-poi-explorer.git"
+  },
+  "vienna-poi-explorer-poi-map-android": {
+    "repo": "imosudi/poi-map-android",
+    "checked": "2026-12-23",
+    "kind": "source",
+    "command": "git clone https://github.com/imosudi/poi-map-android.git"
+  },
+  "wiener-linien-api": {
+    "repo": "hasderhi/wiener-linien-api",
+    "checked": "2026-12-23",
+    "kind": "source",
+    "command": "git clone https://github.com/hasderhi/wiener-linien-api.git"
+  },
+  "wiener-linien-fuer-home-assistant": {
+    "repo": "rolandzeiner/wiener-linien-austria",
+    "checked": "2026-12-23",
+    "kind": "home-assistant",
+    "registry": "HACS",
+    "page": "https://my.home-assistant.io/redirect/hacs_repository/?owner=rolandzeiner&repository=wiener-linien-austria&category=integration"
+  },
+  "wiener-linien-ha-dashboard": {
+    "repo": "thoebert/Wiener-Linien-HA-Dashboard",
+    "checked": "2026-12-23",
+    "kind": "home-assistant",
+    "registry": "HACS",
+    "page": "https://my.home-assistant.io/redirect/hacs_repository/?owner=thoebert&repository=Wiener-Linien-HA-Dashboard&category=integration"
+  },
+  "wiener-luft-fuer-home-assistant": {
+    "repo": "alexostleitner/homeassistant-wiener-luft",
+    "checked": "2026-12-23",
+    "kind": "home-assistant",
+    "registry": "HACS",
+    "page": "https://my.home-assistant.io/redirect/hacs_repository/?owner=alexostleitner&repository=homeassistant-wiener-luft&category=integration"
+  },
+  "wiener-netze-smart-meter-for-home-assistant": {
+    "repo": "slettmayer/wiener-netze-smart-meter",
+    "checked": "2026-12-23",
+    "kind": "home-assistant",
+    "registry": "HACS",
+    "page": "https://my.home-assistant.io/redirect/hacs_repository/?owner=slettmayer&repository=wiener-netze-smart-meter&category=integration"
+  },
+  "wiener-netze-smartmeter": {
+    "repo": "DarwinsBuddy/WienerNetzeSmartmeter",
+    "checked": "2026-12-23",
+    "kind": "home-assistant",
+    "registry": "HACS",
+    "page": "https://my.home-assistant.io/redirect/hacs_repository/?owner=DarwinsBuddy&repository=WienerNetzeSmartmeter&category=integration"
+  },
+  "wlcli": {
+    "repo": "Oqaan/wlcli",
+    "checked": "2026-12-23",
+    "kind": "package",
+    "command": "go install github.com/Oqaan/wlcli@latest",
+    "registry": "Go",
+    "page": "https://pkg.go.dev/github.com/Oqaan/wlcli"
+  },
+  "xlstm": {
+    "repo": "NX-AI/xlstm",
+    "checked": "2026-12-23",
+    "kind": "package",
+    "command": "pip install xlstm",
+    "registry": "PyPI",
+    "page": "https://pypi.org/project/xlstm/",
+    "version": "2.0.6"
+  },
+  "zuugle": {
+    "repo": "bahnzumberg/zuugle-suchseite",
+    "checked": "2026-12-23",
+    "kind": "source",
+    "command": "git clone https://github.com/bahnzumberg/zuugle-suchseite.git"
+  }
+}

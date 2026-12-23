@@ -1,4 +1,6 @@
 // Builds the static site, the JSON API and llms.txt into dist/.
+import { FILE as BLOCKS_FILE, reuseOf } from './bausteine.mjs';
+import { blocksFor, blocksPage, useSection } from './bausteinseiten.mjs';
 import { cpSync, mkdirSync, rmSync, writeFileSync, readdirSync } from 'node:fs';
 import { join } from 'node:path';
 import { createHash } from 'node:crypto';
@@ -22,7 +24,10 @@ const config = readJson(join(ROOT, 'site.config.json'));
 const SITE_URL = (process.env.SITE_URL ?? config.url).replace(/\/$/, '');
 const MCP_URL = process.env.MCP_URL ?? config.mcp_url;
 
-const TYPE_LABEL = { api: 'API', 'data-service': 'Datendienst', project: 'Projekt', product: 'Produkt' };
+const TYPE_LABEL = { api: 'API', 'data-service': 'Datendienst', baustein: 'Baustein', project: 'Anwendung', product: 'Produkt' };
+// Projects stand on two shelves: building blocks others can use, and applications to look at.
+const shelfOf = (e) => (e.reuse ? 'baustein' : e.type);
+const isSource = (e) => e.type === 'api' || e.type === 'data-service';
 const LEVEL_LABEL = { bund: 'Bund', land: 'Länder', gemeinde: 'Gemeinde', forschung: 'Forschung', community: 'Community', unternehmen: 'Unternehmen' };
 const AUTH_LABEL = { none: 'ohne Anmeldung', 'api-key': 'API-Key nötig', registration: 'Registrierung nötig', oauth: 'OAuth', unknown: 'unbekannt' };
 const STATUS_LABEL = { live: 'erreichbar', blocked: 'nicht prüfbar', degraded: 'Seite nicht gefunden', down: 'nicht erreichbar', moved: 'führt woandershin', unverified: 'noch ungeprüft' };
@@ -122,7 +127,7 @@ export function score(entry, status, metrics, dependents) {
   return Math.round((100 * available * sum) / max);
 }
 
-export function assemble(entries, statusMap, metricsMap) {
+export function assemble(entries, statusMap, metricsMap, blocks = {}) {
   const usedBy = new Map(entries.map((e) => [e.id, []]));
   for (const e of entries) for (const ref of e.builds_on ?? []) usedBy.get(ref)?.push(e.id);
   return entries
@@ -139,6 +144,7 @@ export function assemble(entries, statusMap, metricsMap) {
         year: e.since ?? (Number(String(metricsMap[e.id]?.created ?? '').slice(0, 4)) || null),
         status: { state: status, checked: s?.checked ?? null, archived: s?.archived === true, ...(status === 'moved' ? { moved_to: s.moved_to } : {}) },
         metrics: metricsMap[e.id] ?? null,
+        ...(blocks[e.id] && !s?.archived ? { reuse: reuseOf(e, metricsMap[e.id], blocks[e.id]) ?? undefined } : {}),
         used_by: usedBy.get(e.id),
         score: score(e, status, metricsMap[e.id], usedBy.get(e.id).length),
       };
@@ -208,7 +214,7 @@ ${body}
 </main>`;
 }
 
-const NAV = [['katalog', 'Katalog', '#katalog'], ['ort', 'Orte', 'ort/'], ['karte', 'Karte', 'atlas/'], ['beispiele', 'Beispiele', 'beispiele/'], ['entwickler', 'Für Entwickler', 'entwickler/'], ['ueber', 'Über', 'ueber/']];
+const NAV = [['katalog', 'Katalog', '#katalog'], ['bausteine', 'Bausteine', 'bausteine/'], ['ort', 'Orte', 'ort/'], ['karte', 'Karte', 'atlas/'], ['beispiele', 'Beispiele', 'beispiele/'], ['entwickler', 'Für Entwickler', 'entwickler/'], ['ueber', 'Über', 'ueber/']];
 // Side pages about the data itself. They are linked from the foot of every page and explained on "Über", not in the menu.
 const REPORTS = [
   ['lebensdauer', 'Was aus den Apps wurde', 'Wie viele der auf data.gv.at gemeldeten Anwendungen heute noch antworten.'],
@@ -297,14 +303,14 @@ const tile = (e) => `<span class="tile" style="--c:${themeColor(e.theme)}" title
 const mark = (e) => `<span class="tmark" style="--c:${themeColor(e.theme)}" title="${esc(themeLabel(e.theme))}"></span>`;
 const builders = (n) => (n === 1 ? '1 Eintrag baut darauf' : `${n} Einträge bauen darauf`);
 
-const TYPE_PLURAL = { api: 'APIs', 'data-service': 'Datendienste', project: 'Projekte', product: 'Produkte' };
+const TYPE_PLURAL = { api: 'APIs', 'data-service': 'Datendienste', baustein: 'Bausteine', project: 'Anwendungen', product: 'Produkte' };
 const PROP_LABEL = { ki: 'Mit KI-Bezug', code: 'Quellcode offen', live: 'Zuletzt erreichbar', frei: 'Nicht kommerziell' };
 const isCode = (url) => /^https:\/\/(github|gitlab)\.com\//.test(url ?? '');
 export const propsOf = (e) => [e.ai && 'ki', (e.urls.repo || isCode(e.urls.home)) && 'code', e.status.state === 'live' && 'live', e.commercial === false && 'frei'].filter(Boolean);
 
 // Other words for a filter value. The search field offers the filter when someone types one of them.
 const ALIASES = {
-  type: { api: ['API', 'Schnittstelle', 'Schnittstellen'], 'data-service': ['Datendienst', 'Datenportal', 'Datenportale'], project: ['Projekt', 'App', 'Apps', 'Anwendung', 'Anwendungen'], product: ['Produkt'] },
+  type: { api: ['API', 'Schnittstelle', 'Schnittstellen'], 'data-service': ['Datendienst', 'Datenportal', 'Datenportale'], baustein: ['Baustein', 'Bibliothek', 'Library', 'Paket', 'Open-Source-Projekt'], project: ['Anwendung', 'App', 'Apps', 'Projekt', 'Projekte'], product: ['Produkt'] },
   land: { AT: ['Österreich', 'bundesweit'], Wien: ['Vienna'], Niederösterreich: ['NÖ', 'St. Pölten'], Oberösterreich: ['OÖ', 'Linz'], Steiermark: ['Stmk', 'Graz'], Kärnten: ['Ktn', 'Klagenfurt'], Salzburg: ['Sbg'], Tirol: ['Innsbruck'], Vorarlberg: ['Vbg', 'Bregenz'], Burgenland: ['Bgld', 'Eisenstadt'] },
   auth: { none: ['ohne Key', 'ohne Schlüssel', 'ohne Login', 'ohne Registrierung'], 'api-key': ['API-Key', 'Schlüssel'], registration: ['Registrierung', 'Anmeldung nötig'] },
   level: { gemeinde: ['Gemeinde', 'Gemeinden', 'Städte'], land: ['Land', 'Bundesland', 'Bundesländer'], unternehmen: ['Firmen'], forschung: ['Universität', 'Uni'] },
@@ -346,7 +352,7 @@ function facetGroups(items) {
   // Vienna is too small to hit on a map of this size, so it is drawn as a circle on top.
   const regionMap = `<svg class="landmap" viewBox="-6 -6 ${MAP.width + 12} ${MAP.height + 12}" aria-hidden="true">${Object.entries(GEO).filter(([land]) => land !== 'Wien').map(([land, rings]) => `<path data-land="${esc(land)}" fill-rule="evenodd" d="${rings.map((ring) => `M${ring.map((p) => project(p).map(Math.round).join(' ')).join('L')}Z`).join('')}"><title>${esc(land)}</title></path>`).join('')}<circle data-land="Wien" cx="${vienna[0]}" cy="${vienna[1]}" r="30"><title>Wien</title></circle></svg>`;
   return [
-    group('type', 'Art', (e) => [e.type], Object.entries(TYPE_PLURAL)),
+    group('type', 'Art', (e) => [shelfOf(e)], Object.entries(TYPE_PLURAL)),
     group('theme', 'Thema', (e) => [e.theme], THEMES.map((t) => [t.id, t.label, dot(t)]), { names: (id) => [...THEMES.find((t) => t.id === id).label.split(/, | und /), ...THEMES.find((t) => t.id === id).tags] }),
     group('land', 'Region', (e) => [e.land], ['AT', ...Object.keys(GEO)].map((l) => [l, l === 'AT' ? 'Österreichweit' : l]), { before: regionMap, two: true }),
     group('prop', 'Eigenschaften', propsOf, Object.entries(PROP_LABEL)),
@@ -364,23 +370,27 @@ function presets(items) {
   const newest = Math.max(...items.map((e) => e.year ?? 0));
   const n = (f) => items.filter(f).length;
   return [
+    ['APIs und Daten', 'art=api,data-service', n(isSource)],
+    ['Bausteine', 'art=baustein', n((e) => e.reuse)],
+    ['Anwendungen', 'art=project', n((e) => shelfOf(e) === 'project')],
     ['APIs ohne Anmeldung', 'art=api&zugang=none', n((e) => e.type === 'api' && e.access.auth === 'none')],
     ['Mit KI-Bezug', 'ki=1', n((e) => e.ai)],
     [`Neu ${newest}`, `jahr=${newest}`, n((e) => e.year === newest)],
-    ['Projekte mit offenem Code', 'art=project&code=1', n((e) => e.type === 'project' && propsOf(e).includes('code'))],
-    ['Auf Wiener Daten gebaut', 'quelle=wien-ogd', n((e) => e.builds_on?.includes('wien-ogd'))],
     ['Mobilität', 'thema=mobilitaet', n((e) => e.theme === 'mobilitaet')],
   ].filter(([, , count]) => count).map(([label, query, count]) => `<a class="pill" href="?${esc(query)}#katalog">${esc(label)} <span>${num(count)}</span></a>`).join('');
 }
 
-function indexPage(items, resourceCount) {
+function indexPage(all, resourceCount) {
+  // Applications come last: whoever opens the catalog wants to build something first of all.
+  const items = [...all.filter((e) => shelfOf(e) !== 'project'), ...all.filter((e) => shelfOf(e) === 'project')];
   const rows = items.map((e) => `
-    <li class="row" data-id="${e.id}" data-type="${e.type}" data-theme="${e.theme}" data-level="${e.provider.level}" data-land="${esc(e.land)}" data-region="${esc(e.region === 'AT' ? '' : e.region ?? '')}" data-tags="${esc(e.tags.join(','))}" data-formats="${esc((e.access.formats ?? []).join(','))}" data-auth="${e.access.auth}" data-sources="${(e.builds_on ?? []).join(',')}" data-props="${propsOf(e).join(',')}" data-score="${e.score}" data-year="${e.year ?? ''}" data-used="${e.used_by.length}">
+    <li class="row" data-id="${e.id}" data-type="${shelfOf(e)}" data-theme="${e.theme}" data-level="${e.provider.level}" data-land="${esc(e.land)}" data-region="${esc(e.region === 'AT' ? '' : e.region ?? '')}" data-tags="${esc(e.tags.join(','))}" data-formats="${esc((e.access.formats ?? []).join(','))}" data-auth="${e.access.auth}" data-sources="${(e.builds_on ?? []).join(',')}" data-props="${propsOf(e).join(',')}" data-score="${e.score}" data-year="${e.year ?? ''}" data-used="${e.used_by.length}">
       ${tile(e)}
       <div class="main">
         <h3><a class="name" href="e/${e.id}/">${esc(e.name)}</a>${e.ai ? '<span class="badge">KI</span>' : ''}${e.commercial ? '<span class="badge">kommerziell</span>' : ''}</h3>
         <p class="summary">${esc(e.summary)}</p>
-        <p class="meta"><span>${TYPE_LABEL[e.type]}</span><span class="prov">${esc(e.provider.name)}</span>${e.year ? `<span>seit ${e.year}</span>` : ''}${e.status.state === 'live' ? '' : statusBadge(e)}${e.tags.slice(0, 3).map((t) => `<a class="tag" href="?tag=${encodeURIComponent(t)}#katalog" data-tag="${esc(t)}">${esc(t)}</a>`).join('')}</p>
+        ${e.reuse?.kind === 'package' ? `<p class="cmd"><code>${esc(e.reuse.command)}</code></p>` : ''}
+        <p class="meta"><span>${TYPE_LABEL[shelfOf(e)]}</span><span class="prov">${esc(e.provider.name)}</span>${e.year ? `<span>seit ${e.year}</span>` : ''}${e.status.state === 'live' ? '' : statusBadge(e)}${e.tags.slice(0, 3).map((t) => `<a class="tag" href="?tag=${encodeURIComponent(t)}#katalog" data-tag="${esc(t)}">${esc(t)}</a>`).join('')}</p>
       </div>
       ${e.used_by.length ? `<p class="use"><b>${num(e.used_by.length)}</b> ${e.used_by.length === 1 ? 'baut darauf' : 'bauen darauf'}</p>` : ''}
     </li>`).join('');
@@ -512,7 +522,7 @@ function relations(e, byId) {
   const from = sorted(e.builds_on ?? []), to = sorted(e.used_by);
   if (!from.length && !to.length) return '';
   const shown = to.length > 6 ? to.slice(0, 5) : to, more = to.length - shown.length;
-  const node = (o) => `<li><a href="../${o.id}/">${mark(o)}<b>${esc(o.name)}</b><span>${TYPE_LABEL[o.type]}</span></a></li>`;
+  const node = (o) => `<li><a href="../${o.id}/">${mark(o)}<b>${esc(o.name)}</b><span>${TYPE_LABEL[shelfOf(o)]}</span></a></li>`;
   const height = Math.max(from.length, shown.length + (more ? 1 : 0)) * ROW, mid = height / 2;
   const lines = (list, count, flip) => `<svg class="rlines" viewBox="0 0 100 ${height}" preserveAspectRatio="none" aria-hidden="true">${Array.from({ length: count }, (_, i) => {
     const y = mid + (i - (count - 1) / 2) * ROW, [a, b] = flip ? [mid, y] : [y, mid];
@@ -529,10 +539,12 @@ ${to.length ? `${lines(to, shown.length + (more ? 1 : 0), true)}<ul class="rto" 
 </section>`;
 }
 
+const blockHelp = { esc, codeBox, dateDe: (d) => dateDe(d) };
+
 function entryPage(e, byId, items, changeLog, town, pageOf) {
   const card = (id) => {
     const o = byId.get(id);
-    return `<li><a href="../${id}/">${mark(o)}<b>${esc(o.name)}</b><span>${TYPE_LABEL[o.type]}, ${esc(o.provider.name)}</span></a></li>`;
+    return `<li><a href="../${id}/">${mark(o)}<b>${esc(o.name)}</b><span>${TYPE_LABEL[shelfOf(o)]}, ${esc(o.provider.name)}</span></a></li>`;
   };
   const fact = (label, value) => (value ? `<div><dt>${label}</dt><dd>${value}</dd></div>` : '');
   const links = (e.type === 'api'
@@ -545,7 +557,7 @@ function entryPage(e, byId, items, changeLog, town, pageOf) {
   const related = new Set([e.id, ...(e.builds_on ?? []), ...e.used_by]);
   const base = e.builds_on?.[0];
   const filtered = (param, value, label) => `<a href="../../?${param}=${encodeURIComponent(value)}#katalog">${esc(label)}</a>`;
-  const similar = items.filter((o) => !related.has(o.id) && o.theme === e.theme && o.type === e.type)
+  const similar = items.filter((o) => !related.has(o.id) && o.theme === e.theme && shelfOf(o) === shelfOf(e))
     .sort((a, b) => (b.builds_on?.[0] === base && base ? 1 : 0) - (a.builds_on?.[0] === base && base ? 1 : 0) || b.score - a.score).slice(0, 4);
   const LEVEL_ONE = { bund: 'Bund', land: 'Land', gemeinde: 'Stadt oder Gemeinde', forschung: 'Forschung', community: 'Community', unternehmen: 'Unternehmen' };
   return page({
@@ -567,7 +579,7 @@ function entryPage(e, byId, items, changeLog, town, pageOf) {
   ${fact('Status', `${statusBadge(e)}${checked}${e.status.moved_to ? `. <a href="${esc(e.status.moved_to)}" rel="noopener nofollow">Ziel der Weiterleitung</a>` : ''}${e.hand_checked && e.status.state === 'blocked' ? `. Unser Prüfrechner bekommt keine Verbindung, von Österreich aus hat die Adresse am ${dateDe(e.hand_checked)} geantwortet` : ''}`)}
   ${fact('Anbieter', esc(e.provider.name))}
   ${fact('Ebene', filtered('ebene', e.provider.level, LEVEL_ONE[e.provider.level]))}
-  ${fact('Art', filtered('art', e.type, TYPE_LABEL[e.type]) + (e.commercial ? ', kommerzielles Angebot' : '') + (e.ai ? ', mit KI-Bezug' : ''))}
+  ${fact('Art', filtered('art', shelfOf(e), TYPE_LABEL[shelfOf(e)]) + (e.commercial ? ', kommerzielles Angebot' : '') + (e.ai ? ', mit KI-Bezug' : ''))}
   ${fact('Zugang', e.access.auth === 'unknown' ? '' : filtered('zugang', e.access.auth, AUTH_LABEL[e.access.auth]))}
   ${fact('Lizenz', esc(e.access.license ?? e.metrics?.license ?? ''))}
   ${fact('Formate', (e.access.formats ?? []).map((f) => filtered('format', f, f)).join(', '))}
@@ -581,8 +593,10 @@ function entryPage(e, byId, items, changeLog, town, pageOf) {
 </aside>
 ${e.api ? apiSection(e) : ''}
 <div class="dmain">
+${useSection(e, blockHelp)}
 ${!e.api && e.example ? codeBox('Beispielaufruf', e.example) : ''}
 ${recipesSection(e)}
+${blocksFor(e, byId, blockHelp)}
 ${relations(e, byId)}
 ${resourcesSection(e, pageOf)}
 ${changesSection(e, byId, changeLog.events)}
@@ -1203,9 +1217,11 @@ ${items}
 
 // llms.txt stays short enough to read in one go: how to ask, then the sources. llms-full.txt adds the projects.
 function llmsTxt(items, full, snapshots) {
-  const line = (e) => `- [${e.name}](${SITE_URL}/api/v1/entries/${e.id}.json): ${TYPE_LABEL[e.type]}, ${e.provider.name}, ${AUTH_LABEL[e.access.auth]}. ${e.summary}`;
+  const line = (e) => `- [${e.name}](${SITE_URL}/api/v1/entries/${e.id}.json): ${TYPE_LABEL[shelfOf(e)]}, ${e.provider.name}, ${AUTH_LABEL[e.access.auth]}. ${e.summary}`;
   const sources = items.filter((e) => e.type === 'api' || e.type === 'data-service');
-  const projects = items.filter((e) => !sources.includes(e));
+  const projects = items.filter((e) => !sources.includes(e) && !e.reuse);
+  const blocks = items.filter((e) => e.reuse);
+  const block = (e) => `- [${e.name}](${SITE_URL}/api/v1/entries/${e.id}.json): ${[e.reuse.command ? `\`${e.reuse.command}\`` : 'Home Assistant (HACS)', e.reuse.license, e.reuse.language, e.builds_on?.length ? `uses ${e.builds_on.join(', ')}` : ''].filter(Boolean).join(', ')}. ${/^.{20,}?[.!?](?= [A-ZÄÖÜ]|$)/.exec(e.summary)?.[0] ?? e.summary}`;
   const ask = MCP_URL ? `
 - MCP server (best way, no key): ${MCP_URL}
   Search, details of every entry, and live answers: Vienna departures, weather, Austrian law, electricity and fuel prices, companies.
@@ -1231,9 +1247,15 @@ ${ask}
 
 ${sources.map(line).join('\n')}
 
-## Projects
+## Building blocks
 
-${full ? projects.map(line).join('\n') : `${num(projects.length)} projects that build on these sources are listed in ${SITE_URL}/llms-full.txt`}
+Open source, free licence, changed within the last year. Install commands were checked against PyPI, npm or the repository itself. As JSON: ${SITE_URL}/api/v1/bausteine.json
+
+${blocks.map(block).join('\n')}
+
+## Applications
+
+${full ? projects.map(line).join('\n') : `${num(projects.length)} applications that build on these sources are listed in ${SITE_URL}/llms-full.txt`}
 `;
 }
 
@@ -1245,7 +1267,7 @@ if (import.meta.url === `file://${process.argv[1]}`) {
   const samples = readJson(join(CATALOG, 'samples.json'), {});
   const recipes = loadRecipes();
   const recipeStatus = readJson(join(CATALOG, 'recipe-status.json'), {});
-  const all = assemble(loaded.map((l) => l.entry), readJson(join(CATALOG, 'status.json'), {}), readJson(join(CATALOG, 'metrics.json'), {}));
+  const all = assemble(loaded.map((l) => l.entry), readJson(join(CATALOG, 'status.json'), {}), readJson(join(CATALOG, 'metrics.json'), {}), readJson(BLOCKS_FILE, {}));
   const items = all.filter((e) => !e.status.archived);
   const byId = new Map(all.map((e) => [e.id, e]));
   for (const e of items) {
@@ -1336,6 +1358,9 @@ if (import.meta.url === `file://${process.argv[1]}`) {
     writeJson(join(DIST, 'api', 'v1', 'datensaetze.json'), snapshots);
     writeFileSync(join(DIST, '_redirects'), `/api/v1/datensaetze.parquet ${snapshots[0].url} 302\n`);
   }
+  mkdirSync(join(DIST, 'bausteine'), { recursive: true });
+  writeFileSync(join(DIST, 'bausteine', 'index.html'), blocksPage(items, byId, h));
+  writeJson(join(DIST, 'api', 'v1', 'bausteine.json'), items.filter((e) => e.reuse).map((e) => ({ id: e.id, name: e.name, summary: e.summary, builds_on: e.builds_on, ...e.reuse })));
   writeFileSync(join(DIST, 'llms.txt'), llmsTxt(items, false, snapshots));
   writeFileSync(join(DIST, 'llms-full.txt'), llmsTxt(items, true, snapshots));
   writeFileSync(join(DIST, 'api', 'v1', 'atlas.json'), JSON.stringify(atlasData(items)));

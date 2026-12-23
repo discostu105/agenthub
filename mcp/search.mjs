@@ -20,7 +20,7 @@ const stems = (text) => wordsOf(text).map(stem);
 // Several words that mean one thing ("public transport", "u-bahn") become one key.
 const phrase = (text) => stems(text).join(' ');
 
-const FIELDS = [['name', 4], ['keywords', 3.5], ['tags', 3.5], ['provider', 1.5], ['region', 1], ['summary', 2]];
+const FIELDS = [['name', 4], ['keywords', 3.5], ['tags', 3.5], ['provider', 1.5], ['region', 1], ['summary', 2], ['form', 2.5]];
 const RESOURCE_WEIGHT = 1.6;
 
 // What a search result shows of an entry.
@@ -28,6 +28,7 @@ export const brief = (e) => ({
   id: e.id, name: e.name, type: e.type, summary: e.summary, provider: e.provider.name, home: e.urls.home,
   docs: e.urls.docs ?? e.urls.spec, endpoint: e.api?.endpoint ?? e.urls.spec, auth: e.access.auth, license: e.access.license,
   status: e.status.state, score: e.score, tested_calls: e.calls?.filter((c) => c.works !== false).map((c) => c.name),
+  reuse: e.reuse && { kind: e.reuse.kind, command: e.reuse.command, license: e.reuse.license, language: e.reuse.language },
 });
 
 export function buildIndex(items, resources, places) {
@@ -36,7 +37,7 @@ export function buildIndex(items, resources, places) {
   const add = (word, doc, weight) => { const { d } = at(word); d.set(doc, Math.max(d.get(doc) ?? 0, weight)); };
   const number = new Map(items.map((e, i) => [e.id, i]));
   items.forEach((e, i) => {
-    const text = { name: e.name, keywords: (e.keywords ?? []).join(' '), tags: e.tags.join(' '), provider: e.provider.name, region: e.region ?? '', summary: e.summary };
+    const text = { name: e.name, keywords: (e.keywords ?? []).join(' '), tags: e.tags.join(' '), provider: e.provider.name, region: e.region ?? '', summary: e.summary, form: e.reuse ? `${e.reuse.language ?? ''} ${e.reuse.registry ?? ''} library bibliothek` : '' };
     for (const [field, weight] of FIELDS) for (const word of stems(text[field])) add(word, i, weight);
   });
   resources.forEach(([entry, , name, title], r) => {
@@ -201,14 +202,14 @@ export function createSearch({ docs, places, vocab }) {
 
   function entries({ query = '', type, ai_only, auth, limit = 10 } = {}) {
     const { terms, place, placeTerms, wantsSoftware } = read(query);
-    const allowed = (doc) => (!type || doc.type === type) && (!ai_only || doc.ai) && (!auth || doc.auth === auth);
+    const allowed = (doc) => (!type || (type === 'building-block' ? doc.reuse : doc.type === type)) && (!ai_only || doc.ai) && (!auth || doc.auth === auth);
     const quality = (doc) => (STATUS_WEIGHT[doc.status] ?? 1) * (1 + doc.score / 200);
     let ranked;
     if (terms.length) {
       const named = placeTerms.length ? rank(placeTerms, 0, docs.length) : new Map();
       ranked = [...rank(terms, 0, docs.length)].map(([n, { sum, share }]) => ({
         doc: docs[n], share,
-        rank: sum * (0.4 + 0.6 * share) * placeFactor(docs[n], place) * (named.has(n) ? 1.1 : 1) * (wantsSoftware ? 1 : TYPE_WEIGHT[docs[n].type] ?? 1) * quality(docs[n]),
+        rank: sum * (0.4 + 0.6 * share) * placeFactor(docs[n], place) * (named.has(n) ? 1.1 : 1) * (wantsSoftware ? (docs[n].reuse ? 1.4 : 1) : TYPE_WEIGHT[docs[n].type] ?? (docs[n].reuse ? 1.15 : 1)) * quality(docs[n]),
       }));
     } else {
       // Nothing but places or filler words: the best entries for the place, or the best overall.

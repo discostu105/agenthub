@@ -15,6 +15,7 @@ region: Wien
 tags:
   - anwendung
 builds_on:
+  - wl-monitor-pi
   - wien-ogd
 since: 2016
 provenance:

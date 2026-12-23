@@ -35,3 +35,5 @@ provenance:
   source: github
   generated: llm
   added: 2026-12-22
+builds_on:
+  - predstorm

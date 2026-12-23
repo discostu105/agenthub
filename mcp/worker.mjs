@@ -25,7 +25,7 @@ const TOOLS = [
       type: 'object',
       properties: {
         query: { type: 'string', description: 'What you need, in German or English. A place (Wien, Tyrol) favours sources for it and keeps nationwide ones. Empty returns the top entries.' },
-        type: { type: 'string', enum: ['api', 'data-service', 'project', 'product'] },
+        type: { type: 'string', enum: ['api', 'data-service', 'building-block', 'project', 'product'], description: '"building-block": open-source projects with a free licence and recent changes, each with an install command where one exists.' },
         auth: { type: 'string', enum: ['none', 'api-key', 'registration'], description: 'Only entries with this kind of access; "none" means usable right away.' },
         ai_only: { type: 'boolean', description: 'Only entries about AI or built for AI agents, such as MCP servers.' },
         limit: { type: 'integer', minimum: 1, maximum: 50, default: 10 },

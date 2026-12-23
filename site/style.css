@@ -844,3 +844,21 @@ code { font-family: ui-monospace, "Cascadia Mono", Menlo, monospace; font-size: 
 .facts.fields > div { display: block; }
 .facts.fields dt { overflow-wrap: anywhere; }
 .facts.fields dd { margin: .15rem 0 0; }
+
+/* ---- Bausteine ---- */
+.row .cmd { margin: .45rem 0 0; font-size: .875rem; }
+.row .cmd code { overflow-wrap: anywhere; }
+.blocklist, .blocks ul { list-style: none; margin: 0; padding: 0; }
+.block { padding-block: 1.35rem; border-top: 1px solid var(--edge); scroll-margin-top: 5rem; }
+.blocklist .block:first-child { padding-top: .25rem; border-top: 0; }
+.block h3 { margin: 0; font-size: 1.0625rem; font-weight: 600; line-height: 1.35; overflow-wrap: anywhere; }
+.block h3 a { color: inherit; text-decoration: none; }
+.block h3 a:hover { color: var(--acc-ink); text-decoration: underline; }
+.block p, .secbody .block p { max-width: var(--measure); margin: .3rem 0 0; }
+.block .meta, .secbody .block .meta { margin-top: .45rem; color: var(--muted); }
+.block .onto { font-size: .875rem; color: var(--muted); }
+.block .code, .use-it .code { margin: .75rem 0 0; }
+.block .hacs, .secbody .block .hacs, .use-it .hacs { margin-top: .75rem; }
+.blocks > p { margin: 0 0 1rem; }
+.use-it > p { max-width: var(--measure); margin: .75rem 0 1rem; }
+.use-it .facts div { grid-template-columns: 8.5rem minmax(0, 1fr); }
