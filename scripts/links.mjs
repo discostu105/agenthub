@@ -2,7 +2,7 @@
 // asks the DNS for every host behind them and calls a sample of links on the hosts that exist.
 // Writes catalog/links.json. A link counts as dead only on hard evidence: its host has no address, or the server
 // itself says the page is gone. Time-outs, bot protection and certificate problems prove nothing and stay open.
-// The same reading also gives the index of all datasets (datensaetze.mjs).
+// The same reading also gives the weekly index of all datasets (datensaetze.mjs).
 import { createHash } from 'node:crypto';
 import { Resolver, lookup } from 'node:dns/promises';
 import { BlockList, isIP } from 'node:net';
@@ -10,7 +10,7 @@ import { join } from 'node:path';
 import { CATALOG, USER_AGENT, readJson, writeJson, mapLimit } from './lib.mjs';
 import { looksMissing } from './check.mjs';
 import { clean, normalizePublisher } from './describe.mjs';
-import { FIELDS, filesOf, german, indexInfo, isPublicUrl, writeIndex } from './datensaetze.mjs';
+import { FIELDS, filesOf, german, isPublicUrl, loadSnapshots, snapshotDue, writeSnapshot } from './datensaetze.mjs';
 
 export { isPublicUrl };
 
@@ -276,7 +276,8 @@ if (import.meta.url === `file://${process.argv[1]}`) {
   const now = new Date();
   const date = now.toISOString().slice(0, 10);
   const due = process.argv.includes('--force') || !previous || now - Date.parse(previous.checked) >= MAX_AGE_DAYS * 86400000;
-  if (!due && indexInfo()) {
+  const indexDue = snapshotDue(loadSnapshots(), now);
+  if (!due && !indexDue) {
     console.log(`Links zuletzt am ${previous.checked} geprüft, nächste Prüfung nach ${MAX_AGE_DAYS} Tagen.`);
   } else {
     let raws = [];
@@ -294,10 +295,11 @@ if (import.meta.url === `file://${process.argv[1]}`) {
       console.log(`Linkprüfung nicht möglich, alter Stand bleibt: ${err.message}`);
     }
     // The datasets may have been read even though the check of the servers failed. Then the last known servers count.
-    if (raws.length) {
+    // After a successful check there is always a new index, so that both fall on the same day and read the portal once.
+    if (raws.length && (indexDue || result !== previous)) {
       try {
-        const index = writeIndex(raws, new Set((result?.gone ?? []).map((g) => g.host)), date);
-        console.log(`Index mit ${index.rows} Datensätzen geschrieben, ${(index.bytes / 1e6).toFixed(1)} MB.`);
+        const index = writeSnapshot(raws, new Set((result?.gone ?? []).map((g) => g.host)), date);
+        console.log(`Index ${index.file} mit ${index.rows} Datensätzen geschrieben, ${(index.bytes / 1e6).toFixed(1)} MB.`);
       } catch (err) {
         console.log(`Index nicht geschrieben, alter Stand bleibt: ${err.message}`);
       }

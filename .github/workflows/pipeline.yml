@@ -33,23 +33,6 @@ jobs:
       - run: npm run validate
       - run: npm test
 
-      # The index of all datasets is too large for the Git history. It lives as a file of the release "datensatz-index";
-      # links.mjs writes a new one every week, or right away if there is none yet.
-      - name: Datensatz-Index holen
-        env:
-          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-        run: |
-          mkdir -p index
-          for attempt in 1 2 3; do
-            gh release download datensatz-index --pattern datensaetze.parquet --dir index --clobber && break
-            sleep $((attempt * 3))
-          done
-          if [ -f index/datensaetze.parquet ]; then
-            sha256sum index/datensaetze.parquet > index/geholt.sha256
-          else
-            echo "::notice::Kein Datensatz-Index vorhanden. Die Website wird ohne ihn gebaut."
-          fi
-
       - name: Katalog aktualisieren
         if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
         env:
@@ -75,6 +58,27 @@ jobs:
           npm run kennzahlen
           npm run validate
 
+      # links.mjs writes the index of all datasets once a week. The file goes to the release of its year and stays there.
+      # The list in the catalog changes only after the upload, so the website never points to a file that is not there.
+      # If the upload fails, the next run tries again. A file of the same day can only be left over from such a run.
+      - name: Datensatz-Index hochladen
+        if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          if [ ! -f index/datensaetze.json ]; then
+            echo "Kein neuer Index."
+            exit 0
+          fi
+          file=$(jq -r '.[0].file' index/datensaetze.json)
+          release=$(jq -r '.[0].release' index/datensaetze.json)
+          gh release view "$release" > /dev/null 2>&1 || gh release create "$release" --latest=false \
+            --title "Alle Datensätze auf data.gv.at, ${release#datensaetze-}" \
+            --notes "Jede Woche eine Parquet-Datei, eine Zeile je Datensatz. Beschreibung: https://agenthub.at/entwickler/#datensaetze"
+          gh release upload "$release" "index/$file" --clobber
+          cp index/datensaetze.json catalog/datensaetze.json
+
       - name: Änderungen committen
         if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
         run: |
@@ -91,19 +95,6 @@ jobs:
             done
             exit 1
           fi
-
-      - name: Datensatz-Index ablegen
-        if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
-        env:
-          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-        run: |
-          if [ ! -f index/datensaetze.parquet ] || sha256sum --check --status index/geholt.sha256 2>/dev/null; then
-            echo "Kein neuer Index."
-            exit 0
-          fi
-          gh release view datensatz-index > /dev/null 2>&1 || gh release create datensatz-index --latest=false \
-            --title "Index aller Datensätze auf data.gv.at" --notes "Wird wöchentlich von der Pipeline ersetzt. Beschreibung: https://agenthub.at/entwickler/#datensaetze"
-          gh release upload datensatz-index index/datensaetze.parquet --clobber
 
       # Cloudflare as soon as the secret CLOUDFLARE_API_TOKEN exists, otherwise GitHub Pages if active.
       - name: Ziel der Veröffentlichung bestimmen

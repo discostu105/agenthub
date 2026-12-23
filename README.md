@@ -37,12 +37,14 @@ Der Workflow `.github/workflows/pipeline.yml` läuft täglich und bei jedem Push
 
 ### Index aller Datensätze
 
-`scripts/datensaetze.mjs` schreibt alle Datensätze von data.gv.at in eine Parquet-Datei, eine Zeile je Datensatz. Auf der Website
-liegt sie unter `api/v1/datensaetze.parquet`, die Spalten beschreibt die Seite „Für Entwickler“.
+`scripts/datensaetze.mjs` schreibt einmal pro Woche alle Datensätze von data.gv.at in eine Parquet-Datei, eine Zeile je Datensatz.
+Die Spalten beschreibt die Seite „Für Entwickler“.
 
-- Die Datei steht nicht im Git-Repository, weil sie jede Woche als Ganzes neu entsteht. Die Pipeline hebt sie im Release `datensatz-index` auf und holt sie vor jedem Bau.
-- Lokal legt `npm run links` sie unter `index/` an. Das dauert einige Minuten. Ohne sie wird die Website trotzdem gebaut, nur ohne diese Datei.
-- `daten_url` lässt Codelisten, Spaltenbeschreibungen und Dokumente aus, wenn es daneben eine Datei mit Daten gibt.
+- Die Dateien liegen auf GitHub Releases, ein Release je Jahr, etwa `datensaetze-2026`. Alte Stände bleiben, damit man sie vergleichen kann. Im Git-Repository steht nur die Liste `catalog/datensaetze.json`.
+- `api/v1/datensaetze.parquet` leitet auf die neueste Datei weiter, `api/v1/datensaetze.json` nennt alle. Der Bau braucht nur die Liste.
+- Die Pipeline ergänzt die Liste erst nach dem Hochladen. Schlägt es fehl, versucht sie es beim nächsten Lauf wieder.
+- Lokal schreibt `npm run links` nach `index/` und lädt nichts hoch.
+- `daten_url` bleibt leer, wenn mehrere Dateien infrage kommen.
 
 ### Aufnahme ohne Review
 

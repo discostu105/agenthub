@@ -1,16 +1,16 @@
-// Index of all datasets at data.gv.at as one Parquet file, one row per dataset. links.mjs reads the datasets every week
-// and calls writeIndex(). The file is too large for the Git history: the pipeline keeps it as a release asset,
-// build.mjs copies it into the website if it is there.
-import { mkdirSync, readFileSync, renameSync, writeFileSync } from 'node:fs';
-import { dirname, join } from 'node:path';
-import { zstdCompressSync, zstdDecompressSync } from 'node:zlib';
-import { parquetMetadata } from 'hyparquet';
+// Index of all datasets at data.gv.at, one row per dataset, as one Parquet file per week. links.mjs reads the datasets
+// and calls writeSnapshot(). The files are too large for the Git history, so the pipeline uploads them to GitHub Releases,
+// one release per year, and only then takes over the list in catalog/datensaetze.json. The website needs nothing but this list.
+import { mkdirSync, writeFileSync } from 'node:fs';
+import { join } from 'node:path';
+import { zstdCompressSync } from 'node:zlib';
 import { parquetWriteBuffer } from 'hyparquet-writer';
-import { CATALOG, ROOT, isPublicHttpsUrl, readJson } from './lib.mjs';
+import { CATALOG, ROOT, isPublicHttpsUrl, readJson, writeJson } from './lib.mjs';
 import { clean, normalizePublisher } from './describe.mjs';
 import { placeFinder } from './gemeinden.mjs';
 
-export const INDEX_FILE = join(ROOT, 'index', 'datensaetze.parquet');
+const OUT = join(ROOT, 'index');
+const MAX_AGE_DAYS = 7;
 // What the search API has to deliver for one row.
 export const FIELDS = 'id,title,description,publisher.name,catalog.id,keywords.label,categories.id,issued,modified,distributions.access_url,distributions.download_url,distributions.format,distributions.license';
 
@@ -49,9 +49,22 @@ export function filesOf(raw) {
 const CODE_LIST = /_(?:HEADER|C-[^/]*)\.csv$/i;
 const PARTS = new Set(['SHX', 'PRJ', 'CPG', 'TFW', 'XSD']);
 const READING = new Set(['PDF', 'HTML', 'DOC', 'DOCX', 'PPTX', 'TXT', 'PNG', 'JPG', 'GIF', 'SVG', 'WMS']);
+const isData = (f) => Boolean(f.format) && !READING.has(f.format);
+const ownFiles = (files) => files.filter((f) => !CODE_LIST.test(f.url) && !PARTS.has(f.format));
+// Several files of one format are several parts or years. Picking one of them would be a guess, so there is no answer then.
 export function mainFile(files) {
-  const own = files.filter((f) => !CODE_LIST.test(f.url) && !PARTS.has(f.format));
-  return (own.find((f) => f.format && !READING.has(f.format)) ?? own[0])?.url ?? null;
+  const own = ownFiles(files);
+  const choice = own.some(isData) ? own.filter(isData) : own;
+  return choice.find((f) => choice.filter((g) => g.format === f.format).length === 1)?.url ?? null;
+}
+
+// What a row leads to. Most rows are budgets, and many others have a document but no data.
+const BUDGET = /^(?:Rechnungsabschluss|Voranschlag) /;
+export function kindOf(title, files) {
+  if (BUDGET.test(title)) return 'budget';
+  if (!files.length) return 'ohne_link';
+  const own = ownFiles(files);
+  return own.some(isData) ? 'daten' : own.some((f) => f.format) ? 'dokument' : 'unklar';
 }
 
 // Some dates carry a stray character in front. A day that does not exist is no date.
@@ -76,6 +89,7 @@ export const COLUMNS = [
   ['beschreibung', 'text', 'Beschreibung, höchstens 2.000 Zeichen'],
   ['herausgeber', 'text', 'Herausgeber in einheitlicher Schreibweise'],
   ['herausgeber_original', 'text', 'Herausgeber, wie er auf data.gv.at steht'],
+  ['art', 'text', 'daten, dokument (nur Dokumente oder Bilder), budget (Gemeindebudget), unklar oder ohne_link'],
   ['ebene', 'text', 'bund, land, bezirk, gemeinde oder weitere'],
   ['gkz', 'int', 'Gemeindekennziffer, wenn eine Gemeinde der Herausgeber ist'],
   ['gemeinde', 'text', 'Amtlicher Name zur Kennziffer'],
@@ -86,7 +100,7 @@ export const COLUMNS = [
   ['veroeffentlicht', 'date', 'Veröffentlicht am, oft leer'],
   ['geaendert', 'date', 'Zuletzt geändert am'],
   ['lizenz', 'text', 'Adresse der Lizenz, bei Creative Commons vereinheitlicht'],
-  ['daten_url', 'text', 'Die Datei mit den eigentlichen Daten, ohne Codelisten und Beschreibungen'],
+  ['daten_url', 'text', 'Die Datei mit den eigentlichen Daten. Leer, wenn mehrere infrage kommen'],
   ['links', 'list', 'Alle Adressen'],
   ['formate', 'list', 'Format zu jeder Adresse, in derselben Reihenfolge'],
   ['links_tot', 'bool', 'Wahr, wenn alle Adressen auf Server zeigen, die es nicht gibt'],
@@ -110,6 +124,7 @@ export function rowMaker(places, gone = new Set()) {
       beschreibung: clean(german(raw.description), 2000) || null,
       herausgeber: known?.name ?? null,
       herausgeber_original: original || null,
+      art: kindOf(titel, files),
       ebene: place ? 'gemeinde' : /^(BH|Bezirkshauptmannschaft) /.test(known?.name) ? 'bezirk' : known?.level ?? null,
       gkz: place ? Number(place.code) : null,
       gemeinde: place?.name ?? null,
@@ -154,22 +169,24 @@ export function toParquet(rows, date) {
     kvMetadata: [{ key: 'stand', value: date }, { key: 'quelle', value: 'data.gv.at, aufbereitet von agenthub.at' }],
   }));
 }
-export const decompressors = { ZSTD: (bytes) => zstdDecompressSync(bytes) };
 
-// Number of rows and date of an index file, or null if there is none.
-export function indexInfo(file = INDEX_FILE) {
-  let bytes;
-  try { bytes = readFileSync(file); } catch (err) { if (err.code === 'ENOENT') return null; throw err; }
-  const meta = parquetMetadata(bytes.buffer.slice(bytes.byteOffset, bytes.byteOffset + bytes.byteLength));
-  return { file, rows: Number(meta.num_rows), date: meta.key_value_metadata.find((kv) => kv.key === 'stand').value, bytes: bytes.length };
-}
+// All snapshots that are online, newest first.
+export const loadSnapshots = () => readJson(join(CATALOG, 'datensaetze.json'), []);
+export const snapshotDue = (list, now = new Date()) => !list.length || now - Date.parse(list[0].date) >= MAX_AGE_DAYS * 86400000;
 
-export function writeIndex(raws, gone, date, file = INDEX_FILE) {
+// Writes the file and the list as it looks once the file is online.
+export function writeSnapshot(raws, gone, date, { out = OUT, known = loadSnapshots() } = {}) {
   const { places } = readJson(join(CATALOG, 'orte.json'));
-  const bytes = toParquet(raws.map(rowMaker(places, gone)), date);
-  mkdirSync(dirname(file), { recursive: true });
-  // Under another name first: a run that breaks off must not leave half a file.
-  writeFileSync(`${file}.tmp`, bytes);
-  renameSync(`${file}.tmp`, file);
-  return { rows: raws.length, bytes: bytes.length };
+  const rows = raws.map(rowMaker(places, gone));
+  const bytes = toParquet(rows, date);
+  const release = `datensaetze-${date.slice(0, 4)}`;
+  const file = `datensaetze-${date}.parquet`;
+  const art = {};
+  for (const r of rows) art[r.art] = (art[r.art] ?? 0) + 1;
+  const { repo } = readJson(join(ROOT, 'site.config.json'));
+  const snapshot = { date, rows: rows.length, bytes: bytes.length, dead: rows.filter((r) => r.links_tot).length, art, release, file, url: `${repo}/releases/download/${release}/${file}` };
+  mkdirSync(out, { recursive: true });
+  writeFileSync(join(out, file), bytes);
+  writeJson(join(out, 'datensaetze.json'), [snapshot, ...known.filter((s) => s.date !== date)]);
+  return snapshot;
 }
