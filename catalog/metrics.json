@@ -93,7 +93,7 @@
   "austrian-law-lean": {
     "stars": 9,
     "created": "2026-12-03T15:58:18Z",
-    "pushed": "2026-12-23T07:59:06Z",
+    "pushed": "2026-12-23T10:00:09Z",
     "archived": false,
     "license": "Apache-2.0"
   },
@@ -149,7 +149,7 @@
   "chronos-data-gv-at-ueber-die-zeit": {
     "stars": 1,
     "created": "2026-08-14T08:00:57Z",
-    "pushed": "2026-12-22T10:29:39Z",
+    "pushed": "2026-12-23T10:14:32Z",
     "archived": false,
     "license": null
   },
@@ -233,7 +233,7 @@
   "geosphere-austria-plus": {
     "stars": 3,
     "created": "2026-03-19T11:36:55Z",
-    "pushed": "2026-12-23T08:13:40Z",
+    "pushed": "2026-12-23T10:13:37Z",
     "archived": false,
     "license": "MIT"
   },
@@ -443,7 +443,7 @@
   "openwebmap": {
     "stars": 10,
     "created": "2026-11-19T13:38:33Z",
-    "pushed": "2026-12-23T08:16:42Z",
+    "pushed": "2026-12-23T10:01:42Z",
     "archived": false,
     "license": "AGPL-3.0"
   },
@@ -469,9 +469,9 @@
     "license": "EUPL-1.2"
   },
   "pi": {
-    "stars": 128707,
+    "stars": 128754,
     "created": "2025-08-09T14:03:50Z",
-    "pushed": "2026-12-23T08:10:49Z",
+    "pushed": "2026-12-23T10:15:23Z",
     "archived": false,
     "license": "MIT"
   },
@@ -700,7 +700,7 @@
     "license": null
   },
   "wiener-linien-esp32-s3-public-transport-departure-monitor": {
-    "stars": 137,
+    "stars": 140,
     "created": "2023-06-10T17:41:19Z",
     "pushed": "2023-11-18T16:31:59Z",
     "archived": false,
@@ -793,7 +793,7 @@
   "zuugle": {
     "stars": 6,
     "created": "2022-11-10T09:33:59Z",
-    "pushed": "2026-12-21T08:39:08Z",
+    "pushed": "2026-12-23T08:36:22Z",
     "archived": false,
     "license": "AGPL-3.0"
   }
