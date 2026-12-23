@@ -1,0 +1,27 @@
+id: wienabfahrten-widget
+name: WienAbfahrten
+type: project
+summary: iPhone-App mit Widget für Abfahrten von Wiener Linien und ÖBB. Linien lassen sich als Favoriten speichern und zu Gruppen wie Arbeitsweg oder Heimfahrt ordnen.
+provider:
+  name: MLH Ventures GmbH
+  level: unternehmen
+ai: false
+urls:
+  home: https://apps.apple.com/at/app/wienabfahrten-%C3%B6ffi-widget/id6761048428
+access:
+  auth: none
+region: Wien
+tags:
+  - öffi
+  - echtzeit
+  - mobile-app
+keywords:
+  - iphone
+  - ios
+  - widget
+  - s-bahn
+since: 2026
+provenance:
+  source: seed
+  generated: llm
+  added: 2026-12-24

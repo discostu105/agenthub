@@ -1,0 +1,32 @@
+id: time-space-maps
+name: Time Space Maps
+type: project
+summary: Karte der Wiener U-Bahn, die Fahrzeiten statt Entfernungen zeigt. Ein Klick auf eine Station verzerrt den Plan so, dass nahe liegt, was schnell erreichbar ist.
+provider:
+  name: martinvolk91
+  level: community
+commercial: false
+ai: false
+urls:
+  home: https://martinvolk91.github.io/time-space-maps/
+  repo: https://github.com/martinvolk91/time-space-maps
+access:
+  auth: none
+  license: MIT
+region: Wien
+tags:
+  - öffi
+  - karten
+  - web-app
+  - visualisierung
+keywords:
+  - travel time
+  - isochrone
+  - u-bahn
+builds_on:
+  - wiener-linien-echtzeit
+since: 2022
+provenance:
+  source: github
+  generated: llm
+  added: 2026-12-24

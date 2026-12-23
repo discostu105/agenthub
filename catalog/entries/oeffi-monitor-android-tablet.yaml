@@ -1,0 +1,30 @@
+id: oeffi-monitor-android-tablet
+name: Öffi Monitor für Android-Tablets
+type: project
+summary: Macht ein altes Android-Tablet zur Abfahrtsanzeige der Wiener Linien im Vollbild. Aktualisiert alle 20 Sekunden und holt neue Versionen selbst.
+provider:
+  name: JohnSweat
+  level: community
+commercial: false
+ai: false
+urls:
+  home: https://github.com/JohnSweat/oeffi-monitor
+  repo: https://github.com/JohnSweat/oeffi-monitor
+access:
+  auth: none
+region: Wien
+tags:
+  - öffi
+  - infoscreen
+  - mobile-app
+keywords:
+  - android
+  - tablet
+  - kiosk
+builds_on:
+  - wiener-linien-echtzeit
+since: 2026
+provenance:
+  source: github
+  generated: llm
+  added: 2026-12-24

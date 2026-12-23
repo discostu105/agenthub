@@ -1,0 +1,28 @@
+id: leitstelle-wien
+name: Leitstelle Wien
+type: project
+summary: Aufbauspiel für das iPhone, in dem man das U-Bahn-Netz Wiens plant und betreibt. Stationen, Gebäude und Nachfrage beruhen auf offenen Daten.
+provider:
+  name: Jurij Kreutz
+  level: community
+ai: false
+urls:
+  home: https://apps.apple.com/at/app/leitstelle-wien-u-bahn-spiel/id6838762003
+access:
+  auth: none
+region: Wien
+tags:
+  - öffi
+  - spiel
+  - mobile-app
+keywords:
+  - game
+  - simulation
+  - iphone
+  - ios
+  - u-bahn
+since: 2026
+provenance:
+  source: seed
+  generated: llm
+  added: 2026-12-24

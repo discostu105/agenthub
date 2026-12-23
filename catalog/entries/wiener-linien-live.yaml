@@ -1,0 +1,34 @@
+id: wiener-linien-live
+name: Wiener Linien Live
+type: project
+summary: Berechnete Live-Positionen von U-Bahn, Straßenbahn und Bussen auf einer Karte, dazu die S-Bahn nach Fahrplan. Läuft im Browser und als App für macOS, Windows und Raspberry Pi.
+provider:
+  name: fmatsch
+  level: community
+commercial: false
+ai: false
+urls:
+  home: https://fmatsch.github.io/wienerlinien-live/
+  repo: https://github.com/fmatsch/wienerlinien-live
+access:
+  auth: none
+  license: MIT
+region: Wien
+tags:
+  - öffi
+  - karten
+  - web-app
+  - desktop
+keywords:
+  - live map
+  - vehicle positions
+  - macos
+  - windows
+  - hackberry
+builds_on:
+  - wiener-linien-echtzeit
+since: 2026
+provenance:
+  source: github
+  generated: llm
+  added: 2026-12-24

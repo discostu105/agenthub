@@ -1,0 +1,30 @@
+id: wu3-segments
+name: WU3 Segments
+type: project
+summary: Freie Schriftart nach dem Vorbild der Segmentanzeigen in der Wiener U-Bahn-Linie U3.
+provider:
+  name: gheja
+  level: community
+commercial: false
+ai: false
+urls:
+  home: https://github.com/gheja/wu3-segments
+  repo: https://github.com/gheja/wu3-segments
+access:
+  auth: none
+  license: OFL-1.1
+region: Wien
+tags:
+  - öffi
+  - schriftart
+  - design
+keywords:
+  - font
+  - u-bahn
+  - display
+  - typeface
+since: 2024
+provenance:
+  source: github
+  generated: llm
+  added: 2026-12-24

@@ -1,0 +1,35 @@
+id: grad-no
+name: Grad no!
+type: project
+summary: Abfahrtstafel für den Schreibtisch auf einem ESP32 mit Touchdisplay um rund 15 Euro. Zeigt Bahn und Bus aus ganz Österreich über die ÖBB-Auskunft und die Wiener Linien. Auch als Integration für Home Assistant.
+provider:
+  name: emils1988
+  level: community
+commercial: false
+ai: false
+urls:
+  home: https://emils1988.github.io/grad-no/
+  repo: https://github.com/emils1988/grad-no
+access:
+  auth: none
+  license: MIT
+region: AT
+tags:
+  - öffi
+  - abfahrtstafel
+  - esp32
+  - bahn
+keywords:
+  - cheap yellow display
+  - scotty
+  - home assistant
+  - postbus
+  - diy
+builds_on:
+  - wiener-linien-echtzeit
+  - oebb-fahrplanauskunft
+since: 2026
+provenance:
+  source: github
+  generated: llm
+  added: 2026-12-24

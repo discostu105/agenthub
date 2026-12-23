@@ -1,0 +1,34 @@
+id: departure-monitor-vienna-micropython
+name: Departure Monitor in MicroPython
+type: project
+summary: Anzeige für die U-Bahn-Abfahrten einer Wiener Station auf zwei gelben OLED-Displays, programmiert in MicroPython für den Arduino Nano ESP32.
+provider:
+  name: jananica
+  level: community
+commercial: false
+ai: false
+urls:
+  home: https://github.com/jananica/DepartureMonitorViennaPublicTransit
+  repo: https://github.com/jananica/DepartureMonitorViennaPublicTransit
+access:
+  auth: none
+  license: MIT
+region: Wien
+tags:
+  - öffi
+  - abfahrtstafel
+  - esp32
+  - python
+keywords:
+  - micropython
+  - oled
+  - arduino
+  - u-bahn
+  - diy
+builds_on:
+  - wiener-linien-echtzeit
+since: 2025
+provenance:
+  source: github
+  generated: llm
+  added: 2026-12-24

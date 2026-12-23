@@ -1,0 +1,32 @@
+id: wiener-linien-knowledge-graph
+name: Wiener Linien Knowledge Graph
+type: project
+summary: Verknüpft Fahrpläne der Wiener Linien mit Bevölkerungsdaten der Zählbezirke zu einem Wissensgraphen. Ein Lernverfahren sagt daraus voraus, wo neue Verbindungen das Netz stärken könnten.
+provider:
+  name: RiediJohannes
+  level: community
+commercial: false
+ai: true
+urls:
+  home: https://github.com/RiediJohannes/wiener-linien-knowledge
+  repo: https://github.com/RiediJohannes/wiener-linien-knowledge
+access:
+  auth: none
+  license: MIT
+region: Wien
+tags:
+  - öffi
+  - forschung
+  - machine-learning
+keywords:
+  - knowledge graph
+  - neo4j
+  - link prediction
+  - gtfs
+builds_on:
+  - wien-ogd
+since: 2025
+provenance:
+  source: github
+  generated: llm
+  added: 2026-12-24

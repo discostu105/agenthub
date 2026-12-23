@@ -1,0 +1,32 @@
+id: oeffi-esp32-abfahrtstafel
+name: Öffi für das Cheap Yellow Display
+type: project
+summary: Abfahrtstafel für das günstige ESP32-Board „Cheap Yellow Display“. Mischt Abfahrten der Wiener Linien und der ÖBB auf einem Schirm, weitere Anbieter lassen sich ergänzen.
+provider:
+  name: maikischa
+  level: community
+commercial: false
+ai: false
+urls:
+  home: https://github.com/maikischa/Oeffi
+  repo: https://github.com/maikischa/Oeffi
+access:
+  auth: none
+  license: MIT
+region: Wien
+tags:
+  - öffi
+  - abfahrtstafel
+  - esp32
+keywords:
+  - cheap yellow display
+  - cyd
+  - diy
+builds_on:
+  - wiener-linien-echtzeit
+  - oebb-fahrplanauskunft
+since: 2026
+provenance:
+  source: github
+  generated: llm
+  added: 2026-12-24

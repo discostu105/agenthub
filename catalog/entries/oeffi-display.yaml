@@ -1,0 +1,33 @@
+id: oeffi-display
+name: Öffi Display
+type: project
+summary: "Kleine Schreibtischanzeige für Abfahrten der Wiener Linien in zwei Varianten: mit Netzteil und OLED oder mit Akku und E-Paper."
+provider:
+  name: JakobWonisch
+  level: community
+commercial: false
+ai: false
+urls:
+  home: https://github.com/JakobWonisch/OeffiDisplay
+  repo: https://github.com/JakobWonisch/OeffiDisplay
+access:
+  auth: none
+region: Wien
+tags:
+  - öffi
+  - abfahrtstafel
+  - esp32
+  - e-paper
+keywords:
+  - oled
+  - e-ink
+  - battery
+  - platformio
+  - diy
+builds_on:
+  - wiener-linien-echtzeit
+since: 2025
+provenance:
+  source: github
+  generated: llm
+  added: 2026-12-24

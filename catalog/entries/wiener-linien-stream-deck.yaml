@@ -1,0 +1,30 @@
+id: wiener-linien-stream-deck
+name: Wiener Linien für Stream Deck
+type: project
+summary: Plugin für das Stream Deck, das auf einer Taste Linie, Ziel und Minuten bis zur nächsten Abfahrt der Wiener Linien anzeigt.
+provider:
+  name: devmbm
+  level: community
+commercial: false
+ai: false
+urls:
+  home: https://github.com/devmbm/wiener_linien_4_streamdeck
+  repo: https://github.com/devmbm/wiener_linien_4_streamdeck
+access:
+  auth: none
+region: Wien
+tags:
+  - öffi
+  - echtzeit
+  - desktop
+keywords:
+  - elgato
+  - stream deck
+  - plugin
+builds_on:
+  - wiener-linien-echtzeit
+since: 2025
+provenance:
+  source: github
+  generated: llm
+  added: 2026-12-24

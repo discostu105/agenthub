@@ -1,0 +1,31 @@
+id: wl-realtime-ogd
+name: wl-realtime-ogd
+type: project
+summary: Rust-Bibliothek, die Echtzeitdaten der Wiener Linien abruft und in fertige Datentypen übersetzt.
+provider:
+  name: RaederDev
+  level: community
+commercial: false
+ai: false
+urls:
+  home: https://github.com/RaederDev/wl-realtime-ogd
+  repo: https://github.com/RaederDev/wl-realtime-ogd
+access:
+  auth: none
+  license: Apache-2.0
+region: Wien
+tags:
+  - öffi
+  - echtzeit
+  - bibliothek
+  - rust
+keywords:
+  - crate
+  - api client
+builds_on:
+  - wiener-linien-echtzeit
+since: 2023
+provenance:
+  source: github
+  generated: llm
+  added: 2026-12-24

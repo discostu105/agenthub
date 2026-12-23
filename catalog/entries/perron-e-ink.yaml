@@ -1,0 +1,35 @@
+id: perron-e-ink
+name: Perron
+type: project
+summary: Längliche E-Paper-Tafel für die Wand mit Abfahrten aus Wien und Salzburg sowie Zügen der ÖBB. Wer einen Zug erwischen muss, sieht stattdessen, in wie vielen Minuten es Zeit zum Gehen ist.
+provider:
+  name: NoName1805
+  level: community
+commercial: false
+ai: false
+urls:
+  home: https://github.com/NoName1805/Perron
+  repo: https://github.com/NoName1805/Perron
+access:
+  auth: none
+  license: MIT
+region: AT
+tags:
+  - öffi
+  - abfahrtstafel
+  - esp32
+  - e-paper
+  - bahn
+keywords:
+  - e-ink
+  - salzburg verkehr
+  - hafas
+  - diy
+builds_on:
+  - wiener-linien-echtzeit
+  - verkehrsauskunft-oesterreich-vao
+since: 2026
+provenance:
+  source: github
+  generated: llm
+  added: 2026-12-24

@@ -1,0 +1,30 @@
+id: wienerlinien-home-assistant-jozefkruszynski
+name: wienerlinien für Home Assistant
+type: project
+summary: Integration für Home Assistant, die sich ganz über die Oberfläche einrichten lässt. Fragt alle gewählten Haltestellen der Wiener Linien mit einem einzigen Aufruf ab.
+provider:
+  name: jozefKruszynski
+  level: community
+commercial: false
+ai: false
+urls:
+  home: https://github.com/jozefKruszynski/wienerlinien
+  repo: https://github.com/jozefKruszynski/wienerlinien
+access:
+  auth: none
+region: Wien
+tags:
+  - home-assistant
+  - öffi
+  - echtzeit
+  - smart-home
+keywords:
+  - hacs
+  - departures
+builds_on:
+  - wiener-linien-echtzeit
+since: 2024
+provenance:
+  source: github
+  generated: llm
+  added: 2026-12-24

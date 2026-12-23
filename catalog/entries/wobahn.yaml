@@ -3,16 +3,20 @@ name: WoBahn
 type: project
 summary: Eine Web-App, die die ungefähren Standorte aller U-Bahn-Linien in Wien anzeigt.
 provider:
-  name: wobahn.vasc.cloud
+  name: vascYT
   level: community
 urls:
-  home: https://wobahn.vasc.cloud/
+  home: https://wobahn.vasc.dev/
   docs: https://www.data.gv.at/applications/191ccc29-fdf2-4837-af85-08b59c74d1da
+  repo: https://github.com/vascYT/WoBahn
 access:
-  auth: unknown
+  auth: none
+  license: GPL-3.0
 region: Wien
 tags:
-  - anwendung
+  - öffi
+  - karten
+  - web-app
 builds_on:
   - wien-ogd
 since: 2025

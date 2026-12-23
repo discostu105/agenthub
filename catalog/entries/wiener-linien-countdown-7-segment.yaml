@@ -1,0 +1,32 @@
+id: wiener-linien-countdown-7-segment
+name: Wiener Linien Countdown Display
+type: project
+summary: Vierstellige LED-Anzeige, die Minuten und Sekunden bis zur nächsten Abfahrt der Wiener Linien herunterzählt. Farben zeigen, wie knapp es wird. Mit Weboberfläche und REST-Schnittstelle.
+provider:
+  name: xCite1986
+  level: community
+commercial: false
+ai: false
+urls:
+  home: https://github.com/xCite1986/wienerlinien_realtime_7digit_countdown
+  repo: https://github.com/xCite1986/wienerlinien_realtime_7digit_countdown
+access:
+  auth: none
+  license: MIT
+region: Wien
+tags:
+  - öffi
+  - abfahrtstafel
+  - esp32
+keywords:
+  - neopixel
+  - 7-segment
+  - led
+  - diy
+builds_on:
+  - wiener-linien-echtzeit
+since: 2025
+provenance:
+  source: github
+  generated: llm
+  added: 2026-12-24

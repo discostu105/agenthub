@@ -1,0 +1,45 @@
+id: wiener-linien-stoerungsarchiv
+name: Wiener Linien Störungsarchiv
+type: api
+summary: Speichert alle Störungsmeldungen der Wiener Linien, damit sie auch später noch auffindbar sind. Durchsuchbar auf der Website und über eine offene Schnittstelle, gefiltert nach Linie, Art und Zeitraum.
+provider:
+  name: lmuehlboeck
+  level: community
+commercial: false
+ai: false
+urls:
+  home: https://wls.byleo.net/
+  docs: https://wls.byleo.net/api/swagger
+  spec: https://wls.byleo.net/api/swagger/v1/swagger.json
+  repo: https://github.com/lmuehlboeck/wl-stoerungsarchiv
+api:
+  endpoint: https://wls.byleo.net/api/disturbances?Lines={Linie}&FromDate={Von}&ToDate={Bis}
+  test: https://wls.byleo.net/api/disturbances?Lines=U6&FromDate=2026-12-01&ToDate=2026-12-07
+  note: Das Beispiel holt die Störungen der U6 aus der ersten Dezemberwoche 2026. Ohne Zeitraum kommen nur die Meldungen der letzten Zeit. Privates Projekt, kein Angebot der Wiener Linien.
+  evidence:
+    kind: official
+    url: https://github.com/lmuehlboeck/wl-stoerungsarchiv
+access:
+  auth: none
+  formats:
+    - JSON
+region: Wien
+tags:
+  - öffi
+  - störungen
+  - echtzeit
+keywords:
+  - störungsarchiv
+  - verspätungen
+  - disruptions
+  - delays
+  - history
+  - statistics
+  - public transport
+builds_on:
+  - wiener-linien-echtzeit
+since: 2022
+provenance:
+  source: github
+  generated: llm
+  added: 2026-12-24

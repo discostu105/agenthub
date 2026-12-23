@@ -1,0 +1,29 @@
+id: wls-android
+name: WLS-Android
+type: project
+summary: Android-App zum Wiener Linien Störungsarchiv. Zeigt aktuelle und vergangene Störungen, lässt sich nach Linie und Datum durchsuchen und meldet neue Störungen auf ausgewählten Linien.
+provider:
+  name: leanderlist
+  level: community
+commercial: false
+ai: false
+urls:
+  home: https://github.com/leanderlist/wls-android
+  repo: https://github.com/leanderlist/wls-android
+access:
+  auth: none
+region: Wien
+tags:
+  - öffi
+  - störungen
+  - mobile-app
+keywords:
+  - android
+  - disruptions
+builds_on:
+  - wiener-linien-stoerungsarchiv
+since: 2024
+provenance:
+  source: github
+  generated: llm
+  added: 2026-12-24

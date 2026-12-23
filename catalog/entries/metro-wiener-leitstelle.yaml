@@ -1,0 +1,29 @@
+id: metro-wiener-leitstelle
+name: metro.
+type: project
+summary: "Browserspiel, in dem man die Betriebsleitstelle der Wiener Öffis übernimmt: U-Bahn, Bim und Bus steuern und auf Andrang, Defekte und Sperren reagieren. Läuft am eigenen Rechner."
+provider:
+  name: mpwg
+  level: community
+commercial: false
+ai: false
+urls:
+  home: https://github.com/mpwg/metro
+  repo: https://github.com/mpwg/metro
+access:
+  auth: none
+  license: AGPL-3.0
+region: Wien
+tags:
+  - öffi
+  - spiel
+  - web-app
+keywords:
+  - game
+  - simulation
+  - gtfs
+since: 2026
+provenance:
+  source: github
+  generated: llm
+  added: 2026-12-24

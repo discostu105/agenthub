@@ -1,0 +1,27 @@
+id: oeffifluss
+name: ÖffiFluss
+type: project
+summary: iPhone-App mit Abfahrten, Routen und Fahrtbegleitung für Wien und darüber hinaus. Widgets zeigen ausgewählte Stationen, Linien und Richtungen. Ohne Benutzerkonto.
+provider:
+  name: C2CAgent GmbH
+  level: unternehmen
+ai: false
+urls:
+  home: https://apps.apple.com/at/app/%C3%B6ffifluss/id6820816006
+access:
+  auth: none
+region: Wien
+tags:
+  - öffi
+  - echtzeit
+  - mobile-app
+keywords:
+  - iphone
+  - ios
+  - widget
+  - routenplaner
+since: 2026
+provenance:
+  source: seed
+  generated: llm
+  added: 2026-12-24

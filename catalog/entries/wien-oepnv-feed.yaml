@@ -1,0 +1,36 @@
+id: wien-oepnv-feed
+name: Wien ÖPNV Feed
+type: data-service
+summary: Bündelt Störungen und Baustellen von Wiener Linien und ÖBB in einem RSS-Feed ohne doppelte Meldungen. Dazu kommen Baustellendaten der Stadt Wien und ein Monitor für Verspätungen auf der S-Bahn-Stammstrecke.
+provider:
+  name: Origamihase
+  level: community
+commercial: false
+ai: false
+urls:
+  home: https://origamihase.github.io/wien-oepnv/
+  repo: https://github.com/Origamihase/wien-oepnv
+access:
+  auth: none
+  license: MIT
+  formats:
+    - RSS
+region: Wien
+tags:
+  - öffi
+  - störungen
+  - rss
+keywords:
+  - baustellen
+  - stammstrecke
+  - verspätungen
+  - disruptions
+builds_on:
+  - wiener-linien-echtzeit
+  - wien-ogd
+  - verkehrsauskunft-oesterreich-vao
+since: 2025
+provenance:
+  source: github
+  generated: llm
+  added: 2026-12-24

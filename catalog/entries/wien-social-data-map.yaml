@@ -1,0 +1,30 @@
+id: wien-social-data-map
+name: Vienna Social Data Map
+type: project
+summary: Karte, die eigene Orte und Daten aus OpenStreetMap über das Netz von U-Bahn und Straßenbahn legt. Hilft etwa bei der Wohnungssuche nach Fahrzeit oder bei Fragen zur 15-Minuten-Stadt.
+provider:
+  name: drebarrera
+  level: community
+commercial: false
+ai: false
+urls:
+  home: https://wien-social-data-map-public.vercel.app/
+  repo: https://github.com/drebarrera/wien-social-data-map-public
+access:
+  auth: none
+region: Wien
+tags:
+  - öffi
+  - karten
+  - web-app
+  - stadt
+keywords:
+  - openstreetmap
+  - wohnungssuche
+  - 15 minute city
+  - overpass
+since: 2026
+provenance:
+  source: github
+  generated: llm
+  added: 2026-12-24

@@ -1,0 +1,29 @@
+id: vienna-transit-access
+name: Vienna Transit Accessibility
+type: project
+summary: Zeigt, welche Teile Wiens zu Fuß nahe an häufig bedienten Haltestellen liegen. Takt, Entfernung, Art des Tages und Uhrzeit sind einstellbar.
+provider:
+  name: matheb
+  level: community
+commercial: false
+ai: false
+urls:
+  home: https://vienna-transit-access.vercel.app/de
+  repo: https://github.com/matheb/vienna-transit-access
+access:
+  auth: none
+region: Wien
+tags:
+  - öffi
+  - karten
+  - web-app
+keywords:
+  - accessibility
+  - gtfs
+  - stadtplanung
+  - frequency
+since: 2026
+provenance:
+  source: github
+  generated: llm
+  added: 2026-12-24

@@ -1,0 +1,31 @@
+id: t3-feierabend
+name: t3-feierabend
+type: project
+summary: Zeigt die nächsten Abfahrten von bis zu vier Wiener Linien direkt in der Programmierumgebung T3 Code, damit man über der Arbeit mit dem KI-Agenten die Bim nicht verpasst.
+provider:
+  name: faetschi
+  level: community
+commercial: false
+ai: false
+urls:
+  home: https://github.com/faetschi/t3-feierabend
+  repo: https://github.com/faetschi/t3-feierabend
+access:
+  auth: none
+  license: MIT
+region: Wien
+tags:
+  - öffi
+  - echtzeit
+  - desktop
+keywords:
+  - t3 code
+  - terminal
+  - browser extension
+builds_on:
+  - wiener-linien-echtzeit
+since: 2026
+provenance:
+  source: github
+  generated: llm
+  added: 2026-12-24

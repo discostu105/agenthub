@@ -1,0 +1,31 @@
+id: trmnl-plugin-wienerlinien
+name: Abfahrtsmonitor für TRMNL
+type: project
+summary: Plugin für das E-Paper-Display TRMNL mit Abfahrten der Wiener Linien für bis zu vier Haltestellen. Braucht keinen eigenen Server.
+provider:
+  name: johannesnagl
+  level: community
+commercial: false
+ai: false
+urls:
+  home: https://github.com/johannesnagl/trmnl-plugin-wienerlinien
+  repo: https://github.com/johannesnagl/trmnl-plugin-wienerlinien
+access:
+  auth: none
+  license: MIT
+region: Wien
+tags:
+  - öffi
+  - infoscreen
+  - e-paper
+keywords:
+  - trmnl
+  - e-ink
+  - plugin
+builds_on:
+  - wiener-linien-echtzeit
+since: 2026
+provenance:
+  source: github
+  generated: llm
+  added: 2026-12-24

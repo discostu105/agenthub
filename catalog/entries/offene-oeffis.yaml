@@ -1,0 +1,27 @@
+id: offene-oeffis
+name: Offene Öffis
+type: project
+summary: "Wegweiser durch Österreichs offene Verkehrsdaten: welche Verkehrsverbünde ihre Fahrpläne offen bereitstellen und welche Apps daraus entstehen. Mit Klimaticket-Rechner und Infos zu GTFS und Echtzeitdaten."
+provider:
+  name: offene-oeffis.at
+  level: community
+ai: false
+urls:
+  home: https://offene-oeffis.at/
+access:
+  auth: none
+region: AT
+tags:
+  - öffi
+  - open-data
+  - fahrplan
+keywords:
+  - gtfs
+  - verkehrsverbund
+  - klimaticket
+  - awesome-oeffis
+since: 2017
+provenance:
+  source: github
+  generated: llm
+  added: 2026-12-24

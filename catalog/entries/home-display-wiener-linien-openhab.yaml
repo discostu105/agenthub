@@ -1,0 +1,33 @@
+id: home-display-wiener-linien-openhab
+name: Home Display
+type: project
+summary: E-Paper-Anzeige für den Eingang auf einem Raspberry Pi Zero. Zeigt groß, wann man zur nächsten Abfahrt der Wiener Linien losgehen muss, und auf Wunsch Werte aus openHAB.
+provider:
+  name: neppma
+  level: community
+commercial: false
+ai: false
+urls:
+  home: https://github.com/neppma/home-display
+  repo: https://github.com/neppma/home-display
+access:
+  auth: none
+  license: MIT
+region: Wien
+tags:
+  - öffi
+  - raspberry-pi
+  - e-paper
+  - smart-home
+keywords:
+  - openhab
+  - e-ink
+  - abfahrtsmonitor
+  - diy
+builds_on:
+  - wiener-linien-echtzeit
+since: 2026
+provenance:
+  source: github
+  generated: llm
+  added: 2026-12-24

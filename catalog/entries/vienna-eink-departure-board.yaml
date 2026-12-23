@@ -1,0 +1,34 @@
+id: vienna-eink-departure-board
+name: Vienna E-Ink Departure Board
+type: project
+summary: "Abfahrtsanzeige für die Wohnungstür um rund 30 Euro: E-Paper und ESP32-C6, programmiert in Rust ohne Betriebssystem. Zeigt, ob man sich zum Bus beeilen muss."
+provider:
+  name: PherricOxide
+  level: community
+commercial: false
+ai: false
+urls:
+  home: https://github.com/PherricOxide/vienna-eink-departure-board
+  repo: https://github.com/PherricOxide/vienna-eink-departure-board
+access:
+  auth: none
+  license: MIT
+region: Wien
+tags:
+  - öffi
+  - abfahrtstafel
+  - esp32
+  - e-paper
+  - rust
+keywords:
+  - e-ink
+  - embedded
+  - bare metal
+  - diy
+builds_on:
+  - wiener-linien-echtzeit
+since: 2026
+provenance:
+  source: github
+  generated: llm
+  added: 2026-12-24

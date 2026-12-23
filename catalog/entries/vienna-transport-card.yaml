@@ -1,0 +1,32 @@
+id: vienna-transport-card
+name: Vienna Transport Card
+type: project
+summary: Karte für das Dashboard von Home Assistant mit den nächsten Abfahrten der Wiener Linien, auf Wunsch nach Linie und Richtung gefiltert. Die Daten liefert der dazugehörige Sensor wl_monitor.
+provider:
+  name: 0Paul89
+  level: community
+commercial: false
+ai: false
+urls:
+  home: https://github.com/0Paul89/vienna-transport-card
+  repo: https://github.com/0Paul89/vienna-transport-card
+access:
+  auth: none
+  license: MIT
+region: Wien
+tags:
+  - home-assistant
+  - öffi
+  - echtzeit
+  - smart-home
+keywords:
+  - lovelace
+  - hacs
+  - wl monitor
+builds_on:
+  - wiener-linien-echtzeit
+since: 2025
+provenance:
+  source: github
+  generated: llm
+  added: 2026-12-24

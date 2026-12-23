@@ -1,0 +1,33 @@
+id: oeffimonitor-fsinf
+name: Öffimonitor der Fachschaft Informatik
+type: project
+summary: Weiterentwicklung des Öffimonitors aus dem Metalab durch die Fachschaft Informatik. Der Infoscreen zeigt Abfahrten der Wiener Linien mit Gehzeiten und ergänzt eine Wettervorhersage. Läuft auf einem Raspberry Pi.
+provider:
+  name: Fachschaft Informatik (fsinf)
+  level: community
+commercial: false
+ai: false
+urls:
+  home: https://github.com/fsinf/oeffimonitor
+  repo: https://github.com/fsinf/oeffimonitor
+access:
+  auth: none
+  license: AGPL-3.0
+region: Wien
+tags:
+  - öffi
+  - infoscreen
+  - raspberry-pi
+  - wetter
+keywords:
+  - fsinf
+  - abfahrtsmonitor
+  - kiosk
+  - departures
+builds_on:
+  - wiener-linien-echtzeit
+since: 2021
+provenance:
+  source: submission
+  generated: llm
+  added: 2026-12-24

@@ -1,0 +1,32 @@
+id: switch-tram-display
+name: Switch Tram Display
+type: project
+summary: Homebrew-App, die eine Nintendo Switch zur dauerhaften Abfahrtstafel für Wiener Haltestellen macht. Sieht aus wie die LED-Anzeigen vor Ort und zeigt auch die S-Bahn.
+provider:
+  name: sorrovvs
+  level: community
+commercial: false
+ai: false
+urls:
+  home: https://github.com/sorrovvs/switch-tram-display
+  repo: https://github.com/sorrovvs/switch-tram-display
+access:
+  auth: none
+  license: MIT
+region: Wien
+tags:
+  - öffi
+  - abfahrtstafel
+  - echtzeit
+keywords:
+  - nintendo switch
+  - homebrew
+  - led
+builds_on:
+  - wiener-linien-echtzeit
+  - oebb-fahrplanauskunft
+since: 2026
+provenance:
+  source: github
+  generated: llm
+  added: 2026-12-24

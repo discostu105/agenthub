@@ -1,0 +1,32 @@
+id: trmnl-vienna-metro-departures
+name: Vienna Metro Departures für TRMNL
+type: project
+summary: Fertige Vorlage für das E-Paper-Display TRMNL, die Abfahrten der Wiener Linien anzeigt.
+provider:
+  name: bnussbau
+  level: community
+commercial: false
+ai: false
+urls:
+  home: https://github.com/bnussbau/trmnl-vienna-metro-departures
+  repo: https://github.com/bnussbau/trmnl-vienna-metro-departures
+access:
+  auth: none
+  license: MIT
+region: Wien
+tags:
+  - öffi
+  - infoscreen
+  - e-paper
+keywords:
+  - trmnl
+  - e-ink
+  - recipe
+  - u-bahn
+builds_on:
+  - wiener-linien-echtzeit
+since: 2025
+provenance:
+  source: github
+  generated: llm
+  added: 2026-12-24

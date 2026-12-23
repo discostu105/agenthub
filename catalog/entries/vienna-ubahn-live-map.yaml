@@ -1,0 +1,32 @@
+id: vienna-ubahn-live-map
+name: Vienna U-Bahn & S-Bahn Map
+type: project
+summary: Interaktive Karte der Wiener U-Bahn mit geschätzten Zugpositionen und der S-Bahn nach Fahrplan. Unsichere Schätzungen werden blasser dargestellt, Störungen je Linie hervorgehoben.
+provider:
+  name: salarshk
+  level: community
+commercial: false
+ai: false
+urls:
+  home: https://salarshk.github.io/vienna-ubahn-live-map/
+  repo: https://github.com/salarshk/vienna-ubahn-live-map
+access:
+  auth: none
+  license: Apache-2.0
+region: Wien
+tags:
+  - öffi
+  - karten
+  - web-app
+keywords:
+  - live map
+  - vehicle positions
+  - maplibre
+builds_on:
+  - wiener-linien-echtzeit
+  - oebb-open-data
+since: 2026
+provenance:
+  source: github
+  generated: llm
+  added: 2026-12-24

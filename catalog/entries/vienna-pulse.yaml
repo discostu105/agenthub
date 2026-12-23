@@ -1,0 +1,28 @@
+id: vienna-pulse
+name: Vienna Pulse
+type: project
+summary: Karte der Wiener U-Bahn, auf der sich jeder Zug entlang seiner Linie bewegt.
+provider:
+  name: vlad-dancea
+  level: community
+commercial: false
+ai: false
+urls:
+  home: https://pulse.vladdancea.com/
+  repo: https://github.com/vlad-dancea/vienna-pulse
+access:
+  auth: none
+region: Wien
+tags:
+  - öffi
+  - karten
+  - web-app
+keywords:
+  - live map
+  - u-bahn
+  - gtfs
+since: 2026
+provenance:
+  source: github
+  generated: llm
+  added: 2026-12-24

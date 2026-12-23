@@ -1,0 +1,27 @@
+id: oeffi-kaiser
+name: Öffi Kaiser
+type: project
+summary: "Spiel für das iPhone rund um das Wiener Öffi-Netz: schnelle Verbindungen finden, Störungen umfahren und Stationen erraten, alles im Pixelstil."
+provider:
+  name: Maximilian Alexander Jaschinsky
+  level: community
+ai: false
+urls:
+  home: https://apps.apple.com/at/app/%C3%B6ffi-kaiser/id6799862582
+access:
+  auth: none
+region: Wien
+tags:
+  - öffi
+  - spiel
+  - mobile-app
+keywords:
+  - game
+  - quiz
+  - iphone
+  - ios
+since: 2026
+provenance:
+  source: seed
+  generated: llm
+  added: 2026-12-24

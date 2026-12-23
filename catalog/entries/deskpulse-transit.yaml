@@ -1,0 +1,31 @@
+id: deskpulse-transit
+name: DeskPulse Transit
+type: project
+summary: Zeigt auf einem günstigen ESP32-Display die nächsten Abfahrten aller Haltestellen rund um einen Standort, gestaltet wie die rot gerahmten Wiener Stationsschilder.
+provider:
+  name: fm94
+  level: community
+commercial: false
+ai: false
+urls:
+  home: https://github.com/fm94/deskpulse-transit
+  repo: https://github.com/fm94/deskpulse-transit
+access:
+  auth: none
+  license: MIT
+region: Wien
+tags:
+  - öffi
+  - abfahrtstafel
+  - esp32
+keywords:
+  - cheap yellow display
+  - cyd
+  - diy
+builds_on:
+  - wiener-linien-echtzeit
+since: 2026
+provenance:
+  source: github
+  generated: llm
+  added: 2026-12-24

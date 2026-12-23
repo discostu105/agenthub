@@ -1,0 +1,32 @@
+id: abfahrtsmonitor-linz
+name: Abfahrtsmonitor Linz
+type: project
+summary: Inoffizielle Integration für Home Assistant mit Live-Abfahrten der Linzer Öffis. Fünf Designs stehen zur Wahl, von der kompakten Liste bis zur Tafel im Stil der Haltestellenanzeigen.
+provider:
+  name: irmscher123
+  level: community
+commercial: false
+ai: false
+urls:
+  home: https://github.com/irmscher123/abfahrtsmonitor-linz
+  repo: https://github.com/irmscher123/abfahrtsmonitor-linz
+access:
+  auth: none
+region: Linz
+tags:
+  - home-assistant
+  - öffi
+  - echtzeit
+  - smart-home
+keywords:
+  - linz ag
+  - linz linien
+  - hacs
+  - straßenbahn
+builds_on:
+  - linz-ag-linien-efa
+since: 2026
+provenance:
+  source: github
+  generated: llm
+  added: 2026-12-24

@@ -1,0 +1,31 @@
+id: pywl
+name: pyWL
+type: project
+summary: Python-Bibliothek für die Schnittstelle der Wiener Linien mit eigener Haltestellen-Datenbank und einem kleinen Programm für die Kommandozeile.
+provider:
+  name: kelvan
+  level: community
+commercial: false
+ai: false
+urls:
+  home: https://github.com/kelvan/pyWL
+  repo: https://github.com/kelvan/pyWL
+access:
+  auth: none
+  license: GPL-2.0
+region: Wien
+tags:
+  - öffi
+  - echtzeit
+  - bibliothek
+  - python
+keywords:
+  - cli
+  - api client
+builds_on:
+  - wiener-linien-echtzeit
+since: 2013
+provenance:
+  source: github
+  generated: llm
+  added: 2026-12-24

@@ -1,0 +1,29 @@
+id: wienerlinien-gtfs2postgres
+name: wienerlinien-gtfs2postgres
+type: project
+summary: Skript, das die Fahrplandaten der Wiener Linien im Format GTFS prüft und in eine PostgreSQL-Datenbank lädt.
+provider:
+  name: botic
+  level: community
+commercial: false
+ai: false
+urls:
+  home: https://github.com/botic/wienerlinien-gtfs2postgres
+  repo: https://github.com/botic/wienerlinien-gtfs2postgres
+access:
+  auth: none
+  license: MIT
+region: Wien
+tags:
+  - öffi
+  - fahrplan
+  - datenbank
+keywords:
+  - gtfs
+  - postgresql
+  - import
+since: 2020
+provenance:
+  source: github
+  generated: llm
+  added: 2026-12-24

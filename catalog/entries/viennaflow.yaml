@@ -1,0 +1,29 @@
+id: viennaflow
+name: ViennaFlow
+type: project
+summary: Interaktive Karte der Wiener U-Bahn-Stationen mit Live-Abfahrten und Gehzeiten.
+provider:
+  name: Peym4n
+  level: community
+commercial: false
+ai: false
+urls:
+  home: https://app.viennaflow.at/
+  repo: https://github.com/Peym4n/viennaflow-app
+access:
+  auth: none
+  license: GPL-3.0
+region: Wien
+tags:
+  - öffi
+  - karten
+  - web-app
+keywords:
+  - u-bahn
+  - departures
+  - walking time
+since: 2025
+provenance:
+  source: github
+  generated: llm
+  added: 2026-12-24

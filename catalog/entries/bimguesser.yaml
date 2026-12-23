@@ -1,0 +1,29 @@
+id: bimguesser
+name: BimGuesser Wien
+type: project
+summary: Quiz, bei dem man zwischen zwei zufälligen Wiener Haltestellen die schnellste Öffi-Verbindung errät. Danach zeigt eine Karte die Lösung.
+provider:
+  name: Grenadier7
+  level: community
+commercial: false
+ai: false
+urls:
+  home: https://github.com/Grenadier7/bim-guesser
+  repo: https://github.com/Grenadier7/bim-guesser
+access:
+  auth: none
+  license: MIT
+region: Wien
+tags:
+  - öffi
+  - spiel
+  - web-app
+keywords:
+  - game
+  - quiz
+  - gtfs
+since: 2026
+provenance:
+  source: github
+  generated: llm
+  added: 2026-12-24

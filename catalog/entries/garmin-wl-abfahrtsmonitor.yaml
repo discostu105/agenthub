@@ -1,0 +1,31 @@
+id: garmin-wl-abfahrtsmonitor
+name: WL Abfahrten für Garmin
+type: project
+summary: App für mehrere Garmin-Uhren, die per GPS Haltestellen der Wiener Linien in der Nähe findet und die nächsten Abfahrten anzeigt.
+provider:
+  name: thomasprenner-png
+  level: community
+commercial: false
+ai: false
+urls:
+  home: https://github.com/thomasprenner-png/garmin-wl-abfahrtsmonitor
+  repo: https://github.com/thomasprenner-png/garmin-wl-abfahrtsmonitor
+access:
+  auth: none
+region: Wien
+tags:
+  - öffi
+  - echtzeit
+  - smartwatch
+keywords:
+  - garmin
+  - connect iq
+  - forerunner
+  - watch
+builds_on:
+  - wiener-linien-echtzeit
+since: 2026
+provenance:
+  source: github
+  generated: llm
+  added: 2026-12-24

@@ -1,0 +1,32 @@
+id: dms-wiener-linien
+name: dms-wiener-linien
+type: project
+summary: Erweiterung für die Linux-Oberfläche DankMaterialShell. Zeigt die nächsten Abfahrten der Wiener Linien in der Leiste und öffnet auf Klick die ganze Abfahrtstafel.
+provider:
+  name: wolfsblu
+  level: community
+commercial: false
+ai: false
+urls:
+  home: https://github.com/wolfsblu/dms-wiener-linien
+  repo: https://github.com/wolfsblu/dms-wiener-linien
+access:
+  auth: none
+  license: MIT
+region: Wien
+tags:
+  - öffi
+  - echtzeit
+  - desktop
+keywords:
+  - linux
+  - dankmaterialshell
+  - widget
+  - plugin
+builds_on:
+  - wiener-linien-echtzeit
+since: 2026
+provenance:
+  source: github
+  generated: llm
+  added: 2026-12-24

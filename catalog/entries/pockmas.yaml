@@ -1,0 +1,31 @@
+id: pockmas
+name: Pockmas
+type: project
+summary: Schneller Routenplaner für die Wiener Öffis, der die Verbindungen direkt im Browser berechnet. Noch in Arbeit.
+provider:
+  name: tuwrraphael
+  level: community
+commercial: false
+ai: false
+urls:
+  home: https://pockmas.kesal.at/
+  repo: https://github.com/tuwrraphael/pockmas
+access:
+  auth: none
+  license: MIT
+region: Wien
+tags:
+  - öffi
+  - fahrplan
+  - web-app
+keywords:
+  - raptor
+  - gtfs
+  - routing
+builds_on:
+  - wiener-linien-echtzeit
+since: 2021
+provenance:
+  source: github
+  generated: llm
+  added: 2026-12-24

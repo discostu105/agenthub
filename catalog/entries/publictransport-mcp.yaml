@@ -1,0 +1,33 @@
+id: publictransport-mcp
+name: publictransport-mcp
+type: project
+summary: "MCP-Server und Web-Dashboard für den Wiener Nahverkehr: Abfahrten, Routen, Störungen und eine Live-Karte. KI-Assistenten können damit Fragen zu den Öffis beantworten."
+provider:
+  name: sandraschi
+  level: community
+commercial: false
+ai: true
+urls:
+  home: https://github.com/sandraschi/publictransport-mcp
+  repo: https://github.com/sandraschi/publictransport-mcp
+access:
+  auth: none
+  license: MIT
+region: Wien
+tags:
+  - mcp
+  - öffi
+  - echtzeit
+  - agenten
+keywords:
+  - claude
+  - gtfs
+  - journey planner
+  - mywienerlinien
+builds_on:
+  - wiener-linien-echtzeit
+since: 2025
+provenance:
+  source: github
+  generated: llm
+  added: 2026-12-24

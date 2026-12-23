@@ -1,0 +1,28 @@
+id: keine-eile
+name: Keine Eile
+type: project
+summary: iPhone-App, die nicht nur die Abfahrt zeigt, sondern wann man losgehen muss. Verbindet Echtzeitdaten der Wiener Linien mit dem Weg zur Haltestelle und zeigt das Ergebnis in Ampelfarben.
+provider:
+  name: Sebastiaan Arnold
+  level: community
+ai: false
+urls:
+  home: https://apps.apple.com/at/app/keine-eile/id6829682670
+access:
+  auth: none
+region: Wien
+tags:
+  - öffi
+  - echtzeit
+  - mobile-app
+keywords:
+  - iphone
+  - ios
+  - gehzeit
+builds_on:
+  - wiener-linien-echtzeit
+since: 2026
+provenance:
+  source: seed
+  generated: llm
+  added: 2026-12-24

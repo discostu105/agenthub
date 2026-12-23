@@ -1,0 +1,31 @@
+id: mmm-viennatransit
+name: MMM-ViennaTransit
+type: project
+summary: Modul für den Smart Mirror MagicMirror², das Abfahrten mehrerer Wiener Stationen gemeinsam in einer Karte zeigt. Kombiniert Wiener Linien mit S-Bahn und Regionalzügen der ÖBB.
+provider:
+  name: bastianferch
+  level: community
+commercial: false
+ai: false
+urls:
+  home: https://github.com/bastianferch/MMM-ViennaTransit
+  repo: https://github.com/bastianferch/MMM-ViennaTransit
+access:
+  auth: none
+  license: MIT
+region: Wien
+tags:
+  - öffi
+  - infoscreen
+  - smart-home
+keywords:
+  - magicmirror
+  - smart mirror
+builds_on:
+  - wiener-linien-echtzeit
+  - oebb-fahrplanauskunft
+since: 2026
+provenance:
+  source: github
+  generated: llm
+  added: 2026-12-24

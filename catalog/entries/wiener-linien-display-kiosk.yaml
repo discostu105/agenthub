@@ -1,0 +1,31 @@
+id: wiener-linien-display-kiosk
+name: Wiener Linien Display
+type: project
+summary: Abfahrtstafel für Wien im Vollbild, gedacht für einen Raspberry Pi mit Bildschirm. Haltestellen, Filter und Takt stehen in einer Konfigurationsdatei.
+provider:
+  name: paulpaul168
+  level: community
+commercial: false
+ai: false
+urls:
+  home: https://github.com/paulpaul168/wiener-display
+  repo: https://github.com/paulpaul168/wiener-display
+access:
+  auth: none
+  license: MIT
+region: Wien
+tags:
+  - öffi
+  - infoscreen
+  - raspberry-pi
+keywords:
+  - kiosk
+  - departures
+  - dark mode
+builds_on:
+  - wiener-linien-echtzeit
+since: 2025
+provenance:
+  source: github
+  generated: llm
+  added: 2026-12-24

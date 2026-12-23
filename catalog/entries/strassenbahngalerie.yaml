@@ -1,0 +1,30 @@
+id: strassenbahngalerie
+name: Straßenbahngalerie
+type: project
+summary: Freie Bilder von Straßenbahnen, U-Bahnen und Autobussen in Wien von früher bis heute, zum Durchblättern und Ausdrucken. Mit einem Bild des Tages.
+provider:
+  name: 70b185
+  level: community
+commercial: false
+ai: false
+urls:
+  home: https://70b185.github.io/Strassenbahngalerie/
+  repo: https://github.com/70b185/Strassenbahngalerie
+access:
+  auth: none
+region: Wien
+tags:
+  - öffi
+  - kultur
+  - web-app
+keywords:
+  - wien museum
+  - wikimedia commons
+  - europeana
+  - photos
+  - tram
+since: 2026
+provenance:
+  source: github
+  generated: llm
+  added: 2026-12-24

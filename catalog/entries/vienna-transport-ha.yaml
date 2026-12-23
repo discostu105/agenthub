@@ -1,0 +1,34 @@
+id: vienna-transport-ha
+name: Vienna Public Transport für Home Assistant
+type: project
+summary: Integration samt Karte für Home Assistant mit Abfahrten der Wiener Linien. Zeigt auch Verspätungen, klimatisierte Fahrzeuge und Aufzugsstörungen.
+provider:
+  name: pslowak
+  level: community
+commercial: false
+ai: false
+urls:
+  home: https://github.com/pslowak/vienna-transport-ha
+  repo: https://github.com/pslowak/vienna-transport-ha
+access:
+  auth: none
+  license: MIT
+region: Wien
+tags:
+  - home-assistant
+  - öffi
+  - echtzeit
+  - smart-home
+keywords:
+  - lovelace
+  - hacs
+  - aufzug
+  - elevator
+  - air conditioning
+builds_on:
+  - wiener-linien-echtzeit
+since: 2025
+provenance:
+  source: github
+  generated: llm
+  added: 2026-12-24

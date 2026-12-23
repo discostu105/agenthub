@@ -1,0 +1,32 @@
+id: linetracker
+name: LineTracker
+type: project
+summary: Macht aus einem LILYGO T-Display-S3 einen kleinen Abfahrtsmonitor im Stil der Wiener Anzeigetafeln, mit bernsteinfarbener Punktschrift. Zeigt Wiener Linien, S-Bahn und Züge der ÖBB.
+provider:
+  name: blumleo2004
+  level: community
+commercial: false
+ai: false
+urls:
+  home: https://github.com/blumleo2004/linetracker
+  repo: https://github.com/blumleo2004/linetracker
+access:
+  auth: none
+region: Wien
+tags:
+  - öffi
+  - abfahrtstafel
+  - esp32
+keywords:
+  - lilygo
+  - t-display-s3
+  - dot matrix
+  - diy
+builds_on:
+  - wiener-linien-echtzeit
+  - oebb-fahrplanauskunft
+since: 2026
+provenance:
+  source: github
+  generated: llm
+  added: 2026-12-24

@@ -1,0 +1,33 @@
+id: ttgo-departure-board
+name: Transit Display für TTGO T-Display
+type: project
+summary: Abfahrtstafel für das kleine ESP32-Board TTGO T-Display mit Varianten für 17 europäische Länder. Für Österreich gibt es eine Fassung für die ÖBB und eine für die Wiener Linien.
+provider:
+  name: johannesmutter95
+  level: community
+commercial: false
+ai: false
+urls:
+  home: https://github.com/johannesmutter95/ttgo-departure-board
+  repo: https://github.com/johannesmutter95/ttgo-departure-board
+access:
+  auth: none
+  license: GPL-3.0
+region: AT
+tags:
+  - öffi
+  - abfahrtstafel
+  - esp32
+  - bahn
+keywords:
+  - lilygo
+  - europe
+  - diy
+builds_on:
+  - wiener-linien-echtzeit
+  - oebb-fahrplanauskunft
+since: 2026
+provenance:
+  source: github
+  generated: llm
+  added: 2026-12-24

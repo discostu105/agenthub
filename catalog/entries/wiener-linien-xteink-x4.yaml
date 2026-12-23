@@ -1,0 +1,33 @@
+id: wiener-linien-xteink-x4
+name: Wiener Linien für den Xteink X4
+type: project
+summary: Firmware, die den kleinen E-Reader Xteink X4 in eine Abfahrtstafel der Wiener Linien verwandelt. Holt die Echtzeitdaten direkt, ohne eigenen Server.
+provider:
+  name: fsocietyipa
+  level: community
+commercial: false
+ai: false
+urls:
+  home: https://github.com/fsocietyipa/WienerLinien-XteinkX4
+  repo: https://github.com/fsocietyipa/WienerLinien-XteinkX4
+access:
+  auth: none
+  license: MIT
+region: Wien
+tags:
+  - öffi
+  - abfahrtstafel
+  - esp32
+  - e-paper
+keywords:
+  - e-ink
+  - e-reader
+  - firmware
+  - crosspoint
+builds_on:
+  - wiener-linien-echtzeit
+since: 2026
+provenance:
+  source: github
+  generated: llm
+  added: 2026-12-24

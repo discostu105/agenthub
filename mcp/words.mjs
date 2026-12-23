@@ -44,7 +44,7 @@ export const SAME = [
   ['ubahn', 'u-bahn', 'subway', 'metro', 'underground'], ['straßenbahn', 'bim', 'tram', 'trams', 'streetcar'], ['bus', 'busse', 'buses'],
   ['zug', 'züge', 'bahn', 'eisenbahn', 'train', 'trains', 'railway', 'rail', 'zugverbindung'],
   ['fahrplan', 'fahrpläne', 'timetable', 'timetables', 'schedule', 'schedules', 'fahrplanauskunft', 'gtfs'],
-  ['abfahrt', 'abfahrten', 'departure', 'departures'], ['echtzeit', 'realtime', 'real-time', 'live'],
+  ['abfahrt', 'abfahrten', 'departure', 'departures', 'leave', 'leaves'], ['echtzeit', 'realtime', 'real-time', 'live'],
   ['haltestelle', 'haltestellen', 'station', 'stations', 'stop', 'stops'], ['störung', 'störungen', 'disruption', 'disruptions', 'outage'],
   ['verbindung', 'verbindungen', 'connection', 'connections', 'route', 'routing'], ['mobilität', 'mobility'],
   ['verkehr', 'traffic'], ['unfall', 'unfälle', 'accident', 'accidents', 'crash', 'crashes'], ['rad', 'fahrrad', 'bike', 'bicycle', 'cycling'], ['parken', 'parking'],

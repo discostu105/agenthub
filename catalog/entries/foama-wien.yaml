@@ -1,0 +1,33 @@
+id: foama-wien
+name: Foama Wien
+type: project
+summary: Abfahrtsmonitor als installierbare Web-App mit Profilen für Wien, Graz, Linz, Salzburg und Innsbruck, dazu eine App für Uhren mit Wear OS. Mit Routenplanung und Störungshinweisen.
+provider:
+  name: andrew01ait
+  level: community
+commercial: false
+ai: false
+urls:
+  home: https://github.com/andrew01ait/foama-wien
+  repo: https://github.com/andrew01ait/foama-wien
+access:
+  auth: none
+region: AT
+tags:
+  - öffi
+  - echtzeit
+  - web-app
+  - smartwatch
+keywords:
+  - pwa
+  - wear os
+  - graz
+  - salzburg
+  - innsbruck
+builds_on:
+  - wiener-linien-echtzeit
+since: 2026
+provenance:
+  source: github
+  generated: llm
+  added: 2026-12-24

@@ -1,0 +1,31 @@
+id: esp32-wiener-linien-display
+name: ESP32 Wiener Linien Display
+type: project
+summary: Abfahrtsanzeige der Wiener Linien auf einem ESP32-S3 mit 4,2 Zoll großem E-Paper. Einstellungen stehen in einer eigenen Datei, der Code bleibt unverändert.
+provider:
+  name: MonsJovis
+  level: community
+commercial: false
+ai: false
+urls:
+  home: https://github.com/MonsJovis/esp32-wiener-linien-display
+  repo: https://github.com/MonsJovis/esp32-wiener-linien-display
+access:
+  auth: none
+region: Wien
+tags:
+  - öffi
+  - abfahrtstafel
+  - esp32
+  - e-paper
+keywords:
+  - e-ink
+  - esp32-s3
+  - diy
+builds_on:
+  - wiener-linien-echtzeit
+since: 2025
+provenance:
+  source: github
+  generated: llm
+  added: 2026-12-24

@@ -1,0 +1,32 @@
+id: eta-cli
+name: eta
+type: project
+summary: Kommandozeilenprogramm, das in vielen Städten die nächsten Abfahrten einer Linie zeigt, auch als JSON für Skripte. In Österreich deckt es Wien und Umgebung über die Wiener Linien ab.
+provider:
+  name: bancsdan
+  level: community
+commercial: false
+ai: false
+urls:
+  home: https://github.com/bancsdan/eta
+  repo: https://github.com/bancsdan/eta
+access:
+  auth: none
+  license: MIT
+region: Wien
+tags:
+  - öffi
+  - echtzeit
+  - cli
+keywords:
+  - terminal
+  - json
+  - departures
+  - multi city
+builds_on:
+  - wiener-linien-echtzeit
+since: 2026
+provenance:
+  source: github
+  generated: llm
+  added: 2026-12-24

@@ -1,0 +1,28 @@
+id: where-to-meet
+name: Where to Meet
+type: project
+summary: "Findet einen Treffpunkt für eine Gruppe, die mit Öffis, Rad oder zu Fuß unterwegs ist: entweder mit der kürzesten Fahrzeit insgesamt oder möglichst fair für alle."
+provider:
+  name: ahamboeck
+  level: community
+commercial: false
+ai: false
+urls:
+  home: https://ahamboeck.github.io/where-to-meet/
+  repo: https://github.com/ahamboeck/where-to-meet
+access:
+  auth: none
+region: Wien
+tags:
+  - öffi
+  - web-app
+  - freizeit
+keywords:
+  - meeting point
+  - treffpunkt
+  - pwa
+since: 2026
+provenance:
+  source: github
+  generated: llm
+  added: 2026-12-24

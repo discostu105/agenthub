@@ -1,0 +1,34 @@
+id: tiny-vienna
+name: Tiny Vienna
+type: project
+summary: "Wien als 3D-Miniatur im Browser: mit Bim und U-Bahn fahren oder als Taube über die Stadt fliegen. Tageszeit und Wetter folgen dem echten Wien, ein Klick auf eine Haltestelle zeigt die nächsten Abfahrten der Wiener Linien."
+provider:
+  name: tinyvienna.at
+  level: community
+ai: false
+urls:
+  home: https://tinyvienna.at/
+access:
+  auth: none
+region: Wien
+tags:
+  - öffi
+  - karten
+  - 3d
+  - web-app
+  - spiel
+keywords:
+  - tinyvienna
+  - tiny wien
+  - miniature city
+  - 3d city model
+  - game
+builds_on:
+  - wiener-linien-echtzeit
+  - wien-ogd
+  - basemap-at
+since: 2026
+provenance:
+  source: submission
+  generated: llm
+  added: 2026-12-24

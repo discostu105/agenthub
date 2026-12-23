@@ -1,0 +1,32 @@
+id: wiener-abfahrten-alexa
+name: Wiener Abfahrten für Alexa
+type: project
+summary: Alexa Skill, der die nächsten Abfahrten der Wiener Öffis ansagt. Haltestellen und Linien werden per Sprache eingerichtet, ohne App und ohne eigenes Konto.
+provider:
+  name: FelixKyven
+  level: community
+commercial: false
+ai: false
+urls:
+  home: https://felixkyven.github.io/wiener-abfahrten/
+  repo: https://github.com/FelixKyven/wiener-abfahrten
+access:
+  auth: none
+  license: MIT
+region: Wien
+tags:
+  - öffi
+  - echtzeit
+  - sprachassistent
+  - smart-home
+keywords:
+  - alexa
+  - voice
+  - skill
+builds_on:
+  - wiener-linien-echtzeit
+since: 2026
+provenance:
+  source: github
+  generated: llm
+  added: 2026-12-24

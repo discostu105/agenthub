@@ -1,0 +1,31 @@
+id: oeffi-spotti
+name: Öffi-Spotti
+type: project
+summary: Störungsradar für Wien als Android-App und Website. Fasst mehrfache Meldungen von Wiener Linien und ÖBB zu einem Eintrag zusammen und zeigt auch Bauarbeiten und Aufzugsausfälle. Noch in Arbeit.
+provider:
+  name: Memes4Phil
+  level: community
+commercial: false
+ai: false
+urls:
+  home: https://github.com/Memes4Phil/oeffi-spotti
+  repo: https://github.com/Memes4Phil/oeffi-spotti
+access:
+  auth: none
+region: Wien
+tags:
+  - öffi
+  - störungen
+  - mobile-app
+keywords:
+  - android
+  - disruptions
+  - aufzug
+builds_on:
+  - wiener-linien-echtzeit
+  - oebb-fahrplanauskunft
+since: 2026
+provenance:
+  source: github
+  generated: llm
+  added: 2026-12-24

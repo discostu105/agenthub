@@ -1,0 +1,33 @@
+id: austria-transit-home-assistant
+name: Austria Transit für Home Assistant
+type: project
+summary: "Integration für Home Assistant mit Abfahrten aus ganz Österreich über die ÖBB-Auskunft: Züge, S-Bahn, Regionalbusse, Wiener Linien und Linz AG. Mit Verspätungen und Richtungsfilter."
+provider:
+  name: nedimat
+  level: community
+commercial: false
+ai: false
+urls:
+  home: https://github.com/nedimat/Austria-Public-Transit-Home-Assistant
+  repo: https://github.com/nedimat/Austria-Public-Transit-Home-Assistant
+access:
+  auth: none
+  license: MIT
+region: AT
+tags:
+  - home-assistant
+  - öffi
+  - bahn
+  - smart-home
+keywords:
+  - hacs
+  - hafas
+  - linz ag
+  - departures
+builds_on:
+  - oebb-fahrplanauskunft
+since: 2026
+provenance:
+  source: github
+  generated: llm
+  added: 2026-12-24

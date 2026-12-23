@@ -1,0 +1,32 @@
+id: wiener-linien-letzte-abfahrten
+name: Wiener Linien Timetables
+type: data-service
+summary: Offene JSON-Datei mit den letzten planmäßigen Abfahrten je Haltestelle, Linie und Richtung im Netz der Wiener Linien. Wird täglich aus den offenen Fahrplandaten neu erzeugt.
+provider:
+  name: eliaslehner
+  level: community
+commercial: false
+ai: false
+urls:
+  home: https://github.com/eliaslehner/WienerLinienTimetables
+  repo: https://github.com/eliaslehner/WienerLinienTimetables
+access:
+  auth: none
+  formats:
+    - JSON
+region: Wien
+tags:
+  - öffi
+  - fahrplan
+  - open-data
+keywords:
+  - nachtverkehr
+  - betriebsschluss
+  - last departure
+  - gtfs
+  - timetable
+since: 2026
+provenance:
+  source: github
+  generated: llm
+  added: 2026-12-24

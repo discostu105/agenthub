@@ -1,0 +1,30 @@
+id: wiener-minutes
+name: Wiener Minutes
+type: project
+summary: Schlanker Abfahrtsmonitor für Wien im Stil eines Terminals, gedacht fürs Handy. Zeigt nur den Countdown und lädt schnell.
+provider:
+  name: omartrj
+  level: community
+commercial: false
+ai: false
+urls:
+  home: https://wminutes.netlify.app/
+  repo: https://github.com/omartrj/wminutes
+access:
+  auth: none
+region: Wien
+tags:
+  - öffi
+  - echtzeit
+  - web-app
+keywords:
+  - terminal
+  - departures
+  - minimal
+builds_on:
+  - wiener-linien-echtzeit
+since: 2025
+provenance:
+  source: github
+  generated: llm
+  added: 2026-12-24

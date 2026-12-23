@@ -1,0 +1,34 @@
+id: eink-frame
+name: eink-frame
+type: project
+summary: Bilderrahmen aus E-Paper, der beim Vorbeigehen aufwacht und Abfahrten der Wiener Linien, Flüge oder Schlagzeilen von orf.at zeigt. Eigene Apps lassen sich ergänzen.
+provider:
+  name: internetztube
+  level: community
+commercial: false
+ai: false
+urls:
+  home: https://frame.k4.at/
+  repo: https://github.com/internetztube/frame
+access:
+  auth: none
+  license: MIT
+region: Wien
+tags:
+  - öffi
+  - infoscreen
+  - esp32
+  - e-paper
+keywords:
+  - e-ink
+  - trmnl
+  - motion sensor
+  - picture frame
+  - diy
+builds_on:
+  - wiener-linien-echtzeit
+since: 2026
+provenance:
+  source: github
+  generated: llm
+  added: 2026-12-24

@@ -1,0 +1,31 @@
+id: abfahrt-android-widget
+name: Abfahrt
+type: project
+summary: "Widgets für Android mit Live-Abfahrten der Wiener Linien: für fixe Haltestellen, für die nächstgelegenen oder für beides zusammen."
+provider:
+  name: JonasLaux
+  level: community
+commercial: false
+ai: false
+urls:
+  home: https://github.com/JonasLaux/abfahrt
+  repo: https://github.com/JonasLaux/abfahrt
+access:
+  auth: none
+  license: MIT
+region: Wien
+tags:
+  - öffi
+  - echtzeit
+  - mobile-app
+keywords:
+  - android
+  - widget
+  - homescreen
+builds_on:
+  - wiener-linien-echtzeit
+since: 2026
+provenance:
+  source: github
+  generated: llm
+  added: 2026-12-24

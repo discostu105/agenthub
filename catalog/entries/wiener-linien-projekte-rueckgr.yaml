@@ -1,0 +1,31 @@
+id: wiener-linien-projekte-rueckgr
+name: Wiener Linien Projekte von rueckgr.at
+type: project
+summary: "Mehrere Werkzeuge auf Basis der offenen Daten der Wiener Linien: aktuelle Störungen auch als RSS-Feed, ein Störungsarchiv, eine Karte und ein Abfahrtsmonitor."
+provider:
+  name: Paul Staroch
+  level: community
+commercial: false
+ai: false
+urls:
+  home: https://rueckgr.at/wienerlinien/
+  repo: https://github.com/paulchen/wienerlinien
+access:
+  auth: none
+region: Wien
+tags:
+  - öffi
+  - störungen
+  - web-app
+keywords:
+  - rss
+  - störungsarchiv
+  - abfahrtsmonitor
+  - disruptions
+builds_on:
+  - wiener-linien-echtzeit
+since: 2019
+provenance:
+  source: github
+  generated: llm
+  added: 2026-12-24

@@ -1,0 +1,27 @@
+id: glei
+name: glei
+type: project
+summary: iPhone-Widget für die eigenen Strecken mit Zug, Bus oder Bim, samt Gleis und Verspätung. Erkennt den Standort und zeigt die passende Strecke. Privates Projekt ohne Verbindung zu den ÖBB.
+provider:
+  name: Bernhard Mayr
+  level: community
+ai: false
+urls:
+  home: https://apps.apple.com/at/app/glei/id6837429163
+access:
+  auth: none
+region: AT
+tags:
+  - öffi
+  - bahn
+  - mobile-app
+keywords:
+  - iphone
+  - ios
+  - widget
+  - pendeln
+since: 2026
+provenance:
+  source: seed
+  generated: llm
+  added: 2026-12-24

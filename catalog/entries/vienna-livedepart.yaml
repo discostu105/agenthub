@@ -1,0 +1,30 @@
+id: vienna-livedepart
+name: Vienna LiveDepart
+type: project
+summary: Eigenständige App für Uhren mit Wear OS. Findet die nächste Haltestelle der Wiener Linien und zeigt den Countdown bis zur Abfahrt.
+provider:
+  name: walzen-group
+  level: community
+commercial: false
+ai: false
+urls:
+  home: https://github.com/walzen-group/vienna-livedepart
+  repo: https://github.com/walzen-group/vienna-livedepart
+access:
+  auth: none
+region: Wien
+tags:
+  - öffi
+  - echtzeit
+  - smartwatch
+keywords:
+  - wear os
+  - android
+  - watch
+builds_on:
+  - wiener-linien-echtzeit
+since: 2026
+provenance:
+  source: github
+  generated: llm
+  added: 2026-12-24

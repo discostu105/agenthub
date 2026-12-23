@@ -1,0 +1,32 @@
+id: wiener-linien-epaper
+name: wiener-linien-epaper
+type: project
+summary: Abfahrtsmonitor der Wiener Linien für den Raspberry Pi mit kleinem E-Paper-Display. Zeigt Countdown und Störungsmeldungen und hält Daten für Ausfälle der Verbindung vor.
+provider:
+  name: R4cc
+  level: community
+commercial: false
+ai: false
+urls:
+  home: https://github.com/R4cc/wiener-linien-epaper
+  repo: https://github.com/R4cc/wiener-linien-epaper
+access:
+  auth: none
+  license: GPL-3.0
+region: Wien
+tags:
+  - öffi
+  - abfahrtstafel
+  - raspberry-pi
+  - e-paper
+keywords:
+  - waveshare
+  - e-ink
+  - diy
+builds_on:
+  - wiener-linien-echtzeit
+since: 2026
+provenance:
+  source: github
+  generated: llm
+  added: 2026-12-24

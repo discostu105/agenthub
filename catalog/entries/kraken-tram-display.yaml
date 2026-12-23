@@ -1,0 +1,32 @@
+id: kraken-tram-display
+name: Kraken Tram Display
+type: project
+summary: Zeigt Abfahrten der Wiener Linien auf dem runden Display der PC-Wasserkühlung NZXT Kraken. Ein Assistent hilft beim Auswählen von Station und Linien.
+provider:
+  name: sorrovvs
+  level: community
+commercial: false
+ai: false
+urls:
+  home: https://github.com/sorrovvs/kraken-tram-display
+  repo: https://github.com/sorrovvs/kraken-tram-display
+access:
+  auth: none
+  license: MIT
+region: Wien
+tags:
+  - öffi
+  - abfahrtstafel
+  - desktop
+keywords:
+  - nzxt
+  - kraken
+  - lcd
+  - pc
+builds_on:
+  - wiener-linien-echtzeit
+since: 2026
+provenance:
+  source: github
+  generated: llm
+  added: 2026-12-24

@@ -1,0 +1,33 @@
+id: node-wili
+name: wili für Node.js
+type: project
+summary: Bibliothek für Node.js zur Echtzeit-Schnittstelle der Wiener Linien. Liefert Abfahrten der nächsten 70 Minuten je Haltestelle, samt Angaben zur Barrierefreiheit.
+provider:
+  name: idleberg
+  level: community
+commercial: false
+ai: false
+urls:
+  home: https://github.com/idleberg/node-wili
+  repo: https://github.com/idleberg/node-wili
+access:
+  auth: none
+  license: MIT
+region: Wien
+tags:
+  - öffi
+  - echtzeit
+  - bibliothek
+  - javascript
+keywords:
+  - npm
+  - nodejs
+  - typescript
+  - api client
+builds_on:
+  - wiener-linien-echtzeit
+since: 2018
+provenance:
+  source: github
+  generated: llm
+  added: 2026-12-24

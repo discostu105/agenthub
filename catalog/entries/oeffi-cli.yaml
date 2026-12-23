@@ -1,0 +1,34 @@
+id: oeffi-cli
+name: oeffi CLI
+type: project
+summary: Schneller Routenplaner für die Kommandozeile mit Fahrplänen von Wiener Linien und ÖBB. Rechnet am eigenen Gerät, findet auch Adressen und Orte und lässt sich als Werkzeug für KI-Agenten einbinden.
+provider:
+  name: ilosamos
+  level: community
+commercial: false
+ai: false
+urls:
+  home: https://github.com/ilosamos/oeffi
+  repo: https://github.com/ilosamos/oeffi
+access:
+  auth: none
+  license: MIT
+region: Wien
+tags:
+  - öffi
+  - fahrplan
+  - cli
+  - rust
+keywords:
+  - raptor
+  - gtfs
+  - routing
+  - offline
+  - agent skill
+builds_on:
+  - oebb-open-data
+since: 2026
+provenance:
+  source: github
+  generated: llm
+  added: 2026-12-24

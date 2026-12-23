@@ -1,0 +1,32 @@
+id: abfahrtsmonitor-wiener-oeffis-tv
+name: Abfahrtsmonitor für Wiener Öffis
+type: project
+summary: Macht aus einem Fernseher eine Abfahrtstafel für die Haltestellen in der Nähe, für Zuhause, Stiegenhaus, Verein oder Büro. Auf Wunsch mit großer Schrift, hohem Kontrast und auf Englisch.
+provider:
+  name: oeffifan
+  level: community
+commercial: false
+ai: false
+urls:
+  home: https://github.com/oeffifan/monitor
+  repo: https://github.com/oeffifan/monitor
+access:
+  auth: none
+  license: MIT
+region: Wien
+tags:
+  - öffi
+  - infoscreen
+  - echtzeit
+keywords:
+  - fernseher
+  - tv
+  - kiosk
+  - carsharing
+builds_on:
+  - wiener-linien-echtzeit
+since: 2026
+provenance:
+  source: github
+  generated: llm
+  added: 2026-12-24

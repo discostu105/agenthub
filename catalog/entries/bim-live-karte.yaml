@@ -1,0 +1,31 @@
+id: bim-live-karte
+name: Bim
+type: project
+summary: Live-Karte für Straßenbahn, Bus, U-Bahn und S-Bahn in Wien. Die Positionen werden aus Fahrplan, Gleisverlauf und gemeldeten Verspätungen berechnet, weil die Wiener Linien keine veröffentlichen.
+provider:
+  name: nenadmarinkovic
+  level: community
+commercial: false
+ai: false
+urls:
+  home: https://bim.nenadmarinkovic.com/
+  repo: https://github.com/nenadmarinkovic/bim
+access:
+  auth: none
+region: Wien
+tags:
+  - öffi
+  - karten
+  - web-app
+keywords:
+  - live map
+  - vehicle positions
+  - gtfs
+builds_on:
+  - wiener-linien-echtzeit
+  - wien-ogd
+since: 2026
+provenance:
+  source: github
+  generated: llm
+  added: 2026-12-24

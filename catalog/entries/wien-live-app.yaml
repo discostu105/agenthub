@@ -1,0 +1,28 @@
+id: wien-live-app
+name: Wien Live
+type: project
+summary: iPhone-App, die Abfahrten von U-Bahn, S-Bahn, Bim und Bus am Sperrbildschirm zeigt, auf Wunsch automatisch zu festen Zeiten. Auch als Widget und auf der Apple Watch.
+provider:
+  name: Peter Edlinger
+  level: community
+ai: false
+urls:
+  home: https://apps.apple.com/at/app/wien-live/id6825044801
+access:
+  auth: none
+region: Wien
+tags:
+  - öffi
+  - echtzeit
+  - mobile-app
+keywords:
+  - iphone
+  - ios
+  - live activity
+  - apple watch
+  - widget
+since: 2026
+provenance:
+  source: seed
+  generated: llm
+  added: 2026-12-24

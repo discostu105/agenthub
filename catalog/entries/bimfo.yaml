@@ -1,0 +1,34 @@
+id: bimfo
+name: Bimfo
+type: project
+summary: Abfahrtsmonitor im Gehäuse aus dem 3D-Drucker, einem Nachbau der klassischen Wiener Haltestellenanzeige im Maßstab 1:15. Zeigt Wiener Linien und ÖBB und wird am Handy eingerichtet.
+provider:
+  name: livus
+  level: community
+commercial: false
+ai: false
+urls:
+  home: https://livus.github.io/bimfo/
+  repo: https://github.com/livus/bimfo
+access:
+  auth: none
+  license: MIT
+region: Wien
+tags:
+  - öffi
+  - abfahrtstafel
+  - esp32
+  - 3d-druck
+keywords:
+  - 3d printing
+  - waveshare
+  - esp32-s3
+  - diy
+builds_on:
+  - wiener-linien-echtzeit
+  - oebb-fahrplanauskunft
+since: 2026
+provenance:
+  source: github
+  generated: llm
+  added: 2026-12-24

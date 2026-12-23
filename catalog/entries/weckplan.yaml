@@ -1,0 +1,30 @@
+id: weckplan
+name: WeckPlan
+type: project
+summary: Android-Wecker für Schülerinnen und Schüler, der aus Stundenplan (WebUntis) und Öffi-Verbindung ausrechnet, wann man aufstehen muss. Kennt unter anderem Wiener Linien und ÖBB.
+provider:
+  name: DerRealeHier
+  level: community
+commercial: false
+ai: false
+urls:
+  home: https://github.com/DerRealeHier/WeckPlan
+  repo: https://github.com/DerRealeHier/WeckPlan
+access:
+  auth: none
+  license: MIT
+region: AT
+tags:
+  - öffi
+  - mobile-app
+  - schulen
+keywords:
+  - android
+  - webuntis
+  - alarm
+  - wecker
+since: 2026
+provenance:
+  source: github
+  generated: llm
+  added: 2026-12-24

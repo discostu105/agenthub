@@ -1,0 +1,32 @@
+id: bim-live-wien
+name: Bim Live Wien
+type: project
+summary: 3D-Karte, auf der die Wiener Straßenbahnen auf ihren echten Gleisen fahren. Als Hintergrund dient ein Stadtmodell aus offenen Daten der Stadt Wien. Zum Selbstveröffentlichen gedacht.
+provider:
+  name: NeonPC1337
+  level: community
+commercial: false
+ai: false
+urls:
+  home: https://github.com/NeonPC1337/bim-live-wien
+  repo: https://github.com/NeonPC1337/bim-live-wien
+access:
+  auth: none
+region: Wien
+tags:
+  - öffi
+  - karten
+  - web-app
+  - 3d
+keywords:
+  - tram
+  - live map
+  - 3d city model
+builds_on:
+  - wiener-linien-echtzeit
+  - wien-ogd
+since: 2026
+provenance:
+  source: github
+  generated: llm
+  added: 2026-12-24

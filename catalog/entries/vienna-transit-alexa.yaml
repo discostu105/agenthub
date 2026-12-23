@@ -1,0 +1,32 @@
+id: vienna-transit-alexa
+name: Vienna Transit für Alexa
+type: project
+summary: Alexa Skill für die Wiener Linien auf Englisch und brasilianischem Portugiesisch. Sagt die nächsten Abfahrten an und merkt sich die Haltestellen für Zuhause und Arbeit.
+provider:
+  name: guilhermeprokisch
+  level: community
+commercial: false
+ai: false
+urls:
+  home: https://github.com/guilhermeprokisch/vienna-transit-alexa
+  repo: https://github.com/guilhermeprokisch/vienna-transit-alexa
+access:
+  auth: none
+  license: MIT
+region: Wien
+tags:
+  - öffi
+  - echtzeit
+  - sprachassistent
+keywords:
+  - alexa
+  - voice
+  - skill
+  - english
+builds_on:
+  - wiener-linien-echtzeit
+since: 2026
+provenance:
+  source: github
+  generated: llm
+  added: 2026-12-24

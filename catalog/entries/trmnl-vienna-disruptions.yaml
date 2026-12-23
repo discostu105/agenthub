@@ -1,0 +1,33 @@
+id: trmnl-vienna-disruptions
+name: Störungen der Wiener Linien für TRMNL
+type: project
+summary: Plugin für das E-Paper-Display TRMNL, das aktuelle Störungen auf ausgewählten Linien der Wiener Linien zeigt. Meldungen lassen sich nach Haltestelle und Stichwort filtern.
+provider:
+  name: Macusercom
+  level: community
+commercial: false
+ai: false
+urls:
+  home: https://github.com/Macusercom/TRMNL-Vienna-Public-Transport-Disruptions
+  repo: https://github.com/Macusercom/TRMNL-Vienna-Public-Transport-Disruptions
+access:
+  auth: none
+  license: MIT
+region: Wien
+tags:
+  - öffi
+  - störungen
+  - infoscreen
+  - e-paper
+keywords:
+  - trmnl
+  - e-ink
+  - disruptions
+  - recipe
+builds_on:
+  - wiener-linien-echtzeit
+since: 2026
+provenance:
+  source: github
+  generated: llm
+  added: 2026-12-24

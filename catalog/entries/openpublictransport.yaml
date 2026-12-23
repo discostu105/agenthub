@@ -1,0 +1,35 @@
+id: openpublictransport
+name: openpublictransport
+type: project
+summary: Integration für Home Assistant mit Abfahrten und Verbindungssuche für 59 Verkehrsanbieter in mehreren Ländern. Für Österreich sind Wiener Linien, ÖBB und die Verkehrsauskunft Österreich dabei.
+provider:
+  name: NerdySoftPaw
+  level: community
+commercial: false
+ai: false
+urls:
+  home: https://openpublictransport.net
+  repo: https://github.com/NerdySoftPaw/openpublictransport
+access:
+  auth: none
+  license: MIT
+region: AT
+tags:
+  - home-assistant
+  - öffi
+  - bahn
+  - smart-home
+keywords:
+  - hacs
+  - trip planner
+  - departures
+  - europe
+builds_on:
+  - wiener-linien-echtzeit
+  - oebb-fahrplanauskunft
+  - verkehrsauskunft-oesterreich-vao
+since: 2026
+provenance:
+  source: github
+  generated: llm
+  added: 2026-12-24

@@ -1,0 +1,29 @@
+id: uhrschnell
+name: Uhrschnell
+type: project
+summary: iPhone-App für Abfahrten der Wiener Linien in der Nähe, samt Gehzeit zur Haltestelle. Zeigt auch, ob das Fahrzeug eine Klapprampe hat und klimatisiert ist. Ohne Konto.
+provider:
+  name: Stefan Poremba
+  level: community
+ai: false
+urls:
+  home: https://apps.apple.com/at/app/uhrschnell-%C3%B6ffis-in-wien/id6762080819
+access:
+  auth: none
+region: Wien
+tags:
+  - öffi
+  - echtzeit
+  - mobile-app
+keywords:
+  - iphone
+  - ios
+  - barrierefrei
+  - klimaanlage
+builds_on:
+  - wiener-linien-echtzeit
+since: 2026
+provenance:
+  source: seed
+  generated: llm
+  added: 2026-12-24

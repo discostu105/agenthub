@@ -1,0 +1,32 @@
+id: wienerlinien-net
+name: WienerLinien.NET
+type: project
+summary: Bibliothek für .NET zur Schnittstelle der Wiener Linien, erhältlich über NuGet. Stand 2017, damals war noch ein API-Schlüssel nötig.
+provider:
+  name: KarimDarwish
+  level: community
+commercial: false
+ai: false
+urls:
+  home: https://github.com/KarimDarwish/WienerLinien.NET
+  repo: https://github.com/KarimDarwish/WienerLinien.NET
+access:
+  auth: none
+  license: MIT
+region: Wien
+tags:
+  - öffi
+  - echtzeit
+  - bibliothek
+  - dotnet
+keywords:
+  - nuget
+  - csharp
+  - api client
+builds_on:
+  - wiener-linien-echtzeit
+since: 2016
+provenance:
+  source: github
+  generated: llm
+  added: 2026-12-24

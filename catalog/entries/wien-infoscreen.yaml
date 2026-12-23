@@ -1,0 +1,33 @@
+id: wien-infoscreen
+name: wien-infoscreen
+type: project
+summary: "Ruhiger Infoscreen fürs Vorzimmer: Abfahrten der Wiener Linien mit Ampelfarben, ob sie sich noch ausgehen, dazu Leihräder, Wetter, Luftqualität und Pollen. Eine einzige statische Seite."
+provider:
+  name: funkekaiser
+  level: community
+commercial: false
+ai: false
+urls:
+  home: https://github.com/funkekaiser/wien-infoscreen
+  repo: https://github.com/funkekaiser/wien-infoscreen
+access:
+  auth: none
+  license: GPL-3.0
+region: Wien
+tags:
+  - öffi
+  - infoscreen
+  - wetter
+  - smart-home
+keywords:
+  - kiosk
+  - pollen
+  - citybike
+  - air quality
+builds_on:
+  - wiener-linien-echtzeit
+since: 2026
+provenance:
+  source: github
+  generated: llm
+  added: 2026-12-24

@@ -1,0 +1,31 @@
+id: crosswise
+name: Crosswise
+type: project
+summary: Navigation für blinde, sehbehinderte und mobilitätseingeschränkte Menschen in Wien. Sucht den Weg mit den sichersten Straßenübergängen und sagt jeden davon an. Entstanden bei einem Hackathon.
+provider:
+  name: ardapkr
+  level: community
+commercial: false
+ai: true
+urls:
+  home: https://crosswise-woad.vercel.app/
+  repo: https://github.com/ardapkr/crosswise
+access:
+  auth: none
+  license: MIT
+region: Wien
+tags:
+  - öffi
+  - barrierefreiheit
+  - karten
+  - web-app
+keywords:
+  - accessibility
+  - blind
+  - wheelchair
+  - hackathon
+since: 2026
+provenance:
+  source: github
+  generated: llm
+  added: 2026-12-24

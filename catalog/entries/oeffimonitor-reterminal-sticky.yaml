@@ -1,0 +1,32 @@
+id: oeffimonitor-reterminal-sticky
+name: Öffimonitor für reTerminal Sticky
+type: project
+summary: Firmware, die das magnetische E-Paper-Display reTerminal Sticky zum Abfahrtsmonitor für Wiener Linien und ÖBB macht. WLAN und Haltestellen werden direkt am Touchscreen gewählt.
+provider:
+  name: jakroniker
+  level: community
+commercial: false
+ai: false
+urls:
+  home: https://github.com/jakroniker/offimonitor
+  repo: https://github.com/jakroniker/offimonitor
+access:
+  auth: none
+region: Wien
+tags:
+  - öffi
+  - abfahrtstafel
+  - esp32
+  - e-paper
+keywords:
+  - seeed studio
+  - e-ink
+  - firmware
+builds_on:
+  - wiener-linien-echtzeit
+  - oebb-fahrplanauskunft
+since: 2026
+provenance:
+  source: github
+  generated: llm
+  added: 2026-12-24
