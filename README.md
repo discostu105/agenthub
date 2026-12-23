@@ -149,7 +149,7 @@ Der Zwischenspeicher lebt nur im Speicher einer Worker-Instanz. Live-Abfragen si
 
 **Einstieg** (`/einstieg/`, `scripts/einstieg.mjs`): erklärt KI-Agenten für Menschen ohne Vorwissen. Tarife und Verfügbarkeit der Anbieter in `TOOLS` sind von Hand geprüft und erneuern sich nicht von selbst. Wer sie nachprüft, setzt `checked` neu. Nach 180 Tagen weist die Seite selbst auf ihr Alter hin.
 
-**Vorschaubilder** (`scripts/vorschau.mjs`): Beim Bauen entstehen unter `/vorschau/` die Bilder, die X, WhatsApp und andere beim Teilen eines Links zeigen: eines für jedes Beispiel und ein allgemeines für alle übrigen Seiten.
+**Vorschaubilder** (`scripts/vorschau.mjs`): Beim Bauen entstehen unter `/vorschau/` die Bilder, die X, WhatsApp und andere beim Teilen eines Links zeigen: eines für jedes Beispiel, eines für den Einstieg und ein allgemeines für alle übrigen Seiten.
 
 **Gemeindeseiten** (`/ort/<name>/`, `api/v1/orte/<kennziffer>.json`): zeigen je Gemeinde und Wiener Bezirk, welche Daten es gibt, was fehlt und welche Fragen man damit beantworten kann.
 

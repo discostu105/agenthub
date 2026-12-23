@@ -92,10 +92,24 @@ ${bars(list.map((r) => ({ label: `${part(r).n}.`, value: r.per_10000 })), { top:
 }
 
 // The images as SVG, each with a text for people who cannot see it.
+// One question on its way through an agent: the difference to a chatbot at a glance.
+function intro() {
+  const steps = ['Ort finden', 'Preise abfragen', 'Vergleichen'];
+  const width = 336, gap = 32;
+  return frame(`${text(64, 184, 68, 'KI-Agenten einfach erklärt', { bold: true })}
+${text(64, 234, 30, 'Für alle, die bisher nur ChatGPT kennen', { fill: C.muted })}
+<rect x="64" y="284" width="1072" height="84" rx="20" fill="#131a2e" stroke="${C.line}" stroke-width="2"/>${text(96, 337, 32, '„Wo tanke ich rund um Hartberg am günstigsten?“')}
+${steps.map((label, i) => {
+    const x = 64 + i * (width + gap);
+    return `<path d="${i ? `M${x - gap} 452H${x}` : `M${x + 44} 368V410`}" stroke="${C.lamp}" stroke-width="3"/><rect x="${x}" y="410" width="${width}" height="84" rx="20" fill="#131a2e" stroke="${C.lamp}" stroke-width="2"/><circle cx="${x + 44}" cy="452" r="20" fill="${C.lamp}"/>${text(x + 44, 461, 26, String(i + 1), { bold: true, fill: C.night, anchor: 'middle' })}${text(x + 80, 463, 30, label, { bold: true })}`;
+  }).join('')}`);
+}
+
 export function previewSvgs({ examples, count, map }) {
   const f = climateFacts(examples.hitzetage.rows), s = schoolFacts(examples['erste-klasse'].rows);
   return {
     start: { svg: start({ count, map }), alt: 'Karte von Österreich bei Nacht mit einem Lichtpunkt für jede Gemeinde, die offene Daten veröffentlicht' },
+    einstieg: { svg: intro(), alt: 'KI-Agenten einfach erklärt: Auf die Frage nach der günstigsten Tankstelle findet ein Agent den Ort, fragt die Preise ab und vergleicht sie' },
     hitzetage: { svg: hot(examples.hitzetage), alt: `Balkendiagramm der Hitzetage in Linz: bis 1990 im Schnitt ${de(f.early.hot, 1)} pro Jahr, ${f.from} bis ${f.lastFull} ${de(f.late.hot, 1)}` },
     'erste-klasse': { svg: school(examples['erste-klasse']), alt: `Balkendiagramm: zuletzt im Schnitt ${de(s.recent)} Kinder in der ersten Klasse in Navis, ${s.end.year} werden ${de(s.end.children)} schulpflichtig` },
     verordnungen: { svg: fees(), alt: 'Tabelle mit alten und neuen Gebühren in Navis für Restmüll, Kanal und Wasser' },

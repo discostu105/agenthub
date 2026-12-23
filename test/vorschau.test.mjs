@@ -9,7 +9,7 @@ const svgs = previewSvgs({ examples: readJson(join(CATALOG, 'beispiele.json')), 
 
 test('preview images have the size that services expect, and stay small', () => {
   const images = renderPreviews(svgs);
-  assert.deepEqual(Object.keys(images), ['start', 'hitzetage', 'erste-klasse', 'verordnungen', 'trinkbrunnen']);
+  assert.deepEqual(Object.keys(images), ['start', 'einstieg', 'hitzetage', 'erste-klasse', 'verordnungen', 'trinkbrunnen']);
   for (const { png, alt } of Object.values(images)) {
     assert.deepEqual([png.readUInt32BE(16), png.readUInt32BE(20)], [SIZE.width, SIZE.height]);
     assert.ok(png.length < 1e6 && alt);

@@ -45,6 +45,7 @@ export function introPage({ h, items, mcpUrl, now = new Date() }) {
     description: 'Du kennst ChatGPT und willst wissen, was KI-Agenten sind? Begriffe, Anbieter und drei Aufgaben zum Ausprobieren mit Daten aus Österreich. Ohne Vorwissen.',
     root: '../',
     active: 'einstieg',
+    image: 'einstieg',
     body: sub({
       root: '../',
       title: 'KI-Agenten einfach erklärt',
