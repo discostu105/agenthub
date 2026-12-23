@@ -53,7 +53,22 @@ test('Index: jede Zeile sagt, wohin sie führt', () => {
   assert.equal(kind('Gutachten zum Voranschlag', 'PDF', null), 'dokument');
   assert.equal(kind('Bäume', 'PDF', 'CSV'), 'daten');
   assert.equal(kind('Bäume', null), 'unklar');
+  assert.equal(kind('Stadtrecht', 'ODT'), 'dokument');
+  assert.equal(formatName('external', 'https://x.at/bericht.pdf'), 'PDF', 'sagt nichts über das Format');
   assert.equal(kind('Bäume'), 'ohne_link');
+});
+
+test('Index: Beschreibungen und verpackte Dokumente gelten nicht als Daten', () => {
+  const cloud = (n, format) => ({ url: `https://ooe.gemeindecloud.at/s/${n}`, format });
+  const both = [cloud(1, 'JSON'), cloud(2, 'PDF')];
+  assert.deepEqual([kindOf('Werkvertrag', both), mainFile(both)], ['dokument', both[1].url]);
+  const only = [cloud(1, 'JSON')];
+  assert.deepEqual([kindOf('Werkvertrag', only), mainFile(only)], ['unklar', null]);
+  const table = [cloud(1, 'JSON'), cloud(2, 'XLSX')];
+  assert.deepEqual([kindOf('Wahlergebnis', table), mainFile(table)], ['daten', table[1].url]);
+  const packed = [{ url: 'https://ifg.datenservices.gv.at/dl/1', format: 'ZIP' }];
+  assert.deepEqual([kindOf('Gutachten', packed), mainFile(packed)], ['dokument', packed[0].url]);
+  assert.equal(kindOf('Bezirke', [{ url: 'https://e-gov.ooe.gv.at/bezirke.zip', format: 'ZIP' }]), 'daten');
 });
 
 test('Index: Tage und Lizenzen in einer Schreibweise', () => {

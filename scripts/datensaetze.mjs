@@ -21,14 +21,14 @@ export const isPublicUrl = (url) => isPublicHttpsUrl(String(url).replace(/^http:
 
 // The portal writes the same format in several ways, and leaves it out for one file in sixteen.
 const FORMATS = {
-  'ESRI SHAPE': 'SHP', SHAPE: 'SHP', SHAPEFILE: 'SHP', 'EXCEL XLSX': 'XLSX', 'EXCEL XLS': 'XLS', 'PLAIN TEXT': 'TXT', GEOPACKAGE: 'GPKG', JPEG: 'JPG', TIF: 'TIFF', HTM: 'HTML',
+  'ESRI SHAPE': 'SHP', SHAPE: 'SHP', SHAPEFILE: 'SHP', 'EXCEL XLSX': 'XLSX', 'EXCEL XLS': 'XLS', 'PLAIN TEXT': 'TXT', GEOPACKAGE: 'GPKG', JPEG: 'JPG', TIF: 'TIFF', HTM: 'HTML', XHTML: 'HTML', SHTML: 'HTML', 'POWERPOINT PPTX': 'PPTX',
   'XYZ CHEMICAL FILE': 'XYZ', 'WORD DOCX': 'DOCX', 'WORD DOC': 'DOC', DBASE: 'DBF', 'ATOM FEED': 'ATOM', 'RSS FEED': 'RSS', 'CSV-DATEI': 'CSV',
 };
 // Endings of programs on a server say nothing about what they deliver.
 const PROGRAMS = new Set(['PHP', 'ASHX', 'ASP', 'ASPX', 'JSP', 'WXE', 'SEARCH']);
 export function formatName(label, url = '') {
   const ending = /\.([a-z][a-z0-9]{1,7})$/i.exec(URL.parse(url)?.pathname ?? '')?.[1].toUpperCase();
-  const name = clean(label, 40).toUpperCase().replace(/^\./, '').replace(/\s*\(W[FM]S\)$/, '') || (PROGRAMS.has(ending) ? '' : ending);
+  const name = clean(label, 40).toUpperCase().replace(/^\./, '').replace(/\s*\(W[FM]S\)$/, '').replace(/^EXTERNAL$/, '') || (PROGRAMS.has(ending) ? '' : ending);
   return name ? FORMATS[name] ?? name : null;
 }
 
@@ -48,9 +48,13 @@ export function filesOf(raw) {
 // Others add a description or a picture, or the parts that belong to a shapefile.
 const CODE_LIST = /_(?:HEADER|C-[^/]*)\.csv$/i;
 const PARTS = new Set(['SHX', 'PRJ', 'CPG', 'TFW', 'XSD']);
-const READING = new Set(['PDF', 'HTML', 'DOC', 'DOCX', 'PPTX', 'TXT', 'PNG', 'JPG', 'GIF', 'SVG', 'WMS']);
-const isData = (f) => Boolean(f.format) && !READING.has(f.format);
-const ownFiles = (files) => files.filter((f) => !CODE_LIST.test(f.url) && !PARTS.has(f.format));
+const READING = new Set(['PDF', 'HTML', 'DOC', 'DOCX', 'ODT', 'ODF', 'RTF', 'PPTX', 'ODP', 'TXT', 'PNG', 'JPG', 'GIF', 'SVG', 'WMS']);
+// Two servers for documents that public bodies have to publish. The cloud of the municipalities puts a JSON or XML file with
+// title and keywords next to each document, the server of the federation packs its documents into ZIP files.
+const DESCRIBES = (f) => /^https?:\/\/[^/]+\.gemeindecloud\.at\//i.test(f.url) && (f.format === 'JSON' || f.format === 'XML');
+const PACKED = (f) => /^https?:\/\/ifg\.datenservices\.gv\.at\//i.test(f.url) && f.format === 'ZIP';
+const isData = (f) => Boolean(f.format) && !READING.has(f.format) && !PACKED(f);
+const ownFiles = (files) => files.filter((f) => !CODE_LIST.test(f.url) && !PARTS.has(f.format) && !DESCRIBES(f));
 // Several files of one format are several parts or years. Picking one of them would be a guess, so there is no answer then.
 export function mainFile(files) {
   const own = ownFiles(files);
