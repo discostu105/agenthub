@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { candidates, describe, published, reusable, reuseOf } from '../scripts/bausteine.mjs';
+import { candidates, describe, published, reusable, reuseOf, signedBy } from '../scripts/bausteine.mjs';
 import { blockRow, blocksFor, groupBlocks, licenceHint, useSection } from '../scripts/bausteinseiten.mjs';
 import { assemble } from '../scripts/build.mjs';
 import { createSearch, buildIndex } from '../mcp/search.mjs';
@@ -15,15 +15,25 @@ test('package names come from the manifests first, private packages are left out
   assert.deepEqual(found, [{ registry: 'pypi', name: 'zamg' }, { registry: 'pypi', name: 'andere' }, { registry: 'npm', name: '@me/server' }]);
 });
 
-const pypi = (name, repository, link = 'https://github.com/me/zamg') => ({
-  [`https://pypi.org/pypi/${name}/json`]: { info: { version: '0.8.0', project_urls: { Repository: link } }, urls: [{ filename: 'x.whl' }] },
-  ...(repository ? { [`https://pypi.org/integrity/${name}/0.8.0/x.whl/provenance`]: { attestation_bundles: [{ publisher: { kind: 'GitHub', repository } }] } } : {}),
-});
-const npm = (name, repository) => ({
-  [`https://registry.npmjs.org/${name}/latest`]: { version: '1.0.0', bin: { x: 'x.js' }, repository: { url: 'git+https://github.com/me/ris.git' }, dist: repository ? { attestations: {} } : {} },
-  [`https://registry.npmjs.org/-/npm/v1/attestations/${name}@1.0.0`]: { attestations: [{ predicateType: 'https://slsa.dev/provenance/v1', bundle: { dsseEnvelope: { payload: Buffer.from(JSON.stringify({ predicate: { buildDefinition: { externalParameters: { workflow: { repository } } } } })).toString('base64') } } }] },
+const pypi = (name, ...repos) => Object.fromEntries([
+  [`https://pypi.org/pypi/${name}/json`, { info: { version: '0.8.0', project_urls: { Repository: 'https://github.com/me/zamg' } }, urls: repos.map((_, i) => ({ filename: `x${i}.whl` })) }],
+  ...repos.map((repository, i) => [`https://pypi.org/integrity/${name}/0.8.0/x${i}.whl/provenance`, repository && { attestation_bundles: [{ publisher: { kind: 'GitHub', repository } }] }]),
+]);
+// The two certificate extensions that matter, encoded the way Sigstore does.
+const extension = (n, text) => [0x06, 0x0a, 0x2b, 0x06, 0x01, 0x04, 0x01, 0x83, 0xbf, 0x30, 0x01, n, 0x04, text.length + 2, 0x0c, text.length, ...Buffer.from(text)];
+const certificate = (repository, issuer = 'https://token.actions.githubusercontent.com') => ({ certificate: { rawBytes: Buffer.from([0x30, 0x10, ...extension(8, issuer), ...extension(12, repository)]).toString('base64') } });
+const npm = (name, repository, { claims = repository, digest = 'ab' } = {}) => ({
+  [`https://registry.npmjs.org/${name}/latest`]: { version: '1.0.0', bin: { x: 'x.js' }, repository: { url: 'git+https://github.com/me/ris.git' }, dist: { integrity: `sha512-${Buffer.from('ab', 'hex').toString('base64')}`, ...(repository ? { attestations: {} } : {}) } },
+  [`https://registry.npmjs.org/-/npm/v1/attestations/${name}@1.0.0`]: repository && { attestations: [{ predicateType: 'https://slsa.dev/provenance/v1', bundle: { verificationMaterial: certificate(repository), dsseEnvelope: { payload: Buffer.from(JSON.stringify({ subject: [{ digest: { sha512: digest } }], predicate: { buildDefinition: { externalParameters: { workflow: { repository: claims } } } } })).toString('base64') } } }] },
 });
 const from = (answers) => async (url) => answers[url] ?? null;
+
+test('the signing repository is read from the certificate', () => {
+  assert.equal(signedBy(certificate('https://github.com/me/ris')), 'me/ris');
+  assert.equal(signedBy(certificate('https://github.com/me/ris', 'https://accounts.google.com')), null);
+  assert.equal(signedBy(certificate('https://gitlab.com/me/ris')), null);
+  assert.equal(signedBy({}), null);
+});
 
 test('a package needs proof that this repository built it, a link back is not enough', async () => {
   const ask = (repo, registry, name, answers) => published(repo, [{ registry, name }], from(answers));
@@ -31,9 +41,14 @@ test('a package needs proof that this repository built it, a link back is not en
   // Somebody registers a free name and claims our repository: linked, but not built there.
   assert.equal(await ask('me/zamg', 'pypi', 'zamg', pypi('zamg', null)), null);
   assert.equal(await ask('me/zamg', 'pypi', 'zamg', pypi('zamg', 'boese/zamg')), null);
+  assert.equal(await ask('me/zamg', 'pypi', 'zamg', pypi('zamg', 'me/zamg', null)), null, 'one file without proof');
+  assert.equal(await ask('me/zamg', 'pypi', 'zamg', pypi('zamg', 'me/zamg', 'boese/zamg')), null);
   assert.equal((await ask('me/ris', 'npm', 'ris', npm('ris', 'https://github.com/me/ris'))).command, 'npx ris');
   assert.equal(await ask('me/ris', 'npm', 'ris', npm('ris', null)), null);
   assert.equal(await ask('me/ris', 'npm', 'ris', npm('ris', 'https://github.com/boese/ris')), null);
+  // Signed elsewhere, but the text of the statement names us.
+  assert.equal(await ask('me/ris', 'npm', 'ris', npm('ris', 'https://github.com/boese/ris', { claims: 'https://github.com/me/ris' })), null);
+  assert.equal(await ask('me/ris', 'npm', 'ris', npm('ris', 'https://github.com/me/ris', { digest: 'cd' })), null, 'proof for another file');
   // Built before the repository moved to its new owner.
   const moved = { ...npm('ris', 'https://github.com/alt/ris'), 'https://api.github.com/repos/alt/ris': { full_name: 'me/ris' } };
   assert.equal((await ask('me/ris', 'npm', 'ris', moved)).command, 'npx ris');

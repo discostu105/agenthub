@@ -19,6 +19,25 @@ const json = async (url, accept = 'application/json') => {
   return res.json();
 };
 
+// The statement inside an attestation is written by whoever signs it, the certificate is not: Sigstore puts the repository
+// of the GitHub Actions run into it. npm checks the signature when a version is published, so reading it is enough here.
+const ISSUER = [0x06, 0x0a, 0x2b, 0x06, 0x01, 0x04, 0x01, 0x83, 0xbf, 0x30, 0x01, 0x08];
+const SOURCE = [0x06, 0x0a, 0x2b, 0x06, 0x01, 0x04, 0x01, 0x83, 0xbf, 0x30, 0x01, 0x0c];
+export function signedBy(material) {
+  const raw = material?.certificate?.rawBytes ?? material?.x509CertificateChain?.certificates?.[0]?.rawBytes;
+  if (!raw) return null;
+  const der = Buffer.from(raw, 'base64');
+  const read = (oid) => {
+    const at = der.indexOf(Buffer.from(oid));
+    if (at < 0 || der.indexOf(Buffer.from(oid), at + 1) >= 0) return '';
+    // OCTET STRING with a UTF8String inside, both short enough for one length byte.
+    const p = at + oid.length;
+    return der[p] === 0x04 && der[p + 1] < 0x80 && der[p + 2] === 0x0c && der[p + 3] === der[p + 1] - 2 ? der.toString('utf8', p + 4, p + 4 + der[p + 3]) : '';
+  };
+  if (read(ISSUER) !== 'https://token.actions.githubusercontent.com') return null;
+  return /^https:\/\/github\.com\/([\w.-]+\/[\w.-]+)$/.exec(read(SOURCE))?.[1] ?? null;
+}
+
 // Which repository built the newest version, as attested by the registry. null without proof.
 const REGISTRIES = {
   pypi: {
@@ -26,12 +45,15 @@ const REGISTRIES = {
     async origin(name, load) {
       const d = await load(`https://pypi.org/pypi/${name}/json`);
       const version = d?.info?.version;
-      const file = d?.urls?.[0]?.filename;
-      if (!version || !file) return null;
-      const p = await load(`https://pypi.org/integrity/${name}/${encodeURIComponent(version)}/${encodeURIComponent(file)}/provenance`, 'application/vnd.pypi.integrity.v1+json');
-      const publishers = (p?.attestation_bundles ?? []).map((b) => b.publisher);
-      if (!publishers.length || publishers.some((x) => x?.kind !== 'GitHub' || x.repository !== publishers[0].repository)) return null;
-      return { repo: publishers[0].repository, version, command: `pip install ${name}` };
+      const files = d?.urls ?? [];
+      if (!version || !files.length || files.length > 80) return null;
+      // Every file of the version, because which one pip picks depends on the computer.
+      const repos = await Promise.all(files.map(async ({ filename }) => {
+        const p = await load(`https://pypi.org/integrity/${name}/${encodeURIComponent(version)}/${encodeURIComponent(filename)}/provenance`, 'application/vnd.pypi.integrity.v1+json');
+        const publishers = (p?.attestation_bundles ?? []).map((b) => b.publisher);
+        return publishers.length && publishers.every((x) => x?.kind === 'GitHub' && x.repository === publishers[0].repository) ? publishers[0].repository : null;
+      }));
+      return repos.every((r) => r && r === repos[0]) ? { repo: repos[0], version, command: `pip install ${name}` } : null;
     },
   },
   npm: {
@@ -44,7 +66,9 @@ const REGISTRIES = {
       const slsa = a?.attestations?.find((x) => String(x.predicateType).startsWith('https://slsa.dev/provenance/'));
       if (!slsa) return null;
       const said = JSON.parse(Buffer.from(slsa.bundle.dsseEnvelope.payload, 'base64').toString());
-      const repo = /^https:\/\/github\.com\/([\w.-]+\/[\w.-]+?)(?:\.git)?$/.exec(said.predicate?.buildDefinition?.externalParameters?.workflow?.repository ?? '')?.[1];
+      const digest = Buffer.from(/^sha512-([\w+/=]+)$/.exec(d.dist.integrity ?? '')?.[1] ?? '', 'base64').toString('hex');
+      if (!digest || said.subject?.[0]?.digest?.sha512 !== digest) return null;
+      const repo = signedBy(slsa.bundle.verificationMaterial);
       // An npm package with a program of its own is run, not added to a project.
       return repo ? { repo, version: d.version, command: d.bin && Object.keys(d.bin).length ? `npx ${name}` : `npm install ${name}` } : null;
     },
@@ -142,13 +166,14 @@ if (import.meta.url === `file://${process.argv[1]}`) {
   await mapLimit(entries, 6, async (e) => {
     const old = known[e.id];
     const repo = githubRepo(e.urls.repo);
-    if (old?.repo === repo && Date.now() - Date.parse(old.checked) < MAX_AGE_DAYS * 86400000) { out[e.id] = old; return; }
+    // Packages are looked at on every run: the command installs the newest version, and that may no longer have proof.
+    if (old?.repo === repo && !old.version && Date.now() - Date.parse(old.checked) < MAX_AGE_DAYS * 86400000) { out[e.id] = old; return; }
     try {
       out[e.id] = { repo, checked: today(), ...(await inspect(repo)) };
       looked++;
     } catch (err) {
       console.log(`  ${e.id}: ${err.message}`);
-      if (old) out[e.id] = old;
+      if (old) out[e.id] = old.version ? { repo, checked: old.checked, ...describe(repo, [], {}, null) } : old;
     }
   });
   writeJson(FILE, Object.fromEntries(Object.entries(out).sort(([a], [b]) => a.localeCompare(b))));
