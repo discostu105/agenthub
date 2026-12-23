@@ -41,6 +41,13 @@
     "text": "[\n  {\n    \"code\": 1,\n    \"type\": \"BL\",\n    \"name\": \"Burgenland\",\n    \"subRegions\": [\n      {\n        \"code\": 101,\n        \"type\": \"PB\",\n        \"name\": \"Eisenstadt(Stadt)\",\n        \"subRegions\": [],\n        \"postalCodes\": [\n          \"7000\"\n        ]\n      },\n      {\n        \"code\": 102,\n        \"type\": \"PB\",\n        \"name\": \"Rust(Stadt)\",\n        \"subRegions\": [],\n        \"postalCodes\": [\n          \"7071\"\n        ]\n      },",
     "cut": true
   },
+  "elga-terminologieserver": {
+    "url": "https://tergi.elga.gv.at/fhir-server/api/v4/CodeSystem?title=ICD&_count=3&_elements=name,title,url,version",
+    "fetched": "2026-12-23T17:17:55.216Z",
+    "format": "JSON",
+    "text": "{\n  \"resourceType\": \"Bundle\",\n  \"id\": \"789ebf69-93d3-4666-ac36-fa2b75e123be\",\n  \"meta\": {\n    \"lastUpdated\": \"2026-12-23T17:17:55.681+00:00\"\n  },\n  \"type\": \"searchset\",\n  \"total\": 9,\n  \"link\": [\n    {\n      \"relation\": \"self\",\n      \"url\": \"https://tergi.elga.gv.at/fhir-server/api/v4/CodeSystem?_count=3&_elements=name%2Ctitle%2Curl%2Cversion&title=ICD\"\n    },\n    {\n      \"relation\": \"next\",\n      \"url\": \"https://tergi.elga.gv.at/fhir-server/api/v4?_getpages=789ebf69-93d3-4666-ac36-fa2b75e123be&_getpagesoffset=3&_count=3&_pretty=true&_bundletype=se…\n    }\n  ],\n  \"entry\": [\n    {\n      \"fullUrl\": \"https://tergi.elga.gv.at/fhir-server/api/v4/CodeSystem/bmg-icd-10-2022\",\n      \"resource\": {\n        \"resourceType\": \"CodeSystem\",\n        \"id\": \"bmg-icd-10-2022\",",
+    "cut": true
+  },
   "energy-charts": {
     "url": "https://api.energy-charts.info/price?bzn=AT",
     "fetched": "2026-12-21T21:53:26.026Z",
@@ -76,6 +83,13 @@
     "text": "{\n  \"currentVersion\": 11.5,\n  \"folders\": [],\n  \"services\": [\n    {\n      \"name\": \"OGD/als_schummerung\",\n      \"type\": \"MapServer\"\n    },\n    {\n      \"name\": \"OGD/ALSGelaendeinformation_1m_UTM33N\",\n      \"type\": \"MapServer\"\n    },\n    {\n      \"name\": \"OGD/ALSHoeheninformation_1m_BMN\",\n      \"type\": \"MapServer\"\n    },\n    {\n      \"name\": \"OGD/ALSHoeheninformation_1m_UTM33N\",\n      \"type\": \"MapServer\"\n    },\n    {\n      \"name\": \"OGD/als\",\n      \"type\": \"MapServer\"\n    },",
     "cut": true
   },
+  "gisa-schnittstelle": {
+    "url": "https://www.gisa.gv.at/gisa-svc-public/GisaPublicV1.svc/xml/Gewerbe/29111770/Test%20Natperson%2001",
+    "fetched": "2026-12-23T17:17:55.216Z",
+    "format": "XML",
+    "text": "<GewerbeResponse xmlns:i=\"http://www.w3.org/2001/XMLSchema-instance\">\n<Status>\n<Code>2</Code>\n<Beschreibung>Gewerbe mit GISAZahl nicht vorhanden bzw. Name stimmt nicht überein</Beschreibung>\n<Deprecated>false</Deprecated>\n</Status>\n<Gewerbe i:nil=\"true\"/>\n</GewerbeResponse>",
+    "cut": false
+  },
   "gleif-lei": {
     "url": "https://api.gleif.org/api/v1/lei-records?filter%5Bentity.legalAddress.country%5D=AT&filter%5Bentity.registeredAs%5D=66209t",
     "fetched": "2026-12-21T21:53:26.026Z",
@@ -95,6 +109,13 @@
     "fetched": "2026-12-21T20:50:46.384Z",
     "format": "JSON",
     "text": "{\n  \"items\": [\n    {\n      \"de\": \"Akademie der bildenden Künste Wien\",\n      \"en\": \"Akademie der bildenden Künste Wien\"\n    },\n    {\n      \"de\": \"Anton-Bruckner-Privatuniversität\",\n      \"en\": \"Anton-Bruckner-Privatuniversität\"\n    },\n    {\n      \"de\": \"Bertha von Suttner Privatuniversität St. Pölten GmbH\",\n      \"en\": \"Bertha von Suttner Privatuniversität St. Pölten GmbH\"\n    },\n    {\n      \"de\": \"CEU PU - Central European University Private University\",\n      \"en\": \"CEU PU - Central European University Private University\"\n    },\n    {\n      \"de\": \"CU Hochschule Kärnten\",\n      \"en\": \"CU Hochschule Kärnten\"\n    },\n    {\n      \"de\": \"CU Hochschule Kärnten\",",
+    "cut": true
+  },
+  "id-austria-anbindung": {
+    "url": "https://idp.id-austria.gv.at/.well-known/openid-configuration",
+    "fetched": "2026-12-23T17:17:55.216Z",
+    "format": "JSON",
+    "text": "{\n  \"authorization_endpoint\": \"https://idp.id-austria.gv.at/auth/idp/profile/oidc/authorize\",\n  \"token_endpoint\": \"https://idp.id-austria.gv.at/auth/idp/profile/oidc/token\",\n  \"issuer\": \"https://idp.id-austria.gv.at\",\n  \"jwks_uri\": \"https://idp.id-austria.gv.at/auth/idp/profile/oidc/keyset\",\n  \"scopes_supported\": [\n    \"openid\",\n    \"profile\"\n  ],\n  \"response_types_supported\": [\n    \"code\"\n  ],\n  \"grant_types_supported\": [\n    \"authorization_code\"\n  ],\n  \"code_challenge_methods_supported\": [\n    \"S256\"\n  ],\n  \"token_endpoint_auth_methods_supported\": [\n    \"client_secret_post\"\n  ],\n  \"subject_types_supported\": [\n    \"public\",\n    \"pairwise\"",
     "cut": true
   },
   "kulturpool": {
@@ -132,6 +153,20 @@
     "text": "{\n  \"warnings\": [\n    {\n      \"alert\": {\n        \"identifier\": \"2.49.0.0.40.0.AT.20261216141229.4898_1_101\",\n        \"incidents\": \"Update\",\n        \"info\": [\n          {\n            \"area\": [\n              {\n                \"areaDesc\": \"Eisenstadt (Stadt)\",\n                \"geocode\": [\n                  {\n                    \"value\": \"AT101\",\n                    \"valueName\": \"EMMA_ID\"\n                  }\n                ]\n              }\n            ],\n            \"category\": [\n              \"Met\"\n            ],\n            \"certainty\": \"Likely\",\n            \"description\": \"Starker Wind mit Spitzen bis 70 km/h ist zu erwarten.\",",
     "cut": true
   },
+  "netzradar-api": {
+    "url": "https://netzradar.at/api/v1/status.json",
+    "fetched": "2026-12-23T17:17:55.216Z",
+    "format": "JSON",
+    "text": "{\n  \"stand\": \"2026-12-23T17:16:02Z\",\n  \"gesamt\": \"ok\",\n  \"kategorien\": [\n    {\n      \"id\": \"dienste\",\n      \"zustand\": \"ok\",\n      \"aktiv\": 0\n    },\n    {\n      \"id\": \"cloud\",\n      \"zustand\": \"ok\",\n      \"aktiv\": 0\n    }\n  ],\n  \"dienste\": [\n    {\n      \"gruppe\": \"Cloud-Dienste\",\n      \"name\": \"Google Cloud Status\",\n      \"grundlage\": \"gemeldet\",\n      \"url\": \"https://status.cloud.google.com/\",\n      \"url_art\": \"status\",\n      \"zustand\": \"ok\"\n    },",
+    "cut": true
+  },
+  "nextbike-gbfs": {
+    "url": "https://gbfs.nextbike.net/maps/gbfs/v2/nextbike_wr/de/station_status.json",
+    "fetched": "2026-12-23T17:17:55.216Z",
+    "format": "JSON",
+    "text": "{\n  \"last_updated\": 1798046273,\n  \"ttl\": 60,\n  \"data\": {\n    \"stations\": [\n      {\n        \"station_id\": \"68577704\",\n        \"num_bikes_available\": 6,\n        \"vehicle_types_available\": [\n          {\n            \"vehicle_type_id\": \"192\",\n            \"count\": 2\n          },\n          {\n            \"vehicle_type_id\": \"348\",\n            \"count\": 4\n          }\n        ],\n        \"num_docks_available\": 9,\n        \"is_installed\": true,\n        \"is_renting\": true,\n        \"is_returning\": true,\n        \"last_reported\": 1798046273\n      },",
+    "cut": true
+  },
   "noe-geoserver": {
     "url": "https://sdi.noe.gv.at/at.gv.noe.geoserver/OGD/wfs?service=WFS&version=2.0.0&request=GetFeature&typeNames=OGD:HYD_WATERSHED_100K&count=1&outputFormat=application/json",
     "fetched": "2026-12-21T20:50:46.384Z",
@@ -153,12 +188,26 @@
     "text": "<OeNBData>\n<data>\n<dataSet pos=\"VDBFKBSC217000\" posTitle=\"Aktiva - Kredite an Ansässige im Euroraum - Ingesamt\" attr1=\"AT\" attr2=\"00100KI\" attr3=\"AT\" attr4=\"Z0Z\" attr1Dim=\"PRODU…\n<values>\n<obs value=\"2558.00000\" periode=\"1998\"/>\n<obs value=\"15780.00000\" periode=\"1999\"/>\n<obs value=\"9552.00000\" periode=\"2000\"/>\n<obs value=\"5538.00000\" periode=\"2001\"/>\n<obs value=\"7815.00000\" periode=\"2002\"/>\n<obs value=\"6933.00000\" periode=\"2003\"/>\n<obs value=\"10963.00000\" periode=\"2004\"/>\n<obs value=\"14678.00000\" periode=\"2005\"/>\n<obs value=\"14770.00000\" periode=\"2006\"/>\n<obs value=\"15242.00000\" periode=\"2007\"/>\n<obs value=\"41695.00000\" periode=\"2008\"/>\n<obs value=\"22089.00000\" periode=\"2009\"/>\n<obs value=\"9892.00000\" periode=\"2010\"/>\n<obs value=\"16278.00000\" periode=\"2011\"/>\n<obs value=\"17903.00000\" periode=\"2012\"/>\n<obs value=\"8628.00000\" periode=\"2013\"/>\n<obs value=\"14205.00000\" periode=\"2014\"/>\n<obs value=\"15949.00000\" periode=\"2015\"/>\n<obs value=\"13516.00000\" periode=\"2016\"/>\n<obs value=\"22338.00000\" periode=\"2017\"/>",
     "cut": true
   },
+  "onb-labs": {
+    "url": "https://lod.onb.ac.at/sparql/akon?query=SELECT%20*%20WHERE%20%7B%3Fs%20%3Fp%20%3Fo%7D%20LIMIT%203&format=json",
+    "fetched": "2026-12-23T17:17:55.216Z",
+    "format": "JSON",
+    "text": "{\n  \"head\": {\n    \"vars\": [\n      \"s\",\n      \"p\",\n      \"o\"\n    ]\n  },\n  \"results\": {\n    \"bindings\": [\n      {\n        \"s\": {\n          \"type\": \"uri\",\n          \"value\": \"http://data.onb.ac.at/AKON/AK001_001\"\n        },\n        \"p\": {\n          \"type\": \"uri\",\n          \"value\": \"http://purl.org/dc/terms/spatial\"\n        },\n        \"o\": {\n          \"type\": \"literal\",\n          \"value\": \"Annaberg\"\n        }\n      },",
+    "cut": true
+  },
   "ooe-lfv-einsatz-feeds": {
     "url": "https://cf-einsaetze.ooelfv.at/webext2/rss/json_laufend.txt",
     "fetched": "2026-12-21T20:50:46.384Z",
     "format": "JSON",
     "text": "{\n  \"webext2\": true,\n  \"version\": \"1.3.1\",\n  \"title\": \"laufend\",\n  \"pubDate\": \"Mon, 21 Dec 2026 21:49:01 +0100\",\n  \"cnt_einsaetze\": 0,\n  \"cnt_feuerwehren\": 0\n}",
     "cut": false
+  },
+  "openholidays-api": {
+    "url": "https://openholidaysapi.org/PublicHolidays?countryIsoCode=AT&languageIsoCode=DE&validFrom=2027-01-01&validTo=2027-12-31",
+    "fetched": "2026-12-23T17:17:55.216Z",
+    "format": "JSON",
+    "text": "[\n  {\n    \"id\": \"a8827fbc-587a-48b6-8fc9-25a1c9cf2f25\",\n    \"startDate\": \"2027-01-01\",\n    \"endDate\": \"2027-01-01\",\n    \"type\": \"Public\",\n    \"name\": [\n      {\n        \"language\": \"DE\",\n        \"text\": \"Neujahr\"\n      }\n    ],\n    \"regionalScope\": \"National\",\n    \"temporalScope\": \"FullDay\",\n    \"nationwide\": true\n  },\n  {\n    \"id\": \"886497b4-fac6-4ba5-a125-5dc21722866c\",\n    \"startDate\": \"2027-01-06\",\n    \"endDate\": \"2027-01-06\",\n    \"type\": \"Public\",\n    \"name\": [\n      {\n        \"language\": \"DE\",",
+    "cut": true
   },
   "operation-point": {
     "url": "https://api.operation-point.jpromi.com/firedepartment/list?q=Linz&limit=1",
@@ -229,6 +278,20 @@
     "format": "XML",
     "text": "<?xml version=\"1.0\" encoding=\"UTF-8\" standalone=\"yes\"?>\n<tuvienna xmlns=\"https://tiss.tuwien.ac.at/api/schemas/course/v10\" xmlns:ns2=\"https://tiss.tuwien.ac.at/api/schemas/i18n/v10\" xmlns:ns3=\"https://tiss.tuwien.ac…\n<course>\n<courseNumber>185A91</courseNumber>\n<semesterCode>2026W</semesterCode>\n<courseType>VU</courseType>\n<title>\n<ns2:de>Einführung in die Programmierung 1</ns2:de>\n<ns2:en>Introduction to Programming 1</ns2:en>\n</title>\n<objective>\n<ns2:de>&lt;p&gt;Nach positiver Absolvierung der Lehrveranstaltung sind Studierende in der Lage&lt;/p&gt;&#13;\n&lt;ul&gt;&#13;\n&lt;li&gt;wichtige Konzepte einer aktuellen alltagstauglichen Programmiersprache zu beschreiben&lt;/li&gt;&#13;\n&lt;li&gt;Inhalte natürlichsprachiger Programmieraufgaben in ausführbare kleine Programme umzusetzen&lt;/li&gt;&#13;\n&lt;li&gt;Vorgehensweisen und Werkzeuge beim Programmieren anzuwenden&lt;/li&gt;&#13;\n&lt;li&gt;ausgewählte Algorithmen zu implementieren und zu analysieren&lt;/li&gt;&#13;\n&lt;/ul&gt;</ns2:de>\n<ns2:en>&lt;p&gt;After successful completion of the course, students are able to&lt;/p&gt;&#13;\n&lt;ul&gt;&#13;",
     "cut": true
+  },
+  "umweltbundesamt-ozon": {
+    "url": "https://luft.umweltbundesamt.at/pub/ozonbericht/aktuell.json",
+    "fetched": "2026-12-23T17:17:55.216Z",
+    "format": "Text",
+    "text": "jsonpResponse([\n{\n \"id\": \"03:2101\",\n \"name\": \"Wiesmath\",\n \"timestamp_utc\": \"Wed, 23 Dec 2026 16:00:00 GMT\",\n \"lat\" : 47.6075,\n \"lon\" : 16.2931,\n \"height\": 738,\n \"state\": \"NÖ\",\n \"ozon1h\": 60,\n \"ozon1hTimestamp_utc\": \"Wed, 23 Dec 2026 16:00:00 GMT\",\n \"ozon8h\": 63,\n \"ozon1hMax\": 69,\n \"ozon1hMaxTimestamp_utc\": \"Wed, 23 Dec 2026 13:00:00 GMT\"\n},\n{\n \"id\": \"01:0309\",\n \"name\": \"Lutzmannsburg Sportplatz\",\n \"timestamp_utc\": \"Wed, 23 Dec 2026 16:00:00 GMT\",\n \"lat\" : 47.4593,\n \"lon\" : 16.6361,\n \"height\": 202,\n \"state\": \"B\",\n \"ozon1h\": 47,",
+    "cut": true
+  },
+  "vies-uid-pruefung": {
+    "url": "https://ec.europa.eu/taxation_customs/vies/rest-api/ms/AT/vat/U18522105",
+    "fetched": "2026-12-23T17:17:55.216Z",
+    "format": "JSON",
+    "text": "{\n  \"isValid\": true,\n  \"requestDate\": \"2026-12-23T17:17:56.551Z\",\n  \"userError\": \"VALID\",\n  \"name\": \"KSR Group GmbH\",\n  \"address\": \"Im Wirtschaftspark 15\\nAT-3494 Gedersdorf\",\n  \"requestIdentifier\": \"\",\n  \"originalVatNumber\": \"U18522105\",\n  \"vatNumber\": \"U18522105\",\n  \"viesApproximate\": {\n    \"name\": \"---\",\n    \"street\": \"---\",\n    \"postalCode\": \"---\",\n    \"city\": \"---\",\n    \"companyType\": \"---\",\n    \"matchName\": 3,\n    \"matchStreet\": 3,\n    \"matchPostalCode\": 3,\n    \"matchCity\": 3,\n    \"matchCompanyType\": 3\n  }\n}",
+    "cut": false
   },
   "vogis-geoserver": {
     "url": "https://vogis.cnv.at/geoserver/ows?service=WFS&version=2.0.0&request=GetFeature&typeNames=vogis:gemeinden&count=1&outputFormat=application/json",
