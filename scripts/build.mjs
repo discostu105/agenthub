@@ -15,6 +15,7 @@ import { COLUMNS, loadSnapshots } from './datensaetze.mjs';
 import { loadFigures } from './kennzahlen.mjs';
 import { finder, placeData, placeOf, placeIndex, placePage, placeSlugs } from './ortsseiten.mjs';
 import { exampleIndex, examplePages } from './beispielseiten.mjs';
+import { introPage } from './einstieg.mjs';
 import { SIZE, previewSvgs, renderPreviews } from './vorschau.mjs';
 import { legalPages, sitemap } from './rechtliches.mjs';
 import { loadRecipes, publishedCalls, guideMarkdown } from './recipes.mjs';
@@ -214,7 +215,10 @@ ${body}
 </main>`;
 }
 
-const NAV = [['katalog', 'Katalog', '#katalog'], ['bausteine', 'Bausteine', 'bausteine/'], ['ort', 'Orte', 'ort/'], ['karte', 'Karte', 'atlas/'], ['beispiele', 'Beispiele', 'beispiele/'], ['entwickler', 'Für Entwickler', 'entwickler/'], ['ueber', 'Über', 'ueber/']];
+// The menu holds what people come for: the catalog, places and examples, then one page for each kind of reader.
+const NAV = [['katalog', 'Katalog', '#katalog'], ['ort', 'Orte', 'ort/'], ['beispiele', 'Beispiele', 'beispiele/'], ['einstieg', 'KI-Einstieg', 'einstieg/'], ['entwickler', 'Für Entwickler', 'entwickler/']];
+// Other views of the catalog. They are linked beside its list and at the foot of every page; the menu marks "Katalog" on them.
+const VIEWS = [['bausteine', 'Bausteine', 'bausteine/'], ['karte', 'Karte', 'atlas/']];
 // Side pages about the data itself. They are linked from the foot of every page and explained on "Über", not in the menu.
 const REPORTS = [
   ['lebensdauer', 'Was aus den Apps wurde', 'Wie viele der auf data.gv.at gemeldeten Anwendungen heute noch antworten.'],
@@ -247,7 +251,7 @@ function previewTags(id) {
 }
 
 function page({ title, description, root, body, bodyClass = '', active = '', head = '', image = 'start' }) {
-  const nav = NAV.map(([id, label, href]) => `<a href="${root}${href}"${id === active ? ' aria-current="page"' : ''}>${label}</a>`).join('\n    ');
+  const nav = NAV.map(([id, label, href]) => `<a href="${root}${href}"${id === active ? ' aria-current="page"' : id === 'katalog' && VIEWS.some(([view]) => view === active) ? ' aria-current="true"' : ''}>${label}</a>`).join('\n    ');
   return `<!doctype html>
 <html lang="de">
 <head>
@@ -283,6 +287,7 @@ ${body}
 <footer class="foot">
   <div class="footin">
   <p>Einträge werden automatisch gefunden und täglich geprüft. Beschreibungen können Fehler enthalten.</p>
+  <p>${[...VIEWS, ['ueber', 'Über', 'ueber/']].map(([id, label, href]) => `<a href="${root}${href}"${id === active ? ' aria-current="page"' : ''}>${label}</a>`).join(' ')}</p>
   <p>${REPORTS.map(([id, label]) => `<a href="${root}${id}/"${id === active ? ' aria-current="page"' : ''}>${label}</a>`).join(' ')}</p>
   <p><a href="${esc(config.repo)}/issues/new?template=eintrag.yml">Eintrag vorschlagen</a> <a href="${esc(config.repo)}/issues/new">Fehler melden</a> <a href="${esc(config.repo)}">Quellcode auf GitHub</a>${config.owner ? ` <a href="${root}impressum/">Impressum</a> <a href="${root}datenschutz/">Datenschutz</a>` : ''}</p>
   </div>
@@ -410,6 +415,7 @@ function indexPage(all, resourceCount) {
       <p class="lede">Öffentliche APIs, offene Daten und die Projekte, die daraus entstehen. Täglich automatisch geprüft.</p>
       ${finder({ icon }, '', 'Deine Gemeinde')}
       <p class="figures"><a href="#katalog"><b>${num(items.length)}</b> Einträge</a><a href="entwickler/#api"><b>${num(resourceCount)}</b> Endpunkte, Ebenen und Datensätze</a><a href="atlas/"><b>${num(publishers)}</b> Gemeinden mit offenen Daten</a></p>
+      <p class="newhere">Neu bei KI-Agenten? <a href="einstieg/">Hier anfangen</a></p>
     </div>
     <a class="heromap" href="atlas/" aria-label="Karte öffnen: jede Gemeinde mit offenen Daten als Lichtpunkt">
       <canvas id="lights" width="${MAP.width}" height="${MAP.height}"></canvas>
@@ -440,6 +446,7 @@ ${facetGroups(items)}
   <div class="results">
     <div class="toolbar">
       <h2 class="count" id="count" aria-live="polite">${num(items.length)} Einträge</h2>
+      <p class="views">Siehe auch ${VIEWS.map(([, label, href]) => `<a href="${href}">${label}</a>`).join(' ')}</p>
       <label class="fld"><span>Reihung</span><select id="sort"><option value="">Empfohlen</option><option value="nutzung">Meistgenutzt</option><option value="neu">Neueste</option><option value="name">Name</option></select></label>
       <a class="how" href="ueber/#reihung">So wird gereiht</a>
     </div>
@@ -1382,7 +1389,7 @@ if (import.meta.url === `file://${process.argv[1]}`) {
   writeJson(join(DIST, 'api', 'v1', 'lebensdauer.json'), { generated: new Date().toISOString(), ...lifespan });
   const deadLinks = readJson(join(CATALOG, 'links.json'));
   writeJson(join(DIST, 'api', 'v1', 'tote-links.json'), deadLinks);
-  for (const [dir, html] of [['entwickler', developersPage(items, index.length, snapshots)], ['ueber', aboutPage(items)], ['lebensdauer', lifespanPage(lifespan)], ['tote-links', deadLinksPage(deadLinks)], ['aenderungen', changesPage(items, byId, events, changeLog.since)]]) {
+  for (const [dir, html] of [['entwickler', developersPage(items, index.length, snapshots)], ['ueber', aboutPage(items)], ['einstieg', introPage({ h, items, mcpUrl: MCP_URL })], ['lebensdauer', lifespanPage(lifespan)], ['tote-links', deadLinksPage(deadLinks)], ['aenderungen', changesPage(items, byId, events, changeLog.since)]]) {
     mkdirSync(join(DIST, dir), { recursive: true });
     writeFileSync(join(DIST, dir, 'index.html'), html);
   }
