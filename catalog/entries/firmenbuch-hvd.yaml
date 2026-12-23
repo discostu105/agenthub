@@ -8,15 +8,17 @@ provider:
 commercial: false
 urls:
   home: https://www.bmj.gv.at/service/weiterverwendung-von-informationen.html
-  docs: https://www.data.gv.at/datasets/e91bd464-be86-453c-b693-2ab818e11df2
+  docs: https://justizonline.gv.at/jop/web/iwg
 api:
   endpoint: https://justizonline.gv.at/jop/api/at.gv.justiz.fbw/ws
-  note: SOAP-Dienst, der einen API-Key verlangt. Ohne Schlüssel kommt der Status 401.
+  note: SOAP-Dienst. Den kostenlosen Schlüssel gibt es nach der Anmeldung auf JustizOnline, er kommt in die Kopfzeile X-API-KEY, dazu Content-Type application/soap+xml. Ohne Schlüssel antwortet der Dienst mit 401, bei zu vielen Anfragen mit 429.
   evidence:
     kind: open-data
     url: https://www.data.gv.at/datasets/e91bd464-be86-453c-b693-2ab818e11df2
+  docs_note: "Schnittstellenbeschreibung mit Beispielen und XSD-Dateien ohne Anmeldung als ZIP: https://justizonline.gv.at/jop/service/dis/v1/iwg/register/download/FBW"
 access:
   auth: registration
+  license: CC BY 4.0
   formats:
     - XML
     - SOAP

@@ -1,0 +1,47 @@
+id: onb-labs
+name: ÖNB Labs
+type: api
+summary: "Digitale Bestände der Nationalbibliothek zum Weiterverarbeiten: historische Zeitungen und Ansichtskarten per SPARQL, Bilder und Texte per IIIF sowie Metadaten des Webarchivs."
+provider:
+  name: Österreichische Nationalbibliothek
+  level: bund
+commercial: false
+urls:
+  home: https://labs.onb.ac.at/en/
+  docs: https://iiif.onb.ac.at/api
+  probe: https://labs.onb.ac.at/en/
+api:
+  endpoint: https://lod.onb.ac.at/sparql/akon?query={sparql}&format=json
+  test: https://lod.onb.ac.at/sparql/akon?query=SELECT%20*%20WHERE%20%7B%3Fs%20%3Fp%20%3Fo%7D%20LIMIT%203&format=json
+  note: akon enthält die Ansichtskarten, für die Zeitungen steht im Pfad anno. Bilder und Volltexte liefert die IIIF-Schnittstelle.
+  evidence:
+    kind: official
+    url: https://labs.onb.ac.at/en/
+access:
+  auth: none
+  license: siehe Datensatz
+  formats:
+    - JSON
+    - RDF
+    - IIIF
+region: AT
+tags:
+  - kultur
+  - kulturerbe
+  - bibliothek
+  - geschichte
+keywords:
+  - anno
+  - historische zeitungen
+  - ansichtskarten
+  - postkarten
+  - webarchiv
+  - newspapers
+  - postcards
+  - national library
+  - digital humanities
+  - sparql
+provenance:
+  source: seed
+  generated: llm
+  added: 2026-12-23

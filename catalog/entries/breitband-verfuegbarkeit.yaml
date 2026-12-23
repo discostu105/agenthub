@@ -1,0 +1,36 @@
+id: breitband-verfuegbarkeit
+name: "Breitbandatlas: Verfügbarkeitsdaten"
+type: data-service
+summary: Verfügbare Internetgeschwindigkeit in ganz Österreich, für Festnetz und Mobilfunk, als Karte und zum Herunterladen.
+provider:
+  name: Breitbandbüro des Bundes
+  level: bund
+commercial: false
+urls:
+  home: https://breitbandatlas.gv.at/
+access:
+  auth: none
+  license: CC BY 3.0 AT
+  formats:
+    - CSV
+    - Parquet
+    - GPKG
+    - WMTS
+region: AT
+tags:
+  - telekommunikation
+  - geodaten
+  - internet
+keywords:
+  - breitband
+  - glasfaser
+  - mobilfunk
+  - internetgeschwindigkeit
+  - 5g
+  - broadband
+  - coverage
+  - fiber
+provenance:
+  source: seed
+  generated: llm
+  added: 2026-12-23

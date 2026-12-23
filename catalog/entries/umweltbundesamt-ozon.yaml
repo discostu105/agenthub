@@ -1,0 +1,41 @@
+id: umweltbundesamt-ozon
+name: Ozonwerte des Umweltbundesamts
+type: api
+summary: Aktuelle Ozonwerte aller österreichischen Messstellen, stündlich aktualisiert. Andere Schadstoffe wie Feinstaub zeigt das Umweltbundesamt auf einer Karte.
+provider:
+  name: Umweltbundesamt
+  level: bund
+commercial: false
+urls:
+  home: https://luft.umweltbundesamt.at/pub/gmap/start.html
+  probe: https://luft.umweltbundesamt.at/pub/ozonbericht/aktuell.json
+api:
+  endpoint: https://luft.umweltbundesamt.at/pub/ozonbericht/aktuell.json
+  test: https://luft.umweltbundesamt.at/pub/ozonbericht/aktuell.json
+  note: Die Antwort ist in jsonpResponse(…) verpackt. Den Rahmen vor dem Lesen als JSON entfernen.
+  docs_note: Keine eigene Doku. Die Datei hat keine Parameter und enthält alle Messstellen
+  evidence:
+    kind: response
+    url: https://luft.umweltbundesamt.at/pub/ozonbericht/aktuell.json
+access:
+  auth: none
+  license: CC BY 4.0
+  formats:
+    - JSON
+region: AT
+tags:
+  - umwelt
+  - luftgüte
+  - ozon
+keywords:
+  - luftqualität
+  - luftverschmutzung
+  - feinstaub
+  - messstellen
+  - air quality
+  - air pollution
+  - ozone
+provenance:
+  source: seed
+  generated: llm
+  added: 2026-12-23

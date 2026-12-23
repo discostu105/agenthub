@@ -1,0 +1,31 @@
+calls:
+  - name: Katalog suchen
+    url: https://tergi.elga.gv.at/fhir-server/api/v4/CodeSystem?title={titel}&_count=10&_elements=name,title,url,version
+    params:
+      titel:
+        hint: Anfang des Titels, zum Beispiel ICD oder ASP.
+        example: ICD
+    returns:
+      entry[].resource.title: Titel
+      entry[].resource.url: Adresse für die Abfrage eines Codes
+      entry[].resource.version: Version mit Datum
+    expect:
+      - entry.0.resource.url
+      - entry.0.resource.title
+  - name: Code nachschlagen
+    url: https://tergi.elga.gv.at/fhir-server/api/v4/CodeSystem/$lookup?system={katalog}&code={code}
+    params:
+      katalog:
+        hint: url aus der Suche.
+        example: https://termgit.elga.gv.at/CodeSystem/bmg-icd-10-2022
+      code:
+        hint: Code aus dem Katalog.
+        example: J45
+    returns:
+      parameter[]: Liste aus Name und Wert, display ist die Bezeichnung
+    expect:
+      - parameter.0.name
+      - parameter.2.valueString
+pitfalls:
+  - Ohne _elements kommen ganze Kataloge mit, das können viele MB sein.
+  - Kataloge gibt es in mehreren Jahrgängen. Bei der ICD-10 auf das Jahr im Titel achten.

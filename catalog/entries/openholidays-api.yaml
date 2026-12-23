@@ -1,0 +1,44 @@
+id: openholidays-api
+name: OpenHolidays API
+type: api
+summary: Feiertage und Schulferien für Österreich als JSON, Ferien auch je Bundesland. Offenes Gemeinschaftsprojekt für viele europäische Länder.
+provider:
+  name: OpenHolidays
+  level: community
+commercial: false
+urls:
+  home: https://www.openholidaysapi.org/
+  docs: https://openholidaysapi.org/swagger/index.html
+  spec: https://openholidaysapi.org/swagger/v1/swagger.json
+  probe: https://openholidaysapi.org/Subdivisions?countryIsoCode=AT&languageIsoCode=DE
+api:
+  endpoint: https://openholidaysapi.org/SchoolHolidays?countryIsoCode=AT&languageIsoCode=DE&validFrom={von}&validTo={bis}&subdivisionCode={land}
+  test: https://openholidaysapi.org/PublicHolidays?countryIsoCode=AT&languageIsoCode=DE&validFrom=2027-01-01&validTo=2027-12-31
+  note: Die Kürzel der Bundesländer weichen vom ISO-Standard ab, zum Beispiel AT-WI für Wien und AT-NÖ für Niederösterreich.
+  evidence:
+    kind: official
+    url: https://openholidaysapi.org/swagger/v1/swagger.json
+access:
+  auth: none
+  license: ODbL
+  formats:
+    - JSON
+region: AT
+tags:
+  - bildung
+  - kalender
+  - schulen
+  - feiertage
+keywords:
+  - schulferien
+  - ferien
+  - feiertag
+  - ferienkalender
+  - semesterferien
+  - school holidays
+  - public holidays
+  - calendar
+provenance:
+  source: seed
+  generated: llm
+  added: 2026-12-23

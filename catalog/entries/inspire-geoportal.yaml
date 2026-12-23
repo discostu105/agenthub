@@ -10,6 +10,7 @@ urls:
   home: https://geoportal.inspire.gv.at/
 access:
   auth: none
+  license: je Datensatz verschieden
 region: AT
 tags:
   - geodaten

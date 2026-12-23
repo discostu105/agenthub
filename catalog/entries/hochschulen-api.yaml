@@ -18,6 +18,7 @@ api:
     url: https://www.data.gv.at/datasets/3e1371d1-f650-41e1-85b0-4f42d16a6269
 access:
   auth: none
+  license: CC BY 4.0
   formats:
     - JSON
 region: AT

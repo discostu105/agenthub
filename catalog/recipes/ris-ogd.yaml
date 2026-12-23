@@ -1,0 +1,84 @@
+calls:
+  - name: Paragraph in der Fassung eines Tages
+    url: https://data.bka.gv.at/ris/api/v2.6/Bundesrecht?Applikation=BrKons&Titel={gesetz}&Abschnitt.Von={nummer}&Abschnitt.Bis={nummer}&Abschnitt.Typ=Paragraph&Fassung.FassungVom={tag}
+    params:
+      gesetz:
+        hint: Abkürzung oder Titel des Gesetzes.
+        example: DSG
+      nummer:
+        hint: Nummer des Paragraphen.
+        example: "1"
+      tag:
+        hint: Stichtag als JJJJ-MM-TT.
+        example: 2026-12-23
+    returns:
+      OgdSearchResult.OgdDocumentResults.Hits.#text: Zahl aller Treffer
+      OgdSearchResult.OgdDocumentResults.OgdDocumentReference.Data.Metadaten.Bundesrecht.Kurztitel: Gesetz
+      OgdSearchResult.OgdDocumentResults.OgdDocumentReference.Data.Metadaten.Bundesrecht.BrKons.ArtikelParagraphAnlage: Paragraph
+      OgdSearchResult.OgdDocumentResults.OgdDocumentReference.Data.Metadaten.Allgemein.DokumentUrl: Seite im RIS
+      OgdSearchResult.OgdDocumentResults.OgdDocumentReference.Data.Dokumentliste.ContentReference.Urls.ContentUrl[].Url: Volltext als XML, HTML, RTF oder PDF
+    expect:
+      - OgdSearchResult.OgdDocumentResults.Hits.#text
+      - OgdSearchResult.OgdDocumentResults.OgdDocumentReference.Data.Metadaten.Bundesrecht.Kurztitel
+  - name: Bundesrecht durchsuchen
+    url: https://data.bka.gv.at/ris/api/v2.6/Bundesrecht?Applikation=BrKons&Suchworte={worte}&Fassung.FassungVom={tag}&DokumenteProSeite={anzahl}&Seitennummer={seite}
+    params:
+      worte:
+        hint: Suchwörter, mehrere gelten gemeinsam.
+        example: Mietzins
+      tag:
+        hint: Stichtag als JJJJ-MM-TT.
+        example: 2026-12-23
+      anzahl:
+        hint: Nur diese vier Wörter, keine Zahl.
+        values:
+          - Ten
+          - Twenty
+          - Fifty
+          - OneHundred
+        example: Ten
+      seite:
+        hint: Beginnt bei 1.
+        example: "1"
+    returns:
+      OgdSearchResult.OgdDocumentResults.Hits.#text: Zahl aller Treffer
+      OgdSearchResult.OgdDocumentResults.OgdDocumentReference[].Data.Metadaten.Technisch.ID: Dokumentnummer
+      OgdSearchResult.OgdDocumentResults.OgdDocumentReference[].Data.Metadaten.Bundesrecht.Kurztitel: Gesetz
+    expect:
+      - OgdSearchResult.OgdDocumentResults.Hits.#text
+      - OgdSearchResult.OgdDocumentResults.OgdDocumentReference.0.Data.Metadaten.Technisch.ID
+  - name: Landesrecht durchsuchen
+    url: https://data.bka.gv.at/ris/api/v2.6/Landesrecht?Applikation=LrKons&Suchworte={worte}
+    params:
+      worte:
+        hint: Suchwörter.
+        example: Hundehaltung
+    returns:
+      OgdSearchResult.OgdDocumentResults.Hits.#text: Zahl aller Treffer
+      OgdSearchResult.OgdDocumentResults.OgdDocumentReference[].Data.Metadaten.Landesrecht: Bundesland, Titel und Fundstelle
+    expect:
+      - OgdSearchResult.OgdDocumentResults.Hits.#text
+      - OgdSearchResult.OgdDocumentResults.OgdDocumentReference.0.Data.Metadaten.Landesrecht
+  - name: Entscheidungen durchsuchen
+    url: https://data.bka.gv.at/ris/api/v2.6/Judikatur?Applikation={gericht}&Suchworte={worte}
+    params:
+      gericht:
+        hint: Justiz für OGH und ordentliche Gerichte. Weitere Sammlungen stehen in der Doku.
+        example: Justiz
+      worte:
+        hint: Suchwörter.
+        example: Mietzins
+    returns:
+      OgdSearchResult.OgdDocumentResults.Hits.#text: Zahl aller Treffer
+      OgdSearchResult.OgdDocumentResults.OgdDocumentReference[].Data.Metadaten.Judikatur.Geschaeftszahl.item: Geschäftszahlen
+      OgdSearchResult.OgdDocumentResults.OgdDocumentReference[].Data.Metadaten.Judikatur.Entscheidungsdatum: Datum
+      OgdSearchResult.OgdDocumentResults.OgdDocumentReference[].Data.Metadaten.Judikatur.EuropeanCaseLawIdentifier: ECLI
+    expect:
+      - OgdSearchResult.OgdDocumentResults.Hits.#text
+      - OgdSearchResult.OgdDocumentResults.OgdDocumentReference.0.Data.Metadaten.Judikatur.Entscheidungsdatum
+pitfalls:
+  - Bei genau einem Treffer ist OgdDocumentReference ein Objekt und keine Liste. Ohne Treffer fehlt das Feld.
+  - Fehler kommen mit dem Status 200. Immer prüfen, ob es OgdSearchResult.Error gibt.
+  - "Ohne Fassung.FassungVom zählt jede frühere Fassung mit: Das Datenschutzgesetz hat dann 433 Treffer, am Stichtag nur 77. Jeder Paragraph ist ein eigener Treffer."
+  - Unbekannte Parameter werden ohne Meldung übergangen. Ist die Trefferzahl zu hoch, zuerst die Schreibweise prüfen.
+  - Für Suche und Volltext gibt es hier die Werkzeuge ris_search und ris_document.

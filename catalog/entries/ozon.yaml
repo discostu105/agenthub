@@ -17,6 +17,7 @@ tags:
   - web-app
 builds_on:
   - data-gv-at
+  - umweltbundesamt-ozon
 since: 2012
 provenance:
   source: datagvat

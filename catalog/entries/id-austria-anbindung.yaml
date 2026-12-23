@@ -1,0 +1,43 @@
+id: id-austria-anbindung
+name: "ID Austria: Anmeldung einbinden"
+type: api
+summary: Anmeldung mit der staatlichen digitalen Identität in der eigenen Anwendung über den Standard OpenID Connect. Die Anwendung muss vorher registriert werden, zum Testen gibt es ein eigenes Referenzsystem.
+provider:
+  name: Republik Österreich
+  level: bund
+commercial: false
+urls:
+  home: https://www.id-austria.gv.at/
+  docs: https://www.id-austria.gv.at/de/developer/anbinden/anbindung-mit-openid-connect
+  probe: https://idp.id-austria.gv.at/.well-known/openid-configuration
+api:
+  endpoint: https://idp.id-austria.gv.at/.well-known/openid-configuration
+  test: https://idp.id-austria.gv.at/.well-known/openid-configuration
+  note: Die Adresse nennt alle Endpunkte für OpenID Connect. Das Testsystem hat dieselbe Datei unter https://idp.ref.id-austria.gv.at.
+  evidence:
+    kind: official
+    url: https://www.id-austria.gv.at/de/developer/anbinden/anbindung-mit-openid-connect
+access:
+  auth: registration
+  formats:
+    - JSON
+    - OpenID Connect
+region: AT
+tags:
+  - e-government
+  - signatur
+  - identität
+keywords:
+  - login
+  - handysignatur
+  - anmeldung
+  - single sign-on
+  - sso
+  - digital identity
+  - authentication
+  - openid connect
+  - eid
+provenance:
+  source: seed
+  generated: llm
+  added: 2026-12-23

@@ -1,0 +1,33 @@
+id: ages-abwassermonitoring
+name: Abwassermonitoring der AGES
+type: data-service
+summary: Coronaviren im Abwasser von Jänner 2022 bis November 2025 als CSV, für ganz Österreich und je Bundesland. Die laufenden Werte, seither auch für Influenza und RSV, zeigt die AGES auf der Website.
+provider:
+  name: AGES
+  level: bund
+commercial: false
+urls:
+  home: https://abwasser.ages.at/de/
+  probe: https://abwasser.ages.at/de/archive/csv/dl_natmon_01.csv
+access:
+  auth: none
+  formats:
+    - CSV
+region: AT
+tags:
+  - gesundheit
+  - abwasser
+  - statistik
+keywords:
+  - corona
+  - grippe
+  - covid
+  - sars-cov-2
+  - viruslast
+  - infektionen
+  - wastewater
+  - epidemiology
+provenance:
+  source: seed
+  generated: llm
+  added: 2026-12-23

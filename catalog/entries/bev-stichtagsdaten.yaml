@@ -11,6 +11,7 @@ urls:
   docs: https://www.bev.gv.at/Services/Produkte/Kataster-und-Verzeichnisse/Kataster-Stichtagsdaten.html
 access:
   auth: none
+  license: CC BY 4.0
   formats:
     - GPKG
     - DXF

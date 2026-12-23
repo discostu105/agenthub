@@ -1,0 +1,25 @@
+calls:
+  - name: Österreichische Ausschreibungen suchen
+    method: POST
+    url: https://api.ted.europa.eu/v3/notices/search
+    body: '{"query":"buyer-country=AUT AND publication-date>={ab} AND classification-cpv={cpv}","fields":["publication-number","notice-title","buyer-name","publication-date"],"limit":10}'
+    params:
+      ab:
+        hint: Frühestes Datum als JJJJMMTT.
+        example: "20261201"
+      cpv:
+        hint: Warengruppe nach CPV, 72000000 sind IT-Dienste.
+        example: "72000000"
+    returns:
+      totalNoticeCount: Zahl aller Treffer
+      notices[].publication-number: Nummer der Bekanntmachung
+      notices[].notice-title.deu: Titel auf Deutsch
+      notices[].buyer-name.deu[]: Auftraggeber
+      notices[].links.html.DEU: Seite der Bekanntmachung
+    expect:
+      - totalNoticeCount
+      - notices.0.publication-number
+pitfalls:
+  - Das Land steht als AUT im Filter und nicht als AT.
+  - Nur die in fields genannten Felder kommen zurück, dazu immer die Links.
+  - Vergaben unter den EU-Schwellenwerten fehlen.

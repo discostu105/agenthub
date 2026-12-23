@@ -85,7 +85,7 @@ export function guideMarkdown(e, page) {
     state(c),
   ].filter(Boolean).join('\n\n');
   const access = { none: 'ohne Anmeldung', 'api-key': 'mit API-Schlüssel', registration: 'nach Registrierung', oauth: 'mit OAuth' }[e.access.auth];
-  const facts = [['Anbieter', e.provider.name], ['Zugang', access], ['Lizenz', e.access.license], ['Dokumentation', e.urls.docs], ['Spezifikation', e.urls.spec], ['Website', e.urls.home], ['Katalogeintrag', page]];
+  const facts = [['Anbieter', e.provider.name], ['Zugang', access], ['Lizenz', e.access.license ?? 'keine gefunden'], ['Dokumentation', e.urls.docs], ['Spezifikation', e.urls.spec], ['Website', e.urls.home], ['Katalogeintrag', page]];
   return `${[
     `# ${e.name}: Kurzanleitung`,
     e.summary,

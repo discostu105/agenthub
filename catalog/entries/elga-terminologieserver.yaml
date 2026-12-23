@@ -1,0 +1,44 @@
+id: elga-terminologieserver
+name: ELGA Terminologieserver
+type: api
+summary: Die amtlichen Kataloge des Gesundheitswesens als FHIR-Schnittstelle, darunter ICD-10, die ASP-Liste der Medikamente und die Wertelisten der Gesundheitsakte ELGA.
+provider:
+  name: ELGA GmbH
+  level: bund
+commercial: false
+urls:
+  home: https://termgit.elga.gv.at/
+  docs: https://termgit.elga.gv.at/
+  probe: https://tergi.elga.gv.at/fhir-server/api/v4/CodeSystem?_count=1&_elements=name
+api:
+  endpoint: https://tergi.elga.gv.at/fhir-server/api/v4/CodeSystem/$lookup?system={katalog}&code={code}
+  test: https://tergi.elga.gv.at/fhir-server/api/v4/CodeSystem?title=ICD&_count=3&_elements=name,title,url,version
+  note: Folgt dem Standard HL7 FHIR R4. katalog ist die Adresse aus dem Feld url eines Katalogs, zum Beispiel https://termgit.elga.gv.at/CodeSystem/bmg-icd-10-2022.
+  evidence:
+    kind: response
+    url: https://tergi.elga.gv.at/fhir-server/api/v4/CodeSystem?title=ICD&_count=3&_elements=name,title,url,version
+access:
+  auth: none
+  formats:
+    - JSON
+    - XML
+    - FHIR
+region: AT
+tags:
+  - gesundheit
+  - e-government
+  - medizin
+keywords:
+  - icd-10
+  - diagnosecodes
+  - medikamente
+  - arzneimittel
+  - asp-liste
+  - gesundheitsakte
+  - health codes
+  - terminology
+  - drug list
+provenance:
+  source: seed
+  generated: llm
+  added: 2026-12-23

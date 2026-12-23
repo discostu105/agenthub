@@ -1,0 +1,30 @@
+calls:
+  - name: UID-Nummer prüfen
+    url: https://ec.europa.eu/taxation_customs/vies/rest-api/ms/{land}/vat/{uid}
+    params:
+      land:
+        hint: Kürzel des Mitgliedstaats.
+        example: AT
+      uid:
+        hint: Nummer ohne Länderkürzel, in Österreich U und acht Ziffern.
+        example: U18522105
+    returns:
+      isValid: true, wenn die Nummer gültig ist
+      name: Unternehmen
+      address: Anschrift, mehrere Zeilen
+      userError: VALID, INVALID oder der Grund, warum die Prüfung nicht möglich war
+    expect:
+      - isValid
+      - userError
+      - name
+  - name: Verfügbarkeit der Länder
+    url: https://ec.europa.eu/taxation_customs/vies/rest-api/check-status
+    returns:
+      countries[].countryCode: Land
+      countries[].availability: Ob die Datenbank des Landes antwortet
+    expect:
+      - countries.0.countryCode
+      - countries.0.availability
+pitfalls:
+  - Eine ungültige Nummer hat den Status 200. Nur isValid zählt.
+  - Steht in userError etwas anderes als VALID oder INVALID, war keine Prüfung möglich. Das heißt nicht, dass die Nummer ungültig ist.

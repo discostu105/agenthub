@@ -1,0 +1,39 @@
+id: justiz-verhandlungsspiegel
+name: Verhandlungsspiegel der Gerichte
+type: api
+summary: Termine der Gerichtsverhandlungen als JSON, bereitgestellt vom Justizministerium zur Weiterverwendung. Den Schlüssel gibt es über JustizOnline.
+provider:
+  name: Bundesministerium für Justiz
+  level: bund
+commercial: false
+urls:
+  home: https://justizonline.gv.at/jop/web/iwg
+  docs: https://justizonline.gv.at/jop/web/iwg
+api:
+  endpoint: https://justizonline.gv.at/jop/api/v1/court-hearings
+  note: Der Schlüssel kommt in die Kopfzeile X-Api-Key. Ohne Schlüssel antwortet der Dienst mit 401.
+  docs_note: "OpenAPI-Beschreibung ohne Anmeldung zum Herunterladen: https://justizonline.gv.at/jop/service/dis/v1/iwg/register/download/VHS"
+  evidence:
+    kind: official
+    url: https://justizonline.gv.at/jop/web/iwg
+access:
+  auth: registration
+  license: CC BY 4.0
+  formats:
+    - JSON
+region: AT
+tags:
+  - recht
+  - justiz
+  - gerichte
+keywords:
+  - gerichtstermine
+  - verhandlungen
+  - prozess
+  - gerichtsverhandlung
+  - court hearings
+  - court calendar
+provenance:
+  source: seed
+  generated: llm
+  added: 2026-12-23

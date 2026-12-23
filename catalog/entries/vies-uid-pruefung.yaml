@@ -1,0 +1,43 @@
+id: vies-uid-pruefung
+name: "VIES: UID-Nummer prüfen"
+type: api
+summary: Prüft, ob eine Umsatzsteuer-Identifikationsnummer gültig ist, und nennt Name und Anschrift des Unternehmens. Dienst der EU-Kommission für alle Mitgliedstaaten, die Daten zu ATU-Nummern liefert Österreich.
+provider:
+  name: Europäische Kommission
+  level: eu
+commercial: false
+urls:
+  home: https://ec.europa.eu/taxation_customs/vies/
+  docs: https://ec.europa.eu/taxation_customs/vies/#/technical-information
+  spec: https://ec.europa.eu/assets/taxud/vow-information/swagger_publicVAT.yaml
+  probe: https://ec.europa.eu/taxation_customs/vies/rest-api/check-status
+api:
+  endpoint: https://ec.europa.eu/taxation_customs/vies/rest-api/ms/AT/vat/{uid}
+  test: https://ec.europa.eu/taxation_customs/vies/rest-api/ms/AT/vat/U18522105
+  note: uid ist die Nummer ohne AT, zum Beispiel U18522105. Auch bei ungültigen Nummern kommt der Status 200, maßgeblich ist isValid.
+  evidence:
+    kind: official
+    url: https://ec.europa.eu/taxation_customs/vies/#/technical-information
+access:
+  auth: none
+  formats:
+    - JSON
+    - SOAP
+region: AT
+tags:
+  - steuern
+  - unternehmen
+  - finanzonline
+keywords:
+  - uid nummer
+  - uid prüfen
+  - atu nummer
+  - umsatzsteuer
+  - ust-id
+  - vat number
+  - vat check
+  - vat validation
+provenance:
+  source: seed
+  generated: llm
+  added: 2026-12-23

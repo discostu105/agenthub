@@ -1,0 +1,41 @@
+id: netzradar-api
+name: netzradar.at API
+type: api
+summary: Störungen bei Internet-, Mobilfunk-, Bank- und Cloud-Diensten in Österreich als JSON. Private Seite, die Meldungen der Anbieter und eigene Messungen zusammenführt.
+provider:
+  name: netzradar.at
+  level: community
+commercial: false
+urls:
+  home: https://www.netzradar.at/
+  docs: https://www.netzradar.at/api/
+  probe: https://netzradar.at/api/v1/status.json
+api:
+  endpoint: https://netzradar.at/api/v1/status.json
+  test: https://netzradar.at/api/v1/status.json
+  note: Höchstens eine Anfrage pro Minute.
+  evidence:
+    kind: official
+    url: https://www.netzradar.at/api/
+access:
+  auth: none
+  license: CC BY 4.0
+  formats:
+    - JSON
+region: AT
+tags:
+  - telekommunikation
+  - störungen
+  - echtzeit
+keywords:
+  - ausfall
+  - internetausfall
+  - netzstörung
+  - outage
+  - status
+  - mobilfunk
+  - provider
+provenance:
+  source: seed
+  generated: llm
+  added: 2026-12-23

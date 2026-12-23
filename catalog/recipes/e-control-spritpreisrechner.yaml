@@ -1,0 +1,71 @@
+calls:
+  - name: Tankstellen in der Nähe
+    url: https://api.e-control.at/sprit/1.0/search/gas-stations/by-address?latitude={breite}&longitude={laenge}&fuelType={sorte}&includeClosed={geschlossene}
+    params:
+      breite:
+        hint: Breite in Grad.
+        example: "48.2082"
+      laenge:
+        hint: Länge in Grad.
+        example: "16.3738"
+      sorte:
+        hint: DIE für Diesel, SUP für Super 95, GAS für Erdgas.
+        values: &a1
+          - DIE
+          - SUP
+          - GAS
+        example: DIE
+      geschlossene:
+        hint: true nimmt geschlossene Tankstellen dazu.
+        values:
+          - "true"
+          - "false"
+        example: "true"
+    returns:
+      "[].name": Tankstelle
+      "[].location.address": Straße, dazu postalCode, city, latitude und longitude
+      "[].open": Jetzt geöffnet
+      "[].prices[].amount": Preis in Euro je Liter
+      "[].distance": Entfernung in Kilometern
+    expect:
+      - 0.name
+      - 0.location.latitude
+  - name: Tankstellen in einer Region
+    url: https://api.e-control.at/sprit/1.0/search/gas-stations/by-region?code={code}&type={art}&fuelType={sorte}&includeClosed=true
+    params:
+      code:
+        hint: Nummer aus der Liste der Regionen.
+        example: "9"
+      art:
+        hint: BL für Bundesland, PB für Bezirk.
+        values:
+          - BL
+          - PB
+        example: BL
+      sorte:
+        hint: DIE für Diesel, SUP für Super 95, GAS für Erdgas.
+        values: *a1
+        example: SUP
+    returns:
+      "[].name": Tankstelle
+      "[].location.address": Straße, dazu postalCode, city, latitude und longitude
+      "[].open": Jetzt geöffnet
+      "[].prices[].amount": Preis in Euro je Liter
+    expect:
+      - 0.name
+      - 0.prices.0.amount
+  - name: Regionen
+    url: https://api.e-control.at/sprit/1.0/regions
+    returns:
+      "[].code": Nummer
+      "[].type": BL für Bundesland
+      "[].name": Name
+      "[].subRegions[]": Bezirke mit ihren Postleitzahlen
+    expect:
+      - 0.code
+      - 0.name
+pitfalls:
+  - Bei der Suche in der Nähe haben nur die fünf günstigsten Tankstellen einen Preis. Bei den übrigen ist prices leer.
+  - Eine Abfrage liefert nur rund zehn Tankstellen, auch für ein ganzes Bundesland.
+  - Andere Kürzel für die Sorte führen zum Fehler 400.
+  - Für Preise zu einem Ort gibt es hier das Werkzeug fuel_prices.

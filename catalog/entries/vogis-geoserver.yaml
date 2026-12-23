@@ -20,6 +20,7 @@ api:
     url: https://vorarlberg.at/-/geodaten-des-vorarlberger-geografischen-informationssystems-vogis-nutzen?article_id=327499
 access:
   auth: none
+  license: CC BY 4.0
   formats:
     - WFS
     - WMS

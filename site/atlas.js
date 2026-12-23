@@ -18,10 +18,10 @@
   var BLOCKW = 210, ROWH = 5, CAP = 60, HEAD = 30, PAD = 8, GAP = 22, LANEGAP = 80, LANEHEAD = 46;
   var PITCH = 22, DOT = 8, CLABEL = 34, CGAP = 26;
   var LEVELS = [
-    { id: 'bund', label: 'Bund' }, { id: 'land', label: 'Länder' }, { id: 'gemeinde', label: 'Städte und Gemeinden' },
+    { id: 'eu', label: 'EU' }, { id: 'bund', label: 'Bund' }, { id: 'land', label: 'Länder' }, { id: 'gemeinde', label: 'Städte und Gemeinden' },
     { id: 'forschung', label: 'Forschung' }, { id: 'unternehmen', label: 'Unternehmen' }, { id: 'community', label: 'Community' },
   ];
-  var TYPE = { api: 'API', 'data-service': 'Datendienst', project: 'Projekt', product: 'Produkt' };
+  var TYPE = { api: 'API', 'data-service': 'Datendienst', project: 'Anwendung', product: 'Produkt' };
   var MAPK = 420, LON0 = 9.45, LAT1 = 49.07, COS = Math.cos(47.7 * Math.PI / 180);
 
   var THEMES = [], themeById = {}, themeOrder = {};

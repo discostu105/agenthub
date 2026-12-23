@@ -1,0 +1,41 @@
+id: justiz-ediktsdatei
+name: "Ediktsdatei: offene Schnittstelle"
+type: api
+summary: Gerichtliche Bekanntmachungen als JSON, darunter Verkäufe aus Insolvenzen, offenkundige Zahlungsunfähigkeit, Grundbuch und eingestellte Ermittlungen. Insolvenzeröffnungen und Zwangsversteigerungen sind nicht dabei, sie stehen auf der Website der Ediktsdatei.
+provider:
+  name: Bundesministerium für Justiz
+  level: bund
+commercial: false
+urls:
+  home: https://edikte.justiz.gv.at/
+  docs: https://justizonline.gv.at/jop/web/iwg
+api:
+  endpoint: https://justizonline.gv.at/jop/api/v1/edikte/{art}?page={seite}&pageSize={anzahl}
+  note: Den Schlüssel gibt es über JustizOnline, er kommt in die Kopfzeile X-Api-Key. art ist MV für Verkäufe aus Insolvenzen, OZ für Zahlungsunfähigkeit oder GB für Grundbuch. Höchstens 10.000 Edikte je Seite. Gelöschte Edikte stehen unter /deletions, damit eigene Kopien aktuell bleiben.
+  docs_note: "OpenAPI-Beschreibung ohne Anmeldung als ZIP: https://justizonline.gv.at/jop/service/dis/v1/iwg/register/download/EGB"
+  evidence:
+    kind: official
+    url: https://justizonline.gv.at/jop/web/iwg
+access:
+  auth: registration
+  license: CC BY 4.0
+  formats:
+    - JSON
+region: AT
+tags:
+  - recht
+  - justiz
+  - unternehmen
+keywords:
+  - insolvenz
+  - insolvenzen
+  - konkurs
+  - versteigerung
+  - edikte
+  - gericht
+  - insolvency
+  - court notices
+provenance:
+  source: seed
+  generated: llm
+  added: 2026-12-23

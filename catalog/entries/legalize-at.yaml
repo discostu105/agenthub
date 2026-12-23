@@ -12,6 +12,7 @@ urls:
   repo: https://github.com/legalize-dev/legalize-at
 access:
   auth: none
+  license: CC BY 4.0
   formats:
     - Markdown
 tags:

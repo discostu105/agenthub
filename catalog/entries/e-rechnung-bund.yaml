@@ -1,0 +1,40 @@
+id: e-rechnung-bund
+name: E-Rechnung an den Bund
+type: api
+summary: Webservice zum Einbringen elektronischer Rechnungen an Bundesstellen, für die Lieferanten des Bundes elektronische Rechnungen stellen müssen. Mit eigenem Testsystem.
+provider:
+  name: Republik Österreich
+  level: bund
+commercial: false
+urls:
+  home: https://www.erechnung.gv.at/
+  docs: https://www.erechnung.gv.at/erb/de_AT/info_channel_ws
+  spec: https://www.erechnung.gv.at/erb/de_AT/downloads
+api:
+  note: SOAP-Dienst. WSDL- und XSD-Dateien stehen auf der Downloadseite, das Testsystem läuft unter test.erechnung.gv.at.
+  evidence:
+    kind: official
+    url: https://www.erechnung.gv.at/erb/de_AT/info_channel_ws
+access:
+  auth: registration
+  formats:
+    - XML
+    - SOAP
+    - ebInterface
+region: AT
+tags:
+  - e-rechnung
+  - verwaltung
+  - buchhaltung
+keywords:
+  - ebinterface
+  - peppol
+  - elektronische rechnung
+  - rechnung
+  - invoice
+  - e-invoicing
+  - usp
+provenance:
+  source: seed
+  generated: llm
+  added: 2026-12-23

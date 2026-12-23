@@ -1,0 +1,44 @@
+id: nextbike-gbfs
+name: "nextbike: Leihräder in Echtzeit"
+type: api
+summary: Stationen und freie Räder der nextbike-Systeme in Österreich, darunter WienMobil Rad, Linz, Niederösterreich, Innsbruck, Tirol, Vorarlberg und Klagenfurt. Folgt dem offenen Standard GBFS.
+provider:
+  name: nextbike
+  level: unternehmen
+commercial: true
+urls:
+  home: https://www.nextbike.at/
+  docs: https://gbfs.org/
+  probe: https://gbfs.nextbike.net/maps/gbfs/v2/nextbike_wr/gbfs.json
+api:
+  endpoint: https://gbfs.nextbike.net/maps/gbfs/v2/{system}/de/station_status.json
+  test: https://gbfs.nextbike.net/maps/gbfs/v2/nextbike_wr/de/station_status.json
+  note: system ist zum Beispiel nextbike_wr für Wien, nextbike_al für Linz oder nextbike_la für Niederösterreich. Namen und Lage der Stationen stehen in station_information.json.
+  evidence:
+    kind: response
+    url: https://gbfs.nextbike.net/maps/gbfs/v2/nextbike_wr/gbfs.json
+access:
+  auth: none
+  license: CC0 1.0
+  formats:
+    - JSON
+    - GBFS
+region: AT
+tags:
+  - mobilität
+  - fahrrad
+  - bikesharing
+  - echtzeit
+keywords:
+  - leihrad
+  - leihräder
+  - citybike
+  - wienmobil rad
+  - radverleih
+  - bike sharing
+  - bike rental
+  - free bikes
+provenance:
+  source: seed
+  generated: llm
+  added: 2026-12-23

@@ -1,0 +1,63 @@
+calls:
+  - name: Abfahrten an einem Steig
+    url: https://www.wienerlinien.at/ogd_realtime/monitor?stopId={steig}
+    params:
+      steig:
+        hint: StopID aus der Liste der Haltepunkte. Mehrere Steige mit weiteren stopId anhängen.
+        example: "147"
+    returns:
+      data.monitors[].locationStop.properties.title: Name der Haltestelle
+      data.monitors[].lines[].name: Linie
+      data.monitors[].lines[].towards: Ziel
+      data.monitors[].lines[].departures.departure[].departureTime.countdown: Minuten bis zur Abfahrt
+      data.monitors[].lines[].departures.departure[].departureTime.timeReal: Abfahrt laut Echtzeit, fehlt ohne Echtzeitdaten
+    expect:
+      - data.monitors.0.locationStop.properties.title
+      - data.monitors.0.lines.0.name
+  - name: Abfahrten an einer ganzen Haltestelle
+    url: https://www.wienerlinien.at/ogd_realtime/monitor?diva={diva}
+    params:
+      diva:
+        hint: DIVA-Nummer aus der Liste der Haltestellen, gilt für alle Steige.
+        example: "60201076"
+    returns:
+      data.monitors[]: Ein Eintrag je Steig und Linie, aufgebaut wie beim einzelnen Steig
+    expect:
+      - data.monitors.0.lines.0.name
+  - name: Störungen
+    url: https://www.wienerlinien.at/ogd_realtime/trafficInfoList?name={art}
+    params:
+      art:
+        hint: stoerunglang für Störungen im Betrieb, aufzugsinfo für Aufzüge.
+        values:
+          - stoerunglang
+          - aufzugsinfo
+        example: stoerunglang
+    returns:
+      data.trafficInfos[].title: Kurztext
+      data.trafficInfos[].description: Beschreibung
+      data.trafficInfos[].relatedLines[]: Betroffene Linien
+      data.trafficInfos[].time.start: Beginn
+    expect:
+      - data
+      - message.value
+  - name: Liste der Haltestellen
+    url: https://www.wienerlinien.at/ogd_realtime/doku/ogd/wienerlinien-ogd-haltestellen.csv
+    returns:
+      DIVA: Nummer der Haltestelle für den Parameter diva
+      PlatformText: Name
+      Longitude: Länge
+      Latitude: Breite
+    expect_text: DIVA;PlatformText
+  - name: Liste der Haltepunkte
+    url: https://www.wienerlinien.at/ogd_realtime/doku/ogd/wienerlinien-ogd-haltepunkte.csv
+    returns:
+      StopID: Nummer des Steigs für den Parameter stopId
+      DIVA: Zugehörige Haltestelle
+      StopText: Name
+    expect_text: StopID;DIVA
+pitfalls:
+  - "Eine unbekannte Nummer ist kein Fehler: Die Antwort hat den Status 200, die Meldung OK und eine leere Liste monitors."
+  - stopId und diva sind verschiedene Nummern. In der Antwort steht die DIVA-Nummer in properties.name, die StopID in properties.attributes.rbl.
+  - Die CSV-Dateien trennen mit Strichpunkt.
+  - Für Abfahrten, Störungen und Haltestellen gibt es hier die Werkzeuge wiener_linien_departures, wiener_linien_disruptions und wiener_linien_stops.

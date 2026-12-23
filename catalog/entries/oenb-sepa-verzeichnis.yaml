@@ -1,0 +1,33 @@
+id: oenb-sepa-verzeichnis
+name: SEPA-Verzeichnis der Nationalbank
+type: data-service
+summary: Liste der österreichischen Kreditinstitute mit Bankleitzahl, BIC, Anschrift, Firmenbuchnummer und LEI als CSV, täglich aktuell. Damit lässt sich aus einer IBAN die Bank bestimmen.
+provider:
+  name: Oesterreichische Nationalbank
+  level: bund
+commercial: false
+urls:
+  home: https://www.oenb.at/docroot/downloads_observ/sepa-zv-vz_gesamt.csv
+access:
+  auth: none
+  license: CC BY 4.0
+  formats:
+    - CSV
+region: AT
+tags:
+  - finanzen
+  - banken
+  - stammdaten
+keywords:
+  - bankleitzahl
+  - blz
+  - bic
+  - swift
+  - iban
+  - kreditinstitute
+  - bank codes
+  - bank directory
+provenance:
+  source: seed
+  generated: llm
+  added: 2026-12-23

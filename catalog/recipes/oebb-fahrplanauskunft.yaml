@@ -1,0 +1,41 @@
+calls:
+  - name: Station suchen
+    url: https://fahrplan.oebb.at/bin/ajax-getstop.exe/dn?REQ0JourneyStopsS0A=1&REQ0JourneyStopsS0G={name}&js=true
+    params:
+      name:
+        hint: Anfang des Namens.
+        example: Linz
+    returns:
+      suggestions[].value: Name
+      suggestions[].extId: Stationsnummer für die Abfahrten
+      suggestions[].xcoord: Länge mal eine Million
+      suggestions[].ycoord: Breite mal eine Million
+    expect_text: '"extId"'
+  - name: Nächste Abfahrten
+    url: https://fahrplan.oebb.at/bin/stboard.exe/dn?L=vs_scotty.vs_liveticker&evaId={station}&boardType={art}&productsFilter=1011111111011&dirInput=&tickerID=dep&start=yes&eqstops=false&showJourneys={anzahl}&additionalTime=0&outputMode=tickerDataOnly
+    params:
+      station:
+        hint: extId aus der Suche, mit oder ohne führende Nullen.
+        example: "1190100"
+      art:
+        hint: dep für Abfahrten, arr für Ankünfte.
+        values:
+          - dep
+          - arr
+        example: dep
+      anzahl:
+        hint: Zahl der Fahrten.
+        example: "6"
+    returns:
+      journey[].ti: Uhrzeit laut Fahrplan
+      journey[].pr: Zug oder Linie
+      journey[].lastStop: Ziel
+      journey[].tr: Bahnsteig
+      journey[].rt.dlm: Verspätung in Minuten, rt ist sonst false
+      journey[].rt.dlt: Neue Uhrzeit
+    expect_text: journeysObj
+pitfalls:
+  - "Keine offizielle Schnittstelle: Die ÖBB dokumentieren diese Adressen nicht, sie können sich jederzeit ändern."
+  - Die Antwort ist JavaScript und kein JSON. Bei der Suche SLs.sls= am Anfang und ;SLs.showSuggestion(); am Ende entfernen, bei den Abfahrten journeysObj = am Anfang.
+  - Der Text ist in ISO-8859-1 kodiert, sonst sind Umlaute kaputt.
+  - Für eigene Fahrpläne sind die GTFS-Dateien der ÖBB und der Verkehrsverbünde die verlässlichere Grundlage.

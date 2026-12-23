@@ -10,6 +10,7 @@ urls:
   home: https://data.oebb.at/
 access:
   auth: none
+  license: je Datensatz verschieden
   formats:
     - GTFS
     - NeTEx

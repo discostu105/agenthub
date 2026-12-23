@@ -1,0 +1,35 @@
+id: gip-verkehrsgraph
+name: "GIP: Verkehrsnetz Österreich"
+type: data-service
+summary: Das amtliche Verkehrsnetz aller Straßen, Rad- und Gehwege zum Herunterladen, auch in einer Fassung für Routenplaner. Für ganz Österreich unter dem Namen Graphenintegrations-Plattform.
+provider:
+  name: GIP.at (ÖVDAT)
+  level: bund
+commercial: false
+urls:
+  home: https://www.gip.gv.at/
+  docs: https://open.gip.gv.at/ogd/0_dokumentation_gipat_ogd.pdf
+access:
+  auth: none
+  license: CC BY 4.0
+  formats:
+    - GPKG
+    - TXT
+region: AT
+tags:
+  - verkehr
+  - geodaten
+  - straßennetz
+keywords:
+  - straßen
+  - radwege
+  - routing
+  - verkehrsgraph
+  - graphenintegrationsplattform
+  - road network
+  - street network
+  - cycling
+provenance:
+  source: seed
+  generated: llm
+  added: 2026-12-23

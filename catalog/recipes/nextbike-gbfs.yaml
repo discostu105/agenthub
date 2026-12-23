@@ -1,0 +1,29 @@
+calls:
+  - name: Freie Räder je Station
+    url: https://gbfs.nextbike.net/maps/gbfs/v2/{system}/de/station_status.json
+    params: &a1
+      system:
+        hint: nextbike_wr Wien, nextbike_al Linz, nextbike_la Niederösterreich, nextbike_si Innsbruck, nextbike_vt Tirol, nextbike_vo Vorarlberg, nextbike_ka Klagenfurt.
+        example: nextbike_wr
+    returns:
+      data.stations[].station_id: Nummer der Station
+      data.stations[].num_bikes_available: Freie Räder
+      data.stations[].num_docks_available: Freie Plätze
+      last_updated: Stand in Sekunden seit 1970
+    expect:
+      - data.stations.0.station_id
+      - data.stations.0.num_bikes_available
+  - name: Namen und Lage der Stationen
+    url: https://gbfs.nextbike.net/maps/gbfs/v2/{system}/de/station_information.json
+    params: *a1
+    returns:
+      data.stations[].station_id: Nummer der Station
+      data.stations[].name: Name
+      data.stations[].lat: Breite
+      data.stations[].lon: Länge
+    expect:
+      - data.stations.0.name
+      - data.stations.0.lat
+pitfalls:
+  - Belegung und Lage stehen in zwei Dateien. Sie lassen sich über station_id verbinden.
+  - Die Daten ändern sich höchstens einmal pro Minute, der Wert steht in ttl.

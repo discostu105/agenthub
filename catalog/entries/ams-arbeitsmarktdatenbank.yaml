@@ -11,6 +11,7 @@ urls:
   docs: https://arbeitsmarktdatenbank.at/opendata/
 access:
   auth: none
+  license: CC BY 4.0
   formats:
     - CSV
 region: AT

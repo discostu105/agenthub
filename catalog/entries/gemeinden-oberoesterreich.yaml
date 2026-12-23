@@ -10,6 +10,7 @@ urls:
   home: https://www.data.gv.at/datasets?locale=de
 access:
   auth: none
+  license: meist CC BY 4.0, siehe Datensatz
 region: Oberösterreich
 tags:
   - open-data

@@ -53,6 +53,7 @@
         },
         "level": {
           "enum": [
+            "eu",
             "bund",
             "land",
             "gemeinde",

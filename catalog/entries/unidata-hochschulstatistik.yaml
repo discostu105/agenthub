@@ -10,6 +10,7 @@ urls:
   home: https://unidata.gv.at/open-data
 access:
   auth: none
+  license: CC BY 4.0
   formats:
     - CSV
 region: AT

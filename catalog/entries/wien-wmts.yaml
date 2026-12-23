@@ -18,6 +18,7 @@ api:
     kind: response
 access:
   auth: none
+  license: CC BY 4.0
   formats:
     - WMTS
 region: Wien

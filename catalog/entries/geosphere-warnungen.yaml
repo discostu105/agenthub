@@ -20,6 +20,7 @@ api:
     url: https://data.hub.geosphere.at/dataset/warnungen-v1
 access:
   auth: none
+  license: CC BY 4.0
   formats:
     - GeoJSON
 region: AT

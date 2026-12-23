@@ -19,6 +19,7 @@ api:
     url: https://www.rtr.at/rtr/service/opendata/
 access:
   auth: none
+  license: meist CC BY 4.0, siehe Datensatz
   formats:
     - JSON
     - XML

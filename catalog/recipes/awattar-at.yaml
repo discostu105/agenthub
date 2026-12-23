@@ -1,0 +1,13 @@
+calls:
+  - name: Preise der nächsten Stunden
+    url: https://api.awattar.at/v1/marketdata
+    returns:
+      data[].start_timestamp: Beginn in Millisekunden seit 1970
+      data[].end_timestamp: Ende
+      data[].marketprice: Preis in Euro je Megawattstunde
+    expect:
+      - data.0.start_timestamp
+      - data.0.marketprice
+pitfalls:
+  - Der Preis gilt für eine Megawattstunde. Durch 10 geteilt ergibt das Cent je Kilowattstunde.
+  - Es ist der reine Börsenpreis, ohne Netzgebühren, Steuern und Aufschlag des Anbieters.

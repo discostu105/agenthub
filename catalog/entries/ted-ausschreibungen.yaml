@@ -1,0 +1,42 @@
+id: ted-ausschreibungen
+name: "TED: Ausschreibungen im EU-Amtsblatt"
+type: api
+summary: Suche in den europaweiten Ausschreibungen und Zuschlägen, filterbar nach österreichischen Auftraggebern, Datum und Warengruppe. Enthält nur Vergaben über den EU-Schwellenwerten, kleinere stehen in den Kerndaten der Auftraggeber auf data.gv.at.
+provider:
+  name: Amt für Veröffentlichungen der EU
+  level: eu
+commercial: false
+urls:
+  home: https://ted.europa.eu/de/
+  docs: https://docs.ted.europa.eu/api/latest/index.html
+  spec: https://api.ted.europa.eu/api-v3.yaml
+  probe: https://docs.ted.europa.eu/api/latest/index.html
+api:
+  endpoint: https://api.ted.europa.eu/v3/notices/search
+  note: Aufruf per POST mit JSON, ohne Schlüssel. Für Österreich im Feld query buyer-country=AUT verwenden.
+  evidence:
+    kind: official
+    url: https://docs.ted.europa.eu/api/latest/index.html
+access:
+  auth: none
+  formats:
+    - JSON
+    - XML
+region: AT
+tags:
+  - wirtschaft
+  - vergabe
+  - ausschreibungen
+  - transparenz
+keywords:
+  - öffentliche aufträge
+  - ausschreibung
+  - zuschlag
+  - auftragsvergabe
+  - public procurement
+  - tenders
+  - contract awards
+provenance:
+  source: seed
+  generated: llm
+  added: 2026-12-23

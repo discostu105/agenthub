@@ -19,6 +19,7 @@ api:
     url: https://www.bmwet.gv.at/Themen/Unternehmen/GISA_Gewerbeinformationssystem/GISA_Schnittstelle.html
 access:
   auth: none
+  license: frei nutzbar, auch kommerziell
   formats:
     - XML
     - SOAP

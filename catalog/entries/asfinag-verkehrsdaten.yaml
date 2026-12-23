@@ -1,0 +1,39 @@
+id: asfinag-verkehrsdaten
+name: ASFINAG Verkehrsdaten
+type: data-service
+summary: Verkehrsmeldungen für Autobahnen und Schnellstraßen als Atom-Feed, dazu Maut, Rastplätze und Lkw-Parkplätze im Format DATEX II. Abruf über das Datenportal der ASFINAG.
+provider:
+  name: ASFINAG
+  level: bund
+commercial: false
+urls:
+  home: https://contentportal.asfinag.at/data
+  docs: https://mobilitydata.gv.at/daten/public-rss-feed-unplanned-and-safety-related-traffic-events-asfinag
+access:
+  auth: unknown
+  license: CC BY 4.0 in einer Fassung der ASFINAG
+  formats:
+    - Atom
+    - DATEX II
+    - XML
+region: AT
+tags:
+  - verkehr
+  - autobahn
+  - echtzeit
+keywords:
+  - stau
+  - verkehrsmeldungen
+  - baustellen
+  - tunnelsperre
+  - maut
+  - rastplätze
+  - lkw-parkplätze
+  - traffic
+  - motorway
+  - road works
+  - rest areas
+provenance:
+  source: seed
+  generated: llm
+  added: 2026-12-23

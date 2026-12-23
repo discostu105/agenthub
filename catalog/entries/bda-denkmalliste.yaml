@@ -1,0 +1,32 @@
+id: bda-denkmalliste
+name: Denkmalliste
+type: data-service
+summary: Alle denkmalgeschützten Objekte als CSV, eine Datei je Bundesland, zusammen rund 40.000 Einträge. Herausgegeben vom Bundesdenkmalamt.
+provider:
+  name: Bundesdenkmalamt
+  level: bund
+commercial: false
+urls:
+  home: https://www.data.gv.at/datasets?locale=de&query=Denkmalliste
+access:
+  auth: none
+  license: CC BY
+  formats:
+    - CSV
+region: AT
+tags:
+  - kulturerbe
+  - kultur
+  - gebäude
+keywords:
+  - denkmalschutz
+  - denkmäler
+  - baudenkmal
+  - bundesdenkmalamt
+  - monuments
+  - listed buildings
+  - heritage
+provenance:
+  source: seed
+  generated: llm
+  added: 2026-12-23

@@ -28,7 +28,7 @@ const TYPE_LABEL = { api: 'API', 'data-service': 'Datendienst', baustein: 'Baust
 // Projects stand on two shelves: building blocks others can use, and applications to look at.
 const shelfOf = (e) => (e.reuse ? 'baustein' : e.type);
 const isSource = (e) => e.type === 'api' || e.type === 'data-service';
-const LEVEL_LABEL = { bund: 'Bund', land: 'Länder', gemeinde: 'Gemeinde', forschung: 'Forschung', community: 'Community', unternehmen: 'Unternehmen' };
+const LEVEL_LABEL = { eu: 'EU', bund: 'Bund', land: 'Länder', gemeinde: 'Gemeinde', forschung: 'Forschung', community: 'Community', unternehmen: 'Unternehmen' };
 const AUTH_LABEL = { none: 'ohne Anmeldung', 'api-key': 'API-Key nötig', registration: 'Registrierung nötig', oauth: 'OAuth', unknown: 'unbekannt' };
 const STATUS_LABEL = { live: 'erreichbar', blocked: 'nicht prüfbar', degraded: 'Seite nicht gefunden', down: 'nicht erreichbar', moved: 'führt woandershin', unverified: 'noch ungeprüft' };
 
@@ -485,7 +485,7 @@ function apiSection(e) {
 <dl class="facts plain">
 ${row('Adresse', endpoint && `<code>${esc(endpoint)}</code>`)}
 ${row('Zugang', AUTH_LABEL[e.access.auth])}
-${row('Doku', [docs, esc(docsNote)].filter(Boolean).join('. '))}
+${row('Doku', [docs, linked(docsNote ?? '')].filter(Boolean).join('. '))}
 ${row('Beleg', `${why}${source ? `: ${link(source, whyLink)}` : ''}`)}
 </dl>
 ${note ? `<p>${linked(note)}</p>` : ''}
@@ -559,7 +559,7 @@ function entryPage(e, byId, items, changeLog, town, pageOf) {
   const filtered = (param, value, label) => `<a href="../../?${param}=${encodeURIComponent(value)}#katalog">${esc(label)}</a>`;
   const similar = items.filter((o) => !related.has(o.id) && o.theme === e.theme && shelfOf(o) === shelfOf(e))
     .sort((a, b) => (b.builds_on?.[0] === base && base ? 1 : 0) - (a.builds_on?.[0] === base && base ? 1 : 0) || b.score - a.score).slice(0, 4);
-  const LEVEL_ONE = { bund: 'Bund', land: 'Land', gemeinde: 'Stadt oder Gemeinde', forschung: 'Forschung', community: 'Community', unternehmen: 'Unternehmen' };
+  const LEVEL_ONE = { eu: 'EU', bund: 'Bund', land: 'Land', gemeinde: 'Stadt oder Gemeinde', forschung: 'Forschung', community: 'Community', unternehmen: 'Unternehmen' };
   return page({
     title: `${e.name} | ${config.title}`,
     description: e.summary,
@@ -581,7 +581,7 @@ function entryPage(e, byId, items, changeLog, town, pageOf) {
   ${fact('Ebene', filtered('ebene', e.provider.level, LEVEL_ONE[e.provider.level]))}
   ${fact('Art', filtered('art', shelfOf(e), TYPE_LABEL[shelfOf(e)]) + (e.commercial ? ', kommerzielles Angebot' : '') + (e.ai ? ', mit KI-Bezug' : ''))}
   ${fact('Zugang', e.access.auth === 'unknown' ? '' : filtered('zugang', e.access.auth, AUTH_LABEL[e.access.auth]))}
-  ${fact('Lizenz', esc(e.access.license ?? e.metrics?.license ?? ''))}
+  ${fact('Lizenz', esc(e.access.license ?? e.metrics?.license ?? (isSource(e) ? 'keine gefunden, vor der Nutzung beim Anbieter fragen' : '')))}
   ${fact('Formate', (e.access.formats ?? []).map((f) => filtered('format', f, f)).join(', '))}
   ${fact('Region', e.region ? filtered('region', e.land, e.region === 'AT' ? 'Österreichweit' : e.region) : '')}
   ${fact('Seit', e.year ?? '')}

@@ -1,0 +1,49 @@
+calls:
+  - name: Feiertage
+    url: https://openholidaysapi.org/PublicHolidays?countryIsoCode=AT&languageIsoCode=DE&validFrom={von}&validTo={bis}
+    params:
+      von:
+        hint: Erster Tag als JJJJ-MM-TT.
+        example: 2027-01-01
+      bis:
+        hint: Letzter Tag, höchstens 1095 Tage später.
+        example: 2027-12-31
+    returns:
+      "[].startDate": Datum
+      "[].name[].text": Name
+      "[].nationwide": Gilt in ganz Österreich
+    expect:
+      - 0.startDate
+      - 0.name.0.text
+  - name: Schulferien
+    url: https://openholidaysapi.org/SchoolHolidays?countryIsoCode=AT&languageIsoCode=DE&validFrom={von}&validTo={bis}&subdivisionCode={land}
+    params:
+      von:
+        hint: Erster Tag als JJJJ-MM-TT.
+        example: 2027-01-01
+      bis:
+        hint: Letzter Tag.
+        example: 2027-12-31
+      land:
+        hint: Kürzel des Bundeslands, zum Beispiel AT-WI, AT-NÖ oder AT-SM.
+        example: AT-WI
+    returns:
+      "[].startDate": Erster Ferientag
+      "[].endDate": Letzter Ferientag
+      "[].name[].text": Name der Ferien
+      "[].subdivisions[].code": Bundesländer, fehlt wenn die Ferien überall gelten
+    expect:
+      - 0.startDate
+      - 0.endDate
+      - 0.name.0.text
+  - name: Kürzel der Bundesländer
+    url: https://openholidaysapi.org/Subdivisions?countryIsoCode=AT&languageIsoCode=DE
+    returns:
+      "[].code": Kürzel
+      "[].name[].text": Bundesland
+    expect:
+      - 0.code
+      - 0.name.0.text
+pitfalls:
+  - "Die Kürzel sind eigene und nicht die nach ISO 3166-2: Wien ist AT-WI und nicht AT-9."
+  - Der Umlaut in AT-NÖ, AT-OÖ und AT-KÄ muss in der Adresse kodiert sein.

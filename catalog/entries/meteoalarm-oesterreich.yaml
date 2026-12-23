@@ -19,6 +19,7 @@ api:
     url: https://feeds.meteoalarm.org/
 access:
   auth: none
+  license: CC BY 4.0
   formats:
     - CAP
     - Atom
