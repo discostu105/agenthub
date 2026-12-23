@@ -62,10 +62,10 @@ export function useSection(e, { esc, codeBox, dateDe }) {
   if (!e.reuse) return '';
   const r = e.reuse;
   const link = (url, label) => `<a href="${esc(url)}" rel="noopener">${esc(label)}</a>`;
-  const from = r.kind === 'package' && !/^GitHub/.test(r.registry) ? `Aus ${link(r.page, r.registry)}${r.version ? `, zuletzt Version ${esc(r.version)}` : ''}. Das Paket verweist auf dieses Repository.`
-    : r.kind === 'package' ? 'Direkt aus dem Repository, in keinem Paketverzeichnis gefunden.'
+  const from = r.kind === 'package' && r.version ? `Aus ${link(r.page, r.registry)}, Version ${esc(r.version)}. Laut ${esc(r.registry)} aus genau diesem Repository gebaut.`
+    : r.kind === 'package' ? 'Direkt aus dem Repository.'
       : r.kind === 'home-assistant' ? 'Der Knopf öffnet dein eigenes Home Assistant. HACS muss dort eingerichtet sein.'
-        : 'Es gibt kein fertiges Paket. Wie das Programm startet, steht in der README des Repositorys.';
+        : 'Direkt aus dem Repository. Wie es startet und ob es auch ein fertiges Paket gibt, steht in der README.';
   return `<section class="use-it" id="verwenden"><h2>So verwendest du es</h2>
 ${command(e, codeBox)}${hacs(e, esc)}
 <p>${from}</p>
@@ -94,7 +94,8 @@ export function blocksPage(items, byId, h) {
       links: h.LINKS(groups.map((g) => [`${g.title} (${g.list.length})`, `#${g.id}`])),
       body: `${groups.map((g) => section(g.id, g.title, `<p>${g.text}</p><ul class="blocklist">${g.list.map((e) => blockRow(e, byId, '../', h)).join('')}</ul>`)).join('\n')}
 ${section('auswahl', 'Wie die Auswahl entsteht', `<p>Automatisch und täglich. Ein Projekt steht hier, wenn GitHub eine anerkannte freie Lizenz erkennt, das Repository nicht archiviert ist und es in den letzten zwölf Monaten eine Änderung gab. Ob der Code gut ist, sagt das nicht.</p>
-<p>Installationsbefehle stammen nie aus einer README. Den Paketnamen nennt das Repository, und er zählt nur, wenn PyPI oder npm von dort auf genau dieses Repository zurückverweist. Trotzdem gilt wie immer: lies, was du installierst.</p>`)}
+<p>Ein Paketname allein beweist nichts, denn einen freien Namen kann jeder belegen. Einen Befehl für PyPI oder npm zeigen wir deshalb nur, wenn das Verzeichnis bestätigt, dass die neueste Version aus genau diesem Repository gebaut wurde. Sonst führt der Befehl direkt zum Repository. Trotzdem gilt wie immer: lies, was du installierst.</p>
+<p>Dein Paket steht nur mit <code>git clone</code> da? Veröffentliche es aus GitHub Actions mit Herkunftsnachweis, bei PyPI über einen <a href="https://docs.pypi.org/trusted-publishers/" rel="noopener">Trusted Publisher</a>, bei npm mit <a href="https://docs.npmjs.com/generating-provenance-statements" rel="noopener">Provenance</a>. Dann erscheint der Paketbefehl von selbst.</p>`)}
 ${section('mitmachen', 'Dein Projekt fehlt?', `<p>Schlag es vor, es genügt die Adresse des Repositorys. Eine Lizenzdatei ist der wichtigste Schritt, damit andere es verwenden dürfen. Baut dein Projekt auf einem anderen aus dem Katalog auf, schreib das dazu, dann werden die beiden verknüpft.</p>
 <p><a class="btn" href="${esc(config.repo)}/issues/new?template=eintrag.yml">Projekt vorschlagen</a></p>`)}`,
     }),

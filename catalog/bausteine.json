@@ -46,11 +46,8 @@
   "austria-parliament-mcp-server": {
     "repo": "cyanheads/austria-parliament-mcp-server",
     "checked": "2026-12-23",
-    "kind": "package",
-    "command": "npx @cyanheads/austria-parliament-mcp-server",
-    "registry": "npm",
-    "page": "https://www.npmjs.com/package/@cyanheads/austria-parliament-mcp-server",
-    "version": "0.3.3"
+    "kind": "source",
+    "command": "git clone https://github.com/cyanheads/austria-parliament-mcp-server.git"
   },
   "austria-public-transport-fuer-home-assistant": {
     "repo": "slettmayer/austria-public-transport",
@@ -94,11 +91,8 @@
   "fon-api": {
     "repo": "FlorianRauscha/fon-api",
     "checked": "2026-12-23",
-    "kind": "package",
-    "command": "npx fon-api",
-    "registry": "npm",
-    "page": "https://www.npmjs.com/package/fon-api",
-    "version": "0.1.1"
+    "kind": "source",
+    "command": "git clone https://github.com/FlorianRauscha/fon-api.git"
   },
   "geosphere-austria-forecast-home-assistant-integration-fuer-w": {
     "repo": "Ziykuna/ha-geosphere-austria-forecast",
@@ -162,10 +156,9 @@
     "repo": "cmoestl/heliocats",
     "checked": "2026-12-23",
     "kind": "package",
-    "command": "pip install heliocats",
-    "registry": "PyPI",
-    "page": "https://pypi.org/project/heliocats/",
-    "version": "1.2.1"
+    "command": "pip install git+https://github.com/cmoestl/heliocats",
+    "registry": "GitHub",
+    "page": "https://github.com/cmoestl/heliocats"
   },
   "iobroker-weather-warnings": {
     "repo": "ticaki/ioBroker.weather-warnings",
@@ -179,11 +172,8 @@
   "made-in-austria": {
     "repo": "IonicaBizau/made-in-austria",
     "checked": "2026-12-23",
-    "kind": "package",
-    "command": "npm install made-in-austria",
-    "registry": "npm",
-    "page": "https://www.npmjs.com/package/made-in-austria",
-    "version": "2.0.0"
+    "kind": "source",
+    "command": "git clone https://github.com/IonicaBizau/made-in-austria.git"
   },
   "make-vienna-cool": {
     "repo": "tommasodesantis/Make_Vienna_Cool",
@@ -216,11 +206,8 @@
   "oebb-hafas": {
     "repo": "derhuerst/oebb-hafas",
     "checked": "2026-12-23",
-    "kind": "package",
-    "command": "npm install oebb-hafas",
-    "registry": "npm",
-    "page": "https://www.npmjs.com/package/oebb-hafas",
-    "version": "5.0.0"
+    "kind": "source",
+    "command": "git clone https://github.com/derhuerst/oebb-hafas.git"
   },
   "oebb-mcp-server": {
     "repo": "slettmayer/oebb-mcp-server",
@@ -274,10 +261,9 @@
     "repo": "helioforecast/Predstorm",
     "checked": "2026-12-23",
     "kind": "package",
-    "command": "pip install predstorm",
-    "registry": "PyPI",
-    "page": "https://pypi.org/project/predstorm/",
-    "version": "0.1.1"
+    "command": "pip install git+https://github.com/helioforecast/Predstorm",
+    "registry": "GitHub",
+    "page": "https://github.com/helioforecast/Predstorm"
   },
   "python-zamg": {
     "repo": "killer0071234/python-zamg",
@@ -311,11 +297,8 @@
   "ris-austria-mcp-server": {
     "repo": "cyanheads/ris-austria-mcp-server",
     "checked": "2026-12-23",
-    "kind": "package",
-    "command": "npx @cyanheads/ris-austria-mcp-server",
-    "registry": "npm",
-    "page": "https://www.npmjs.com/package/@cyanheads/ris-austria-mcp-server",
-    "version": "0.6.9"
+    "kind": "source",
+    "command": "git clone https://github.com/cyanheads/ris-austria-mcp-server.git"
   },
   "ris-mcp": {
     "repo": "HeinzTempl/ris-mcp",
@@ -358,10 +341,9 @@
     "repo": "DV155/Statistik-Austria-MCP-Server",
     "checked": "2026-12-23",
     "kind": "package",
-    "command": "pip install statistik-austria-mcp",
-    "registry": "PyPI",
-    "page": "https://pypi.org/project/statistik-austria-mcp/",
-    "version": "1.1.0"
+    "command": "pip install git+https://github.com/DV155/Statistik-Austria-MCP-Server",
+    "registry": "GitHub",
+    "page": "https://github.com/DV155/Statistik-Austria-MCP-Server"
   },
   "subregion-derivation": {
     "repo": "Geosphere-Austria/subregion-derivation",

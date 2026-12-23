@@ -1,6 +1,8 @@
 // Finds out how a project can be reused: language, package and install command. Writes catalog/bausteine.json.
-// An install command is something people paste into a terminal, so none is ever copied from a README. The package name
-// comes from the repository, and it only counts if the registry (PyPI, npm, ...) links back to the very same repository.
+// An install command is something people paste into a terminal. A name in a README or a manifest proves nothing, because
+// anybody can register a name that was never published, and the link from a package to its repository is written by
+// whoever publishes it. So a package only counts with provenance: PyPI and npm then attest which repository built it.
+// Without that the command points at the repository itself.
 import { join } from 'node:path';
 import { CATALOG, loadEntries, readJson, writeJson, fetchWithTimeout, githubHeaders, githubRepo, mapLimit, today } from './lib.mjs';
 
@@ -10,34 +12,46 @@ export const ACTIVE_DAYS = 365;
 
 const PYTHON = /^[A-Za-z0-9]([A-Za-z0-9._-]{0,80}[A-Za-z0-9])?$/;
 const NPM = /^(@[a-z0-9][a-z0-9._-]{0,60}\/)?[a-z0-9][a-z0-9._-]{0,80}$/;
-const CRATE = /^[A-Za-z][A-Za-z0-9_-]{0,60}$/;
-const PACKAGIST = /^[a-z0-9][a-z0-9_.-]{0,60}\/[a-z0-9][a-z0-9_.-]{0,60}$/;
 
-const json = async (url) => {
-  const res = await fetchWithTimeout(url, { headers: url.startsWith('https://api.github.com/') ? githubHeaders() : { accept: 'application/json' } });
+const json = async (url, accept = 'application/json') => {
+  const res = await fetchWithTimeout(url, { headers: url.startsWith('https://api.github.com/') ? githubHeaders() : { accept } });
   if (!res.ok) { await res.body?.cancel(); return null; }
   return res.json();
 };
 
-// Does any of these addresses name this repository? "https://github.com/me/tool.git" and ".../tool#readme" do, ".../tool2" does not.
-export function linksTo(repo, addresses) {
-  const wanted = `github.com/${repo.toLowerCase()}`;
-  return addresses.filter(Boolean).some((a) => {
-    const text = String(a).toLowerCase();
-    const at = text.replace('github.com:', 'github.com/').indexOf(wanted);
-    return at >= 0 && !/^[\w-]|^\.(?!git\b)/.test(text.replace('github.com:', 'github.com/').slice(at + wanted.length));
-  });
-}
-
+// Which repository built the newest version, as attested by the registry. null without proof.
 const REGISTRIES = {
-  pypi: { valid: PYTHON, url: (n) => `https://pypi.org/pypi/${n}/json`, links: (d) => [d.info?.home_page, ...Object.values(d.info?.project_urls ?? {})], page: (n) => `https://pypi.org/project/${n}/`, label: 'PyPI', version: (d) => d.info?.version },
-  npm: { valid: NPM, url: (n) => `https://registry.npmjs.org/${n.replace('/', '%2F')}/latest`, links: (d) => [typeof d.repository === 'string' ? d.repository.replace(/^github:/, 'github.com/') : d.repository?.url, d.homepage], page: (n) => `https://www.npmjs.com/package/${n}`, label: 'npm', version: (d) => d.version },
-  crates: { valid: CRATE, url: (n) => `https://crates.io/api/v1/crates/${n}`, links: (d) => [d.crate?.repository, d.crate?.homepage], page: (n) => `https://crates.io/crates/${n}`, label: 'crates.io', version: (d) => d.crate?.max_stable_version },
-  packagist: { valid: PACKAGIST, url: (n) => `https://repo.packagist.org/p2/${n}.json`, links: (d) => [Object.values(d.packages ?? {})[0]?.[0]?.source?.url], page: (n) => `https://packagist.org/packages/${n}`, label: 'Packagist', version: (d) => Object.values(d.packages ?? {})[0]?.[0]?.version },
+  pypi: {
+    valid: PYTHON, label: 'PyPI', page: (n) => `https://pypi.org/project/${n}/`,
+    async origin(name, load) {
+      const d = await load(`https://pypi.org/pypi/${name}/json`);
+      const version = d?.info?.version;
+      const file = d?.urls?.[0]?.filename;
+      if (!version || !file) return null;
+      const p = await load(`https://pypi.org/integrity/${name}/${encodeURIComponent(version)}/${encodeURIComponent(file)}/provenance`, 'application/vnd.pypi.integrity.v1+json');
+      const publishers = (p?.attestation_bundles ?? []).map((b) => b.publisher);
+      if (!publishers.length || publishers.some((x) => x?.kind !== 'GitHub' || x.repository !== publishers[0].repository)) return null;
+      return { repo: publishers[0].repository, version, command: `pip install ${name}` };
+    },
+  },
+  npm: {
+    valid: NPM, label: 'npm', page: (n) => `https://www.npmjs.com/package/${n}`,
+    async origin(name, load) {
+      const path = name.replace('/', '%2F');
+      const d = await load(`https://registry.npmjs.org/${path}/latest`);
+      if (!d?.version || !d.dist?.attestations) return null;
+      const a = await load(`https://registry.npmjs.org/-/npm/v1/attestations/${path}@${encodeURIComponent(d.version)}`);
+      const slsa = a?.attestations?.find((x) => String(x.predicateType).startsWith('https://slsa.dev/provenance/'));
+      if (!slsa) return null;
+      const said = JSON.parse(Buffer.from(slsa.bundle.dsseEnvelope.payload, 'base64').toString());
+      const repo = /^https:\/\/github\.com\/([\w.-]+\/[\w.-]+?)(?:\.git)?$/.exec(said.predicate?.buildDefinition?.externalParameters?.workflow?.repository ?? '')?.[1];
+      // An npm package with a program of its own is run, not added to a project.
+      return repo ? { repo, version: d.version, command: d.bin && Object.keys(d.bin).length ? `npx ${name}` : `npm install ${name}` } : null;
+    },
+  },
 };
-const COMMAND = { pypi: (n) => `pip install ${n}`, npm: (n) => `npm install ${n}`, crates: (n) => `cargo add ${n}`, packagist: (n) => `composer require ${n}` };
 
-// Package names a repository gives itself, plus names its README tells people to install. Only candidates: the registry decides.
+// Names worth asking the registry about. Only candidates: the attested origin decides.
 export function candidates(files, readme = '') {
   const found = [];
   const add = (registry, name) => { if (name && REGISTRIES[registry].valid.test(name) && !found.some((f) => f.registry === registry && f.name === name)) found.push({ registry, name }); };
@@ -47,35 +61,31 @@ export function candidates(files, readme = '') {
   add('pypi', /^\[(?:project|tool\.poetry)\][^[]*?^name\s*=\s*["']([^"']+)["']/ms.exec(files['pyproject.toml'] ?? '')?.[1]);
   add('pypi', /^\s*name\s*=\s*([^\s#]+)/m.exec(/\[metadata\]([^[]*)/.exec(files['setup.cfg'] ?? '')?.[1] ?? '')?.[1]);
   add('pypi', /\bname\s*=\s*["']([^"']+)["']/.exec(files['setup.py'] ?? '')?.[1]);
-  add('crates', /^\[package\][^[]*?^name\s*=\s*"([^"]+)"/ms.exec(files['Cargo.toml'] ?? '')?.[1]);
-  try { add('packagist', JSON.parse(files['composer.json'] ?? 'null')?.name); } catch { /* same */ }
   for (const [, name] of readme.matchAll(/\b(?:pip3?|uv pip|uv tool|pipx) install (?:-U |--upgrade )?["'`]?([A-Za-z0-9._-]+)/g)) add('pypi', name.replace(/[.]+$/, ''));
   for (const [, name] of readme.matchAll(/\buvx ([A-Za-z0-9._-]+)/g)) add('pypi', name);
   for (const [, name] of readme.matchAll(/\b(?:npm (?:install|i)|yarn add|pnpm add|npx)(?: -\S+)* ["'`]?(@?[a-z0-9][\w./-]*)/g)) add('npm', name);
   return found.slice(0, 8);
 }
 
-// A repository that changed hands keeps answering under its old name, and packages often still name that one.
-async function sameRepo(repo, addresses, load) {
-  if (linksTo(repo, addresses)) return true;
-  const own = repo.split('/')[1].toLowerCase();
-  const other = addresses.filter(Boolean).map((a) => /github\.com[/:]([\w.-]+\/[\w.-]+?)(?:\.git)?(?:[/#?]|$)/i.exec(String(a))?.[1]).find((r) => r?.split('/')[1].toLowerCase() === own);
-  return Boolean(other) && (await load(`https://api.github.com/repos/${other}`).catch(() => null))?.full_name?.toLowerCase() === repo.toLowerCase();
+// A repository that changed hands keeps answering under its old name, and older versions were built under that one.
+async function sameRepo(repo, other, load) {
+  if (other.toLowerCase() === repo.toLowerCase()) return true;
+  return (await load(`https://api.github.com/repos/${other}`))?.full_name?.toLowerCase() === repo.toLowerCase();
 }
 
 export async function published(repo, list, load = json) {
   for (const { registry, name } of list) {
     const r = REGISTRIES[registry];
-    const data = await load(r.url(name)).catch(() => null);
-    if (!data || !(await sameRepo(repo, r.links(data), load))) continue;
-    // An npm package with a program of its own is run, not added to a project.
-    const command = registry === 'npm' && data.bin && Object.keys(data.bin).length ? `npx ${name}` : COMMAND[registry](name);
-    return { command, registry: r.label, page: r.page(name), ...(r.version(data) ? { version: String(r.version(data)).slice(0, 30) } : {}) };
+    try {
+      const origin = await r.origin(name, load);
+      if (!origin || !(await sameRepo(repo, origin.repo, load))) continue;
+      return { command: origin.command, registry: r.label, page: r.page(name), version: String(origin.version).slice(0, 30) };
+    } catch { /* no answer is no proof */ }
   }
   return null;
 }
 
-const MANIFESTS = ['package.json', 'pyproject.toml', 'setup.cfg', 'setup.py', 'Cargo.toml', 'composer.json', 'go.mod'];
+const MANIFESTS = ['package.json', 'pyproject.toml', 'setup.cfg', 'setup.py', 'go.mod'];
 
 // `names` are the files and folders at the top. What cannot be installed from a registry may still be used straight from GitHub.
 export function describe(repo, names, files, pack) {

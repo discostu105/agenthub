@@ -1249,7 +1249,7 @@ ${sources.map(line).join('\n')}
 
 ## Building blocks
 
-Open source, free licence, changed within the last year. Install commands were checked against PyPI, npm or the repository itself. As JSON: ${SITE_URL}/api/v1/bausteine.json
+Open source, free licence, changed within the last year. A package name is only given if PyPI or npm attest that it was built from this repository, otherwise the command points at the repository itself. As JSON: ${SITE_URL}/api/v1/bausteine.json
 
 ${blocks.map(block).join('\n')}
 
