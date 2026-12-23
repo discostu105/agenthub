@@ -5,7 +5,6 @@ summary: Deermapper ist die moderne Software zur digitalen Jagdverwaltung. Grund
 provider:
   name: deermapper.at
   level: community
-commercial: false
 urls:
   home: https://www.deermapper.at/
   docs: https://www.data.gv.at/applications/37fa9330-73a3-451d-a56f-b8d885ea8420

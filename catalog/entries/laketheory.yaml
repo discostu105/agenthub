@@ -5,7 +5,6 @@ summary: Laketheory erstellt ein Ranking der Kärntner Badeseen anhand von aktue
 provider:
   name: laketheory.com
   level: community
-commercial: false
 urls:
   home: https://laketheory.com
   docs: https://www.data.gv.at/applications/1b5cc8b4-1620-4ada-a74f-a2f9d63d09b9

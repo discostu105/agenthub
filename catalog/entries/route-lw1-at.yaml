@@ -5,7 +5,6 @@ summary: Inspiriert von transitous.org ist route.lw1.at eine Österreich-fokussi
 provider:
   name: route.lw1.at
   level: community
-commercial: false
 urls:
   home: https://route.lw1.at/
   docs: https://www.data.gv.at/applications/ff904e4d-cc5e-47fd-b869-04632af6e298

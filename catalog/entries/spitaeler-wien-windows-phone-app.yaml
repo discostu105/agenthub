@@ -5,7 +5,6 @@ summary: Die App für Windows Phone Endgeräte zeigt die Wiener Krankenhäuser i
 provider:
   name: windowsphone.com
   level: community
-commercial: false
 urls:
   home: https://www.windowsphone.com/de-AT/apps/c5a5fc67-10fc-4a8c-af77-db1d3bff838e
   docs: https://www.data.gv.at/applications/7723f849-230b-4871-9657-2bda9919d91a

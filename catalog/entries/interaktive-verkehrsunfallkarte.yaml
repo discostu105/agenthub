@@ -5,7 +5,6 @@ summary: "- Straßenverkehrsunfälle der letzten Jahre - Informationen zu Zeitpu
 provider:
   name: statistik.at
   level: community
-commercial: false
 urls:
   home: https://www.statistik.at/web_de/statistiken/energie_umwelt_innovation_mobilitaet/verkehr/strasse/interaktive_verkehrsunfallkarte/index.html
   docs: https://www.data.gv.at/applications/6c6bab17-43a2-404b-8926-f6f74f10cd79

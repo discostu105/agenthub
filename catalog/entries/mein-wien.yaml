@@ -5,7 +5,6 @@ summary: Mein Wien ist die individualisierte und personalisierte Service-Plattfo
 provider:
   name: mein.wien.gv.at
   level: community
-commercial: false
 urls:
   home: https://mein.wien.gv.at
   docs: https://www.data.gv.at/applications/009c5216-e203-480d-9e5b-a1a7a17456b7

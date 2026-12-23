@@ -5,7 +5,6 @@ summary: Die GemeindeApp bündelt den Informationsfluss innerhalb Ihrer Gemeinde
 provider:
   name: auf data.gv.at gemeldet
   level: community
-commercial: false
 urls:
   home: https://play.google.com/store/apps/details?id=com.axandu.gemeindeapp&gl=AT
   docs: https://www.data.gv.at/applications/514a6685-8d51-4f93-9ef1-94395dd39227

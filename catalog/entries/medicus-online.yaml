@@ -5,7 +5,6 @@ summary: Der Medicus-Online ist eine interaktive Ärztesuche der Ärztekammer f�
 provider:
   name: medicus-online.at
   level: community
-commercial: false
 urls:
   home: https://www.medicus-online.at/aek/public/medicus-info
   docs: https://www.data.gv.at/applications/49878c29-0a92-4a7d-a668-8e7c2dbfbc79

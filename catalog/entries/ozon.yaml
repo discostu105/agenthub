@@ -5,7 +5,6 @@ summary: Ozon liefert den stundengenauen Ozonwert in ihrer Nähe und warnt sie b
 provider:
   name: ozon-info.at
   level: community
-commercial: false
 urls:
   home: https://www.ozon-info.at/
   docs: https://www.data.gv.at/applications/f6d343df-9e25-486e-a6d6-264d46908e5f

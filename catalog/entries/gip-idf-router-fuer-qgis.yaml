@@ -5,7 +5,6 @@ summary: Mit Hilfe dieses Tools können GIP-Daten im IDF-Format in QGIS eingeles
 provider:
   name: anitagraser.com
   level: community
-commercial: false
 urls:
   home: https://anitagraser.com/2016/01/06/a-qgis-router-for-gip-at/
   docs: https://www.data.gv.at/applications/b2c04bdd-10ac-4f4e-8d0a-f84719e56a75

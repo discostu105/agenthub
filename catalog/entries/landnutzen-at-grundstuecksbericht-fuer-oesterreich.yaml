@@ -5,7 +5,6 @@ summary: Web-App für Grundstücksberichte in Österreich. Zu einer Adresse fass
 provider:
   name: landnutzen.at
   level: community
-commercial: false
 urls:
   home: https://www.landnutzen.at
   docs: https://www.data.gv.at/applications/e0a71876-9272-483c-85d8-4bfe6523551a

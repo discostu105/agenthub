@@ -5,7 +5,6 @@ summary: Baumkarte Wien zeigt den gesamten Baumkataster der Stadt auf einer inte
 provider:
   name: baumkarte.at
   level: community
-commercial: false
 urls:
   home: https://baumkarte.at/
   docs: https://www.data.gv.at/applications/67b5f5a5-ec53-442e-be0f-79f6200c91a3

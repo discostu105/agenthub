@@ -5,7 +5,6 @@ summary: TrailShare ist eine Wander-App für Android und iOS mit einer Website. 
 provider:
   name: trailshare.app
   level: community
-commercial: false
 urls:
   home: https://trailshare.app/rifugi/regione/friuli-venezia-giulia
   docs: https://www.data.gv.at/applications/acad3c1a-31cd-4751-b780-222f836fffec

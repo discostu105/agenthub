@@ -5,7 +5,6 @@ summary: Was sagen die offenen Daten eines bestehenden Parks über den Komfort s
 provider:
   name: lab.geovya.com
   level: community
-commercial: false
 urls:
   home: https://lab.geovya.com/humanization/?lang=en
   docs: https://www.data.gv.at/applications/e798ae41-c57a-440c-b392-24ab941393c3

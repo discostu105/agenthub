@@ -5,9 +5,8 @@ summary: Frühling ist die Zeit der japanischen Kirschblüte. Die schönsten Ort
 provider:
   name: cherryblossom-map.net
   level: community
-commercial: false
 urls:
-  home: https://cherryblossom-map.net/
+  home: https://www.arcgis.com/apps/webappviewer/index.html?id=bbaf32a97f4d4a209056d1b23efe273d
   docs: https://www.data.gv.at/applications/01c75c37-8c12-486a-a1c3-b053707b0a84
 access:
   auth: unknown

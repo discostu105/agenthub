@@ -5,7 +5,6 @@ summary: Diese Windows 8 App listet alle Datensätze die es auf data.gv.at gibt.
 provider:
   name: auf data.gv.at gemeldet
   level: community
-commercial: false
 urls:
   home: https://apps.microsoft.com/windows/de-DE/app/open-data-browser-austria/f92d7743-397f-4df8-8dbc-b9cda7f55868
   docs: https://www.data.gv.at/applications/736c108c-4470-40ca-a981-011745a6091a

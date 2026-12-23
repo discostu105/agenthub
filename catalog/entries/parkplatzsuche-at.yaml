@@ -5,7 +5,6 @@ summary: Parkplatzsuche.at ist ein Such- und Anzeigenportal für Parkmöglichkei
 provider:
   name: parkplatzsuche.at
   level: community
-commercial: false
 urls:
   home: https://parkplatzsuche.at/
   docs: https://www.data.gv.at/applications/5b541eea-fc3e-4eb2-a301-9ce31cdc8ee6

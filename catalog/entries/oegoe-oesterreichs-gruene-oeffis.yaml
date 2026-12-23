@@ -5,7 +5,6 @@ summary: Die Kartenapplikation schlägt umweltfreundliche Fortbewegungsmittel vo
 provider:
   name: toalba.github.io
   level: community
-commercial: false
 urls:
   home: https://toalba.github.io/OeGOe-Code/index1.html
   docs: https://www.data.gv.at/applications/8bd6bc24-86f0-480c-842d-6f52d4b6589b

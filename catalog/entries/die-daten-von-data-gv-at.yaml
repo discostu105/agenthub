@@ -5,7 +5,6 @@ summary: Verschiedene Visualisierungen zeigen das Datenangebot von data.gv.at un
 provider:
   name: drawingdata.net
   level: community
-commercial: false
 urls:
   home: https://drawingdata.net/datagvat/
   docs: https://www.data.gv.at/applications/f2b1c584-4f3f-42c5-97c7-8cd44318d8b5

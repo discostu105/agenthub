@@ -5,7 +5,6 @@ summary: In dieser Karte können die Telefonvorwahlen und Postleitzahlen in den 
 provider:
   name: kolmann.at
   level: community
-commercial: false
 urls:
   home: https://www.kolmann.at/austria-post-and-area-code/
   docs: https://www.data.gv.at/applications/89038042-a878-4b47-88b2-2fd3e32a4f05

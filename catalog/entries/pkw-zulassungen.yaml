@@ -5,7 +5,6 @@ summary: Anzeige der Zulassungen von Neu- und Gebrauchtwägen seit 2000. Auswahl
 provider:
   name: kienil.github.io
   level: community
-commercial: false
 urls:
   home: https://kienil.github.io/pkw-zulassung/
   docs: https://www.data.gv.at/applications/93a942bb-3a39-42ee-a8ff-caeccce59fa6

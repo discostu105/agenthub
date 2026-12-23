@@ -5,7 +5,6 @@ summary: Furrow ist eine kostenlose Karte zum Wert von Agrarflächen. Ein Konto 
 provider:
   name: furrow.land
   level: community
-commercial: false
 urls:
   home: https://furrow.land/map#q=48.2050,16.6400
   docs: https://www.data.gv.at/applications/40c8b334-3449-4753-bb3d-35ba08d590cc

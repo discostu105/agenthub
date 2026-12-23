@@ -5,7 +5,6 @@ summary: Eine weitere Visualisierung der Budgetdaten von Open Government Data Wi
 provider:
   name: openprocessing.org
   level: community
-commercial: false
 urls:
   home: https://www.openprocessing.org/visuals/?visualID=29813
   docs: https://www.data.gv.at/applications/97ac80fb-9eab-4263-b4a6-7c78d44d43d7

@@ -5,7 +5,7 @@ summary: CompanyDesk verbindet ausgewählte Daten aus öffentlichen Unternehmens
 provider:
   name: companydesk.eu
   level: community
-commercial: false
+commercial: true
 urls:
   home: https://companydesk.eu/
   docs: https://www.data.gv.at/applications/df7378c7-2387-472c-9c25-b12467488b19

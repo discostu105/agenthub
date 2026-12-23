@@ -5,7 +5,6 @@ summary: Abfahrtsmonitor für Raspberry Pi und Adafruit LCD 16x2 Display. Es kö
 provider:
   name: auf data.gv.at gemeldet
   level: community
-commercial: false
 urls:
   home: https://github.com/mabe-at/WL-Monitor-Pi
   docs: https://www.data.gv.at/applications/2d4d4882-388d-473b-a53d-9879edfd3642

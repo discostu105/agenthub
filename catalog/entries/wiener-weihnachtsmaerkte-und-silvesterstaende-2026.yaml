@@ -5,7 +5,6 @@ summary: Deutschsprachige Web-Anwendung zur Nachnutzung des offenen Datensatzes 
 provider:
   name: spreadsheettoapp.ai
   level: community
-commercial: false
 urls:
   home: https://spreadsheettoapp.ai/case-studies/vienna-christmas-markets
   docs: https://www.data.gv.at/applications/0e821e99-f546-4791-a232-23a2edd63f7f

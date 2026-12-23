@@ -5,7 +5,6 @@ summary: Die CityHikes - Wiener Stadtwanderwege App soll einen Überblick über 
 provider:
   name: auf data.gv.at gemeldet
   level: community
-commercial: false
 urls:
   home: https://play.google.com/store/apps/details?id=wtf.bouchal.city.hiking
   docs: https://www.data.gv.at/applications/23e6a4ef-5edd-462e-9a29-161e245432ac

@@ -5,7 +5,6 @@ summary: Kostenloser Online-Generator für die Barrierefreiheitserklärung öste
 provider:
   name: webgaudi.at
   level: community
-commercial: false
 urls:
   home: https://webgaudi.at/barrierefreiheitserklaerung-generator-oesterreich/
   docs: https://www.data.gv.at/applications/3982d3c6-0cc8-441a-bc9a-5c7b59905013

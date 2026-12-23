@@ -5,7 +5,6 @@ summary: Alle Infos, die du für Bus und Bahn brauchst Abfahrtszeiten (live, ink
 provider:
   name: market.android.com
   level: community
-commercial: false
 urls:
   home: https://market.android.com/details?id=de.schildbach.oeffi
   docs: https://www.data.gv.at/applications/a0bfac26-2404-4c15-b94b-50d7b3dad5dd

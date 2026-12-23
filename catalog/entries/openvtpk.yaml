@@ -5,7 +5,6 @@ summary: OpenVTPK ermöglicht es Anwendern, die im Format VTPK vorliegenden Vect
 provider:
   name: auf data.gv.at gemeldet
   level: community
-commercial: false
 urls:
   home: https://github.com/ThomasHalwax/openvtpk
   docs: https://www.data.gv.at/applications/876d204c-3615-49e0-9b46-517c977f4bd7

@@ -5,7 +5,6 @@ summary: Im Zuge des Forschungsprojektes VieCPro (< werden u.a. Wohnadressen des
 provider:
   name: m-kaiser.github.io
   level: community
-commercial: false
 urls:
   home: https://m-kaiser.github.io/viecpro-wohnadressen/#15/48.2093/16.3709
   docs: https://www.data.gv.at/applications/0d469e6e-b960-4dc7-906c-15e258d1beee

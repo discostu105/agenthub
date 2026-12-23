@@ -5,7 +5,6 @@ summary: Zuletzt zu offenen Daten des österreichischen Parlaments ( im Blog sin
 provider:
   name: werk.statt.codes
   level: community
-commercial: false
 urls:
   home: https://werk.statt.codes/posts/2024-06-11-parliament-speech-length-limits/
   docs: https://www.data.gv.at/applications/391ee3be-679d-4565-aae4-3510a7b4ec01

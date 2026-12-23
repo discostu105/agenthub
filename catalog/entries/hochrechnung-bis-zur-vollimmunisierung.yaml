@@ -5,7 +5,6 @@ summary: Wie lange dauert es, bis eine theoretische Vollimmunisierung in Österr
 provider:
   name: e0.at
   level: community
-commercial: false
 urls:
   home: https://www.e0.at/
   docs: https://www.data.gv.at/applications/83d905be-56ed-45d5-ba74-65bc9d709444

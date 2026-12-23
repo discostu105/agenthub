@@ -5,7 +5,6 @@ summary: "Interaktive Darstellung der aktuellen Messwerte aller GeoSphere-Wetter
 provider:
   name: auf data.gv.at gemeldet
   level: community
-commercial: false
 urls:
   home: https://apps.apple.com/at/app/tauernwetter/id6765600557
   docs: https://www.data.gv.at/applications/56079cdd-74a3-4f6a-b429-259ef8d7b6c1

@@ -5,7 +5,6 @@ summary: KI-basiertes Recherchesystem auf Basis der österreichischen RIS und Fi
 provider:
   name: rechtgpt.at
   level: community
-commercial: false
 ai: true
 urls:
   home: https://rechtgpt.at

@@ -70,7 +70,7 @@ for (const [word, wider] of Object.entries(RELATED)) {
 const phrases = [...new Set([...meanings.keys(), ...software])].filter((k) => k.includes(' ')).map((k) => k.split(' ')).sort((a, b) => b.length - a.length);
 
 const TYPE_WEIGHT = { api: 1.5, 'data-service': 1.4 };
-const STATUS_WEIGHT = { down: 0.5, degraded: 0.6 };
+const STATUS_WEIGHT = { down: 0.5, degraded: 0.6, moved: 0.6 };
 
 export function createSearch({ docs, places, vocab }) {
   const words = Object.keys(vocab);
@@ -88,6 +88,12 @@ export function createSearch({ docs, places, vocab }) {
       const left = [word.slice(0, cut), word.slice(0, cut).replace(/s$/, ''), word.slice(0, cut).replace(/en$|n$/, '')].map(stem).find((l) => l.length >= 3 && known(l));
       if (left && right.length >= 4 && (known(right) || stopStems.has(right))) return [left, right];
     }
+    // "firmenbuchauszug": nobody writes about an "auszug", but the front half alone still says what is meant.
+    if (known(stem(word))) return null;
+    for (let cut = word.length - 4; cut >= 6; cut--) {
+      const left = [word.slice(0, cut), word.slice(0, cut).replace(/s$/, '')].map(stem).find((l) => l.length >= 5 && known(l));
+      if (left) return [left];
+    }
     return null;
   }
 
@@ -100,9 +106,10 @@ export function createSearch({ docs, places, vocab }) {
     let wantsSoftware = false;
     for (let i = 0; i < list.length;) {
       const starts = (parts) => parts.every((p, k) => list[i + k] === p);
-      const where = placeWords.find(starts);
-      if (where) { place ??= placeOf.get(where.join(' ')); terms.push({ key: where.join(' '), parts: where, place: true }); i += where.length; continue; }
       const multi = phrases.find(starts);
+      // "wiener linien" is a company, not something in Vienna: the longer reading wins.
+      const where = placeWords.find((p) => starts(p) && p.length >= (multi?.length ?? 0));
+      if (where) { place ??= placeOf.get(where.join(' ')); terms.push({ key: where.join(' '), parts: where, place: true }); i += where.length; continue; }
       if (multi) { const key = multi.join(' '); if (software.has(key)) wantsSoftware = true; terms.push({ key, parts: multi }); i += multi.length; continue; }
       if (software.has(list[i])) wantsSoftware = true;
       if (!STOP.has(raw[i]) && (raw[i].length > 1 || /\d/.test(raw[i]))) terms.push({ key: list[i], parts: [list[i]], raw: raw[i] });
@@ -175,9 +182,11 @@ export function createSearch({ docs, places, vocab }) {
   function rank(terms, field, total) {
     const result = new Map();
     let all = 0;
+    // "wiener linien python" is first of all about Wiener Linien: words for the form of software only break ties.
+    const topic = terms.some((t) => !software.has(t.key));
     for (const term of terms) {
       const found = weigh(term, field);
-      const idf = Math.log(1 + total / (1 + found.size)) * (term.half ? 0.7 : 1);
+      const idf = Math.log(1 + total / (1 + found.size)) * (term.half ? 0.7 : 1) * (topic && software.has(term.key) ? 0.4 : 1);
       all += idf;
       for (const [n, w] of found) {
         const r = result.get(n) ?? { sum: 0, share: 0 };

@@ -5,7 +5,6 @@ summary: Ich bin ein Telegram-Bot und gebe dir zu deinen Texten Hinweise, wenn s
 provider:
   name: storebot.me
   level: community
-commercial: false
 urls:
   home: https://storebot.me/bot/wiensprichtfrau_bot
   docs: https://www.data.gv.at/applications/3a4e5c88-c77b-4297-ad55-0e515e8ef981

@@ -5,7 +5,6 @@ summary: Die Visualisierung zeichnet Inzidenz und Belegung der Intensivbetten im
 provider:
   name: drawingdata.net
   level: community
-commercial: false
 urls:
   home: https://www.drawingdata.net/cov_intensiv/
   docs: https://www.data.gv.at/applications/73b3ef29-f654-4288-b991-30457ff2a6da

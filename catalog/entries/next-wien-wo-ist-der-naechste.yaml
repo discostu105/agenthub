@@ -5,7 +5,6 @@ summary: Mit der Web-App "Next.Wien" demonstriert Autor Sindre Wimberger eine Um
 provider:
   name: sindre.at
   level: community
-commercial: false
 urls:
   home: https://www.sindre.at/next/
   docs: https://www.data.gv.at/applications/4671e990-4f21-4d66-a151-570794cae78e

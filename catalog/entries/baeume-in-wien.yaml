@@ -5,7 +5,6 @@ summary: Bäume in Wien ist eine kostenlose, nicht-offizielle App, die auf den O
 provider:
   name: auf data.gv.at gemeldet
   level: community
-commercial: false
 urls:
   home: https://apps.apple.com/at/app/b%252525C3%252525A4ume-in-wien/id6759613964
   docs: https://www.data.gv.at/applications/982779b9-8558-4aec-a2cd-59a2cda446ea

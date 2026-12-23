@@ -5,7 +5,6 @@ summary: Die Energy!ahead-App der Stadt Wien zeigt zahlreiche Leuchtturmprojekte
 provider:
   name: auf data.gv.at gemeldet
   level: community
-commercial: false
 urls:
   home: https://play.google.com/store/apps/details?id=at.wien.energyahead
   docs: https://www.data.gv.at/applications/e12fe750-b939-448b-85a3-536ae8e58192

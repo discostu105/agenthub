@@ -5,7 +5,6 @@ summary: Plugin für QGIS zur effizienten Nutzung von OpenData. Die Software nut
 provider:
   name: plugins.qgis.org
   level: community
-commercial: false
 urls:
   home: https://plugins.qgis.org/plugins/CKANBrowser/
   docs: https://www.data.gv.at/applications/0508dfa7-64e6-4fdb-a36b-cc17a86417ae

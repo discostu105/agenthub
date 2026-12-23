@@ -5,7 +5,6 @@ summary: Das Projekt Datamaps.eu erstellt die ersten Visualisierung von Linzer D
 provider:
   name: datamaps.eu
   level: community
-commercial: false
 urls:
   home: https://www.datamaps.eu/2011/10/03/linz-open-data-visualisiert/
   docs: https://www.data.gv.at/applications/4afc7184-1a64-435b-a444-d77e7f4068e1

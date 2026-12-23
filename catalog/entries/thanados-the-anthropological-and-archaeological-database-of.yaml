@@ -5,7 +5,6 @@ summary: The Anthropological and Archaeological Database of Sepultures Archäolo
 provider:
   name: thanados.net
   level: community
-commercial: false
 urls:
   home: https://thanados.net
   docs: https://www.data.gv.at/applications/13cc3b30-f836-492b-bd18-43550dfa1edc

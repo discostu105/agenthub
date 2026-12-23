@@ -5,7 +5,6 @@ summary: Die Visualisierung fasst die Wahlergebnisse der Nationalratswahl 2019 a
 provider:
   name: drawingdata.net
   level: community
-commercial: false
 urls:
   home: https://www.drawingdata.net/bezirke19/
   docs: https://www.data.gv.at/applications/94bf981c-fd53-43e6-9a80-45ae034d7773

@@ -5,7 +5,6 @@ summary: Dieses Open Source App richtet sich an Entwickler die mit dem Wiener Li
 provider:
   name: auf data.gv.at gemeldet
   level: community
-commercial: false
 urls:
   home: https://github.com/hactar/WL-Generator
   docs: https://www.data.gv.at/applications/a7d8dd6a-f42b-478c-b296-effabefccec6

@@ -5,7 +5,6 @@ summary: Stellenradar zeigt für ganz Österreich, wie viele offene Stellen es i
 provider:
   name: stellenradar.at
   level: community
-commercial: false
 urls:
   home: https://stellenradar.at
   docs: https://www.data.gv.at/applications/1bdf414c-4b01-4d10-af53-e9ce7e7330af

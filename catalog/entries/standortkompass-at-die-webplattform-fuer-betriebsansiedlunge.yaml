@@ -5,7 +5,6 @@ summary: Die Webplattform wurde erstellt um Investoren und Unternehmer mittels e
 provider:
   name: standortkompass.at
   level: community
-commercial: false
 urls:
   home: https://www.standortkompass.at
   docs: https://www.data.gv.at/applications/db555b35-5dd2-4b34-8d7a-908afb93dfad

@@ -5,7 +5,6 @@ summary: Ziel der Visualisierung ist es, Website-Besuchern eine informative und 
 provider:
   name: patrick-wied.at
   level: community
-commercial: false
 urls:
   home: https://www.patrick-wied.at/projects/a-story-about-vienna/
   docs: https://www.data.gv.at/applications/615b86a3-0011-4530-b31e-26361cc43c52

@@ -5,7 +5,6 @@ summary: Lexploris zeigt neue Rechtsänderungen aus dem RIS öffentlich und ohne
 provider:
   name: lexploris.com
   level: community
-commercial: false
 urls:
   home: https://www.lexploris.com/aenderungen?utm_source=data.gv.at&utm_medium=verzeichnis
   docs: https://www.data.gv.at/applications/207dbb8c-9131-4f6d-a31c-8db7a47d44e8

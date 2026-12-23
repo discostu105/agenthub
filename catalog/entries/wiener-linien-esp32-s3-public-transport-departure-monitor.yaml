@@ -5,7 +5,6 @@ summary: The ESP32-S3 Public Transport Departure Monitor project is a small devi
 provider:
   name: auf data.gv.at gemeldet
   level: community
-commercial: false
 urls:
   home: https://github.com/coppermilk/wiener_linien_esp32_monitor
   docs: https://www.data.gv.at/applications/841c434e-fb42-4846-bf2e-5ba147c21ad4

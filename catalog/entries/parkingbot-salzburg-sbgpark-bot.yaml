@@ -5,7 +5,6 @@ summary: TelegramChatBot zum Abfragen der Parkinformationen der Stadt Salzburg. 
 provider:
   name: auf data.gv.at gemeldet
   level: community
-commercial: false
 ai: true
 urls:
   home: https://play.google.com/store/apps/details?id=org.telegram.messenger&hl=de

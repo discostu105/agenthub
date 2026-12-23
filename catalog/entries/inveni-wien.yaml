@@ -5,7 +5,6 @@ summary: Konzept eines persönlichen, dynamischen und flexiblen Reiseführers f�
 provider:
   name: mappau.com
   level: community
-commercial: false
 urls:
   home: https://mappau.com/media/seamlessMappau.pdf
   docs: https://www.data.gv.at/applications/6dc7c1ae-adf9-4a4b-9ced-44f108167901

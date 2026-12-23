@@ -5,7 +5,6 @@ summary: Seit dem Ausbruch der COVID-19 Pandemie werden vermehrt kartographische
 provider:
   name: map.geo.univie.ac.at
   level: community
-commercial: false
 urls:
   home: https://map.geo.univie.ac.at/virus_atlas
   docs: https://www.data.gv.at/applications/34b5e20d-615a-4c4f-91f4-c36db206fd80

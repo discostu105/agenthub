@@ -5,7 +5,6 @@ summary: Dashboard mit Auswertungen und Visualisierungen zu Musikschulen in Vora
 provider:
   name: data.vorarlberg.gv.at
   level: community
-commercial: false
 urls:
   home: https://data.vorarlberg.gv.at/katalog/bildung/musikschulen/dashboard.html
   docs: https://www.data.gv.at/applications/aa5de648-34bc-4382-911d-9db547f55939

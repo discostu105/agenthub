@@ -5,7 +5,6 @@ summary: Monitoringlösung für neue Rechtsakte
 provider:
   name: iusbote.at
   level: community
-commercial: false
 urls:
   home: https://www.iusbote.at/
   docs: https://www.data.gv.at/applications/24a7e3b9-cd52-4c0f-b7b2-993f64538eb2

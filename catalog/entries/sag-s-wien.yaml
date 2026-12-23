@@ -5,7 +5,6 @@ summary: "Sag's Wien - Die App für Ihre Anliegen an die Stadt Jederzeit von unt
 provider:
   name: wien.gv.at
   level: community
-commercial: false
 urls:
   home: https://www.wien.gv.at/sagswien/
   docs: https://www.data.gv.at/applications/2b73ded2-1db1-4bbe-b555-ad451eba1870

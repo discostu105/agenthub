@@ -5,7 +5,6 @@ summary: Zur Planung und Visualisierung meiner Touren habe ich einen eigenen Kar
 provider:
   name: auf data.gv.at gemeldet
   level: community
-commercial: false
 urls:
   home: https://www.youtube.com/@flutterby
   docs: https://www.data.gv.at/applications/97679bfa-9f28-44c3-9347-8df341502e0e

@@ -5,7 +5,6 @@ summary: Wien zählt zu jenen europäischen Städten die derzeit durch ein stark
 provider:
   name: dap.tuwien.ac.at
   level: community
-commercial: false
 urls:
   home: https://www.dap.tuwien.ac.at/files/DAttE/index.html
   docs: https://www.data.gv.at/applications/f0762815-9ab0-495d-8dee-98164af54cbc

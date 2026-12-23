@@ -5,7 +5,6 @@ summary: Textuelle Darstellung der Messdaten der Wetterstationen in Tirol mit Li
 provider:
   name: avdavis.legner.me
   level: community
-commercial: false
 urls:
   home: https://avdavis.legner.me/
   docs: https://www.data.gv.at/applications/229ccf17-d391-4f1f-ab46-ea12993f20cd

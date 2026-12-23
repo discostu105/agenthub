@@ -5,7 +5,6 @@ summary: Kleines WLAN-Display für Wohnung oder Büro, das die nächsten Abfahrt
 provider:
   name: 3ddruckwien.at
   level: community
-commercial: false
 urls:
   home: https://3ddruckwien.at/de/abfahrtsmonitor/
   docs: https://www.data.gv.at/applications/69892c77-8878-44c9-8251-f6fd2babe63d

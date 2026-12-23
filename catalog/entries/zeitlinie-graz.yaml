@@ -5,7 +5,6 @@ summary: Zeitlinie Graz stellt die Entwicklung des Grazer Straßenbahnnetzes von
 provider:
   name: graz.zeitlinie.at
   level: community
-commercial: false
 urls:
   home: https://graz.zeitlinie.at/
   docs: https://www.data.gv.at/applications/983466ae-6b42-4808-87c1-e39cc7bfd11d

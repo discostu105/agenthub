@@ -5,7 +5,6 @@ summary: Aktuelle Infos zur Gesetzgebung im digitalen Recherche-Portal des Linde
 provider:
   name: lindedigital.at
   level: community
-commercial: false
 urls:
   home: https://www.lindedigital.at/#id:parlamentinfos_vorlagen-initiativen
   docs: https://www.data.gv.at/applications/bdd220c3-6e51-42f6-a80b-7eaa69790475

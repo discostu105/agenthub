@@ -7,6 +7,7 @@ import {
   CATALOG, loadEntries, readJson, writeJson, writeEntry, entryErrors, fetchWithTimeout, isPublicHttpsUrl, slugify, mapLimit, today, githubRepo,
 } from './lib.mjs';
 import { clean } from './describe.mjs';
+import { strayed } from './check.mjs';
 
 const API = 'https://www.data.gv.at/api/hub/search/search?filter=resource_applications';
 const SEEN_FILE = join(CATALOG, 'imported.json');
@@ -136,7 +137,6 @@ export function toEntry(app, taken) {
     type: 'project',
     summary,
     provider: { name: PLATFORMS.has(host) ? 'auf data.gv.at gemeldet' : host.slice(0, 100), level: 'community' },
-    commercial: false,
     ...(/\b(ki|ai|llm|gpt)\b|künstliche intelligenz|machine learning|chatbot|sprachmodell/i.test(`${title} ${summary}`) ? { ai: true } : {}),
     urls: { home, docs: `https://www.data.gv.at/applications/${appId}`, ...(githubRepo(home.replace(/\/+$/, '')) ? { repo: home.replace(/\/+$/, '') } : {}) },
     access: { auth: 'unknown' },
@@ -165,12 +165,13 @@ async function fetchAll() {
   return apps;
 }
 
-async function isLive(url) {
+async function isLive(url, name) {
   try {
     const res = await fetchWithTimeout(url, { redirect: 'follow' }, 9000);
-    await res.body?.cancel();
-    // Only what can actually be verified gets in. A site that refuses the check may be long gone.
-    return res.status >= 200 && res.status < 400;
+    const head = /html/i.test(res.headers.get('content-type') ?? '') ? (await res.text().catch(() => '')).slice(0, 20000) : (await res.body?.cancel(), '');
+    // Only what can actually be verified gets in. A site that refuses the check may be long gone, and an address
+    // that leads to something else or to a login does not show the application.
+    return res.status >= 200 && res.status < 400 && !strayed(name, url, res.url, /<title[^>]*>([^<]{0,200})/i.exec(head)?.[1]);
   } catch {
     return false;
   }
@@ -193,7 +194,7 @@ if (import.meta.url === `file://${process.argv[1]}`) {
   const fresh = apps.filter((a) => a?.id && dueForCheck(seen[a.id])).slice(0, MAX_NEW_PER_RUN);
   const live = await mapLimit(fresh, 12, async (app) => {
     const url = endpointOf(app);
-    return url ? isLive(url) : false;
+    return url ? isLive(url, clean(pick(app.title), 80)) : false;
   });
 
   const reasons = {};

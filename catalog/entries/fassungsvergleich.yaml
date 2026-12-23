@@ -5,7 +5,6 @@ summary: Das Service richtet sich an juristisches Publikum und erlaubt Benutzern
 provider:
   name: fassungsvergleich.at
   level: community
-commercial: false
 urls:
   home: https://fassungsvergleich.at/
   docs: https://www.data.gv.at/applications/d15a00cd-a85f-41fc-87e9-ebab5be89eec

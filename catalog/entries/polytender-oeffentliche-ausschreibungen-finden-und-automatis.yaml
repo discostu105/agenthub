@@ -5,7 +5,6 @@ summary: Polytender ist eine Web-App, die öffentliche Ausschreibungen aus Öste
 provider:
   name: polytender.com
   level: community
-commercial: false
 urls:
   home: https://polytender.com
   docs: https://www.data.gv.at/applications/209a6588-94d4-4de1-b503-a52e524c116d

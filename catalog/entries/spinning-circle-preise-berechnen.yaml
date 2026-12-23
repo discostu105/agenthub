@@ -5,7 +5,7 @@ summary: Spinning Circle, ein reiner Fahrradbotendienst, d.h. alle Botenfahrten 
 provider:
   name: m.spinning-circle.at
   level: community
-commercial: false
+commercial: true
 urls:
   home: https://m.spinning-circle.at
   docs: https://www.data.gv.at/applications/b45a6730-59c5-415b-ae9b-2d712bdc323f

@@ -5,7 +5,6 @@ summary: Brokanto ist eine kostenlose Karte für Second-Hand-Läden, Flohmärkte
 provider:
   name: brokanto.com
   level: community
-commercial: false
 urls:
   home: https://brokanto.com/de/
   docs: https://www.data.gv.at/applications/96fa5efd-49f3-4ad3-944b-8f6b092f6605

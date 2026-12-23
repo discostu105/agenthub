@@ -5,7 +5,6 @@ summary: TRAVIC ist ein weltweit verfügbarer Tracker des ÖPNV. Im Gegensatz zu
 provider:
   name: tracker.geops.ch
   level: community
-commercial: false
 urls:
   home: https://tracker.geops.ch/?z=13&s=1&x=1820909.5908&y=6138716.6199&l=transport
   docs: https://www.data.gv.at/applications/b94c2bad-4e71-463c-be9b-22fae246872b

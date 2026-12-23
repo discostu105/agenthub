@@ -5,7 +5,6 @@ summary: Der CED-ATLAS steht Ärzten und Patienten zur Verfügung und bietet ein
 provider:
   name: darmplus.at
   level: community
-commercial: false
 urls:
   home: https://www.darmplus.at/ced-atlas
   docs: https://www.data.gv.at/applications/58b89253-d767-4ef0-9ec4-26403875503d

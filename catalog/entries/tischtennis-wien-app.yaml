@@ -5,7 +5,6 @@ summary: Die Tischtennis Wien App ist eine kostenlose Progressive Web App (PWA) 
 provider:
   name: tischtennishobbywien.at
   level: community
-commercial: false
 urls:
   home: https://www.tischtennishobbywien.at/tischtennis-wien-app/
   docs: https://www.data.gv.at/applications/5bd5022f-be8e-49df-beb6-6b1fff9abcea

@@ -5,7 +5,6 @@ summary: Watrify ist ein nicht-kommerzielles Open-Data-Projekt, das im Juli 2025
 provider:
   name: watrify.de
   level: community
-commercial: false
 urls:
   home: https://www.watrify.de/trinkbrunnen-wien/
   docs: https://www.data.gv.at/applications/c3e88249-0860-406a-9b17-17a5c23a5569

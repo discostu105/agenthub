@@ -5,7 +5,6 @@ summary: Android App zum Datensatz "Fachglossar Österreichische Verwaltung Deut
 provider:
   name: sprachressourcen.at
   level: community
-commercial: false
 urls:
   home: https://www.sprachressourcen.at/fileadmin/file/Sprachressourcen/AUT_Verw_0_9b_1_.apk
   docs: https://www.data.gv.at/applications/508bce23-2e67-4378-b37b-588e2ec57e28

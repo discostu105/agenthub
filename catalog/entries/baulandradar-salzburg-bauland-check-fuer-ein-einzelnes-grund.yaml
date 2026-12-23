@@ -5,7 +5,6 @@ summary: Seit 2023 hebt das Land Salzburg nach § 77b ROG 2009 einen Infrastrukt
 provider:
   name: baulandradar.at
   level: community
-commercial: false
 urls:
   home: https://www.baulandradar.at
   docs: https://www.data.gv.at/applications/c50d715b-18f6-4d69-8629-d39790fb16d0

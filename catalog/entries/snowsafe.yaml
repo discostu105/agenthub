@@ -5,7 +5,6 @@ summary: Sicher im Schnee unterwegs mit aktuellen Lawinenlageberichten. Ein Muss
 provider:
   name: auf data.gv.at gemeldet
   level: community
-commercial: false
 urls:
   home: https://play.google.com/store/apps/details?id=com.roomfour0four.android.avalanche&referrer=utm_source%3Ddata.gv.at
   docs: https://www.data.gv.at/applications/3682b2e9-8613-44c6-b895-5ee68beb238a

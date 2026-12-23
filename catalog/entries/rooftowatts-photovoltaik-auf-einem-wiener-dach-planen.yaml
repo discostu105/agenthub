@@ -5,7 +5,6 @@ summary: Wie viele Photovoltaikmodule passen auf die einzelnen Dachflächen? Das
 provider:
   name: rooftowatts.com
   level: community
-commercial: false
 urls:
   home: https://www.rooftowatts.com/demo-at.html
   docs: https://www.data.gv.at/applications/6587ec9b-1d32-4ce6-8113-eff2e00aa7fb

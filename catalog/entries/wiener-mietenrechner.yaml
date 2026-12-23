@@ -5,7 +5,6 @@ summary: Auf der Webseite < kann die gesetzlich höchstzulässige Miete für Alt
 provider:
   name: wiener-mietenrechner.at
   level: community
-commercial: false
 urls:
   home: https://wiener-mietenrechner.at
   docs: https://www.data.gv.at/applications/663d442e-d2b8-4808-810b-ae7bb3a92538

@@ -5,7 +5,7 @@ summary: Die Planungs- und Simulationssoftware für Photovoltaik-Systeme PV SOL 
 provider:
   name: valentin-software.com
   level: community
-commercial: false
+commercial: true
 urls:
   home: https://valentin-software.com/produkte/pvsol-premium/
   docs: https://www.data.gv.at/applications/da014105-3ac4-4eb9-982d-b89af002a53a

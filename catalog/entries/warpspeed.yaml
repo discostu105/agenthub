@@ -5,7 +5,6 @@ summary: Ein Experiment zur Messung und Darstellung der Corona-Impfgeschwindigke
 provider:
   name: auf data.gv.at gemeldet
   level: community
-commercial: false
 urls:
   home: https://github.com/donkoralle/warpspeed
   docs: https://www.data.gv.at/applications/25072a60-9126-428f-8b09-e0d604f42707

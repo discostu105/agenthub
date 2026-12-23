@@ -5,7 +5,6 @@ summary: FreeFlight ist eine 3D Applikation die es dem Nutzer erlaubt, ein inter
 provider:
   name: jakobmaier.at
   level: community
-commercial: false
 urls:
   home: https://www.jakobmaier.at/posts/free-flight/
   docs: https://www.data.gv.at/applications/91fea533-0121-499e-90e7-dbc391d61541

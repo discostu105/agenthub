@@ -5,7 +5,6 @@ summary: Der Gehaltsvergleich von jobkuppler.at stellt die Verdienststrukturerhe
 provider:
   name: jobkuppler.at
   level: community
-commercial: false
 urls:
   home: https://jobkuppler.at/gehaltsvergleich
   docs: https://www.data.gv.at/applications/38d5cf87-15cd-44fd-a5c0-1d2cb0eea905

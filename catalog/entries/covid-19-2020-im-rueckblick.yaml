@@ -5,7 +5,6 @@ summary: Die Seite versucht mittels mehrerer Visualisierungen einen Ãœberblick Ã
 provider:
   name: drawingdata.net
   level: community
-commercial: false
 urls:
   home: https://www.drawingdata.net/cov2020
   docs: https://www.data.gv.at/applications/3354bec9-92ad-467f-a102-bb42a8f65d09

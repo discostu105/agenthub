@@ -5,7 +5,6 @@ summary: Google stellt mit dem Portal "Public Data" eine Sammlung an Visualisier
 provider:
   name: google.com
   level: community
-commercial: false
 urls:
   home: https://www.google.com/publicdata/explore?ds=z8b4ce5b476nlo_&ctype=l&strail=false&bcs=d&nselm=h&met_y=population&scale_y=lin&ind_y=false&rdim=vienna&idim=vienna:AT13&ifdim=vienna&tstart=-3157318800000&tend=1323730800000&hl=de&gl=de
   docs: https://www.data.gv.at/applications/f120cfc0-ad7c-4e75-9e8b-87aaa0e7cfaf

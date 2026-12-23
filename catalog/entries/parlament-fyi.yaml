@@ -5,7 +5,6 @@ summary: parlament.fyi ist Österreichs erste Plattform über Politik, deren Inh
 provider:
   name: parlament.fyi
   level: community
-commercial: false
 ai: true
 urls:
   home: https://www.parlament.fyi/

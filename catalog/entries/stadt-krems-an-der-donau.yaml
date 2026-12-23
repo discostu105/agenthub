@@ -5,7 +5,6 @@ summary: Informationen von öffentlichem Interesse - Transparente Gemeinde Krems
 provider:
   name: krems.at
   level: community
-commercial: false
 urls:
   home: https://www.krems.at/rathaus/buergerservice/transparente-gemeinde
   docs: https://www.data.gv.at/applications/a5dbd865-86b1-49be-8262-726f94c36df9

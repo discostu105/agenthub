@@ -5,7 +5,6 @@ summary: Dieses innovative Visualisierungstool dient der Erkundung historischer 
 provider:
   name: f-krause.github.io
   level: community
-commercial: false
 urls:
   home: https://f-krause.github.io/embedding-vienna/
   docs: https://www.data.gv.at/applications/d280e661-b9fa-4f3c-bd7b-e56833f68088

@@ -5,7 +5,6 @@ summary: Auf den Seiten des Sportvereins wird den Besuchern der aktuelle Status 
 provider:
   name: sc-marchegg.at
   level: community
-commercial: false
 urls:
   home: https://www.sc-marchegg.at/
   docs: https://www.data.gv.at/applications/1f5b50c8-7bbe-4ab8-896d-05d8c91e28e1

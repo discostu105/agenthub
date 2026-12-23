@@ -5,7 +5,6 @@ summary: "Gratis-Covid-Teststationen zu Weihnachten: Wie sind sie im Land vertei
 provider:
   name: derstandard.at
   level: community
-commercial: false
 urls:
   home: https://www.derstandard.at/story/2000122746294/gratis-covid-teststationen-zu-weihnachten-wie-sind-sie-im-land
   docs: https://www.data.gv.at/applications/7b14435a-bee1-4e96-b11b-81406fab75bb

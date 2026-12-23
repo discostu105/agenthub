@@ -5,7 +5,6 @@ summary: Die Verkehrsauskunft Österreich (VAO) ist eine Verkehrsmittel übergre
 provider:
   name: verkehrsauskunft.at
   level: community
-commercial: false
 urls:
   home: https://www.verkehrsauskunft.at/
   docs: https://www.data.gv.at/applications/5f40fa98-a979-45f8-9168-815be2e9d676

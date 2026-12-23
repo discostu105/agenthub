@@ -5,7 +5,6 @@ summary: Das Raspberry Pi Dashboard stellt für den Anwender relevante Daten auf
 provider:
   name: auf data.gv.at gemeldet
   level: community
-commercial: false
 urls:
   home: https://github.com/RaederDev/iot-display
   docs: https://www.data.gv.at/applications/9b8ceddd-7149-4341-a77f-039536538313

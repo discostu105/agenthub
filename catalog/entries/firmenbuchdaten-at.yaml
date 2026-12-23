@@ -5,7 +5,6 @@ summary: "firmenbuchdaten.at zeigt die offenen Daten des österreichischen Firme
 provider:
   name: firmenbuchdaten.at
   level: community
-commercial: false
 urls:
   home: https://firmenbuchdaten.at
   docs: https://www.data.gv.at/applications/cf46f1c9-4a07-49e8-a582-e7f619256611

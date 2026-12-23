@@ -5,7 +5,6 @@ summary: Basemap.at Kartenkacheln mit Google Maps JavaScript API v3 verwenden
 provider:
   name: auf data.gv.at gemeldet
   level: community
-commercial: false
 urls:
   home: https://github.com/rcknr/basemap-google-maps
   docs: https://www.data.gv.at/applications/f57fe972-6c62-4fbb-9659-0b9e4578b978

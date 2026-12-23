@@ -5,7 +5,6 @@ summary: Auf der verlinkten Webseite finden Sie kostenlose Downloadlinks zu PDF-
 provider:
   name: egger-gis.at
   level: community
-commercial: false
 urls:
   home: https://www.egger-gis.at/free-maps/
   docs: https://www.data.gv.at/applications/d18b15c2-2fbe-49bf-acf6-9bbd68603783

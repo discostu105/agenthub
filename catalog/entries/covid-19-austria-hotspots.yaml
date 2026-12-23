@@ -5,7 +5,6 @@ summary: COVID-19 Modell, welches Schätzungen der Reproduktionszahl und eine 3-
 provider:
   name: covid19model.at
   level: community
-commercial: false
 urls:
   home: https://covid19model.at/
   docs: https://www.data.gv.at/applications/1dfdd71b-12c8-4f9f-9de6-12ae952ba219

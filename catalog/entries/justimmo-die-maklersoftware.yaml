@@ -5,7 +5,7 @@ summary: Die webbasierte Software unterstützt Sie dabei Ihre Immobilien, Wohnba
 provider:
   name: justimmo.at
   level: community
-commercial: false
+commercial: true
 urls:
   home: https://www.justimmo.at
   docs: https://www.data.gv.at/applications/7b8cc09e-8558-431a-a3e4-203d32a8632e

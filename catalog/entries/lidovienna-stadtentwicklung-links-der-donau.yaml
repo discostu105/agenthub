@@ -5,7 +5,6 @@ summary: Wie hat sich Wien links der Donau seit 1938 baulich verändert? Und wel
 provider:
   name: lidovienna.at
   level: community
-commercial: false
 urls:
   home: https://www.lidovienna.at
   docs: https://www.data.gv.at/applications/af3703e3-8c05-4739-9d59-bbe6d581f24b

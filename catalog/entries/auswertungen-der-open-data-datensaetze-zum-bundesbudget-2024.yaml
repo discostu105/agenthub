@@ -5,7 +5,6 @@ summary: Auswertungen der Open Data zum österreichischen Bundesbudget mit der S
 provider:
   name: auf data.gv.at gemeldet
   level: community
-commercial: false
 urls:
   home: https://github.com/mschnetzer/open_data_budget
   docs: https://www.data.gv.at/applications/3d76af33-8ee6-41b2-9003-7d4a051ff36f

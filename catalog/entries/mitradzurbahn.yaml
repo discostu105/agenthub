@@ -5,7 +5,6 @@ summary: Die Anwendung ermöglicht es österreichweit Bahnhöfe und ihr Umfeld i
 provider:
   name: map.vcoe.at
   level: community
-commercial: false
 urls:
   home: https://map.vcoe.at/
   docs: https://www.data.gv.at/applications/553aa803-fcc5-4526-86cd-2b693423427c

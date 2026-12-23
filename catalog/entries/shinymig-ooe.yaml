@@ -5,7 +5,6 @@ summary: Visualisierung der Migrationsbilanzen oö. Bezirke auf ShinyApps.io Fü
 provider:
   name: donk23.shinyapps.io
   level: community
-commercial: false
 urls:
   home: https://donk23.shinyapps.io/shinyMig_UpperAT/
   docs: https://www.data.gv.at/applications/ad4a9766-aa7e-4190-8f99-8a559daab7f0

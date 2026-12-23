@@ -5,7 +5,6 @@ summary: bodenpreise.at – die kostenlose Kaufpreisübersicht auf Gemeindeebene
 provider:
   name: bodenpreise.at
   level: community
-commercial: false
 urls:
   home: https://www.bodenpreise.at/
   docs: https://www.data.gv.at/applications/9545a69e-b450-4c44-b4cf-9022cb6cf7b9

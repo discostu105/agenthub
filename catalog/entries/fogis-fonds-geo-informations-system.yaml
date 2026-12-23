@@ -5,7 +5,6 @@ summary: FOGIS zeigt auf einer interaktiven Karte die Standorte der vom National
 provider:
   name: maps.nationalfonds.org
   level: community
-commercial: false
 urls:
   home: https://maps.nationalfonds.org/
   docs: https://www.data.gv.at/applications/7cfb6d57-2703-4ab7-98d5-535b9583b078

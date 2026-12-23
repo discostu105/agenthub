@@ -5,7 +5,6 @@ summary: Interaktive Auswertung aller rund 420.000 im österreichischen Firmenbu
 provider:
   name: firma.agentic-firmenbuch.at
   level: community
-commercial: false
 urls:
   home: https://firma.agentic-firmenbuch.at/statistik
   docs: https://www.data.gv.at/applications/948449c6-3132-4bcf-add5-74f08f6cc04d

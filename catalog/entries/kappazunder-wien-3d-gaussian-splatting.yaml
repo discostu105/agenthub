@@ -5,7 +5,6 @@ summary: Small collection of scripts and notebooks for turning parts of the City
 provider:
   name: yemsb.github.io
   level: community
-commercial: false
 urls:
   home: https://yemsb.github.io/Kappazunder-Wien-3D-Gaussian-Splatting/
   docs: https://www.data.gv.at/applications/f971fdbe-6ed6-4790-b970-64f26b3ab875

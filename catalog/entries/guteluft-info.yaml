@@ -5,7 +5,6 @@ summary: 'Leicht verständliche visuelle Darstellung der aktuellen Luftschadstof
 provider:
   name: guteluft.info
   level: community
-commercial: false
 urls:
   home: https://guteluft.info/
   docs: https://www.data.gv.at/applications/967b7bb8-2672-43ae-bdaf-779e754f6d46

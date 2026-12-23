@@ -5,7 +5,6 @@ summary: Kommandozeilenwerkzeuge zur Größenoptmierung der basemap.at Verwaltun
 provider:
   name: auf data.gv.at gemeldet
   level: community
-commercial: false
 urls:
   home: https://github.com/BergWerkGIS/optimize-png-mbtiles
   docs: https://www.data.gv.at/applications/39591423-6c84-45d8-b198-1ea29551158c

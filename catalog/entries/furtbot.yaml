@@ -5,7 +5,6 @@ summary: Der Furtbot informiert die Benutzer vorab per Pushnachricht über die a
 provider:
   name: telegram.org
   level: community
-commercial: false
 urls:
   home: https://telegram.org/dl/ios
   docs: https://www.data.gv.at/applications/4c64b08f-d015-47da-8df9-af76dff149cd

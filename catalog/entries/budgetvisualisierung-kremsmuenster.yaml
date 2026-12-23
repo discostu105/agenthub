@@ -5,7 +5,6 @@ summary: Visualisierung der Budgetdaten (Einnahmen und Ausgaben) der Jahre 2003 
 provider:
   name: open3.at
   level: community
-commercial: false
 urls:
   home: https://www.open3.at/projekte/kremsmuenster-haushalt-2003-2012-visualisierung
   docs: https://www.data.gv.at/applications/5c9ccf1b-d7f5-4f06-89c0-a2a448fe8bef

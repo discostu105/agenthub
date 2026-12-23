@@ -5,7 +5,6 @@ summary: Die Website babyvornamen.at zeigt Mädchen- und Jungennamen mit detaill
 provider:
   name: babyvornamen.at
   level: community
-commercial: false
 urls:
   home: https://www.babyvornamen.at/
   docs: https://www.data.gv.at/applications/a8332615-ad0a-45bf-8475-4465d5a213fd

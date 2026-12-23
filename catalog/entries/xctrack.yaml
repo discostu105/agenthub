@@ -5,7 +5,6 @@ summary: Damit Piloten sich vor und während dem Flug über Luftfahrthindernisse
 provider:
   name: xctrack.org
   level: community
-commercial: false
 urls:
   home: https://xctrack.org/
   docs: https://www.data.gv.at/applications/91720c02-f0c2-4a88-a3a0-69bc2f7220cf

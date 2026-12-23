@@ -5,7 +5,6 @@ summary: "Individuelle Gesetzessammlungen für Beruf, Lehre und Studium. Gesetze
 provider:
   name: fassungsvergleich.oeh-wu.at
   level: community
-commercial: false
 urls:
   home: https://fassungsvergleich.oeh-wu.at
   docs: https://www.data.gv.at/applications/bf023a75-c99b-42ec-88fd-69cb9b7930e5

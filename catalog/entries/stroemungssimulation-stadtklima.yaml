@@ -5,7 +5,6 @@ summary: Wir verwenden ausgewählte Datensätze um Windlast und Mikroklima-Simul
 provider:
   name: rheologic.net
   level: community
-commercial: false
 urls:
   home: https://rheologic.net/de
   docs: https://www.data.gv.at/applications/6401d0d8-fd03-4bfc-b09c-4028a658e4e1

@@ -5,7 +5,6 @@ summary: Eine einfache Webanwendung, die die Eintragungen des Baumkatasters nach
 provider:
   name: auf data.gv.at gemeldet
   level: community
-commercial: false
 urls:
   home: https://github.com/plepe/baumkataster-wien
   docs: https://www.data.gv.at/applications/abb4b97f-7423-44d1-8a74-7510af58437e

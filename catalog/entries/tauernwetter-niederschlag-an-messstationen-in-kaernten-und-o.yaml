@@ -5,7 +5,6 @@ summary: Tauernwetter.at bereitet die Niederschlagsmesswerte an Messstationen in
 provider:
   name: tauernwetter.at
   level: community
-commercial: false
 urls:
   home: https://tauernwetter.at/niederschlag
   docs: https://www.data.gv.at/applications/54d60e00-93ec-418c-9c60-82bd532b2115

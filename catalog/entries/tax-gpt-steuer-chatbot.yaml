@@ -5,7 +5,6 @@ summary: TAX-GPT ist ein (derzeit) kostenloser Chatbot, der einfache Fragen zum 
 provider:
   name: tax-gpt.at
   level: community
-commercial: false
 ai: true
 urls:
   home: https://tax-gpt.at/

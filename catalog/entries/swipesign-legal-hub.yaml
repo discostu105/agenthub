@@ -5,7 +5,7 @@ summary: Mit dem swipesign Legal Hub identifizieren Kanzleien und Unternehmen ih
 provider:
   name: swipesign.at
   level: community
-commercial: false
+commercial: true
 urls:
   home: https://www.swipesign.at
   docs: https://www.data.gv.at/applications/555dbac2-3bc2-4c2a-b6a5-2295e931c414

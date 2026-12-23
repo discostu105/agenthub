@@ -5,7 +5,6 @@ summary: OffeneVergaben.at versucht, Auftragsvergaben der öffentlichen Hand üb
 provider:
   name: netidee.at
   level: community
-commercial: false
 urls:
   home: https://netidee.at/offene-vergaben
   docs: https://www.data.gv.at/applications/367f84c1-1ed7-4366-a9be-ac9bed17bc7f

@@ -5,7 +5,6 @@ summary: Italian community in Vienna The website 1. collects news from the City 
 provider:
   name: benvenutiavienna.it
   level: community
-commercial: false
 urls:
   home: https://www.benvenutiavienna.it/
   docs: https://www.data.gv.at/applications/38a2c8ec-b087-4d49-be33-e940387894a1

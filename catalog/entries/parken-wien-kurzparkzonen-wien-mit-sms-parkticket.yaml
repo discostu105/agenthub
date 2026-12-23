@@ -5,7 +5,6 @@ summary: Parken Wien erkennt anhand der aktuellen Position automatisch, ob Sie s
 provider:
   name: auf data.gv.at gemeldet
   level: community
-commercial: false
 urls:
   home: https://itunes.apple.com/at/app/parkzones-car-parking-zones/id548389439?mt=8
   docs: https://www.data.gv.at/applications/ac21e2b9-d43a-46a8-a24d-d3bf0e05fbb7

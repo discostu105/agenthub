@@ -5,7 +5,6 @@ summary: "Diese Seite macht den Datensatz „Produktsicherheit – Produkte, Mar
 provider:
   name: myproduct.guru
   level: community
-commercial: false
 urls:
   home: https://myproduct.guru/data/austria-product-safety-market-surveillance
   docs: https://www.data.gv.at/applications/b5ae87dc-8821-4faf-9118-cd860982ad8b

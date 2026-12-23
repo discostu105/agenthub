@@ -5,7 +5,6 @@ summary: Anagrammio ist ein kostenloser Anagramm-Generator für Deutsch ohne Anm
 provider:
   name: anagrammio.com
   level: community
-commercial: false
 urls:
   home: https://www.anagrammio.com/de/vornamen-anagramm/
   docs: https://www.data.gv.at/applications/016dba68-0487-4d05-8611-4b086920fca5

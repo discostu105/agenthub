@@ -5,7 +5,6 @@ summary: The ParlAT package seeks to provide an easy way for R users to access t
 provider:
   name: werkstattcodes.github.io
   level: community
-commercial: false
 urls:
   home: https://werkstattcodes.github.io/ParlAT/
   docs: https://www.data.gv.at/applications/4fc537bc-25a3-4db6-b999-3967b38bc77b

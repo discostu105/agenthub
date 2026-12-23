@@ -5,7 +5,6 @@ summary: Das Rechtsinformationssystem des Bundes (RIS) ist ein essenzielles Rech
 provider:
   name: fairness-asyl.at
   level: community
-commercial: false
 urls:
   home: https://www.fairness-asyl.at/
   docs: https://www.data.gv.at/applications/5eec5f0c-eabd-42c1-9060-01267ab80cd8

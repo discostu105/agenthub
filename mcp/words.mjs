@@ -6,6 +6,7 @@ export const STOPWORDS = `der die das den dem des ein eine einen einer eines und
 prüfen zeige alle nächste nächsten nähe aktuell aktuelle aktuellen heute jetzt morgen österreich österreichische österreichischen österreichs
 the a an of for in on at by to from with and or is are does do when where what which how who i me my can find get show list all near next
 current currently today now tomorrow latest look lookup check query search via using use name austria austrian österreichweit
+nummer nummern number numbers
 api apis schnittstelle daten data dienst service services information informationen info`.split(/\s+/);
 
 // Words for the same thing, German and English.
@@ -24,7 +25,13 @@ export const SAME = [
   ['pollen', 'allergie', 'allergy', 'hayfever'], ['gesundheit', 'health'], ['krankenhaus', 'spital', 'hospital', 'hospitals', 'krankenhäuser'],
   ['apotheke', 'apotheken', 'pharmacy', 'pharmacies'], ['arzt', 'ärzte', 'doctor', 'doctors'],
   ['firma', 'firmen', 'unternehmen', 'betrieb', 'betriebe', 'company', 'companies', 'business', 'businesses', 'enterprise', 'gmbh'],
-  ['firmenbuch', 'handelsregister', 'unternehmensregister'], ['register', 'registry', 'verzeichnis', 'directory'],
+  ['firmenbuch', 'handelsregister', 'unternehmensregister'], ['uid', 'umsatzsteuer', 'ust', 'mehrwertsteuer', 'vat', 'vies'],
+  ['bankleitzahl', 'bankleitzahlen', 'blz', 'iban', 'bic', 'bank code'], ['bank', 'banken', 'banks', 'kreditinstitut', 'kreditinstitute'],
+  ['id austria', 'handysignatur', 'bürgerkarte', 'eid', 'digital identity'], ['wiener linien', 'wienerlinien'],
+  ['autobahn', 'autobahnen', 'schnellstraße', 'motorway', 'highway'], ['stau', 'staus', 'verkehrsmeldung', 'verkehrsmeldungen', 'traffic jam', 'congestion'],
+  ['feiertag', 'feiertage', 'holiday', 'holidays', 'public holiday', 'public holidays'], ['schulferien', 'ferien', 'school holidays'],
+  ['medikament', 'medikamente', 'arzneimittel', 'arzneispezialität', 'arzneispezialitäten', 'medicine', 'medicines', 'drug', 'drugs'],
+  ['insolvenz', 'insolvenzen', 'konkurs', 'insolvency', 'bankruptcy'], ['ausschreibung', 'ausschreibungen', 'vergabe', 'auftragsvergabe', 'tender', 'tenders', 'procurement'], ['register', 'registry', 'verzeichnis', 'directory'],
   ['gewerbe', 'gewerbeberechtigung', 'gewerbeschein', 'trade', 'gewerberegister'], ['lizenz', 'licence', 'license'],
   ['jahresabschluss', 'jahresabschlüsse', 'bilanz', 'bilanzen', 'balance sheet', 'financial statements'],
   ['strom', 'elektrizität', 'electricity', 'power'], ['energie', 'energy'],
@@ -73,6 +80,7 @@ export const SAME = [
 export const RELATED = {
   regen: ['wetter', 'vorhersage'], schnee: ['wetter', 'lawine'], wind: ['wetter'], temperatur: ['wetter', 'klima'], vorhersage: ['wetter'], unwetter: ['wetter', 'warnung'],
   ubahn: ['öffi', 'abfahrt', 'echtzeit'], 'straßenbahn': ['öffi', 'abfahrt'], bus: ['öffi', 'abfahrt'], haltestelle: ['öffi', 'abfahrt'], abfahrt: ['öffi', 'echtzeit'],
+  autobahn: ['verkehr'], stau: ['verkehr'], bankleitzahl: ['bank'], insolvenz: ['firma'], uid: ['firma', 'steuer'],
   zug: ['fahrplan'], verbindung: ['fahrplan'], fahrplan: ['öffi'], 'störung': ['echtzeit'],
   strompreis: ['energie'], tankstelle: ['treibstoff'], treibstoff: ['tankstelle'], laden: ['e-mobilität'], 'e-mobilität': ['laden'],
   firmenbuch: ['firma'], jahresabschluss: ['firmenbuch', 'firma'], gewerbe: ['firma'], firma: ['firmenbuch'],

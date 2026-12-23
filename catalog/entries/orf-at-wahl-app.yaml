@@ -5,7 +5,6 @@ summary: Die Wahl-App von ORF.at hält die Leserschaft mit aktuellen Berichten s
 provider:
   name: orf.at
   level: community
-commercial: false
 urls:
   home: https://orf.at/stories/wahlapp/
   docs: https://www.data.gv.at/applications/a6e8fa15-559f-43f2-bc59-275af22cc7b3

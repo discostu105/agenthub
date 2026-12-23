@@ -5,7 +5,6 @@ summary: Das Höhenmodell Österreichs von geoland.at mit 10 m räumlicher Aufl�
 provider:
   name: netidee.at
   level: community
-commercial: false
 urls:
   home: https://netidee.at/gps-info
   docs: https://www.data.gv.at/applications/72cf1e12-9102-45f9-9de9-9f2e1c64957b

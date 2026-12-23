@@ -5,7 +5,6 @@ summary: Das Python-Modul atparlpy stellt eine einfache Schnittstelle für das R
 provider:
   name: auf data.gv.at gemeldet
   level: community
-commercial: false
 urls:
   home: https://github.com/ralphmayr/atparlpy
   docs: https://www.data.gv.at/applications/93f9b289-5f76-4cae-9586-31c0ebca7a98

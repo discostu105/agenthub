@@ -5,7 +5,6 @@ summary: Der Krankenanstalten-Finder ermöglicht die Suche nach Krankenhäusern 
 provider:
   name: rechtsanwaltwien.com
   level: community
-commercial: false
 urls:
   home: https://rechtsanwaltwien.com/arzthaftung/krankenanstalten-finder
   docs: https://www.data.gv.at/applications/d0df2a23-c371-4db2-bf17-984919297da2

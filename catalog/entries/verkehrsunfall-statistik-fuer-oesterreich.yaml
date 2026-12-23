@@ -5,7 +5,6 @@ summary: Daten und Statistiken zu Verkehrsunfällen in Österreich. Das Tool erm
 provider:
   name: rechtsanwaltwien.com
   level: community
-commercial: false
 urls:
   home: https://rechtsanwaltwien.com/verkehrsunfall/unfallstatistik-oesterreich
   docs: https://www.data.gv.at/applications/929b2b3a-7c5a-4dc9-9956-3263623384f9

@@ -5,7 +5,6 @@ summary: Kurzparkzonen Wien erkennt anhand der aktuellen Position automatisch, o
 provider:
   name: auf data.gv.at gemeldet
   level: community
-commercial: false
 urls:
   home: https://itunes.apple.com/at/app/id548389439?mt=8&at=1001l9LE&ct=parkenwiendatagvat
   docs: https://www.data.gv.at/applications/70be8730-db6a-4ab6-bd28-2501d7799498

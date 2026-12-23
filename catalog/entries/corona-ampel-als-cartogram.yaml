@@ -5,7 +5,6 @@ summary: Eine verzerrte Darstellung der Corona Ampel in dem mittels Cartogram au
 provider:
   name: zahorka.at
   level: community
-commercial: false
 urls:
   home: https://www.zahorka.at/corona-ampel
   docs: https://www.data.gv.at/applications/966b0a77-2a66-4382-8862-5fa3ce907805

@@ -5,7 +5,6 @@ summary: Auf zwischenrufe.at kann nach Zwischenrufen der Abgeordneten des öster
 provider:
   name: zwischenrufe.at
   level: community
-commercial: false
 urls:
   home: https://www.zwischenrufe.at/
   docs: https://www.data.gv.at/applications/d14eace4-6dce-46b9-8f32-78355b9b9e6a

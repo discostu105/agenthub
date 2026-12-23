@@ -5,7 +5,6 @@ summary: Das OGD Cockpit bietet die Möglichkeit (interne) Datenkataloge zu erst
 provider:
   name: ogdcockpit.eu
   level: community
-commercial: false
 urls:
   home: https://www.ogdcockpit.eu/
   docs: https://www.data.gv.at/applications/b450e231-2148-4f9e-9afb-149238cc937d

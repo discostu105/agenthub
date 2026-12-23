@@ -5,7 +5,6 @@ summary: Die Karte zeigt die Entwicklung der Fälle von Covid-19 auf Bundesländ
 provider:
   name: drawingdata.net
   level: community
-commercial: false
 urls:
   home: https://www.drawingdata.net/covcases/
   docs: https://www.data.gv.at/applications/5fc40698-fad6-4f1b-bae4-b90bbc686190

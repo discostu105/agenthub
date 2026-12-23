@@ -5,7 +5,6 @@ summary: Visualisierung der im OpenStreetMap gespeicherten Informationen über d
 provider:
   name: umleoben.borut.eu
   level: community
-commercial: false
 urls:
   home: https://umleoben.borut.eu/defi.htm
   docs: https://www.data.gv.at/applications/964d3750-0341-4a04-ae2c-0d643f91963f

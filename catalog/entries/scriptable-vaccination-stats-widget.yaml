@@ -5,7 +5,6 @@ summary: Ein Widget für iOS für den Homescreen, das den aktuellen Fortschritt 
 provider:
   name: gist.github.com
   level: community
-commercial: false
 urls:
   home: https://gist.github.com/schl3ck/570422d5f6ce4595c05fca951da067e5
   docs: https://www.data.gv.at/applications/9c3653ec-e480-4628-b9c5-8e778e200bac

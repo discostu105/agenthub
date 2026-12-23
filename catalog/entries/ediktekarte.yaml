@@ -5,7 +5,6 @@ summary: Die Ediktekarte stellt aktuelle Liegenschaftsverkäufe im Zuge von Inso
 provider:
   name: ediktekarte.julianjohs.at
   level: community
-commercial: false
 urls:
   home: https://ediktekarte.julianjohs.at/
   docs: https://www.data.gv.at/applications/75fe9c4b-4315-40ff-96cf-fb38695f42ed

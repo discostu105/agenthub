@@ -5,7 +5,6 @@ summary: In dem privaten Blog touren.labut.at werden Ideen für Wanderungen rund
 provider:
   name: touren.labut.at
   level: community
-commercial: false
 urls:
   home: https://touren.labut.at/
   docs: https://www.data.gv.at/applications/8a8b8025-380a-4914-9d8a-e210ab36b598

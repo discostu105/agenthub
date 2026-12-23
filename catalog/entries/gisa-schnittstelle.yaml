@@ -8,11 +8,12 @@ provider:
 commercial: false
 urls:
   home: https://www.bmwet.gv.at/Themen/Unternehmen/GISA_Gewerbeinformationssystem/GISA_Schnittstelle.html
-  docs: https://www.bmwet.gv.at/dam/jcr:8202eee5-446d-4223-9344-a6055f57795f/GISA_Dokumantation_%C3%B6ffentliche%20Schnittstelle_v2.pdf
-  spec: https://www.gisa.gv.at/gisa-svc-public/GisaPublicV2.svc?SingleWSDL
+  docs: https://www.bmwet.gv.at/dam/jcr:7b9317cf-f5a6-462d-b441-84492e75c831/GISA%20Schnittstelle%20V1%20bf.pdf
+  spec: https://www.gisa.gv.at/gisa-svc-public/GisaPublicV1.svc?singlewsdl
 api:
-  endpoint: https://www.gisa.gv.at/gisa-svc-public/GisaPublicV2.svc/soap
-  note: Das ist die Adresse der Ausbaustufe 2, die einen kostenlosen API-Key verlangt. Beispiele für SoapUI und die Beschreibung der frei zugänglichen Stufe 1 stehen auf der Website.
+  endpoint: https://www.gisa.gv.at/gisa-svc-public/GisaPublicV1.svc/xml/Gewerbe/{GISA-Zahl}/{Name}
+  test: https://www.gisa.gv.at/gisa-svc-public/GisaPublicV1.svc/xml/Gewerbe/29111770/Test%20Natperson%2001
+  note: Das ist die frei zugängliche Ausbaustufe 1. Sie braucht GISA-Zahl und Namen, das Beispiel aus der Doku antwortet mit „nicht vorhanden“. Suche und Auszüge bietet die Ausbaustufe 2 unter GisaPublicV2.svc, dafür braucht man einen kostenlosen API-Key.
   evidence:
     kind: official
     url: https://www.bmwet.gv.at/Themen/Unternehmen/GISA_Gewerbeinformationssystem/GISA_Schnittstelle.html

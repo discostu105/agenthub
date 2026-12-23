@@ -5,7 +5,6 @@ summary: SARS-CoV2 Fälle der vergangenen 14 Tage pro 10.000 Einwohner/innen und
 provider:
   name: dewinsoft.com
   level: community
-commercial: false
 urls:
   home: https://dewinsoft.com/app/covid19/
   docs: https://www.data.gv.at/applications/d9132565-5b85-4ada-a1dc-0b90f8b587cb

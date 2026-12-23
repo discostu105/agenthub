@@ -5,7 +5,6 @@ summary: Trekking- und Hüttentouren mit Karten, GPX-Tracks, Tourbeschreibungen,
 provider:
   name: trekkingtrails.de
   level: community
-commercial: false
 urls:
   home: https://trekkingtrails.de/tag/oesterreich/
   docs: https://www.data.gv.at/applications/cd518854-05f1-42b1-a413-77cb9530f523

@@ -5,7 +5,6 @@ summary: Geocoder ist eine PHP Bibliothek, die bei der Entwicklung von geobasier
 provider:
   name: auf data.gv.at gemeldet
   level: community
-commercial: false
 urls:
   home: https://github.com/geocoder-php/geocoder-extra
   docs: https://www.data.gv.at/applications/54b95af9-e99e-4aa9-9aa3-0f991c351ec8

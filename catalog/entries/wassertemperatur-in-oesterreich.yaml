@@ -5,7 +5,6 @@ summary: Visualisierung der Temperaturen unserer Seen und Badegewässer! Zusätz
 provider:
   name: auf data.gv.at gemeldet
   level: community
-commercial: false
 urls:
   home: https://play.google.com/store/apps/details?id=tech.pertiller.wetter.wassertemperaturen&utm_campaign=data.gv.at
   docs: https://www.data.gv.at/applications/38ea1e24-8129-40a2-b4da-bb4bbeee44fd

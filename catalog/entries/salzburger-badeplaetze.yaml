@@ -5,7 +5,6 @@ summary: Öffentliche Badeplätze werden mit den Wassertemperaturen (wenn verfü
 provider:
   name: auf data.gv.at gemeldet
   level: community
-commercial: false
 urls:
   home: https://play.google.com/store/apps/details?id=at.althuber.swimming
   docs: https://www.data.gv.at/applications/923839b2-4e69-40f9-ac7c-64f493188aab

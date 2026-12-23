@@ -5,7 +5,6 @@ summary: Berechnung und Visualisierung der (befahrbaren) Fahrbahnbreite von für
 provider:
   name: elias-gander.github.io
   level: community
-commercial: false
 urls:
   home: https://elias-gander.github.io/data-visualization/wie-breit-sind-wiens-fahrrad-einbahnen/
   docs: https://www.data.gv.at/applications/cc048bc1-cd14-4b34-9d17-de22c8547e6b

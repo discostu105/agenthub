@@ -5,7 +5,6 @@ summary: Diese browserbasierte Karte stellt neben den Grundkarten (Straßenkarte
 provider:
   name: ogd.mpitzer.at
   level: community
-commercial: false
 urls:
   home: https://ogd.mpitzer.at/
   docs: https://www.data.gv.at/applications/752d0730-cee5-4e37-a22f-2bca939aa427

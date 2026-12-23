@@ -5,7 +5,6 @@ summary: AGES App für iOS und Android zur Darstellung der Wässerqualität der 
 provider:
   name: auf data.gv.at gemeldet
   level: community
-commercial: false
 urls:
   home: https://play.google.com/store/apps/details?id=at.ages.gewaesser
   docs: https://www.data.gv.at/applications/60311ad4-7583-4fa7-bc1c-4733d720a8de

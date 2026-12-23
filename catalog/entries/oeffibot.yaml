@@ -5,7 +5,6 @@ summary: Öffibot ist ein Bot, der aktuelle Störungsmeldungen der Wiener Linien
 provider:
   name: bsky.app
   level: community
-commercial: false
 urls:
   home: https://bsky.app/profile/oeffibot.cipot.dev
   docs: https://www.data.gv.at/applications/d7a9ac44-0945-4f16-8736-62a27c508f14

@@ -5,7 +5,6 @@ summary: Ein Spiel auf Basis offener Daten von data.gv.at. Finde deine Gemeinde,
 provider:
   name: phantazometha.com
   level: community
-commercial: false
 urls:
   home: https://www.phantazometha.com/apps/datenrepublik/datenrepublik.html
   docs: https://www.data.gv.at/applications/11a043e6-ea7e-49de-be0f-800cef217511

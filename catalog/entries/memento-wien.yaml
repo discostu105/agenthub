@@ -5,7 +5,6 @@ summary: "Memento Wien, ein für mobile Endgeräte (Tablets und Smartphones) opt
 provider:
   name: memento.wien
   level: community
-commercial: false
 urls:
   home: https://www.memento.wien/
   docs: https://www.data.gv.at/applications/44016a43-0efe-45c5-8318-015ac40a1236

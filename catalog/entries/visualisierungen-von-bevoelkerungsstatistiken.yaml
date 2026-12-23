@@ -5,7 +5,6 @@ summary: Mittels der Visualisierungswerkzeuge der Webseite DataMaps.eu wurden st
 provider:
   name: datamaps.eu
   level: community
-commercial: false
 urls:
   home: https://www.datamaps.eu/2011/06/03/daten-aus-dem-opendata-katalog-wien-visualisiert/
   docs: https://www.data.gv.at/applications/6b404f37-227d-4498-8712-7c7681f0d534

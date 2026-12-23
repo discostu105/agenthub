@@ -5,7 +5,6 @@ summary: GEM2GO WEB ist ein modernes und innovatives Homepage-Management-System 
 provider:
   name: gem2go.info
   level: community
-commercial: false
 urls:
   home: https://www.gem2go.info/
   docs: https://www.data.gv.at/applications/eaa007ab-b9d9-43f9-946b-574b5a7825ed

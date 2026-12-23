@@ -5,7 +5,6 @@ summary: NextDepartureDisplay ist ein Anzeige-Produkt, das die Abfahrtszeiten ei
 provider:
   name: nextdeparturedisplay.eu
   level: community
-commercial: false
 urls:
   home: https://www.nextdeparturedisplay.eu/
   docs: https://www.data.gv.at/applications/2472d2bb-02c4-46ca-9374-99ff713a09ed

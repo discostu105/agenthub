@@ -5,7 +5,6 @@ summary: Die Lagekarte.online der Österreichischen Gesellschaft für Entwicklun
 provider:
   name: oegek.eu
   level: community
-commercial: false
 urls:
   home: https://oegek.eu/
   docs: https://www.data.gv.at/applications/ae4f2ee3-e240-4ce0-b15e-8f180859a56e

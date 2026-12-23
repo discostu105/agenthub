@@ -5,7 +5,6 @@ summary: "Die Webseite zeigt Ladezonen in Wien interaktiv auf einer Karte an. Di
 provider:
   name: ladezonen.duckdns.org
   level: community
-commercial: false
 urls:
   home: https://ladezonen.duckdns.org/
   docs: https://www.data.gv.at/applications/8b6f5635-03ac-4a1f-a3b2-4d27b5d5ac7e

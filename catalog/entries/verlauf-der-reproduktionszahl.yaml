@@ -5,7 +5,6 @@ summary: Tagesaktuelle Berechnung der Reproduktionszahl mittels der von AGES ver
 provider:
   name: sites.google.com
   level: community
-commercial: false
 urls:
   home: https://sites.google.com/view/corona-at/startseite
   docs: https://www.data.gv.at/applications/3b674b08-6ce7-47e4-baf6-0c5bbca18638

@@ -5,7 +5,6 @@ summary: Verwendung der invekos-Daten ( als Basis für die Schlagverwaltung.
 provider:
   name: farming.software
   level: community
-commercial: false
 urls:
   home: https://farming.software
   docs: https://www.data.gv.at/applications/7e179b2d-cbb8-4dbc-8172-2e244cbea5e8

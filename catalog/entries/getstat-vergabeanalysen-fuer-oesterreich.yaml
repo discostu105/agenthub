@@ -5,7 +5,6 @@ summary: GetStat bereitet die Vergabe-Kerndaten österreichischer Auftraggeber (
 provider:
   name: getstat.app
   level: community
-commercial: false
 urls:
   home: https://getstat.app/countries/austria
   docs: https://www.data.gv.at/applications/afdd7ece-c6d8-44e9-be4d-178c47e5aa8e

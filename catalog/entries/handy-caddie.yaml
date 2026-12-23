@@ -5,7 +5,6 @@ summary: Handy Caddie ist eine Golf-App für iPhone und Apple Watch. Sie kennt d
 provider:
   name: handy-caddie.com
   level: community
-commercial: false
 urls:
   home: https://handy-caddie.com/
   docs: https://www.data.gv.at/applications/1fe02ff2-3f8e-4d2c-ab52-0ce89fbfcadc

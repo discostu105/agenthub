@@ -5,7 +5,6 @@ summary: Die Datenbank enthält Teil- und Gesamtergebnisse sowie Mandatsverteilu
 provider:
   name: wahldatenbank.at
   level: community
-commercial: false
 urls:
   home: https://www.wahldatenbank.at
   docs: https://www.data.gv.at/applications/129be567-25c5-423f-8d31-c2166d38ad56

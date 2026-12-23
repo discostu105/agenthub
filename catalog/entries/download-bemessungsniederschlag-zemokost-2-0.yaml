@@ -5,7 +5,6 @@ summary: Dieses Webtool vereinfacht die Integration des relevanten Bemessungsnie
 provider:
   name: maegger.github.io
   level: community
-commercial: false
 urls:
   home: https://maegger.github.io/zemokost.html
   docs: https://www.data.gv.at/applications/e67ed21a-34d2-42bb-99e4-eb7f462d4008

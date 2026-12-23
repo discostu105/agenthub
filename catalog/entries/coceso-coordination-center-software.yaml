@@ -5,7 +5,6 @@ summary: CoCeSo ist ein webbasiertes Einsatzleitsystem für Ambulanzen bei Groß
 provider:
   name: auf data.gv.at gemeldet
   level: community
-commercial: false
 urls:
   home: https://github.com/wrk-fmd/CoCeSo
   docs: https://www.data.gv.at/applications/7d8a981a-5a8d-4a72-a57c-a3a708d1138b

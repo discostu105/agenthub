@@ -5,7 +5,6 @@ summary: Diese Anwendung liefert eine interaktive Visualisierung der offenen Dat
 provider:
   name: open3.at
   level: community
-commercial: false
 urls:
   home: https://www.open3.at/2011/05/open-data-wien-interaktive-budgetvisualisierung-mit-google-motion-charts
   docs: https://www.data.gv.at/applications/25e7398e-1b04-4fc3-b5aa-78c9a5e90fcc

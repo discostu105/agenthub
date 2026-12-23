@@ -5,7 +5,6 @@ summary: "Wichtiger Hinweis: Infos zur offiziellen Corona Ampel des BMSGPK inklu
 provider:
   name: csh.ac.at
   level: community
-commercial: false
 urls:
   home: https://csh.ac.at/covid19/corona-ampel
   docs: https://www.data.gv.at/applications/54ac427d-fb9e-43c7-a358-097165c50867

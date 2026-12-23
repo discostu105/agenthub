@@ -5,7 +5,6 @@ summary: "wohnwahn zeigt zu jeder Wohnlage die Daten, die kein Immobilienportal 
 provider:
   name: wohnwahn.at
   level: community
-commercial: false
 urls:
   home: https://wohnwahn.at/sonnen-check/
   docs: https://www.data.gv.at/applications/54bda0c2-97c8-427e-a5ca-b60727154585

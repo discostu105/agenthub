@@ -5,7 +5,6 @@ summary: "Die Website zeigt Corona Statistiken in der Form von Tabellen, Diagram
 provider:
   name: corona.rupertnagler.com
   level: community
-commercial: false
 urls:
   home: https://corona.rupertnagler.com/status-%C3%B6sterreich#h.trzr46xl76my
   docs: https://www.data.gv.at/applications/96501b2c-5245-4f94-91b0-8121a63e5e14

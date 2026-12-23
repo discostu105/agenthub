@@ -5,7 +5,6 @@ summary: "Monumentalbrunnen Standorte Wien ================================ Die 
 provider:
   name: auf data.gv.at gemeldet
   level: community
-commercial: false
 urls:
   home: https://itunes.apple.com/at/app/wien.at-live/id1014988960?l=en&mt=8
   docs: https://www.data.gv.at/applications/bc52a248-d015-4293-a4ac-e8decbcb1fc1

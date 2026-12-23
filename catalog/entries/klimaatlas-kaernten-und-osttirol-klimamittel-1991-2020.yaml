@@ -5,7 +5,6 @@ summary: Interaktiver Klimaatlas mit rund 380 hochaufgelösten Klimakarten für 
 provider:
   name: tauernwetter.at
   level: community
-commercial: false
 urls:
   home: https://tauernwetter.at/klimaatlas
   docs: https://www.data.gv.at/applications/7eb1817d-7651-4f52-9f0d-9ed5a693c48e

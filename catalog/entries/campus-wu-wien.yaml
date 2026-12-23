@@ -5,7 +5,6 @@ summary: Suche am Campus der Wirtschaftsuniversität (WU) Wien.
 provider:
   name: campus.wu.ac.at
   level: community
-commercial: false
 urls:
   home: https://campus.wu.ac.at/
   docs: https://www.data.gv.at/applications/fe7a86fc-d433-4b34-ac0a-ce0b3e800ca8

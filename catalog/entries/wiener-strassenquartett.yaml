@@ -5,7 +5,6 @@ summary: Wiener Verkehrszählstellen und -werte visualisiert als Quartettkarten
 provider:
   name: elias-gander.github.io
   level: community
-commercial: false
 urls:
   home: https://elias-gander.github.io/data-visualization/wiener-strassenquartett/
   docs: https://www.data.gv.at/applications/c6c241e9-48fa-4fd2-808b-827d8fb88f3a

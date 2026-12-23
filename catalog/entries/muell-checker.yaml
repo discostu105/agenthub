@@ -5,7 +5,6 @@ summary: "Die App unterstützt beim richtigen Trennen von Müll und zeigt auch, 
 provider:
   name: app.offenerhaushalt.at
   level: community
-commercial: false
 urls:
   home: https://app.offenerhaushalt.at/salzburg/abfall/
   docs: https://www.data.gv.at/applications/697bde21-4295-4daf-a579-e21f5bcd8423

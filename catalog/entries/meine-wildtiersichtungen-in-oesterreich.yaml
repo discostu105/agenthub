@@ -5,7 +5,7 @@ summary: "Bestimmungsbuch für Säugetiere, Vögel, Schmetterlinge, Reptilien un
 provider:
   name: amazon.de
   level: community
-commercial: false
+commercial: true
 urls:
   home: https://www.amazon.de/gp/product/3950588302
   docs: https://www.data.gv.at/applications/6f2ece6b-1b0e-440e-92b4-aee2d2ad9929

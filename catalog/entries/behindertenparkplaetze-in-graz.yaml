@@ -5,7 +5,6 @@ summary: Eine Darstellung aller Behindertenparkplätze in Graz auf Google Maps.
 provider:
   name: maps.google.com
   level: community
-commercial: false
 urls:
   home: https://maps.google.com/maps/ms?ie=UTF&msa=0&msid=218314471656100469521.0004dd992f17e7c653dea
   docs: https://www.data.gv.at/applications/a80522c7-fbe5-482b-a010-429b004b78cd

@@ -5,7 +5,6 @@ summary: Interaktives Diagramm für den Zeitverlauf der Impfungen der einzelnen 
 provider:
   name: wetteraustria.eu
   level: community
-commercial: false
 urls:
   home: https://wetteraustria.eu/covid-19/impfungen
   docs: https://www.data.gv.at/applications/44dcfffe-80cb-4e0e-a02a-552b80eac33c

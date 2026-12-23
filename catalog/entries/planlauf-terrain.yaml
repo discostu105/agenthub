@@ -5,7 +5,7 @@ summary: planlauf/TERRAIN's app for iOS displays 2D LiDAR maps that you can crea
 provider:
   name: auf data.gv.at gemeldet
   level: community
-commercial: false
+commercial: true
 urls:
   home: https://apps.apple.com/de/app/planlauf-terrain/id1496316372
   docs: https://www.data.gv.at/applications/c4516e05-9f78-4a0a-8379-0a4ccd686cdb

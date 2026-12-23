@@ -5,7 +5,6 @@ summary: Die Karte zeigt die Wahlergebnisse der Wahlen seit 2005 auf Sprengel-Eb
 provider:
   name: drawingdata.net
   level: community
-commercial: false
 urls:
   home: https://drawingdata.net/sprengel/
   docs: https://www.data.gv.at/applications/e5966ffb-b329-436e-bae3-12e74a6dc1cf

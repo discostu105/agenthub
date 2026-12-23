@@ -5,7 +5,6 @@ summary: "Das Open Data Radar ist eine Auflistung von Open Data mit Bezug zu Ös
 provider:
   name: auf data.gv.at gemeldet
   level: community
-commercial: false
 urls:
   home: https://github.com/odon-at/open-data-radar
   docs: https://www.data.gv.at/applications/da655f7b-d88b-4f39-aae5-fd139f732c37

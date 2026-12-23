@@ -5,7 +5,6 @@ summary: Ich liebe Wien, und fRAG Wien macht Wiens Geschichte interaktiv erlebba
 provider:
   name: frag.wien
   level: community
-commercial: false
 ai: true
 urls:
   home: https://frag.wien/

@@ -5,7 +5,6 @@ summary: Das FinAPU Firmenbuch ist ein kostenfreier Online-Zugang zu strukturier
 provider:
   name: firmenbuch.finapu.com
   level: community
-commercial: false
 urls:
   home: https://firmenbuch.finapu.com/
   docs: https://www.data.gv.at/applications/4007abbc-1fa8-4908-9d25-5b76084d1cc5

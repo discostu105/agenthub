@@ -5,7 +5,6 @@ summary: Firmenbuch.ai ist ein unabhängiges Recherche-Tool welches neben Visual
 provider:
   name: firmenbuch.ai
   level: community
-commercial: false
 ai: true
 urls:
   home: https://firmenbuch.ai/

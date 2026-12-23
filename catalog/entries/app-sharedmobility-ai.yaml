@@ -5,7 +5,6 @@ summary: Die SharedMobility.ai-App zeigt Vorhersagen für die Auslastung von Cit
 provider:
   name: app.sharedmobility.ai
   level: community
-commercial: false
 ai: true
 urls:
   home: https://app.sharedmobility.ai/

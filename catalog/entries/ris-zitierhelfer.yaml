@@ -5,7 +5,6 @@ summary: Browser-Erweiterung für Chrome und Firefox. Sie zeigt auf Entscheidung
 provider:
   name: risz.at
   level: community
-commercial: false
 urls:
   home: https://risz.at
   docs: https://www.data.gv.at/applications/bd836966-fb29-44d3-9f98-8a4111466b15

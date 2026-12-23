@@ -5,7 +5,6 @@ summary: Das von der EU geförderte Projekt CAP4Access möchte das Umfeld von Me
 provider:
   name: myaccessible.eu
   level: community
-commercial: false
 urls:
   home: https://myaccessible.eu/
   docs: https://www.data.gv.at/applications/d09786ca-f4be-4302-b2db-807c68a161e2

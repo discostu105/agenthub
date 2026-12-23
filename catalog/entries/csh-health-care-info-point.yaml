@@ -5,7 +5,6 @@ summary: "Der Health Care Info Point des Complexity Science Hub Vienna bietet ei
 provider:
   name: csh.ac.at
   level: community
-commercial: false
 urls:
   home: https://www.csh.ac.at/covid19/healthcare
   docs: https://www.data.gv.at/applications/995427af-22e9-48fc-b71a-a9472630a31c

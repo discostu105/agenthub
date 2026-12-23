@@ -5,7 +5,6 @@ summary: Das Echtzeit-Navi für die Stadt.
 provider:
   name: citymapper.com
   level: community
-commercial: false
 urls:
   home: https://citymapper.com/vienna
   docs: https://www.data.gv.at/applications/5d91bf1f-31c0-4446-8d7c-fe2cb3bdfc97

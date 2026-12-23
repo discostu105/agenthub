@@ -5,7 +5,6 @@ summary: Die Landesstatistik Wien wertet wöchentlich die Sterblichkeit der Wien
 provider:
   name: wien1x1.at
   level: community
-commercial: false
 urls:
   home: https://wien1x1.at/site/mortalitymonitor/
   docs: https://www.data.gv.at/applications/af59bcfd-b020-49d1-9632-35aba28b8e5e

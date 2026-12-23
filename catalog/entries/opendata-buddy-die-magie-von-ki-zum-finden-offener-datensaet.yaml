@@ -5,7 +5,6 @@ summary: “Opendata Buddy” ist ein innovativer Chatbot, der im Rahmen eines H
 provider:
   name: open3.at
   level: community
-commercial: false
 ai: true
 urls:
   home: https://www.open3.at/opendata-buddy

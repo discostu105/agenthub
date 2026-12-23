@@ -5,7 +5,6 @@ summary: 'Vienna Living Map übersetzt, wie man wohnen möchte, in konkrete Orte
 provider:
   name: viennalivingmap.com
   level: community
-commercial: false
 urls:
   home: https://viennalivingmap.com/#insights
   docs: https://www.data.gv.at/applications/f95bb542-4efc-4218-ad8d-a5e02ce9f4d8

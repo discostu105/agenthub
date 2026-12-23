@@ -5,7 +5,6 @@ summary: Verschiedene vor allem grafische Auswertungen zu nationalen und interna
 provider:
   name: covidanalysen.at
   level: community
-commercial: false
 urls:
   home: https://www.covidanalysen.at
   docs: https://www.data.gv.at/applications/93e654a2-8748-4f29-8483-ab37a1322255

@@ -5,7 +5,6 @@ summary: F-Online ist eine kostenlose Lernplattform für die theoretische Fahrpr
 provider:
   name: f-online.at
   level: community
-commercial: false
 urls:
   home: https://www.f-online.at
   docs: https://www.data.gv.at/applications/b8543991-a276-4bfa-be73-0228340ffc56

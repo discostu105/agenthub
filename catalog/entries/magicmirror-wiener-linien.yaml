@@ -5,7 +5,6 @@ summary: MagicMirror Spiegelanwendung für den Eigengebrauch - zeigt die Abfahrt
 provider:
   name: auf data.gv.at gemeldet
   level: community
-commercial: false
 urls:
   home: https://github.com/fewieden/MMM-WienerLinien
   docs: https://www.data.gv.at/applications/efb5c10a-dad4-4a2d-a9a3-4f944f09776d

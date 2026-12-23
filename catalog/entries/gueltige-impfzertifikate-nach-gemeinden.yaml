@@ -5,7 +5,6 @@ summary: Entwicklung der gültigen Impfzertifikate nach Gemeinden Österreichs i
 provider:
   name: gwschule.net
   level: community
-commercial: false
 urls:
   home: https://www.gwschule.net/aktuelles
   docs: https://www.data.gv.at/applications/ae7413c5-1ce0-4d6d-87c9-50b317723c45

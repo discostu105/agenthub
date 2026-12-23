@@ -5,7 +5,6 @@ summary: raceday.ski berechnet die Schneeoberflächentemperatur für einen konkr
 provider:
   name: raceday.ski
   level: community
-commercial: false
 urls:
   home: https://raceday.ski
   docs: https://www.data.gv.at/applications/bc75f9c3-fe3a-4d6a-a80f-dc2b994d3ca0

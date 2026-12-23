@@ -5,7 +5,6 @@ summary: Offene Daten wachsen, verändern sich, verschwinden — aber wer sieht 
 provider:
   name: auf data.gv.at gemeldet
   level: community
-commercial: false
 urls:
   home: https://github.com/reicharm/chronos-gv-at
   docs: https://www.data.gv.at/applications/8b6e741e-d391-4aba-bb98-36c3a9c8f92a

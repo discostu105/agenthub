@@ -5,7 +5,6 @@ summary: Unser Ziel ist es, mit imGrätzl zur Stadtteilbelebung beizutragen und 
 provider:
   name: imgraetzl.at
   level: community
-commercial: false
 urls:
   home: https://www.imgraetzl.at
   docs: https://www.data.gv.at/applications/473f9ed0-8bc4-4b6e-bd9a-9791dfb0bbb1

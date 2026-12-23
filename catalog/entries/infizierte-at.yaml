@@ -5,7 +5,6 @@ summary: Übersicht der Corona Infizierten für gesamt Österreich, für alle Bu
 provider:
   name: infizierte.at
   level: community
-commercial: false
 urls:
   home: https://infizierte.at/
   docs: https://www.data.gv.at/applications/c1121b8e-fea3-4ef4-bc71-7f56fd2b50fc

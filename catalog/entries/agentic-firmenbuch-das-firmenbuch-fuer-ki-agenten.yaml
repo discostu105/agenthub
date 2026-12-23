@@ -5,7 +5,6 @@ summary: Agentic Firmenbuch macht das österreichische Firmenbuch für KI-Agente
 provider:
   name: agentic-firmenbuch.at
   level: community
-commercial: false
 ai: true
 urls:
   home: https://www.agentic-firmenbuch.at/

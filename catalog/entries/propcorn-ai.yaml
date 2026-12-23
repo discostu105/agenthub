@@ -5,7 +5,6 @@ summary: PROPCORN AI - Mittels KI können automatisiert Baupotentiale in Echtzei
 provider:
   name: app.propcorn.ai
   level: community
-commercial: false
 ai: true
 urls:
   home: https://app.propcorn.ai/

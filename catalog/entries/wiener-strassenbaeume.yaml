@@ -5,7 +5,6 @@ summary: Visualisierung der Straßenbaumdichte und einzelnen Straßenbäume im W
 provider:
   name: elias-gander.github.io
   level: community
-commercial: false
 urls:
   home: https://elias-gander.github.io/data-visualization/wiener-strassenbaeume/
   docs: https://www.data.gv.at/applications/3f0a34c4-1ccf-418b-afaf-5b943e0fbd0a

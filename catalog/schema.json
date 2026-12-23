@@ -9,7 +9,6 @@
     "type",
     "summary",
     "provider",
-    "commercial",
     "urls",
     "access",
     "tags",
@@ -65,7 +64,8 @@
       }
     },
     "commercial": {
-      "type": "boolean"
+      "type": "boolean",
+      "description": "true: kostenpflichtiges Angebot oder Werbung für eines. false: von Hand oder anhand der Quelle als nicht kommerziell erkannt. Fehlt das Feld, ist es nicht bekannt."
     },
     "ai": {
       "type": "boolean"
@@ -285,6 +285,11 @@
           }
         }
       }
+    },
+    "hand_checked": {
+      "type": "string",
+      "format": "date",
+      "description": "Tag, an dem jemand die Adresse von Österreich aus aufgerufen hat, weil der tägliche Prüfrechner keine Verbindung bekommt. Gilt ein halbes Jahr."
     },
     "since": {
       "type": "integer",

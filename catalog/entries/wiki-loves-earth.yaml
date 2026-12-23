@@ -5,7 +5,6 @@ summary: Fotowettbewerb der Wikimedia Foundation
 provider:
   name: wikilovesearth.at
   level: community
-commercial: false
 urls:
   home: https://wikilovesearth.at
   docs: https://www.data.gv.at/applications/941c3eba-bf08-4f32-afd8-5f26d04de6cb

@@ -5,7 +5,6 @@ summary: Durch Aggregation des Wiener Baumkatasters in einem hexagonalen, "waben
 provider:
   name: underdark.wordpress.com
   level: community
-commercial: false
 urls:
   home: https://underdark.wordpress.com/2012/03/04/mapping-density-with-hexagonal-grids/
   docs: https://www.data.gv.at/applications/386ae50b-416a-46ce-ada9-3fbc6cf46dbd

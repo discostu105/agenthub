@@ -5,7 +5,6 @@ summary: Aktueller Status der Corona-Ampel in einer interaktiven Karte für das 
 provider:
   name: wn24.at
   level: community
-commercial: false
 urls:
   home: https://www.wn24.at/corona-ampel
   docs: https://www.data.gv.at/applications/b0f742b8-4ab8-4cfc-ac35-2b622a410509

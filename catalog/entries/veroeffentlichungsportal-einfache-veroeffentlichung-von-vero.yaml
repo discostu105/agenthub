@@ -5,7 +5,6 @@ summary: Eine zentrale Plattform für alle Gemeinden in Vorarlberg. Die Gemeinde
 provider:
   name: veroeffentlichungsportal.at
   level: community
-commercial: false
 urls:
   home: https://veroeffentlichungsportal.at/
   docs: https://www.data.gv.at/applications/90f495bd-5dc2-4faf-8a78-678d8eddba03

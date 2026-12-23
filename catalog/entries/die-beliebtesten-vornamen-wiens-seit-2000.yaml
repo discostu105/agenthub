@@ -5,7 +5,6 @@ summary: "Mein Beitrag für angehende Eltern Wiens. Vielleicht hilft er ja bei d
 provider:
   name: auf data.gv.at gemeldet
   level: community
-commercial: false
 urls:
   home: https://public.tableau.com/views/DiebeliebtestenVornamenWiensseit2000/BeliebtesteWienerVornamenST?:embed=y&:display_count=yes
   docs: https://www.data.gv.at/applications/1fcefced-27f7-43dc-8f54-1f2cb0272f35

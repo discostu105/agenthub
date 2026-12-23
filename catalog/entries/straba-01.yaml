@@ -5,7 +5,6 @@ summary: Straba ist eine Miniatur der Wiener Haltestellen, die für zuhause die 
 provider:
   name: straba.at
   level: community
-commercial: false
 urls:
   home: https://straba.at/
   docs: https://www.data.gv.at/applications/095c2570-e586-4976-89a0-02a59aafcd6b

@@ -5,7 +5,6 @@ summary: Pollenradar Wien stellt die allergieerzeugende Bäume und ihre Umgebung
 provider:
   name: androidappsbykiefer.blogspot.co.at
   level: community
-commercial: false
 urls:
   home: https://androidappsbykiefer.blogspot.co.at/2013/02/pollenradar-wien.html
   docs: https://www.data.gv.at/applications/e783dd89-996f-4e2d-9747-5b4f08f96c14

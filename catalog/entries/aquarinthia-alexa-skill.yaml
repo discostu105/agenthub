@@ -5,7 +5,6 @@ summary: Kärnten ist voller Seen und der AQUArinthia Amazon Alexa Skill ermögl
 provider:
   name: auf data.gv.at gemeldet
   level: community
-commercial: false
 urls:
   home: https://github.com/salendron/aquarinthia-alexa-skill
   docs: https://www.data.gv.at/applications/665de072-9b9e-428d-aa71-00107b6296fd

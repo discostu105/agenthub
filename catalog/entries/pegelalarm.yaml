@@ -5,7 +5,6 @@ summary: PegelAlarm enthält Pegeldaten von mehr als 4.500 Gewässer-Messstation
 provider:
   name: auf data.gv.at gemeldet
   level: community
-commercial: false
 urls:
   home: https://www.microsoft.com/de-at/store/p/pegelalarm-hochwasser-warner/9nblggh51mdn
   docs: https://www.data.gv.at/applications/00e51fae-9ee4-40ee-b2b0-53acd5d2667c

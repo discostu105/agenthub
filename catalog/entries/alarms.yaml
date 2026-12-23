@@ -5,7 +5,6 @@ summary: ALARMS wurde dazu entwickelt, Menschen zu warnen und ihnen zu helfen, a
 provider:
   name: sourceforge.net
   level: community
-commercial: false
 urls:
   home: https://sourceforge.net/projects/alarms/files/ALARMS/
   docs: https://www.data.gv.at/applications/6e13e737-a40d-49c2-977f-27fcc60f7908

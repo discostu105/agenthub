@@ -5,7 +5,6 @@ summary: Der Rechnungshof bietet interaktive Grafiken zu den öffentlichen Hilfe
 provider:
   name: rechnungshof.gv.at
   level: community
-commercial: false
 urls:
   home: https://www.rechnungshof.gv.at/rh/home/fragen-medien/fragen-medien_3/Interaktive_Grafik_COVID-19_Finanzielle_Hilfsmassnahmen.html
   docs: https://www.data.gv.at/applications/cb0d08b6-cfab-45d2-b8e2-6174d4ae0a05

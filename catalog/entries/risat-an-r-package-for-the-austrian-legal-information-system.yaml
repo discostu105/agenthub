@@ -5,7 +5,6 @@ summary: The Austrian Legal Information System, RIS (Rechtsinformationssystem), 
 provider:
   name: werk.statt.codes
   level: community
-commercial: false
 urls:
   home: https://werk.statt.codes/posts/2026-06-30-risat-intro/
   docs: https://www.data.gv.at/applications/1d2996fe-c1f8-4ac7-a48e-47bf5edaae61

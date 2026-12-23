@@ -5,7 +5,6 @@ summary: Wie Ihre Region bei der EU-Wahl 2014 abgestimmt hat - hier finden Sie d
 provider:
   name: derstandard.at
   level: community
-commercial: false
 urls:
   home: https://derstandard.at/2000001541951/Die-Ergebnisse-in-Ihrer-Gemeinde
   docs: https://www.data.gv.at/applications/4166cc23-eae0-49b2-88fe-7b79868f131b

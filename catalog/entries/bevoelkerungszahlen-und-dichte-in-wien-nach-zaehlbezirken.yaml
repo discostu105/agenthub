@@ -5,7 +5,6 @@ summary: "Dieser Datensatz fasst räumliche Informationen zu Zählbezirken der S
 provider:
   name: auf data.gv.at gemeldet
   level: community
-commercial: false
 urls:
   home: https://github.com/anitagraser/Webmapping-Sandbox/blob/gh-pages/data/ogdwien_subdistrict_popdensity.geojson
   docs: https://www.data.gv.at/applications/a2fb6352-cdfc-4db9-be9d-a9bfd4d31530

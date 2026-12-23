@@ -26,7 +26,7 @@ Der Workflow `.github/workflows/pipeline.yml` läuft täglich und bei jedem Push
 
 | Schritt | Skript | Ergebnis |
 | --- | --- | --- |
-| Prüfen | `scripts/check.mjs` | `catalog/status.json`: erreichbar, gestört oder nicht erreichbar. Nach 30 Tagen ohne Antwort wird ein Eintrag archiviert. |
+| Prüfen | `scripts/check.mjs` | `catalog/status.json`: erreichbar, gestört, nicht erreichbar oder führt woandershin (`moved`, die Adresse leitet auf etwas anderes weiter). Nach 30 Tagen ohne Antwort wird ein Eintrag archiviert. Bekommt nur der Prüfrechner keine Verbindung, gilt `hand_checked` im Eintrag ein halbes Jahr lang: Tag, an dem jemand die Adresse von Österreich aus aufgerufen hat. |
 | Messen | `scripts/metrics.mjs` | `catalog/metrics.json`: GitHub-Sterne und letzte Aktivität |
 | Finden | `scripts/discover.mjs` | `catalog/candidates.json`: neue Kandidaten aus der GitHub-Suche |
 | Lesen | `scripts/describe.mjs` | `catalog/details/`: Endpunkte, Ebenen und Datensätze der Quellen, wöchentlich. Was dazukommt oder wegfällt, landet in `catalog/changes.json` |
@@ -177,7 +177,7 @@ npx wrangler dev  # Website und MCP-Server zusammen unter http://localhost:8787
 ## Datenmodell
 
 Ein Eintrag ist eine YAML-Datei in `catalog/entries/`. Pflichtfelder: `id`, `name`, `type`, `summary`, `provider`,
-`commercial`, `urls.home`, `access.auth`, `tags`, `provenance`. Das wichtigste optionale Feld ist `builds_on`: Es verknüpft
+`urls.home`, `access.auth`, `tags`, `provenance`. `commercial` steht nur dort, wo es bekannt ist. Das wichtigste optionale Feld ist `builds_on`: Es verknüpft
 Projekte mit den APIs und Daten, auf denen sie aufbauen. Bei `type: api` ist
 auch der Block `api` Pflicht: Adressmuster (`endpoint`), getesteter Aufruf (`test`), Hinweis bei fehlender Doku (`docs_note`) und der
 Beleg, woher die API bekannt ist (`evidence`). Das vollständige Schema steht in `catalog/schema.json`.

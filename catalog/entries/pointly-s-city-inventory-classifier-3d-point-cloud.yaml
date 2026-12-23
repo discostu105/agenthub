@@ -5,7 +5,6 @@ summary: The Pointly SaaS platform now offers a new standard classifier for auto
 provider:
   name: pointly.ai
   level: community
-commercial: false
 ai: true
 urls:
   home: https://pointly.ai/new-mobile-mapping-classifier-for-city-inventories/

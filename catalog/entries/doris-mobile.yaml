@@ -5,7 +5,6 @@ summary: Mit "DORIS mobile" können Sie kostenlos alle jene Landkarten des Bunde
 provider:
   name: m.doris.at
   level: community
-commercial: false
 urls:
   home: https://m.doris.at/
   docs: https://www.data.gv.at/applications/0ec5af23-2845-4e42-8566-9c2c867a1fca

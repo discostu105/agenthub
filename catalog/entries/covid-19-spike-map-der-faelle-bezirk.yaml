@@ -5,7 +5,6 @@ summary: Die Karte zeigt die 7-Tages-Inzidenz der bestätigten Fälle von Covid-
 provider:
   name: drawingdata.net
   level: community
-commercial: false
 urls:
   home: https://www.drawingdata.net/covmap/
   docs: https://www.data.gv.at/applications/f79bbb6f-a351-4ad7-bdd1-50f0410733d4

@@ -5,7 +5,6 @@ summary: Suche nach RBL-ID (Rechnergesteuertes Betriebsleitsystem) über Linie u
 provider:
   name: till.mabe.at
   level: community
-commercial: false
 urls:
   home: https://till.mabe.at/rbl/
   docs: https://www.data.gv.at/applications/4500eee6-bb4b-47b4-a622-cca2f3803e88

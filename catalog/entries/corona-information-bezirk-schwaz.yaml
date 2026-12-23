@@ -5,7 +5,6 @@ summary: Den Besuchern auf und damit verwandte Seiten wird als Information die a
 provider:
   name: sportnenner.at
   level: community
-commercial: false
 urls:
   home: https://sportnenner.at/
   docs: https://www.data.gv.at/applications/7ce52e7f-b9b4-4ad3-b4fc-4834edbd2d7c

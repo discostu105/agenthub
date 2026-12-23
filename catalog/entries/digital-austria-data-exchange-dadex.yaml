@@ -5,7 +5,6 @@ summary: Der Digital Austria Data Exchange (dadeX) ist die zentrale Datendrehsch
 provider:
   name: brz.gv.at
   level: community
-commercial: false
 urls:
   home: https://www.brz.gv.at/was-wir-tun/services-produkte/registersystemverbund_neu.html
   docs: https://www.data.gv.at/applications/d52caebc-c671-4fb5-91f1-01491063aabb

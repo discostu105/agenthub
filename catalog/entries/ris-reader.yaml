@@ -5,7 +5,6 @@ summary: RIS Reader bringt das österreichische Rechtsinformationssystem des Bun
 provider:
   name: auf data.gv.at gemeldet
   level: community
-commercial: false
 urls:
   home: https://itunes.apple.com/at/app/ris-reader/id1294108405?mt=8
   docs: https://www.data.gv.at/applications/baee6416-544a-4bfd-9aa3-8b417b39c1b7

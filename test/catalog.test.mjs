@@ -250,6 +250,7 @@ test('import: a registered application becomes an entry, with its sources linked
     themes: ['GOVE'], application_type: ['web-app', 'unbekannt'],
   };
   const { entry } = toEntry(app, taken);
+  assert.ok(!('commercial' in entry), 'nobody has checked that');
   assert.equal(entry.id, 'linzer-politikdashboard');
   assert.deepEqual(entry.builds_on, ['linz-open-data']);
   assert.equal(entry.region, 'Linz');
@@ -533,4 +534,35 @@ test('Jede Seite nennt genau eine Adresse für Suchmaschinen', () => {
   const once = canonical('<head><title>x</title></head>', 'https://agenthub.at/e/a/');
   assert.match(once, /<link rel="canonical" href="https:\/\/agenthub\.at\/e\/a\/">/);
   assert.equal(canonical(once, 'https://other.at/'), once);
+});
+
+test('an address that leads to something else is noticed, a move under the same name is not', async () => {
+  const { strayed, trusted } = await import('../scripts/check.mjs');
+  const google = ['Google Public Data Explorer', 'https://www.google.com/publicdata/explore?ds=z8'];
+  assert.equal(strayed(...google, 'https://datacommons.org/', 'Home - Data Commons'), 'moved');
+  assert.equal(strayed('Verlauf der Reproduktionszahl', 'https://sites.google.com/view/corona-at', 'https://accounts.google.com/v3/signin/identifier?continue=x'), 'login');
+  assert.equal(strayed('Laketheory', 'https://laketheory.com', 'https://www.hugedomains.com/domain_profile.cfm?d=laketheory.com'), 'parked');
+  assert.equal(strayed('Interaktive Verkehrsunfallkarte', 'https://www.statistik.at/web_de/verkehr/index.html', 'https://www.statistik.at/', 'Startseite - STATISTIK AUSTRIA'), 'moved');
+  for (const [name, from, to, title] of [
+    ['Tyrolean Map', 'https://simon04.github.io/tyrolean-map/', 'https://tyrolean-map.legner.me/', 'Tyrolean Map'],
+    ['COVID-19-Analysen', 'https://www.covidanalysen.at', 'https://just-the-covid-facts.neuwirth.priv.at/', 'COVID-19 Analysen'],
+    ['Pendlerrechner', 'https://pendlerrechner.bmf.gv.at/pendlerrechner/', 'https://pendlerrechner.bmf.gv.at/', 'BMF - Pendlerrechner'],
+    ['Wiener Baumdichte', 'https://underdark.wordpress.com/2012/03/04/hexagonal-grids/', 'https://anitagraser.com/2012/03/04/hexagonal-grids/', 'Mapping Density'],
+    ['Historische Karten', 'https://arcg.is/0OO4aO', 'https://www.arcgis.com/apps/webappviewer/index.html?id=1', 'ArcGIS Web Application'],
+    ['GeoSphere', 'https://geosphere.at/', 'https://www.geosphere.at/de', 'GeoSphere Austria'],
+  ]) assert.equal(strayed(name, from, to, title), null, name);
+
+  const now = Date.parse('2026-12-23');
+  const silent = { status: 'down', http: 0, ms: 1 };
+  assert.equal(trusted({ hand_checked: '2026-12-01' }, silent, now).status, 'blocked');
+  assert.equal(trusted({ hand_checked: '2026-01-01' }, silent, now).status, 'down');
+  assert.equal(trusted({}, silent, now).status, 'down');
+  assert.equal(trusted({ hand_checked: '2026-12-01' }, { status: 'down', http: 503 }, now).status, 'down');
+});
+
+test('only what is known to be free of charge counts as not commercial', async () => {
+  const { propsOf } = await import('../scripts/build.mjs');
+  const e = { urls: { home: 'https://a.at' }, status: { state: 'live' } };
+  assert.ok(!propsOf(e).includes('frei'));
+  assert.ok(propsOf({ ...e, commercial: false }).includes('frei'));
 });

@@ -5,7 +5,6 @@ summary: "hexplace hat eine Datenseite für jeden der 1187 Orte Österreichs mit
 provider:
   name: hexplace.org
   level: community
-commercial: false
 urls:
   home: https://hexplace.org/developers/
   docs: https://www.data.gv.at/applications/9e5c3692-b9af-4b38-ae70-49913ea3aa35

@@ -5,7 +5,6 @@ summary: Positiv Getestete, Erkrankte, Genesene, Todesfälle, Hospitalisierte mi
 provider:
   name: innosol.at
   level: community
-commercial: false
 urls:
   home: https://innosol.at/covid/district.html?id=000
   docs: https://www.data.gv.at/applications/a5e21846-714b-443a-b560-24624ef52e1f

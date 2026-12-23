@@ -5,7 +5,6 @@ summary: Web CSV Diff ist ein webbasiertes CSV-Vergleichstool. Es erlaubt auf ei
 provider:
   name: extendsclass.com
   level: community
-commercial: false
 urls:
   home: https://extendsclass.com/csv-diff.html
   docs: https://www.data.gv.at/applications/bc1d9caa-ed84-4c19-be85-9f0de937d734

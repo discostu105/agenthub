@@ -5,7 +5,6 @@ summary: "Arbeitio ist ein kostenloser Stellenaggregator für Österreich ohne R
 provider:
   name: arbeitio.com
   level: community
-commercial: false
 urls:
   home: https://arbeitio.com/
   docs: https://www.data.gv.at/applications/68aa5671-b81a-4f71-ab2c-a75cab06b003

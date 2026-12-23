@@ -5,7 +5,6 @@ summary: "Vienna Traffic Monitor ist ein Echtzeit-Abfahrtsmonitor für das Netz 
 provider:
   name: codefoundryde.github.io
   level: community
-commercial: false
 urls:
   home: https://codefoundryde.github.io/ViennaTrafficMonitor/
   docs: https://www.data.gv.at/applications/42897ff1-c245-442b-a792-377d48f1d0c1

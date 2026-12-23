@@ -5,7 +5,6 @@ summary: Der aktuelle Status der Corona-Ampel für Hallein wurde in die verlinkt
 provider:
   name: meisl.online
   level: community
-commercial: false
 urls:
   home: https://www.meisl.online/
   docs: https://www.data.gv.at/applications/7b10fc94-bf31-49fa-80cf-f04fecf630ea

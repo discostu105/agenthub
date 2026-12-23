@@ -5,7 +5,6 @@ summary: "Kostenlose Open-Source-Karte von Österreich für das Home-Assistant-D
 provider:
   name: auf data.gv.at gemeldet
   level: community
-commercial: false
 urls:
   home: https://github.com/rolandzeiner/austria-map-card
   docs: https://www.data.gv.at/applications/6be7726b-4ff6-43be-b1e5-4fa3363ed3c6

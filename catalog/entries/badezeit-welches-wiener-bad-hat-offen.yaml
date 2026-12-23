@@ -5,7 +5,6 @@ summary: "Welches Wiener Hallenbad und welche Sauna hat gerade offen? - Einlass 
 provider:
   name: badezeit.wien
   level: community
-commercial: false
 urls:
   home: https://badezeit.wien
   docs: https://www.data.gv.at/applications/80afcf0f-8c8b-4812-8625-67d9b36e638b

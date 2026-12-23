@@ -5,7 +5,6 @@ summary: Anzeige der Kurzparkzonen und -streifen plus Zusatzinformationen auf ei
 provider:
   name: www4.baumann.at
   level: community
-commercial: false
 urls:
   home: https://www4.baumann.at/demos/kpw/
   docs: https://www.data.gv.at/applications/590e0f0b-e1f8-4ebf-b49e-87287a0feea3

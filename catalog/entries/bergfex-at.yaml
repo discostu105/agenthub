@@ -5,7 +5,6 @@ summary: Plattform für Skigebiete und Sommerregionen Österreichs
 provider:
   name: bergfex.at
   level: community
-commercial: false
 urls:
   home: https://www.bergfex.at/
   docs: https://www.data.gv.at/applications/f17381d5-f76a-4007-a98c-2b699cfe7d76

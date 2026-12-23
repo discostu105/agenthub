@@ -5,7 +5,6 @@ summary: Offizieller Stadtplan der Stadt Salzburg mit Informationen zu Einrichtu
 provider:
   name: maps.stadt-salzburg.at
   level: community
-commercial: false
 urls:
   home: https://maps.stadt-salzburg.at/
   docs: https://www.data.gv.at/applications/4b4c9376-addf-46c6-bf40-f2d6a026f6c5
@@ -22,3 +21,4 @@ provenance:
   source: datagvat
   generated: human
   added: 2026-12-21
+hand_checked: 2026-12-23

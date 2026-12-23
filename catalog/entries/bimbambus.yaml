@@ -5,7 +5,6 @@ summary: "Karten der Öffis in Wien, Graz und Salzburg: jede Linie auf ihrer ech
 provider:
   name: maps.mittenin.at
   level: community
-commercial: false
 urls:
   home: https://maps.mittenin.at/
   docs: https://www.data.gv.at/applications/cf658178-bbe8-4a5d-8cfa-8abd0f7d1926

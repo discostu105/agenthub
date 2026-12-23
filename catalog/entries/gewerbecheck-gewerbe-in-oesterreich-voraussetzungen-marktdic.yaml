@@ -5,7 +5,6 @@ summary: GewerbeCheck zeigt für jedes der 75 reglementierten Gewerbe Österreic
 provider:
   name: app.gewerbecheck.at
   level: community
-commercial: false
 urls:
   home: https://app.gewerbecheck.at/
   docs: https://www.data.gv.at/applications/7da29ccd-ad85-4a80-b488-4711002a13b4

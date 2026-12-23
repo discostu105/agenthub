@@ -5,7 +5,6 @@ summary: "Wie lange braucht man mit öffentlichen Verkehrsmitteln oder zu Fuß q
 provider:
   name: rgiersig.github.io
   level: community
-commercial: false
 urls:
   home: https://rgiersig.github.io/IsochroneMap/
   docs: https://www.data.gv.at/applications/baa53d7b-5cbb-4d9f-b147-d562fb7b35b8

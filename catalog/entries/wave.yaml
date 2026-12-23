@@ -5,7 +5,6 @@ summary: "Ob U-Bahn, Bim, Bus, City Bike oder Car2Go: Die neue App Wave kennt si
 provider:
   name: auf data.gv.at gemeldet
   level: community
-commercial: false
 urls:
   home: https://play.google.com/store/apps/details?id=at.creativeworkline.wave
   docs: https://www.data.gv.at/applications/466cc59f-3e5f-4905-b1cb-d03c2d4b0d04

@@ -5,7 +5,6 @@ summary: Atlas Art ist eine Design-Kollektion, basierend auf 3D-Visualisierungen
 provider:
   name: craftyourmap.com
   level: community
-commercial: false
 urls:
   home: https://www.craftyourmap.com/collections/atlas-art
   docs: https://www.data.gv.at/applications/24e76a52-2856-4c06-884b-e4290b523efe

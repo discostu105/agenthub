@@ -5,7 +5,6 @@ summary: KYBE is a developer-first KYB (Know-Your-Business) and company-intellig
 provider:
   name: kybe.io
   level: community
-commercial: false
 urls:
   home: https://kybe.io
   docs: https://www.data.gv.at/applications/404a088e-dc7b-4e2d-9297-26b1d51ba5d1

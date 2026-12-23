@@ -5,7 +5,6 @@ summary: Snow Maps 3D bietet Ski- und Snowboarders eine detaillierte 3D-Landkart
 provider:
   name: auf data.gv.at gemeldet
   level: community
-commercial: false
 urls:
   home: https://itunes.apple.com/at/app/snow-maps-3d/id1159799940?l=de&mt=8
   docs: https://www.data.gv.at/applications/c6d918f0-deb2-4abc-91aa-c94af5d12af1

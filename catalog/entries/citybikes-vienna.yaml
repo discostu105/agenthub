@@ -5,7 +5,6 @@ summary: "Ein Rad in der Nähe finden, den passenden Weg entdecken oder unterweg
 provider:
   name: auf data.gv.at gemeldet
   level: community
-commercial: false
 urls:
   home: https://play.google.com/store/apps/details?id=tech.pertiller.citybikewien&utm_source=pertiller.tech&utm_campaign=pertiller.tech
   docs: https://www.data.gv.at/applications/25bed935-392d-4a90-9a2b-95ffd75d6790

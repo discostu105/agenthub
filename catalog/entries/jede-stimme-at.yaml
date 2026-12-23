@@ -5,7 +5,6 @@ summary: Sammlung aller Wahlergebnisse von Wahlen auf Landes- und Bundesebene
 provider:
   name: jede-stimme.at
   level: community
-commercial: false
 urls:
   home: https://www.jede-stimme.at/
   docs: https://www.data.gv.at/applications/c97b1453-8c31-4863-8e25-45739c398cb7

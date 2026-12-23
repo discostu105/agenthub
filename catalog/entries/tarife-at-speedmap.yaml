@@ -5,7 +5,6 @@ summary: Die SpeedMap analysiert hunderttausende Internet-Speedtest Messungen du
 provider:
   name: tarife.at
   level: community
-commercial: false
 urls:
   home: https://www.tarife.at/speedmap
   docs: https://www.data.gv.at/applications/261a01ec-acb0-49ed-ad28-a70a7ea560b0

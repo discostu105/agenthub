@@ -5,7 +5,6 @@ summary: Nextstop Wien ist ein kostenloser Abfahrtsmonitor & Routenplaner für d
 provider:
   name: auf data.gv.at gemeldet
   level: community
-commercial: false
 urls:
   home: https://apps.microsoft.com/windows/de-at/app/nextstop-wien/9c82581a-0a01-4c2c-9841-1723218df9b5
   docs: https://www.data.gv.at/applications/4d44dbad-7cb9-44e5-94ae-45e0ec54c9b6

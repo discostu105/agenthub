@@ -5,7 +5,6 @@ summary: Bing Maps ist ein kostenloser Online-Kartendienst von Microsoft, durch 
 provider:
   name: bing.com
   level: community
-commercial: false
 urls:
   home: https://www.bing.com/maps/transitcontentproviders
   docs: https://www.data.gv.at/applications/26f1dc2d-d482-4901-8191-18477bc370cd

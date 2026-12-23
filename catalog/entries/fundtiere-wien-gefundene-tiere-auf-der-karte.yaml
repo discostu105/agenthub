@@ -5,7 +5,6 @@ summary: "Fundtiere Wien zeigt die in Wien gefundenen Tiere auf einer Karte und 
 provider:
   name: fundtiere.brutalkittens.com
   level: community
-commercial: false
 urls:
   home: https://fundtiere.brutalkittens.com
   docs: https://www.data.gv.at/applications/98c57327-f792-400b-ba33-a3f33c628a3b

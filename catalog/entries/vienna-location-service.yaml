@@ -5,7 +5,6 @@ summary: "Die ideale App um das nächste WC, Trinbrunnen, Fahrradabstellplatz, e
 provider:
   name: mappau.com
   level: community
-commercial: false
 urls:
   home: https://mappau.com/?q=node/36
   docs: https://www.data.gv.at/applications/48910881-1251-4f69-aa65-7d6acadfd2e1

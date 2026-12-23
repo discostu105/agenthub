@@ -5,7 +5,6 @@ summary: "Kostenlose, werbefinanzierte Webseite mit Abfahrtstabellen für Haltes
 provider:
   name: busminute.com
   level: community
-commercial: false
 urls:
   home: https://busminute.com/de/oesterreich/wien/
   docs: https://www.data.gv.at/applications/98c7f300-b3c5-497e-a165-d8d83b7e7528

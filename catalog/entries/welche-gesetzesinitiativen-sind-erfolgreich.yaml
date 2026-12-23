@@ -5,7 +5,6 @@ summary: Ein Showcase zu Verhandlungsgegenstandsdaten – basierend auf dem Open
 provider:
   name: parlament.gv.at
   level: community
-commercial: false
 urls:
   home: https://www.parlament.gv.at/recherchieren/open-data/showcases/welche-gesetzesinitiativen-sind-erfolgreich/index.html
   docs: https://www.data.gv.at/applications/64695d02-b682-4c74-90d6-549baddba18b

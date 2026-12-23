@@ -5,7 +5,6 @@ summary: Wir haben mit Open-Data (GV) den (ersten) Österreichischen Grundbuch-F
 provider:
   name: rechtsanwaltwien.com
   level: community
-commercial: false
 urls:
   home: https://rechtsanwaltwien.com/immobilienrecht-grundbuch-ez-kg-finder
   docs: https://www.data.gv.at/applications/cd0e2825-0cf8-4e17-bc5a-bc388acc30c0

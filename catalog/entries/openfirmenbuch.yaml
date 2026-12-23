@@ -5,7 +5,6 @@ summary: Nutzen Sie gratis Firmenbuch, um offizielle Firmeneinträge zu überpr�
 provider:
   name: openfirmenbuch.at
   level: community
-commercial: false
 urls:
   home: https://openfirmenbuch.at/
   docs: https://www.data.gv.at/applications/5dda5646-5755-4af2-b465-79d71f1f834d

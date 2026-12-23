@@ -5,7 +5,6 @@ summary: Die Rundumadum App soll einen Überblick über den Wiener Rundumadum Wa
 provider:
   name: auf data.gv.at gemeldet
   level: community
-commercial: false
 urls:
   home: https://play.google.com/store/apps/details?id=wtf.bouchal.city.hiking.rundumadum
   docs: https://www.data.gv.at/applications/c9cf146a-0014-49e1-bbf2-84b6386fa687

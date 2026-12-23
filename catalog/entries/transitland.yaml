@@ -5,7 +5,6 @@ summary: Transitland is a community-edited data service aggregating transit netw
 provider:
   name: transit.land
   level: community
-commercial: false
 urls:
   home: https://transit.land/feed-registry/operators/o-u2e9-wlb
   docs: https://www.data.gv.at/applications/603a2682-3c8f-4799-bc43-7f17572c3964

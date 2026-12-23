@@ -5,7 +5,6 @@ summary: Wasserkarten und Hydrantenpläne sind im Feuerwehrwesen ein wichtiges H
 provider:
   name: wasserkarte.info
   level: community
-commercial: false
 urls:
   home: https://wasserkarte.info
   docs: https://www.data.gv.at/applications/3ae637c4-4286-411d-a1c6-cf12f926455a

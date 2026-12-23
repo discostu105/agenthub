@@ -5,7 +5,6 @@ summary: Diese Web-App (sowohl für iPhone als auch Android) richtet sich vor al
 provider:
   name: bim-bim.at
   level: community
-commercial: false
 urls:
   home: https://bim-bim.at/app
   docs: https://www.data.gv.at/applications/384249a7-fe20-4d40-87e5-1f16fb7d472e

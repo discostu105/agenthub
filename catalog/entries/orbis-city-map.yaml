@@ -5,7 +5,6 @@ summary: Orbis City Map (OCM) bietet für Gemeinden eine Plattform um Ihre Einri
 provider:
   name: orbismaps.net
   level: community
-commercial: false
 urls:
   home: https://orbismaps.net/app/orbiscity/index.php?city=rabenstein
   docs: https://www.data.gv.at/applications/666ba7e1-c561-47d9-8196-6b5a8a1eec24

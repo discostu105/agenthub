@@ -5,7 +5,6 @@ summary: Das ePaper/eInk Display zeigt den aktuellen Lawinenlagebericht. Das Dis
 provider:
   name: auf data.gv.at gemeldet
   level: community
-commercial: false
 urls:
   home: https://github.com/pixelEDI/epaper-avalanche-report
   docs: https://www.data.gv.at/applications/77197743-2ceb-44f0-814e-a48803d8c447

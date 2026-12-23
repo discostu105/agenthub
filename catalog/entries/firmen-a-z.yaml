@@ -5,7 +5,6 @@ summary: Mit 3,5 Mio. Zugriffen pro Monat ist das WKO Firmen A-Z das aktuellste 
 provider:
   name: firmen.wko.at
   level: community
-commercial: false
 urls:
   home: https://firmen.wko.at/
   docs: https://www.data.gv.at/applications/e8f5fd52-2f85-4e95-ba37-2c4dd2efca5f

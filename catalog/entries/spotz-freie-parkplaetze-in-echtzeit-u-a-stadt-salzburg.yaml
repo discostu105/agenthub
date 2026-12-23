@@ -5,7 +5,6 @@ summary: Spotz ( zeigt kostenlos und in Echtzeit freie Parkplätze und Parkhäus
 provider:
   name: getspotz.net
   level: community
-commercial: false
 urls:
   home: https://getspotz.net/de/salzbourg
   docs: https://www.data.gv.at/applications/f3855f68-a14a-4d42-b093-c04da9223f64

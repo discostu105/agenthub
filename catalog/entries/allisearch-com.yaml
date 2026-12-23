@@ -5,7 +5,6 @@ summary: ALLiSEARCH.com liefert aktuelle und standortbezogene Informationen übe
 provider:
   name: allisearch.com
   level: community
-commercial: false
 urls:
   home: https://www.ALLiSEARCH.com
   docs: https://www.data.gv.at/applications/f913c08d-c073-4163-8fe1-e3141380c3fe

@@ -5,7 +5,6 @@ summary: Wanderlust verwendet offene Daten der Stadt Wien und bietet die Wanderw
 provider:
   name: auf data.gv.at gemeldet
   level: community
-commercial: false
 urls:
   home: https://github.com/nitricware/Wanderlust
   docs: https://www.data.gv.at/applications/cdb50c3b-1b3c-435c-a487-6d31944c5f0c

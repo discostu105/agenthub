@@ -5,7 +5,6 @@ summary: Das Plugin für die populäre Weblog-Software Wordpress ermöglicht es,
 provider:
   name: mapsmarker.com
   level: community
-commercial: false
 urls:
   home: https://www.mapsmarker.com/
   docs: https://www.data.gv.at/applications/8e08a3c9-4d8c-4a3c-ad92-0ad568330905

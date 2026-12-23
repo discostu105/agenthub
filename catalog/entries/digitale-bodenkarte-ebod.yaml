@@ -5,7 +5,6 @@ summary: Digitale Internetkarte der landwirtschaftlichen Bodenkartierung von Ös
 provider:
   name: bodenkarte.at
   level: community
-commercial: false
 urls:
   home: https://bodenkarte.at
   docs: https://www.data.gv.at/applications/bf6724d7-4a65-44df-ab3c-f8e85043cb87

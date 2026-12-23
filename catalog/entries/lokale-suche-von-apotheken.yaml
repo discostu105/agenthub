@@ -5,7 +5,6 @@ summary: Mit der Lokalen Suche von Apotheken gelangen Besucher, optional mit Hil
 provider:
   name: hausverstand.at
   level: community
-commercial: false
 urls:
   home: https://www.hausverstand.at/Finder/Apotheken/Wien
   docs: https://www.data.gv.at/applications/cbd65d1d-4488-4a26-8833-d32e8685c6f9

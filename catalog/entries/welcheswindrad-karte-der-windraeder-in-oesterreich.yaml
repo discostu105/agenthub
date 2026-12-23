@@ -5,7 +5,6 @@ summary: "WelchesWindrad ist eine kostenlose Web-App, die die Frage „Welches W
 provider:
   name: welcheswindrad.de
   level: community
-commercial: false
 urls:
   home: https://welcheswindrad.de/karte-der-windraeder-in-oesterreich.html
   docs: https://www.data.gv.at/applications/c3123bec-ab95-4958-becc-cc216d9f484f

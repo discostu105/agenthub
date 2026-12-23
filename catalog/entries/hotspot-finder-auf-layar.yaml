@@ -5,7 +5,6 @@ summary: Der Hotspot Finder visualisiert mittels Augmented Reality die Linzer WL
 provider:
   name: open3.at
   level: community
-commercial: false
 urls:
   home: https://www.open3.at/2011/10/stadt-linz-oeffnet-datenbestaende
   docs: https://www.data.gv.at/applications/7952e50f-2527-4085-b727-61095417682a

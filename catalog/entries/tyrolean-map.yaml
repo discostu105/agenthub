@@ -5,7 +5,6 @@ summary: Die Anwendung stellt einige Geo-Datensätze vom Land Tirol und Südtiro
 provider:
   name: simon04.github.io
   level: community
-commercial: false
 urls:
   home: https://simon04.github.io/tyrolean-map/
   docs: https://www.data.gv.at/applications/efd46de5-63a3-4a46-abff-c9b5fc00f5e3

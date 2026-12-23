@@ -5,7 +5,6 @@ summary: Mit dem Polizei-Finder auf HAUSVERSTAND.at findet der Besucher stehts d
 provider:
   name: hausverstand.at
   level: community
-commercial: false
 urls:
   home: https://www.hausverstand.at/Finder/Polizei
   docs: https://www.data.gv.at/applications/ffa113f6-b3e5-4efe-9ac5-cbcbc8a763a3

@@ -5,7 +5,6 @@ summary: Google Dataset Search ist ein spezielles Suchwerkzeug von Google und so
 provider:
   name: toolbox.google.com
   level: community
-commercial: false
 urls:
   home: https://toolbox.google.com/datasetsearch
   docs: https://www.data.gv.at/applications/1b383bf1-fe38-4719-8093-7219fc0a7acf

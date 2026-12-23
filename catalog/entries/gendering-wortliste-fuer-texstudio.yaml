@@ -5,7 +5,6 @@ summary: Die Wörterliste bietet eine Möglichkeit, nicht genderneutrale Begriff
 provider:
   name: nielstron.de
   level: community
-commercial: false
 urls:
   home: https://nielstron.de/utilities/
   docs: https://www.data.gv.at/applications/9b773665-f50f-4272-9a40-a4966cec8f13

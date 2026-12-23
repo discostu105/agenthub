@@ -5,7 +5,6 @@ summary: Der Campus der AAU erstreckt sich in Klagenfurt über insgesamt 100.254
 provider:
   name: campus-gis.aau.at
   level: community
-commercial: false
 urls:
   home: https://campus-gis.aau.at
   docs: https://www.data.gv.at/applications/ab71f058-7c2d-4e5f-85aa-9a03e2bc1dc4
@@ -23,3 +22,4 @@ provenance:
   source: datagvat
   generated: human
   added: 2026-12-21
+hand_checked: 2026-12-23

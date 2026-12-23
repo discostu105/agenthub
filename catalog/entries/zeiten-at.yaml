@@ -5,7 +5,6 @@ summary: "zeiten.at zeigt, was in ganz Österreich los ist: Kino, Konzerte, Thea
 provider:
   name: zeiten.at
   level: community
-commercial: false
 urls:
   home: https://www.zeiten.at/
   docs: https://www.data.gv.at/applications/116d6afb-e325-4673-b7fb-bc81410071b4

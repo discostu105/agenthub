@@ -5,7 +5,6 @@ summary: "TreeAlive is a family history site. This section gives each of 803 com
 provider:
   name: treealive.com
   level: community
-commercial: false
 urls:
   home: https://treealive.com/heritage/vie
   docs: https://www.data.gv.at/applications/af1a7a1b-26ab-4008-b43f-f215d831667c

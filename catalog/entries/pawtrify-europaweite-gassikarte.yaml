@@ -5,7 +5,6 @@ summary: Pawtrify ist eine kostenlose Gassikarte für Hundehalter in ganz Europa
 provider:
   name: pawtrify.de
   level: community
-commercial: false
 urls:
   home: https://www.pawtrify.de/gassikarte/?lat=48.2083537&lon=16.3725042#pawtrify-map
   docs: https://www.data.gv.at/applications/74a3351b-1298-449f-821f-5f5298fbabdc

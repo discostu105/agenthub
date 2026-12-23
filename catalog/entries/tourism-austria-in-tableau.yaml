@@ -5,7 +5,6 @@ summary: For a simple Tableau demo I put up an interactive dashboard on Tourism 
 provider:
   name: bit.ly
   level: community
-commercial: false
 urls:
   home: https://bit.ly/mostly_tourism
   docs: https://www.data.gv.at/applications/b39dfc48-94a7-43a1-a0da-5edb342b478d

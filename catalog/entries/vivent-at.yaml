@@ -5,7 +5,6 @@ summary: Das Portal für Kultur und Freizeit in Wien bietet Wissenswertes und In
 provider:
   name: vivent.at
   level: community
-commercial: false
 urls:
   home: https://vivent.at/
   docs: https://www.data.gv.at/applications/23405b07-6f25-4367-aca5-e8e12d4cd49d

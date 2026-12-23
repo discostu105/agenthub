@@ -5,7 +5,6 @@ summary: Free web page, in Spanish, English and Ukrainian, about Austrians who m
 provider:
   name: guiaextranjeros.es
   level: community
-commercial: false
 urls:
   home: https://guiaextranjeros.es/austriacos-en-espana/
   docs: https://www.data.gv.at/applications/3ed22c90-d700-43a7-af89-cbe3737f36df

@@ -5,7 +5,6 @@ summary: Das Tutorial beschreibt im Detail, wie die basemap.at Vector Tiles mit 
 provider:
   name: auf data.gv.at gemeldet
   level: community
-commercial: false
 urls:
   home: https://github.com/syncpoint/basemap.at
   docs: https://www.data.gv.at/applications/8fe5fc5b-818e-41cb-ae7c-4ce77665ea05

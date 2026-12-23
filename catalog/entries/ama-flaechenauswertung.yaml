@@ -5,7 +5,6 @@ summary: In der AMA werden über den Mehrfachantrag-Flächen jährlich Angaben �
 provider:
   name: flaechenauswertung.services.ama.at
   level: community
-commercial: false
 urls:
   home: https://flaechenauswertung.services.ama.at/
   docs: https://www.data.gv.at/applications/186e399b-a0b6-4cc8-a4bf-c846651b5aa0

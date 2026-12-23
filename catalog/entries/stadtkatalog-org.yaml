@@ -5,7 +5,6 @@ summary: Im Kern ist der StadtKatalog eine frei nutzbare Lokalitäten-Datenbank,
 provider:
   name: stadtkatalog.org
   level: community
-commercial: false
 urls:
   home: https://www.stadtkatalog.org/
   docs: https://www.data.gv.at/applications/10439fe0-9da1-4671-b542-749efccfe06d

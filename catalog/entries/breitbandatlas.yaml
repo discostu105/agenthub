@@ -5,7 +5,6 @@ summary: Der Breitbandatlas ist die zentrale Informationsplattform des Bundes ü
 provider:
   name: breitbandatlas.at
   level: community
-commercial: false
 urls:
   home: https://breitbandatlas.at/
   docs: https://www.data.gv.at/applications/1e4d72e3-40b9-4aa5-97d5-240b5a19d10c

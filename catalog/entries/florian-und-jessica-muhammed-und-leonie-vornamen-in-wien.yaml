@@ -5,7 +5,6 @@ summary: In der Visualisierung werden die häufigst vergebenen Vornamen in Wien 
 provider:
   name: derstandard.at
   level: community
-commercial: false
 urls:
   home: https://derstandard.at/1341845196023/Florian-und-Jessica-Muhammed-und-Leonie-Vornamen-in-Wien
   docs: https://www.data.gv.at/applications/3a23400f-1b23-46de-9e54-9cb6fe8ad127

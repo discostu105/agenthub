@@ -5,7 +5,6 @@ summary: Visualisierung des Wahlergebnisses zur EU-Wahl 2014 in Wien auf Wahlspr
 provider:
   name: flickr.com
   level: community
-commercial: false
 urls:
   home: https://www.flickr.com/photos/48244569@N02/14307933395
   docs: https://www.data.gv.at/applications/a0b099d7-2262-4506-9dae-3d91b16ee7b4

@@ -5,7 +5,6 @@ summary: Eine Web-App, die die ungefähren Standorte aller U-Bahn-Linien in Wien
 provider:
   name: wobahn.vasc.cloud
   level: community
-commercial: false
 urls:
   home: https://wobahn.vasc.cloud/
   docs: https://www.data.gv.at/applications/191ccc29-fdf2-4837-af85-08b59c74d1da

@@ -5,7 +5,6 @@ summary: Eversport erleichtert Menschen den Zugang zu Sport- und Freizeitaktivit
 provider:
   name: eversport.at
   level: community
-commercial: false
 urls:
   home: https://www.eversport.at
   docs: https://www.data.gv.at/applications/7170e71b-da13-45b4-838e-7274f964006e

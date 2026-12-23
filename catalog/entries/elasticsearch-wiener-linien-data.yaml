@@ -5,7 +5,6 @@ summary: Analyse und Design einer Architektur basierend auf Elasticsearch und Ki
 provider:
   name: pub.fh-campuswien.ac.at
   level: community
-commercial: false
 urls:
   home: https://pub.fh-campuswien.ac.at/obvfcwhsacc/content/titleinfo/2800584
   docs: https://www.data.gv.at/applications/98fafb76-bb41-44ab-9ca2-5f1f8c2aff96

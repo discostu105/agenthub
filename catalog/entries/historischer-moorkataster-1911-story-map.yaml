@@ -5,7 +5,6 @@ summary: "Abgrenzung von Hoch- und Niedermooren im wiederentdeckten historischen
 provider:
   name: storymaps.arcgis.com
   level: community
-commercial: false
 urls:
   home: https://storymaps.arcgis.com/stories/f7b83bcc8f5b4b608b82b4487340adcd
   docs: https://www.data.gv.at/applications/f741adce-a789-4e7e-93a8-f80bd3ffe2bf

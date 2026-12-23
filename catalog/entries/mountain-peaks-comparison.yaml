@@ -5,7 +5,6 @@ summary: Compare OpenStreetMap dataset with OGD Salzburg in order to find peaks 
 provider:
   name: todvora.github.io
   level: community
-commercial: false
 urls:
   home: https://todvora.github.io/gipfel/
   docs: https://www.data.gv.at/applications/481dbd11-33a6-4dcd-950b-ccde56e9f079

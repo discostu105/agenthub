@@ -5,7 +5,6 @@ summary: feuerwehreinsatz.info ist ein Service der FF Kuchl, Saalfelden und St. 
 provider:
   name: feuerwehreinsatz.info
   level: community
-commercial: false
 urls:
   home: https://feuerwehreinsatz.info
   docs: https://www.data.gv.at/applications/2f6e2695-6b1b-4d94-8033-3f25769c2f5b

@@ -5,7 +5,6 @@ summary: "Wir fassen wesentliche Informationen mit KI zusammen und machen sie do
 provider:
   name: shrinkwrap.legal
   level: community
-commercial: false
 ai: true
 urls:
   home: https://www.shrinkwrap.legal/

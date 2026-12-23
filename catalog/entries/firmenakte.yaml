@@ -5,7 +5,6 @@ summary: Firmenakte führt Daten aus dem Firmenbuch zusammen und bereitet diese 
 provider:
   name: firmenakte.at
   level: community
-commercial: false
 urls:
   home: https://firmenakte.at
   docs: https://www.data.gv.at/applications/29c69352-4125-4c0e-9401-23c65161e6fd

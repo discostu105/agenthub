@@ -5,7 +5,6 @@ summary: Die Web-App „Schwimmpreisrechner“ zeigt, abhängig vom Standort der
 provider:
   name: bad.sonar1.mobi
   level: community
-commercial: false
 urls:
   home: https://bad.sonar1.mobi/
   docs: https://www.data.gv.at/applications/3c681cf7-18aa-4789-b28f-cffff5db3304

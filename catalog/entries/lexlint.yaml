@@ -5,7 +5,6 @@ summary: LexLint is a public library of laws and court rulings about software, p
 provider:
   name: lexlint.io
   level: community
-commercial: false
 urls:
   home: https://lexlint.io
   docs: https://www.data.gv.at/applications/67266420-4acb-40f1-81a1-dd66b7a77a1a

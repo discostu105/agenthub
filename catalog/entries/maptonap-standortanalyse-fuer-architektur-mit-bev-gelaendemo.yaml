@@ -5,7 +5,6 @@ summary: "MapToNap ist ein Web-Werkzeug für architektonische Standortanalysen. 
 provider:
   name: maptonap.com
   level: community
-commercial: false
 urls:
   home: https://maptonap.com/architecture-site-analysis/
   docs: https://www.data.gv.at/applications/d5becca7-60b1-4abf-bd8b-f41d636a6953

@@ -5,7 +5,6 @@ summary: Mit der Urban Trees App können, dank den Daten der Stadt Wien, alle ö
 provider:
   name: auf data.gv.at gemeldet
   level: community
-commercial: false
 urls:
   home: https://apps.apple.com/app/urban-trees/id1483392329
   docs: https://www.data.gv.at/applications/e0bff65f-dbf2-4c85-be41-223af841c054

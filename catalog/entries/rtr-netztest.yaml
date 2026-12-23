@@ -5,7 +5,6 @@ summary: Der RTR-Netztest bietet Nutzerinnen und Nutzern die Möglichkeit, ihre 
 provider:
   name: auf data.gv.at gemeldet
   level: community
-commercial: false
 urls:
   home: https://apps.apple.com/at/app/rtr-netztest/id724321403
   docs: https://www.data.gv.at/applications/6bda7663-12a4-48d1-adba-c94b2f2187b4

@@ -5,7 +5,6 @@ summary: Jede Strassenbahn, jede U-Bahn und jeder Bus der Wiener Linien fährt m
 provider:
   name: takt.sirache.ch
   level: community
-commercial: false
 urls:
   home: https://takt.sirache.ch/wien/
   docs: https://www.data.gv.at/applications/d9346dac-0977-41fd-834c-a6e9704f472d

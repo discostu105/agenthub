@@ -5,7 +5,6 @@ summary: Explore the combined urban tree datasets of 150+ cities around the worl
 provider:
   name: opentrees.org
   level: community
-commercial: false
 urls:
   home: https://opentrees.org
   docs: https://www.data.gv.at/applications/70e720cc-f5b0-4a92-bb92-2ab072e1a288

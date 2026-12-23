@@ -5,7 +5,6 @@ summary: Dies ist eine Web-Applikation über CORINE Land Cover Österreich 2012,
 provider:
   name: synergis.maps.arcgis.com
   level: community
-commercial: false
 urls:
   home: https://synergis.maps.arcgis.com/apps/webappviewer/index.html?id=61ea68f2d2ff445aa05ff0d43f2d4032
   docs: https://www.data.gv.at/applications/a9b7b3ee-a21e-4e16-95bd-048b3d70f627

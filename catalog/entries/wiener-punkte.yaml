@@ -5,7 +5,6 @@ summary: Die schnellste Art, um an Echtzeitdaten der Wiener Linien zu kommen. St
 provider:
   name: wienerpunkte.at
   level: community
-commercial: false
 urls:
   home: https://wienerpunkte.at/
   docs: https://www.data.gv.at/applications/3f2c4c4d-9b46-449e-81ff-d82f28658458

@@ -5,7 +5,7 @@ summary: "Yatmo liefert Lageinformationen für Immobilienportale und Makler-Webs
 provider:
   name: yatmo.com
   level: community
-commercial: false
+commercial: true
 urls:
   home: https://yatmo.com/de
   docs: https://www.data.gv.at/applications/bf8afbbb-2ae5-4193-b13c-4a7e6ad2abb2

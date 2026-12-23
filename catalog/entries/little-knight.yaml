@@ -5,7 +5,6 @@ summary: Der kleine Ritter (Little Knight) will seine Angebetete aus den Klauen 
 provider:
   name: tursics.de
   level: community
-commercial: false
 urls:
   home: https://www.tursics.de/sample/littleknight.pdf
   docs: https://www.data.gv.at/applications/370049b8-f741-4620-98a8-19d0e80ee2ce

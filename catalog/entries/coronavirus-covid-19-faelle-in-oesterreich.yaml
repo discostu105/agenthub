@@ -5,7 +5,6 @@ summary: Das Corona-Virus bewegt die Welt. Auch die Medienlandschaft wird von di
 provider:
   name: coronavirus.datenfakten.at
   level: community
-commercial: false
 urls:
   home: https://coronavirus.datenfakten.at/
   docs: https://www.data.gv.at/applications/f8097a9b-2cca-441e-a13a-273209fbdadd

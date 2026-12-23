@@ -5,7 +5,6 @@ summary: "Du startest Wann und erfährst augenblicklich, wann und wo dein nächs
 provider:
   name: subzero.eu
   level: community
-commercial: false
 urls:
   home: https://subzero.eu/wann
   docs: https://www.data.gv.at/applications/18347157-d60d-46e2-9b59-2b31fa26d321

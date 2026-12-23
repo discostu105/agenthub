@@ -5,7 +5,6 @@ summary: "Assetfy zeigt den Katasterplan für Österreich auf einer schnellen & 
 provider:
   name: assetfy.com
   level: community
-commercial: false
 urls:
   home: https://assetfy.com/katasterplan/at
   docs: https://www.data.gv.at/applications/94978c11-bf46-4603-8f9e-b7ca989fe5ed

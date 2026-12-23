@@ -5,7 +5,6 @@ summary: Grillplätze und Grillzonen in Wien, Niederösterreich, Graz und Innsbr
 provider:
   name: auf data.gv.at gemeldet
   level: community
-commercial: false
 urls:
   home: https://apps.apple.com/at/app/bbqly/id6790158314
   docs: https://www.data.gv.at/applications/f963a7d5-5d1a-43e8-90a2-c9b33785dcb5

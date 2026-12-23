@@ -5,7 +5,6 @@ summary: RechtEasy.at ist mit über 6000 Rechtsbegriffen das größte kostenlose
 provider:
   name: rechteasy.at
   level: community
-commercial: false
 urls:
   home: https://www.rechteasy.at/gesetze/
   docs: https://www.data.gv.at/applications/f8701008-0d61-4d38-89df-da2ec1127dcf

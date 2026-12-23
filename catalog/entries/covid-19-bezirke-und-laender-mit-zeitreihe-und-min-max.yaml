@@ -5,7 +5,6 @@ summary: Einfärbung für Bezirke und Länder mit relativen Werten, Liniengrafik
 provider:
   name: innosol.at
   level: community
-commercial: false
 urls:
   home: https://www.innosol.at/covid/district.html
   docs: https://www.data.gv.at/applications/fbc9d554-d9b7-47ca-b8ac-dd929160b5a8

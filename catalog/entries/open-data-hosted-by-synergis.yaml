@@ -5,7 +5,6 @@ summary: Im Portal „Open Data hosted by SynerGIS“ werden ausgewählte Open-D
 provider:
   name: doc.arcgis.com
   level: community
-commercial: false
 urls:
   home: https://doc.arcgis.com/de/open-data/consumer/find-data.htm
   docs: https://www.data.gv.at/applications/e1434d41-7a02-4d60-a6db-0186f96df8b9

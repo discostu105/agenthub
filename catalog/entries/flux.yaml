@@ -5,7 +5,6 @@ summary: Flux ist ein ChatBot, der weiß, ob es auf einer Linie der Wiener Linie
 provider:
   name: m.me
   level: community
-commercial: false
 ai: true
 urls:
   home: https://m.me/fluxviennabot

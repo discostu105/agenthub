@@ -5,7 +5,6 @@ summary: Karte der prozentuellen Anteile der vollimmunisierten Personen Österre
 provider:
   name: gwschule.net
   level: community
-commercial: false
 urls:
   home: https://gwschule.net/aktuelles/
   docs: https://www.data.gv.at/applications/919ada8d-5af6-4ad8-a890-dcf9a1e30f8b

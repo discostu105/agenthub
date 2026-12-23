@@ -5,7 +5,6 @@ summary: Dateneingabe - Firmenname - Liste mit möglichen Treffern wird angezeig
 provider:
   name: jobaktuell.eu
   level: community
-commercial: false
 urls:
   home: https://www.jobaktuell.eu/firmenbuch/firmen-auswahl
   docs: https://www.data.gv.at/applications/3fe269a8-7700-487c-b5a9-35c94d5569de

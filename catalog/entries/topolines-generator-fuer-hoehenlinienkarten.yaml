@@ -5,7 +5,6 @@ summary: "TopoLines ist ein Web-Werkzeug, das aus echten Höhendaten Höhenlinie
 provider:
   name: topolines.app
   level: community
-commercial: false
 urls:
   home: https://www.topolines.app/
   docs: https://www.data.gv.at/applications/850884ee-f943-40fa-a0fe-453ed3766d03

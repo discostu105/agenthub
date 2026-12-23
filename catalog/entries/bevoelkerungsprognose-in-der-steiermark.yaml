@@ -5,7 +5,6 @@ summary: Stellt die Bevölkerungsprognose in den steirischen Gemeinden graphisch
 provider:
   name: auf data.gv.at gemeldet
   level: community
-commercial: false
 urls:
   home: https://github.com/bartholomaeuz/gis
   docs: https://www.data.gv.at/applications/dda47439-e442-4a74-8f00-dfcfb65345fb

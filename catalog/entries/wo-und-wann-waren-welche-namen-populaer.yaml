@@ -5,7 +5,6 @@ summary: Visualisierung der Vornamensstatistik der Statistik Austria. Im Rahmen 
 provider:
   name: derstandard.at
   level: community
-commercial: false
 urls:
   home: https://www.derstandard.at/story/3000000181995/die-vornamensstatistik-ist-da-aber-was-verraten-unsere-namen-ueber-uns
   docs: https://www.data.gv.at/applications/f98392ef-05fd-4d48-b5a9-7cdfc54f06b6

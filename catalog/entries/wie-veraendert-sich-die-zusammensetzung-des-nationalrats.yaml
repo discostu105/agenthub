@@ -5,7 +5,6 @@ summary: Ein Showcase zu Abgeordnetendaten – basierend auf dem Open Data Angeb
 provider:
   name: parlament.gv.at
   level: community
-commercial: false
 urls:
   home: https://www.parlament.gv.at/recherchieren/open-data/showcases/wie-veraendert-sich-die-zusammensetzung-des-nationalrats
   docs: https://www.data.gv.at/applications/e469f23c-49f5-4fb7-ab6c-74b39c728a35

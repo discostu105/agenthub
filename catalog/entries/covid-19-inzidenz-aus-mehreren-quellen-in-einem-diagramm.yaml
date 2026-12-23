@@ -5,7 +5,6 @@ summary: Covid-19-Inzidenz aus mehreren Quellen zum Vergleichen in einem Diagram
 provider:
   name: wetteraustria.eu
   level: community
-commercial: false
 urls:
   home: https://wetteraustria.eu/covid-19
   docs: https://www.data.gv.at/applications/7288f7f2-79ae-41e3-9544-43f6518a58e6

@@ -5,7 +5,6 @@ summary: Auf dem Immobilienseiten Immobilienportal findet man tausende aktuelle 
 provider:
   name: immobilienseiten.at
   level: community
-commercial: false
 urls:
   home: https://www.immobilienseiten.at/immobilien/
   docs: https://www.data.gv.at/applications/020b688a-9393-4c81-8c92-c96e5bf2762b

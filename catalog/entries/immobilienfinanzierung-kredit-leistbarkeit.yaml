@@ -5,7 +5,6 @@ summary: Der Marktüberblick auf kredit123.at bietet eine kompakte Übersicht zu
 provider:
   name: kredit123.at
   level: community
-commercial: false
 urls:
   home: https://kredit123.at/marktueberblick
   docs: https://www.data.gv.at/applications/734c3acb-f8b4-4d0c-b041-b5e6ff9a91e4

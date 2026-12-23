@@ -5,7 +5,6 @@ summary: Bürgermeldungen.com ist direkte und schnelle Bürgerkommunikation. Mit
 provider:
   name: auf data.gv.at gemeldet
   level: community
-commercial: false
 urls:
   home: https://itunes.apple.com/at/app/burgermeldungen-com/id431848389?mt=8&ls=1
   docs: https://www.data.gv.at/applications/792d3e2c-6837-4ad0-b170-63ce3685fec3

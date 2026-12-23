@@ -5,7 +5,6 @@ summary: Die „Toilet Map Vienna“ übernimmt die Geokoordinaten des Datensatz
 provider:
   name: open3.at
   level: community
-commercial: false
 urls:
   home: https://www.open3.at/projekte/toilet-map-vienna
   docs: https://www.data.gv.at/applications/6faf9b88-9ce8-4cff-975b-ec3160773921

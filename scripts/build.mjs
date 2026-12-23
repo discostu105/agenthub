@@ -25,7 +25,7 @@ const MCP_URL = process.env.MCP_URL ?? config.mcp_url;
 const TYPE_LABEL = { api: 'API', 'data-service': 'Datendienst', project: 'Projekt', product: 'Produkt' };
 const LEVEL_LABEL = { bund: 'Bund', land: 'Länder', gemeinde: 'Gemeinde', forschung: 'Forschung', community: 'Community', unternehmen: 'Unternehmen' };
 const AUTH_LABEL = { none: 'ohne Anmeldung', 'api-key': 'API-Key nötig', registration: 'Registrierung nötig', oauth: 'OAuth', unknown: 'unbekannt' };
-const STATUS_LABEL = { live: 'erreichbar', blocked: 'nicht prüfbar', degraded: 'Seite nicht gefunden', down: 'nicht erreichbar', unverified: 'noch ungeprüft' };
+const STATUS_LABEL = { live: 'erreichbar', blocked: 'nicht prüfbar', degraded: 'Seite nicht gefunden', down: 'nicht erreichbar', moved: 'führt woandershin', unverified: 'noch ungeprüft' };
 
 const GEO = readJson(join(ROOT, 'geo', 'laender.json')).laender;
 const PLACES = readJson(join(ROOT, 'geo', 'places.json'));
@@ -100,7 +100,7 @@ const viewAt = ({ name, lon, lat }) => { const [x, y] = project([lon, lat]); ret
 // how recent it is and, for repositories, GitHub stars. Explained for readers on the page "Über".
 const WEIGHT = { reuse: 30, substance: 20, fresh: 20, stars: 20 };
 export function score(entry, status, metrics, dependents) {
-  const available = { live: 1, unverified: 0.7, blocked: 0.6, degraded: 0.15, down: 0 }[status] ?? 0.6;
+  const available = { live: 1, unverified: 0.7, blocked: 0.6, moved: 0.2, degraded: 0.15, down: 0 }[status] ?? 0.6;
   const reuse = WEIGHT.reuse * Math.min(1, Math.log2(1 + dependents) / Math.log2(1 + 200));
   const substance = (entry.urls.docs || entry.urls.spec ? 6 : 0) + (entry.example ? 4 : 0) + (entry.access?.license || metrics?.license ? 4 : 0) + (entry.access?.auth && entry.access.auth !== 'unknown' ? 6 : 0);
   let fresh;
@@ -137,7 +137,7 @@ export function assemble(entries, statusMap, metricsMap) {
         ...locate(e.region),
         theme: themeOf(e.tags),
         year: e.since ?? (Number(String(metricsMap[e.id]?.created ?? '').slice(0, 4)) || null),
-        status: { state: status, checked: s?.checked ?? null, archived: s?.archived === true },
+        status: { state: status, checked: s?.checked ?? null, archived: s?.archived === true, ...(status === 'moved' ? { moved_to: s.moved_to } : {}) },
         metrics: metricsMap[e.id] ?? null,
         used_by: usedBy.get(e.id),
         score: score(e, status, metricsMap[e.id], usedBy.get(e.id).length),
@@ -300,7 +300,7 @@ const builders = (n) => (n === 1 ? '1 Eintrag baut darauf' : `${n} Einträge bau
 const TYPE_PLURAL = { api: 'APIs', 'data-service': 'Datendienste', project: 'Projekte', product: 'Produkte' };
 const PROP_LABEL = { ki: 'Mit KI-Bezug', code: 'Quellcode offen', live: 'Zuletzt erreichbar', frei: 'Nicht kommerziell' };
 const isCode = (url) => /^https:\/\/(github|gitlab)\.com\//.test(url ?? '');
-export const propsOf = (e) => [e.ai && 'ki', (e.urls.repo || isCode(e.urls.home)) && 'code', e.status.state === 'live' && 'live', !e.commercial && 'frei'].filter(Boolean);
+export const propsOf = (e) => [e.ai && 'ki', (e.urls.repo || isCode(e.urls.home)) && 'code', e.status.state === 'live' && 'live', e.commercial === false && 'frei'].filter(Boolean);
 
 // Other words for a filter value. The search field offers the filter when someone types one of them.
 const ALIASES = {
@@ -564,7 +564,7 @@ function entryPage(e, byId, items, changeLog, town, pageOf) {
       links: LINKS(links),
       body: `<aside class="dside" aria-label="Eckdaten">
 <dl class="facts">
-  ${fact('Status', `${statusBadge(e)}${checked}`)}
+  ${fact('Status', `${statusBadge(e)}${checked}${e.status.moved_to ? `. <a href="${esc(e.status.moved_to)}" rel="noopener nofollow">Ziel der Weiterleitung</a>` : ''}${e.hand_checked && e.status.state === 'blocked' ? `. Unser Prüfrechner bekommt keine Verbindung, von Österreich aus hat die Adresse am ${dateDe(e.hand_checked)} geantwortet` : ''}`)}
   ${fact('Anbieter', esc(e.provider.name))}
   ${fact('Ebene', filtered('ebene', e.provider.level, LEVEL_ONE[e.provider.level]))}
   ${fact('Art', filtered('art', e.type, TYPE_LABEL[e.type]) + (e.commercial ? ', kommerzielles Angebot' : '') + (e.ai ? ', mit KI-Bezug' : ''))}
@@ -690,6 +690,7 @@ function aboutPage(items) {
     ['blocked', 'Nicht prüfbar', 'Die Seite weist automatische Abrufe ab, meist durch einen Bot-Schutz. Ob sie für Menschen funktioniert, weiß der Katalog dann nicht.'],
     ['degraded', 'Seite nicht gefunden', 'Die Adresse meldet, dass es die Seite nicht mehr gibt. Nach 7 Tagen wird der Eintrag archiviert.'],
     ['down', 'Nicht erreichbar', 'Der Server antwortet nicht. Nach 30 Tagen wird der Eintrag archiviert.'],
+    ['moved', 'Führt woandershin', 'Die Adresse leitet auf eine Seite weiter, die weder den Namen noch die alte Adresse nennt. Das Projekt kann umbenannt oder eingestellt sein.'],
     ['unverified', 'Noch ungeprüft', 'Neu aufgenommen, die erste Prüfung steht noch aus.'],
   ].map(([id, label, text]) => [state(id), label, text]).filter(([count], i) => count || i < 4);
   return page({
@@ -859,7 +860,7 @@ export function fateOf(record, statusMap, ids) {
     // Taken over today and not yet checked: the import itself has just seen it answer.
     if (!s) return 'lebt';
     if (s.archived || s.status === 'down' || s.status === 'degraded') return 'tot';
-    return s.status === 'blocked' ? 'unklar' : 'lebt';
+    return s.status === 'blocked' || s.status === 'moved' ? 'unklar' : 'lebt';
   }
   return /antwortet nicht|nicht gefunden/.test(record.reason ?? '') ? 'tot' : null;
 }

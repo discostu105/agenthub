@@ -5,7 +5,6 @@ summary: Analyse der Landtagswahl Niederösterreich 2023 Vergleich mit 2018
 provider:
   name: wahlanalyse.com
   level: community
-commercial: false
 urls:
   home: https://www.wahlanalyse.com/
   docs: https://www.data.gv.at/applications/eb33f409-b2a3-4a5e-a1aa-6ca3c8d976ba

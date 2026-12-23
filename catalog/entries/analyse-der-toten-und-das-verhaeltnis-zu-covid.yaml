@@ -5,7 +5,6 @@ summary: Die Anwendung zeigt eine interaktive Analyse der Todesfälle in Österr
 provider:
   name: createdd.github.io
   level: community
-commercial: false
 urls:
   home: https://createdd.github.io/covid_analysis/covid_analysis_charts.html
   docs: https://www.data.gv.at/applications/e6a02c67-f1bb-40f0-8803-a8939e286564

@@ -5,7 +5,6 @@ summary: Sindre Wimberger hat eine App für die Hotspots erstellt, die auf allen
 provider:
   name: hotspot.sonar1.mobi
   level: community
-commercial: false
 urls:
   home: https://hotspot.sonar1.mobi/
   docs: https://www.data.gv.at/applications/fe3afed8-ae00-45c5-8600-53c5c6b51874

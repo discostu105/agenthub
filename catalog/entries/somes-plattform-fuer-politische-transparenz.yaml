@@ -5,7 +5,6 @@ summary: Alle fünf Jahre wählen wir einen neuen Nationalrat – was unsere Vol
 provider:
   name: somes.at
   level: community
-commercial: false
 urls:
   home: https://somes.at/at/home
   docs: https://www.data.gv.at/applications/dceb83b6-8eee-4bd8-8921-0efa63a125a2

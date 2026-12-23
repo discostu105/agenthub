@@ -5,7 +5,6 @@ summary: "Website und App mit Services für Bürger: Hauptwohnsitz melden, Gebur
 provider:
   name: auf data.gv.at gemeldet
   level: community
-commercial: false
 urls:
   home: https://play.google.com/store/apps/details?id=at.gv.oe.app&hl=de_AT&gl=US
   docs: https://www.data.gv.at/applications/cbc409f8-b88d-4068-bd2b-90863d283aa9

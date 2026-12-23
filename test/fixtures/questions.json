@@ -1,6 +1,9 @@
 {
   "about": "Questions agents ask, with the entries of which one has to be among the first three results. 'tuned' was used while building the search, 'holdout' was written beforehand and only used to measure.",
   "tuned": [
+    ["Firmenbuchauszug abfragen", ["firmenbuch-hvd"]],
+    ["Wiener Linien Python", ["wiener-linien-echtzeit", "wiener-linien-api", "wiener-linien-ha-dashboard", "wiener-linien-fuer-home-assistant"]],
+    ["Home Assistant Spritpreise", ["tankstellen-austria-fuer-home-assistant"]],
     ["Wetter Wien aktuell", ["geosphere-data-hub"]],
     ["Wettervorhersage Graz", ["geosphere-data-hub"]],
     ["weather forecast vienna", ["geosphere-data-hub"]],

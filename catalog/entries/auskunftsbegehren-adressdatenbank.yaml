@@ -5,7 +5,6 @@ summary: Eine Datenbank mit Kontaktdaten wichtiger österreichischer staatlicher
 provider:
   name: auskunftsbegehren-adressen.cyber-perikarp.eu
   level: community
-commercial: false
 urls:
   home: https://auskunftsbegehren-adressen.cyber-perikarp.eu/
   docs: https://www.data.gv.at/applications/7dfbe42e-363b-46f8-83a3-993d778add73

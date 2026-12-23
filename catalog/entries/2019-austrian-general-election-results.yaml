@@ -5,7 +5,6 @@ summary: The interactive map shows the final results of the 2019 Austrian Genera
 provider:
   name: austromorph.space
   level: community
-commercial: false
 urls:
   home: https://austromorph.space/kartogramm/nrw2019/
   docs: https://www.data.gv.at/applications/f2702f48-ae84-40cb-8e97-3de0767b8726

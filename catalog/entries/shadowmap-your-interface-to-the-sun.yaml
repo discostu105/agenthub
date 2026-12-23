@@ -5,7 +5,6 @@ summary: Shadowmap kombiniert globale 3D Daten (Gebäude & Geländeformen, bald 
 provider:
   name: auf data.gv.at gemeldet
   level: community
-commercial: false
 urls:
   home: https://apps.apple.com/at/app/shadowmap-find-sun-shadow/id1566789060
   docs: https://www.data.gv.at/applications/90359ef4-d9bc-4421-a963-b2cfc23d5971

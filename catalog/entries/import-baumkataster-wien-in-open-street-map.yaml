@@ -5,7 +5,6 @@ summary: Der Baumkataster aus dem OGD-Katalog der Stadt Wien wurde in Open Stree
 provider:
   name: openstreetmap.org
   level: community
-commercial: false
 urls:
   home: https://www.openstreetmap.org/?lat=48.210954&lon=16.360169&zoom=18&layers=M
   docs: https://www.data.gv.at/applications/d10a9bde-6afb-4277-a235-7be9f7573f97

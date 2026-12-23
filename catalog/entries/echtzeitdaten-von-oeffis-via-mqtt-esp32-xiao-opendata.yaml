@@ -5,7 +5,6 @@ summary: Echtzeitdaten von den Wienerlinien werden in Node-RED aufbereitet und p
 provider:
   name: auf data.gv.at gemeldet
   level: community
-commercial: false
 urls:
   home: https://github.com/pixelEDI/ESP32_XIAO/tree/main/08_Projekt_Haltestelle
   docs: https://www.data.gv.at/applications/bd836e2c-70ac-44cc-8240-e93aa8ea676c

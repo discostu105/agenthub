@@ -5,7 +5,6 @@ summary: Die „Gender Pay Gap Ampel“ ist ein interaktives Informationstool, d
 provider:
   name: rechtsanwaltwien.com
   level: community
-commercial: false
 urls:
   home: https://rechtsanwaltwien.com/gender-pay-gap-ampel
   docs: https://www.data.gv.at/applications/0ec7424d-6658-4fcc-8260-08be673aca79

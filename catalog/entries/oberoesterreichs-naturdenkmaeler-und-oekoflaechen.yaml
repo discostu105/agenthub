@@ -5,7 +5,6 @@ summary: Die Applikation stellt eine Visualisierung der Open Data Datensätze Na
 provider:
   name: openweb.cc
   level: community
-commercial: false
 urls:
   home: https://openweb.cc/ooe/
   docs: https://www.data.gv.at/applications/602f14ba-cc30-4d29-8b93-1ed308311562

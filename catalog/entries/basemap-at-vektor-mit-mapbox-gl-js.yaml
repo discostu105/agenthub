@@ -5,7 +5,6 @@ summary: Minimalistische Proof of Concept Demokarte für die Verwaltungskarte Ve
 provider:
   name: bergwerkgis.github.io
   level: community
-commercial: false
 urls:
   home: https://bergwerkgis.github.io/vtbasemapat/map.html
   docs: https://www.data.gv.at/applications/07fe8434-ccfa-453f-969a-d67a22e0d4e3

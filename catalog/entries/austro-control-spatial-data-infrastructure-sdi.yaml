@@ -5,9 +5,8 @@ summary: Austro Control SDI provides spatial data by means of metadata for searc
 provider:
   name: sdimd-free.austrocontrol.at
   level: community
-commercial: false
 urls:
-  home: https://sdimd-free.austrocontrol.at/geonetwork
+  home: https://sdimd-free.austrocontrol.at/
   docs: https://www.data.gv.at/applications/443ca540-5cb3-47f9-821f-6a7e25ae01af
 access:
   auth: unknown

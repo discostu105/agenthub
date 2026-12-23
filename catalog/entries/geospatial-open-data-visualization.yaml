@@ -5,7 +5,6 @@ summary: The application visualizes geospatial open data in such a way that any 
 provider:
   name: hubertbaginski.github.io
   level: community
-commercial: false
 urls:
   home: https://hubertbaginski.github.io/open_data_vis/
   docs: https://www.data.gv.at/applications/7f516ed3-d593-47fa-a88f-2a9f5c24d7fc

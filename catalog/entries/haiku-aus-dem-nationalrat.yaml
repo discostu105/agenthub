@@ -5,7 +5,6 @@ summary: Haiku ist eine traditionelle japanische Gedichtform in drei Zeilen mit 
 provider:
   name: elias-gander.github.io
   level: community
-commercial: false
 urls:
   home: https://elias-gander.github.io/data-visualization/haiku-aus-dem-nationalrat
   docs: https://www.data.gv.at/applications/3326b0e1-b037-417a-8a84-568bd0b5eb01

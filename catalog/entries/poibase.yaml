@@ -5,7 +5,6 @@ summary: POIbase ist eine kostenlose PC Software zur einfachen Installation von 
 provider:
   name: pocketnavigation.de
   level: community
-commercial: false
 urls:
   home: https://www.pocketnavigation.de/pois/pois-der-stadt-wien/
   docs: https://www.data.gv.at/applications/e28bc145-6da7-4402-a162-0f3b8521f9ad

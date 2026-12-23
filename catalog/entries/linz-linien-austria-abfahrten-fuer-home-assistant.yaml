@@ -5,7 +5,6 @@ summary: "Kostenlose Open-Source-Integration für Home Assistant: Echtzeit-Abfah
 provider:
   name: demo.rolandzeiner.at
   level: community
-commercial: false
 urls:
   home: https://demo.rolandzeiner.at/#linz
   docs: https://www.data.gv.at/applications/2c902c78-74a5-450d-a51c-4077630bdbe8

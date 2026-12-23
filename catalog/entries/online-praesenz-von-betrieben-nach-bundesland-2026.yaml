@@ -5,7 +5,6 @@ summary: Wie viele Betriebe nennen eine Website? pinlyx hat 573.284 geöffnete O
 provider:
   name: pinlyx.com
   level: community
-commercial: false
 urls:
   home: https://pinlyx.com/de/studien/online-praesenz-unternehmen-nach-region-2026
   docs: https://www.data.gv.at/applications/e54dee6f-ed91-40dd-9488-12deb58b9a7e

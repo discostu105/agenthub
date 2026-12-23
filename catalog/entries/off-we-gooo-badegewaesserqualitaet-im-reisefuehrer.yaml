@@ -5,7 +5,6 @@ summary: Off We Gooo ist ein kostenloser Reiseführer in sieben Sprachen (Deutsc
 provider:
   name: offwegooo.com
   level: community
-commercial: false
 urls:
   home: https://offwegooo.com/de/reiseziele/oesterreich
   docs: https://www.data.gv.at/applications/db6b6114-f84e-44ee-acb4-73e4814bd1a5

@@ -5,7 +5,6 @@ summary: Einfache Übersicht und interaktive Recherche der Daten nach dem Medien
 provider:
   name: medien-transparenz.at
   level: community
-commercial: false
 urls:
   home: https://www.medien-transparenz.at
   docs: https://www.data.gv.at/applications/9a85caad-87ad-4705-8566-4b24405ae4c7

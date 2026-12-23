@@ -5,7 +5,6 @@ summary: Die Karte zeigt die räumliche Verteilung der Elternvereine an allen ö
 provider:
   name: landeselternverband.tirol
   level: community
-commercial: false
 urls:
   home: https://www.landeselternverband.tirol/aufgaben/
   docs: https://www.data.gv.at/applications/5ab3df46-2b2e-4e94-8590-4a54ee250a6e

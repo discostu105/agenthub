@@ -5,7 +5,6 @@ summary: SaaS-Lösung, die verstreute und unstrukturierte Daten aggregiert und d
 provider:
   name: app.metriqa.io
   level: community
-commercial: false
 ai: true
 urls:
   home: https://app.metriqa.io

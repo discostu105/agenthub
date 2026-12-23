@@ -5,7 +5,6 @@ summary: Automatisch aktualisierte Übersicht der aktuellen Störungen, Umleitun
 provider:
   name: millhousedata.com
   level: community
-commercial: false
 urls:
   home: https://millhousedata.com/wien-verkehr/
   docs: https://www.data.gv.at/applications/be1ebb5e-931b-43f5-b5fc-9f0bbc07183e

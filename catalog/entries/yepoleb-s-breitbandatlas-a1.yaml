@@ -5,7 +5,6 @@ summary: Visualisierung der von A1 gemeldeten Breitbandatlasdaten. Andere Intern
 provider:
   name: yepoleb.at
   level: community
-commercial: false
 urls:
   home: https://yepoleb.at/bbatlas/
   docs: https://www.data.gv.at/applications/a353e5f9-a91b-4871-9563-4ff4480ad6de

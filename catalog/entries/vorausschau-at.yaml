@@ -5,7 +5,6 @@ summary: "vorausschau.at ist ein kostenloser wöchentlicher E-Mail-Dienst für W
 provider:
   name: vorausschau.at
   level: community
-commercial: false
 urls:
   home: https://vorausschau.at/
   docs: https://www.data.gv.at/applications/0ac3ddc6-bd0c-49f4-a8de-404e14af3112

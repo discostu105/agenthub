@@ -5,7 +5,6 @@ summary: Auf einer Map sind geförderte Wohnbauprojekte (Neubau & Sanierung) dar
 provider:
   name: wohnfonds.wien.at
   level: community
-commercial: false
 urls:
   home: https://www.wohnfonds.wien.at/maps
   docs: https://www.data.gv.at/applications/067f74a5-9460-40d7-842a-2450cb66755c

@@ -5,7 +5,6 @@ summary: Eine maßgeschneiderte Karte als Web App für das Infotainment des Tesl
 provider:
   name: maps.xxw.at
   level: community
-commercial: false
 urls:
   home: https://maps.xxw.at/
   docs: https://www.data.gv.at/applications/43f7f419-9a70-4e61-bc1c-47d81e2afcde

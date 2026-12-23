@@ -5,7 +5,6 @@ summary: 41 Dialoge zum Trainieren oder Testen eines KI-Assistenten mit den amtl
 provider:
   name: contextetech.com
   level: community
-commercial: false
 ai: true
 urls:
   home: https://contextetech.com/de/datensaetze/assistent-gemeinden-oesterreich-szpess

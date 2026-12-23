@@ -5,7 +5,7 @@ summary: Viran kombiniert KI und Vergabeexpertise als Dienstleistung, um Unterne
 provider:
   name: viran.ai
   level: community
-commercial: false
+commercial: true
 ai: true
 urls:
   home: https://www.viran.ai/en

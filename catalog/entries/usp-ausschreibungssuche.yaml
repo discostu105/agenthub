@@ -5,7 +5,6 @@ summary: Mit dem Service "Ausschreibungssuche" ist es möglich, ohne zusätzlich
 provider:
   name: ausschreibungen.usp.gv.at
   level: community
-commercial: false
 urls:
   home: https://ausschreibungen.usp.gv.at/
   docs: https://www.data.gv.at/applications/9a6a52fc-5c75-4d8f-b6d0-dda457d26885

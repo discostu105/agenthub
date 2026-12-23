@@ -5,7 +5,6 @@ summary: Das zeitnahe Vorliegen von Indikatoren zur Einschätzung der aktuellen 
 provider:
   name: monitor.ihs.ac.at
   level: community
-commercial: false
 urls:
   home: https://monitor.ihs.ac.at/
   docs: https://www.data.gv.at/applications/7dba082e-96e0-4816-8d85-964b27777446

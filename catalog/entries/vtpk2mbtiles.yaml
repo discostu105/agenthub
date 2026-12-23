@@ -5,7 +5,6 @@ summary: "Kommandozeilenwerkzeug zur Umwandlung des proprietären ESRI VTPK Form
 provider:
   name: auf data.gv.at gemeldet
   level: community
-commercial: false
 urls:
   home: https://github.com/BergWerkGIS/vtpk2mbtiles
   docs: https://www.data.gv.at/applications/56498c85-d348-4aea-afbe-e7d66348e09d

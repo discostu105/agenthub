@@ -5,7 +5,6 @@ summary: Die Anwendung erlaubt eine Auswahl derjenigen Bezirke mit flächendecke
 provider:
   name: woparkeich.at
   level: community
-commercial: false
 urls:
   home: https://woparkeich.at/
   docs: https://www.data.gv.at/applications/a3256c2b-0010-45f3-b8f4-0130bdb75db2

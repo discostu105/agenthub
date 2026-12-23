@@ -5,7 +5,6 @@ summary: Visualisierung der Erdbebendaten von ZAMG.ac.at auf der Weltkarte
 provider:
   name: kolmann.at
   level: community
-commercial: false
 urls:
   home: https://kolmann.at/beben/
   docs: https://www.data.gv.at/applications/fb402e2d-1e9e-4bdc-b269-c8a305bb5776

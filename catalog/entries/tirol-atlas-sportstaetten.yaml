@@ -5,7 +5,6 @@ summary: Sportstätten und Freizeitanlagen der Tiroler Gemeinden mit weiterführ
 provider:
   name: tirolatlas.uibk.ac.at
   level: community
-commercial: false
 urls:
   home: https://tirolatlas.uibk.ac.at/od/sports
   docs: https://www.data.gv.at/applications/b1c1353d-4c8a-4a45-8cd2-c54b504d90f1

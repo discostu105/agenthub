@@ -431,8 +431,8 @@ input[type="search"]::-webkit-search-cancel-button { appearance: none; width: 1.
 .status::before { content: ""; display: inline-block; width: 0.5rem; height: 0.5rem; margin-right: 0.4rem; border-radius: 50%; background: var(--muted); }
 .status-live { color: var(--green); }
 .status-live::before { background: var(--green); }
-.status-degraded { color: var(--amber); }
-.status-degraded::before { background: var(--amber); border-radius: 0; }
+.status-degraded, .status-moved { color: var(--amber); }
+.status-degraded::before, .status-moved::before { background: var(--amber); border-radius: 0; }
 .status-down { color: var(--red); }
 .status-down::before { background: var(--red); border-radius: 0; transform: rotate(45deg); }
 .status-blocked, .status-unverified { color: var(--muted); }

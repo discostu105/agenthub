@@ -5,7 +5,6 @@ summary: "TENDERA ist eine offene Plattform die einen Überblick über Ausschrei
 provider:
   name: tendera.at
   level: community
-commercial: false
 urls:
   home: https://www.tendera.at/
   docs: https://www.data.gv.at/applications/de87d70e-915c-40c8-8565-fa2f5aa42bc9

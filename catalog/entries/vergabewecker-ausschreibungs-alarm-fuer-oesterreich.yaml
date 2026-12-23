@@ -5,7 +5,6 @@ summary: Vergabewecker bündelt die gesetzlich veröffentlichten Kerndaten öste
 provider:
   name: vergabewecker.com
   level: community
-commercial: false
 urls:
   home: https://vergabewecker.com
   docs: https://www.data.gv.at/applications/49c7fcd8-6e9c-4dcb-99fd-f17f7ba3f341

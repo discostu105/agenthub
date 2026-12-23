@@ -5,7 +5,6 @@ summary: Info table/dashboard for RaspberryPI 5 with e-ink display (Waveshare 2i
 provider:
   name: auf data.gv.at gemeldet
   level: community
-commercial: false
 urls:
   home: https://github.com/vladmacaron/Raspi5Dashboard
   docs: https://www.data.gv.at/applications/e429d1b0-1cd9-4cb6-86d3-0747eb6c5b30

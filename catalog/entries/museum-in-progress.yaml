@@ -5,7 +5,6 @@ summary: Das Kunstprojekt „raising flags“ von museum in progress nutzt reale
 provider:
   name: mip.at
   level: community
-commercial: false
 urls:
   home: https://www.mip.at/en/projects/raising-flags/
   docs: https://www.data.gv.at/applications/76fdd11e-1c4b-49fe-9f0d-5c5a67bf93cb

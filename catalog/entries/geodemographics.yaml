@@ -5,7 +5,6 @@ summary: GeoDemographics ermöglicht es, Zielgruppen mit Hilfe von ausgewählten
 provider:
   name: mariplaza.shinyapps.io
   level: community
-commercial: false
 urls:
   home: https://mariplaza.shinyapps.io/GeoDemographics/
   docs: https://www.data.gv.at/applications/c0b86191-1296-4ad9-a95b-e0dd6a6cfd72

@@ -5,7 +5,6 @@ summary: Schätzen Sie mit FirmenMonitor die Bonität österreichischer Unterneh
 provider:
   name: firmenmonitor.com
   level: community
-commercial: false
 urls:
   home: https://firmenmonitor.com/
   docs: https://www.data.gv.at/applications/7072df85-c42c-432f-a83b-9eca91e8ed71

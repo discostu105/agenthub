@@ -5,7 +5,6 @@ summary: Obwohl die Stadt Wien rund 120.000 Bäume betreut, fehlt vielen Mensche
 provider:
   name: auf data.gv.at gemeldet
   level: community
-commercial: false
 urls:
   home: https://play.google.com/store/apps/details?id=at.flamingos.woody
   docs: https://www.data.gv.at/applications/207c4e0b-29cc-4b75-907d-6cd9ab59cd06

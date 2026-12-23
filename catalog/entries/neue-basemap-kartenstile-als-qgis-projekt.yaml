@@ -5,7 +5,6 @@ summary: Die österreichische Basemap, wie man sie noch nie zuvor gesehen hat! E
 provider:
   name: qgis.org
   level: community
-commercial: false
 urls:
   home: https://www.qgis.org/
   docs: https://www.data.gv.at/applications/02a82524-d6d0-48fb-8f1f-435ba4a9f00b

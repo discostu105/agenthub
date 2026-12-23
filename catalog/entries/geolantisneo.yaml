@@ -5,7 +5,7 @@ summary: GeolantisNEO ist eine Plattform zur Erfassung und Verwaltung von Geodat
 provider:
   name: auf data.gv.at gemeldet
   level: community
-commercial: false
+commercial: true
 urls:
   home: https://apps.apple.com/at/app/geolantis-neo/id6760658229
   docs: https://www.data.gv.at/applications/dc80d22b-9617-4c51-84cb-9460876693e0

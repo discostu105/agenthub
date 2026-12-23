@@ -5,7 +5,6 @@ summary: pocketAustria.at hat das Ziel reale Städte und virtuelle Applikationen
 provider:
   name: pocketaustria.at
   level: community
-commercial: false
 urls:
   home: https://www.pocketaustria.at
   docs: https://www.data.gv.at/applications/84f62476-a2e0-4c66-99ca-8ac0611016b8

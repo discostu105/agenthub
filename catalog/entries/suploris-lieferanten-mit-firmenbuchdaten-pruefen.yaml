@@ -5,7 +5,7 @@ summary: "Suploris bewertet das Risiko von Lieferanten und Dienstleistern. Für 
 provider:
   name: suploris.com
   level: community
-commercial: false
+commercial: true
 urls:
   home: https://www.suploris.com/?utm_source=data.gv.at&utm_medium=verzeichnis
   docs: https://www.data.gv.at/applications/c9c5ab42-c54b-484c-a3c8-70e64aefdddc

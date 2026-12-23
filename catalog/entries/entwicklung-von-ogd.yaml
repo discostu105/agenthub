@@ -5,7 +5,6 @@ summary: Die interaktive Visualisierung zeigt die Entwicklung von OGD in Österr
 provider:
   name: auf data.gv.at gemeldet
   level: community
-commercial: false
 urls:
   home: https://public.tableau.com/views/EntwicklungOGDinsterreich/Dashboard1?:embed=y&:showTabs=y&:display_count=yes&:showVizHome=no
   docs: https://www.data.gv.at/applications/5146c105-4089-44c7-a7b5-1fc351c1c4a8

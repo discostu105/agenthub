@@ -5,7 +5,6 @@ summary: Tankpirat zeigt die aktuellen Diesel- und Benzinpreise aller Tankstelle
 provider:
   name: tankpirat.de
   level: community
-commercial: false
 urls:
   home: https://tankpirat.de/
   docs: https://www.data.gv.at/applications/18f8f9dd-6e22-4b8f-8e92-d87df15a17fd

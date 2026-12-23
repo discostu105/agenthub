@@ -5,7 +5,6 @@ summary: Für die Darstellung der Subventionen und Förderungen der Städte Salz
 provider:
   name: offenerhaushalt.at
   level: community
-commercial: false
 urls:
   home: https://www.offenerhaushalt.at/subventionen
   docs: https://www.data.gv.at/applications/5c510c10-a576-43e4-9ba2-e157696a1810

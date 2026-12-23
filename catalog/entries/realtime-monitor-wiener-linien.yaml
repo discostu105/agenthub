@@ -5,7 +5,6 @@ summary: Anzeige der Abfahrtzeiten der nahegelegenen S- und U-Bahnen im Informat
 provider:
   name: amspiegeln.at
   level: community
-commercial: false
 urls:
   home: https://amspiegeln.at/
   docs: https://www.data.gv.at/applications/1b35e68f-df9d-448a-8077-ca58759da0a2

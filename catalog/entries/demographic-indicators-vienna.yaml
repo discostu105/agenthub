@@ -5,7 +5,6 @@ summary: Visualization of Demographic Indicators Vienna
 provider:
   name: bl.ocks.org
   level: community
-commercial: false
 urls:
   home: https://bl.ocks.org/ge045/7e5f19b04d1843133a3b
   docs: https://www.data.gv.at/applications/2d940a62-70dc-408f-bd3c-cbb7e9c6f9e1

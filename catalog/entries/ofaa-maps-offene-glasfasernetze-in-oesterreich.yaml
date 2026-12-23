@@ -5,7 +5,6 @@ summary: "Die Anwendung zeigt zwei spezifische Datenpunkte zur Glasfaserversorgu
 provider:
   name: maps.ofaa.at
   level: community
-commercial: false
 urls:
   home: https://maps.ofaa.at/
   docs: https://www.data.gv.at/applications/f7495844-f694-40d5-8034-d477985befdb

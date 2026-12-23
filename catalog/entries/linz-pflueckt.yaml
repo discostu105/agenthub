@@ -5,7 +5,6 @@ summary: Linz Pflückt zeigt mehr als 2000 öffentliche Obstbäume der Stadt. Di
 provider:
   name: linz.pflueckt.at
   level: community
-commercial: false
 urls:
   home: https://linz.pflueckt.at/
   docs: https://www.data.gv.at/applications/371cf88f-9152-4bcf-a085-f49676e9c1b1

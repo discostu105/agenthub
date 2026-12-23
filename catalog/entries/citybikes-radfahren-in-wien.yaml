@@ -5,7 +5,6 @@ summary: ☆ Echtzeit-Anzeige freier Räder und Stellplätze ☆ 121 Citybike Wi
 provider:
   name: auf data.gv.at gemeldet
   level: community
-commercial: false
 urls:
   home: https://play.google.com/store/apps/details?id=tech.pertiller.citybikewien
   docs: https://www.data.gv.at/applications/0a147c3d-31c7-4d4c-a4ec-b059b45c711b

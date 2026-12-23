@@ -5,7 +5,6 @@ summary: Treemap die zeigt, woher die Einzahlungen in das oberösterreichische L
 provider:
   name: bsky.app
   level: community
-commercial: false
 urls:
   home: https://bsky.app/profile/luziw.bsky.social/post/3migck7wnsc2b
   docs: https://www.data.gv.at/applications/b3b8dc67-0e2a-4d3e-84cb-5c69c4ac1643

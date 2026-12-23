@@ -5,7 +5,6 @@ summary: Wohin in Wien? Das Veranstaltungsangebot der Bundestheater, Bundesmusee
 provider:
   name: auf data.gv.at gemeldet
   level: community
-commercial: false
 urls:
   home: https://apps.microsoft.com/windows/de-at/app/d94c7d6e-66f0-4814-b49a-6c4c4334e501
   docs: https://www.data.gv.at/applications/823747bd-2dc1-4828-919b-b8a242fefd71

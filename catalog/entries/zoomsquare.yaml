@@ -5,7 +5,6 @@ summary: zoomsquare ist eine Suchmaschine für Immobilien die laufend neue Anzei
 provider:
   name: zoomsquare.com
   level: community
-commercial: false
 urls:
   home: https://www.zoomsquare.com
   docs: https://www.data.gv.at/applications/5be44c82-c093-40c7-abbd-3de616a8c48f

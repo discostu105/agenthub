@@ -5,7 +5,6 @@ summary: Alexa Skill für Wiener Linien Abfahrtsmonitor. Es können mehrere Stei
 provider:
   name: auf data.gv.at gemeldet
   level: community
-commercial: false
 urls:
   home: https://github.com/mabe-at/WL-Monitor-Pi-Alexa
   docs: https://www.data.gv.at/applications/0a147516-6d13-442f-8d70-dd73dfc09c83
