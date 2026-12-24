@@ -146,9 +146,5 @@
   "https://github.com/heynish/werkstudent-praktikum-jobs": {
     "reason": "Modell: DACH-weite Stellenliste (Deutschland, Schweiz, Österreich); Österreich ist nur ein Teil ohne eigenständigen Österreich-Bezug",
     "date": "2026-12-24"
-  },
-  "https://github.com/Speicherstadt/haben-at": {
-    "reason": "noch in Entwicklung, die Beschreibung gilt noch der deutschen Version (ELSTER statt FinanzOnline)",
-    "date": "2026-12-24"
   }
 }

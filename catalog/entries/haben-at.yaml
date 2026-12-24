@@ -1,0 +1,36 @@
+id: haben-at
+name: Haben AT
+type: project
+summary: "Selbst gehostete Open-Source-Buchhaltung für Selbstständige und kleine Firmen in Österreich, abgeleitet vom deutschen Projekt Haben. Steuersätze, Kilometergeld und Abschreibung für Österreich entstehen gerade, die Meldung über FinanzOnline ist geplant. Noch nicht für die echte Buchhaltung geeignet."
+provider:
+  name: Speicherstadt
+  level: community
+commercial: false
+ai: false
+urls:
+  home: https://github.com/Speicherstadt/haben-at
+  repo: https://github.com/Speicherstadt/haben-at
+  docs: https://haben.app/
+access:
+  auth: none
+  license: AGPL-3.0
+region: AT
+tags:
+  - buchhaltung
+  - e-rechnung
+  - finanzonline
+  - self-hosted
+  - umsatzsteuer
+keywords:
+  - accounting
+  - bookkeeping
+  - invoicing
+  - e-invoicing
+  - vat return
+  - self-hosted
+  - freelancer
+  - open source
+provenance:
+  source: github
+  generated: llm
+  added: 2026-12-24
