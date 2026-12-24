@@ -1,0 +1,35 @@
+id: abfahrtsmonitor-wienerlinien-cli
+name: abfahrtsmonitor-wienerlinien-cli
+type: project
+summary: Kommandozeilen-Tool für Echtzeitabfragen der nächsten Abfahrten der Wiener Linien an Haltestellen rund um den Standort oder per Haltestellenname. Zur Standortermittlung wird macOS benötigt; das Projekt steht unter MIT-Lizenz.
+provider:
+  name: elementarteilchen-charm
+  level: community
+commercial: false
+ai: false
+urls:
+  home: https://github.com/elementarteilchen-charm/abfahrtsmonitor-wienerlinien-cli
+  repo: https://github.com/elementarteilchen-charm/abfahrtsmonitor-wienerlinien-cli
+access:
+  auth: unknown
+  license: MIT
+region: Wien
+tags:
+  - öffis
+  - wiener-linien
+  - kommandozeile
+  - echtzeit
+  - abfahrten
+keywords:
+  - vienna departures
+  - public transport
+  - command line
+  - realtime departures
+  - transit cli
+  - macos
+  - wiener linien
+  - tram bus metro
+provenance:
+  source: github
+  generated: llm
+  added: 2026-12-24

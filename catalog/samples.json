@@ -320,5 +320,12 @@
     "format": "JSON",
     "text": "{\n  \"data\": {\n    \"monitors\": [\n      {\n        \"locationStop\": {\n          \"type\": \"Feature\",\n          \"geometry\": {\n            \"type\": \"Point\",\n            \"coordinates\": [\n              16.3492933,\n              48.2248218\n            ]\n          },\n          \"properties\": {\n            \"name\": \"60201510\",\n            \"title\": \"Währinger Straße, Volksoper U\",\n            \"municipality\": \"Wien\",\n            \"municipalityId\": 49000001,\n            \"type\": \"stop\",\n            \"coordName\": \"WGS84\",\n            \"gate\": \"C\",\n            \"attributes\": {\n              \"rbl\": 147\n            }",
     "cut": true
+  },
+  "wiener-linien-stoerungsarchiv": {
+    "url": "https://wls.byleo.net/api/disturbances?Lines=U6&FromDate=2026-12-01&ToDate=2026-12-07",
+    "fetched": "2026-12-24T10:35:45.740Z",
+    "format": "JSON",
+    "text": "[\n  {\n    \"id\": \"I20261207-0043\",\n    \"title\": \"U6: Verspätungen\",\n    \"type\": \"Delay\",\n    \"startedAt\": \"2026-12-07T23:33:00\",\n    \"endedAt\": \"2026-12-08T00:04:21.249572\",\n    \"descriptions\": [\n      {\n        \"text\": \"Linie U6: Unregelmäßige Intervalle in Richtung Floridsdorf. Grund: Betriebsstörung.\",\n        \"createdAt\": \"2026-12-07T23:33:00\"\n      }\n    ],\n    \"lines\": [\n      {\n        \"id\": \"U6\",\n        \"type\": \"Metro\",\n        \"displayName\": \"U6\"\n      }\n    ]\n  },\n  {\n    \"id\": \"I20261207-0041\",\n    \"title\": \"U6: Rettungseinsatz\",",
+    "cut": true
   }
 }

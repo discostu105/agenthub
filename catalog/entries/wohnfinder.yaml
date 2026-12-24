@@ -1,0 +1,38 @@
+id: wohnfinder
+name: wohnfinder
+type: project
+summary: Inoffizielles CLI- und MCP-Werkzeug zur Suche österreichischer Mietwohnungen auf willhaben.at ohne offizielle API. Damit lassen sich Inserate filtern, Haustierregeln prüfen und ÖV-Pendelzeiten berechnen, auch durch KI-Agenten.
+provider:
+  name: appusidharthan
+  level: community
+commercial: false
+ai: true
+urls:
+  home: https://github.com/appusidharthan/wohnfinder
+  repo: https://github.com/appusidharthan/wohnfinder
+access:
+  auth: none
+  license: MIT
+  formats:
+    - json
+    - gtfs
+region: AT
+tags:
+  - wohnungssuche
+  - willhaben
+  - mcp
+  - immobilien
+  - öffis
+keywords:
+  - apartment search
+  - rental listings
+  - real estate austria
+  - mcp server
+  - ai agent
+  - commute routing
+  - public transit
+  - pet friendly
+provenance:
+  source: github
+  generated: llm
+  added: 2026-12-24

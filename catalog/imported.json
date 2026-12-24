@@ -26,10 +26,10 @@
     "date": "2026-12-21",
     "year": 2015,
     "sources": [
+      "land-noe-open-data",
       "land-salzburg-open-data",
-      "land-tirol-open-data",
       "basemap-at",
-      "land-noe-open-data"
+      "land-tirol-open-data"
     ]
   },
   "00873259-7bf0-4909-bd26-17090d26a8bb": {
@@ -44,8 +44,8 @@
     "date": "2026-12-21",
     "year": 2018,
     "sources": [
-      "basemap-at",
-      "wien-ogd"
+      "wien-ogd",
+      "basemap-at"
     ]
   },
   "00e51fae-9ee4-40ee-b2b0-53acd5d2667c": {
@@ -81,8 +81,8 @@
     "date": "2026-12-21",
     "year": 2021,
     "sources": [
-      "innsbruck-open-data",
       "linz-open-data",
+      "innsbruck-open-data",
       "wien-ogd"
     ]
   },
@@ -167,8 +167,8 @@
     "date": "2026-12-21",
     "year": 2019,
     "sources": [
-      "wien-ogd",
-      "geosphere-data-hub"
+      "geosphere-data-hub",
+      "wien-ogd"
     ]
   },
   "04d10d6a-feda-4bb7-a9fd-21cc2d61a923": {
@@ -294,8 +294,8 @@
     "date": "2026-12-21",
     "year": 2021,
     "sources": [
-      "linz-open-data",
-      "wien-ogd"
+      "wien-ogd",
+      "linz-open-data"
     ]
   },
   "0a147516-6d13-442f-8d70-dd73dfc09c83": {
@@ -478,8 +478,8 @@
     "date": "2026-12-21",
     "year": 2021,
     "sources": [
-      "wien-ogd",
-      "basemap-at"
+      "basemap-at",
+      "wien-ogd"
     ]
   },
   "105414f2-481e-43ab-80d1-d7e4ce8de9ce": {
@@ -564,10 +564,10 @@
     "date": "2026-12-21",
     "year": 2017,
     "sources": [
-      "land-steiermark-open-data",
       "land-tirol-open-data",
-      "land-noe-open-data",
       "land-vorarlberg-open-data",
+      "land-noe-open-data",
+      "land-steiermark-open-data",
       "wien-ogd"
     ]
   },
@@ -991,8 +991,8 @@
     "date": "2026-12-21",
     "year": 2017,
     "sources": [
-      "basemap-at",
-      "wien-ogd"
+      "wien-ogd",
+      "basemap-at"
     ]
   },
   "229ccf17-d391-4f1f-ab46-ea12993f20cd": {
@@ -1363,8 +1363,8 @@
     "year": 2019,
     "sources": [
       "basemap-at",
-      "land-salzburg-open-data",
-      "bev-stichtagsdaten"
+      "bev-stichtagsdaten",
+      "land-salzburg-open-data"
     ]
   },
   "2f7a66e8-7417-4366-bd0b-ac7fafcdfdb6": {
@@ -1382,12 +1382,12 @@
     "date": "2026-12-21",
     "year": 2026,
     "sources": [
+      "statistik-austria-ogd",
+      "land-kaernten-open-data",
+      "land-vorarlberg-open-data",
       "bev-stichtagsdaten",
       "land-tirol-open-data",
-      "wien-ogd",
-      "land-vorarlberg-open-data",
-      "statistik-austria-ogd",
-      "land-kaernten-open-data"
+      "wien-ogd"
     ]
   },
   "3191356b-d258-46b8-b12d-32e37dd77d96": {
@@ -1735,8 +1735,8 @@
     "date": "2026-12-21",
     "year": 2012,
     "sources": [
-      "wien-ogd",
-      "linz-open-data"
+      "linz-open-data",
+      "wien-ogd"
     ]
   },
   "3ae637c4-4286-411d-a1c6-cf12f926455a": {
@@ -2291,8 +2291,8 @@
     "date": "2026-12-21",
     "year": 2018,
     "sources": [
-      "basemap-at",
-      "wien-ogd"
+      "wien-ogd",
+      "basemap-at"
     ]
   },
   "4bc9fbcf-6431-4d33-97c4-6072c8fcf911": {
@@ -2340,14 +2340,14 @@
     "date": "2026-12-21",
     "year": 2013,
     "sources": [
+      "land-tirol-open-data",
       "engerwitzdorf-open-data",
+      "wien-ogd",
       "land-noe-open-data",
       "graz-open-data",
-      "land-steiermark-open-data",
-      "wien-ogd",
-      "linz-open-data",
       "stadt-salzburg-open-data",
-      "land-tirol-open-data"
+      "linz-open-data",
+      "land-steiermark-open-data"
     ]
   },
   "4d44dbad-7cb9-44e5-94ae-45e0ec54c9b6": {
@@ -2718,8 +2718,8 @@
     "date": "2026-12-21",
     "year": 2019,
     "sources": [
-      "basemap-at",
       "land-tirol-open-data",
+      "basemap-at",
       "bev-stichtagsdaten"
     ]
   },
@@ -2744,8 +2744,8 @@
     "date": "2026-12-21",
     "year": 2016,
     "sources": [
-      "innsbruck-open-data",
-      "wien-ogd"
+      "wien-ogd",
+      "innsbruck-open-data"
     ]
   },
   "5bd5022f-be8e-49df-beb6-6b1fff9abcea": {
@@ -3379,8 +3379,8 @@
     "date": "2026-12-21",
     "year": 2016,
     "sources": [
-      "wien-ogd",
       "stadt-salzburg-open-data",
+      "wien-ogd",
       "innsbruck-open-data"
     ]
   },
@@ -3767,8 +3767,8 @@
     "date": "2026-12-21",
     "year": 2023,
     "sources": [
-      "wien-ogd",
-      "basemap-at"
+      "basemap-at",
+      "wien-ogd"
     ]
   },
   "7952e50f-2527-4085-b727-61095417682a": {
@@ -3809,8 +3809,8 @@
     "sources": [
       "graz-open-data",
       "wien-ogd",
-      "land-noe-open-data",
       "innsbruck-open-data",
+      "land-noe-open-data",
       "linz-open-data"
     ]
   },
@@ -4014,8 +4014,8 @@
     "date": "2026-12-21",
     "year": 2019,
     "sources": [
-      "geosphere-data-hub",
-      "wien-ogd"
+      "wien-ogd",
+      "geosphere-data-hub"
     ]
   },
   "7f8e5d50-1815-4393-a1cb-c360e5536672": {
@@ -4039,8 +4039,8 @@
     "date": "2026-12-21",
     "year": 2015,
     "sources": [
-      "stadt-salzburg-open-data",
-      "land-salzburg-open-data"
+      "land-salzburg-open-data",
+      "stadt-salzburg-open-data"
     ]
   },
   "8005b838-cc56-4a72-b09f-4e4f826ba056": {
@@ -4395,8 +4395,8 @@
     "date": "2026-12-21",
     "year": 2012,
     "sources": [
-      "wien-ogd",
-      "basemap-at"
+      "basemap-at",
+      "wien-ogd"
     ]
   },
   "8ecb9533-5f83-47a3-8cab-ed5005cd5b7b": {
@@ -4414,8 +4414,8 @@
     "date": "2026-12-21",
     "year": 2019,
     "sources": [
-      "basemap-at",
-      "statistik-austria-ogd"
+      "statistik-austria-ogd",
+      "basemap-at"
     ]
   },
   "8f47d706-6610-4857-aae8-64889e0ce2b8": {
@@ -4424,8 +4424,8 @@
     "date": "2026-12-21",
     "year": 2013,
     "sources": [
-      "engerwitzdorf-open-data",
-      "wien-ogd"
+      "wien-ogd",
+      "engerwitzdorf-open-data"
     ]
   },
   "8fb88a06-3a57-4ef3-9b62-9757646743a1": {
@@ -4509,9 +4509,9 @@
     "date": "2026-12-21",
     "year": 2026,
     "sources": [
+      "bev-stichtagsdaten",
       "land-ooe-open-data",
-      "land-vorarlberg-open-data",
-      "bev-stichtagsdaten"
+      "land-vorarlberg-open-data"
     ]
   },
   "929b2b3a-7c5a-4dc9-9956-3263623384f9": {
@@ -4704,8 +4704,8 @@
     "date": "2026-12-21",
     "year": 2014,
     "sources": [
-      "wien-ogd",
-      "linz-open-data"
+      "linz-open-data",
+      "wien-ogd"
     ]
   },
   "96fa228b-2fe7-4aef-9f65-4d0b4c69b0c2": {
@@ -4781,8 +4781,8 @@
     "date": "2026-12-21",
     "year": 2026,
     "sources": [
-      "basemap-at",
-      "wien-ogd"
+      "wien-ogd",
+      "basemap-at"
     ]
   },
   "98c7f300-b3c5-497e-a165-d8d83b7e7528": {
@@ -4827,8 +4827,8 @@
     "date": "2026-12-21",
     "year": 2026,
     "sources": [
-      "firmenbuch-hvd",
-      "basemap-at"
+      "basemap-at",
+      "firmenbuch-hvd"
     ]
   },
   "99ed543e-0d14-4abc-aa20-7877868d9653": {
@@ -5055,12 +5055,12 @@
     "date": "2026-12-21",
     "year": 2016,
     "sources": [
-      "wien-ogd",
-      "basemap-at",
       "land-tirol-open-data",
-      "land-noe-open-data",
       "land-steiermark-open-data",
       "land-kaernten-open-data",
+      "land-noe-open-data",
+      "wien-ogd",
+      "basemap-at",
       "land-salzburg-open-data"
     ]
   },
@@ -5088,8 +5088,8 @@
     "date": "2026-12-21",
     "year": 2022,
     "sources": [
-      "wien-ogd",
-      "basemap-at"
+      "basemap-at",
+      "wien-ogd"
     ]
   },
   "a353e5f9-a91b-4871-9563-4ff4480ad6de": {
@@ -5131,8 +5131,8 @@
     "date": "2026-12-21",
     "year": 2016,
     "sources": [
-      "geosphere-data-hub",
       "basemap-at",
+      "geosphere-data-hub",
       "wien-ogd"
     ]
   },
@@ -5181,8 +5181,8 @@
     "date": "2026-12-21",
     "year": 2015,
     "sources": [
-      "basemap-at",
-      "wien-ogd"
+      "wien-ogd",
+      "basemap-at"
     ]
   },
   "a711af5f-9b21-44f1-bfbc-5332358c49dd": {
@@ -5254,9 +5254,9 @@
     "date": "2026-12-21",
     "year": 2020,
     "sources": [
-      "land-salzburg-open-data",
+      "innsbruck-open-data",
       "linz-open-data",
-      "innsbruck-open-data"
+      "land-salzburg-open-data"
     ]
   },
   "aa5de648-34bc-4382-911d-9db547f55939": {
@@ -5330,8 +5330,8 @@
     "date": "2026-12-21",
     "year": 2026,
     "sources": [
-      "land-ooe-open-data",
-      "wien-ogd"
+      "wien-ogd",
+      "land-ooe-open-data"
     ]
   },
   "ace85cf3-641e-4250-a361-0077249becbd": {
@@ -5421,8 +5421,8 @@
     "date": "2026-12-21",
     "year": 2017,
     "sources": [
-      "wien-ogd",
-      "basemap-at"
+      "basemap-at",
+      "wien-ogd"
     ]
   },
   "af4cb827-d868-4a68-a62f-eb378c18f053": {
@@ -5506,8 +5506,8 @@
     "date": "2026-12-21",
     "year": 2020,
     "sources": [
-      "wien-ogd",
-      "basemap-at"
+      "basemap-at",
+      "wien-ogd"
     ]
   },
   "b2c04bdd-10ac-4f4e-8d0a-f84719e56a75": {
@@ -5743,8 +5743,8 @@
     "date": "2026-12-21",
     "year": 2014,
     "sources": [
-      "linz-open-data",
-      "wien-ogd"
+      "wien-ogd",
+      "linz-open-data"
     ]
   },
   "b9013384-84f1-4a78-94e0-8daac0eb9d93": {
@@ -5787,8 +5787,8 @@
     "date": "2026-12-21",
     "year": 2020,
     "sources": [
-      "wien-ogd",
-      "basemap-at"
+      "basemap-at",
+      "wien-ogd"
     ]
   },
   "ba1cdcd0-c665-4b73-8138-43d9b5a3e594": {
@@ -5879,8 +5879,8 @@
     "date": "2026-12-21",
     "year": 2020,
     "sources": [
-      "wien-ogd",
-      "basemap-at"
+      "basemap-at",
+      "wien-ogd"
     ]
   },
   "bc6cc24d-6d02-4d51-873b-62290b056a65": {
@@ -5967,8 +5967,8 @@
     "date": "2026-12-21",
     "year": 2017,
     "sources": [
-      "wien-ogd",
-      "basemap-at"
+      "basemap-at",
+      "wien-ogd"
     ]
   },
   "bf4875ce-93db-4563-a214-dd24db5b12a1": {
@@ -5977,8 +5977,8 @@
     "date": "2026-12-21",
     "year": 2020,
     "sources": [
-      "wien-ogd",
-      "basemap-at"
+      "basemap-at",
+      "wien-ogd"
     ]
   },
   "bf4e12ec-37e0-4dfa-872d-95a37fc6fe34": {
@@ -6014,9 +6014,9 @@
     "date": "2026-12-21",
     "year": 2026,
     "sources": [
-      "linz-open-data",
       "statistik-austria-ogd",
-      "wien-ogd"
+      "wien-ogd",
+      "linz-open-data"
     ]
   },
   "bf985596-6a73-4196-b49e-10eb319c18c9": {
@@ -6197,8 +6197,8 @@
     "date": "2026-12-21",
     "year": 2017,
     "sources": [
-      "land-tirol-open-data",
-      "land-salzburg-open-data"
+      "land-salzburg-open-data",
+      "land-tirol-open-data"
     ]
   },
   "c6fb61f1-6639-4e8c-b400-b8521f7a039d": {
@@ -6385,8 +6385,8 @@
     "date": "2026-12-21",
     "year": 2026,
     "sources": [
-      "bev-stichtagsdaten",
-      "basemap-at"
+      "basemap-at",
+      "bev-stichtagsdaten"
     ]
   },
   "cd518854-05f1-42b1-a413-77cb9530f523": {
@@ -6480,8 +6480,8 @@
     "date": "2026-12-21",
     "year": 2026,
     "sources": [
-      "land-tirol-open-data",
       "land-steiermark-open-data",
+      "land-tirol-open-data",
       "wien-ogd"
     ]
   },
@@ -6524,8 +6524,8 @@
     "date": "2026-12-21",
     "year": 2019,
     "sources": [
-      "land-tirol-open-data",
-      "bev-stichtagsdaten"
+      "bev-stichtagsdaten",
+      "land-tirol-open-data"
     ]
   },
   "d280e661-b9fa-4f3c-bd7b-e56833f68088": {
@@ -6585,9 +6585,9 @@
     "date": "2026-12-21",
     "year": 2026,
     "sources": [
-      "wien-ogd",
+      "basemap-at",
       "bev-stichtagsdaten",
-      "basemap-at"
+      "wien-ogd"
     ]
   },
   "d5de0488-3fee-40a4-b545-3215f606aeaa": {
@@ -6683,8 +6683,8 @@
     "date": "2026-12-21",
     "year": 2021,
     "sources": [
-      "wien-ogd",
-      "land-tirol-open-data"
+      "land-tirol-open-data",
+      "wien-ogd"
     ]
   },
   "da464e01-7b63-4f70-a452-30c2473ab4fc": {
@@ -6703,8 +6703,8 @@
     "year": 2026,
     "sources": [
       "linz-open-data",
-      "innsbruck-open-data",
-      "wien-ogd"
+      "wien-ogd",
+      "innsbruck-open-data"
     ]
   },
   "da9fe1f6-996d-4b93-af0a-3987e551fbf7": {
@@ -6755,8 +6755,8 @@
     "date": "2026-12-21",
     "year": 2026,
     "sources": [
-      "basemap-at",
-      "land-kaernten-open-data"
+      "land-kaernten-open-data",
+      "basemap-at"
     ]
   },
   "dceb83b6-8eee-4bd8-8921-0efa63a125a2": {
@@ -6882,8 +6882,8 @@
     "date": "2026-12-21",
     "year": 2020,
     "sources": [
-      "wien-ogd",
-      "basemap-at"
+      "basemap-at",
+      "wien-ogd"
     ]
   },
   "e1384d14-b8f5-4bf3-a0f3-e534f054652d": {
@@ -6901,8 +6901,8 @@
     "date": "2026-12-21",
     "year": 2016,
     "sources": [
-      "land-kaernten-open-data",
-      "bev-stichtagsdaten"
+      "bev-stichtagsdaten",
+      "land-kaernten-open-data"
     ]
   },
   "e16f6e6c-cf91-4279-a51c-0eaadb8858c4": {
@@ -7025,9 +7025,9 @@
     "date": "2026-12-21",
     "year": 2015,
     "sources": [
+      "land-steiermark-open-data",
       "innsbruck-open-data",
       "graz-open-data",
-      "land-steiermark-open-data",
       "wien-ogd"
     ]
   },

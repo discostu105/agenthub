@@ -1,4 +1,16 @@
 {
+  "abfahrt-android-widget": {
+    "repo": "JonasLaux/abfahrt",
+    "checked": "2026-12-24",
+    "kind": "source",
+    "command": "git clone https://github.com/JonasLaux/abfahrt.git"
+  },
+  "abfahrtsmonitor-wiener-oeffis-tv": {
+    "repo": "oeffifan/monitor",
+    "checked": "2026-12-24",
+    "kind": "source",
+    "command": "git clone https://github.com/oeffifan/monitor.git"
+  },
   "amadeus": {
     "repo": "cpietsch/amadeus",
     "checked": "2026-12-23",
@@ -21,7 +33,7 @@
   },
   "at-ris-mcp": {
     "repo": "paragraflabs/at-ris-mcp",
-    "checked": "2026-12-23",
+    "checked": "2026-12-24",
     "kind": "package",
     "command": "pip install at-ris-mcp",
     "registry": "PyPI",
@@ -56,6 +68,13 @@
     "registry": "HACS",
     "page": "https://my.home-assistant.io/redirect/hacs_repository/?owner=slettmayer&repository=austria-public-transport&category=integration"
   },
+  "austria-transit-home-assistant": {
+    "repo": "nedimat/Austria-Public-Transit-Home-Assistant",
+    "checked": "2026-12-24",
+    "kind": "home-assistant",
+    "registry": "HACS",
+    "page": "https://my.home-assistant.io/redirect/hacs_repository/?owner=nedimat&repository=Austria-Public-Transit-Home-Assistant&category=integration"
+  },
   "austrian-law-lean": {
     "repo": "haraldschilly/austrian-law-lean",
     "checked": "2026-12-23",
@@ -68,11 +87,61 @@
     "kind": "source",
     "command": "git clone https://github.com/viewyourstate-org/begutachtungs-monitor.git"
   },
+  "bimfo": {
+    "repo": "livus/bimfo",
+    "checked": "2026-12-24",
+    "kind": "source",
+    "command": "git clone https://github.com/livus/bimfo.git"
+  },
+  "bimguesser": {
+    "repo": "Grenadier7/bim-guesser",
+    "checked": "2026-12-24",
+    "kind": "source",
+    "command": "git clone https://github.com/Grenadier7/bim-guesser.git"
+  },
   "coceso-coordination-center-software": {
     "repo": "wrk-fmd/CoCeSo",
     "checked": "2026-12-23",
     "kind": "source",
     "command": "git clone https://github.com/wrk-fmd/CoCeSo.git"
+  },
+  "crosswise": {
+    "repo": "ardapkr/crosswise",
+    "checked": "2026-12-24",
+    "kind": "source",
+    "command": "git clone https://github.com/ardapkr/crosswise.git"
+  },
+  "departure-monitor-vienna-micropython": {
+    "repo": "jananica/DepartureMonitorViennaPublicTransit",
+    "checked": "2026-12-24",
+    "kind": "source",
+    "command": "git clone https://github.com/jananica/DepartureMonitorViennaPublicTransit.git"
+  },
+  "deskpulse-transit": {
+    "repo": "fm94/deskpulse-transit",
+    "checked": "2026-12-24",
+    "kind": "source",
+    "command": "git clone https://github.com/fm94/deskpulse-transit.git"
+  },
+  "dms-wiener-linien": {
+    "repo": "wolfsblu/dms-wiener-linien",
+    "checked": "2026-12-24",
+    "kind": "source",
+    "command": "git clone https://github.com/wolfsblu/dms-wiener-linien.git"
+  },
+  "eink-frame": {
+    "repo": "internetztube/frame",
+    "checked": "2026-12-24",
+    "kind": "source",
+    "command": "git clone https://github.com/internetztube/frame.git"
+  },
+  "eta-cli": {
+    "repo": "bancsdan/eta",
+    "checked": "2026-12-24",
+    "kind": "package",
+    "command": "go get github.com/bancsdan/eta",
+    "registry": "Go",
+    "page": "https://pkg.go.dev/github.com/bancsdan/eta"
   },
   "feiertage": {
     "repo": "wlbr/feiertage",
@@ -110,7 +179,7 @@
   },
   "geosphere-mcp-server": {
     "repo": "slettmayer/geosphere-mcp-server",
-    "checked": "2026-12-23",
+    "checked": "2026-12-24",
     "kind": "package",
     "command": "pip install geosphere-mcp-server",
     "registry": "PyPI",
@@ -126,7 +195,7 @@
   },
   "german-legal-mcp": {
     "repo": "metaneutrons/german-legal-mcp",
-    "checked": "2026-12-23",
+    "checked": "2026-12-24",
     "kind": "package",
     "command": "npx @metaneutrons/german-legal-mcp",
     "registry": "npm",
@@ -145,6 +214,12 @@
     "kind": "source",
     "command": "git clone https://github.com/William-De71/gladys-wiener-linien.git"
   },
+  "grad-no": {
+    "repo": "emils1988/grad-no",
+    "checked": "2026-12-24",
+    "kind": "source",
+    "command": "git clone https://github.com/emils1988/grad-no.git"
+  },
   "hassio-blaulichtsms": {
     "repo": "r00tat/hassio_blaulichtsms",
     "checked": "2026-12-23",
@@ -160,14 +235,26 @@
     "registry": "GitHub",
     "page": "https://github.com/cmoestl/heliocats"
   },
+  "home-display-wiener-linien-openhab": {
+    "repo": "neppma/home-display",
+    "checked": "2026-12-24",
+    "kind": "source",
+    "command": "git clone https://github.com/neppma/home-display.git"
+  },
   "iobroker-weather-warnings": {
     "repo": "ticaki/ioBroker.weather-warnings",
-    "checked": "2026-12-23",
+    "checked": "2026-12-24",
     "kind": "package",
     "command": "npm install iobroker.weather-warnings",
     "registry": "npm",
     "page": "https://www.npmjs.com/package/iobroker.weather-warnings",
     "version": "1.0.0"
+  },
+  "kraken-tram-display": {
+    "repo": "sorrovvs/kraken-tram-display",
+    "checked": "2026-12-24",
+    "kind": "source",
+    "command": "git clone https://github.com/sorrovvs/kraken-tram-display.git"
   },
   "made-in-austria": {
     "repo": "IonicaBizau/made-in-austria",
@@ -203,6 +290,24 @@
     "kind": "source",
     "command": "git clone https://github.com/cvzi/mensa.git"
   },
+  "metro-wiener-leitstelle": {
+    "repo": "mpwg/metro",
+    "checked": "2026-12-24",
+    "kind": "source",
+    "command": "git clone https://github.com/mpwg/metro.git"
+  },
+  "mmm-viennatransit": {
+    "repo": "bastianferch/MMM-ViennaTransit",
+    "checked": "2026-12-24",
+    "kind": "source",
+    "command": "git clone https://github.com/bastianferch/MMM-ViennaTransit.git"
+  },
+  "node-wili": {
+    "repo": "idleberg/node-wili",
+    "checked": "2026-12-24",
+    "kind": "source",
+    "command": "git clone https://github.com/idleberg/node-wili.git"
+  },
   "oebb-hafas": {
     "repo": "derhuerst/oebb-hafas",
     "checked": "2026-12-23",
@@ -211,12 +316,24 @@
   },
   "oebb-mcp-server": {
     "repo": "slettmayer/oebb-mcp-server",
-    "checked": "2026-12-23",
+    "checked": "2026-12-24",
     "kind": "package",
     "command": "pip install oebb-mcp-server",
     "registry": "PyPI",
     "page": "https://pypi.org/project/oebb-mcp-server/",
     "version": "0.3.0"
+  },
+  "oeffi-cli": {
+    "repo": "ilosamos/oeffi",
+    "checked": "2026-12-24",
+    "kind": "source",
+    "command": "git clone https://github.com/ilosamos/oeffi.git"
+  },
+  "oeffi-esp32-abfahrtstafel": {
+    "repo": "maikischa/Oeffi",
+    "checked": "2026-12-24",
+    "kind": "source",
+    "command": "git clone https://github.com/maikischa/Oeffi.git"
   },
   "oeffimonitor": {
     "repo": "Metalab/oeffimonitor",
@@ -236,6 +353,13 @@
     "kind": "source",
     "command": "git clone https://github.com/graceful-sesame/Open-Law-Austria.git"
   },
+  "openpublictransport": {
+    "repo": "NerdySoftPaw/openpublictransport",
+    "checked": "2026-12-24",
+    "kind": "home-assistant",
+    "registry": "HACS",
+    "page": "https://my.home-assistant.io/redirect/hacs_repository/?owner=NerdySoftPaw&repository=openpublictransport&category=integration"
+  },
   "openwebmap": {
     "repo": "JannikHerter/openwebmap",
     "checked": "2026-12-23",
@@ -248,14 +372,28 @@
     "kind": "source",
     "command": "git clone https://github.com/a-sit/PDF-Over.git"
   },
+  "perron-e-ink": {
+    "repo": "NoName1805/Perron",
+    "checked": "2026-12-24",
+    "kind": "package",
+    "command": "pip install git+https://github.com/NoName1805/Perron",
+    "registry": "GitHub",
+    "page": "https://github.com/NoName1805/Perron"
+  },
   "pi": {
     "repo": "earendil-works/pi",
-    "checked": "2026-12-23",
+    "checked": "2026-12-24",
     "kind": "package",
     "command": "npx @earendil-works/pi-coding-agent",
     "registry": "npm",
     "page": "https://www.npmjs.com/package/@earendil-works/pi-coding-agent",
     "version": "1.11.0"
+  },
+  "pockmas": {
+    "repo": "tuwrraphael/pockmas",
+    "checked": "2026-12-24",
+    "kind": "source",
+    "command": "git clone https://github.com/tuwrraphael/pockmas.git"
   },
   "predstorm": {
     "repo": "helioforecast/Predstorm",
@@ -265,9 +403,17 @@
     "registry": "GitHub",
     "page": "https://github.com/helioforecast/Predstorm"
   },
+  "publictransport-mcp": {
+    "repo": "sandraschi/publictransport-mcp",
+    "checked": "2026-12-24",
+    "kind": "package",
+    "command": "pip install git+https://github.com/sandraschi/publictransport-mcp",
+    "registry": "GitHub",
+    "page": "https://github.com/sandraschi/publictransport-mcp"
+  },
   "python-zamg": {
     "repo": "killer0071234/python-zamg",
-    "checked": "2026-12-23",
+    "checked": "2026-12-24",
     "kind": "package",
     "command": "pip install zamg",
     "registry": "PyPI",
@@ -310,7 +456,7 @@
   },
   "ris-mcp-server-honeyfield": {
     "repo": "Honeyfield-Org/ris-mcp-ts",
-    "checked": "2026-12-23",
+    "checked": "2026-12-24",
     "kind": "package",
     "command": "npx ris-mcp-ts",
     "registry": "npm",
@@ -353,12 +499,24 @@
   },
   "sv-und-steuer-rechner": {
     "repo": "hundert11/sv-steuer-rechner",
-    "checked": "2026-12-23",
+    "checked": "2026-12-24",
     "kind": "package",
     "command": "npm install @hundert11/sv-steuer-rechner",
     "registry": "npm",
     "page": "https://www.npmjs.com/package/@hundert11/sv-steuer-rechner",
     "version": "1.2.0"
+  },
+  "switch-tram-display": {
+    "repo": "sorrovvs/switch-tram-display",
+    "checked": "2026-12-24",
+    "kind": "source",
+    "command": "git clone https://github.com/sorrovvs/switch-tram-display.git"
+  },
+  "t3-feierabend": {
+    "repo": "faetschi/t3-feierabend",
+    "checked": "2026-12-24",
+    "kind": "source",
+    "command": "git clone https://github.com/faetschi/t3-feierabend.git"
   },
   "tankstellen-austria-fuer-home-assistant": {
     "repo": "rolandzeiner/tankstellen-austria",
@@ -367,11 +525,47 @@
     "registry": "HACS",
     "page": "https://my.home-assistant.io/redirect/hacs_repository/?owner=rolandzeiner&repository=tankstellen-austria&category=integration"
   },
+  "time-space-maps": {
+    "repo": "martinvolk91/time-space-maps",
+    "checked": "2026-12-24",
+    "kind": "source",
+    "command": "git clone https://github.com/martinvolk91/time-space-maps.git"
+  },
   "time-to-leave": {
     "repo": "moritzgloeckl/time-to-leave",
     "checked": "2026-12-23",
     "kind": "source",
     "command": "git clone https://github.com/moritzgloeckl/time-to-leave.git"
+  },
+  "trmnl-plugin-wienerlinien": {
+    "repo": "johannesnagl/trmnl-plugin-wienerlinien",
+    "checked": "2026-12-24",
+    "kind": "source",
+    "command": "git clone https://github.com/johannesnagl/trmnl-plugin-wienerlinien.git"
+  },
+  "trmnl-vienna-disruptions": {
+    "repo": "Macusercom/TRMNL-Vienna-Public-Transport-Disruptions",
+    "checked": "2026-12-24",
+    "kind": "source",
+    "command": "git clone https://github.com/Macusercom/TRMNL-Vienna-Public-Transport-Disruptions.git"
+  },
+  "trmnl-vienna-metro-departures": {
+    "repo": "bnussbau/trmnl-vienna-metro-departures",
+    "checked": "2026-12-24",
+    "kind": "source",
+    "command": "git clone https://github.com/bnussbau/trmnl-vienna-metro-departures.git"
+  },
+  "ttgo-departure-board": {
+    "repo": "johannesmutter95/ttgo-departure-board",
+    "checked": "2026-12-24",
+    "kind": "source",
+    "command": "git clone https://github.com/johannesmutter95/ttgo-departure-board.git"
+  },
+  "vienna-eink-departure-board": {
+    "repo": "PherricOxide/vienna-eink-departure-board",
+    "checked": "2026-12-24",
+    "kind": "source",
+    "command": "git clone https://github.com/PherricOxide/vienna-eink-departure-board.git"
   },
   "vienna-mobility-map": {
     "repo": "hiulian69/vienna-mobility-map",
@@ -391,11 +585,79 @@
     "kind": "source",
     "command": "git clone https://github.com/imosudi/poi-map-android.git"
   },
+  "vienna-transit-alexa": {
+    "repo": "guilhermeprokisch/vienna-transit-alexa",
+    "checked": "2026-12-24",
+    "kind": "source",
+    "command": "git clone https://github.com/guilhermeprokisch/vienna-transit-alexa.git"
+  },
+  "vienna-transport-card": {
+    "repo": "0Paul89/vienna-transport-card",
+    "checked": "2026-12-24",
+    "kind": "home-assistant",
+    "registry": "HACS",
+    "page": "https://my.home-assistant.io/redirect/hacs_repository/?owner=0Paul89&repository=vienna-transport-card&category=plugin"
+  },
+  "vienna-transport-ha": {
+    "repo": "pslowak/vienna-transport-ha",
+    "checked": "2026-12-24",
+    "kind": "home-assistant",
+    "registry": "HACS",
+    "page": "https://my.home-assistant.io/redirect/hacs_repository/?owner=pslowak&repository=vienna-transport-ha&category=integration"
+  },
+  "vienna-ubahn-live-map": {
+    "repo": "salarshk/vienna-ubahn-live-map",
+    "checked": "2026-12-24",
+    "kind": "source",
+    "command": "git clone https://github.com/salarshk/vienna-ubahn-live-map.git"
+  },
+  "viennaflow": {
+    "repo": "Peym4n/viennaflow-app",
+    "checked": "2026-12-24",
+    "kind": "source",
+    "command": "git clone https://github.com/Peym4n/viennaflow-app.git"
+  },
+  "weckplan": {
+    "repo": "DerRealeHier/WeckPlan",
+    "checked": "2026-12-24",
+    "kind": "source",
+    "command": "git clone https://github.com/DerRealeHier/WeckPlan.git"
+  },
+  "wien-infoscreen": {
+    "repo": "funkekaiser/wien-infoscreen",
+    "checked": "2026-12-24",
+    "kind": "source",
+    "command": "git clone https://github.com/funkekaiser/wien-infoscreen.git"
+  },
+  "wiener-abfahrten-alexa": {
+    "repo": "FelixKyven/wiener-abfahrten",
+    "checked": "2026-12-24",
+    "kind": "source",
+    "command": "git clone https://github.com/FelixKyven/wiener-abfahrten.git"
+  },
   "wiener-linien-api": {
     "repo": "hasderhi/wiener-linien-api",
     "checked": "2026-12-23",
     "kind": "source",
     "command": "git clone https://github.com/hasderhi/wiener-linien-api.git"
+  },
+  "wiener-linien-countdown-7-segment": {
+    "repo": "xCite1986/wienerlinien_realtime_7digit_countdown",
+    "checked": "2026-12-24",
+    "kind": "source",
+    "command": "git clone https://github.com/xCite1986/wienerlinien_realtime_7digit_countdown.git"
+  },
+  "wiener-linien-display-kiosk": {
+    "repo": "paulpaul168/wiener-display",
+    "checked": "2026-12-24",
+    "kind": "source",
+    "command": "git clone https://github.com/paulpaul168/wiener-display.git"
+  },
+  "wiener-linien-epaper": {
+    "repo": "R4cc/wiener-linien-epaper",
+    "checked": "2026-12-24",
+    "kind": "source",
+    "command": "git clone https://github.com/R4cc/wiener-linien-epaper.git"
   },
   "wiener-linien-fuer-home-assistant": {
     "repo": "rolandzeiner/wiener-linien-austria",
@@ -410,6 +672,18 @@
     "kind": "home-assistant",
     "registry": "HACS",
     "page": "https://my.home-assistant.io/redirect/hacs_repository/?owner=thoebert&repository=Wiener-Linien-HA-Dashboard&category=integration"
+  },
+  "wiener-linien-live": {
+    "repo": "fmatsch/wienerlinien-live",
+    "checked": "2026-12-24",
+    "kind": "source",
+    "command": "git clone https://github.com/fmatsch/wienerlinien-live.git"
+  },
+  "wiener-linien-xteink-x4": {
+    "repo": "fsocietyipa/WienerLinien-XteinkX4",
+    "checked": "2026-12-24",
+    "kind": "source",
+    "command": "git clone https://github.com/fsocietyipa/WienerLinien-XteinkX4.git"
   },
   "wiener-luft-fuer-home-assistant": {
     "repo": "alexostleitner/homeassistant-wiener-luft",
@@ -440,9 +714,15 @@
     "registry": "Go",
     "page": "https://pkg.go.dev/github.com/Oqaan/wlcli"
   },
+  "wobahn": {
+    "repo": "vascYT/WoBahn",
+    "checked": "2026-12-24",
+    "kind": "source",
+    "command": "git clone https://github.com/vascYT/WoBahn.git"
+  },
   "xlstm": {
     "repo": "NX-AI/xlstm",
-    "checked": "2026-12-23",
+    "checked": "2026-12-24",
     "kind": "package",
     "command": "pip install xlstm",
     "registry": "PyPI",

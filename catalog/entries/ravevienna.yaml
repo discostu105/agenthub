@@ -1,0 +1,33 @@
+id: ravevienna
+name: RaveVienna
+type: product
+summary: RaveVienna ist eine Android-App mit Events, DJs und Clubs der elektronischen Musikszene in Wien. Nutzer finden Veranstaltungen mit Lineups, Karte, Favoriten und Push-Benachrichtigungen; der Quellcode ist privat.
+provider:
+  name: David Vaisman
+  level: community
+commercial: false
+ai: false
+urls:
+  home: https://play.google.com/store/apps/details?id=com.dvaisman.ravevienna
+  repo: https://github.com/vaismand/ravevienna-showcase
+access:
+  auth: unknown
+region: Wien
+tags:
+  - android
+  - veranstaltungen
+  - clubszene
+  - wien
+keywords:
+  - electronic music events
+  - vienna nightlife
+  - dj listings
+  - club events app
+  - android app
+  - event map
+  - push notifications
+  - techno vienna
+provenance:
+  source: github
+  generated: llm
+  added: 2026-12-24

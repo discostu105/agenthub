@@ -1,0 +1,36 @@
+id: lottodata-archiv-der-lottoziehungen-at-de-eu
+name: LottoData – Archiv der Lottoziehungen (AT, DE, EU)
+type: data-service
+summary: Automatisch aktualisiertes Archiv mit Ziehungsergebnissen von Lotto 6 aus 45 in Österreich (ab 1986), deutschem Lotto 6 aus 49 und EuroMillions als CSV-Dateien. Damit lassen sich Ziehungshistorien auswerten, Häufigkeitsanalysen erstellen oder die Daten direkt in pandas einlesen.
+provider:
+  name: daowa89
+  level: community
+commercial: false
+ai: false
+urls:
+  home: https://github.com/daowa89/lottery-archive
+  repo: https://github.com/daowa89/lottery-archive
+access:
+  auth: none
+  license: MIT
+  formats:
+    - csv
+region: AT
+tags:
+  - lotto
+  - lotterie
+  - csv
+  - open-data
+keywords:
+  - lottery results
+  - lotto 6 aus 45
+  - austria lottery
+  - draw history
+  - euromillions
+  - lottery dataset
+  - csv dataset
+  - historical draws
+provenance:
+  source: github
+  generated: llm
+  added: 2026-12-24

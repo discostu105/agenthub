@@ -1,0 +1,38 @@
+id: pixoo-wiener-linien
+name: Pixoo Wiener Linien
+type: project
+summary: Zeigt Echtzeit-Abfahrten der Wiener Linien auf einem Divoom Pixoo 16x16 an, gesteuert von einem ESP32 mit WLAN und Bluetooth Classic. Damit lässt sich eine eigene Abfahrtsanzeige für Wiener Haltestellen anhand der RBL-Nummern bauen.
+provider:
+  name: christianwirth1-sudo
+  level: community
+commercial: false
+ai: false
+urls:
+  home: https://github.com/christianwirth1-sudo/Pixoo16_ESP32_Wiener_Linien
+  repo: https://github.com/christianwirth1-sudo/Pixoo16_ESP32_Wiener_Linien
+access:
+  auth: none
+  license: Unlicense
+  formats:
+    - JSON
+    - HTTPS
+region: Wien
+tags:
+  - wien
+  - esp32
+  - wiener-linien
+  - display
+  - echtzeit
+keywords:
+  - vienna public transport
+  - departure display
+  - real-time departures
+  - pixoo
+  - divoom
+  - arduino
+  - home display
+  - ubahn
+provenance:
+  source: github
+  generated: llm
+  added: 2026-12-24

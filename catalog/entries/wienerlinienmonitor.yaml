@@ -1,0 +1,39 @@
+id: wienerlinienmonitor
+name: WienerLinienMonitor
+type: project
+summary: Browserbasierte Echtzeit-Abfahrtsanzeige für Wiener Linien-Haltestellen und ÖBB-Bahnhöfe, gedacht für ein Tablet im Kiosk-Modus mit Fully Kiosk Browser. Sie zeigt zusätzlich Wetter und Störungsmeldungen und wird über eine config.js ohne eigenen Server konfiguriert.
+provider:
+  name: tax-web
+  level: community
+commercial: false
+ai: false
+urls:
+  home: https://github.com/tax-web/WienerLinienMonitor
+  repo: https://github.com/tax-web/WienerLinienMonitor
+access:
+  auth: none
+  formats:
+    - HTML
+    - JSON
+region: Wien
+tags:
+  - öffis
+  - abfahrtsmonitor
+  - wiener-linien
+  - kiosk
+  - echtzeit
+keywords:
+  - vienna public transport
+  - departure monitor
+  - wiener linien
+  - real-time departures
+  - kiosk display
+  - fully kiosk
+  - tablet dashboard
+  - oebb
+  - weather widget
+  - github pages
+provenance:
+  source: github
+  generated: llm
+  added: 2026-12-24

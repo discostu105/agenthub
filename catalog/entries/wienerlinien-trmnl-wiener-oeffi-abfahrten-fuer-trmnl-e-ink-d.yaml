@@ -1,0 +1,38 @@
+id: wienerlinien-trmnl-wiener-oeffi-abfahrten-fuer-trmnl-e-ink-d
+name: wienerlinien.trmnl – Wiener Öffi-Abfahrten für TRMNL E-Ink-Displays
+type: project
+summary: Ein Plugin für TRMNL-E-Ink-Displays, das Echtzeit-Abfahrten von U-Bahn, Bus, Straßenbahn und S-Bahn in Wien für mehrere Haltestellen und beide Richtungen anzeigt. Es läuft ohne eigenen Server und nutzt die Wiener Linien OGD-Echtzeit-API sowie ÖBB Scotty.
+provider:
+  name: jarofclay
+  level: community
+commercial: false
+ai: false
+urls:
+  home: https://github.com/jarofclay/wienerlinien.trmnl
+  repo: https://github.com/jarofclay/wienerlinien.trmnl
+access:
+  auth: none
+  formats:
+    - json
+    - svg
+region: Wien
+tags:
+  - öffis
+  - wien
+  - e-ink
+  - trmnl
+  - echtzeit
+  - wiener-linien
+keywords:
+  - vienna transit
+  - departure board
+  - public transport
+  - e-ink display
+  - real-time departures
+  - wiener linien
+  - oebb s-bahn
+  - trmnl plugin
+provenance:
+  source: github
+  generated: llm
+  added: 2026-12-24

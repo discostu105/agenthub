@@ -122,5 +122,33 @@
   "https://github.com/dandjo/openhab-widgets": {
     "reason": "Modell: No clear Austria relation: general openHAB UI widgets from a personal installation; GeoSphere Austria appears only as one weather-warning data source among many.",
     "date": "2026-12-22"
+  },
+  "https://github.com/NoAGeek/tram-puenktlichkeit": {
+    "reason": "Modell: Studienprojekt (Arbeitsaufteilung zwischen zwei Studierenden, Aufgabenliste) ohne erkennbare Eignung als eigenständiges Werkzeug; wirkt wie eine Hausarbeit.",
+    "date": "2026-12-24"
+  },
+  "https://github.com/titouanlegourrierec/elevatr": {
+    "reason": "Modell: Global Python elevation library; Austria appears only as one of many listed data-source countries, so there is no clear Austria relation",
+    "date": "2026-12-24"
+  },
+  "https://github.com/rupxx/schulweg-roulette": {
+    "reason": "Adresse antwortet nicht",
+    "date": "2026-12-24"
+  },
+  "https://github.com/MaksL10/geosphere-austria-weather-data-pipeline": {
+    "reason": "Modell: Academic course project (IU module assignment) rather than a maintained open-source tool; it is homework in the sense of the catalog rules.",
+    "date": "2026-12-24"
+  },
+  "https://github.com/greenmtnboy/tree_reporting": {
+    "reason": "Modell: Globales Baumkarten-Projekt mit Hunderten Städten; Wien ist nur eine von vielen Städten und kein klarer Österreich-Bezug",
+    "date": "2026-12-24"
+  },
+  "https://github.com/Salzburg-SoCraTes-Community/association": {
+    "reason": "Modell: Repository holds association governance documents (statutes, membership forms, meetup info) of a Salzburg software craft community, not a software project, API or data service",
+    "date": "2026-12-24"
+  },
+  "https://github.com/heynish/werkstudent-praktikum-jobs": {
+    "reason": "Modell: DACH-weite Stellenliste (Deutschland, Schweiz, Österreich); Österreich ist nur ein Teil ohne eigenständigen Österreich-Bezug",
+    "date": "2026-12-24"
   }
 }

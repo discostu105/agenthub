@@ -1,0 +1,37 @@
+id: aspern-kreuzung-ideen-3d-verkehrssimulation-schulweg-wien-22
+name: Aspern Kreuzung Ideen – 3D-Verkehrssimulation Schulweg Wien 22
+type: project
+summary: Interaktive 3D-Verkehrssimulation mit Eclipse SUMO und Three.js für die Volksschule am Asperner Heldenplatz in Wien-Donaustadt. Damit lassen sich Kreuzungsvarianten wie Kreisverkehr oder Ampelschaltung vergleichen und andere Kreuzungen mit OpenStreetMap-Daten nachbauen.
+provider:
+  name: tomw1808
+  level: community
+commercial: false
+ai: false
+urls:
+  home: https://aspern-kreuzung-ideen.vercel.app/
+  repo: https://github.com/tomw1808/aspern-kreuzung-ideen
+access:
+  auth: none
+  license: MIT
+  formats:
+    - JSON
+region: Wien
+tags:
+  - verkehr
+  - simulation
+  - schulweg
+  - sumo
+  - wien
+keywords:
+  - traffic simulation
+  - school route
+  - three.js
+  - 3d visualization
+  - eclipse sumo
+  - vienna
+  - road safety
+  - urban planning
+provenance:
+  source: github
+  generated: llm
+  added: 2026-12-24

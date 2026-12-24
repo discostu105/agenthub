@@ -1,0 +1,34 @@
+id: sportwetter
+name: Sportwetter
+type: project
+summary: Persönliche Wetter-App für MTB, Wandern und Skitouren, die Daten von GeoSphere Austria nutzt. Enthalten ist ein Scriptable-Widget zur Anzeige der Wetterinformationen.
+provider:
+  name: gebrandner-prog
+  level: community
+commercial: false
+ai: false
+urls:
+  home: https://github.com/gebrandner-prog/Sportwetter
+  repo: https://github.com/gebrandner-prog/Sportwetter
+access:
+  auth: unknown
+region: AT
+tags:
+  - wetter
+  - geosphere
+  - outdoor
+  - widget
+  - scriptable
+keywords:
+  - weather app
+  - mountain biking weather
+  - hiking weather
+  - ski touring forecast
+  - geosphere austria
+  - weather widget
+  - scriptable widget
+  - alpine weather
+provenance:
+  source: github
+  generated: llm
+  added: 2026-12-24

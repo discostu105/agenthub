@@ -1,0 +1,38 @@
+id: route-card-widget-wla-route-card-widget
+name: Route Card Widget (WLA-route-card-widget)
+type: project
+summary: Ein Android-Homescreen-Widget, das Verbindungen der Wiener Linien über die Home-Assistant-Integration Wiener Linien Austria anzeigt, inklusive Countdown, Störungen und Haltestellenplanung zwischen zwei Haltestellen. Es eignet sich, um Öffi-Abfahrten direkt auf dem Smartphone-Startbildschirm zu sehen.
+provider:
+  name: Ivan Averintsev
+  level: community
+commercial: false
+ai: false
+urls:
+  home: https://github.com/iaver/WLA-route-card-widget
+  repo: https://github.com/iaver/WLA-route-card-widget
+access:
+  auth: api-key
+  license: GPL-3.0
+  formats:
+    - REST
+    - WebSocket
+region: Wien
+tags:
+  - android
+  - home-assistant
+  - wiener-linien
+  - öffis
+  - widget
+keywords:
+  - vienna public transport
+  - android widget
+  - departure board
+  - home assistant
+  - route planner
+  - live departures
+  - transit widget
+  - wiener linien
+provenance:
+  source: github
+  generated: llm
+  added: 2026-12-24

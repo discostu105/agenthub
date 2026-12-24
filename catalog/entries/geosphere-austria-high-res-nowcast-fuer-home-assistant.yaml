@@ -1,0 +1,36 @@
+id: geosphere-austria-high-res-nowcast-fuer-home-assistant
+name: GeoSphere Austria High-Res Nowcast für Home Assistant
+type: project
+summary: Home-Assistant-Integration, die die INCA-Nowcast-Vorhersage der GeoSphere Austria mit 1 km Raster und 15-Minuten-Schritten für beliebige Punkte abruft. Damit lassen sich Automationen bauen, die etwa 15 Minuten vor Regen oder Starkregen warnen.
+provider:
+  name: fuchsi3010
+  level: community
+commercial: false
+ai: false
+urls:
+  home: https://github.com/fuchsi3010/geosphere_austria_highres
+  repo: https://github.com/fuchsi3010/geosphere_austria_highres
+access:
+  auth: none
+region: AT
+tags:
+  - home-assistant
+  - wetter
+  - regen
+  - nowcast
+  - geosphere
+keywords:
+  - rain nowcast
+  - weather alerts
+  - precipitation forecast
+  - home automation
+  - smart home
+  - weather austria
+  - rain warning
+  - geosphere austria
+builds_on:
+  - geosphere-data-hub
+provenance:
+  source: github
+  generated: llm
+  added: 2026-12-24

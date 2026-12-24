@@ -1,0 +1,37 @@
+id: naechtigungsprognose-fuer-oesterreichische-tourismusregionen
+name: Nächtigungsprognose für österreichische Tourismusregionen
+type: project
+summary: Ein in R implementiertes Modell, das Nächtigungen in Hotels und Ferienwohnungen österreichischer Tourismusregionen auf Monats- und Tagesbasis prognostiziert. Mit den im Repository enthaltenen Daten und dem Code lassen sich eigene Tourismusprognosen und Auswertungen erstellen.
+provider:
+  name: "Joanneum Research, TU Wien, AAU (Unterstützung: Österreich Werbung)"
+  level: forschung
+commercial: false
+ai: true
+urls:
+  home: https://github.com/kan-jr/Naechtigungsprognose
+  repo: https://github.com/kan-jr/Naechtigungsprognose
+access:
+  auth: none
+  license: GPL-2.0
+  formats:
+    - csv
+region: AT
+tags:
+  - tourismus
+  - nächtigungen
+  - prognose
+  - zeitreihen
+  - r
+keywords:
+  - overnight stays forecast
+  - tourism austria
+  - hotel nights
+  - random forest
+  - time series
+  - mobile phone data
+  - tourism forecast
+  - accommodation statistics
+provenance:
+  source: github
+  generated: llm
+  added: 2026-12-24

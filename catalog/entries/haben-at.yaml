@@ -1,0 +1,42 @@
+id: haben-at
+name: Haben AT
+type: project
+summary: Österreichische Fassung der selbst gehosteten Open-Source-Buchhaltung Haben für Selbstständige und Kleinunternehmen, mit E-Rechnung (ZUGFeRD, XRechnung), Bankabgleich und Umsatzsteuer-Voranmeldung über ELSTER. Die Software ist noch in Entwicklung und laut Quelle noch nicht für echte Buchhaltung geeignet.
+provider:
+  name: Speicherstadt (Tristan Teufel und Mitwirkende)
+  level: community
+commercial: false
+ai: false
+urls:
+  home: https://haben.app/
+  repo: https://github.com/Speicherstadt/haben-at
+  docs: https://haben.app/
+access:
+  auth: registration
+  license: AGPL-3.0
+  formats:
+    - ZUGFeRD
+    - XRechnung
+    - DATEV
+    - CAMT.053
+    - XML
+region: AT
+tags:
+  - buchhaltung
+  - e-rechnung
+  - elster
+  - self-hosted
+  - umsatzsteuer
+keywords:
+  - accounting
+  - bookkeeping
+  - invoicing
+  - e-invoicing
+  - vat return
+  - self-hosted
+  - freelancer
+  - open source
+provenance:
+  source: github
+  generated: llm
+  added: 2026-12-24
