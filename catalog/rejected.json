@@ -131,10 +131,6 @@
     "reason": "Modell: Global Python elevation library; Austria appears only as one of many listed data-source countries, so there is no clear Austria relation",
     "date": "2026-12-24"
   },
-  "https://github.com/rupxx/schulweg-roulette": {
-    "reason": "Adresse antwortet nicht",
-    "date": "2026-12-24"
-  },
   "https://github.com/MaksL10/geosphere-austria-weather-data-pipeline": {
     "reason": "Modell: Academic course project (IU module assignment) rather than a maintained open-source tool; it is homework in the sense of the catalog rules.",
     "date": "2026-12-24"
@@ -149,6 +145,10 @@
   },
   "https://github.com/heynish/werkstudent-praktikum-jobs": {
     "reason": "Modell: DACH-weite Stellenliste (Deutschland, Schweiz, Österreich); Österreich ist nur ein Teil ohne eigenständigen Österreich-Bezug",
+    "date": "2026-12-24"
+  },
+  "https://github.com/Speicherstadt/haben-at": {
+    "reason": "noch in Entwicklung, die Beschreibung gilt noch der deutschen Version (ELSTER statt FinanzOnline)",
     "date": "2026-12-24"
   }
 }
