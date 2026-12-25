@@ -1,0 +1,43 @@
+id: produktangel
+name: "Produktangel (Preisvergleich und MCP)"
+type: api
+summary: "Vergleicht Lebensmittelpreise bei Billa, Spar, Hofer, Lidl, MPreis und Gurkerl, auf der Website und als MCP-Server für KI-Assistenten. Rechnet aus, wo ein ganzes Rezept oder eine Einkaufsliste am wenigsten kostet. Ein Inflations-Tracker zeigt fixe Warenkörbe im Zeitverlauf."
+provider:
+  name: "Trango Labs FlexCo"
+  level: unternehmen
+ai: true
+urls:
+  home: https://produktangel.at/
+api:
+  endpoint: https://mcp.produktangel.at/mcp
+  note: "MCP-Server ohne Anmeldung, Aufruf per POST mit dem Header „Accept: application/json, text/event-stream“. Drei Werkzeuge: search_products, compare_prices und compare_basket. Die Suche liefert auch nur ähnliche Produkte und kennzeichnet sie."
+  docs_note: "Eine eigene Dokumentation gibt es nicht. Die Startseite erklärt, wie man den Server in Claude, ChatGPT oder Gemini einbindet, die Werkzeuge beschreibt der Server selbst."
+  evidence:
+    kind: response
+    url: https://produktangel.at/
+access:
+  auth: none
+  formats:
+    - MCP
+region: AT
+tags:
+  - lebensmittel
+  - preise
+  - mcp
+  - einkaufen
+  - inflation
+keywords:
+  - lebensmittelpreise
+  - supermarkt
+  - preisvergleich
+  - rezept
+  - warenkorb
+  - grocery prices
+  - price comparison
+  - basket
+  - recipe
+  - billa spar hofer lidl mpreis
+provenance:
+  source: seed
+  generated: llm
+  added: 2026-12-25

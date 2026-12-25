@@ -1,0 +1,35 @@
+id: forager-preisvergleicher
+name: "Forager"
+type: project
+summary: "Preisvergleich für Spar, Billa, Hofer und Lidl zum Selbstbetreiben. Führt die Sortimente zusammen, erkennt Bio-Produkte und vergleicht nach Grundpreis pro Kilo oder Liter. Noch in Arbeit, vor allem beim Zuordnen gleicher Produkte."
+provider:
+  name: "jonaskroedel"
+  level: community
+commercial: false
+ai: false
+urls:
+  home: https://github.com/jonaskroedel/food-scraper
+  repo: https://github.com/jonaskroedel/food-scraper
+access:
+  auth: none
+  license: GPL-3.0
+region: AT
+tags:
+  - lebensmittel
+  - preise
+  - self-hosted
+  - supermarkt
+keywords:
+  - preisvergleich
+  - grundpreis
+  - bio
+  - scraper
+  - grocery prices
+  - price comparison
+  - next.js
+  - postgresql
+since: 2026
+provenance:
+  source: github
+  generated: llm
+  added: 2026-12-25

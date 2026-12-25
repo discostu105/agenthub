@@ -1,0 +1,39 @@
+id: vienna-doner-prices
+name: "Dönerpreise in Wien"
+type: data-service
+summary: "Datensatz zu Dönerpreisen in Wien von 2019 bis 2026, gewonnen aus Google-Bewertungen und verglichen mit dem Verbraucherpreisindex. Der Median stieg demnach von 3 auf 6 Euro. Für 2019 und 2020 gibt es nur wenige Lokale als Grundlage."
+provider:
+  name: "alexander-posztos"
+  level: community
+commercial: false
+ai: false
+urls:
+  home: https://github.com/alexander-posztos/vienna-doner-prices
+  repo: https://github.com/alexander-posztos/vienna-doner-prices
+  docs: https://posztos.at/writing/doenerpreise-wien/
+access:
+  auth: none
+  license: MIT
+  formats:
+    - CSV
+    - JSON
+    - SQLite
+region: Wien
+tags:
+  - lebensmittel
+  - preise
+  - inflation
+  - gastronomie
+keywords:
+  - döner
+  - kebab
+  - imbiss
+  - teuerung
+  - street food
+  - dataset
+  - vienna
+since: 2026
+provenance:
+  source: github
+  generated: llm
+  added: 2026-12-25

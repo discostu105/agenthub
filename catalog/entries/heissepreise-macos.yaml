@@ -1,0 +1,35 @@
+id: heissepreise-macos
+name: "Heiße Preise für macOS"
+type: project
+summary: "Inoffizielle macOS-App für die Preisdaten von heisse-preise.io: suchen, filtern und Preisverläufe ansehen. Braucht macOS 15 und einen Mac mit Apple-Chip."
+provider:
+  name: "gloffler"
+  level: community
+commercial: false
+ai: false
+urls:
+  home: https://github.com/gloffler/heissepreise-macos
+  repo: https://github.com/gloffler/heissepreise-macos
+access:
+  auth: none
+  license: MIT
+region: AT
+tags:
+  - lebensmittel
+  - preise
+  - macos
+  - supermarkt
+keywords:
+  - lebensmittelpreise
+  - preisverlauf
+  - mac app
+  - desktop
+  - grocery prices
+  - swift
+builds_on:
+  - heisse-preise
+since: 2026
+provenance:
+  source: github
+  generated: llm
+  added: 2026-12-25

@@ -1,0 +1,36 @@
+id: einkaufsanalyse
+name: "Einkaufsanalyse"
+type: project
+summary: "Wertet die eigenen Supermarkteinkäufe in Österreich aus: Ausgaben, Läden, Kategorien, Nährwerte und Preisentwicklung. Rechnungen kommen als Foto, E-Bon-Text oder CSV hinein, die Daten bleiben im Browser. Ohne Import sind Beispieldaten zu sehen."
+provider:
+  name: "servas-ai"
+  level: community
+commercial: false
+ai: false
+urls:
+  home: https://servas-ai.github.io/einkaufsanalyse/
+  repo: https://github.com/servas-ai/einkaufsanalyse
+access:
+  auth: none
+region: AT
+tags:
+  - lebensmittel
+  - einkaufen
+  - preise
+  - haushalt
+keywords:
+  - kassenbon
+  - rechnung
+  - ausgaben
+  - e-bon
+  - receipt
+  - spending
+  - grocery expenses
+  - ocr
+builds_on:
+  - fertiggerichte-oesterreich-daten
+since: 2026
+provenance:
+  source: github
+  generated: llm
+  added: 2026-12-25

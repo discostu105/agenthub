@@ -1,0 +1,31 @@
+id: sparkorb
+name: "Sparkorb"
+type: project
+summary: "Einkaufszettel eintippen und sehen, in welchem Supermarkt der ganze Einkauf am wenigsten kostet. Vergleicht Billa, Spar, Hofer, Penny und den Lieferdienst Alfies. Laut Anbieter täglich aktuell, ohne Konto und ohne Tracking."
+provider:
+  name: "Sparkorb"
+  level: community
+ai: false
+urls:
+  home: https://sparkorb.at/
+access:
+  auth: none
+region: AT
+tags:
+  - lebensmittel
+  - preise
+  - einkaufen
+  - supermarkt
+keywords:
+  - lebensmittelpreise
+  - preisvergleich
+  - einkaufsliste
+  - flugblatt
+  - grocery prices
+  - price comparison
+  - shopping list
+  - billa spar hofer penny
+provenance:
+  source: seed
+  generated: llm
+  added: 2026-12-25

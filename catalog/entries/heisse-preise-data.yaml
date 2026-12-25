@@ -1,0 +1,39 @@
+id: heisse-preise-data
+name: "Heisse Preise Data"
+type: data-service
+summary: "Die Preisdaten von Heisse Preise als täglich gepacktes Archiv zum Herunterladen, dazu ein Python-Paket, das sie direkt lädt. Praktisch für eigene Auswertungen österreichischer Supermarktpreise. Aktuell ist nur, was auch Heisse Preise noch aktualisiert."
+provider:
+  name: "falknerdominik"
+  level: community
+commercial: false
+ai: false
+urls:
+  home: https://github.com/falknerdominik/heisse-preise-data
+  repo: https://github.com/falknerdominik/heisse-preise-data
+access:
+  auth: none
+  license: MIT
+  formats:
+    - JSON
+region: AT
+tags:
+  - lebensmittel
+  - preise
+  - open-data
+  - python
+keywords:
+  - lebensmittelpreise
+  - datensatz
+  - supermarkt
+  - grocery prices
+  - dataset
+  - download
+  - pypi
+  - pandas
+builds_on:
+  - heisse-preise
+since: 2025
+provenance:
+  source: github
+  generated: llm
+  added: 2026-12-25

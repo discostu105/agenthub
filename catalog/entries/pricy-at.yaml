@@ -1,0 +1,30 @@
+id: pricy-at
+name: "Pricy"
+type: project
+summary: "Preisvergleich für Lebensmittel und Drogerieartikel bei acht Märkten in Österreich. Zeigt Preissenkungen, merkt sich Wunschpreise und rechnet aus, wo eine Einkaufsliste weniger kostet."
+provider:
+  name: "jstrauss.at"
+  level: community
+ai: false
+urls:
+  home: https://pricy.at/
+access:
+  auth: none
+region: AT
+tags:
+  - lebensmittel
+  - preise
+  - einkaufen
+  - supermarkt
+keywords:
+  - lebensmittelpreise
+  - preisvergleich
+  - einkaufsliste
+  - preisalarm
+  - grocery prices
+  - price comparison
+  - shopping list
+provenance:
+  source: seed
+  generated: llm
+  added: 2026-12-25

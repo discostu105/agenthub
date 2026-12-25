@@ -1,0 +1,34 @@
+id: aktionen-app
+name: "Aktionen-App"
+type: project
+summary: "Android-App für Familien: Man merkt sich Produkte, und die App meldet, wenn eines davon bei Billa, Spar oder Penny in Aktion ist. Ohne Konto und Werbung, auf Deutsch und Englisch."
+provider:
+  name: "gfhhgfhj"
+  level: community
+commercial: false
+ai: false
+urls:
+  home: https://github.com/gfhhgfhj/aktionen-app
+  repo: https://github.com/gfhhgfhj/aktionen-app
+access:
+  auth: none
+region: AT
+tags:
+  - lebensmittel
+  - preise
+  - mobile-app
+  - aktionen
+keywords:
+  - android
+  - angebote
+  - preisalarm
+  - merkliste
+  - grocery deals
+  - notification
+  - watchlist
+  - supermarkt
+since: 2026
+provenance:
+  source: github
+  generated: llm
+  added: 2026-12-25

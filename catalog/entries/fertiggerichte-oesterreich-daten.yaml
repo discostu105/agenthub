@@ -1,0 +1,38 @@
+id: fertiggerichte-oesterreich-daten
+name: "Fertiggerichte Österreich"
+type: data-service
+summary: "Offener Datensatz zu Fertiggerichten im österreichischen Handel: Preise mit Abrufdatum, Nährwerte, Hersteller und zugelassene Betriebe. Eine Website vergleicht die Gerichte. Teile aus Open Food Facts stehen unter der ODbL."
+provider:
+  name: "servas-ai"
+  level: community
+commercial: false
+ai: false
+urls:
+  home: https://servas-ai.github.io/fertiggerichte-vergleich/
+  repo: https://github.com/servas-ai/fertiggerichte-daten
+access:
+  auth: none
+  license: CC BY 4.0
+  formats:
+    - CSV
+    - JSON
+region: AT
+tags:
+  - lebensmittel
+  - preise
+  - open-data
+  - ernährung
+keywords:
+  - fertiggerichte
+  - nährwerte
+  - hersteller
+  - ready meals
+  - nutrition
+  - protein
+  - dataset
+  - grocery
+since: 2026
+provenance:
+  source: github
+  generated: llm
+  added: 2026-12-25

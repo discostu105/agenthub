@@ -1,0 +1,34 @@
+id: bierpreislive
+name: "BierpreisLive"
+type: project
+summary: "Web-App für die günstigsten Bieraktionen in österreichischen Supermärkten, samt nächstgelegener Filiale. Die Angebote kommen von marktguru. Läuft auf jedem Webspace und lässt sich am Handy installieren."
+provider:
+  name: "renknej"
+  level: community
+commercial: false
+ai: false
+urls:
+  home: https://github.com/renknej/BierpreisLivePWA
+  repo: https://github.com/renknej/BierpreisLivePWA
+access:
+  auth: none
+region: AT
+tags:
+  - lebensmittel
+  - preise
+  - aktionen
+  - bier
+keywords:
+  - bierpreis
+  - angebote
+  - filiale
+  - pwa
+  - beer prices
+  - beer deals
+  - supermarkt
+  - offline
+since: 2026
+provenance:
+  source: github
+  generated: llm
+  added: 2026-12-25

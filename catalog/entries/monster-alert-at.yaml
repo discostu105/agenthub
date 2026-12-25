@@ -1,0 +1,34 @@
+id: monster-alert-at
+name: "monster-alert-at"
+type: project
+summary: "Beobachtet die Preise von Monster Energy in österreichischen Supermärkten und schickt eine Nachricht aufs Handy, wenn eine Dose günstig ist. Zum Selbstbetreiben mit Node.js oder Docker."
+provider:
+  name: "brafab22"
+  level: community
+commercial: false
+ai: false
+urls:
+  home: https://github.com/brafab22/monster-alert-at
+  repo: https://github.com/brafab22/monster-alert-at
+access:
+  auth: none
+region: AT
+tags:
+  - lebensmittel
+  - preise
+  - aktionen
+  - self-hosted
+keywords:
+  - energydrink
+  - preisalarm
+  - angebote
+  - ntfy
+  - price alert
+  - energy drink
+  - supermarkt
+  - docker
+since: 2026
+provenance:
+  source: github
+  generated: llm
+  added: 2026-12-25

@@ -1,0 +1,35 @@
+id: statistik-austria-preisradar
+name: "Preisradar"
+type: data-service
+summary: "Zeigt, wie sich die Preise von Lebensmitteln in Österreich seit 2023 entwickeln: für einzelne Produkte als Preisband, für Produktgruppen im Vergleich mit Erzeuger- und Großhandelspreisen und mit anderen Ländern. Die Diagrammdaten lassen sich als CSV herunterladen."
+provider:
+  name: "Statistik Austria"
+  level: bund
+commercial: false
+ai: false
+urls:
+  home: https://www.statistik.at/preisradar/
+access:
+  auth: none
+  formats:
+    - CSV
+region: AT
+tags:
+  - lebensmittel
+  - preise
+  - statistik
+  - inflation
+keywords:
+  - lebensmittelpreise
+  - verbraucherpreisindex
+  - vpi
+  - teuerung
+  - inflation
+  - food prices
+  - consumer price index
+  - official statistics
+  - price index
+provenance:
+  source: seed
+  generated: llm
+  added: 2026-12-25

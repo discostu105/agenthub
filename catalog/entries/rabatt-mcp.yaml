@@ -1,0 +1,38 @@
+id: rabatt-mcp
+name: "RabATt"
+type: project
+summary: "Inoffizieller MCP-Server für Preise und Aktionen bei Billa, Spar, Hofer und dm. Er vergleicht einzelne Produkte und ganze Einkaufslisten, zeigt Flugblätter und findet Filialen samt Verfügbarkeit. Läuft lokal und nutzt nicht dokumentierte Schnittstellen der Händler."
+provider:
+  name: "Samxel"
+  level: community
+commercial: false
+ai: true
+urls:
+  home: https://github.com/Samxel/rabatt-mcp
+  repo: https://github.com/Samxel/rabatt-mcp
+access:
+  auth: none
+  license: MIT
+  formats:
+    - MCP
+region: AT
+tags:
+  - lebensmittel
+  - preise
+  - mcp
+  - einkaufen
+  - supermarkt
+keywords:
+  - lebensmittelpreise
+  - aktionen
+  - flugblatt
+  - einkaufsliste
+  - grocery prices
+  - promotions
+  - store stock
+  - billa spar hofer dm
+since: 2026
+provenance:
+  source: github
+  generated: llm
+  added: 2026-12-25

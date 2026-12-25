@@ -1,0 +1,39 @@
+id: gurkerl-recommender-mcp
+name: "Gurkerl Recommender"
+type: project
+summary: "Reiht Lebensmittel von Gurkerl nach Nährwert, Preis und Aktionen, beobachtet Angebote und schickt Wochenübersichten, auf Wunsch über Telegram. Mit lokalem MCP-Server. Lässt sich mit Beispieldaten ohne Konto ausprobieren."
+provider:
+  name: "Fernise"
+  level: community
+commercial: false
+ai: true
+urls:
+  home: https://github.com/Fernise/gurkerl-recommender-mcp
+  repo: https://github.com/Fernise/gurkerl-recommender-mcp
+access:
+  auth: none
+  license: MIT
+  formats:
+    - MCP
+region: Wien
+tags:
+  - lebensmittel
+  - einkaufen
+  - mcp
+  - ernährung
+keywords:
+  - nährwerte
+  - budget
+  - angebote
+  - telegram
+  - grocery recommendations
+  - nutrition
+  - offers
+  - gurkerl
+builds_on:
+  - gurkerl-mcp
+since: 2026
+provenance:
+  source: github
+  generated: llm
+  added: 2026-12-25

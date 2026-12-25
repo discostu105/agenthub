@@ -1,0 +1,42 @@
+id: gurkerl-mcp
+name: "Gurkerl MCP"
+type: api
+summary: "Offizieller MCP-Server des Online-Supermarkts Gurkerl, der Wien und Umgebung beliefert. KI-Assistenten suchen damit Produkte und Rezepte, vergleichen Preise und füllen den Warenkorb."
+provider:
+  name: "Gurkerl"
+  level: unternehmen
+commercial: true
+ai: true
+urls:
+  home: https://www.gurkerl.at/
+  docs: https://www.gurkerl.at/mcp-docs
+api:
+  endpoint: https://mcp.gurkerl.at/mcp
+  note: "MCP-Server, Anmeldung mit dem Gurkerl-Konto. Die Adresse laut Anbieter genau so verwenden, ohne Schrägstrich am Ende. Anleitungen gibt es für Claude und ChatGPT."
+  evidence:
+    kind: official
+    url: https://www.gurkerl.at/mcp-docs
+access:
+  auth: oauth
+  formats:
+    - MCP
+region: Wien
+tags:
+  - lebensmittel
+  - einkaufen
+  - mcp
+  - supermarkt
+keywords:
+  - online-supermarkt
+  - lieferung
+  - warenkorb
+  - rezepte
+  - grocery delivery
+  - online grocery
+  - shopping cart
+  - claude
+  - chatgpt
+provenance:
+  source: seed
+  generated: llm
+  added: 2026-12-25

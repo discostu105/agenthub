@@ -1,0 +1,37 @@
+id: gurkerl-meal-agent
+name: "Gurkerl Meal Agent"
+type: project
+summary: "Vorlage für einen KI-Agenten, der den Wocheneinkauf bei Gurkerl vorbereitet. Er gleicht die geplanten Gerichte mit den Vorräten ab, sucht passende Produkte und füllt den Warenkorb."
+provider:
+  name: "mario589736"
+  level: community
+commercial: false
+ai: true
+urls:
+  home: https://github.com/mario589736/gurkerl-meal-agent
+  repo: https://github.com/mario589736/gurkerl-meal-agent
+access:
+  auth: none
+  license: MIT
+region: Wien
+tags:
+  - lebensmittel
+  - einkaufen
+  - ki
+  - ernährung
+keywords:
+  - wochenplan
+  - speiseplan
+  - warenkorb
+  - meal planning
+  - grocery agent
+  - claude
+  - shopping cart
+  - gurkerl
+builds_on:
+  - gurkerl-mcp
+since: 2026
+provenance:
+  source: github
+  generated: llm
+  added: 2026-12-25

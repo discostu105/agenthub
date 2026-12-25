@@ -1,0 +1,37 @@
+id: batchday
+name: "Batchday"
+type: project
+summary: "Plant Mahlzeiten für eine Woche und macht daraus eine Einkaufsliste für einen österreichischen Supermarkt. Läuft auf dem eigenen Rechner, die Rezepte entstehen über das eigene ChatGPT-Abo. Oberfläche auf Englisch."
+provider:
+  name: "JonasLaux"
+  level: community
+commercial: false
+ai: true
+urls:
+  home: https://github.com/JonasLaux/batchday
+  repo: https://github.com/JonasLaux/batchday
+access:
+  auth: none
+  license: MIT
+region: AT
+tags:
+  - lebensmittel
+  - ernährung
+  - ki
+  - self-hosted
+keywords:
+  - speiseplan
+  - einkaufsliste
+  - meal prep
+  - meal planner
+  - recipes
+  - shopping list
+  - chatgpt
+  - grocery
+builds_on:
+  - heisse-preise
+since: 2026
+provenance:
+  source: github
+  generated: llm
+  added: 2026-12-25

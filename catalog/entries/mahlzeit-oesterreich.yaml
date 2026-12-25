@@ -1,0 +1,34 @@
+id: mahlzeit-oesterreich
+name: "Mahlzeit Österreich"
+type: project
+summary: "Menüplaner für eine bis vier Wochen mit österreichischen Rezepten und Nährwerten. Sucht die Zutaten bei Spar und Billa und stellt die günstigste Einkaufsliste zusammen. Für Hofer rechnet er mit Richtwerten. Zum Selbstbetreiben."
+provider:
+  name: "tsimhofer"
+  level: community
+commercial: false
+ai: false
+urls:
+  home: https://github.com/tsimhofer/austrian-meal-scout
+  repo: https://github.com/tsimhofer/austrian-meal-scout
+access:
+  auth: none
+region: AT
+tags:
+  - lebensmittel
+  - ernährung
+  - preise
+  - self-hosted
+keywords:
+  - speiseplan
+  - rezepte
+  - einkaufsliste
+  - meal planner
+  - recipes
+  - grocery prices
+  - nutrition
+  - dotnet
+since: 2026
+provenance:
+  source: github
+  generated: llm
+  added: 2026-12-25

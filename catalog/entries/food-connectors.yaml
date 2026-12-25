@@ -1,0 +1,40 @@
+id: food-connectors
+name: "food-connectors"
+type: project
+summary: "Python-Werkzeug, das Lebensmitteldaten österreichischer Händler in ein einheitliches Format bringt: Preise, Nährwerte, Hersteller und Herkunft. Nutzbar als Kommandozeilenprogramm und MCP-Server. Welche Quellen gerade funktionieren, steht in einer Statustabelle."
+provider:
+  name: "servas-ai"
+  level: community
+commercial: false
+ai: true
+urls:
+  home: https://github.com/servas-ai/food-connectors
+  repo: https://github.com/servas-ai/food-connectors
+access:
+  auth: none
+  license: MIT
+  formats:
+    - JSON
+    - MCP
+region: AT
+tags:
+  - lebensmittel
+  - preise
+  - mcp
+  - cli
+  - python
+keywords:
+  - nährwerte
+  - fertiggerichte
+  - supermarkt
+  - grocery data
+  - nutrition
+  - scraper
+  - billa penny gurkerl denns
+builds_on:
+  - heisse-preise
+since: 2026
+provenance:
+  source: github
+  generated: llm
+  added: 2026-12-25

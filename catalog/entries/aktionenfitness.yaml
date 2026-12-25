@@ -1,0 +1,34 @@
+id: aktionenfitness
+name: "AktionenFitness"
+type: project
+summary: "Liest die Aktionen von Spar, Billa, Lidl, Hofer, Penny und MPreis ein und reiht Lebensmittel nach Protein pro Euro. Bisher ein Programm für die Kommandozeile, eine Website ist geplant."
+provider:
+  name: "lp0072007"
+  level: community
+commercial: false
+ai: false
+urls:
+  home: https://github.com/lp0072007/AktionenFitness
+  repo: https://github.com/lp0072007/AktionenFitness
+access:
+  auth: none
+region: AT
+tags:
+  - lebensmittel
+  - preise
+  - ernährung
+  - aktionen
+keywords:
+  - protein
+  - fitness
+  - flugblatt
+  - angebote
+  - grocery deals
+  - protein per euro
+  - nutrition
+  - python
+since: 2026
+provenance:
+  source: github
+  generated: llm
+  added: 2026-12-25

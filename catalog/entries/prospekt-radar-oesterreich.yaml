@@ -1,0 +1,34 @@
+id: prospekt-radar-oesterreich
+name: "Prospekt-Radar Österreich"
+type: project
+summary: "Filtert aus den aktuellen Supermarktaktionen jene mit mindestens 30 Prozent Rabatt und baut daraus eine HTML-Übersicht. Mengenaktionen wie 1+1 gratis werden auf den echten Rabatt umgerechnet. Läuft lokal für den privaten Einkauf."
+provider:
+  name: "crystalclear99"
+  level: community
+commercial: false
+ai: false
+urls:
+  home: https://github.com/crystalclear99/prospekt-radar
+  repo: https://github.com/crystalclear99/prospekt-radar
+access:
+  auth: none
+region: AT
+tags:
+  - lebensmittel
+  - preise
+  - aktionen
+  - python
+keywords:
+  - flugblatt
+  - prospekte
+  - rabatt
+  - angebote
+  - grocery deals
+  - discounts
+  - leaflets
+  - supermarkt
+since: 2026
+provenance:
+  source: github
+  generated: llm
+  added: 2026-12-25

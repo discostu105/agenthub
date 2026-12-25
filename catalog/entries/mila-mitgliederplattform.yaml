@@ -1,0 +1,36 @@
+id: mila-mitgliederplattform
+name: "MILA Mitgliederplattform"
+type: project
+summary: "Software des Wiener Mitmach-Supermarkts MILA, der seinen Mitgliedern gehört. Verwaltet Mitglieder, Schichten, Einkaufsberechtigung, Sortimentswünsche und Solidaritätsfonds."
+provider:
+  name: "MILA Mitmach-Supermarkt e.G."
+  level: community
+commercial: false
+ai: false
+urls:
+  home: https://github.com/MILA-Wien/mila-server
+  repo: https://github.com/MILA-Wien/mila-server
+  docs: https://www.mila.wien/
+access:
+  auth: none
+  license: MIT
+region: Wien
+tags:
+  - lebensmittel
+  - genossenschaft
+  - supermarkt
+  - self-hosted
+keywords:
+  - mitmach-supermarkt
+  - schichtplan
+  - mitgliederverwaltung
+  - food coop
+  - cooperative supermarket
+  - shift planning
+  - membership
+  - directus
+since: 2024
+provenance:
+  source: github
+  generated: llm
+  added: 2026-12-25

@@ -1,0 +1,40 @@
+id: marktguru-cli-mcp
+name: "marktguru CLI und MCP"
+type: project
+summary: "Durchsucht die Supermarktaktionen von marktguru in Österreich und Deutschland: auf der Kommandozeile, über eine lokale HTTP-API oder als MCP-Server. Inoffizielles Projekt ohne Verbindung zu marktguru."
+provider:
+  name: "udondan"
+  level: community
+commercial: false
+ai: true
+urls:
+  home: https://github.com/udondan/marktguru
+  repo: https://github.com/udondan/marktguru
+access:
+  auth: none
+  license: MIT
+  formats:
+    - JSON
+    - MCP
+region: AT
+tags:
+  - lebensmittel
+  - preise
+  - mcp
+  - cli
+  - aktionen
+keywords:
+  - angebote
+  - flugblatt
+  - prospekte
+  - supermarkt
+  - grocery deals
+  - leaflets
+  - command line
+  - npm
+  - docker
+since: 2026
+provenance:
+  source: github
+  generated: llm
+  added: 2026-12-25

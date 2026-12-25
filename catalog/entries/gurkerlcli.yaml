@@ -1,0 +1,36 @@
+id: gurkerlcli
+name: "gurkerlcli"
+type: project
+summary: "Kommandozeilenprogramm für den Online-Supermarkt Gurkerl: Produkte suchen, Einkaufslisten führen und den Warenkorb bearbeiten. Bestellen geht damit noch nicht. Ausgabe auch als JSON für eigene Skripte."
+provider:
+  name: "pasogott"
+  level: community
+commercial: false
+ai: false
+urls:
+  home: https://github.com/pasogott/gurkerlcli
+  repo: https://github.com/pasogott/gurkerlcli
+access:
+  auth: none
+  license: MIT
+  formats:
+    - JSON
+region: Wien
+tags:
+  - lebensmittel
+  - einkaufen
+  - cli
+  - python
+keywords:
+  - online-supermarkt
+  - warenkorb
+  - einkaufsliste
+  - command line
+  - online grocery
+  - homebrew
+  - gurkerl
+since: 2026
+provenance:
+  source: github
+  generated: llm
+  added: 2026-12-25

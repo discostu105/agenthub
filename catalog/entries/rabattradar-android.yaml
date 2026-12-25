@@ -1,0 +1,34 @@
+id: rabattradar-android
+name: "RabattRadar"
+type: project
+summary: "Android-App, die die Aktionen von Billa, Spar, Hofer, Lidl und Penny in einer durchsuchbaren Liste sammelt. Zu jedem Preis stehen die Bedingungen, etwa jö-Karte, Lidl Plus, Mindestmenge, Pfand und Gültigkeit."
+provider:
+  name: "nevermore3783"
+  level: community
+commercial: false
+ai: false
+urls:
+  home: https://github.com/nevermore3783/rabattradar
+  repo: https://github.com/nevermore3783/rabattradar
+access:
+  auth: none
+region: AT
+tags:
+  - lebensmittel
+  - preise
+  - mobile-app
+  - aktionen
+keywords:
+  - android
+  - angebote
+  - flugblatt
+  - kundenkarte
+  - grocery deals
+  - leaflets
+  - supermarkt
+  - pfand
+since: 2026
+provenance:
+  source: github
+  generated: llm
+  added: 2026-12-25

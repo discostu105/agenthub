@@ -1,0 +1,33 @@
+id: wiener-supermarkt-angebote
+name: "Wiener Supermarkt-Angebote"
+type: project
+summary: "Sammelt die wöchentlichen Aktionen der Wiener Supermärkte aus marktguru und zeigt sie in einer filterbaren Übersicht im Browser. Zum Selbstbetreiben mit Python."
+provider:
+  name: "blingr"
+  level: community
+commercial: false
+ai: false
+urls:
+  home: https://github.com/blingr/offers
+  repo: https://github.com/blingr/offers
+access:
+  auth: none
+region: Wien
+tags:
+  - lebensmittel
+  - preise
+  - aktionen
+  - self-hosted
+keywords:
+  - flugblatt
+  - angebote
+  - supermarkt
+  - vienna
+  - grocery deals
+  - weekly offers
+  - dashboard
+since: 2026
+provenance:
+  source: github
+  generated: llm
+  added: 2026-12-25

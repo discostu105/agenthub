@@ -1,0 +1,37 @@
+id: gspart-vorarlberg
+name: "Gspart! Vorarlberg"
+type: project
+summary: "Preistracker für Vorarlberg: Spritpreise, Heizöl, Pellets, Strom- und Gastarife sowie die Online-Preise von Billa, dm und Bipa. Mit Preisverlauf, Merkliste und Preisalarm. Spar, Hofer, Lidl und andere sind nur verlinkt."
+provider:
+  name: "jessehaemmerle"
+  level: community
+commercial: false
+ai: false
+urls:
+  home: https://jessehaemmerle.github.io/price-tracker/
+  repo: https://github.com/jessehaemmerle/price-tracker
+access:
+  auth: none
+  license: GPL-3.0
+region: Vorarlberg
+tags:
+  - preise
+  - spritpreise
+  - lebensmittel
+  - energie
+keywords:
+  - heizöl
+  - pellets
+  - strompreis
+  - drogerie
+  - fuel prices
+  - price tracker
+  - price alert
+  - grocery
+builds_on:
+  - e-control-spritpreisrechner
+since: 2026
+provenance:
+  source: github
+  generated: llm
+  added: 2026-12-25

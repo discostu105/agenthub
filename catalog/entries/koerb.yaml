@@ -1,0 +1,36 @@
+id: koerb
+name: "Körb"
+type: project
+summary: "Android-App, die Supermarktpreise nach Bundesland vergleicht und beobachtet. Mit Barcode-Scan, Mehrkaufaktionen und dem günstigsten Geschäft für den ganzen Korb. Läuft ohne Konto und Server am Handy. Frühe Version, als APK im Repository zu haben."
+provider:
+  name: "Brueggy"
+  level: community
+commercial: false
+ai: false
+urls:
+  home: https://github.com/Brueggy/koerb
+  repo: https://github.com/Brueggy/koerb
+access:
+  auth: none
+  license: PolyForm Noncommercial 1.0.0
+region: AT
+tags:
+  - lebensmittel
+  - preise
+  - mobile-app
+  - supermarkt
+keywords:
+  - android
+  - barcode
+  - preisvergleich
+  - bundesland
+  - grocery prices
+  - price tracker
+  - billa mpreis penny
+builds_on:
+  - heisse-preise
+since: 2026
+provenance:
+  source: github
+  generated: llm
+  added: 2026-12-25

@@ -1,0 +1,38 @@
+id: heisse-preise
+name: "Heisse Preise"
+type: data-service
+summary: "Preisvergleich mit Preisverlauf für Lebensmittel und Drogerieartikel in Österreich, bei Billa und Spar zurück bis 2017. Die Rohdaten gibt es als JSON. Laufend aktualisiert wird im Dezember 2026 nur noch Billa, bei Spar enden die Daten im September 2026, bei den anderen Händlern früher."
+provider:
+  name: "Mario Zechner"
+  level: community
+commercial: false
+ai: false
+urls:
+  home: https://heisse-preise.io/
+  repo: https://github.com/badlogic/heissepreise
+access:
+  auth: none
+  license: MIT
+  formats:
+    - JSON
+region: AT
+tags:
+  - lebensmittel
+  - preise
+  - open-data
+  - supermarkt
+  - inflation
+keywords:
+  - lebensmittelpreise
+  - preisverlauf
+  - preisvergleich
+  - grocery prices
+  - price history
+  - supermarket
+  - dataset
+  - billa spar hofer lidl
+since: 2023
+provenance:
+  source: github
+  generated: llm
+  added: 2026-12-25

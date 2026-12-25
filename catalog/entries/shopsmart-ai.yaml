@@ -1,0 +1,35 @@
+id: shopsmart-ai
+name: "ShopSmart AI"
+type: project
+summary: "Erstellt Einkaufslisten und Speisepläne für ein festes Budget mit Produkten von Billa und Hofer. Das Sprachmodell wählt nur die Produkte aus, Preise und Summen rechnet der Server aus einem Katalog mit Stichtag."
+provider:
+  name: "IvanSytnik"
+  level: community
+commercial: false
+ai: true
+urls:
+  home: https://shopsmart.sytnik-studio.com/
+  repo: https://github.com/IvanSytnik/shopsmart-ai
+access:
+  auth: none
+  license: MIT
+region: AT
+tags:
+  - lebensmittel
+  - einkaufen
+  - ki
+  - ernährung
+keywords:
+  - einkaufsliste
+  - speiseplan
+  - budget
+  - meal plan
+  - shopping list
+  - grocery
+  - llm
+  - openai
+since: 2025
+provenance:
+  source: github
+  generated: llm
+  added: 2026-12-25

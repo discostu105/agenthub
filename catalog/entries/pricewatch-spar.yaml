@@ -1,0 +1,34 @@
+id: pricewatch-spar
+name: "Pricewatch"
+type: data-service
+summary: "Sammelt automatisch die Preise von Spar in Österreich und zeigt den Verlauf je Produkt auf einer Website. Die Daten liegen offen im Repository. Trotz des allgemeinen Namens ist bisher nur Spar enthalten. Eine Lizenz ist nicht angegeben."
+provider:
+  name: "Lyzev"
+  level: community
+commercial: false
+ai: false
+urls:
+  home: https://lyzev.dev/pricewatch/
+  repo: https://github.com/Lyzev/pricewatch
+access:
+  auth: none
+  formats:
+    - JSONL
+region: AT
+tags:
+  - lebensmittel
+  - preise
+  - supermarkt
+keywords:
+  - preisverlauf
+  - lebensmittelpreise
+  - spar
+  - price history
+  - grocery prices
+  - supermarket
+  - dataset
+since: 2026
+provenance:
+  source: github
+  generated: llm
+  added: 2026-12-25
