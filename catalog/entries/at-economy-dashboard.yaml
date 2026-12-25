@@ -1,0 +1,40 @@
+id: at-economy-dashboard
+name: "Austrian Economy Dashboard"
+type: project
+summary: "Privates Dashboard zur österreichischen Wirtschaft: Wachstum, Arbeitsmarkt, Inflation, Tourismus, Wohnen und Staatsfinanzen im Vergleich mit Deutschland, Italien und dem Euroraum. Holt die Daten täglich von Eurostat, Statistik Austria und EZB. Jedes Diagramm gibt es auch als CSV. Auf Englisch."
+provider:
+  name: "Stefan Girstmair"
+  level: community
+commercial: false
+ai: false
+urls:
+  home: https://stefangirstmair.github.io/at-economy-dashboard/
+  repo: https://github.com/stefangirstmair/at-economy-dashboard
+access:
+  auth: none
+  license: CC BY 4.0
+  formats:
+    - CSV
+region: AT
+tags:
+  - wirtschaft
+  - konjunktur
+  - visualisierung
+  - arbeitsmarkt
+keywords:
+  - bruttoinlandsprodukt
+  - inflation
+  - arbeitslosigkeit
+  - löhne
+  - economy dashboard
+  - gdp
+  - unemployment
+  - house prices
+  - euro area
+builds_on:
+  - statistik-austria-ogd
+since: 2026
+provenance:
+  source: github
+  generated: llm
+  added: 2026-12-25

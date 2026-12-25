@@ -1,0 +1,35 @@
+id: edikte-analytics
+name: "edikte-analytics"
+type: project
+summary: "Sammelt gerichtliche Versteigerungen von Immobilien aus der Ediktsdatei und verfolgt jedes Verfahren bis zum Ende. So entsteht ein Archiv der erzielten Preise mit Karte, Vergleichen und Preisschätzung. Die öffentliche Demo war Ende 2026 nicht erreichbar, der Code ist offen einsehbar."
+provider:
+  name: "abdallahtawheed"
+  level: community
+commercial: false
+ai: false
+urls:
+  home: https://github.com/abdallahtawheed/edikte-analytics
+  repo: https://github.com/abdallahtawheed/edikte-analytics
+access:
+  auth: none
+region: AT
+tags:
+  - justiz
+  - immobilien
+  - preise
+  - python
+keywords:
+  - zwangsversteigerung
+  - versteigerung
+  - edikte
+  - immobilienpreise
+  - judicial auction
+  - foreclosure
+  - property prices
+  - data pipeline
+  - dbt
+since: 2026
+provenance:
+  source: github
+  generated: llm
+  added: 2026-12-25

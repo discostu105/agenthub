@@ -1,0 +1,35 @@
+id: praktikum-finder
+name: "Praktikum-Finder"
+type: project
+summary: "Python-Programm, das karriere.at nach Praktika und Jobs in Österreich durchsucht und nur neue Treffer in eine Liste für Excel schreibt. Gesucht wird nach Profilen in einfachen Textdateien, einige Beispiele sind dabei. Die Anleitung setzt keine Programmierkenntnisse voraus."
+provider:
+  name: "FatjonHani"
+  level: community
+commercial: false
+ai: false
+urls:
+  home: https://github.com/FatjonHani/Praktikum-Finder
+  repo: https://github.com/FatjonHani/Praktikum-Finder
+access:
+  auth: none
+  formats:
+    - CSV
+region: AT
+tags:
+  - jobs
+  - arbeitsmarkt
+  - python
+keywords:
+  - praktikum
+  - jobsuche
+  - karriere.at
+  - stellenangebote
+  - htl
+  - internship
+  - job search
+  - scraper
+since: 2026
+provenance:
+  source: github
+  generated: llm
+  added: 2026-12-25

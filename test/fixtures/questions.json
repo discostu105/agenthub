@@ -10,7 +10,7 @@
     ["Leihräder Wien frei", ["nextbike-gbfs"]],
     ["Ausschreibungen Österreich", ["ted-ausschreibungen"]],
     ["Luftqualität", ["umweltbundesamt-ozon"]],
-    ["Insolvenzen", ["justiz-ediktsdatei"]],
+    ["Insolvenzen", ["insolvenzdatei", "justiz-ediktsdatei"]],
     ["Denkmalschutz", ["bda-denkmalliste"]],
     ["historische Zeitungen", ["onb-labs"]],
     ["elektronische Rechnung Bund", ["e-rechnung-bund"]],

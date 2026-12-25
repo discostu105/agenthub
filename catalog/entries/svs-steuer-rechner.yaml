@@ -1,0 +1,35 @@
+id: svs-steuer-rechner
+name: "SVS- und Steuerrechner für Neue Selbständige"
+type: project
+summary: "Schätzt für Neue Selbständige in Österreich aus dem Gewinn die SVS-Beiträge, die Einkommensteuer und was netto bleibt, mit den Werten für 2026 oder 2027. Für Gewerbetreibende, Kammerberufe und Landwirtschaft passt der Rechner nicht."
+provider:
+  name: "chris-lep"
+  level: community
+commercial: false
+ai: false
+urls:
+  home: https://chris-lep.github.io/svs-steuer-rechner/
+  repo: https://github.com/chris-lep/svs-steuer-rechner
+access:
+  auth: none
+  license: MIT
+region: AT
+tags:
+  - steuern
+  - sozialversicherung
+  - selbständig
+keywords:
+  - neue selbständige
+  - svs
+  - einkommensteuer
+  - freiberuflich
+  - honorar
+  - self-employed
+  - freelancer
+  - income tax calculator
+  - social insurance
+since: 2026
+provenance:
+  source: github
+  generated: llm
+  added: 2026-12-25

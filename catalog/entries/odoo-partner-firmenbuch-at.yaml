@@ -1,0 +1,38 @@
+id: odoo-partner-firmenbuch-at
+name: "Odoo Partner Firmenbuch AT"
+type: project
+summary: "Erweiterung für Odoo 19, die Firmenkontakte mit dem Firmenbuch abgleicht und Adressen gegen das Adressregister prüft. Warnt bei Insolvenz, Sanierung, Liquidation oder Löschung eines Kunden und bewertet den letzten Jahresabschluss. Braucht einen kostenlosen Schlüssel von JustizOnline."
+provider:
+  name: "Biricon IT Services GmbH"
+  level: community
+commercial: false
+ai: false
+urls:
+  home: https://github.com/Alex0176/odoo-partner-firmenbuch-at
+  repo: https://github.com/Alex0176/odoo-partner-firmenbuch-at
+access:
+  auth: none
+  license: LGPL-3.0
+region: AT
+tags:
+  - firmenbuch
+  - unternehmen
+  - insolvenz
+  - erp
+keywords:
+  - odoo
+  - kundendaten
+  - bonität
+  - jahresabschluss
+  - adressprüfung
+  - insolvency alert
+  - company register
+  - address validation
+  - erp addon
+builds_on:
+  - firmenbuch-hvd
+since: 2026
+provenance:
+  source: github
+  generated: llm
+  added: 2026-12-25

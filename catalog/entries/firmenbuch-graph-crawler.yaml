@@ -1,0 +1,36 @@
+id: firmenbuch-graph-crawler
+name: "Firmenbuch Graph Crawler"
+type: project
+summary: "Liest Firmenseiten von evi.gv.at aus und baut daraus einen Graphen aus Unternehmen, Personen und Beteiligungen in Neo4j. Mit REST-API und einer Oberfläche, in der man sich von Firma zu Firma klickt. Zum Selbstbetreiben mit Python und Docker."
+provider:
+  name: "frocentus"
+  level: community
+commercial: false
+ai: false
+urls:
+  home: https://github.com/frocentus/firmenbuch-crawler
+  repo: https://github.com/frocentus/firmenbuch-crawler
+access:
+  auth: none
+region: AT
+tags:
+  - firmenbuch
+  - unternehmen
+  - visualisierung
+  - python
+keywords:
+  - firmengeflecht
+  - beteiligungen
+  - geschäftsführer
+  - gesellschafter
+  - company network
+  - ownership graph
+  - neo4j
+  - crawler
+builds_on:
+  - evi-gv-at
+since: 2026
+provenance:
+  source: github
+  generated: llm
+  added: 2026-12-25

@@ -1,0 +1,33 @@
+id: insolvenzdatei
+name: "Insolvenzdatei: Insolvenzen und Konkurse"
+type: data-service
+summary: "Amtliches Verzeichnis der gerichtlichen Insolvenzen in Österreich, von Firmen und Privatpersonen, Teil der Ediktsdatei. Suche nach Name, Aktenzeichen, Firmenbuchnummer, Bundesland und Datum, kostenlos und ohne Anmeldung. Eine offene Schnittstelle für Insolvenzeröffnungen gibt es nicht, nur diese Website."
+provider:
+  name: "Bundesministerium für Justiz"
+  level: bund
+commercial: false
+ai: false
+urls:
+  home: https://edikte.justiz.gv.at/edikte/id/idedi8.nsf/suche!OpenForm&subf=v
+access:
+  auth: none
+region: AT
+tags:
+  - insolvenz
+  - justiz
+  - unternehmen
+  - recht
+keywords:
+  - insolvenzen
+  - konkurs
+  - sanierungsverfahren
+  - privatkonkurs
+  - pleite
+  - ediktsdatei
+  - schuldner
+  - insolvency register
+  - bankruptcy
+provenance:
+  source: seed
+  generated: llm
+  added: 2026-12-25

@@ -1,0 +1,41 @@
+id: insolvenz-radar
+name: "Insolvenz-Radar API"
+type: api
+summary: "REST-API mit Insolvenzverfahren aus Deutschland und Österreich, täglich aktualisiert. Die österreichischen Daten stammen aus der Ediktsdatei und sind mit Firmenbuchangaben und Bilanzkennzahlen ergänzt. Kostet ab 25 Euro im Monat, sieben Tage lassen sich gratis testen. Der Anbieter sitzt in Potsdam."
+provider:
+  name: "Optiba GmbH"
+  level: unternehmen
+commercial: true
+ai: false
+urls:
+  home: https://insolvenz-radar.de/en/insolvency-api/
+  docs: https://insolvenz-radar.de/api/
+api:
+  endpoint: https://api.insolvenz-radar.de/v1/at/cases/search
+  note: "Österreichische Verfahren liegen unter /at/, ein Datensatz je Verfahren. Der Schlüssel kommt in die Kopfzeile X-API-Key. Filter zum Beispiel state=Tirol, last_published_from und last_published_to. Je nach Tarif 75 bis 1.000 Anfragen pro Tag."
+  evidence:
+    kind: official
+    url: https://insolvenz-radar.de/api/
+access:
+  auth: api-key
+  formats:
+    - JSON
+region: AT
+tags:
+  - insolvenz
+  - unternehmen
+  - wirtschaft
+keywords:
+  - konkurs
+  - sanierungsverfahren
+  - bonität
+  - insolvency api
+  - bankruptcy data
+  - rest api
+  - deutschland
+builds_on:
+  - insolvenzdatei
+provenance:
+  source: seed
+  generated: llm
+  added: 2026-12-25

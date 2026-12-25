@@ -1,0 +1,35 @@
+id: abm-economy-austria
+name: "Agentenmodell der österreichischen Wirtschaft"
+type: project
+summary: "Baut ein veröffentlichtes agentenbasiertes Modell der österreichischen Volkswirtschaft (Poledna und andere, 2022) in Python nach. Es simuliert Haushalte, Firmen und Staat, um das BIP vorherzusagen. Forschungscode mit wenig Dokumentation, in Arbeit."
+provider:
+  name: "cormach"
+  level: community
+commercial: false
+ai: false
+urls:
+  home: https://github.com/cormach/abm_economy_austria
+  repo: https://github.com/cormach/abm_economy_austria
+access:
+  auth: none
+  license: CC0-1.0
+region: AT
+tags:
+  - wirtschaft
+  - forschung
+  - simulation
+  - python
+keywords:
+  - volkswirtschaft
+  - konjunkturprognose
+  - bruttoinlandsprodukt
+  - agent-based model
+  - economic forecasting
+  - macroeconomics
+  - mesa
+  - simulation
+since: 2023
+provenance:
+  source: github
+  generated: llm
+  added: 2026-12-25

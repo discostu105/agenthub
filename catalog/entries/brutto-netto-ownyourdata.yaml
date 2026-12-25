@@ -1,0 +1,35 @@
+id: brutto-netto-ownyourdata
+name: "Brutto/Netto-Rechner von OwnYourData"
+type: project
+summary: "Brutto-Netto-Rechner für unselbständig Beschäftigte in Österreich, der nur im Browser rechnet und keine Eingaben überträgt. Für 2026 mit dem Rechner des Finanzministeriums abgeglichen, die Werte für 2027 sind vorläufig. Rechnet auch von netto auf brutto."
+provider:
+  name: "OwnYourData"
+  level: community
+commercial: false
+ai: false
+urls:
+  home: https://brutto-netto.ownyourdata.eu/
+  repo: https://github.com/OwnYourData/app-brutto_netto
+access:
+  auth: none
+  license: Apache-2.0
+region: AT
+tags:
+  - gehalt
+  - steuern
+  - sozialversicherung
+  - datenschutz
+keywords:
+  - brutto netto
+  - lohnsteuer
+  - nettogehalt
+  - pendlerpauschale
+  - familienbonus
+  - salary calculator
+  - gross net
+  - income tax
+since: 2018
+provenance:
+  source: github
+  generated: llm
+  added: 2026-12-25

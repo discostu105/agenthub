@@ -1,0 +1,34 @@
+id: karriere-at-job-analyse
+name: "Analyse von Stelleninseraten auf karriere.at"
+type: project
+summary: "Sammelt Stelleninserate von karriere.at und wertet aus, welche Begriffe und Fähigkeiten darin vorkommen. Die Auswertung mit AWS-Sprachdiensten lief über etwa 300 Inserate, der Code zum Sammeln wird weiterentwickelt."
+provider:
+  name: "me9hanics"
+  level: community
+commercial: false
+ai: true
+urls:
+  home: https://github.com/me9hanics/AWS-job-posting-analysis
+  repo: https://github.com/me9hanics/AWS-job-posting-analysis
+access:
+  auth: none
+region: AT
+tags:
+  - jobs
+  - arbeitsmarkt
+  - python
+keywords:
+  - stelleninserate
+  - kompetenzen
+  - textanalyse
+  - karriere.at
+  - job postings
+  - skills
+  - nlp
+  - scraper
+  - aws comprehend
+since: 2024
+provenance:
+  source: github
+  generated: llm
+  added: 2026-12-25

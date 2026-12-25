@@ -1,0 +1,31 @@
+id: ksv1870-insolvenzfaelle
+name: "KSV1870 Insolvenzfälle"
+type: data-service
+summary: "Laufende Liste neuer Firmeninsolvenzen in Österreich vom Kreditschutzverband von 1870, nach Tagen geordnet und nach Bundesland, Eröffnung und Anmeldefrist filterbar. Frei lesbar auf der Website, eine Schnittstelle oder ein Download ist nicht angegeben."
+provider:
+  name: "KSV1870"
+  level: unternehmen
+ai: false
+urls:
+  home: https://www.ksv.at/presse/insolvenzfaelle
+access:
+  auth: none
+region: AT
+tags:
+  - insolvenz
+  - unternehmen
+  - wirtschaft
+keywords:
+  - insolvenzen
+  - firmenpleiten
+  - konkurs
+  - gläubigerschutz
+  - anmeldefrist
+  - kreditschutzverband
+  - insolvency cases
+  - bankruptcies
+  - creditors
+provenance:
+  source: seed
+  generated: llm
+  added: 2026-12-25

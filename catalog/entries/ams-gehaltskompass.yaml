@@ -1,0 +1,32 @@
+id: ams-gehaltskompass
+name: "AMS Gehaltskompass"
+type: data-service
+summary: "Einstiegsgehälter für fast 1.800 Berufe in Österreich, brutto und nach Ausbildung oder Berufsbereich filterbar. Die Werte beruhen auf den Mindestgehältern der Kollektivverträge, Stand 2025, und werden etwa alle drei Jahre erneuert."
+provider:
+  name: "Arbeitsmarktservice Österreich"
+  level: bund
+commercial: false
+ai: false
+urls:
+  home: https://www.gehaltskompass.at/
+access:
+  auth: none
+region: AT
+tags:
+  - gehalt
+  - arbeitsmarkt
+  - berufe
+keywords:
+  - einstiegsgehalt
+  - lohn
+  - bruttogehalt
+  - kollektivvertrag
+  - mindestgehalt
+  - verdienst
+  - salary
+  - entry-level salary
+  - wages
+provenance:
+  source: seed
+  generated: llm
+  added: 2026-12-25

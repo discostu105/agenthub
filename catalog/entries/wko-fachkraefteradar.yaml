@@ -1,0 +1,31 @@
+id: wko-fachkraefteradar
+name: "WKO Fachkräfteradar"
+type: data-service
+summary: "Jährliche Unternehmensbefragung der Wirtschaftskammer zum Fachkräftemangel in Österreich, mit Karte nach Regionen und Angaben zu den Folgen für die Betriebe. Die Zahlen zeigen die Einschätzung der befragten Unternehmen, keine amtliche Statistik."
+provider:
+  name: "Wirtschaftskammer Österreich"
+  level: bund
+commercial: false
+ai: false
+urls:
+  home: https://www.wko.at/fachkraefte/fachkraefteradar
+access:
+  auth: none
+region: AT
+tags:
+  - arbeitsmarkt
+  - wirtschaft
+  - unternehmen
+keywords:
+  - fachkräftemangel
+  - mangelberufe
+  - umfrage
+  - arbeitskräfte
+  - offene stellen
+  - skills shortage
+  - labour shortage
+  - employer survey
+provenance:
+  source: seed
+  generated: llm
+  added: 2026-12-25

@@ -1,0 +1,41 @@
+id: justiz-insolvenzverwalter
+name: "Insolvenzverwalter und Restrukturierungsbeauftragte: offene Schnittstelle"
+type: api
+summary: "Amtliche Listen der Personen, die Gerichte in Österreich als Insolvenzverwalter, Restrukturierungsbeauftragte oder Verwalter in Exekutionssachen bestellen können. Als JSON abrufbar oder über die Suche auf JustizOnline. Die Einträge pflegen die Personen selbst."
+provider:
+  name: "Bundesministerium für Justiz"
+  level: bund
+commercial: false
+ai: false
+urls:
+  home: https://justizonline.gv.at/jop/web/exl-suche/iv
+  docs: https://justizonline.gv.at/jop/web/iwg
+api:
+  endpoint: https://justizonline.gv.at/jop/api/v1/qualified-persons/{art}
+  note: "Den Schlüssel gibt es über JustizOnline, er kommt in die Kopfzeile X-Api-Key. art ist iv für Insolvenzverwaltung, ev für Verwaltung in Exekutionssachen oder rb für Restrukturierungsbeauftragte. Mit /{addressCode} kommt eine einzelne Person."
+  docs_note: "OpenAPI-Beschreibung ohne Anmeldung: https://justizonline.gv.at/jop/service/dis/v1/iwg/register/download/IV"
+  evidence:
+    kind: official
+    url: https://justizonline.gv.at/jop/web/iwg
+access:
+  auth: registration
+  formats:
+    - JSON
+region: AT
+tags:
+  - insolvenz
+  - justiz
+  - recht
+keywords:
+  - insolvenzverwalter
+  - masseverwalter
+  - restrukturierung
+  - exekution
+  - konkurs
+  - insolvency administrator
+  - bankruptcy trustee
+  - restructuring officer
+provenance:
+  source: seed
+  generated: llm
+  added: 2026-12-25

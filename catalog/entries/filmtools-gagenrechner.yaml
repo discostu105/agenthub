@@ -1,0 +1,35 @@
+id: filmtools-gagenrechner
+name: "Filmtools"
+type: project
+summary: "Werkzeuge für Filmschaffende in Österreich. Der Gagenrechner prüft, ob eine Wochengage dem Kollektivvertrag entspricht, der ab Juli 2026 gilt. Dazu kommen Stundenliste und CO₂-Rechner. Kostenlos und ohne Anmeldung im Browser."
+provider:
+  name: "danielsteinbach"
+  level: community
+commercial: false
+ai: false
+urls:
+  home: https://danielsteinbach.github.io/filmtools/
+  repo: https://github.com/danielsteinbach/filmtools
+access:
+  auth: none
+region: AT
+tags:
+  - gehalt
+  - film
+  - arbeitsrecht
+keywords:
+  - gage
+  - kollektivvertrag
+  - filmschaffende
+  - überstunden
+  - mindestgage
+  - film crew
+  - collective agreement
+  - wage calculator
+builds_on:
+  - kollektivvertrag-at
+since: 2026
+provenance:
+  source: github
+  generated: llm
+  added: 2026-12-25

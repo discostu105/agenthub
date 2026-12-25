@@ -1,0 +1,35 @@
+id: pay-check-lohnrechner
+name: "Pay-Check"
+type: project
+summary: "Hilft beim Prüfen des Lohnzettels, wenn man auf Montage, auf Reise oder im Schichtdienst arbeitet. Man trägt die Arbeitstage in einen Kalender ein und sieht den voraussichtlichen Lohn mit Zuschlägen, Zulagen und geschätztem Netto nach österreichischem Recht. Läuft im Browser ohne Konto."
+provider:
+  name: "Paul-Rafael Hasan-Man"
+  level: community
+commercial: false
+ai: false
+urls:
+  home: https://paul-rafael.github.io/pay-check/
+  repo: https://github.com/paul-rafael/pay-check
+access:
+  auth: none
+  license: PolyForm Noncommercial 1.0.0
+region: AT
+tags:
+  - gehalt
+  - arbeitsrecht
+  - steuern
+keywords:
+  - lohnzettel
+  - montage
+  - schichtarbeit
+  - zulagen
+  - überstunden
+  - zeitausgleich
+  - payslip check
+  - shift work
+  - overtime
+since: 2026
+provenance:
+  source: github
+  generated: llm
+  added: 2026-12-25

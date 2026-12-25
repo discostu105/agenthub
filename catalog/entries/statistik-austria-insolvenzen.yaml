@@ -1,0 +1,38 @@
+id: statistik-austria-insolvenzen
+name: "Registrierungen und Insolvenzen"
+type: data-service
+summary: "Amtliche Quartalszahlen zu Unternehmensinsolvenzen und neu registrierten Unternehmen in Österreich, nach Wirtschaftsbereichen ab 2019. Erscheint etwa 40 Tage nach Quartalsende. Tabellen als ODS, eigene Abfragen in STATcube. Grundlage der Insolvenzzahlen ist die Ediktsdatei."
+provider:
+  name: "Statistik Austria"
+  level: bund
+commercial: false
+ai: false
+urls:
+  home: https://www.statistik.at/statistiken/industrie-bau-handel-und-dienstleistungen/unternehmensdemografie/registrierungen-und-insolvenzen
+  docs: https://statcube.at/statcube/opendatabase?id=deinsolv
+access:
+  auth: none
+  formats:
+    - ODS
+region: AT
+tags:
+  - insolvenz
+  - unternehmen
+  - wirtschaft
+  - statistik
+keywords:
+  - insolvenzstatistik
+  - insolvenzen
+  - firmenpleiten
+  - unternehmensgründungen
+  - neugründungen
+  - konkurs
+  - insolvency statistics
+  - bankruptcies
+  - business registrations
+builds_on:
+  - insolvenzdatei
+provenance:
+  source: seed
+  generated: llm
+  added: 2026-12-25

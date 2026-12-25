@@ -1,0 +1,39 @@
+id: oenb-r-paket
+name: "oenb (R-Paket)"
+type: project
+summary: "R-Paket für den Statistik-Webservice der Oesterreichischen Nationalbank. Damit lassen sich die Datensätze der OeNB auflisten, durchsuchen und direkt in R laden. Auf CRAN erhältlich."
+provider:
+  name: "Franz X. Mohr"
+  level: community
+commercial: false
+ai: false
+urls:
+  home: https://github.com/franzmohr/oenb
+  repo: https://github.com/franzmohr/oenb
+  docs: https://cran.r-project.org/package=oenb
+access:
+  auth: none
+  license: GPL-2.0-or-later
+region: AT
+tags:
+  - wirtschaft
+  - finanzen
+  - statistik
+  - r
+keywords:
+  - nationalbank
+  - zinsen
+  - kredite
+  - zeitreihen
+  - cran
+  - central bank
+  - interest rates
+  - time series
+  - r package
+builds_on:
+  - oenb-statistik-webservice
+since: 2020
+provenance:
+  source: github
+  generated: llm
+  added: 2026-12-25

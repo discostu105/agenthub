@@ -1,0 +1,39 @@
+id: oenb-python-paket
+name: "oenb (Python-Paket)"
+type: project
+summary: "Python-Paket für den Statistik-Webservice der Oesterreichischen Nationalbank, das Gegenstück zum R-Paket oenb. Listet Datensätze und Reihen auf und lädt sie, ohne die Werte zu verändern. Eine Anmeldung ist nicht nötig."
+provider:
+  name: "Franz X. Mohr"
+  level: community
+commercial: false
+ai: false
+urls:
+  home: https://github.com/franzmohr/oenb-py
+  repo: https://github.com/franzmohr/oenb-py
+  docs: https://pypi.org/project/oenb/
+access:
+  auth: none
+  license: MIT
+region: AT
+tags:
+  - wirtschaft
+  - finanzen
+  - statistik
+  - python
+keywords:
+  - nationalbank
+  - zinsen
+  - kredite
+  - zeitreihen
+  - pypi
+  - central bank
+  - interest rates
+  - time series
+  - python package
+builds_on:
+  - oenb-statistik-webservice
+since: 2026
+provenance:
+  source: github
+  generated: llm
+  added: 2026-12-25

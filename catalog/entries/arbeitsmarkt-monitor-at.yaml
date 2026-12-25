@@ -1,0 +1,35 @@
+id: arbeitsmarkt-monitor-at
+name: "Arbeitsmarkt Monitor"
+type: project
+summary: "Zeigt die Arbeitslosigkeit in Österreich seit 2019 nach Bundesland, Bezirk, Ausbildung, Alter und Branche, dazu offene Stellen und den EU-Vergleich. Lädt die offenen Daten von AMS und Eurostat täglich neu und erklärt offen, wie gerechnet wird. Diagramme lassen sich einbetten."
+provider:
+  name: "Philip Reitsperger"
+  level: community
+commercial: false
+ai: false
+urls:
+  home: https://arbeitsmarkt-monitor.at/
+  docs: https://arbeitsmarkt-monitor.at/methodik/
+access:
+  auth: none
+region: AT
+tags:
+  - arbeitsmarkt
+  - statistik
+  - visualisierung
+  - open-data
+keywords:
+  - arbeitslosigkeit
+  - arbeitslose
+  - dashboard
+  - langzeitarbeitslose
+  - bezirke
+  - unemployment
+  - labour market dashboard
+  - eurostat
+builds_on:
+  - ams-arbeitsmarktdatenbank
+provenance:
+  source: seed
+  generated: llm
+  added: 2026-12-25

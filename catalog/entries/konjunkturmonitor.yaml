@@ -1,0 +1,38 @@
+id: konjunkturmonitor
+name: "Konjunkturmonitor"
+type: data-service
+summary: "86 Reihen zur Wirtschaftslage in Österreich in einem Datensatz: Arbeitsmarkt, Bau, Industrie, Handel, Außenhandel, Preise, Tourismus, Verkehr und BIP. Auf der Website als Dashboard, als offene Daten unter data.statistik.gv.at/data/OGD_konjunkturmonitor_KonMon_1.csv und in STATcube."
+provider:
+  name: "Statistik Austria"
+  level: bund
+commercial: false
+ai: false
+urls:
+  home: https://www.statistik.at/services/tools/wirtschaftsdaten/konjunkturmonitor
+  docs: https://www.data.gv.at/datasets/8301f517-9855-30e4-9f0a-add2645e1ef4
+access:
+  auth: none
+  license: CC BY 4.0
+  formats:
+    - CSV
+    - JSON
+region: AT
+tags:
+  - wirtschaft
+  - konjunktur
+  - statistik
+  - open-data
+keywords:
+  - bruttoinlandsprodukt
+  - bip
+  - inflation
+  - produktion
+  - außenhandel
+  - zeitreihen
+  - economic indicators
+  - gdp
+  - time series
+provenance:
+  source: seed
+  generated: llm
+  added: 2026-12-25

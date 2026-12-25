@@ -1,0 +1,31 @@
+id: ams-alle-jobs
+name: "alle jobs: Stellensuche des AMS"
+type: data-service
+summary: "Stellensuche des Arbeitsmarktservice für ganz Österreich, ohne Anmeldung nutzbar. Zeigt die beim AMS gemeldeten Stellen und Inserate aus weiteren Quellen. Eine öffentlich beschriebene Schnittstelle gibt es nicht."
+provider:
+  name: "Arbeitsmarktservice Österreich"
+  level: bund
+commercial: false
+ai: false
+urls:
+  home: https://jobs.ams.at/public/emps/
+access:
+  auth: none
+region: AT
+tags:
+  - arbeitsmarkt
+  - jobs
+  - berufe
+keywords:
+  - jobsuche
+  - stellenangebote
+  - offene stellen
+  - jobbörse
+  - inserate
+  - job search
+  - job board
+  - vacancies
+provenance:
+  source: seed
+  generated: llm
+  added: 2026-12-25

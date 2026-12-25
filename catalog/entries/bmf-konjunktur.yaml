@@ -1,0 +1,32 @@
+id: bmf-konjunktur
+name: "Aktuelle Konjunktur in Österreich"
+type: data-service
+summary: "Übersicht des Finanzministeriums mit den wichtigsten Kennzahlen zur Wirtschaft in Österreich: BIP, Inflation, Arbeitsmarkt, Einkommen und Zinsen, mit Diagrammen und kurzen Erklärungen. Die Daten stammen unter anderem von Statistik Austria, WIFO, AMS und EZB."
+provider:
+  name: "Bundesministerium für Finanzen"
+  level: bund
+commercial: false
+ai: false
+urls:
+  home: https://www.bmf.gv.at/services/startseite-budget/monatliche_berichterstattung/konjunktur_aut.html
+access:
+  auth: none
+region: AT
+tags:
+  - wirtschaft
+  - konjunktur
+  - budget
+keywords:
+  - bruttoinlandsprodukt
+  - bip
+  - inflation
+  - zinsen
+  - arbeitslosenquote
+  - economic indicators
+  - gdp
+  - interest rates
+  - dashboard
+provenance:
+  source: seed
+  generated: llm
+  added: 2026-12-25

@@ -1,0 +1,34 @@
+id: wifo-economic-data-service
+name: "WIFO Economic Data Service"
+type: data-service
+summary: "Laufend gepflegte Wirtschaftsdaten des WIFO zu Österreich und zum Ausland, etwa BIP, Energie, Umwelt und Soziales. Tabellen gibt es als Excel oder PDF, ganze Themen als ZIP. Für eigene Abfragen im WIFO-Datensystem ist ein Zugang auf Anfrage nötig."
+provider:
+  name: "Österreichisches Institut für Wirtschaftsforschung"
+  level: forschung
+ai: false
+urls:
+  home: https://www.wifo.ac.at/en/research/wifo-economic-data-service/
+access:
+  auth: none
+  formats:
+    - XLSX
+    - PDF
+region: AT
+tags:
+  - wirtschaft
+  - konjunktur
+  - statistik
+  - forschung
+keywords:
+  - wirtschaftsdaten
+  - bruttoinlandsprodukt
+  - wirtschaftsforschung
+  - kennzahlen
+  - economic data
+  - gdp
+  - time series
+  - excel
+provenance:
+  source: seed
+  generated: llm
+  added: 2026-12-25

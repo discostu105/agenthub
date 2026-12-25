@@ -1,0 +1,32 @@
+id: ams-jobbarometer
+name: "AMS JobBarometer"
+type: data-service
+summary: "Zeigt, welche Berufe und Kompetenzen am österreichischen Arbeitsmarkt gefragt sind und welche wachsen, auch nach Bundesland. Grundlage sind die Texte von Stelleninseraten im Internet, ergänzt um Prognosen. Die Seite gibt es auch auf Englisch."
+provider:
+  name: "Arbeitsmarktservice Österreich"
+  level: bund
+commercial: false
+ai: false
+urls:
+  home: https://jobbarometer.ams.at/
+access:
+  auth: none
+region: AT
+tags:
+  - arbeitsmarkt
+  - berufe
+  - statistik
+keywords:
+  - berufstrends
+  - kompetenzen
+  - stelleninserate
+  - fachkräfte
+  - jobs
+  - labour market trends
+  - skills demand
+  - occupations
+  - job ads
+provenance:
+  source: seed
+  generated: llm
+  added: 2026-12-25

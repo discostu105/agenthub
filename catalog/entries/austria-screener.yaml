@@ -1,0 +1,35 @@
+id: austria-screener
+name: "Austria Screener (Wiener Börse)"
+type: project
+summary: "Sucht unter den Aktien der Wiener Börse jene, die nach Kennzahlen wie KGV und Kurs-Buchwert günstiger sind als vergleichbare Firmen. Die Ergebnisseite wird an jedem Börsentag neu gebaut, die Schwellen lassen sich im Browser ändern. Auf Englisch."
+provider:
+  name: "shkon1215-netizen"
+  level: community
+commercial: false
+ai: false
+urls:
+  home: https://shkon1215-netizen.github.io/austria-screener/
+  repo: https://github.com/shkon1215-netizen/austria-screener
+access:
+  auth: none
+region: AT
+tags:
+  - wirtschaft
+  - finanzen
+  - börse
+  - python
+keywords:
+  - aktien
+  - wiener börse
+  - atx
+  - kgv
+  - bewertung
+  - stock screener
+  - vienna stock exchange
+  - valuation
+  - equities
+since: 2026
+provenance:
+  source: github
+  generated: llm
+  added: 2026-12-25

@@ -1,0 +1,31 @@
+id: ams-arbeitsmarktprofile
+name: "AMS Arbeitsmarktprofile"
+type: data-service
+summary: "Jährliche Kennzahlen zu Bevölkerung, Wirtschaft, Arbeitsmarkt, Stellenangebot, Kinderbetreuung und Bildung für Österreich, die Bundesländer und die Bezirke. Mit Karten und kurzen Texten, die die Lage je Region beschreiben. Aktuell sind die Profile für 2025."
+provider:
+  name: "Arbeitsmarktservice Österreich"
+  level: bund
+commercial: false
+ai: false
+urls:
+  home: https://www.arbeitsmarktprofile.at/
+access:
+  auth: none
+region: AT
+tags:
+  - arbeitsmarkt
+  - statistik
+  - regionen
+keywords:
+  - arbeitslosenquote
+  - bezirke
+  - bundesländer
+  - regionaldaten
+  - beschäftigung
+  - regional labour market
+  - unemployment rate
+  - district data
+provenance:
+  source: seed
+  generated: llm
+  added: 2026-12-25

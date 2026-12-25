@@ -1,0 +1,33 @@
+id: konkurse-at
+name: "Konkurse.at"
+type: product
+summary: "Datenbank der Firmeninsolvenzen in Österreich, täglich aus der Ediktsdatei, ergänzt um Masseverwalter, Branche und Unternehmensangaben. Die neuesten Fälle sind frei sichtbar, der volle Zugriff kostet 99 Euro im Monat. API und MCP-Server sind beschrieben, liefern für Österreich aber noch keine Daten."
+provider:
+  name: "Sun Media Brands LLC"
+  level: unternehmen
+commercial: true
+ai: false
+urls:
+  home: https://konkurse.at/
+access:
+  auth: none
+region: AT
+tags:
+  - insolvenz
+  - unternehmen
+  - wirtschaft
+keywords:
+  - konkurs
+  - insolvenzen
+  - firmenpleiten
+  - masseverwalter
+  - sanierungsverfahren
+  - insolvency database
+  - bankruptcies
+  - company monitoring
+builds_on:
+  - insolvenzdatei
+provenance:
+  source: seed
+  generated: llm
+  added: 2026-12-25

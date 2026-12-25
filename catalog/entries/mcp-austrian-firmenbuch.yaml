@@ -1,0 +1,39 @@
+id: mcp-austrian-firmenbuch
+name: "mcp-austrian-firmenbuch"
+type: project
+summary: "MCP-Server für die offizielle Firmenbuch-Schnittstelle der Justiz. KI-Assistenten suchen damit Firmen, holen Auszüge auch zu einem Stichtag und laden eingereichte Urkunden. Läuft lokal mit Python und braucht einen kostenlosen Schlüssel, für den man eine ID Austria benötigt."
+provider:
+  name: "fat-operator"
+  level: community
+commercial: false
+ai: true
+urls:
+  home: https://github.com/fat-operator/mcp-austrian-firmenbuch
+  repo: https://github.com/fat-operator/mcp-austrian-firmenbuch
+access:
+  auth: none
+  license: Apache-2.0
+  formats:
+    - MCP
+region: AT
+tags:
+  - firmenbuch
+  - unternehmen
+  - mcp
+  - python
+keywords:
+  - firmenbuchauszug
+  - urkunden
+  - firmensuche
+  - justizonline
+  - company register
+  - business register
+  - mcp server
+  - claude
+builds_on:
+  - firmenbuch-hvd
+since: 2026
+provenance:
+  source: github
+  generated: llm
+  added: 2026-12-25

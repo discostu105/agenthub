@@ -1,0 +1,43 @@
+id: firmafind
+name: "firmafind"
+type: api
+summary: "REST-API und MCP-Server für österreichische Firmendaten: Stammdaten aus Firmenbuch und GISA, Prüfung von UID-Nummern und Jahresabschlüsse als JSON. Beobachtet Firmen und meldet Änderungen per Webhook, auch Firmenbucheinträge zu Insolvenzen. Kleine Mengen sind gratis, mehr kostet."
+provider:
+  name: "Paul Lotz"
+  level: unternehmen
+commercial: true
+ai: true
+urls:
+  home: https://firmafind.at/
+  docs: https://firmafind.at/docs
+api:
+  endpoint: https://firmafind.at/api/search?name={name}
+  note: "Der Schlüssel kommt in die Kopfzeile x-api-key. 50 Credits im Monat sind gratis, eine Suche kostet einen Credit. Zum Testen gibt es /api/sandbox/search mit Beispielfirmen. Der MCP-Server unter /api/mcp braucht ein bezahltes Abo oder die Testphase."
+  evidence:
+    kind: official
+    url: https://firmafind.at/docs
+access:
+  auth: api-key
+  formats:
+    - JSON
+    - MCP
+region: AT
+tags:
+  - firmenbuch
+  - unternehmen
+  - insolvenz
+  - mcp
+keywords:
+  - firmendaten
+  - jahresabschluss
+  - bilanz
+  - uid prüfen
+  - webhook
+  - company register
+  - company data api
+  - insolvency monitoring
+  - due diligence
+provenance:
+  source: seed
+  generated: llm
+  added: 2026-12-25

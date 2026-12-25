@@ -1,0 +1,32 @@
+id: arbeitsmarkt-monitoring-vorarlberg
+name: "Arbeitsmarkt-Monitoring Vorarlberg"
+type: data-service
+summary: "Monats- und Jahreswerte zum Arbeitsmarkt in Vorarlberg: Beschäftigung, Arbeitslosigkeit, Stellenangebote, Lehrlinge, Kurzarbeit und Grenzgänger. Enthält auch Bruttoregionalprodukt, Neugründungen und Insolvenzen. Daten und Grafiken lassen sich herunterladen."
+provider:
+  name: "Land Vorarlberg"
+  level: land
+commercial: false
+ai: false
+urls:
+  home: https://vorarlberg.at/-/10_arbeitsmarkt
+access:
+  auth: none
+region: Vorarlberg
+tags:
+  - arbeitsmarkt
+  - statistik
+  - wirtschaft
+  - insolvenz
+keywords:
+  - arbeitslosigkeit
+  - grenzgänger
+  - kurzarbeit
+  - lehrlinge
+  - firmeninsolvenzen
+  - labour market
+  - unemployment
+  - cross-border commuters
+provenance:
+  source: seed
+  generated: llm
+  added: 2026-12-25

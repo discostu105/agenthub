@@ -1,0 +1,31 @@
+id: austrian-micro-data-center
+name: "Austrian Micro Data Center (AMDC)"
+type: data-service
+summary: "Fernzugriff auf Mikrodaten der Statistik Austria für die Forschung, etwa zu Unternehmen, Beschäftigung und Einkommen. Nur für akkreditierte wissenschaftliche Einrichtungen und konkrete Vorhaben, die Akkreditierung gilt fünf Jahre. Der Katalog der Daten ist öffentlich."
+provider:
+  name: "Statistik Austria"
+  level: bund
+ai: false
+urls:
+  home: https://www.statistik.at/services/tools/datenzugang/center-wissenschaft/austrian-micro-data-center-amdc
+access:
+  auth: registration
+region: AT
+tags:
+  - forschung
+  - statistik
+  - wirtschaft
+  - arbeitsmarkt
+keywords:
+  - mikrodaten
+  - registerdaten
+  - remote access
+  - wissenschaft
+  - unternehmensdaten
+  - microdata
+  - register data
+  - research data
+provenance:
+  source: seed
+  generated: llm
+  added: 2026-12-25

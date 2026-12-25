@@ -1,0 +1,31 @@
+id: gehaltsrechner-gv-at
+name: "Gehaltsrechner des Bundes"
+type: data-service
+summary: "Berechnet Richtwerte für Bruttolöhne und Gehälter nach Berufsgruppe, Branche, Ausbildung und Erfahrung. Zeigt auch die übliche Spanne und wie viel Frauen in derselben Lage im Schnitt weniger verdienen. Zuletzt im Frühjahr 2026 aktualisiert."
+provider:
+  name: "Bundesministerium für Frauen, Wissenschaft und Forschung"
+  level: bund
+commercial: false
+ai: false
+urls:
+  home: https://www.gehaltsrechner.gv.at/
+access:
+  auth: none
+region: AT
+tags:
+  - gehalt
+  - arbeitsmarkt
+  - gleichstellung
+keywords:
+  - gehalt
+  - lohn
+  - gender pay gap
+  - einkommensunterschied
+  - bruttogehalt
+  - fair pay
+  - salary calculator
+  - wages
+provenance:
+  source: seed
+  generated: llm
+  added: 2026-12-25

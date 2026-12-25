@@ -1,0 +1,30 @@
+id: kollektivvertrag-at
+name: "Kollektivvertrag.at"
+type: data-service
+summary: "Verzeichnis des ÖGB mit mehr als 800 Kollektivverträgen aus Österreich, zu suchen nach Titel, Branche oder Beruf. Hier stehen Mindestlöhne, Arbeitszeiten und Sonderzahlungen im Wortlaut. Eine Schnittstelle ist nicht beschrieben."
+provider:
+  name: "Österreichischer Gewerkschaftsbund"
+  level: unternehmen
+ai: false
+urls:
+  home: https://www.kollektivvertrag.at/
+access:
+  auth: none
+region: AT
+tags:
+  - arbeitsmarkt
+  - gehalt
+  - recht
+keywords:
+  - kollektivvertrag
+  - mindestlohn
+  - lohntabelle
+  - gewerkschaft
+  - arbeitsrecht
+  - collective agreement
+  - minimum wage
+  - trade union
+provenance:
+  source: seed
+  generated: llm
+  added: 2026-12-25

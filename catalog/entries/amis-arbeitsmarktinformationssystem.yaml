@@ -1,0 +1,33 @@
+id: amis-arbeitsmarktinformationssystem
+name: "AMIS Arbeitsmarktinformationssystem"
+type: data-service
+summary: "Datenportal des Sozialministeriums zum österreichischen Arbeitsmarkt: Arbeitslose, Schulungen, Beschäftigung, offene Stellen, Lehrstellen und Arbeitslosenquoten im internationalen Vergleich. Eigene Abfragen in der Online-Datenbank sind frei, dazu gibt es fertige Tabellen."
+provider:
+  name: "Bundesministerium für Arbeit, Soziales, Gesundheit, Pflege und Konsumentenschutz"
+  level: bund
+commercial: false
+ai: false
+urls:
+  home: https://www.dnet.at/amis/
+access:
+  auth: none
+region: AT
+tags:
+  - arbeitsmarkt
+  - statistik
+  - beschäftigung
+  - lehre
+keywords:
+  - arbeitslosigkeit
+  - arbeitslosenquote
+  - offene stellen
+  - beschäftigte
+  - lehrstellen
+  - labour market
+  - unemployment
+  - employment statistics
+  - vacancies
+provenance:
+  source: seed
+  generated: llm
+  added: 2026-12-25

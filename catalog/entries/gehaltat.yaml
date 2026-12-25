@@ -1,0 +1,39 @@
+id: gehaltat
+name: "GehaltAT"
+type: project
+summary: "Gehaltsrechner für Österreich 2026, der lokal und ohne Internet läuft: Brutto-Netto, 13. und 14. Gehalt, Überstunden, Kündigung und Endabrechnung. Erstellt Gehaltszettel als PDF. Nutzbar im Browser, auf der Kommandozeile oder über eine lokale REST-API."
+provider:
+  name: "wieserd"
+  level: community
+commercial: false
+ai: false
+urls:
+  home: https://github.com/wieserd/GehaltAT
+  repo: https://github.com/wieserd/GehaltAT
+access:
+  auth: none
+  license: GPL-3.0
+  formats:
+    - JSON
+    - PDF
+region: AT
+tags:
+  - gehalt
+  - steuern
+  - sozialversicherung
+  - python
+keywords:
+  - brutto netto
+  - gehaltszettel
+  - lohnsteuer
+  - endabrechnung
+  - urlaubsersatz
+  - payroll
+  - payslip
+  - salary calculator
+  - offline
+since: 2026
+provenance:
+  source: github
+  generated: llm
+  added: 2026-12-25

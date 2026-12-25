@@ -1,0 +1,33 @@
+id: evi-gv-at
+name: "EVI: digitales Amtsblatt der Republik"
+type: data-service
+summary: "Elektronische Verlautbarungs- und Informationsplattform des Bundes, seit Juli 2023 Nachfolger des Amtsblatts zur Wiener Zeitung. Enthält Firmenbucheintragungen, Bilanzen, Hauptversammlungen, Gläubigeraufforderungen und Stellen im öffentlichen Dienst. Kostenlos durchsuchbar."
+provider:
+  name: "Republik Österreich"
+  level: bund
+commercial: false
+ai: false
+urls:
+  home: https://www.evi.gv.at/
+access:
+  auth: none
+region: AT
+tags:
+  - unternehmen
+  - firmenbuch
+  - recht
+  - verwaltung
+keywords:
+  - amtsblatt
+  - wiener zeitung
+  - bilanzen
+  - jahresabschluss
+  - neugründungen
+  - stellenausschreibungen
+  - official gazette
+  - company filings
+  - public notices
+provenance:
+  source: seed
+  generated: llm
+  added: 2026-12-25
