@@ -1,0 +1,36 @@
+id: netz-noe-smart-meter
+name: Netz NÖ Smart Meter
+type: project
+summary: Inoffizielle Home-Assistant-Integration, die Verbrauchsdaten und Leistungsspitzen aus dem Smart-Meter-Portal von Netz NÖ abruft und als Sensoren sowie Statistiken bereitstellt. Damit lassen sich Strom-Tagesverbrauch, Monatsspitzen und Energiegemeinschafts-Anteile im Energie-Dashboard auswerten.
+provider:
+  name: phiilu
+  level: community
+commercial: false
+ai: false
+urls:
+  home: https://github.com/phiilu/netz-noe-smartmeter
+  repo: https://github.com/phiilu/netz-noe-smartmeter
+access:
+  auth: registration
+  license: MIT
+  formats:
+    - CSV
+region: Niederösterreich
+tags:
+  - smart-meter
+  - home-assistant
+  - energie
+  - netz-noe
+keywords:
+  - electricity consumption
+  - energy dashboard
+  - peak demand
+  - energy community
+  - grid consumption
+  - hacs integration
+  - power meter lower austria
+  - smart meter data
+provenance:
+  source: github
+  generated: llm
+  added: 2026-12-25

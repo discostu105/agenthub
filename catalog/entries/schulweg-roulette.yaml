@@ -1,0 +1,36 @@
+id: schulweg-roulette
+name: Schulweg-Roulette
+type: project
+summary: Eine Live-Routenplaner- und Verspätungsanzeige für Wiener Linien, die Schulweg und Heimweg vergleicht, Störungen zeigt und verspätete Fahrten protokolliert. Daraus lassen sich eigene Abfahrtsmonitore, iOS- und Android-Widgets oder Verspätungsstatistiken bauen.
+provider:
+  name: rupxx
+  level: community
+commercial: false
+ai: false
+urls:
+  home: https://schulweg-roulette.onrender.com
+  repo: https://github.com/rupxx/schulweg-roulette
+access:
+  auth: none
+  formats:
+    - JSON
+region: Wien
+tags:
+  - wiener-linien
+  - öffi
+  - routenplaner
+  - verspätung
+  - widget
+keywords:
+  - public transport
+  - vienna
+  - departures
+  - delay tracker
+  - route planner
+  - commute
+  - home assistant widget
+  - real-time transit
+provenance:
+  source: github
+  generated: llm
+  added: 2026-12-25

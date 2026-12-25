@@ -1,0 +1,34 @@
+id: geosphere-austria-forecast
+name: GeoSphere Austria Forecast
+type: project
+summary: Home-Assistant-Integration mit Wettervorhersagen, Nowcast, Luftqualität, Wüstenstaub und Warnungen aus dem GeoSphere Data Hub, ohne API-Key. Damit lassen sich Automatisierungen bauen, etwa für Regen-, Frost-, Gewitter- oder Bewässerungshinweise.
+provider:
+  name: Schleifmaschine (inoffizielles Community-Projekt)
+  level: community
+commercial: false
+ai: false
+urls:
+  home: https://github.com/Schleifmaschine/geosphere-forecast
+  repo: https://github.com/Schleifmaschine/geosphere-forecast
+access:
+  auth: none
+region: AT
+tags:
+  - home-assistant
+  - wetter
+  - geosphere
+  - prognose
+  - warnungen
+keywords:
+  - weather forecast
+  - nowcast
+  - air quality
+  - home assistant integration
+  - weather warnings
+  - austria weather
+  - frost alert
+  - snow forecast
+provenance:
+  source: github
+  generated: llm
+  added: 2026-12-25

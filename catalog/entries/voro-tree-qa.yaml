@@ -1,0 +1,37 @@
+id: voro-tree-qa
+name: voro-tree-qa
+type: project
+summary: Qualitätsprüfungen für öffentliche Baumkataster, unter anderem am Wiener Baumkataster der Stadt Wien sowie an Zürich und Berlin getestet. Mit den Python-Skripten lassen sich Angaben wie Arten, Kronendurchmesser und Dubletten in Baumdatensätzen überprüfen.
+provider:
+  name: Marcin Ruszczak
+  level: community
+commercial: false
+ai: false
+urls:
+  home: https://mr73biio.github.io/puls.html
+  repo: https://github.com/MR73BIIO/voro-tree-qa
+  docs: https://mr73biio.github.io/puls.html
+access:
+  auth: none
+  license: MIT
+  formats:
+    - WFS
+region: Wien
+tags:
+  - baumkataster
+  - data-quality
+  - open-data
+  - gis
+keywords:
+  - tree register
+  - street trees
+  - data quality check
+  - vienna
+  - open data
+  - urban trees
+  - validation
+  - python
+provenance:
+  source: github
+  generated: llm
+  added: 2026-12-25

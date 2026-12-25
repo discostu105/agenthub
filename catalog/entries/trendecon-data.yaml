@@ -1,0 +1,37 @@
+id: trendecon-data
+name: trendEcon data
+type: data-service
+summary: Wirtschaftsindikatoren für die Schweiz, Österreich und Deutschland, die auf Google-Trends-Daten basieren. Die Zeitreihen liegen als CSV vor und eignen sich etwa für Konjunkturanalysen und Diagramme.
+provider:
+  name: trendEcon
+  level: community
+commercial: false
+ai: false
+urls:
+  home: https://www.trendecon.org
+  repo: https://github.com/trendecon/data
+  docs: https://www.trendecon.org
+access:
+  auth: none
+  license: CC-BY-4.0
+  formats:
+    - CSV
+region: AT
+tags:
+  - google-trends
+  - konjunktur
+  - wirtschaft
+  - zeitreihen
+keywords:
+  - economic indicators
+  - google trends
+  - austria
+  - economic data
+  - time series
+  - consumer sentiment
+  - nowcasting
+  - csv
+provenance:
+  source: github
+  generated: llm
+  added: 2026-12-25

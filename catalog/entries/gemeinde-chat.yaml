@@ -1,0 +1,32 @@
+id: gemeinde-chat
+name: Gemeinde-Chat
+type: data-service
+summary: Durchsuchbarer KI-Chat für 5519 Gemeinderatsprotokolle aus 214 oberösterreichischen Gemeinden. Laut Angebot stammen die Antworten aus offiziellen Gemeindeunterlagen, etwa zu Vereinsförderungen oder Photovoltaik.
+provider:
+  name: unbekannt
+  level: community
+commercial: false
+ai: true
+urls:
+  home: https://www.gemeindechat.at/
+access:
+  auth: none
+region: Oberösterreich
+tags:
+  - gemeinderat
+  - protokolle
+  - oberösterreich
+  - ki-chat
+keywords:
+  - council minutes
+  - municipal council
+  - upper austria
+  - searchable records
+  - ai chat
+  - local government
+  - municipal decisions
+  - meeting protocols
+provenance:
+  source: submission
+  generated: llm
+  added: 2026-12-25

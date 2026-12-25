@@ -1,0 +1,36 @@
+id: wienerlinien-realtime-data-fuer-home-assistant-ha-wlogd
+name: WienerLinien Realtime Data für Home Assistant (HA_WLOGD)
+type: project
+summary: Custom-Integration für Home Assistant, die Echtzeit-Abfahrten der Wiener Linien aus dem OGD-Monitor-Endpunkt als Sensoren bereitstellt. Damit lassen sich Abfahrtsanzeigen und Automationen für ausgewählte Haltestellen mit optionalem Linienfilter bauen.
+provider:
+  name: wolfgangbures
+  level: community
+commercial: false
+ai: false
+urls:
+  home: https://github.com/wolfgangbures/HA_WLOGD
+  repo: https://github.com/wolfgangbures/HA_WLOGD
+  docs: https://github.com/wolfgangbures/HA_WLOGD
+access:
+  auth: unknown
+  formats:
+    - yaml
+region: Wien
+tags:
+  - home-assistant
+  - wiener-linien
+  - öffis
+  - echtzeit
+keywords:
+  - vienna public transport
+  - real-time departures
+  - home assistant sensor
+  - wiener linien
+  - vienna transit
+  - smart home
+  - departure board
+  - line filter
+provenance:
+  source: github
+  generated: llm
+  added: 2026-12-25

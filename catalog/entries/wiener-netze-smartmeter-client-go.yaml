@@ -1,0 +1,35 @@
+id: wiener-netze-smartmeter-client-go
+name: Wiener Netze Smartmeter Client (Go)
+type: project
+summary: Go-Modul und Kommandozeilenprogramm, das Smartmeter-Daten aus dem Wiener Netze Smartmeter Portal abruft. Das Beispielprogramm gibt die Messwerte im InfluxDB-Line-Protokoll aus, etwa für eigene Verbrauchsauswertungen.
+provider:
+  name: hoegaarden
+  level: community
+commercial: false
+ai: false
+urls:
+  home: https://github.com/hoegaarden/smartmeter-wiener-netze
+  repo: https://github.com/hoegaarden/smartmeter-wiener-netze
+access:
+  auth: unknown
+  formats:
+    - InfluxDB line protocol
+region: Wien
+tags:
+  - smart-meter
+  - wien
+  - golang
+  - influxdb
+keywords:
+  - smart meter
+  - electricity consumption
+  - energy data
+  - influxdb
+  - go client
+  - vienna
+  - wiener netze
+  - smartmeter data
+provenance:
+  source: github
+  generated: llm
+  added: 2026-12-25

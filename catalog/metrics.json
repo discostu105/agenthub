@@ -23,6 +23,14 @@
     "license": "MIT",
     "language": "JavaScript"
   },
+  "abfahrtsmonitor-wienerlinien-cli": {
+    "stars": 0,
+    "created": "2026-12-12T05:31:57Z",
+    "pushed": "2026-12-12T05:47:41Z",
+    "archived": false,
+    "license": "MIT",
+    "language": "Python"
+  },
   "adressservice-unterstuetzung-fuer-geocoder-php-bibliothek": {
     "stars": 52,
     "created": "2013-12-18T08:48:15Z",
@@ -42,15 +50,15 @@
   "amtsblick": {
     "stars": 0,
     "created": "2026-10-03T06:02:23Z",
-    "pushed": "2026-12-21T05:44:39Z",
+    "pushed": "2026-12-24T13:29:39Z",
     "archived": false,
     "license": "MIT",
     "language": "C#"
   },
   "antville": {
-    "stars": 90,
+    "stars": 91,
     "created": "2015-04-04T16:11:04Z",
-    "pushed": "2026-12-21T23:07:15Z",
+    "pushed": "2026-12-25T04:43:53Z",
     "archived": false,
     "license": "NOASSERTION",
     "language": "JavaScript"
@@ -70,6 +78,14 @@
     "archived": false,
     "license": "MIT",
     "language": "Python"
+  },
+  "aspern-kreuzung-ideen-3d-verkehrssimulation-schulweg-wien-22": {
+    "stars": 0,
+    "created": "2026-12-22T13:19:20Z",
+    "pushed": "2026-12-23T12:03:40Z",
+    "archived": false,
+    "license": "NOASSERTION",
+    "language": "TypeScript"
   },
   "at-ris-mcp": {
     "stars": 2,
@@ -106,7 +122,7 @@
   "austria-parliament-mcp-server": {
     "stars": 1,
     "created": "2026-12-02T00:18:35Z",
-    "pushed": "2026-12-13T14:14:27Z",
+    "pushed": "2026-12-25T09:34:03Z",
     "archived": false,
     "license": "Apache-2.0",
     "language": "TypeScript"
@@ -138,7 +154,7 @@
   "austrian-law-lean": {
     "stars": 9,
     "created": "2026-12-03T15:58:18Z",
-    "pushed": "2026-12-24T10:22:30Z",
+    "pushed": "2026-12-25T10:35:17Z",
     "archived": false,
     "license": "Apache-2.0",
     "language": "Lean"
@@ -234,7 +250,7 @@
   "chronos-data-gv-at-ueber-die-zeit": {
     "stars": 1,
     "created": "2026-08-14T08:00:57Z",
-    "pushed": "2026-12-24T10:21:45Z",
+    "pushed": "2026-12-25T10:31:04Z",
     "archived": false,
     "license": null,
     "language": "Python"
@@ -399,10 +415,18 @@
     "license": "Apache-2.0",
     "language": "Python"
   },
+  "geosphere-austria-high-res-nowcast-fuer-home-assistant": {
+    "stars": 0,
+    "created": "2026-06-03T07:46:56Z",
+    "pushed": "2026-12-19T11:29:21Z",
+    "archived": false,
+    "license": null,
+    "language": "Python"
+  },
   "geosphere-austria-plus": {
     "stars": 3,
     "created": "2026-03-19T11:36:55Z",
-    "pushed": "2026-12-24T10:18:15Z",
+    "pushed": "2026-12-25T10:33:34Z",
     "archived": false,
     "license": "MIT",
     "language": "Python"
@@ -463,6 +487,14 @@
     "license": "MIT",
     "language": "C++"
   },
+  "haben-at": {
+    "stars": 5,
+    "created": "2026-11-19T15:06:36Z",
+    "pushed": "2026-12-25T10:26:11Z",
+    "archived": false,
+    "license": "AGPL-3.0",
+    "language": "TypeScript"
+  },
   "hassio-blaulichtsms": {
     "stars": 4,
     "created": "2023-12-10T11:50:09Z",
@@ -522,7 +554,7 @@
   "legalize-at": {
     "stars": 13,
     "created": "2026-03-30T22:04:55Z",
-    "pushed": "2026-12-23T17:00:25Z",
+    "pushed": "2026-12-24T17:01:06Z",
     "archived": false,
     "license": "NOASSERTION",
     "language": null
@@ -534,6 +566,14 @@
     "archived": false,
     "license": null,
     "language": "C++"
+  },
+  "lottodata-archiv-der-lottoziehungen-at-de-eu": {
+    "stars": 6,
+    "created": "2026-04-15T17:36:29Z",
+    "pushed": "2026-12-24T00:00:33Z",
+    "archived": false,
+    "license": "MIT",
+    "language": "Python"
   },
   "made-in-austria": {
     "stars": 19,
@@ -586,7 +626,7 @@
   "mensa": {
     "stars": 13,
     "created": "2020-09-16T19:44:39Z",
-    "pushed": "2026-12-23T13:49:40Z",
+    "pushed": "2026-12-24T23:37:01Z",
     "archived": false,
     "license": "GPL-3.0",
     "language": "Python"
@@ -606,6 +646,14 @@
     "archived": false,
     "license": "MIT",
     "language": "JavaScript"
+  },
+  "naechtigungsprognose-fuer-oesterreichische-tourismusregionen": {
+    "stars": 3,
+    "created": "2025-08-26T07:15:16Z",
+    "pushed": "2026-03-24T10:18:27Z",
+    "archived": false,
+    "license": "GPL-2.0",
+    "language": null
   },
   "node-wili": {
     "stars": 2,
@@ -650,7 +698,7 @@
   "oeffi-display": {
     "stars": 0,
     "created": "2025-06-09T11:42:04Z",
-    "pushed": "2026-12-23T12:21:00Z",
+    "pushed": "2026-12-24T19:28:41Z",
     "archived": false,
     "license": null,
     "language": "C++"
@@ -666,7 +714,7 @@
   "oeffi-monitor-android-tablet": {
     "stars": 0,
     "created": "2026-12-03T19:48:37Z",
-    "pushed": "2026-12-15T06:26:42Z",
+    "pushed": "2026-12-24T20:25:08Z",
     "archived": false,
     "license": null,
     "language": "Kotlin"
@@ -674,7 +722,7 @@
   "oeffi-spotti": {
     "stars": 0,
     "created": "2026-12-12T21:01:51Z",
-    "pushed": "2026-12-24T06:18:10Z",
+    "pushed": "2026-12-25T05:48:28Z",
     "archived": false,
     "license": null,
     "language": "Kotlin"
@@ -762,7 +810,7 @@
   "openwebmap": {
     "stars": 10,
     "created": "2026-11-19T13:38:33Z",
-    "pushed": "2026-12-24T10:32:04Z",
+    "pushed": "2026-12-25T10:43:56Z",
     "archived": false,
     "license": "AGPL-3.0",
     "language": "TypeScript"
@@ -800,12 +848,20 @@
     "language": "Python"
   },
   "pi": {
-    "stars": 129153,
+    "stars": 129600,
     "created": "2025-08-09T14:03:50Z",
-    "pushed": "2026-12-24T08:36:36Z",
+    "pushed": "2026-12-25T10:27:56Z",
     "archived": false,
     "license": "MIT",
     "language": "TypeScript"
+  },
+  "pixoo-wiener-linien": {
+    "stars": 0,
+    "created": "2026-11-13T13:09:06Z",
+    "pushed": "2026-11-23T22:30:27Z",
+    "archived": false,
+    "license": "Unlicense",
+    "language": "C++"
   },
   "pockmas": {
     "stars": 1,
@@ -871,6 +927,14 @@
     "license": "NOASSERTION",
     "language": "Python"
   },
+  "ravevienna": {
+    "stars": 1,
+    "created": "2026-10-31T18:03:10Z",
+    "pushed": "2026-10-31T18:09:36Z",
+    "archived": false,
+    "license": null,
+    "language": null
+  },
   "real-estate-transactions-in-vienna": {
     "stars": 7,
     "created": "2022-07-01T10:55:43Z",
@@ -930,10 +994,18 @@
   "ris-mcp-server-honeyfield": {
     "stars": 25,
     "created": "2026-02-03T20:31:04Z",
-    "pushed": "2026-12-24T09:24:32Z",
+    "pushed": "2026-12-24T12:49:08Z",
     "archived": false,
     "license": "MIT",
     "language": "TypeScript"
+  },
+  "route-card-widget-wla-route-card-widget": {
+    "stars": 0,
+    "created": "2026-12-05T22:38:54Z",
+    "pushed": "2026-12-23T08:47:03Z",
+    "archived": false,
+    "license": "GPL-3.0",
+    "language": "Kotlin"
   },
   "rtr-ai-act-chatbot": {
     "stars": 11,
@@ -958,6 +1030,14 @@
     "archived": false,
     "license": "MIT",
     "language": "Python"
+  },
+  "sportwetter": {
+    "stars": 0,
+    "created": "2026-12-20T13:39:58Z",
+    "pushed": "2026-12-24T11:11:39Z",
+    "archived": false,
+    "license": null,
+    "language": "JavaScript"
   },
   "statcuber": {
     "stars": 20,
@@ -1170,7 +1250,7 @@
   "vienna-ubahn-live-map": {
     "stars": 0,
     "created": "2026-09-09T15:48:36Z",
-    "pushed": "2026-12-23T10:38:06Z",
+    "pushed": "2026-12-24T11:05:41Z",
     "archived": false,
     "license": "Apache-2.0",
     "language": "JavaScript"
@@ -1234,7 +1314,7 @@
   "wien-oepnv-feed": {
     "stars": 1,
     "created": "2025-09-13T20:38:53Z",
-    "pushed": "2026-12-24T10:30:57Z",
+    "pushed": "2026-12-25T10:30:55Z",
     "archived": false,
     "license": "MIT",
     "language": "Python"
@@ -1338,7 +1418,7 @@
   "wiener-linien-letzte-abfahrten": {
     "stars": 0,
     "created": "2026-10-21T10:35:58Z",
-    "pushed": "2026-12-23T11:40:26Z",
+    "pushed": "2026-12-24T11:45:13Z",
     "archived": false,
     "license": "NOASSERTION",
     "language": "Python"
@@ -1447,6 +1527,22 @@
     "license": "MIT",
     "language": "C#"
   },
+  "wienerlinien-trmnl-wiener-oeffi-abfahrten-fuer-trmnl-e-ink-d": {
+    "stars": 0,
+    "created": "2026-11-25T19:09:32Z",
+    "pushed": "2026-12-09T04:40:07Z",
+    "archived": false,
+    "license": null,
+    "language": "JavaScript"
+  },
+  "wienerlinienmonitor": {
+    "stars": 0,
+    "created": "2026-11-06T15:03:57Z",
+    "pushed": "2026-12-02T06:50:04Z",
+    "archived": false,
+    "license": null,
+    "language": "HTML"
+  },
   "wl-monitor-pi": {
     "stars": 39,
     "created": "2015-10-01T06:56:10Z",
@@ -1502,6 +1598,14 @@
     "archived": false,
     "license": "GPL-3.0",
     "language": "TypeScript"
+  },
+  "wohnfinder": {
+    "stars": 0,
+    "created": "2026-12-13T17:10:34Z",
+    "pushed": "2026-12-15T17:35:19Z",
+    "archived": false,
+    "license": "MIT",
+    "language": "Python"
   },
   "wu3-segments": {
     "stars": 123,

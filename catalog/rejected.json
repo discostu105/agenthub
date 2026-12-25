@@ -146,5 +146,33 @@
   "https://github.com/heynish/werkstudent-praktikum-jobs": {
     "reason": "Modell: DACH-weite Stellenliste (Deutschland, Schweiz, Österreich); Österreich ist nur ein Teil ohne eigenständigen Österreich-Bezug",
     "date": "2026-12-24"
+  },
+  "https://github.com/Cio58/addm-wienerlinien-stoerungen": {
+    "reason": "Modell: Kurs-Vorlage für eine Hochschul-Übung (ADDM-Starter), kein eigenständiges Software- oder Datenprojekt; der Bezug zu Wien steht nur im Titel, der Inhalt enthält synthetische Flottendaten ohne erkennbar",
+    "date": "2026-12-25"
+  },
+  "https://github.com/oscipal/earthX": {
+    "reason": "Modell: Kein klarer Österreich-Bezug: EarthX ist eine allgemeine Geodaten-Plattform mit Quellen aus Europa und der Schweiz; data.gv.at wird nur als deaktivierte Quelle erwähnt.",
+    "date": "2026-12-25"
+  },
+  "https://github.com/nicolasduernbeck/it-systemtechnik.at": {
+    "reason": "Modell: Bildungs- und Lernplattform mit Dokumentationsinhalten für Lehrlinge, kein Software-Projekt, API oder Datendienst; eher ein Tutorial-Repository",
+    "date": "2026-12-25"
+  },
+  "https://github.com/Bkeinn/WienerlinienKassenDisplay": {
+    "reason": "Modell: Source too thin: only a one-line description and a library mention, with no explicit Austrian place or organisation named in the text (Vienna appears only in the repository name).",
+    "date": "2026-12-25"
+  },
+  "https://github.com/bernhardbrugger/awesome-ai-trading": {
+    "reason": "Modell: Allgemeine kuratierte Liste zu KI- und Trading-Werkzeugen ohne klaren Österreichbezug; Österreich ist nur ein kleiner Unterabschnitt mit Verweisen auf bekannte Datenquellen.",
+    "date": "2026-12-25"
+  },
+  "https://github.com/opendata-guru/data-universal-repository-api": {
+    "reason": "Modell: No clear Austria relation: the repository is a generic multi-country catalogue harvester, and data.gv.at appears only as one of many listed portals. The source is also too thin to describe what the pr",
+    "date": "2026-12-25"
+  },
+  "https://github.com/JohannesHenz/mmam-public": {
+    "reason": "Modell: Student coursework project from FH Technikum Wien, which the source describes as homework-style rather than a maintained public tool",
+    "date": "2026-12-25"
   }
 }

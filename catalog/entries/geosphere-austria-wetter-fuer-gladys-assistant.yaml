@@ -1,0 +1,35 @@
+id: geosphere-austria-wetter-fuer-gladys-assistant
+name: GeoSphere Austria Wetter für Gladys Assistant
+type: project
+summary: Integration für den Smart-Home-Assistenten Gladys, die Messwerte der Wetterstationen, die Prognose und die amtlichen Unwetterwarnungen von GeoSphere Austria einbindet. Damit lassen sich Automationen, etwa bei neuen Warnungen, und Dashboard-Widgets für das Wetter am eigenen Standort bauen.
+provider:
+  name: guim31
+  level: community
+commercial: false
+ai: false
+urls:
+  home: https://github.com/guim31/gladys-geosphere
+  repo: https://github.com/guim31/gladys-geosphere
+access:
+  auth: none
+  license: Apache-2.0
+region: AT
+tags:
+  - wetter
+  - gladys
+  - smart-home
+  - geosphere
+  - warnungen
+keywords:
+  - weather austria
+  - weather warnings
+  - home automation
+  - gladys assistant
+  - weather station
+  - forecast
+  - smart home
+  - geosphere
+provenance:
+  source: github
+  generated: llm
+  added: 2026-12-25

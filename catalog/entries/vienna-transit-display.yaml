@@ -1,0 +1,37 @@
+id: vienna-transit-display
+name: Vienna Transit Display
+type: project
+summary: Ein Abfahrtsmonitor für Raspberry Pi, der Wiener-Linien-Echtzeitdaten und ÖBB-Abfahrten anzeigt und bei Ausfall der Live-API auf einen lokalen GTFS-Fahrplan zurückfällt. Er eignet sich als Vorlage für eigene Haltestellen- oder Bahnhofsanzeigen.
+provider:
+  name: Xhoii
+  level: community
+commercial: false
+ai: false
+urls:
+  home: https://github.com/Xhoii/vienna-transit-display
+  repo: https://github.com/Xhoii/vienna-transit-display
+access:
+  auth: none
+  formats:
+    - GTFS
+    - JSON
+region: Wien
+tags:
+  - öffis
+  - wiener-linien
+  - raspberry-pi
+  - abfahrtsmonitor
+  - öbb
+keywords:
+  - public transport
+  - departure board
+  - raspberry pi
+  - vienna transit
+  - gtfs
+  - timetable
+  - oebb train
+  - tkinter display
+provenance:
+  source: github
+  generated: llm
+  added: 2026-12-25

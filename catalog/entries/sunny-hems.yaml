@@ -1,0 +1,42 @@
+id: sunny-hems
+name: Sunny HEMS
+type: project
+summary: Sunny HEMS ist ein in C geschriebener Energiemanagement-Daemon, der Hausakku-Lade- und Entladepläne für Fronius/SunSpec-Hybridwechselrichter optimiert. Er nutzt aWATTar-Strompreise, Solcast-Prognosen und GeoSphere-Austria-Wetterdaten und bietet ein Web-Dashboard.
+provider:
+  name: wkampich
+  level: community
+commercial: false
+ai: false
+urls:
+  home: https://github.com/wkampich/sunny-hems
+  repo: https://github.com/wkampich/sunny-hems
+access:
+  auth: api-key
+  license: MIT
+  formats:
+    - SQLite
+    - YAML
+    - JSON
+    - Modbus TCP
+region: AT
+tags:
+  - energie
+  - photovoltaik
+  - home-assistant
+  - hems
+  - geosphere
+keywords:
+  - home energy management
+  - battery optimization
+  - solar forecast
+  - spot prices
+  - fronius inverter
+  - modbus tcp
+  - energy storage
+  - open source
+builds_on:
+  - awattar-at
+provenance:
+  source: github
+  generated: llm
+  added: 2026-12-25

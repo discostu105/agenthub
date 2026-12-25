@@ -11,6 +11,12 @@
     "kind": "source",
     "command": "git clone https://github.com/oeffifan/monitor.git"
   },
+  "abfahrtsmonitor-wienerlinien-cli": {
+    "repo": "elementarteilchen-charm/abfahrtsmonitor-wienerlinien-cli",
+    "checked": "2026-12-25",
+    "kind": "source",
+    "command": "git clone https://github.com/elementarteilchen-charm/abfahrtsmonitor-wienerlinien-cli.git"
+  },
   "amadeus": {
     "repo": "cpietsch/amadeus",
     "checked": "2026-12-23",
@@ -33,7 +39,7 @@
   },
   "at-ris-mcp": {
     "repo": "paragraflabs/at-ris-mcp",
-    "checked": "2026-12-24",
+    "checked": "2026-12-25",
     "kind": "package",
     "command": "pip install at-ris-mcp",
     "registry": "PyPI",
@@ -179,12 +185,9 @@
   },
   "geosphere-mcp-server": {
     "repo": "slettmayer/geosphere-mcp-server",
-    "checked": "2026-12-24",
-    "kind": "package",
-    "command": "pip install geosphere-mcp-server",
-    "registry": "PyPI",
-    "page": "https://pypi.org/project/geosphere-mcp-server/",
-    "version": "0.9.0"
+    "checked": "2026-12-25",
+    "kind": "source",
+    "command": "git clone https://github.com/slettmayer/geosphere-mcp-server.git"
   },
   "geosphere-next-fuer-home-assistant": {
     "repo": "slettmayer/ha-geosphere-next",
@@ -195,12 +198,9 @@
   },
   "german-legal-mcp": {
     "repo": "metaneutrons/german-legal-mcp",
-    "checked": "2026-12-24",
-    "kind": "package",
-    "command": "npx @metaneutrons/german-legal-mcp",
-    "registry": "npm",
-    "page": "https://www.npmjs.com/package/@metaneutrons/german-legal-mcp",
-    "version": "4.3.4"
+    "checked": "2026-12-25",
+    "kind": "source",
+    "command": "git clone https://github.com/metaneutrons/german-legal-mcp.git"
   },
   "git-einsatz-ooe": {
     "repo": "CHH/git-einsatz-ooe",
@@ -219,6 +219,12 @@
     "checked": "2026-12-24",
     "kind": "source",
     "command": "git clone https://github.com/emils1988/grad-no.git"
+  },
+  "haben-at": {
+    "repo": "Speicherstadt/haben-at",
+    "checked": "2026-12-25",
+    "kind": "source",
+    "command": "git clone https://github.com/Speicherstadt/haben-at.git"
   },
   "hassio-blaulichtsms": {
     "repo": "r00tat/hassio_blaulichtsms",
@@ -243,12 +249,9 @@
   },
   "iobroker-weather-warnings": {
     "repo": "ticaki/ioBroker.weather-warnings",
-    "checked": "2026-12-24",
-    "kind": "package",
-    "command": "npm install iobroker.weather-warnings",
-    "registry": "npm",
-    "page": "https://www.npmjs.com/package/iobroker.weather-warnings",
-    "version": "1.0.0"
+    "checked": "2026-12-25",
+    "kind": "source",
+    "command": "git clone https://github.com/ticaki/ioBroker.weather-warnings.git"
   },
   "kraken-tram-display": {
     "repo": "sorrovvs/kraken-tram-display",
@@ -302,6 +305,12 @@
     "kind": "source",
     "command": "git clone https://github.com/bastianferch/MMM-ViennaTransit.git"
   },
+  "naechtigungsprognose-fuer-oesterreichische-tourismusregionen": {
+    "repo": "kan-jr/Naechtigungsprognose",
+    "checked": "2026-12-25",
+    "kind": "source",
+    "command": "git clone https://github.com/kan-jr/Naechtigungsprognose.git"
+  },
   "node-wili": {
     "repo": "idleberg/node-wili",
     "checked": "2026-12-24",
@@ -316,7 +325,7 @@
   },
   "oebb-mcp-server": {
     "repo": "slettmayer/oebb-mcp-server",
-    "checked": "2026-12-24",
+    "checked": "2026-12-25",
     "kind": "package",
     "command": "pip install oebb-mcp-server",
     "registry": "PyPI",
@@ -382,12 +391,18 @@
   },
   "pi": {
     "repo": "earendil-works/pi",
-    "checked": "2026-12-24",
+    "checked": "2026-12-25",
     "kind": "package",
     "command": "npx @earendil-works/pi-coding-agent",
     "registry": "npm",
     "page": "https://www.npmjs.com/package/@earendil-works/pi-coding-agent",
     "version": "1.11.0"
+  },
+  "pixoo-wiener-linien": {
+    "repo": "christianwirth1-sudo/Pixoo16_ESP32_Wiener_Linien",
+    "checked": "2026-12-25",
+    "kind": "source",
+    "command": "git clone https://github.com/christianwirth1-sudo/Pixoo16_ESP32_Wiener_Linien.git"
   },
   "pockmas": {
     "repo": "tuwrraphael/pockmas",
@@ -413,12 +428,9 @@
   },
   "python-zamg": {
     "repo": "killer0071234/python-zamg",
-    "checked": "2026-12-24",
-    "kind": "package",
-    "command": "pip install zamg",
-    "registry": "PyPI",
-    "page": "https://pypi.org/project/zamg/",
-    "version": "0.8.0"
+    "checked": "2026-12-25",
+    "kind": "source",
+    "command": "git clone https://github.com/killer0071234/python-zamg.git"
   },
   "raspberry-pi-dashboard": {
     "repo": "RaederDev/iot-display",
@@ -456,12 +468,18 @@
   },
   "ris-mcp-server-honeyfield": {
     "repo": "Honeyfield-Org/ris-mcp-ts",
-    "checked": "2026-12-24",
+    "checked": "2026-12-25",
     "kind": "package",
     "command": "npx ris-mcp-ts",
     "registry": "npm",
     "page": "https://www.npmjs.com/package/ris-mcp-ts",
     "version": "1.10.0"
+  },
+  "route-card-widget-wla-route-card-widget": {
+    "repo": "iaver/WLA-route-card-widget",
+    "checked": "2026-12-25",
+    "kind": "source",
+    "command": "git clone https://github.com/iaver/WLA-route-card-widget.git"
   },
   "rtr-ai-act-chatbot": {
     "repo": "rtr-ai/aia-rag",
@@ -499,12 +517,9 @@
   },
   "sv-und-steuer-rechner": {
     "repo": "hundert11/sv-steuer-rechner",
-    "checked": "2026-12-24",
-    "kind": "package",
-    "command": "npm install @hundert11/sv-steuer-rechner",
-    "registry": "npm",
-    "page": "https://www.npmjs.com/package/@hundert11/sv-steuer-rechner",
-    "version": "1.2.0"
+    "checked": "2026-12-25",
+    "kind": "source",
+    "command": "git clone https://github.com/hundert11/sv-steuer-rechner.git"
   },
   "switch-tram-display": {
     "repo": "sorrovvs/switch-tram-display",
@@ -720,14 +735,17 @@
     "kind": "source",
     "command": "git clone https://github.com/vascYT/WoBahn.git"
   },
+  "wohnfinder": {
+    "repo": "appusidharthan/wohnfinder",
+    "checked": "2026-12-25",
+    "kind": "source",
+    "command": "git clone https://github.com/appusidharthan/wohnfinder.git"
+  },
   "xlstm": {
     "repo": "NX-AI/xlstm",
-    "checked": "2026-12-24",
-    "kind": "package",
-    "command": "pip install xlstm",
-    "registry": "PyPI",
-    "page": "https://pypi.org/project/xlstm/",
-    "version": "2.0.6"
+    "checked": "2026-12-25",
+    "kind": "source",
+    "command": "git clone https://github.com/NX-AI/xlstm.git"
   },
   "zuugle": {
     "repo": "bahnzumberg/zuugle-suchseite",

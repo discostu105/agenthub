@@ -1,0 +1,37 @@
+id: oeffi-quiz
+name: Öffi-Quiz
+type: project
+summary: Ein Kartenquiz zu Stationen und Linien in Wien und im Umland, gebaut mit Vue 3 und Vite, das ohne Backend im Browser läuft. Man kann es spielen, lokal starten und die Netzdaten über Python-Generatoren erweitern.
+provider:
+  name: r7d9Y (Fork von fontainm/ubahnquiz)
+  level: community
+commercial: false
+ai: false
+urls:
+  home: https://github.com/r7d9Y/ubahnquiz
+  repo: https://github.com/r7d9Y/ubahnquiz
+access:
+  auth: none
+  license: GPL-3.0
+  formats:
+    - GTFS
+region: Wien
+tags:
+  - quiz
+  - öffis
+  - u-bahn
+  - wiener-linien
+  - vue
+keywords:
+  - vienna transit quiz
+  - metro quiz
+  - public transport game
+  - station map quiz
+  - vienna u-bahn
+  - wiener linien
+  - trivia game
+  - open source game
+provenance:
+  source: github
+  generated: llm
+  added: 2026-12-25

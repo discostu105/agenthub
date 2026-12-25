@@ -1,0 +1,37 @@
+id: wien-klimaticket-pixel-10-homescreen-widget
+name: Wien & KlimaTicket – Pixel 10 Homescreen Widget
+type: project
+summary: Android-Homescreen-Widget im ÖBB-Stil, das Wiener Linien Jahreskarte und KlimaTicket Ö anzeigt. Screenshots von QR- oder Aztec-Codes werden lokal erkannt, und ein Vollbild-Vorzeigemodus mit maximaler Helligkeit startet die offiziellen Ticket-Apps.
+provider:
+  name: netdwarfs
+  level: community
+commercial: false
+ai: false
+urls:
+  home: https://github.com/netdwarfs/wien-ticket-widget
+  repo: https://github.com/netdwarfs/wien-ticket-widget
+access:
+  auth: none
+  formats:
+    - QR-Code
+    - Aztec-Code
+region: Wien
+tags:
+  - android
+  - widget
+  - klimaticket
+  - wiener-linien
+  - öffentlicher-verkehr
+keywords:
+  - vienna transit ticket
+  - klimaticket austria
+  - android widget
+  - pixel 10
+  - wiener linien pass
+  - qr code scanner
+  - public transport pass
+  - homescreen widget
+provenance:
+  source: github
+  generated: llm
+  added: 2026-12-25

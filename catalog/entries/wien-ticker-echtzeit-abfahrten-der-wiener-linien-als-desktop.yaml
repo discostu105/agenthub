@@ -1,0 +1,37 @@
+id: wien-ticker-echtzeit-abfahrten-der-wiener-linien-als-desktop
+name: "Wien-Ticker: Echtzeit-Abfahrten der Wiener Linien als Desktop-Widget"
+type: project
+summary: Ein Windows-Desktop-Widget mit Live-Countdowns für U-Bahn, Straßenbahnen und Busse der Wiener Linien, das mehrere Haltestellen und Linienfilter unterstützt. Die Daten stammen aus der Echtzeit-API der Wiener Linien Open Government Data.
+provider:
+  name: bkubinszky
+  level: community
+commercial: false
+ai: false
+urls:
+  home: https://github.com/bkubinszky/wien-ticker
+  repo: https://github.com/bkubinszky/wien-ticker
+access:
+  auth: unknown
+  license: MIT
+  formats:
+    - json
+    - csv
+region: Wien
+tags:
+  - wiener-linien
+  - öffis
+  - desktop-widget
+  - echtzeit
+keywords:
+  - vienna public transport
+  - real-time departures
+  - desktop widget
+  - windows widget
+  - u-bahn departures
+  - tram departures
+  - transit monitor
+  - wiener linien api
+provenance:
+  source: github
+  generated: llm
+  added: 2026-12-25

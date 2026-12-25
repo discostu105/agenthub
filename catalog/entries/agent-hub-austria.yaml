@@ -1,0 +1,40 @@
+id: agent-hub-austria
+name: Agent Hub Austria
+type: project
+summary: Ein offener Katalog für APIs, Datendienste und Projekte mit Österreich-Bezug, der sich täglich selbst prüft. Über einen MCP-Server können KI-Agenten passende Quellen finden und Live-Abfragen etwa zu Wiener Linien, GeoSphere oder RIS stellen.
+provider:
+  name: discostu105
+  level: community
+commercial: false
+ai: true
+urls:
+  home: https://agenthub.at
+  repo: https://github.com/discostu105/agenthub
+access:
+  auth: none
+  license: Apache-2.0
+  formats:
+    - JSON
+    - YAML
+    - Parquet
+    - CSV
+    - Atom
+region: AT
+tags:
+  - open-data
+  - mcp
+  - ki-agenten
+  - katalog
+keywords:
+  - austria open data
+  - api catalog
+  - mcp server
+  - ai agents
+  - open government data
+  - austrian apis
+  - data.gv.at
+  - llm tools
+provenance:
+  source: github
+  generated: llm
+  added: 2026-12-25
