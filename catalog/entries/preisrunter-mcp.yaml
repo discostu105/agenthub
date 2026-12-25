@@ -1,0 +1,43 @@
+id: preisrunter-mcp
+name: Preisrunter (MCP und API)
+type: api
+summary: "Preisvergleich für Lebensmittel und Drogerieartikel bei Händlern in Österreich, als MCP-Server für KI-Assistenten und als API. Assistenten suchen damit Preise und Aktionen, führen Einkaufslisten, setzen Preisalarme und finden günstige Tankstellen."
+provider:
+  name: Preisrunter
+  level: unternehmen
+commercial: true
+ai: true
+urls:
+  home: https://preisrunter.at/mcp/
+  docs: https://preisrunter.at/api/
+api:
+  endpoint: https://mcp.preisrunter.net/mcp
+  note: "MCP-Server für Claude, ChatGPT und Mistral, andere Programme können sich laut Anbieter nicht verbinden. Nötig ist ein kostenloses Konto mit bestätigter Handynummer, 300 Credits im Monat sind frei. Für eigene Programme gibt es eine API mit Schlüssel, die Produktsuche dort kostet ab 49 € im Monat."
+  evidence:
+    kind: official
+    url: https://preisrunter.at/mcp/
+access:
+  auth: oauth
+  formats:
+    - MCP
+region: AT
+tags:
+  - lebensmittel
+  - preise
+  - mcp
+  - einkaufen
+keywords:
+  - lebensmittelpreise
+  - supermarkt
+  - preisvergleich
+  - angebote
+  - grocery prices
+  - supermarket
+  - price comparison
+  - shopping list
+  - price alert
+  - billa spar hofer lidl
+provenance:
+  source: submission
+  generated: llm
+  added: 2026-12-25
