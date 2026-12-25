@@ -1,0 +1,31 @@
+id: watch-willhaben
+name: "watch-willhaben"
+type: project
+summary: "Beobachtet eine Suche auf willhaben.at und meldet neue Treffer in einem Telegram-Kanal. Kleine Node-Anwendung zum selbst Betreiben, inoffiziell."
+provider:
+  name: "Peter Grassberger"
+  level: community
+commercial: false
+ai: false
+urls:
+  home: https://github.com/PeterTheOne/watch-willhaben
+  repo: https://github.com/PeterTheOne/watch-willhaben
+access:
+  auth: none
+region: AT
+tags:
+  - einkaufen
+  - self-hosted
+  - tool
+keywords:
+  - willhaben
+  - suchagent
+  - telegram
+  - benachrichtigung
+  - new listings
+  - alerts
+since: 2020
+provenance:
+  source: github
+  generated: llm
+  added: 2026-12-25

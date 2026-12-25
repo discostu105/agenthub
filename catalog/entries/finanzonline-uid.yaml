@@ -1,0 +1,34 @@
+id: finanzonline-uid
+name: "finanzonline_uid: UID-Prüfung Stufe 2"
+type: project
+summary: "Python-Bibliothek und Kommandozeile für die Stufe-2-Prüfung von UID-Nummern über FinanzOnline. Liefert die Bestätigung samt Firmenname und Adresse, wie sie für den Nachweis gegenüber dem Finanzamt üblich ist."
+provider:
+  name: "Robert Nowotny"
+  level: community
+commercial: false
+ai: false
+urls:
+  home: https://github.com/bitranox/finanzonline_uid
+  repo: https://github.com/bitranox/finanzonline_uid
+  docs: https://pypi.org/project/finanzonline-uid/
+access:
+  auth: none
+region: AT
+tags:
+  - finanzonline
+  - steuern
+  - unternehmen
+  - cli
+keywords:
+  - uid prüfen
+  - uid-nummer
+  - umsatzsteuer
+  - stufe 2
+  - python
+  - vat number check
+  - vat validation
+since: 2025
+provenance:
+  source: github
+  generated: llm
+  added: 2026-12-25

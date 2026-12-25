@@ -1,0 +1,33 @@
+id: orf-mcp
+name: "orf-mcp"
+type: project
+summary: "Inoffizieller MCP-Server, über den KI-Assistenten Nachrichten von ORF.at lesen und durchsuchen. Grundlage sind die offiziellen RSS-Feeds. Teil einer Sammlung für österreichische Webdienste (github.com/mohammad-abbasi-sh/austria-mcp)."
+provider:
+  name: "Mohammad Abbasi"
+  level: community
+commercial: false
+ai: true
+urls:
+  home: https://github.com/mohammad-abbasi-sh/orf-mcp
+  repo: https://github.com/mohammad-abbasi-sh/orf-mcp
+access:
+  auth: none
+  formats:
+    - MCP
+region: AT
+tags:
+  - mcp
+  - medien
+  - agenten
+keywords:
+  - orf.at
+  - nachrichten
+  - schlagzeilen
+  - rss
+  - news search
+  - ai assistant
+since: 2026
+provenance:
+  source: github
+  generated: llm
+  added: 2026-12-25

@@ -1,0 +1,31 @@
+id: orf-on-kodi
+name: "ORF ON für Kodi"
+type: project
+summary: "Erweiterung für das Mediacenter Kodi, die ORF ON abspielt, früher ORF TVthek: Livestreams, Sendungen, Programm, Suche und barrierefreie Fassungen. Inoffiziell und seit 2013 gepflegt."
+provider:
+  name: "s0faking"
+  level: community
+commercial: false
+ai: false
+urls:
+  home: https://github.com/s0faking/plugin.video.orftvthek
+  repo: https://github.com/s0faking/plugin.video.orftvthek
+access:
+  auth: none
+region: AT
+tags:
+  - medien
+  - anwendung
+  - open-source
+keywords:
+  - orf tvthek
+  - fernsehen
+  - livestream
+  - mediathek
+  - kodi addon
+  - tv streaming
+since: 2013
+provenance:
+  source: github
+  generated: llm
+  added: 2026-12-25

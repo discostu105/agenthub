@@ -1,0 +1,32 @@
+id: willhaben-cli
+name: "willhaben-cli"
+type: project
+summary: "Inoffizielle Kommandozeile, mit der man eigene Anzeigen auf dem Marktplatz von willhaben.at verwaltet. Geschrieben in TypeScript."
+provider:
+  name: "Thomas Leiter"
+  level: community
+commercial: false
+ai: false
+urls:
+  home: https://github.com/tomLadder/willhaben-cli
+  repo: https://github.com/tomLadder/willhaben-cli
+  docs: https://tomladder.github.io/willhaben-cli/
+access:
+  auth: none
+region: AT
+tags:
+  - cli
+  - einkaufen
+  - tool
+keywords:
+  - willhaben
+  - anzeige aufgeben
+  - inserat
+  - verkaufen
+  - classifieds
+  - listing management
+since: 2026
+provenance:
+  source: github
+  generated: llm
+  added: 2026-12-25

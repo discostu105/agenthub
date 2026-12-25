@@ -1,0 +1,33 @@
+id: fiskaltrust-middleware
+name: "fiskaltrust Middleware: Schnittstelle für Kassen"
+type: project
+summary: "NuGet-Paket, mit dem Kassensysteme die fiskaltrust Middleware einbinden, um gesetzliche Vorgaben für Kassen zu erfüllen. Läuft auf Windows und Linux, Anbindung über gRPC, WCF oder REST. Unterstützt neben Österreich auch andere Länder der EU."
+provider:
+  name: "fiskaltrust"
+  level: unternehmen
+ai: false
+urls:
+  home: https://github.com/fiskaltrust/middleware-interface-dotnet
+  repo: https://github.com/fiskaltrust/middleware-interface-dotnet
+  docs: https://docs.fiskaltrust.cloud
+access:
+  auth: none
+region: AT
+tags:
+  - registrierkasse
+  - unternehmen
+  - open-source
+keywords:
+  - rksv
+  - kassensoftware
+  - pos
+  - nuget
+  - dotnet
+  - cash register
+  - fiscalization
+  - middleware
+since: 2020
+provenance:
+  source: github
+  generated: llm
+  added: 2026-12-25

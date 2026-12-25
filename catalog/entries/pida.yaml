@@ -1,0 +1,35 @@
+id: pida
+name: "PIDA: PDF-Signatur mit ID Austria"
+type: project
+summary: "Nachbau von PDF-Over ohne Java: unterschreibt PDF-Dokumente mit ID Austria, am Desktop auch mit Chipkarte oder Schlüsseldatei. In Rust geschrieben, für Windows, macOS, Linux, iOS und Android. Noch vor Version 1.0."
+provider:
+  name: "A-SIT Zentrum für sichere Informationstechnologie Austria"
+  level: forschung
+commercial: false
+ai: false
+urls:
+  home: https://github.com/a-sit/pida
+  repo: https://github.com/a-sit/pida
+access:
+  auth: none
+region: AT
+tags:
+  - signatur
+  - e-government
+  - rust
+  - desktop
+keywords:
+  - id austria
+  - pdf unterschreiben
+  - pdf signieren
+  - pades
+  - digital signature
+  - sign pdf
+  - tauri
+builds_on:
+  - id-austria-anbindung
+since: 2026
+provenance:
+  source: github
+  generated: llm
+  added: 2026-12-25

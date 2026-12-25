@@ -1,0 +1,32 @@
+id: motorbezogene-versicherungssteuer-rechner
+name: "Rechner für die motorbezogene Versicherungssteuer"
+type: project
+summary: "Kleine Streamlit-Anwendung, die die motorbezogene Versicherungssteuer in Österreich pro Monat und Jahr berechnet, je nach Fahrzeugart, Antrieb und Zulassungsdatum. Auf Englisch."
+provider:
+  name: "Marc"
+  level: community
+commercial: false
+ai: false
+urls:
+  home: https://github.com/doyouknowmarc/Austrian-Motor-Vehicle-Insurance-Tax-Calculator
+  repo: https://github.com/doyouknowmarc/Austrian-Motor-Vehicle-Insurance-Tax-Calculator
+access:
+  auth: none
+region: AT
+tags:
+  - steuern
+  - verkehr
+  - web-app
+keywords:
+  - kfz-steuer
+  - auto
+  - motorrad
+  - zulassung
+  - car tax
+  - vehicle tax calculator
+  - insurance tax
+since: 2025
+provenance:
+  source: github
+  generated: llm
+  added: 2026-12-25

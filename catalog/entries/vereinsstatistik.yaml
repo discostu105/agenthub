@@ -1,0 +1,31 @@
+id: vereinsstatistik
+name: "Vereinsstatistik 2025"
+type: data-service
+summary: "Offener Datensatz des Innenministeriums zu den Vereinen in Österreich mit Stichtag 31. Dezember. Entsteht jedes Jahr für den Sicherheitsbericht."
+provider:
+  name: "Bundesministerium für Inneres"
+  level: bund
+commercial: false
+ai: false
+urls:
+  home: https://www.data.gv.at/datasets/https-piveau-eu-set-data-coo_3000_108_16_568596
+access:
+  auth: none
+  license: CC BY 4.0
+  formats:
+    - ZIP
+region: AT
+tags:
+  - vereine
+  - statistik
+  - open-data
+keywords:
+  - anzahl vereine
+  - ehrenamt
+  - vereinswesen
+  - associations
+  - civil society statistics
+provenance:
+  source: seed
+  generated: llm
+  added: 2026-12-25

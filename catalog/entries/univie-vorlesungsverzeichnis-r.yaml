@@ -1,0 +1,30 @@
+id: univie-vorlesungsverzeichnis-r
+name: "Vorlesungsverzeichnis der Uni Wien in R"
+type: project
+summary: "R-Skript, das das Vorlesungsverzeichnis der Universität Wien ausliest, bis zu einzelnen Lehrveranstaltungen und Prüfungen samt Links. Termine fehlen noch."
+provider:
+  name: "Patrick Fokenthaler"
+  level: community
+commercial: false
+ai: false
+urls:
+  home: https://github.com/Fokn/univie_scrape_courses
+  repo: https://github.com/Fokn/univie_scrape_courses
+access:
+  auth: none
+region: Wien
+tags:
+  - hochschulen
+  - r
+  - datenaufbereitungstools
+keywords:
+  - universität wien
+  - ufind
+  - lehrveranstaltungen
+  - course directory
+  - web scraping
+since: 2024
+provenance:
+  source: github
+  generated: llm
+  added: 2026-12-25

@@ -1,0 +1,31 @@
+id: herpetofauna-at
+name: "Amphibien und Reptilien Österreichs"
+type: data-service
+summary: "Beschreibt die 21 Amphibien- und 15 Reptilienarten Österreichs mit Hilfe zur Bestimmung. Eigene Funde lassen sich melden, eine Auswertung der Meldungen liegt für 2024 vor."
+provider:
+  name: "herpetofauna.at"
+  level: community
+commercial: false
+ai: false
+urls:
+  home: https://herpetofauna.at/
+access:
+  auth: none
+region: AT
+tags:
+  - natur
+  - bildung
+keywords:
+  - schlange
+  - frosch
+  - kröte
+  - eidechse
+  - salamander
+  - ringelnatter
+  - amphibians
+  - reptiles
+  - snake identification
+provenance:
+  source: seed
+  generated: llm
+  added: 2026-12-25

@@ -1,0 +1,33 @@
+id: schulwahl-enns
+name: "SchulWahl"
+type: project
+summary: "Teilt Schülerinnen und Schüler fair auf Projektwochen und Wahlpflichtgegenstände auf: Wünsche reihen, automatisch zuteilen, vor der Veröffentlichung prüfen. Entstanden am Gymnasium Enns, läuft auf dem Server der Schule."
+provider:
+  name: "BG/BRG Enns"
+  level: community
+commercial: false
+ai: false
+urls:
+  home: https://github.com/BG-BRG-Enns/school-allocation
+  repo: https://github.com/BG-BRG-Enns/school-allocation
+  docs: https://bg-brg-enns.github.io/school-allocation/
+access:
+  auth: none
+region: Oberösterreich
+tags:
+  - schulen
+  - bildung
+  - self-hosted
+keywords:
+  - wahlpflichtfach
+  - projektwoche
+  - gymnasium
+  - zuteilung
+  - school
+  - course allocation
+  - timetabling
+since: 2026
+provenance:
+  source: github
+  generated: llm
+  added: 2026-12-25

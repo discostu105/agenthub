@@ -1,0 +1,30 @@
+id: partypress-austria
+name: "PARTYPRESS Österreich"
+type: project
+summary: "Sprachmodell, das Presseaussendungen österreichischer Parteien einem von 23 Themen zuordnet, laut den Autoren so gut wie Fachleute. Gehört zu einer politikwissenschaftlichen Datenbank."
+provider:
+  name: "PARTYPRESS"
+  level: forschung
+commercial: false
+ai: true
+urls:
+  home: https://huggingface.co/partypress/partypress-monolingual-austria
+access:
+  auth: none
+region: AT
+tags:
+  - politik
+  - ki
+  - forschung
+keywords:
+  - presseaussendung
+  - parteien
+  - themenanalyse
+  - politikwissenschaft
+  - press releases
+  - text classification
+  - political science
+provenance:
+  source: seed
+  generated: llm
+  added: 2026-12-25

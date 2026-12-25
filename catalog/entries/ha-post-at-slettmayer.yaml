@@ -1,0 +1,31 @@
+id: ha-post-at-slettmayer
+name: "Post-Paketverfolgung über das eigene Konto"
+type: project
+summary: "Integration für Home Assistant, die sich im eigenen Konto bei post.at anmeldet und erwartete Pakete von selbst anzeigt, ohne Sendungsnummern einzutippen. Spricht direkt mit der Post, inoffiziell."
+provider:
+  name: "Stefan Lettmayer"
+  level: community
+commercial: false
+ai: false
+urls:
+  home: https://github.com/slettmayer/ha-post-at
+  repo: https://github.com/slettmayer/ha-post-at
+access:
+  auth: none
+region: AT
+tags:
+  - post
+  - home-assistant
+  - smart-home
+keywords:
+  - paketverfolgung
+  - sendungsverfolgung
+  - post.at
+  - österreichische post
+  - parcel tracking
+  - austrian post
+since: 2026
+provenance:
+  source: github
+  generated: llm
+  added: 2026-12-25

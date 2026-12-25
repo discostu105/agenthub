@@ -1,0 +1,33 @@
+id: bawag-csv-enhancer
+name: "BAWAG CSV Enhancer"
+type: project
+summary: "Räumt CSV-Exporte von Giro- und Kreditkartenkonten der BAWAG auf und ergänzt Absender oder Empfänger samt IBAN und BIC. Kommandozeile in Python ohne weitere Pakete."
+provider:
+  name: "Thomas Gößler"
+  level: community
+commercial: false
+ai: false
+urls:
+  home: https://github.com/tgoessler/BawagCsvEnhancer
+  repo: https://github.com/tgoessler/BawagCsvEnhancer
+access:
+  auth: none
+region: AT
+tags:
+  - banken
+  - finanzen
+  - python
+  - cli
+keywords:
+  - bawag
+  - kontoauszug
+  - kreditkarte
+  - csv
+  - iban
+  - bank statement
+  - personal finance
+since: 2026
+provenance:
+  source: github
+  generated: llm
+  added: 2026-12-25

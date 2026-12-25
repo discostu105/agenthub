@@ -1,0 +1,30 @@
+id: lioe-dialektwoerterbuch
+name: "LIÖ: Wörterbuch der bairischen Mundarten"
+type: data-service
+summary: "Das Lexikalische Informationssystem Österreich zeigt den Wortschatz der Dialekte in Österreich und die Artikel des Wörterbuchs der bairischen Mundarten. Frei zugänglich im Browser."
+provider:
+  name: "Österreichische Akademie der Wissenschaften"
+  level: forschung
+commercial: false
+ai: false
+urls:
+  home: https://lioe.dioe.at/
+access:
+  auth: none
+region: AT
+tags:
+  - sprache
+  - forschung
+  - kulturerbe
+keywords:
+  - dialekt
+  - mundart
+  - wbö
+  - dialektwörterbuch
+  - wortschatz
+  - dialect dictionary
+  - bavarian dialects
+provenance:
+  source: seed
+  generated: llm
+  added: 2026-12-25

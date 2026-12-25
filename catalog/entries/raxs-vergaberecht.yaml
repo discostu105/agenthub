@@ -1,0 +1,34 @@
+id: raxs-vergaberecht
+name: "RAXS: Suche im Vergaberecht"
+type: project
+summary: "Versuchsaufbau für eine KI-Suche in österreichischen Rechtstexten, vor allem im Bundesvergabegesetz 2018, kombiniert mit anonymisierten Unterlagen aus der Beschaffung."
+provider:
+  name: "Johann Waldherr"
+  level: community
+commercial: false
+ai: true
+urls:
+  home: https://github.com/devskale/RAXS
+  repo: https://github.com/devskale/RAXS
+access:
+  auth: none
+region: AT
+tags:
+  - recht
+  - ki
+  - verwaltung
+keywords:
+  - vergaberecht
+  - bvergg
+  - ausschreibung
+  - beschaffung
+  - rag
+  - public procurement
+  - legal search
+builds_on:
+  - ris-ogd
+since: 2026
+provenance:
+  source: github
+  generated: llm
+  added: 2026-12-25

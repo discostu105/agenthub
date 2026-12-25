@@ -1,0 +1,32 @@
+id: id-austria-termine-wien
+name: "ID Austria Termine in Wien"
+type: project
+summary: "Sucht laufend nach freien Terminen für die Registrierung von ID Austria bei Wiener Polizeidienststellen und schickt eine E-Mail, sobald kurzfristig etwas frei wird. Eine ähnliche Lösung mit Finanzämtern ist github.com/mehighlow3/id-austria-monitor."
+provider:
+  name: "matejmjaw"
+  level: community
+commercial: false
+ai: false
+urls:
+  home: https://github.com/matejmjaw/id-austria-slot-tracker
+  repo: https://github.com/matejmjaw/id-austria-slot-tracker
+access:
+  auth: none
+region: Wien
+tags:
+  - e-government
+  - verwaltung
+  - tool
+keywords:
+  - id austria termin
+  - registrierung
+  - polizei
+  - finanzamt
+  - appointment
+  - slot tracker
+  - notification
+since: 2026
+provenance:
+  source: github
+  generated: llm
+  added: 2026-12-25

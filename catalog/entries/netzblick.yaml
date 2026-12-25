@@ -1,0 +1,32 @@
+id: netzblick
+name: "Netzblick"
+type: project
+summary: "Kostenlose Android-App für die Smart-Meter-Daten von Netz Burgenland: Verbrauch von der Viertelstunde bis zum Jahr, Leistungsspitzen, Kosten und Energiegemeinschaft. Inoffiziell, im Play Store läuft noch ein geschlossener Test."
+provider:
+  name: "xionix3"
+  level: community
+commercial: false
+ai: false
+urls:
+  home: https://github.com/xionix3/netzblick
+  repo: https://github.com/xionix3/netzblick
+access:
+  auth: none
+region: Burgenland
+tags:
+  - smart-meter
+  - mobile-app
+  - android
+  - energie
+keywords:
+  - netz burgenland
+  - stromverbrauch
+  - energiegemeinschaft
+  - leistungspreis
+  - stromrechnung
+  - electricity app
+since: 2026
+provenance:
+  source: github
+  generated: llm
+  added: 2026-12-25

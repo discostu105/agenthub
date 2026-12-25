@@ -1,0 +1,31 @@
+id: hallo-eltern-cli
+name: "hallo-eltern-cli"
+type: project
+summary: "Inoffizielles Programm für Hallo!Eltern, die Mitteilungs-App oberösterreichischer Schulen. Zeigt Nachrichten in der Kommandozeile oder leitet sie als E-Mail weiter."
+provider:
+  name: "Christian Aistleitner"
+  level: community
+commercial: false
+ai: false
+urls:
+  home: https://github.com/somechris/hallo-eltern-cli
+  repo: https://github.com/somechris/hallo-eltern-cli
+access:
+  auth: none
+region: Oberösterreich
+tags:
+  - schulen
+  - cli
+  - python
+keywords:
+  - hallo eltern
+  - elternkommunikation
+  - mitteilungsheft
+  - education group
+  - school messages
+  - email forwarding
+since: 2022
+provenance:
+  source: github
+  generated: llm
+  added: 2026-12-25

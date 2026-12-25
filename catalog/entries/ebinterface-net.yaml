@@ -1,0 +1,33 @@
+id: ebinterface-net
+name: "EbInterface.Net"
+type: project
+summary: "Unabhängige .NET-Bibliothek für ebInterface 4.3 bis 6.1: E-Rechnungen lesen, schreiben und prüfen, auch nach den Zusatzregeln von e-Rechnung.gv.at für Rechnungen an den Bund."
+provider:
+  name: "Harald Rohan"
+  level: community
+commercial: false
+ai: false
+urls:
+  home: https://github.com/haraldrohan/EbInterface.Net
+  repo: https://github.com/haraldrohan/EbInterface.Net
+access:
+  auth: none
+region: AT
+tags:
+  - e-rechnung
+  - unternehmen
+keywords:
+  - ebinterface
+  - csharp
+  - dotnet
+  - rechnung an den bund
+  - e-invoice
+  - e-invoicing library
+builds_on:
+  - ebinterface-standards
+  - e-rechnung-bund
+since: 2026
+provenance:
+  source: github
+  generated: llm
+  added: 2026-12-25

@@ -1,0 +1,36 @@
+id: matricula-online-scraper
+name: "matricula-online-scraper"
+type: project
+summary: "Kommandozeile, die Kirchenbücher von Matricula Online herunterlädt: die gescannten Seiten als Bilder, Angaben zu Pfarren und Büchern als CSV oder JSON. Inoffiziell."
+provider:
+  name: "Luis Schulte"
+  level: community
+commercial: false
+ai: false
+urls:
+  home: https://github.com/lsg551/matricula-online-scraper
+  repo: https://github.com/lsg551/matricula-online-scraper
+  docs: https://pypi.org/project/matricula-online-scraper/
+access:
+  auth: none
+region: AT
+tags:
+  - geschichte
+  - cli
+  - python
+keywords:
+  - ahnenforschung
+  - kirchenbuch
+  - matriken
+  - taufbuch
+  - stammbaum
+  - familienforschung
+  - genealogy
+  - parish registers
+builds_on:
+  - matricula-online
+since: 2024
+provenance:
+  source: github
+  generated: llm
+  added: 2026-12-25

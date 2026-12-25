@@ -1,0 +1,33 @@
+id: derstandard-feeds
+name: "derStandard-Feeds"
+type: project
+summary: "Inoffizielle RSS-Feeds für Ressorts von derStandard.at, die selbst keinen Feed anbieten. Wird zweimal täglich aktualisiert, alle Feeds gibt es auch als OPML-Datei."
+provider:
+  name: "Christopher Lepenik"
+  level: community
+commercial: false
+ai: false
+urls:
+  home: https://chris-lep.github.io/derstandard-feeds/
+  repo: https://github.com/chris-lep/derstandard-feeds
+access:
+  auth: none
+  formats:
+    - RSS
+    - OPML
+region: AT
+tags:
+  - medien
+  - tool
+keywords:
+  - der standard
+  - zeitung
+  - nachrichten
+  - rss feed
+  - feedreader
+  - news
+since: 2026
+provenance:
+  source: github
+  generated: llm
+  added: 2026-12-25

@@ -1,0 +1,34 @@
+id: austrian-legal-claude
+name: "Austrian Legal Claude"
+type: project
+summary: "34 Skills für Claude Code zu vielen Gebieten des österreichischen Rechts, von Verträgen über Mietstreit bis Privatkonkurs. Kann Gesetze und Urteile über einen RIS-Server nachschlagen. Keine Rechtsberatung."
+provider:
+  name: "Momo"
+  level: community
+commercial: false
+ai: true
+urls:
+  home: https://github.com/MoMarcode1/austrian-legal-claude
+  repo: https://github.com/MoMarcode1/austrian-legal-claude
+access:
+  auth: none
+region: AT
+tags:
+  - recht
+  - ki
+  - agenten
+keywords:
+  - rechtsberatung
+  - vertrag prüfen
+  - mietrecht
+  - ogh
+  - ris
+  - legal assistant
+  - claude code
+builds_on:
+  - ris-mcp
+since: 2026
+provenance:
+  source: github
+  generated: llm
+  added: 2026-12-25

@@ -1,0 +1,31 @@
+id: matricula-online
+name: "Matricula Online"
+type: data-service
+summary: "Gescannte Kirchenbücher aus Österreich und anderen Ländern kostenlos ansehen: Taufen, Trauungen und Sterbefälle, nach Pfarre geordnet, mit Landkarte und Ortssuche."
+provider:
+  name: "ICARUS"
+  level: community
+commercial: false
+ai: false
+urls:
+  home: https://data.matricula-online.eu/de/
+access:
+  auth: none
+region: AT
+tags:
+  - geschichte
+  - kulturerbe
+keywords:
+  - ahnenforschung
+  - kirchenbuch
+  - matriken
+  - taufbuch
+  - pfarre
+  - stammbaum
+  - familienforschung
+  - genealogy
+  - parish registers
+provenance:
+  source: seed
+  generated: llm
+  added: 2026-12-25

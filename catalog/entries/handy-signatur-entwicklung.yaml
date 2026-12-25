@@ -1,0 +1,30 @@
+id: handy-signatur-entwicklung
+name: "Handy-Signatur für Entwickler"
+type: project
+summary: "Hinweise von A-Trust, wie Anwendungen die qualifizierte Signatur per Handy einbinden, die heute Teil von ID Austria ist. Passwort und TAN dürfen nur auf den Seiten von A-Trust eingegeben werden."
+provider:
+  name: "A-Trust"
+  level: unternehmen
+ai: false
+urls:
+  home: https://github.com/A-Trust/Handy-Signatur
+  repo: https://github.com/A-Trust/Handy-Signatur
+access:
+  auth: none
+region: AT
+tags:
+  - signatur
+  - e-government
+keywords:
+  - handysignatur
+  - id austria
+  - qualifizierte signatur
+  - a-trust
+  - mobile signature
+  - remote signature
+  - integration guide
+since: 2021
+provenance:
+  source: github
+  generated: llm
+  added: 2026-12-25

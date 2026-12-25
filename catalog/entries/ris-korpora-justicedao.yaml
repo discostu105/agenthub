@@ -1,0 +1,32 @@
+id: ris-korpora-justicedao
+name: "Österreichisches Recht als Datensatz"
+type: data-service
+summary: "Momentaufnahme des Bundesrechts aus dem RIS für Forschung und KI: 21.959 Rechtsvorschriften mit 224.752 Artikeln, Stand 24. September 2026. Daneben gibt es Sammlungen zum Gemeinderecht und zu Urteilen des Verfassungsgerichtshofs."
+provider:
+  name: "endomorphosis"
+  level: community
+ai: false
+urls:
+  home: https://huggingface.co/datasets/endomorphosis/ipfs_austria_laws
+access:
+  auth: none
+region: AT
+tags:
+  - recht
+  - gesetze
+  - ki
+  - forschungsdaten
+keywords:
+  - bundesrecht
+  - gemeinderecht
+  - vfgh
+  - urteile
+  - legal dataset
+  - law corpus
+  - hugging face
+builds_on:
+  - ris-ogd
+provenance:
+  source: seed
+  generated: llm
+  added: 2026-12-25

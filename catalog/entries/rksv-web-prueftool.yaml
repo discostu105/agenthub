@@ -1,0 +1,34 @@
+id: rksv-web-prueftool
+name: "RKSV Web Prüftool"
+type: project
+summary: "Weboberfläche für die Prüfwerkzeuge des Finanzministeriums: DEP-Exporte als JSON hochladen oder QR-Codes von Kassenbelegen einfügen und prüfen lassen. Das Tool prüft nicht selbst, sondern verpackt die offiziellen Java-Bibliotheken. Es gibt auch eine Desktop-Fassung."
+provider:
+  name: "SynCore Systems"
+  level: community
+commercial: false
+ai: false
+urls:
+  home: https://github.com/SynCore-Systems/rksvWebPrueftool
+  repo: https://github.com/SynCore-Systems/rksvWebPrueftool
+access:
+  auth: none
+region: AT
+tags:
+  - registrierkasse
+  - steuern
+  - web-app
+keywords:
+  - rksv
+  - kassenbeleg prüfen
+  - dep export
+  - qr-code
+  - belegprüfung
+  - cash register
+  - receipt validation
+builds_on:
+  - rksv-mustercode-bmf
+since: 2025
+provenance:
+  source: github
+  generated: llm
+  added: 2026-12-25

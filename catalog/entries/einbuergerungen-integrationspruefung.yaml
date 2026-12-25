@@ -1,0 +1,31 @@
+id: einbuergerungen-integrationspruefung
+name: "Einbürgerungen und Integrationsprüfung in Zahlen"
+type: data-service
+summary: "Gesammelte amtliche Zahlen zu Einbürgerungen in Österreich seit 1946, zu den Bestehensquoten der Integrationsprüfung und zu den Regeln des Staatsbürgerschaftstests."
+provider:
+  name: "integrationspruefung.at"
+  level: community
+ai: false
+urls:
+  home: https://huggingface.co/datasets/examen-civique-test/integrationspruefung-oesterreich-2026
+access:
+  auth: none
+  license: CC BY 4.0
+region: AT
+tags:
+  - gesellschaft
+  - statistik
+  - open-data
+keywords:
+  - staatsbürgerschaft
+  - einbürgerung
+  - öif
+  - integration
+  - staatsbürgerschaftstest
+  - naturalisation
+  - citizenship test
+  - pass rates
+provenance:
+  source: seed
+  generated: llm
+  added: 2026-12-25

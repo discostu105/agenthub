@@ -1,0 +1,33 @@
+id: mopidy-orfradio
+name: "mopidy-orfradio"
+type: project
+summary: "Erweiterung für den Musikserver Mopidy, die die Radiosender des ORF live und aus dem Archiv der letzten sieben Tage abspielt."
+provider:
+  name: "Mopidy"
+  level: community
+commercial: false
+ai: false
+urls:
+  home: https://github.com/mopidy/mopidy-orfradio
+  repo: https://github.com/mopidy/mopidy-orfradio
+  docs: https://mopidy.com/ext/orfradio/
+access:
+  auth: none
+region: AT
+tags:
+  - medien
+  - self-hosted
+  - python
+keywords:
+  - orf radio
+  - ö1
+  - ö3
+  - fm4
+  - nachhören
+  - radio streaming
+  - music server
+since: 2020
+provenance:
+  source: github
+  generated: llm
+  added: 2026-12-25

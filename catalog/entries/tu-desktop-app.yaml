@@ -1,0 +1,32 @@
+id: tu-desktop-app
+name: "tu: Desktop-App für die TU Wien"
+type: project
+summary: "Bringt Kurse, Fristen, Kalender, Noten, Postfach und Vorlesungsvideos der TU Wien in eine App für Windows und Mac. Laut Projekt bleibt alles lokal am eigenen Rechner."
+provider:
+  name: "ZaHando1999"
+  level: community
+commercial: false
+ai: false
+urls:
+  home: https://github.com/ZaHando1999/tu
+  repo: https://github.com/ZaHando1999/tu
+access:
+  auth: none
+region: Wien
+tags:
+  - hochschulen
+  - desktop
+  - anwendung
+keywords:
+  - tu wien
+  - tuwel
+  - tiss
+  - studium
+  - outlook
+  - student app
+  - lecture videos
+since: 2026
+provenance:
+  source: github
+  generated: llm
+  added: 2026-12-25

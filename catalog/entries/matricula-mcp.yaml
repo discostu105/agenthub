@@ -1,0 +1,37 @@
+id: matricula-mcp
+name: "matricula-mcp"
+type: project
+summary: "MCP-Server für Matricula Online, mit dem KI-Assistenten Pfarren und Kirchenbücher finden und einzelne Seiten im Betrachter öffnen. Hilfreich bei der Ahnenforschung."
+provider:
+  name: "Ian Anderson"
+  level: community
+commercial: false
+ai: true
+urls:
+  home: https://github.com/ianderso/matricula-mcp
+  repo: https://github.com/ianderso/matricula-mcp
+access:
+  auth: none
+  formats:
+    - MCP
+region: AT
+tags:
+  - mcp
+  - geschichte
+  - agenten
+keywords:
+  - ahnenforschung
+  - kirchenbuch
+  - matriken
+  - taufbuch
+  - stammbaum
+  - familienforschung
+  - genealogy
+  - church records
+builds_on:
+  - matricula-online
+since: 2026
+provenance:
+  source: github
+  generated: llm
+  added: 2026-12-25

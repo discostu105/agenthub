@@ -1,0 +1,31 @@
+id: orf-radiothek-kodi
+name: "ORF Radiothek für Kodi"
+type: project
+summary: "Erweiterung für das Mediacenter Kodi mit den Radioprogrammen des ORF: Livestream, Archiv, Podcasts und Suche. Inoffiziell, zuletzt 2022 geändert."
+provider:
+  name: "s0faking"
+  level: community
+commercial: false
+ai: false
+urls:
+  home: https://github.com/s0faking/plugin.audio.radiothek
+  repo: https://github.com/s0faking/plugin.audio.radiothek
+access:
+  auth: none
+region: AT
+tags:
+  - medien
+  - anwendung
+keywords:
+  - orf radio
+  - ö1
+  - ö3
+  - fm4
+  - podcast
+  - kodi addon
+  - radio streaming
+since: 2019
+provenance:
+  source: github
+  generated: llm
+  added: 2026-12-25

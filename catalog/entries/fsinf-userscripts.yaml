@@ -1,0 +1,32 @@
+id: fsinf-userscripts
+name: "Userscripts der Fachschaft Informatik"
+type: project
+summary: "Kleine Skripte für den Browser, die Websites der TU Wien verbessern: automatischer Login bei TISS, TUWEL und OpenCast, Links zu VoWi und Mattermost in TISS und ein Download-Knopf für Videos."
+provider:
+  name: "Fachschaft Informatik der TU Wien"
+  level: community
+commercial: false
+ai: false
+urls:
+  home: https://github.com/fsinf/userscripts
+  repo: https://github.com/fsinf/userscripts
+access:
+  auth: none
+region: Wien
+tags:
+  - hochschulen
+  - tool
+  - bildung
+keywords:
+  - tu wien
+  - tiss
+  - tuwel
+  - fsinf
+  - violentmonkey
+  - browser userscript
+  - student tools
+since: 2019
+provenance:
+  source: github
+  generated: llm
+  added: 2026-12-25

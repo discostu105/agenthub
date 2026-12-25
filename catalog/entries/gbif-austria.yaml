@@ -1,0 +1,40 @@
+id: gbif-austria
+name: "GBIF Österreich"
+type: api
+summary: "Österreichischer Knoten des weltweiten Netzwerks für Daten zur Artenvielfalt. Über die internationale Schnittstelle sind rund 20 Millionen Funde aus Österreich abrufbar, ohne Anmeldung."
+provider:
+  name: "GBIF Austria"
+  level: forschung
+ai: false
+urls:
+  home: https://www.gbif.at/
+  docs: https://techdocs.gbif.org/en/openapi/
+api:
+  endpoint: "https://api.gbif.org/v1/occurrence/search?country=AT&scientificName={art}&limit={anzahl}"
+  test: https://api.gbif.org/v1/occurrence/search?country=AT&limit=1
+  note: "country=AT beschränkt auf Funde in Österreich. Große Mengen lädt man als Download, dafür braucht man ein kostenloses Konto."
+  evidence:
+    kind: official
+    url: https://techdocs.gbif.org/en/openapi/
+access:
+  auth: none
+  formats:
+    - JSON
+region: AT
+tags:
+  - natur
+  - umwelt
+  - forschungsdaten
+keywords:
+  - artenvielfalt
+  - tiere
+  - pflanzen
+  - pilze
+  - museum
+  - biodiversity
+  - species occurrences
+  - research data
+provenance:
+  source: seed
+  generated: llm
+  added: 2026-12-25

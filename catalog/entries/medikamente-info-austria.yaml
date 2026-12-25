@@ -1,0 +1,30 @@
+id: medikamente-info-austria
+name: "MiA: Medikamente Info Austria"
+type: data-service
+summary: "Suche nach allen in Österreich vom Bundesamt zugelassenen Medikamenten für Mensch und Tier, samt weiteren Registern. Eine dokumentierte Schnittstelle ist nicht bekannt."
+provider:
+  name: "Bundesamt für Sicherheit im Gesundheitswesen"
+  level: bund
+commercial: false
+ai: false
+urls:
+  home: https://medikamente.basg.gv.at/de/
+  docs: https://www.basg.gv.at/en/companies/online-services/terms-for-use
+access:
+  auth: none
+region: AT
+tags:
+  - gesundheit
+  - medikamente
+keywords:
+  - arzneispezialitätenregister
+  - arzneimittel
+  - beipackzettel
+  - zulassung
+  - wirkstoff
+  - medicines register
+  - drug database
+provenance:
+  source: seed
+  generated: llm
+  added: 2026-12-25

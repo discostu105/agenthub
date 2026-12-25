@@ -1,0 +1,32 @@
+id: awattar-python-client
+name: "awattar (Python)"
+type: project
+summary: "Python-Bibliothek und Kommandozeile für die Preis-API von aWATTar, für Österreich und Deutschland. Zuletzt 2023 geändert."
+provider:
+  name: "Gransi"
+  level: community
+commercial: false
+ai: false
+urls:
+  home: https://github.com/Gransi/awattar
+  repo: https://github.com/Gransi/awattar
+access:
+  auth: none
+region: AT
+tags:
+  - strompreis
+  - python
+  - cli
+keywords:
+  - awattar
+  - spotpreis
+  - börsenstrom
+  - hourly electricity price
+  - day-ahead
+builds_on:
+  - awattar-at
+since: 2020
+provenance:
+  source: github
+  generated: llm
+  added: 2026-12-25

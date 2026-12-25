@@ -1,0 +1,33 @@
+id: mietvertrag-ki-analyse
+name: "KI-Prüfung für österreichische Mietverträge"
+type: project
+summary: "Prüft Mietverträge Klausel für Klausel gegen das österreichische Mietrecht und vergleicht, wie gut verschiedene Sprachmodelle das können. Aus einer Bachelorarbeit an der FH Vorarlberg, mit Beispielbericht auf Deutsch."
+provider:
+  name: "Alena Urbel"
+  level: forschung
+commercial: false
+ai: true
+urls:
+  home: https://alur007.github.io/contract-analysis-showcase/
+  repo: https://github.com/Alur007/contract-analysis-showcase
+access:
+  auth: none
+region: AT
+tags:
+  - recht
+  - immobilien
+  - ki
+keywords:
+  - mietvertrag
+  - mietrecht
+  - wohnen
+  - klausel
+  - fh vorarlberg
+  - rental contract
+  - tenancy law
+  - llm evaluation
+since: 2026
+provenance:
+  source: github
+  generated: llm
+  added: 2026-12-25

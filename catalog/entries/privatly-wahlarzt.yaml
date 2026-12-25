@@ -1,0 +1,33 @@
+id: privatly-wahlarzt
+name: "Privatly: Wahlarztrechnungen im Blick"
+type: project
+summary: "Web-App, mit der man Rechnungen von Wahlärzten und Apotheken erfasst und verfolgt, was Kasse und Zusatzversicherung zurückzahlen. Die Texterkennung läuft im Browser, alle Daten bleiben am eigenen Gerät."
+provider:
+  name: "Sim25324"
+  level: community
+commercial: false
+ai: false
+urls:
+  home: https://github.com/Sim25324/rechnungs-tracker
+  repo: https://github.com/Sim25324/rechnungs-tracker
+access:
+  auth: none
+region: AT
+tags:
+  - gesundheit
+  - web-app
+  - finanzen
+keywords:
+  - wahlarzt
+  - kostenerstattung
+  - ögk
+  - zusatzversicherung
+  - arztrechnung
+  - medical bills
+  - reimbursement
+  - ocr
+since: 2026
+provenance:
+  source: github
+  generated: llm
+  added: 2026-12-25

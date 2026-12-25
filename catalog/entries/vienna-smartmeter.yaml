@@ -1,0 +1,31 @@
+id: vienna-smartmeter
+name: "vienna-smartmeter"
+type: project
+summary: "Inoffizielle Python-Bibliothek für das Smart-Meter-Portal der Wiener Netze: Verbrauch je Zähler, Profil und Ereignisse abrufen. Gibt es auch in einer asynchronen Fassung. Zuletzt 2023 geändert."
+provider:
+  name: "platysma"
+  level: community
+commercial: false
+ai: false
+urls:
+  home: https://github.com/platysma/vienna-smartmeter
+  repo: https://github.com/platysma/vienna-smartmeter
+access:
+  auth: none
+region: Wien
+tags:
+  - smart-meter
+  - python
+  - energie
+keywords:
+  - wiener netze
+  - stromverbrauch
+  - stromzähler
+  - zählpunkt
+  - smart meter api
+  - electricity consumption
+since: 2021
+provenance:
+  source: github
+  generated: llm
+  added: 2026-12-25

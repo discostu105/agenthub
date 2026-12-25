@@ -1,0 +1,32 @@
+id: austria-id-research
+name: "Untersuchung der App eAusweise"
+type: project
+summary: "Technische Untersuchung der Apps Digitales Amt und eAusweise mit einem Skript, das den Ablauf nachstellt. Stand Februar 2023, seither nicht aktualisiert."
+provider:
+  name: "Flüpke"
+  level: community
+commercial: false
+ai: false
+urls:
+  home: https://github.com/Fluepke/austria-id-research
+  repo: https://github.com/Fluepke/austria-id-research
+access:
+  auth: none
+region: AT
+tags:
+  - e-government
+  - sicherheit
+  - forschung
+keywords:
+  - id austria
+  - eausweise
+  - digitales amt
+  - digitaler führerschein
+  - reverse engineering
+  - security research
+  - digital id
+since: 2023
+provenance:
+  source: github
+  generated: llm
+  added: 2026-12-25

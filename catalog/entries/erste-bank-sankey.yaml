@@ -1,0 +1,31 @@
+id: erste-bank-sankey
+name: "erste_bank_sankey"
+type: project
+summary: "Zeichnet aus den monatlichen George-Kontoauszügen im JSON-Format Sankey-Diagramme, die zeigen, woher das Geld kommt und wohin es geht."
+provider:
+  name: "san-e"
+  level: community
+commercial: false
+ai: false
+urls:
+  home: https://github.com/san-e/erste_bank_sankey
+  repo: https://github.com/san-e/erste_bank_sankey
+access:
+  auth: none
+region: AT
+tags:
+  - banken
+  - finanzen
+  - visualisierung
+keywords:
+  - george
+  - erste bank
+  - kontoauszug
+  - haushaltsbuch
+  - sankey
+  - personal finance
+since: 2026
+provenance:
+  source: github
+  generated: llm
+  added: 2026-12-25

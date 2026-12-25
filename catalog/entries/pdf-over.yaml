@@ -1,7 +1,7 @@
 id: pdf-over
 name: PDF-Over
 type: project
-summary: Werkzeug zum elektronischen Signieren von PDF-Dokumenten im österreichischen E-Government-Umfeld. Wird vom Zentrum für sichere Informationstechnologie A-SIT entwickelt.
+summary: "Programm von A-SIT, das PDF-Dokumente mit ID Austria unterschreibt, auch viele auf einmal und mit automatischer Platzierung der Signatur. Für Windows, macOS und Linux, offener Quellcode."
 provider:
   name: a-sit
   level: forschung
@@ -17,6 +17,16 @@ tags:
   - signatur
   - e-government
   - pdf
+  - desktop
+keywords:
+  - id austria
+  - pdf unterschreiben
+  - pdf signieren
+  - handysignatur
+  - digital signature
+  - sign pdf
+builds_on:
+  - id-austria-anbindung
 provenance:
   source: github
   generated: llm

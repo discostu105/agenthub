@@ -1,0 +1,32 @@
+id: krypto-steuerrechner
+name: "Krypto-Steuerrechner Österreich und Deutschland"
+type: project
+summary: "Kostenloser Rechner für die Steuer auf Krypto-Gewinne in Österreich und Deutschland. Wertet Exporte von Bybit, OKX und Bitget aus, weitere Börsen sind im Test. Läuft lokal im Browser, auf Deutsch und Englisch."
+provider:
+  name: "sonnyblackk"
+  level: community
+commercial: false
+ai: false
+urls:
+  home: https://sonnyblackk.github.io/krypto-steuerrechner/
+  repo: https://github.com/sonnyblackk/krypto-steuerrechner
+access:
+  auth: none
+region: AT
+tags:
+  - steuern
+  - finanzen
+  - web-app
+keywords:
+  - kryptowährung
+  - bitcoin
+  - kest
+  - trading
+  - futures
+  - crypto tax
+  - crypto tax calculator
+since: 2026
+provenance:
+  source: github
+  generated: llm
+  added: 2026-12-25

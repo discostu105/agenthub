@@ -1,0 +1,32 @@
+id: comorbidity-networks-austria
+name: "Krankheitsnetzwerke aus 45 Millionen Spitalsaufenthalten"
+type: project
+summary: "Forschungscode, der untersucht, welche Krankheiten in welchem Alter gemeinsam auftreten. Grundlage sind veröffentlichte Netzwerke aus 45 Millionen Spitalsaufenthalten in Österreich von 1997 bis 2014."
+provider:
+  name: "Roger G. March"
+  level: forschung
+commercial: false
+ai: false
+urls:
+  home: https://github.com/RogerGMarch/diseases-in-temporal-comorbidity-networks
+  repo: https://github.com/RogerGMarch/diseases-in-temporal-comorbidity-networks
+access:
+  auth: none
+region: AT
+tags:
+  - gesundheit
+  - forschung
+  - datenanalyse
+keywords:
+  - krankheiten
+  - spital
+  - komorbidität
+  - epidemiologie
+  - hospital stays
+  - comorbidity
+  - network analysis
+since: 2026
+provenance:
+  source: github
+  generated: llm
+  added: 2026-12-25

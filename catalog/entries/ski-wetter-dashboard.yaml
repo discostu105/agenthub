@@ -1,0 +1,33 @@
+id: ski-wetter-dashboard
+name: "Ski-Wetter-Dashboard"
+type: project
+summary: "Prognose für heute und die nächsten zwei Tage in allen Skigebieten mit dem Freizeitticket. Sortieren und filtern nach Temperatur, Wind, Sonne, Neuschnee und Schneehöhe."
+provider:
+  name: "toblitz"
+  level: community
+commercial: false
+ai: false
+urls:
+  home: https://toblitz.github.io/ski-wetter-dashboard/
+  repo: https://github.com/toblitz/ski-wetter-dashboard
+access:
+  auth: none
+region: Tirol
+tags:
+  - wintersport
+  - wetter
+  - freizeit
+  - web-app
+keywords:
+  - skifahren
+  - skigebiet
+  - schneehöhe
+  - neuschnee
+  - freizeitticket tirol
+  - ski resort
+  - snow forecast
+since: 2026
+provenance:
+  source: github
+  generated: llm
+  added: 2026-12-25

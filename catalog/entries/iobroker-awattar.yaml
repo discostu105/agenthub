@@ -1,0 +1,32 @@
+id: iobroker-awattar
+name: "ioBroker.awattar"
+type: project
+summary: "Adapter für ioBroker, der die stündlichen Strompreise von aWATTar für den nächsten Tag holt. Damit lassen sich etwa E-Auto oder Speicher zur günstigsten Zeit laden."
+provider:
+  name: "sirjojo69"
+  level: community
+commercial: false
+ai: false
+urls:
+  home: https://github.com/sirjojo69/ioBroker.awattar
+  repo: https://github.com/sirjojo69/ioBroker.awattar
+access:
+  auth: none
+region: AT
+tags:
+  - strompreis
+  - smart-home
+keywords:
+  - awattar
+  - iobroker
+  - spotpreis
+  - e-auto laden
+  - hourly electricity price
+  - smart charging
+builds_on:
+  - awattar-at
+since: 2020
+provenance:
+  source: github
+  generated: llm
+  added: 2026-12-25

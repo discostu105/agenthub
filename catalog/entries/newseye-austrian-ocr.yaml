@@ -1,0 +1,32 @@
+id: newseye-austrian-ocr
+name: "NewsEye: Zeilen aus alten Zeitungen"
+type: data-service
+summary: "Zeilenbilder aus österreichischen Zeitungen des 19. und frühen 20. Jahrhunderts mit geprüftem Text, um Texterkennung zu trainieren. Die Seiten stammen von der Nationalbibliothek, ein fertiges Modell gibt es dazu."
+provider:
+  name: "Teklia"
+  level: unternehmen
+ai: true
+urls:
+  home: https://huggingface.co/datasets/Teklia/NewsEye-Austrian-line
+access:
+  auth: none
+  license: MIT
+region: AT
+tags:
+  - kulturerbe
+  - ki
+  - forschungsdaten
+keywords:
+  - fraktur
+  - ocr
+  - historische zeitungen
+  - texterkennung
+  - nationalbibliothek
+  - handwriting recognition
+  - historical newspapers
+builds_on:
+  - onb-labs
+provenance:
+  source: seed
+  generated: llm
+  added: 2026-12-25

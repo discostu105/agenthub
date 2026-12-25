@@ -1,0 +1,31 @@
+id: studyplan-pwa
+name: "StudyPlan für die Uni Wien"
+type: project
+summary: "Kleine Web-App für Vorlesungen, Prüfungen und Unterlagen, die sich mit dem u:space-Kalender der Universität Wien abgleicht. Lässt sich am Handy installieren und geht auch offline."
+provider:
+  name: "Mathias Gombos"
+  level: community
+commercial: false
+ai: false
+urls:
+  home: https://github.com/LetsLeek/studyplan-pwa
+  repo: https://github.com/LetsLeek/studyplan-pwa
+access:
+  auth: none
+region: Wien
+tags:
+  - hochschulen
+  - kalender
+  - web-app
+keywords:
+  - universität wien
+  - uspace
+  - stundenplan
+  - prüfungen
+  - study planner
+  - pwa
+since: 2026
+provenance:
+  source: github
+  generated: llm
+  added: 2026-12-25

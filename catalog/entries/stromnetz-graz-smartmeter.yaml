@@ -1,0 +1,32 @@
+id: stromnetz-graz-smartmeter
+name: "Stromnetz Graz Smart Meter"
+type: project
+summary: "Integration für Home Assistant mit den Smart-Meter-Daten aus dem Webportal der Stromnetz Graz: Verbrauch je Stunde, Tag und Monat sowie die höchste Leistung in 15 Minuten."
+provider:
+  name: "Maximilian Gorfer"
+  level: community
+commercial: false
+ai: false
+urls:
+  home: https://github.com/mgorfer/ha-stromnetz-graz-smartmeter
+  repo: https://github.com/mgorfer/ha-stromnetz-graz-smartmeter
+access:
+  auth: none
+region: Steiermark
+tags:
+  - smart-meter
+  - home-assistant
+  - smart-home
+keywords:
+  - graz
+  - stromnetz graz
+  - netzentgelt
+  - leistungsspitze
+  - stromverbrauch
+  - peak power
+  - energy dashboard
+since: 2026
+provenance:
+  source: github
+  generated: llm
+  added: 2026-12-25

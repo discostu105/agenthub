@@ -1,0 +1,34 @@
+id: austria-gov-connect
+name: "austria-gov-connect"
+type: project
+summary: "Node-Pakete für Webservices österreichischer Behörden: FinanzOnline, Anmeldung von Registrierkassen und ELDA für die Sozialversicherung. Ein Paket je Behörde, unter Apache-Lizenz. Teile sind noch in Arbeit."
+provider:
+  name: "Kreiseck Software Solutions"
+  level: unternehmen
+commercial: false
+ai: false
+urls:
+  home: https://github.com/kreiseck-at/austria-gov-connect
+  repo: https://github.com/kreiseck-at/austria-gov-connect
+access:
+  auth: none
+region: AT
+tags:
+  - finanzonline
+  - e-government
+  - registrierkasse
+  - sozialversicherung
+keywords:
+  - elda
+  - rksv
+  - webservice
+  - node
+  - typescript
+  - behörden api
+  - government web services
+  - tax authority
+since: 2026
+provenance:
+  source: github
+  generated: llm
+  added: 2026-12-25

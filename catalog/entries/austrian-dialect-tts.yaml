@@ -1,0 +1,29 @@
+id: austrian-dialect-tts
+name: "Sprachausgabe im Dialekt"
+type: project
+summary: "Demo im Browser, die Texte im Dialekt vorliest: Wienerisch, Goiserisch und Innervillgratisch, dazu österreichisches Standarddeutsch. Zwölf Stimmen stehen zur Wahl."
+provider:
+  name: "lorgu"
+  level: community
+ai: true
+urls:
+  home: https://huggingface.co/spaces/lorgu/Austrian-TTS
+access:
+  auth: none
+region: AT
+tags:
+  - sprache
+  - ki
+  - web-app
+keywords:
+  - dialekt
+  - mundart
+  - sprachausgabe
+  - vorlesen
+  - text to speech
+  - austrian dialect
+  - speech synthesis
+provenance:
+  source: seed
+  generated: llm
+  added: 2026-12-25

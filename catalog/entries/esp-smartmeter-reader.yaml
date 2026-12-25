@@ -1,0 +1,31 @@
+id: esp-smartmeter-reader
+name: "ESP Smart Meter Reader"
+type: project
+summary: "Programm für ESP32 und ESP8266, das die Daten von Stromzählern der Wiener Netze ausliest, entschlüsselt und per MQTT weitergibt, zum Beispiel an Home Assistant."
+provider:
+  name: "Aleksandar Dadic"
+  level: community
+commercial: false
+ai: false
+urls:
+  home: https://github.com/aldadic/esp-smartmeter-reader
+  repo: https://github.com/aldadic/esp-smartmeter-reader
+access:
+  auth: none
+region: Wien
+tags:
+  - smart-meter
+  - esp32
+  - smart-home
+keywords:
+  - wiener netze
+  - kundenschnittstelle
+  - stromzähler auslesen
+  - mqtt
+  - arduino
+  - meter reader
+since: 2022
+provenance:
+  source: github
+  generated: llm
+  added: 2026-12-25

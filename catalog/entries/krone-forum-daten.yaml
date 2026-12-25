@@ -1,0 +1,31 @@
+id: krone-forum-daten
+name: "Daten aus dem Forum von Krone.at"
+type: project
+summary: "Datensatz und Analyse zu Bewertungen im Forum von krone.at aus dem Jahr 2018. Geht der Frage nach, ob Abstimmungen zu manchen Artikeln auffällig sind. Auf Deutsch."
+provider:
+  name: "Andreas Windisch"
+  level: community
+commercial: false
+ai: false
+urls:
+  home: https://github.com/a-windisch/krone_forum
+  repo: https://github.com/a-windisch/krone_forum
+access:
+  auth: none
+region: AT
+tags:
+  - medien
+  - datenanalyse
+  - gesellschaft
+keywords:
+  - kronen zeitung
+  - forum
+  - kommentare
+  - bots
+  - comment analysis
+  - dataset
+since: 2018
+provenance:
+  source: github
+  generated: llm
+  added: 2026-12-25

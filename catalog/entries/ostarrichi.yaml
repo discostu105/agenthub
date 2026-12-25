@@ -1,0 +1,28 @@
+id: ostarrichi
+name: "Ostarrichi: Österreichisches Wörterbuch"
+type: data-service
+summary: "Freies Online-Wörterbuch für österreichische Ausdrücke und Dialekt, das die Community selbst füllt und bewertet. Mit Forum und PDF-Ausgabe."
+provider:
+  name: "Ostarrichi"
+  level: community
+ai: false
+urls:
+  home: https://www.ostarrichi.org/
+access:
+  auth: none
+region: AT
+tags:
+  - sprache
+  - gesellschaft
+keywords:
+  - dialekt
+  - mundart
+  - österreichische wörter
+  - übersetzung
+  - austrian words
+  - dialect dictionary
+  - slang
+provenance:
+  source: seed
+  generated: llm
+  added: 2026-12-25

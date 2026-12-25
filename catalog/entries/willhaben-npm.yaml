@@ -1,0 +1,31 @@
+id: willhaben-npm
+name: "willhaben (npm-Paket)"
+type: project
+summary: "npm-Paket, das Suchergebnisse von willhaben.at als Daten liefert, entweder von einer fertigen Suchadresse oder über einen Baukasten für die Suche. Inoffiziell, seit September 2021 nicht mehr geändert."
+provider:
+  name: "Christian Proschek"
+  level: community
+commercial: false
+ai: false
+urls:
+  home: https://github.com/CP02A/willhaben
+  repo: https://github.com/CP02A/willhaben
+access:
+  auth: none
+region: AT
+tags:
+  - einkaufen
+  - immobilien
+  - javascript
+keywords:
+  - willhaben
+  - kleinanzeigen
+  - marktplatz
+  - npm
+  - classifieds
+  - search results
+since: 2021
+provenance:
+  source: github
+  generated: llm
+  added: 2026-12-25

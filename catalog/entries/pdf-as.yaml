@@ -1,0 +1,31 @@
+id: pdf-as
+name: "PDF-AS"
+type: project
+summary: "Baukasten für PDF-Signaturen nach dem Standard PAdES: Java-Bibliothek, Webdienst mit einfacher Oberfläche und Kommandozeile. Gedacht für Stellen, die Signaturen in eigene Abläufe einbauen."
+provider:
+  name: "A-SIT Zentrum für sichere Informationstechnologie Austria"
+  level: forschung
+commercial: false
+ai: false
+urls:
+  home: https://github.com/a-sit/pdf-as
+  repo: https://github.com/a-sit/pdf-as
+access:
+  auth: none
+region: AT
+tags:
+  - signatur
+  - e-government
+  - open-source
+keywords:
+  - amtssignatur
+  - pades
+  - pdf signieren
+  - id austria
+  - moa
+  - digital signature
+  - java library
+provenance:
+  source: github
+  generated: llm
+  added: 2026-12-25

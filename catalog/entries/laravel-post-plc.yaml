@@ -1,0 +1,31 @@
+id: laravel-post-plc
+name: "Laravel Post PLC"
+type: project
+summary: "Laravel-Paket für das Post-Labelcenter der Österreichischen Post: Sendungen anlegen und Versandetiketten erstellen. Deckt alle 14 Funktionen der Schnittstelle ab, dafür braucht man einen Zugang der Post."
+provider:
+  name: "Alexander Manfred Pöllmann"
+  level: community
+commercial: false
+ai: false
+urls:
+  home: https://github.com/AlexanderPoellmann/laravel-post-plc
+  repo: https://github.com/AlexanderPoellmann/laravel-post-plc
+access:
+  auth: none
+region: AT
+tags:
+  - post
+  - unternehmen
+keywords:
+  - österreichische post
+  - paket
+  - versandetikett
+  - paketmarke
+  - onlineshop
+  - shipping label
+  - parcel api
+since: 2023
+provenance:
+  source: github
+  generated: llm
+  added: 2026-12-25

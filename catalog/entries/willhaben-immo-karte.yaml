@@ -1,0 +1,31 @@
+id: willhaben-immo-karte
+name: "Willhaben-Immo-Karte"
+type: project
+summary: "Chrome-Erweiterung, die alle Treffer einer Immobiliensuche auf willhaben.at in einem eigenen Tab auf einer Karte zeigt, ohne durch die Seiten zu klicken. Inoffiziell, Stand April 2024."
+provider:
+  name: "Merlinux334"
+  level: community
+commercial: false
+ai: false
+urls:
+  home: https://github.com/Merlinux334/willhaben-chrome-extension
+  repo: https://github.com/Merlinux334/willhaben-chrome-extension
+access:
+  auth: none
+region: AT
+tags:
+  - immobilien
+  - karten
+  - tool
+keywords:
+  - willhaben
+  - wohnungssuche
+  - wohnung
+  - chrome extension
+  - apartment map
+  - real estate
+since: 2024
+provenance:
+  source: github
+  generated: llm
+  added: 2026-12-25

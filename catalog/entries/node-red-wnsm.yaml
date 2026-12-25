@@ -1,0 +1,31 @@
+id: node-red-wnsm
+name: "Wiener-Netze-Knoten für Node-RED"
+type: project
+summary: "Knoten für Node-RED, der Verbrauchsdaten, Zählerstände und Angaben zu Zählpunkten aus der Smart-Meter-API der Wiener Netze holt. Lässt sich auch ohne Node-RED in JavaScript verwenden."
+provider:
+  name: "vrilcode"
+  level: community
+commercial: false
+ai: false
+urls:
+  home: https://github.com/vrilcode/node-red-wnsm
+  repo: https://github.com/vrilcode/node-red-wnsm
+access:
+  auth: none
+region: Wien
+tags:
+  - smart-meter
+  - smart-home
+  - javascript
+keywords:
+  - wiener netze
+  - node-red
+  - zählpunkt
+  - stromverbrauch
+  - automation
+  - electricity consumption
+since: 2023
+provenance:
+  source: github
+  generated: llm
+  added: 2026-12-25

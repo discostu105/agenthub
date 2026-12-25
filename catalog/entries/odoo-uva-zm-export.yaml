@@ -1,0 +1,32 @@
+id: odoo-uva-zm-export
+name: "UVA- und ZM-Export für Odoo"
+type: project
+summary: "Modul für Odoo 18, das die Umsatzsteuervoranmeldung (U30) und die Zusammenfassende Meldung (U13) als XML nach den Vorgaben des Finanzministeriums ausgibt, zum Hochladen in FinanzOnline."
+provider:
+  name: "Julian David Rath"
+  level: community
+commercial: false
+ai: false
+urls:
+  home: https://github.com/julian-r/odoo-l10n-at-uva-zm-export
+  repo: https://github.com/julian-r/odoo-l10n-at-uva-zm-export
+access:
+  auth: none
+region: AT
+tags:
+  - steuern
+  - finanzonline
+  - erp
+  - buchhaltung
+keywords:
+  - uva
+  - umsatzsteuervoranmeldung
+  - zusammenfassende meldung
+  - odoo
+  - vat return
+  - ec sales list
+since: 2026
+provenance:
+  source: github
+  generated: llm
+  added: 2026-12-25

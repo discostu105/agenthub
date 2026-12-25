@@ -1,0 +1,31 @@
+id: wahlbeobachtung-2019
+name: "Wahlbeobachtung in sozialen Medien 2019"
+type: project
+summary: "Untersucht Beiträge von Politik und Medien auf Twitter und Facebook vor der Nationalratswahl 2019, darunter mehr als 26.000 Beiträge von Politikerinnen und Politikern. Zusammenarbeit mit wahlbeobachtung.org."
+provider:
+  name: "Vienna Data Science Group"
+  level: community
+commercial: false
+ai: false
+urls:
+  home: https://github.com/viennadatasciencegroup/data4good-wahlbeobachtung19
+  repo: https://github.com/viennadatasciencegroup/data4good-wahlbeobachtung19
+access:
+  auth: none
+region: AT
+tags:
+  - politik
+  - medien
+  - datenanalyse
+keywords:
+  - nationalratswahl 2019
+  - social media
+  - twitter
+  - facebook
+  - wahlkampf
+  - election monitoring
+since: 2019
+provenance:
+  source: github
+  generated: llm
+  added: 2026-12-25

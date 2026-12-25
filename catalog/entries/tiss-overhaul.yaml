@@ -1,0 +1,30 @@
+id: tiss-overhaul
+name: "TISS Overhaul"
+type: project
+summary: "Browser-Skript, das TISS an der TU Wien neu gestaltet und erweitert: Favoriten mit Stand der Anmeldung, farbiger Kalender mit Raumplan und Offline-Ansicht. Für Firefox, Chrome und Edge."
+provider:
+  name: "Eletronitar"
+  level: community
+commercial: false
+ai: false
+urls:
+  home: https://github.com/Eletronitar/TISS-Overhaul
+  repo: https://github.com/Eletronitar/TISS-Overhaul
+access:
+  auth: none
+region: Wien
+tags:
+  - hochschulen
+  - tool
+keywords:
+  - tu wien
+  - tiss
+  - lehrveranstaltung
+  - anmeldung
+  - userscript
+  - course registration
+since: 2026
+provenance:
+  source: github
+  generated: llm
+  added: 2026-12-25

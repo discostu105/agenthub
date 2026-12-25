@@ -1,0 +1,31 @@
+id: dialekt-prefix-reduktion
+name: "Analyse zu ge- im Dialekt"
+type: project
+summary: "Untersucht, wann Menschen im österreichischen Dialekt das ge- im Partizip weglassen. Datensatz und Auswertung zu 24 Personen aus verschiedenen Regionen in zwei Gesprächssituationen."
+provider:
+  name: "Mario Zechner"
+  level: community
+commercial: false
+ai: false
+urls:
+  home: https://github.com/badlogic/prefix-reduction
+  repo: https://github.com/badlogic/prefix-reduction
+access:
+  auth: none
+region: AT
+tags:
+  - sprache
+  - forschung
+  - datenanalyse
+keywords:
+  - dialekt
+  - partizip
+  - sprachwissenschaft
+  - mundart
+  - linguistics
+  - dialect variation
+since: 2025
+provenance:
+  source: github
+  generated: llm
+  added: 2026-12-25

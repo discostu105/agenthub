@@ -1,0 +1,29 @@
+id: topothek
+name: "Topothek"
+type: data-service
+summary: "Lokale Online-Archive, in denen Freiwillige alte Fotos, Videos und Dokumente aus ihrer Gemeinde sammeln und beschriften. Viele Orte in Österreich haben eine eigene Topothek."
+provider:
+  name: "Topothek"
+  level: community
+ai: false
+urls:
+  home: https://www.topothek.at/de/
+access:
+  auth: none
+region: AT
+tags:
+  - geschichte
+  - kulturerbe
+  - gemeinden
+keywords:
+  - heimatforschung
+  - alte fotos
+  - ortsgeschichte
+  - ortschronik
+  - archiv
+  - local history
+  - historical photos
+provenance:
+  source: seed
+  generated: llm
+  added: 2026-12-25

@@ -1,0 +1,32 @@
+id: smartmeter-austria-kundenschnittstelle
+name: "Smartmeter Austria (Kundenschnittstelle)"
+type: project
+summary: "Liest Stromzähler vieler österreichischer Netzbetreiber über die Kundenschnittstelle aus, darunter Burgenland, Niederösterreich, Wien, Steiermark, Salzburg und Tirol. Als Integration für Home Assistant oder als eigener Docker-Container mit MQTT."
+provider:
+  name: "Paul"
+  level: community
+commercial: false
+ai: false
+urls:
+  home: https://github.com/r00tat/smartmeter_homeassistant_burgenland
+  repo: https://github.com/r00tat/smartmeter_homeassistant_burgenland
+access:
+  auth: none
+region: AT
+tags:
+  - smart-meter
+  - home-assistant
+  - smart-home
+keywords:
+  - netz burgenland
+  - netz nö
+  - salzburg netz
+  - tinetz
+  - energienetze steiermark
+  - stromzähler auslesen
+  - meter reader
+since: 2022
+provenance:
+  source: github
+  generated: llm
+  added: 2026-12-25

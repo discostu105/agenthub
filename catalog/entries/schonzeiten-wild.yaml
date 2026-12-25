@@ -1,0 +1,35 @@
+id: schonzeiten-wild
+name: "Jagd- und Schonzeiten als JSON"
+type: project
+summary: "Jagd- und Schonzeiten für Wild als JSON-Dateien, für alle neun Bundesländer sowie Deutschland und die Schweiz. Jede Datei nennt Quelle und Verlässlichkeit. Ohne Gewähr, verbindlich ist nur die jeweilige Verordnung."
+provider:
+  name: "Martin Pietrowski"
+  level: community
+commercial: false
+ai: false
+urls:
+  home: https://github.com/MartPiet/schonzeiten-wild-de
+  repo: https://github.com/MartPiet/schonzeiten-wild-de
+access:
+  auth: none
+  formats:
+    - JSON
+region: AT
+tags:
+  - natur
+  - recht
+  - landwirtschaft
+keywords:
+  - jagd
+  - schonzeit
+  - schusszeit
+  - wild
+  - jagdgesetz
+  - hunting season
+  - closed season
+  - game
+since: 2026
+provenance:
+  source: github
+  generated: llm
+  added: 2026-12-25

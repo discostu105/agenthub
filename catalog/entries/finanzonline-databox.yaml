@@ -1,0 +1,33 @@
+id: finanzonline-databox
+name: "finanzonline_databox"
+type: project
+summary: "Holt Bescheide, Mitteilungen und andere Dokumente automatisch aus der FinanzOnline DataBox und speichert sie lokal. Python-Bibliothek und Kommandozeile. Eine Umsetzung in TypeScript gibt es unter github.com/manmal/finanzonline-ts."
+provider:
+  name: "Robert Nowotny"
+  level: community
+commercial: false
+ai: false
+urls:
+  home: https://github.com/bitranox/finanzonline_databox
+  repo: https://github.com/bitranox/finanzonline_databox
+  docs: https://pypi.org/project/finanzonline-databox/
+access:
+  auth: none
+region: AT
+tags:
+  - finanzonline
+  - steuern
+  - cli
+keywords:
+  - bescheid herunterladen
+  - databox
+  - finanzamt
+  - steuerbescheid
+  - python
+  - tax documents
+  - download
+since: 2025
+provenance:
+  source: github
+  generated: llm
+  added: 2026-12-25

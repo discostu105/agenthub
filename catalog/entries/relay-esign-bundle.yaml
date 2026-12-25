@@ -1,0 +1,34 @@
+id: relay-esign-bundle
+name: "Relay ESign Bundle"
+type: project
+summary: "Schnittstelle zum Signieren und Prüfen von PDF-Dokumenten über PDF-AS und MOA-SSP, als Symfony-Paket. Teil der offenen Hochschulsoftware digital blueprint, eine passende Weboberfläche gibt es dazu."
+provider:
+  name: "digital blueprint"
+  level: forschung
+commercial: false
+ai: false
+urls:
+  home: https://github.com/digital-blueprint/relay-esign-bundle
+  repo: https://github.com/digital-blueprint/relay-esign-bundle
+access:
+  auth: none
+region: AT
+tags:
+  - signatur
+  - hochschulen
+  - e-government
+keywords:
+  - amtssignatur
+  - pdf-as
+  - moa
+  - tu graz
+  - qualifizierte signatur
+  - digital signature
+  - university software
+builds_on:
+  - pdf-as
+since: 2023
+provenance:
+  source: github
+  generated: llm
+  added: 2026-12-25

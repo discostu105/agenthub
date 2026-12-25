@@ -1,0 +1,28 @@
+id: alpenverein-huettenfinder
+name: "Hüttenfinder des Alpenvereins"
+type: data-service
+summary: "Suche nach mehr als 560 Hütten der Alpenvereine in Österreich, Deutschland und Südtirol. Schlafplätze reserviert man bei vielen über hut-reservation.org. Eine offene Schnittstelle ist nicht bekannt."
+provider:
+  name: "Österreichischer Alpenverein"
+  level: community
+ai: false
+urls:
+  home: https://www.alpenverein.at/huetten/
+access:
+  auth: none
+region: AT
+tags:
+  - berge
+  - freizeit
+keywords:
+  - berghütte
+  - alpenverein
+  - schutzhütte
+  - wandern
+  - übernachten
+  - mountain huts
+  - hiking
+provenance:
+  source: seed
+  generated: llm
+  added: 2026-12-25

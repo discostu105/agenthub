@@ -1,0 +1,30 @@
+id: zentrales-vereinsregister
+name: "Zentrales Vereinsregister"
+type: data-service
+summary: "Kostenloser Auszug aus dem Vereinsregister: wer einen Verein vertritt, wo er seinen Sitz hat und seit wann es ihn gibt. Abfrage einzeln auf der Website, eine Schnittstelle für ganze Listen gibt es nicht."
+provider:
+  name: "Bundesministerium für Inneres"
+  level: bund
+commercial: false
+ai: false
+urls:
+  home: https://citizen.bmi.gv.at/at.gv.bmi.fnsweb-p/zvn/public/Registerauszug
+access:
+  auth: none
+region: AT
+tags:
+  - vereine
+  - verwaltung
+  - gesellschaft
+keywords:
+  - zvr
+  - zvr-zahl
+  - vereinsregisterauszug
+  - verein suchen
+  - obmann
+  - association register
+  - non-profit lookup
+provenance:
+  source: seed
+  generated: llm
+  added: 2026-12-25

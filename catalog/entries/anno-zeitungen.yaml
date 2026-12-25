@@ -1,0 +1,32 @@
+id: anno-zeitungen
+name: "ANNO: historische Zeitungen"
+type: data-service
+summary: "Historische österreichische Zeitungen und Zeitschriften online lesen und durchsuchen, laut Nationalbibliothek mehr als 28 Millionen Seiten. Für die Abfrage mit Programmen gibt es die ÖNB Labs."
+provider:
+  name: "Österreichische Nationalbibliothek"
+  level: bund
+commercial: false
+ai: false
+urls:
+  home: https://anno.onb.ac.at/
+access:
+  auth: none
+region: AT
+tags:
+  - geschichte
+  - medien
+  - kulturerbe
+keywords:
+  - alte zeitungen
+  - zeitungsarchiv
+  - volltextsuche
+  - nationalbibliothek
+  - ahnenforschung
+  - historical newspapers
+  - newspaper archive
+builds_on:
+  - onb-labs
+provenance:
+  source: seed
+  generated: llm
+  added: 2026-12-25

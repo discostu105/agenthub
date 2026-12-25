@@ -1,0 +1,35 @@
+id: geizhals-mcp
+name: "geizhals-mcp"
+type: project
+summary: "Inoffizieller MCP-Server für den Preisvergleich Geizhals: Produkte suchen, Bestpreise, Preisverlauf, Bewertungen und Kategorien abfragen. Nutzt die Schnittstelle der App."
+provider:
+  name: "Samuel L."
+  level: community
+commercial: false
+ai: true
+urls:
+  home: https://github.com/Samxel/geizhals-mcp
+  repo: https://github.com/Samxel/geizhals-mcp
+access:
+  auth: none
+  formats:
+    - MCP
+region: AT
+tags:
+  - mcp
+  - preise
+  - einkaufen
+  - agenten
+keywords:
+  - geizhals
+  - preisvergleich
+  - preisverlauf
+  - elektronik
+  - price comparison
+  - price history
+  - deals
+since: 2026
+provenance:
+  source: github
+  generated: llm
+  added: 2026-12-25

@@ -1,0 +1,35 @@
+id: willhaben-mcp-aliildan
+name: "willhaben-mcp von Ali Ildan"
+type: project
+summary: "Inoffizieller MCP-Server für willhaben.at: Immobilien, Autos, Jobs und Gebrauchtes in natürlicher Sprache suchen. Das Projekt weist selbst darauf hin, dass es nicht von willhaben genehmigt ist."
+provider:
+  name: "Ali Ildan"
+  level: community
+commercial: false
+ai: true
+urls:
+  home: https://github.com/aliildan/willhaben-mcp
+  repo: https://github.com/aliildan/willhaben-mcp
+access:
+  auth: none
+  formats:
+    - MCP
+region: AT
+tags:
+  - mcp
+  - einkaufen
+  - immobilien
+  - agenten
+keywords:
+  - willhaben
+  - gebrauchtwagen
+  - jobs
+  - kleinanzeigen
+  - classifieds
+  - second hand
+  - ai assistant
+since: 2026
+provenance:
+  source: github
+  generated: llm
+  added: 2026-12-25

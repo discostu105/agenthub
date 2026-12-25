@@ -1,0 +1,33 @@
+id: e-control-tarifkalkulator-ha
+name: "E-Control Tarifkalkulator für Home Assistant"
+type: project
+summary: "Fragt den Tarifkalkulator der E-Control für die eigene Postleitzahl ab und zeigt in Home Assistant das günstigste Angebot für Strom oder Gas, die Kosten des eigenen Vertrags und die mögliche Ersparnis."
+provider:
+  name: "acdcnow"
+  level: community
+commercial: false
+ai: false
+urls:
+  home: https://github.com/acdcnow/EControl-Tarifkalkulator-for-Home-Assistant
+  repo: https://github.com/acdcnow/EControl-Tarifkalkulator-for-Home-Assistant
+access:
+  auth: none
+region: AT
+tags:
+  - strompreis
+  - home-assistant
+  - preise
+  - energie
+keywords:
+  - e-control
+  - stromanbieter wechseln
+  - gaspreis
+  - tarifvergleich
+  - stromtarif
+  - electricity tariff comparison
+  - switch provider
+since: 2026
+provenance:
+  source: github
+  generated: llm
+  added: 2026-12-25

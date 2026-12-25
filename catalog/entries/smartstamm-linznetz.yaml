@@ -1,0 +1,31 @@
+id: smartstamm-linznetz
+name: "Linz Netz für Home Assistant"
+type: project
+summary: "Übernimmt die Viertelstundenwerte des Smart Meters aus dem Serviceportal der Linz Netz in Home Assistant. Mangels Schnittstelle lädt die Integration den CSV-Export wie ein Browser. Gebaut für den Verein ASKÖ Linz-Stamm."
+provider:
+  name: "ASKÖ Linz-Stamm"
+  level: community
+commercial: false
+ai: false
+urls:
+  home: https://github.com/askoe-linz-stamm/smartstamm-linznetz
+  repo: https://github.com/askoe-linz-stamm/smartstamm-linznetz
+access:
+  auth: none
+region: Oberösterreich
+tags:
+  - smart-meter
+  - home-assistant
+  - smart-home
+keywords:
+  - linz ag
+  - linz netz
+  - stromverbrauch
+  - sportverein
+  - energy dashboard
+  - electricity consumption
+since: 2026
+provenance:
+  source: github
+  generated: llm
+  added: 2026-12-25

@@ -1,0 +1,32 @@
+id: av-huettenchecker
+name: "AV-Hüttenchecker"
+type: project
+summary: "Kommandozeile, die freie Schlafplätze auf Alpenvereinshütten über hut-reservation.org prüft und auf Wunsch laufend beobachtet. Kennt 510 Hütten in Österreich, Deutschland, der Schweiz und Italien. Inoffiziell."
+provider:
+  name: "pLum0"
+  level: community
+commercial: false
+ai: false
+urls:
+  home: https://github.com/pLum0/avhuettenchecker
+  repo: https://github.com/pLum0/avhuettenchecker
+access:
+  auth: none
+region: AT
+tags:
+  - berge
+  - freizeit
+  - cli
+keywords:
+  - berghütte
+  - alpenverein
+  - hüttenübernachtung
+  - schlafplatz
+  - wandern
+  - mountain hut
+  - hut availability
+since: 2026
+provenance:
+  source: github
+  generated: llm
+  added: 2026-12-25

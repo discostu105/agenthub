@@ -1,0 +1,32 @@
+id: inat-austria-2023
+name: "City Nature Challenge Österreich 2023"
+type: project
+summary: "Auswertung der Naturbeobachtungen aus der City Nature Challenge 2023 in Österreich, mit Daten von iNaturalist. In R geschrieben, der Bericht ist als Website zu lesen."
+provider:
+  name: "Hannes Oberreiter"
+  level: community
+commercial: false
+ai: false
+urls:
+  home: https://hannesoberreiter.github.io/inat-austria-city-challenge-2023/
+  repo: https://github.com/HannesOberreiter/inat-austria-city-challenge-2023
+access:
+  auth: none
+region: AT
+tags:
+  - natur
+  - r
+  - visualisierung
+keywords:
+  - inaturalist
+  - artenvielfalt
+  - tiere
+  - pflanzen
+  - citizen science
+  - biodiversity
+  - species observations
+since: 2023
+provenance:
+  source: github
+  generated: llm
+  added: 2026-12-25

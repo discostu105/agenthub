@@ -1,0 +1,31 @@
+id: fm4-download
+name: "FM4-Download"
+type: project
+summary: "Kommandozeilenprogramm, das Sendungen von Radio FM4 aus dem Online-Archiv als MP3 herunterlädt, samt Titelliste und Bildern. Beim Sender sind sie laut Projekt nur bis zu vier Wochen abrufbar. Werbung und Nachrichten lassen sich herausschneiden."
+provider:
+  name: "citronalco"
+  level: community
+commercial: false
+ai: false
+urls:
+  home: https://github.com/citronalco/FM4-Download
+  repo: https://github.com/citronalco/FM4-Download
+access:
+  auth: none
+region: AT
+tags:
+  - medien
+  - python
+  - cli
+keywords:
+  - fm4
+  - orf radio
+  - sendung aufnehmen
+  - nachhören
+  - radio download
+  - podcast
+since: 2017
+provenance:
+  source: github
+  generated: llm
+  added: 2026-12-25

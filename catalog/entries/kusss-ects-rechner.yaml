@@ -1,0 +1,31 @@
+id: kusss-ects-rechner
+name: "ECTS-Rechner für KUSSS"
+type: project
+summary: "Browser-Skript für KUSSS, das Studiensystem der JKU Linz: zeigt auf der Seite mit den Prüfungsergebnissen die Summe der ECTS und den gewichteten Notenschnitt."
+provider:
+  name: "Oleksii Stoliarchuk"
+  level: community
+commercial: false
+ai: false
+urls:
+  home: https://github.com/lexst64/ects
+  repo: https://github.com/lexst64/ects
+access:
+  auth: none
+region: Oberösterreich
+tags:
+  - hochschulen
+  - tool
+keywords:
+  - jku
+  - johannes kepler universität
+  - linz
+  - notendurchschnitt
+  - ects
+  - gpa calculator
+  - userscript
+since: 2026
+provenance:
+  source: github
+  generated: llm
+  added: 2026-12-25

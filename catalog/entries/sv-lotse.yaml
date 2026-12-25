@@ -1,0 +1,32 @@
+id: sv-lotse
+name: "SV-Lotse"
+type: project
+summary: "KI-Wegweiser durch die Sozialversicherung: von der Lebenslage zur passenden Leistung, Stelle und zum Formular, mit wörtlichen Zitaten aus amtlichen Quellen. Prototyp von drei Studierenden aus der KI Challenge 2026, mit erfundenen Beispieldaten."
+provider:
+  name: "Yehor Vorobiov"
+  level: community
+commercial: false
+ai: true
+urls:
+  home: https://github.com/STORM0090/sv-lotse
+  repo: https://github.com/STORM0090/sv-lotse
+access:
+  auth: none
+region: AT
+tags:
+  - sozialversicherung
+  - ki
+  - gesundheit
+keywords:
+  - ögk
+  - pflegegeld
+  - krankenkasse
+  - chatbot
+  - hackathon
+  - social insurance
+  - ai guide
+since: 2026
+provenance:
+  source: github
+  generated: llm
+  added: 2026-12-25

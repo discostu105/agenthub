@@ -1,0 +1,30 @@
+id: schnopsn
+name: "Schnopsn in Pixelgrafik"
+type: project
+summary: "Schnapsen für eine Person in Pixelgrafik, gegen einen Computergegner und mit doppeldeutschen Karten. Entsteht mit der Spiele-Engine Godot."
+provider:
+  name: "Tim"
+  level: community
+commercial: false
+ai: false
+urls:
+  home: https://github.com/timdavidfriedrich/schnopsn
+  repo: https://github.com/timdavidfriedrich/schnopsn
+access:
+  auth: none
+region: AT
+tags:
+  - spiel
+  - desktop
+keywords:
+  - schnapsen
+  - kartenspiel
+  - sechsundsechzig
+  - godot
+  - card game
+  - pixel art
+since: 2025
+provenance:
+  source: github
+  generated: llm
+  added: 2026-12-25

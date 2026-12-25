@@ -1,0 +1,33 @@
+id: de-at-recht
+name: "de-at-recht"
+type: project
+summary: "Claude-Skill für Recht in Österreich und Deutschland: Gesetze finden, Fristen und Rechtsmittel prüfen, Behördenverfahren und Sozialversicherung bei Fällen über die Grenze. Keine Rechtsberatung."
+provider:
+  name: "DanKof"
+  level: community
+commercial: false
+ai: true
+urls:
+  home: https://github.com/dankofly/de-at-recht
+  repo: https://github.com/dankofly/de-at-recht
+access:
+  auth: none
+region: AT
+tags:
+  - recht
+  - ki
+  - agenten
+keywords:
+  - bescheid
+  - frist
+  - beschwerde
+  - grenzgänger
+  - sozialversicherung
+  - legal deadlines
+  - cross-border
+  - claude skill
+since: 2026
+provenance:
+  source: github
+  generated: llm
+  added: 2026-12-25

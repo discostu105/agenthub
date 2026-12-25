@@ -1,0 +1,30 @@
+id: oebl
+name: "Österreichisches Biographisches Lexikon"
+type: data-service
+summary: "Kurzbiografien bedeutender Persönlichkeiten aus der Monarchie und aus Österreich, gedruckt für Verstorbene von 1815 bis 1950, online auch für spätere. Eine Schnittstelle ist nicht bekannt."
+provider:
+  name: "Österreichische Akademie der Wissenschaften"
+  level: forschung
+commercial: false
+ai: false
+urls:
+  home: https://www.biographien.ac.at/oebl
+access:
+  auth: none
+region: AT
+tags:
+  - geschichte
+  - kulturerbe
+  - forschung
+keywords:
+  - biografie
+  - persönlichkeiten
+  - lexikon
+  - öaw
+  - biographies
+  - historical figures
+  - dictionary of biography
+provenance:
+  source: seed
+  generated: llm
+  added: 2026-12-25

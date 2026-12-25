@@ -1,0 +1,32 @@
+id: eeg-summensaldo
+name: "EEG Summensaldo"
+type: project
+summary: "Demo in Python, die Mitgliedern einer kleinen Energiegemeinschaft in Echtzeit zeigt, ob gerade Strom übrig ist. Die Werte kommen von AMIS-Leseköpfen an den Zählern über MQTT."
+provider:
+  name: "Gerhard Mitterbaur"
+  level: community
+commercial: false
+ai: false
+urls:
+  home: https://github.com/mgerhard74/EEG_Summensaldo
+  repo: https://github.com/mgerhard74/EEG_Summensaldo
+access:
+  auth: none
+region: AT
+tags:
+  - energiegemeinschaft
+  - echtzeit
+  - python
+keywords:
+  - eeg
+  - amis
+  - lesekopf
+  - überschuss
+  - mqtt
+  - energy community
+  - surplus
+since: 2024
+provenance:
+  source: github
+  generated: llm
+  added: 2026-12-25

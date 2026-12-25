@@ -1,0 +1,31 @@
+id: loxberry-abholtermine
+name: "Abholtermine für LoxBerry"
+type: project
+summary: "Zusatz für LoxBerry, der die Müll-Abfuhrtermine der oberösterreichischen Umweltverbände für eine Adresse holt und per MQTT an den Loxone Miniserver schickt, samt Erinnerung am Vortag."
+provider:
+  name: "martin111180"
+  level: community
+commercial: false
+ai: false
+urls:
+  home: https://github.com/martin111180/loxberry-plugin-abholtermine
+  repo: https://github.com/martin111180/loxberry-plugin-abholtermine
+access:
+  auth: none
+region: Oberösterreich
+tags:
+  - müll
+  - smart-home
+keywords:
+  - müllabfuhr
+  - abfuhrkalender
+  - abholtermine
+  - loxone
+  - mqtt
+  - waste collection
+  - reminder
+since: 2026
+provenance:
+  source: github
+  generated: llm
+  added: 2026-12-25

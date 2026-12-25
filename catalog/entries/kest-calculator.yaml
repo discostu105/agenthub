@@ -1,0 +1,31 @@
+id: kest-calculator
+name: "kest-calculator"
+type: project
+summary: "Offener Rechner für die Kapitalertragsteuer bei ausländischen Brokern: liest CSV-Exporte, ordnet Käufe und Verkäufe zu und rechnet Aktien, ETFs und Dividenden nach österreichischen Regeln für die Beilage E1kv."
+provider:
+  name: "Felixink333"
+  level: community
+commercial: false
+ai: false
+urls:
+  home: https://github.com/Felixink333/kest-calculator
+  repo: https://github.com/Felixink333/kest-calculator
+access:
+  auth: none
+region: AT
+tags:
+  - steuern
+  - finanzen
+keywords:
+  - kest
+  - etf
+  - dividenden
+  - e1kv
+  - wertpapiere
+  - capital gains tax calculator
+  - dividends
+since: 2026
+provenance:
+  source: github
+  generated: llm
+  added: 2026-12-25

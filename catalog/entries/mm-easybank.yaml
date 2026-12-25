@@ -1,0 +1,30 @@
+id: mm-easybank
+name: "mm-easybank"
+type: project
+summary: "Erweiterung für das Mac-Programm MoneyMoney, die Umsätze der easybank über das Web-Banking abholt. Zuletzt 2020 geändert, ob sie noch läuft, ist offen."
+provider:
+  name: "Martin Blum"
+  level: community
+commercial: false
+ai: false
+urls:
+  home: https://github.com/kolomanschaft/mm-easybank
+  repo: https://github.com/kolomanschaft/mm-easybank
+access:
+  auth: none
+region: AT
+tags:
+  - banken
+  - finanzen
+keywords:
+  - easybank
+  - moneymoney
+  - kontoauszug
+  - macos
+  - bank statements
+  - personal finance
+since: 2018
+provenance:
+  source: github
+  generated: llm
+  added: 2026-12-25

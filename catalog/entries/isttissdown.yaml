@@ -1,0 +1,32 @@
+id: isttissdown
+name: "Ist TISS down?"
+type: project
+summary: "Zeigt, ob TISS, das Informationssystem der TU Wien, gerade erreichbar ist. Dasselbe gibt es für die Lernplattform TUWEL unter isttuweldown.rueckgr.at."
+provider:
+  name: "Paul Staroch"
+  level: community
+commercial: false
+ai: false
+urls:
+  home: https://isttissdown.rueckgr.at/
+  repo: https://github.com/paulchen/tiss-tuwel
+access:
+  auth: none
+region: Wien
+tags:
+  - hochschulen
+  - störungen
+  - web-app
+keywords:
+  - tu wien
+  - tiss
+  - tuwel
+  - ausfall
+  - status
+  - uptime
+  - outage
+since: 2019
+provenance:
+  source: github
+  generated: llm
+  added: 2026-12-25

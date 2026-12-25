@@ -1,0 +1,36 @@
+id: virenradar
+name: "virenradar.at"
+type: project
+summary: "Zeigt wöchentlich, welche Atemwegsviren in Österreich umgehen: Virenlast im Abwasser (AGES), Nachweise der MedUni Wien und Spitalsaufnahmen. Mit Karte nach Bundesland für SARS-CoV-2, Influenza und RSV."
+provider:
+  name: "Roman Passler"
+  level: community
+commercial: false
+ai: false
+urls:
+  home: https://virenradar.at
+  repo: https://github.com/pasrom/wastewater
+access:
+  auth: none
+region: AT
+tags:
+  - gesundheit
+  - abwasser
+  - visualisierung
+  - web-app
+keywords:
+  - grippe
+  - grippewelle
+  - corona
+  - rsv
+  - influenza
+  - sari
+  - virus wastewater
+  - flu season
+builds_on:
+  - ages-abwassermonitoring
+since: 2026
+provenance:
+  source: github
+  generated: llm
+  added: 2026-12-25

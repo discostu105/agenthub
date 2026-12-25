@@ -1,0 +1,35 @@
+id: austria-law-git
+name: "Österreichisches Bundesrecht als Git-Historie"
+type: project
+summary: "Das Bundesrecht als Git-Repository: eine Datei je Paragraf und ein Commit je Änderung mit dem Tag des Inkrafttretens. So lässt sich nachsehen, welches Gesetz einen Absatz geändert hat und was an einem Stichtag galt."
+provider:
+  name: "Lexifina"
+  level: community
+commercial: false
+ai: false
+urls:
+  home: https://github.com/lexifina/austria-law
+  repo: https://github.com/lexifina/austria-law
+access:
+  auth: none
+region: AT
+tags:
+  - recht
+  - gesetze
+  - open-data
+keywords:
+  - bundesrecht
+  - gesetzesänderungen
+  - rechtsgeschichte
+  - paragraf
+  - stichtag
+  - law history
+  - git
+  - statutes
+builds_on:
+  - ris-ogd
+since: 2026
+provenance:
+  source: github
+  generated: llm
+  added: 2026-12-25

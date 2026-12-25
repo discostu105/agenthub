@@ -1,0 +1,29 @@
+id: muellapp
+name: "Müll App"
+type: product
+summary: "App, die in teilnehmenden Gemeinden an die Müllabfuhr erinnert, auf Wunsch auch per E-Mail, SMS oder als Kalender zum Abonnieren. Zeigt außerdem, wo man was entsorgt."
+provider:
+  name: "Symvaro"
+  level: unternehmen
+ai: false
+urls:
+  home: https://muellapp.com/
+access:
+  auth: none
+region: AT
+tags:
+  - müll
+  - mobile-app
+  - gemeinden
+keywords:
+  - müllabfuhr
+  - abfuhrkalender
+  - erinnerung
+  - restmüll
+  - gelber sack
+  - garbage reminder
+  - waste app
+provenance:
+  source: seed
+  generated: llm
+  added: 2026-12-25

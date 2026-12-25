@@ -1,0 +1,32 @@
+id: austria-tax-book
+name: "The Austrian Tax Book in Markdown"
+type: project
+summary: "Das Steuerbuch des Finanzministeriums in der offiziellen englischen Übersetzung, umgewandelt in Markdown mit einer Datei je Abschnitt, für 2025 und 2026. Praktisch zum Durchsuchen und als Grundlage für KI-Anwendungen."
+provider:
+  name: "thetax.at"
+  level: community
+ai: false
+urls:
+  home: https://github.com/thetax-at/austria-tax-book
+  repo: https://github.com/thetax-at/austria-tax-book
+  docs: https://thetax.at/tax-book
+access:
+  auth: none
+region: AT
+tags:
+  - steuern
+  - recht
+keywords:
+  - steuerbuch
+  - lohnsteuer
+  - einkommensteuer
+  - arbeitnehmerveranlagung
+  - tax guide
+  - wage tax
+  - english
+  - markdown
+since: 2026
+provenance:
+  source: github
+  generated: llm
+  added: 2026-12-25

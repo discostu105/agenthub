@@ -1,0 +1,32 @@
+id: esphome-wienernetze-smartmeter
+name: "ESPHome-Leser für Wiener Netze"
+type: project
+summary: "Komponente für ESPHome, die den Stromzähler der Wiener Netze über die Infrarot-Kundenschnittstelle ausliest. Liefert Leistung und Energie für Bezug und Einspeisung direkt an Home Assistant, ohne Umweg über das Portal."
+provider:
+  name: "Bernadette"
+  level: community
+commercial: false
+ai: false
+urls:
+  home: https://github.com/bernikr/esphome-wienernetze-smartmeter
+  repo: https://github.com/bernikr/esphome-wienernetze-smartmeter
+access:
+  auth: none
+region: Wien
+tags:
+  - smart-meter
+  - esp32
+  - home-assistant
+  - smart-home
+keywords:
+  - wiener netze
+  - kundenschnittstelle
+  - stromzähler auslesen
+  - infrarot
+  - esphome
+  - local meter reading
+since: 2023
+provenance:
+  source: github
+  generated: llm
+  added: 2026-12-25

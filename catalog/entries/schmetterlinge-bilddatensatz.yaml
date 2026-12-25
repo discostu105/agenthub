@@ -1,0 +1,31 @@
+id: schmetterlinge-bilddatensatz
+name: "Schmetterlinge Österreichs: Bilddatensatz"
+type: data-service
+summary: "Rund 540.000 Fotos von Tag- und Nachtfaltern aus Österreich, nach Arten geordnet, zum Trainieren von Bilderkennung. Neu verpackte Fassung eines veröffentlichten Forschungsdatensatzes in kleinerer Bildgröße."
+provider:
+  name: "Birder Project"
+  level: community
+ai: true
+urls:
+  home: https://huggingface.co/datasets/birder-project/butterflies-moths-austria
+access:
+  auth: none
+  license: CC BY 4.0
+region: AT
+tags:
+  - natur
+  - ki
+  - forschungsdaten
+keywords:
+  - schmetterling
+  - falter
+  - insekten
+  - artenerkennung
+  - butterflies
+  - moths
+  - image dataset
+  - species recognition
+provenance:
+  source: seed
+  generated: llm
+  added: 2026-12-25

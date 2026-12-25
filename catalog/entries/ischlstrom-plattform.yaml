@@ -1,0 +1,31 @@
+id: ischlstrom-plattform
+name: "Plattform von ischlstrom.org"
+type: project
+summary: "Software hinter der Energiegemeinschaft ischlstrom.org in Bad Ischl: öffentliche Website und Bereiche für Mitglieder, Vorstand und Finanzen. Der Code ist offen und steht unter der EUPL."
+provider:
+  name: "Martin Aigner"
+  level: community
+commercial: false
+ai: false
+urls:
+  home: https://github.com/maigner/Energiegemeinschaft
+  repo: https://github.com/maigner/Energiegemeinschaft
+access:
+  auth: none
+region: Oberösterreich
+tags:
+  - energiegemeinschaft
+  - energie
+  - web-app
+keywords:
+  - eeg
+  - bad ischl
+  - erneuerbare energiegemeinschaft
+  - mitgliederverwaltung
+  - energy community
+  - member portal
+since: 2023
+provenance:
+  source: github
+  generated: llm
+  added: 2026-12-25

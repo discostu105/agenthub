@@ -1,0 +1,32 @@
+id: medea-data-atde
+name: "medea_data_atde"
+type: project
+summary: "Code der BOKU, der Daten zum österreichischen und deutschen Stromsystem lädt und für das Strommodell medea aufbereitet. Python-Paket, Stand 2022."
+provider:
+  name: "BOKU, Institute of Sustainable Economic Development"
+  level: forschung
+commercial: false
+ai: false
+urls:
+  home: https://github.com/inwe-boku/medea_data_atde
+  repo: https://github.com/inwe-boku/medea_data_atde
+access:
+  auth: none
+region: AT
+tags:
+  - energie
+  - forschung
+  - python
+  - datenaufbereitungstools
+keywords:
+  - strommarkt
+  - stromsystem
+  - kraftwerke
+  - boku
+  - power system model
+  - energy data
+since: 2022
+provenance:
+  source: github
+  generated: llm
+  added: 2026-12-25

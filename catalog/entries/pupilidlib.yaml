@@ -1,0 +1,31 @@
+id: pupilidlib
+name: "PupilIdLib: digitaler Schülerausweis"
+type: project
+summary: "Kotlin-Bibliothek für den digitalen Schülerausweis edu.digicard in Österreich. Stellt den Ausweis als überprüfbaren digitalen Nachweis dar und bindet ihn an ein Gerät."
+provider:
+  name: "A-SIT Plus GmbH"
+  level: unternehmen
+commercial: false
+ai: false
+urls:
+  home: https://github.com/a-sit-plus/pupilidlib
+  repo: https://github.com/a-sit-plus/pupilidlib
+access:
+  auth: none
+region: AT
+tags:
+  - schulen
+  - e-government
+  - bildung
+keywords:
+  - schülerausweis
+  - edu.digicard
+  - digitaler ausweis
+  - student id
+  - verifiable credentials
+  - kotlin
+since: 2024
+provenance:
+  source: github
+  generated: llm
+  added: 2026-12-25

@@ -1,0 +1,31 @@
+id: ofxstatement-austrian
+name: "ofxstatement-austrian"
+type: project
+summary: "Wandelt CSV-Auszüge von easybank, ING-DiBa, Livebank und Raiffeisen in das Format OFX um, das viele Finanzprogramme lesen. Zusatz für das Programm ofxstatement, zuletzt 2021 geändert."
+provider:
+  name: "nblock"
+  level: community
+commercial: false
+ai: false
+urls:
+  home: https://github.com/nblock/ofxstatement-austrian
+  repo: https://github.com/nblock/ofxstatement-austrian
+access:
+  auth: none
+region: AT
+tags:
+  - banken
+  - finanzen
+  - python
+keywords:
+  - kontoauszug
+  - easybank
+  - raiffeisen
+  - ofx
+  - gnucash
+  - bank statement converter
+since: 2014
+provenance:
+  source: github
+  generated: llm
+  added: 2026-12-25

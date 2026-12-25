@@ -1,0 +1,31 @@
+id: tucal
+name: "TUcal"
+type: project
+summary: "Gemeinsamer Kalender für das Studium an der TU Wien, zum selbst Betreiben oder als Website. Offener Quellcode unter GPL."
+provider:
+  name: "Lorenz Stechauner"
+  level: community
+commercial: false
+ai: false
+urls:
+  home: https://tucal.necronda.net
+  repo: https://github.com/NerLOR/tucal
+access:
+  auth: none
+region: Wien
+tags:
+  - hochschulen
+  - kalender
+  - web-app
+keywords:
+  - tu wien
+  - tiss
+  - tuwel
+  - stundenplan
+  - timetable
+  - student calendar
+since: 2021
+provenance:
+  source: github
+  generated: llm
+  added: 2026-12-25

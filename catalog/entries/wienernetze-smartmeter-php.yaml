@@ -1,0 +1,29 @@
+id: wienernetze-smartmeter-php
+name: "wienernetze-smartmeter-php"
+type: project
+summary: "PHP-Klasse, die sich im Webportal der Wiener Netze anmeldet und den Stromverbrauch nach Tagen abruft. Inoffiziell, zuletzt 2024 geändert, eine ältere Abfrage funktioniert laut Projekt nicht mehr."
+provider:
+  name: "Stefan Kainz"
+  level: community
+commercial: false
+ai: false
+urls:
+  home: https://github.com/skainz92/wienernetze-smartmeter-php
+  repo: https://github.com/skainz92/wienernetze-smartmeter-php
+access:
+  auth: none
+region: Wien
+tags:
+  - smart-meter
+  - energie
+keywords:
+  - wiener netze
+  - php
+  - stromverbrauch
+  - zählpunkt
+  - electricity consumption
+since: 2022
+provenance:
+  source: github
+  generated: llm
+  added: 2026-12-25

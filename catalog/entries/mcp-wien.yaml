@@ -1,0 +1,35 @@
+id: mcp-wien
+name: "mcp-wien"
+type: project
+summary: "MCP-Server für Dienste der Wiener Stadtwerke: freie Plätze in Wipark-Garagen, Leihräder von WienMobil und Verbrauchsdaten vom Smart Meter der Wiener Netze. Nutzt das API-Portal der Wiener Stadtwerke."
+provider:
+  name: "Mario Fellner"
+  level: community
+commercial: false
+ai: true
+urls:
+  home: https://github.com/mariofellner/mcp-wien
+  repo: https://github.com/mariofellner/mcp-wien
+access:
+  auth: none
+  formats:
+    - MCP
+region: Wien
+tags:
+  - mcp
+  - stadt
+  - mobilität
+  - smart-meter
+keywords:
+  - wipark
+  - parkgarage
+  - wienmobil rad
+  - wiener stadtwerke
+  - parking
+  - bike sharing
+  - ai assistant
+since: 2026
+provenance:
+  source: github
+  generated: llm
+  added: 2026-12-25

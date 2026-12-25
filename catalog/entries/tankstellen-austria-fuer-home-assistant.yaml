@@ -17,6 +17,12 @@ tags:
   - treibstoff
   - home-assistant
   - smart-home
+keywords:
+  - spritpreise
+  - benzinpreis
+  - dieselpreis
+  - tanken
+  - fuel prices
 provenance:
   source: github
   generated: llm

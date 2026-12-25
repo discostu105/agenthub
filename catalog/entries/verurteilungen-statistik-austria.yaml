@@ -1,0 +1,34 @@
+id: verurteilungen-statistik-austria
+name: "Verurteilungen in Österreich seit 1976"
+type: data-service
+summary: "Zahl der rechtskräftigen Verurteilungen nach Jahr und Geschlecht seit 1976 als CSV. Ein zweiter Datensatz auf data.gv.at zählt seit 2012 die verurteilten Personen."
+provider:
+  name: "Statistik Austria"
+  level: bund
+commercial: false
+ai: false
+urls:
+  home: https://www.data.gv.at/datasets/2c9a942e-3c9b-3f16-8a59-0ff7dcc4038d
+  probe: https://data.statistik.gv.at/data/OGD_f1850_KRIMI_VU_10.csv
+access:
+  auth: none
+  formats:
+    - CSV
+region: AT
+tags:
+  - justiz
+  - statistik
+  - open-data
+  - sicherheit
+keywords:
+  - kriminalität
+  - strafgericht
+  - gerichtliche kriminalstatistik
+  - straftäter
+  - convictions
+  - crime data
+  - time series
+provenance:
+  source: seed
+  generated: llm
+  added: 2026-12-25

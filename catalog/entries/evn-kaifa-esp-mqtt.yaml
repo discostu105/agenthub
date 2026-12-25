@@ -1,0 +1,31 @@
+id: evn-kaifa-esp-mqtt
+name: "EVN Kaifa to MQTT"
+type: project
+summary: "Programm für den ESP8266, das Stromzähler der EVN über die M-Bus-Kundenschnittstelle liest, die Pakete entschlüsselt und per MQTT weitergibt. Einstellungen macht man auf einer eigenen Webseite am Gerät."
+provider:
+  name: "OE3TEC"
+  level: community
+commercial: false
+ai: false
+urls:
+  home: https://github.com/Tobias0110/EVN_Kaifa_ESP_MQTT
+  repo: https://github.com/Tobias0110/EVN_Kaifa_ESP_MQTT
+access:
+  auth: none
+region: Niederösterreich
+tags:
+  - smart-meter
+  - smart-home
+keywords:
+  - evn
+  - netz niederösterreich
+  - kaifa
+  - m-bus
+  - esp8266
+  - kundenschnittstelle
+  - meter reader
+since: 2022
+provenance:
+  source: github
+  generated: llm
+  added: 2026-12-25

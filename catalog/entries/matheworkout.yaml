@@ -1,0 +1,32 @@
+id: matheworkout
+name: "MatheWorkout"
+type: project
+summary: "Übungsplattform für die Mathematik-Matura in Österreich. Als Website nutzbar, der Quellcode ist offen."
+provider:
+  name: "Dosenpfand"
+  level: community
+commercial: false
+ai: false
+urls:
+  home: https://matheworkout.at
+  repo: https://github.com/Dosenpfand/matheworkout
+access:
+  auth: none
+region: AT
+tags:
+  - schulen
+  - bildung
+  - web-app
+keywords:
+  - matura
+  - zentralmatura
+  - mathematik
+  - üben
+  - reifeprüfung
+  - final exam
+  - math practice
+since: 2021
+provenance:
+  source: github
+  generated: llm
+  added: 2026-12-25

@@ -1,0 +1,30 @@
+id: wap-orf-at
+name: "wap.orf.at Nachbau"
+type: project
+summary: "Nachbau des alten WAP-Portals des ORF für Handys mit WAP-Browser, erreichbar unter waporf.karpour.net. Vorlage waren archivierte Seiten, die Bilder sind neu gezeichnet."
+provider:
+  name: "Karpour"
+  level: community
+commercial: false
+ai: false
+urls:
+  home: https://github.com/karpour/wap.orf.at
+  repo: https://github.com/karpour/wap.orf.at
+access:
+  auth: none
+region: AT
+tags:
+  - medien
+  - kulturerbe
+keywords:
+  - orf.at
+  - wap
+  - altes handy
+  - retro
+  - web history
+  - feature phone
+since: 2025
+provenance:
+  source: github
+  generated: llm
+  added: 2026-12-25

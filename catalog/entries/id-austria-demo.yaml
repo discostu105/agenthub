@@ -1,0 +1,35 @@
+id: id-austria-demo
+name: "ID Austria Login Demo"
+type: project
+summary: "Beispielanwendung in Next.js, die den Login mit ID Austria über OpenID Connect zeigt: Token prüfen und die gelieferten Merkmale ansehen. Mit Live-Demo und offenem Code."
+provider:
+  name: "Rudi"
+  level: community
+commercial: false
+ai: false
+urls:
+  home: https://github.com/rudgal/id-austria-demo
+  repo: https://github.com/rudgal/id-austria-demo
+  docs: https://id-austria-demo.galler.digital/
+access:
+  auth: none
+region: AT
+tags:
+  - e-government
+  - tutorial
+  - web-app
+keywords:
+  - id austria einbinden
+  - login
+  - oidc
+  - openid connect
+  - nextjs
+  - digital identity
+  - example app
+builds_on:
+  - id-austria-anbindung
+since: 2024
+provenance:
+  source: github
+  generated: llm
+  added: 2026-12-25

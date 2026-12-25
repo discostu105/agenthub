@@ -1,0 +1,33 @@
+id: austrian-local-tts
+name: "austrian-local-tts"
+type: project
+summary: "Liest Texte mit österreichischer Aussprache vor, direkt am Gerät, ohne Server und Konto. Als Baustein für Websites, Browser-Erweiterung und Swift-Paket für Apple-Geräte."
+provider:
+  name: "Matthias Platzer"
+  level: community
+commercial: false
+ai: true
+urls:
+  home: https://matthias.github.io/austrian-local-tts/
+  repo: https://github.com/matthias/austrian-local-tts
+access:
+  auth: none
+region: AT
+tags:
+  - sprache
+  - ki
+  - barrierefreiheit
+  - open-source
+keywords:
+  - sprachausgabe
+  - vorlesen
+  - österreichisches deutsch
+  - stimme
+  - text to speech
+  - austrian german
+  - offline tts
+since: 2026
+provenance:
+  source: github
+  generated: llm
+  added: 2026-12-25

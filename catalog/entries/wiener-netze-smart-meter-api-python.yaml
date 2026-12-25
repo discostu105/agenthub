@@ -1,0 +1,33 @@
+id: wiener-netze-smart-meter-api-python
+name: "Python-Client für die offizielle Smart-Meter-API"
+type: project
+summary: "Python-Bibliothek für die offizielle Smart-Meter-API der Wiener Netze aus dem Entwicklerportal der Wiener Stadtwerke. Braucht daher einen dort angelegten Zugang und nicht nur den Login zum Webportal."
+provider:
+  name: "tschoerk"
+  level: community
+commercial: false
+ai: false
+urls:
+  home: https://github.com/tschoerk/Wiener-Netze-Smart-Meter-API
+  repo: https://github.com/tschoerk/Wiener-Netze-Smart-Meter-API
+access:
+  auth: none
+region: Wien
+tags:
+  - smart-meter
+  - python
+  - energie
+keywords:
+  - wiener netze
+  - wiener stadtwerke
+  - zählpunkt
+  - stromverbrauch
+  - smart meter api
+  - electricity consumption
+builds_on:
+  - wiener-netze-smartmeter
+since: 2025
+provenance:
+  source: github
+  generated: llm
+  added: 2026-12-25

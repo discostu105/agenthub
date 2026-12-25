@@ -1,0 +1,32 @@
+id: awesome-austrian-german
+name: "Awesome Austrian German"
+type: project
+summary: "Liste kostenloser Quellen, um Deutsch so zu lernen, wie es in Österreich gesprochen wird: Wörterbücher, Lesestoff, Nachrichten, Hörbeispiele und Vorbereitung auf die ÖSD-Prüfung. Auf Englisch."
+provider:
+  name: "happma"
+  level: community
+commercial: false
+ai: false
+urls:
+  home: https://github.com/happma/awesome-austrian-german
+  repo: https://github.com/happma/awesome-austrian-german
+access:
+  auth: none
+region: AT
+tags:
+  - sprache
+  - bildung
+  - katalog
+keywords:
+  - deutsch lernen
+  - österreichisches deutsch
+  - ösd
+  - integration
+  - learn german
+  - austrian german
+  - resources
+since: 2026
+provenance:
+  source: github
+  generated: llm
+  added: 2026-12-25

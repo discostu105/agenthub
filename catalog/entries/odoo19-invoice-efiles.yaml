@@ -1,0 +1,33 @@
+id: odoo19-invoice-efiles
+name: "ebInterface für Odoo 19"
+type: project
+summary: "Module für Odoo 19 Community, die jeder verschickten Kundenrechnung automatisch eine E-Rechnung beilegen: ebInterface 6.1 für Österreich und ZUGFeRD für Deutschland."
+provider:
+  name: "Alexander Biringer"
+  level: community
+commercial: false
+ai: false
+urls:
+  home: https://github.com/Alex0176/odoo19-invoice-efiles
+  repo: https://github.com/Alex0176/odoo19-invoice-efiles
+access:
+  auth: none
+region: AT
+tags:
+  - e-rechnung
+  - erp
+  - unternehmen
+keywords:
+  - ebinterface
+  - odoo
+  - zugferd
+  - rechnung
+  - e-invoice
+  - accounting
+builds_on:
+  - ebinterface-standards
+since: 2026
+provenance:
+  source: github
+  generated: llm
+  added: 2026-12-25

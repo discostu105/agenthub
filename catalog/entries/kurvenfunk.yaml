@@ -1,0 +1,30 @@
+id: kurvenfunk
+name: "Kurvenfunk"
+type: project
+summary: "Entsteht gerade: Fußballportal für Österreich mit Nachrichten, Spieldaten, Community und Forum, zu Beginn für die Bundesliga. Laut Projekt noch nicht für den Einsatz gedacht."
+provider:
+  name: "whiteyOnTheMoon"
+  level: community
+commercial: false
+ai: false
+urls:
+  home: https://github.com/whiteyOnTheMoon/kurvenfunk
+  repo: https://github.com/whiteyOnTheMoon/kurvenfunk
+access:
+  auth: none
+region: AT
+tags:
+  - sport
+  - web-app
+keywords:
+  - fußball
+  - bundesliga
+  - fanportal
+  - forum
+  - football
+  - soccer community
+since: 2026
+provenance:
+  source: github
+  generated: llm
+  added: 2026-12-25

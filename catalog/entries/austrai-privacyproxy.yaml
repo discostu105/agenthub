@@ -1,0 +1,34 @@
+id: austrai-privacyproxy
+name: "AUSTR.AI"
+type: project
+summary: "Ersetzt persönliche Daten in Texten, bevor sie an einen KI-Dienst gehen, und setzt sie in der Antwort wieder ein. Läuft am eigenen Rechner. Laut Projekt in Österreich entwickelt."
+provider:
+  name: "flbcoat"
+  level: community
+commercial: false
+ai: true
+urls:
+  home: https://github.com/flbcoat/austrai-privacyproxy
+  repo: https://github.com/flbcoat/austrai-privacyproxy
+  docs: https://austr.ai
+access:
+  auth: none
+region: AT
+tags:
+  - ki
+  - datenschutz
+  - self-hosted
+keywords:
+  - anonymisierung
+  - dsgvo
+  - llm
+  - proxy
+  - chatgpt
+  - privacy
+  - pii redaction
+  - gdpr
+since: 2026
+provenance:
+  source: github
+  generated: llm
+  added: 2026-12-25

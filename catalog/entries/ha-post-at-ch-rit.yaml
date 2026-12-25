@@ -1,0 +1,31 @@
+id: ha-post-at-ch-rit
+name: "Österreichische Post für Home Assistant"
+type: project
+summary: "Inoffizielle Integration, die Pakete der Österreichischen Post in Home Assistant verfolgt und Zustellungen umleitet, etwa an einen Abstellplatz, zu Nachbarn, in eine Filiale oder Abholstation."
+provider:
+  name: "ch-rit"
+  level: community
+commercial: false
+ai: false
+urls:
+  home: https://github.com/ch-rit/ha-post-at
+  repo: https://github.com/ch-rit/ha-post-at
+access:
+  auth: none
+region: AT
+tags:
+  - post
+  - home-assistant
+  - smart-home
+keywords:
+  - paketverfolgung
+  - sendungsverfolgung
+  - post.at
+  - paket umleiten
+  - parcel tracking
+  - austrian post
+since: 2026
+provenance:
+  source: github
+  generated: llm
+  added: 2026-12-25

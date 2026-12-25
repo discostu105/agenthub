@@ -1,0 +1,33 @@
+id: egoptimizer
+name: "EGOptimizer"
+type: project
+summary: "Berechnet für Haushalte mit Photovoltaik und Speicher, wie viel Strom gerade in die Energiegemeinschaft fließen soll, ohne die eigene Versorgung zu gefährden. Lernt aus den Ergebnissen. Für Home Assistant und Docker."
+provider:
+  name: "Kevin Janisch"
+  level: community
+commercial: false
+ai: true
+urls:
+  home: https://github.com/Bleialf/EGOptimizer
+  repo: https://github.com/Bleialf/EGOptimizer
+access:
+  auth: none
+region: AT
+tags:
+  - energiegemeinschaft
+  - photovoltaik
+  - home-assistant
+  - ki
+keywords:
+  - eeg
+  - batteriespeicher
+  - einspeisung
+  - autarkie
+  - energy community
+  - battery optimization
+  - machine learning
+since: 2026
+provenance:
+  source: github
+  generated: llm
+  added: 2026-12-25

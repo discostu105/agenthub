@@ -1,0 +1,35 @@
+id: evis-posrednik
+name: "EVIS-Vermittler für Verkehrsmeldungen"
+type: project
+summary: "Kleiner Cloudflare-Dienst, der Verkehrsmeldungen von Autobahnen und Schnellstraßen aus EVIS.AT für zwei Apps bereitstellt, nach Straße gefiltert. Beschreibung auf Serbisch."
+provider:
+  name: "Zeljko"
+  level: community
+commercial: false
+ai: false
+urls:
+  home: https://github.com/zeljkobilbija/EvisPosrednik
+  repo: https://github.com/zeljkobilbija/EvisPosrednik
+access:
+  auth: none
+region: AT
+tags:
+  - verkehr
+  - echtzeit
+  - autobahn
+keywords:
+  - stau
+  - unfall
+  - asfinag
+  - evis
+  - baustelle
+  - traffic news
+  - motorway
+  - cloudflare worker
+builds_on:
+  - asfinag-verkehrsdaten
+since: 2026
+provenance:
+  source: github
+  generated: llm
+  added: 2026-12-25

@@ -1,0 +1,32 @@
+id: westirol-skikarte
+name: "Karte der Skigebiete in Westtirol"
+type: project
+summary: "Kleine Website mit einer Karte aller Skigebiete im Westen Tirols. Auf Englisch, mit offenem Code."
+provider:
+  name: "Octavian Dobre"
+  level: community
+commercial: false
+ai: false
+urls:
+  home: https://octdobre.github.io/westirol/
+  repo: https://github.com/octdobre/westirol
+access:
+  auth: none
+region: Tirol
+tags:
+  - wintersport
+  - karten
+  - freizeit
+  - web-app
+keywords:
+  - skifahren
+  - skigebiet
+  - arlberg
+  - ski resorts
+  - ski map
+  - tyrol
+since: 2026
+provenance:
+  source: github
+  generated: llm
+  added: 2026-12-25

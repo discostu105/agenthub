@@ -1,0 +1,31 @@
+id: epp-at-go
+name: "epp-at-go: .at-Domains verwalten"
+type: project
+summary: "Go-Bibliothek für die EPP-Schnittstelle von nic.at, über die Registrare .at-Domains anmelden und verwalten. Dafür braucht man einen Zugang als Registrar."
+provider:
+  name: "ParadoxTR"
+  level: community
+commercial: false
+ai: false
+urls:
+  home: https://github.com/ParadoxTR/epp-at-go
+  repo: https://github.com/ParadoxTR/epp-at-go
+access:
+  auth: none
+region: AT
+tags:
+  - technologie
+  - bibliothek
+  - unternehmen
+keywords:
+  - nic.at
+  - domain registrieren
+  - at-domain
+  - epp
+  - registrar
+  - domain management
+since: 2025
+provenance:
+  source: github
+  generated: llm
+  added: 2026-12-25

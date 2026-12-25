@@ -1,0 +1,31 @@
+id: kusss-to-ics
+name: "KUSSS to ICS"
+type: project
+summary: "Kommandozeilenprogramm, das Termine aus KUSSS, dem Studiensystem der JKU Linz, als Kalenderdateien (.ics) speichert."
+provider:
+  name: "Yevhenii Konyshev"
+  level: community
+commercial: false
+ai: false
+urls:
+  home: https://github.com/ykonyshev/kusss-to-ics
+  repo: https://github.com/ykonyshev/kusss-to-ics
+access:
+  auth: none
+region: Oberösterreich
+tags:
+  - hochschulen
+  - kalender
+  - cli
+keywords:
+  - jku
+  - johannes kepler universität
+  - linz
+  - stundenplan
+  - ical
+  - timetable export
+since: 2026
+provenance:
+  source: github
+  generated: llm
+  added: 2026-12-25

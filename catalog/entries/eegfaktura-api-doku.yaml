@@ -1,0 +1,33 @@
+id: eegfaktura-api-doku
+name: "EEGFaktura API: Dokumentation"
+type: project
+summary: "Inoffizielle Beschreibung der Schnittstelle von eegfaktura.at samt OpenAPI-Datei: Mitglieder und Zählpunkte verwalten, Energiedaten abrufen. Zuletzt im September 2026 mit dem Dienst abgeglichen."
+provider:
+  name: "Flow"
+  level: community
+commercial: false
+ai: false
+urls:
+  home: https://github.com/neuhubereco/eegfaktura_api
+  repo: https://github.com/neuhubereco/eegfaktura_api
+access:
+  auth: none
+region: AT
+tags:
+  - energiegemeinschaft
+  - energie
+keywords:
+  - eeg
+  - eegfaktura
+  - zählpunkt
+  - openapi
+  - schnittstelle
+  - energy community api
+  - integration docs
+builds_on:
+  - eegfaktura
+since: 2026
+provenance:
+  source: github
+  generated: llm
+  added: 2026-12-25

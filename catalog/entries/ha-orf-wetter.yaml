@@ -1,0 +1,30 @@
+id: ha-orf-wetter
+name: "ORF-Wetter für Home Assistant"
+type: project
+summary: "Integration für Home Assistant, die die Fünf-Tage-Prognose von wetter.orf.at für Orte in Österreich übernimmt. Inoffiziell, liest die Website aus."
+provider:
+  name: "Peter Reschenhofer"
+  level: community
+commercial: false
+ai: false
+urls:
+  home: https://github.com/petres/ha-orf-weather-forecast
+  repo: https://github.com/petres/ha-orf-weather-forecast
+access:
+  auth: none
+region: AT
+tags:
+  - wetter
+  - home-assistant
+  - smart-home
+keywords:
+  - orf wetter
+  - wetterprognose
+  - wettervorhersage
+  - weather forecast
+  - custom component
+since: 2025
+provenance:
+  source: github
+  generated: llm
+  added: 2026-12-25

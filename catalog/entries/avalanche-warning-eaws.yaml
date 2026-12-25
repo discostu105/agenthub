@@ -1,0 +1,33 @@
+id: avalanche-warning-eaws
+name: "Lawinenwarnung für Home Assistant"
+type: project
+summary: "Bringt Lawinenbericht und Gefahrenstufe in Home Assistant, mit Karte und Schneeprofilen. Deckt die Alpen und Pyrenäen ab, für Österreich auch Lawinenabgänge und Messstationen. Inoffiziell, ersetzt den Lawinenbericht nicht."
+provider:
+  name: "Schleifmaschine"
+  level: community
+commercial: false
+ai: false
+urls:
+  home: https://github.com/Schleifmaschine/Avalanche-Warning-EAWS
+  repo: https://github.com/Schleifmaschine/Avalanche-Warning-EAWS
+access:
+  auth: none
+region: AT
+tags:
+  - lawinen
+  - home-assistant
+  - warnungen
+  - wintersport
+keywords:
+  - lawinengefahr
+  - lawinenwarnstufe
+  - skitour
+  - schneehöhe
+  - eaws
+  - avalanche danger
+  - ski touring
+since: 2026
+provenance:
+  source: github
+  generated: llm
+  added: 2026-12-25

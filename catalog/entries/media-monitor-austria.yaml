@@ -1,0 +1,31 @@
+id: media-monitor-austria
+name: "Media Monitor"
+type: project
+summary: "Medienanalyse im Kleinen: sammelt täglich Artikel aus fünf österreichischen RSS-Feeds, ordnet Akteure und Themen zu und vergleicht die Zuordnung von Hand mit jener durch Claude. Python und Power BI."
+provider:
+  name: "Katarina Gregusova"
+  level: community
+commercial: false
+ai: true
+urls:
+  home: https://github.com/kkg98/media-monitor
+  repo: https://github.com/kkg98/media-monitor
+access:
+  auth: none
+region: AT
+tags:
+  - medien
+  - ki
+  - datenanalyse
+keywords:
+  - nachrichten
+  - medienbeobachtung
+  - inhaltsanalyse
+  - rss
+  - media analysis
+  - news coding
+since: 2026
+provenance:
+  source: github
+  generated: llm
+  added: 2026-12-25

@@ -1,0 +1,32 @@
+id: parlamentplattform
+name: "ParlamentPlattform"
+type: project
+summary: "Offene Software für Anträge, Beratung und Abstimmungen, bei der man das Ergebnis selbst nachrechnen kann. Betrieben und entwickelt für die Partei Direkte Demokratie Österreich, Lizenz AGPL."
+provider:
+  name: "Direkte Demokratie Österreich (DDÖ)"
+  level: community
+commercial: false
+ai: false
+urls:
+  home: https://www.ddoe.at
+  repo: https://github.com/parlamentplattform/parlamentplattform
+access:
+  auth: none
+region: AT
+tags:
+  - partizipation
+  - politik
+  - open-source
+keywords:
+  - direkte demokratie
+  - abstimmung
+  - online voting
+  - bürgerbeteiligung
+  - antrag
+  - partei
+  - participation platform
+since: 2026
+provenance:
+  source: github
+  generated: llm
+  added: 2026-12-25

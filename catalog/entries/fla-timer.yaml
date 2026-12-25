@@ -1,0 +1,32 @@
+id: fla-timer
+name: "FLA Timer"
+type: project
+summary: "Funk-Zeitnehmung zum Selbstbauen für das Feuerwehrleistungsabzeichen, für Training und Bewerb. Mehrere Stationen mit ESP8266 melden Start, Zwischenzeit und Ziel, dazu kommt eine eigene Anzeige."
+provider:
+  name: "OE9NAT"
+  level: community
+commercial: false
+ai: false
+urls:
+  home: https://github.com/OE9NAT/FLA_stopuhr
+  repo: https://github.com/OE9NAT/FLA_stopuhr
+access:
+  auth: none
+region: AT
+tags:
+  - feuerwehr
+  - sport
+  - esp32
+keywords:
+  - feuerwehrleistungsabzeichen
+  - bewerb
+  - stoppuhr
+  - zeitnehmung
+  - esp8266
+  - fire brigade competition
+  - timing system
+since: 2026
+provenance:
+  source: github
+  generated: llm
+  added: 2026-12-25

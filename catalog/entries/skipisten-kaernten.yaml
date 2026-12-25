@@ -1,0 +1,34 @@
+id: skipisten-kaernten
+name: "Skipisten und Golfplätze Kärnten"
+type: data-service
+summary: "Lage der Skipisten und Golfplätze in Kärnten als offene Geodaten zum Herunterladen."
+provider:
+  name: "Land Kärnten"
+  level: land
+commercial: false
+ai: false
+urls:
+  home: https://www.data.gv.at/datasets/215208be-4f87-44d5-9b92-e51895677737
+access:
+  auth: none
+  license: CC BY 4.0
+  formats:
+    - ZIP
+region: Kärnten
+tags:
+  - wintersport
+  - geodaten
+  - open-data
+  - sport
+keywords:
+  - skipiste
+  - golfplatz
+  - skigebiet
+  - sportanlagen
+  - ski slopes
+  - golf courses
+  - gis
+provenance:
+  source: seed
+  generated: llm
+  added: 2026-12-25

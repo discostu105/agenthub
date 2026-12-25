@@ -1,0 +1,31 @@
+id: hl7-austria-fhir
+name: "HL7 Austria: FHIR-Leitfäden"
+type: data-service
+summary: "Verzeichnis der Leitfäden, mit denen Gesundheitssoftware in Österreich Daten nach dem Standard FHIR austauscht, darunter die nationalen Basisprofile für R4 und R5. Der Quellcode dazu liegt offen auf GitHub."
+provider:
+  name: "HL7 Austria"
+  level: community
+ai: false
+urls:
+  home: https://fhir.hl7.at/
+access:
+  auth: none
+  formats:
+    - FHIR
+region: AT
+tags:
+  - gesundheit
+  - technologie
+keywords:
+  - fhir
+  - hl7
+  - elga
+  - gesundheitsdaten
+  - e-health
+  - implementation guide
+  - interoperability
+  - patient data
+provenance:
+  source: seed
+  generated: llm
+  added: 2026-12-25

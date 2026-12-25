@@ -1,0 +1,29 @@
+id: friedhoefe-wien-verstorbenensuche
+name: "Verstorbenensuche der Friedhöfe Wien"
+type: data-service
+summary: "Suche nach Verstorbenen auf den Friedhöfen der Friedhöfe Wien, hilfreich für den Besuch am Grab und für Ahnenforschung. Nur als Website."
+provider:
+  name: "Friedhöfe Wien"
+  level: gemeinde
+ai: false
+urls:
+  home: https://www.friedhoefewien.at/verstorbenensuche
+access:
+  auth: none
+region: Wien
+tags:
+  - geschichte
+  - stadt
+  - gesellschaft
+keywords:
+  - grab suchen
+  - friedhof
+  - zentralfriedhof
+  - verstorbene
+  - ahnenforschung
+  - grave search
+  - cemetery vienna
+provenance:
+  source: seed
+  generated: llm
+  added: 2026-12-25

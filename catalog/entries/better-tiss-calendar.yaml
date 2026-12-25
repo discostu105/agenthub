@@ -1,0 +1,34 @@
+id: better-tiss-calendar
+name: "Better TISS Calendar"
+type: project
+summary: "Verbessert den Kalender-Export von TISS, dem Informationssystem der TU Wien: kürzere Titel, richtige Adressen und zusätzliche Angaben zu Räumen. Man fügt den eigenen Kalenderlink ein und abonniert das Ergebnis."
+provider:
+  name: "Florian Freitag"
+  level: community
+commercial: false
+ai: false
+urls:
+  home: https://bettercal.flofriday.dev
+  repo: https://github.com/flofriday/better-tiss-calendar
+access:
+  auth: none
+region: Wien
+tags:
+  - hochschulen
+  - kalender
+  - web-app
+keywords:
+  - tu wien
+  - tiss
+  - stundenplan
+  - vorlesungen
+  - ical
+  - timetable
+  - student calendar
+builds_on:
+  - tiss-api
+since: 2023
+provenance:
+  source: github
+  generated: llm
+  added: 2026-12-25

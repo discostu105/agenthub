@@ -1,0 +1,32 @@
+id: eps-ueberweisung-php
+name: "eps-Überweisung für PHP"
+type: project
+summary: "PHP-Bibliothek für eps, den österreichischen Standard für Online-Überweisungen aus Webshops heraus, in Version 2.6."
+provider:
+  name: "Gerd Katzenbeisser"
+  level: community
+commercial: false
+ai: false
+urls:
+  home: https://github.com/hakito/PHP-Stuzza-EPS-BankTransfer
+  repo: https://github.com/hakito/PHP-Stuzza-EPS-BankTransfer
+access:
+  auth: none
+region: AT
+tags:
+  - banken
+  - unternehmen
+  - finanzen
+keywords:
+  - eps überweisung
+  - stuzza
+  - onlineshop
+  - bezahlen
+  - payment
+  - bank transfer
+  - e-commerce
+since: 2013
+provenance:
+  source: github
+  generated: llm
+  added: 2026-12-25

@@ -1,0 +1,33 @@
+id: personalausweis-qr-code
+name: "QR-Code am österreichischen Personalausweis"
+type: project
+summary: "Beschreibt das Format des QR-Codes auf der Rückseite der seit August 2021 ausgestellten Personalausweise. Eine öffentliche Beschreibung gab es laut Projekt nicht, die Angaben sind durch eigene Untersuchung entstanden."
+provider:
+  name: "Gabriel Huber"
+  level: community
+commercial: false
+ai: false
+urls:
+  home: https://github.com/Yepoleb/idcard-qr
+  repo: https://github.com/Yepoleb/idcard-qr
+access:
+  auth: none
+  license: CC BY 4.0
+region: AT
+tags:
+  - e-government
+  - sicherheit
+  - forschung
+keywords:
+  - personalausweis
+  - check-at
+  - ausweis
+  - qr-code
+  - id card
+  - reverse engineering
+  - documentation
+since: 2021
+provenance:
+  source: github
+  generated: llm
+  added: 2026-12-25

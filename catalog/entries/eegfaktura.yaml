@@ -1,0 +1,32 @@
+id: eegfaktura
+name: "EEGFaktura"
+type: project
+summary: "Offene Plattform, mit der österreichische Erneuerbare-Energie-Gemeinschaften ihre Mitglieder verwalten und den geteilten Strom abrechnen. Dieses Repository startet alle Teile zusammen mit Docker. Lizenz AGPL."
+provider:
+  name: "EEGfaktura"
+  level: community
+commercial: false
+ai: false
+urls:
+  home: https://github.com/eegfaktura/eegfaktura-docker-compose
+  repo: https://github.com/eegfaktura/eegfaktura-docker-compose
+access:
+  auth: none
+region: AT
+tags:
+  - energiegemeinschaft
+  - energie
+  - self-hosted
+  - open-source
+keywords:
+  - eeg
+  - erneuerbare energiegemeinschaft
+  - abrechnung
+  - strom teilen
+  - energy community
+  - billing
+since: 2023
+provenance:
+  source: github
+  generated: llm
+  added: 2026-12-25

@@ -1,0 +1,31 @@
+id: owat-api
+name: "Offene Wahlen AT API"
+type: project
+summary: "Server-Software, die österreichische Wahlergebnisse über eine REST-Schnittstelle bereitstellt. Nachfolger des Projekts vom Forum Informationsfreiheit, zum selbst Betreiben. Stand 2020."
+provider:
+  name: "Stefan Kasberger"
+  level: community
+commercial: false
+ai: false
+urls:
+  home: https://github.com/skasberger/owat_api
+  repo: https://github.com/skasberger/owat_api
+access:
+  auth: none
+region: AT
+tags:
+  - politik
+  - transparenz
+  - self-hosted
+keywords:
+  - wahlen
+  - wahlergebnisse
+  - offene wahlen
+  - open election data
+  - rest api
+  - election results
+since: 2020
+provenance:
+  source: github
+  generated: llm
+  added: 2026-12-25

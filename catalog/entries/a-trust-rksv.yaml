@@ -1,0 +1,33 @@
+id: a-trust-rksv
+name: "A-Trust RKSV-Signatur (a.sign RK)"
+type: project
+summary: "Dokumentation und Beispiele von A-Trust für die Signatur von Kassenbelegen: a.sign RK CHIP als Chipkarte ohne Internet und a.sign RK HSM als Online-Dienst mit Swagger-Beschreibung. Für den Betrieb braucht man ein Produkt von A-Trust."
+provider:
+  name: "A-Trust"
+  level: unternehmen
+commercial: true
+ai: false
+urls:
+  home: https://github.com/A-Trust/RKSV
+  repo: https://github.com/A-Trust/RKSV
+access:
+  auth: none
+region: AT
+tags:
+  - registrierkasse
+  - signatur
+  - unternehmen
+keywords:
+  - rksv
+  - kassa
+  - signaturkarte
+  - signaturerstellungseinheit
+  - hsm
+  - cash register
+  - fiscalization
+  - signature api
+since: 2021
+provenance:
+  source: github
+  generated: llm
+  added: 2026-12-25

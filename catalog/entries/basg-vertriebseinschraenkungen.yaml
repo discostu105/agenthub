@@ -1,0 +1,41 @@
+id: basg-vertriebseinschraenkungen
+name: "BASG: nicht lieferbare Medikamente"
+type: api
+summary: "Tägliche Liste der Arzneimittel, die in Österreich nicht oder nur eingeschränkt lieferbar sind, als XML zum Weiterverarbeiten. Mit Pharmazentralnummer, Zulassungsnummer, Wirkstoffcode, Status und Beginn des Engpasses."
+provider:
+  name: "Bundesamt für Sicherheit im Gesundheitswesen"
+  level: bund
+commercial: false
+ai: false
+urls:
+  home: https://www.basg.gv.at/en/companies/online-services/data-provision-medicine-shortages
+  docs: https://www.basg.gv.at/en/companies/online-services/data-provision-medicine-shortages
+api:
+  endpoint: "https://www.basg.gv.at/fileadmin/uploadVERE/VertriebseinschraenkungenASP.xml"
+  test: https://www.basg.gv.at/fileadmin/uploadVERE/VertriebseinschraenkungenASP.xml
+  note: "Eine einzige XML-Datei ohne Parameter, wird jede Nacht zwischen 0 und 4 Uhr neu erstellt. Das Schema veasp.xsd ist auf der Beschreibungsseite verlinkt."
+  evidence:
+    kind: official
+    url: https://www.basg.gv.at/en/companies/online-services/data-provision-medicine-shortages
+access:
+  auth: none
+  formats:
+    - XML
+region: AT
+tags:
+  - gesundheit
+  - medikamente
+  - open-data
+keywords:
+  - medikamentenengpass
+  - lieferengpass
+  - arzneimittel
+  - apotheke
+  - nicht verfügbar
+  - medicine shortage
+  - drug shortage
+  - pzn
+provenance:
+  source: seed
+  generated: llm
+  added: 2026-12-25

@@ -1,0 +1,34 @@
+id: kalender-steiermark
+name: "Feiertage und Schulferien Steiermark"
+type: project
+summary: "Internetkalender zum Abonnieren mit den gesetzlichen Feiertagen Österreichs und den Schulferien der Steiermark, wird automatisch aktualisiert. Geeignet zum Beispiel für Outlook."
+provider:
+  name: "geoaig"
+  level: community
+commercial: false
+ai: false
+urls:
+  home: https://github.com/geoaig/kalender-steiermark
+  repo: https://github.com/geoaig/kalender-steiermark
+access:
+  auth: none
+  formats:
+    - ICS
+region: Steiermark
+tags:
+  - feiertage
+  - kalender
+  - schulen
+keywords:
+  - schulferien
+  - semesterferien
+  - ical
+  - outlook
+  - public holidays
+  - school holidays
+  - styria
+since: 2026
+provenance:
+  source: github
+  generated: llm
+  added: 2026-12-25

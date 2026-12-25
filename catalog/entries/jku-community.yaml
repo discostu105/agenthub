@@ -1,0 +1,32 @@
+id: jku-community
+name: "jku.community"
+type: project
+summary: "Verzeichnis der Clubs und Communitys an der JKU und in Linz. Neue Gruppen trägt man selbst über einen Pull Request auf GitHub ein."
+provider:
+  name: "0xa-at"
+  level: community
+commercial: false
+ai: false
+urls:
+  home: https://jku.community/
+  repo: https://github.com/0xa-at/jku.community
+access:
+  auth: none
+region: Oberösterreich
+tags:
+  - hochschulen
+  - gesellschaft
+  - web-app
+keywords:
+  - jku
+  - johannes kepler universität
+  - linz
+  - studierende
+  - vereine
+  - student clubs
+  - communities
+since: 2024
+provenance:
+  source: github
+  generated: llm
+  added: 2026-12-25

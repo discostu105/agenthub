@@ -1,0 +1,32 @@
+id: curriculum-planner-data-science
+name: "Curriculum Planner für Data Science"
+type: project
+summary: "Web-App, mit der man den Master Data Science an der TU Wien plant: Lehrveranstaltungen auswählen und automatisch prüfen lassen, ob alle Vorgaben des Studienplans erfüllt sind."
+provider:
+  name: "Emile Johnston"
+  level: community
+commercial: false
+ai: false
+urls:
+  home: https://emile-jn.github.io/curriculum-planner/
+  repo: https://github.com/Emile-Jn/curriculum-planner
+access:
+  auth: none
+region: Wien
+tags:
+  - hochschulen
+  - web-app
+  - bildung
+keywords:
+  - tu wien
+  - studienplan
+  - ects
+  - master
+  - data science
+  - course planner
+  - degree requirements
+since: 2024
+provenance:
+  source: github
+  generated: llm
+  added: 2026-12-25

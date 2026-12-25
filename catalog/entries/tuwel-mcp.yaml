@@ -1,0 +1,35 @@
+id: tuwel-mcp
+name: "tuwel-mcp"
+type: project
+summary: "MCP-Server, mit dem KI-Assistenten auf TUWEL zugreifen, die Lernplattform der TU Wien: Kurse, Unterlagen, Fristen, Noten und Ankündigungen. Meldet sich mit dem eigenen TU-Konto an."
+provider:
+  name: "Julian Richtsfeld"
+  level: community
+commercial: false
+ai: true
+urls:
+  home: https://github.com/RichtsfeldJulian/tuwel-mcp
+  repo: https://github.com/RichtsfeldJulian/tuwel-mcp
+access:
+  auth: none
+  formats:
+    - MCP
+region: Wien
+tags:
+  - mcp
+  - hochschulen
+  - agenten
+  - ki
+keywords:
+  - tu wien
+  - tuwel
+  - moodle
+  - studium
+  - claude
+  - student assistant
+  - lecture notes
+since: 2026
+provenance:
+  source: github
+  generated: llm
+  added: 2026-12-25

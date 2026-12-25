@@ -1,0 +1,37 @@
+id: skipisten-vorarlberg
+name: "Skipisten Vorarlberg"
+type: data-service
+summary: "Verlauf der Pisten, Skirouten und Rodelbahnen in den Vorarlberger Skigebieten mit Name und Schwierigkeit. Offene Geodaten, Stand Winter 2014/15."
+provider:
+  name: "Land Vorarlberg"
+  level: land
+commercial: false
+ai: false
+urls:
+  home: https://www.data.gv.at/datasets/78d095c8-9e73-46c8-92e1-19b5d6a13bae
+access:
+  auth: none
+  license: CC BY 4.0
+  formats:
+    - JSON
+    - CSV
+    - Shape
+    - KML
+region: Vorarlberg
+tags:
+  - wintersport
+  - geodaten
+  - open-data
+  - freizeit
+keywords:
+  - skipiste
+  - rodelbahn
+  - skigebiet
+  - pistenplan
+  - ski slopes
+  - toboggan run
+  - gis
+provenance:
+  source: seed
+  generated: llm
+  added: 2026-12-25

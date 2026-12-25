@@ -1,0 +1,32 @@
+id: austriawebcamwatch
+name: "Austria Webcam Watch"
+type: project
+summary: "Mehrere Webcams aus ganz Österreich nebeneinander ansehen und anheften, von Bergen über Skigebiete bis zu Ortschaften."
+provider:
+  name: "AydinAcme"
+  level: community
+commercial: false
+ai: false
+urls:
+  home: https://www.austriawebcamwatch.at
+  repo: https://github.com/AydinAcme/austriawebcamwatch
+access:
+  auth: none
+region: AT
+tags:
+  - wetter
+  - wintersport
+  - freizeit
+  - web-app
+keywords:
+  - webcam
+  - bergwetter
+  - skigebiet
+  - live kamera
+  - mountain webcams
+  - live view
+since: 2025
+provenance:
+  source: github
+  generated: llm
+  added: 2026-12-25

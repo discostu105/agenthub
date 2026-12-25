@@ -1,0 +1,32 @@
+id: george-json-to-camt53
+name: "George JSON to CAMT.053"
+type: project
+summary: "Macht aus JSON-Exporten von George, dem Online-Banking von Erste Bank und Sparkasse, Kontoauszüge im Standard CAMT.053. Nützlich für Zeiträume, die George selbst nicht in diesem Format ausgibt."
+provider:
+  name: "Werner Robitza"
+  level: community
+commercial: false
+ai: false
+urls:
+  home: https://github.com/slhck/george-json-to-camt53
+  repo: https://github.com/slhck/george-json-to-camt53
+access:
+  auth: none
+region: AT
+tags:
+  - banken
+  - buchhaltung
+  - python
+keywords:
+  - george
+  - erste bank
+  - sparkasse
+  - kontoauszug
+  - camt053
+  - bank statement
+  - iso 20022
+since: 2026
+provenance:
+  source: github
+  generated: llm
+  added: 2026-12-25

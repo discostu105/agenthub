@@ -1,0 +1,33 @@
+id: austrian-tax-law-benchmark
+name: "LLM-Benchmark zum österreichischen Steuerrecht"
+type: project
+summary: "Vergleicht Sprachmodelle an 643 Fragen zum österreichischen Steuerrecht: ein kleines, nachtrainiertes Modell gegen ein großes ohne Training. Mit automatischen Kennzahlen und einer händischen Fehleranalyse."
+provider:
+  name: "Daniil Rabotnev"
+  level: community
+commercial: false
+ai: true
+urls:
+  home: https://github.com/rabotnev/austrian-tax-law-llm-finetuning
+  repo: https://github.com/rabotnev/austrian-tax-law-llm-finetuning
+access:
+  auth: none
+region: AT
+tags:
+  - ki
+  - steuern
+  - recht
+  - forschung
+keywords:
+  - sprachmodell
+  - fine-tuning
+  - steuerrecht
+  - benchmark
+  - llm evaluation
+  - tax law
+  - qlora
+since: 2026
+provenance:
+  source: github
+  generated: llm
+  added: 2026-12-25

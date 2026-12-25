@@ -1,0 +1,33 @@
+id: steuer-skill
+name: "Der Steuer-Skill"
+type: project
+summary: "Elf kostenlose Claude-Skills auf Deutsch, die durch die Steuererklärung in Österreich und Deutschland führen: Belege sortieren, Absetzbares finden, FinanzOnline ausfüllen und Bescheide prüfen. Was man Claude zeigt, geht über das eigene Claude-Konto."
+provider:
+  name: "Willi"
+  level: community
+commercial: false
+ai: true
+urls:
+  home: https://github.com/neubauerwilli/steuer-skill
+  repo: https://github.com/neubauerwilli/steuer-skill
+access:
+  auth: none
+region: AT
+tags:
+  - steuern
+  - ki
+  - agenten
+  - finanzonline
+keywords:
+  - arbeitnehmerveranlagung
+  - steuerausgleich
+  - claude skill
+  - elster
+  - absetzen
+  - tax return
+  - ai agent
+since: 2026
+provenance:
+  source: github
+  generated: llm
+  added: 2026-12-25

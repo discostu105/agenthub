@@ -1,0 +1,35 @@
+id: pv-management-ha
+name: "PV Management"
+type: project
+summary: "Integration für Home Assistant, die Photovoltaik, Speicher und stündliche Stromtarife wie aWATTar oder smartENERGY zusammenbringt: steuert Laden und Entladen nach dem Börsenpreis und verfolgt, wann sich die Anlage rechnet."
+provider:
+  name: "Robert Holzinger"
+  level: community
+commercial: false
+ai: false
+urls:
+  home: https://github.com/hoizi89/pv_management
+  repo: https://github.com/hoizi89/pv_management
+access:
+  auth: none
+region: AT
+tags:
+  - photovoltaik
+  - strompreis
+  - home-assistant
+  - smart-home
+keywords:
+  - batteriespeicher
+  - spotpreis
+  - smartenergy
+  - awattar
+  - amortisation
+  - battery management
+  - solar
+builds_on:
+  - awattar-at
+since: 2026
+provenance:
+  source: github
+  generated: llm
+  added: 2026-12-25

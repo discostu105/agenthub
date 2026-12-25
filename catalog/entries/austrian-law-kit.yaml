@@ -1,0 +1,34 @@
+id: austrian-law-kit
+name: "austrian-law-kit"
+type: project
+summary: "Werkzeug für KI-Agenten und Kommandozeile, um österreichische Gesetze und Urteile im RIS strukturiert zu recherchieren. In reinem Python ohne weitere Pakete."
+provider:
+  name: "Martin"
+  level: community
+commercial: false
+ai: true
+urls:
+  home: https://github.com/martinderm/austrian-law-kit
+  repo: https://github.com/martinderm/austrian-law-kit
+access:
+  auth: none
+region: AT
+tags:
+  - recht
+  - agenten
+  - cli
+  - python
+keywords:
+  - ris
+  - rechtsrecherche
+  - judikatur
+  - gesetze
+  - legal research
+  - ai agent
+builds_on:
+  - ris-ogd
+since: 2026
+provenance:
+  source: github
+  generated: llm
+  added: 2026-12-25

@@ -1,0 +1,33 @@
+id: austrian-law-cpt
+name: "Austrian Law CPT Corpus"
+type: data-service
+summary: "Geltendes Bundes- und Landesrecht als bereinigter Text, damit Sprachmodelle österreichisches Recht lernen können. Ganze Gesetze in richtiger Reihenfolge, Stand 13. November 2026, Quelle ist das RIS."
+provider:
+  name: "xtools-at"
+  level: community
+ai: false
+urls:
+  home: https://huggingface.co/datasets/xtools-at/austrian-law-cpt
+access:
+  auth: none
+  license: CC BY 4.0
+region: AT
+tags:
+  - recht
+  - gesetze
+  - ki
+  - forschungsdaten
+keywords:
+  - landesrecht
+  - bundesrecht
+  - trainingsdaten
+  - sprachmodell
+  - legal corpus
+  - pre-training
+  - law dataset
+builds_on:
+  - ris-ogd
+provenance:
+  source: seed
+  generated: llm
+  added: 2026-12-25

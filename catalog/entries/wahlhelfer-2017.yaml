@@ -1,0 +1,30 @@
+id: wahlhelfer-2017
+name: "wahlHelfer zur Nationalratswahl 2017"
+type: project
+summary: "Android-App, die zur Nationalratswahl 2017 aus Ja- und Nein-Antworten die passende Partei berechnete. Der offene Code eignet sich als Vorlage, die Inhalte sind veraltet."
+provider:
+  name: "Matteo Kofler"
+  level: community
+commercial: false
+ai: false
+urls:
+  home: https://github.com/burliEnterprises/nationalratswahl-app
+  repo: https://github.com/burliEnterprises/nationalratswahl-app
+access:
+  auth: none
+region: AT
+tags:
+  - politik
+  - android
+keywords:
+  - wahlhilfe
+  - nationalratswahl 2017
+  - parteien
+  - wahl-o-mat
+  - voting advice
+  - election app
+since: 2017
+provenance:
+  source: github
+  generated: llm
+  added: 2026-12-25

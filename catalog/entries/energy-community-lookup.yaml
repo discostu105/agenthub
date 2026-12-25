@@ -1,0 +1,29 @@
+id: energy-community-lookup
+name: "energy-community-lookup"
+type: project
+summary: "npm-Paket, das prüft, ob eine Energiegemeinschaft in Österreich wirklich registriert ist. Stand Dezember 2022."
+provider:
+  name: "Julian"
+  level: community
+commercial: false
+ai: false
+urls:
+  home: https://github.com/Jules1124/energy-community-lookup
+  repo: https://github.com/Jules1124/energy-community-lookup
+access:
+  auth: none
+region: AT
+tags:
+  - energiegemeinschaft
+  - javascript
+keywords:
+  - eeg
+  - registrierung
+  - npm
+  - energy community
+  - verification
+since: 2022
+provenance:
+  source: github
+  generated: llm
+  added: 2026-12-25

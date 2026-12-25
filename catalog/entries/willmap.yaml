@@ -1,0 +1,32 @@
+id: willmap
+name: "willmap: Karte für willhaben-Immobilien"
+type: project
+summary: "Erweiterung für Firefox und Chrome, die Treffer der Immobiliensuche auf willhaben.at auf einer Karte zeigt. Nutzt die Koordinaten aus den Inseraten und OpenStreetMap. Inoffiziell, wird laufend gepflegt."
+provider:
+  name: "karatemuffin"
+  level: community
+commercial: false
+ai: false
+urls:
+  home: https://github.com/karatemuffin/willmap
+  repo: https://github.com/karatemuffin/willmap
+access:
+  auth: none
+region: AT
+tags:
+  - immobilien
+  - karten
+  - tool
+keywords:
+  - willhaben
+  - wohnungssuche
+  - wohnung
+  - mietwohnung
+  - browser extension
+  - apartment map
+  - real estate
+since: 2023
+provenance:
+  source: github
+  generated: llm
+  added: 2026-12-25

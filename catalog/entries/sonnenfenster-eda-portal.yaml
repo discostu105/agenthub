@@ -1,0 +1,33 @@
+id: sonnenfenster-eda-portal
+name: "Sonnenfenster"
+type: project
+summary: "Inoffizielle Integration für Home Assistant, die Daten von Energiegemeinschaften aus dem EDA-Portal liest: Eigenverbrauch und Deckungsgrad, Werte je Zählpunkt und ein fertiges Dashboard. Greift nur lesend zu."
+provider:
+  name: "joergzambo"
+  level: community
+commercial: false
+ai: false
+urls:
+  home: https://github.com/joergzambo/ha-eda-portal
+  repo: https://github.com/joergzambo/ha-eda-portal
+access:
+  auth: none
+region: AT
+tags:
+  - energiegemeinschaft
+  - home-assistant
+  - smart-home
+keywords:
+  - eda portal
+  - eeg
+  - beg
+  - gea
+  - eigenverbrauchsquote
+  - strom teilen
+  - energy community
+  - sankey
+since: 2026
+provenance:
+  source: github
+  generated: llm
+  added: 2026-12-25

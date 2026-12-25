@@ -1,0 +1,31 @@
+id: wohnkompass-oss
+name: "wohnkompass-oss"
+type: project
+summary: "Eigener Telegram-Melder für neue Wohnungen auf immowelt.at und immobilien.derstandard.at, mit Filtern, Warnzeichen und wahlweise KI. Zum selbst Betreiben für eine Person. Vom selben Autor gibt es einen fertigen Bot."
+provider:
+  name: "Danylo"
+  level: community
+commercial: false
+ai: false
+urls:
+  home: https://github.com/SwitchmanPlay/wohnkompass-oss
+  repo: https://github.com/SwitchmanPlay/wohnkompass-oss
+access:
+  auth: none
+region: AT
+tags:
+  - immobilien
+  - self-hosted
+  - tool
+keywords:
+  - wohnungssuche
+  - mietwohnung
+  - wohnung wien
+  - telegram bot
+  - flat alerts
+  - apartment hunting
+since: 2026
+provenance:
+  source: github
+  generated: llm
+  added: 2026-12-25

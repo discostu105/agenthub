@@ -1,0 +1,29 @@
+id: dioe-deutsch-in-oesterreich
+name: "Deutsch in Österreich (DiÖ)"
+type: data-service
+summary: "Ergebnisse eines großen Forschungsprojekts dazu, wie in Österreich Deutsch gesprochen wird: Dialekte, Einflüsse anderer Sprachen und Einstellungen dazu, samt ABC der Dialekte. Heute als statisches Archiv online."
+provider:
+  name: "SFB Deutsch in Österreich"
+  level: forschung
+commercial: false
+ai: false
+urls:
+  home: https://dioe.at/
+access:
+  auth: none
+region: AT
+tags:
+  - sprache
+  - forschung
+keywords:
+  - dialekt
+  - mundart
+  - hochdeutsch
+  - sprachwandel
+  - sprachkontakt
+  - austrian german
+  - dialect research
+provenance:
+  source: seed
+  generated: llm
+  added: 2026-12-25

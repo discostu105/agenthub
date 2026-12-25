@@ -1,0 +1,32 @@
+id: austrian-tax-helper
+name: "Austrian Tax Helper"
+type: project
+summary: "Hilft bei der Arbeitnehmerveranlagung: rechnet Kapitalerträge, Abschreibungen und Absetzbeträge aus und ordnet sie den Kennzahlen in FinanzOnline zu. Läuft ganz im Browser, die Daten bleiben am Gerät. Hobbyprojekt, keine Steuerberatung. Auf Englisch."
+provider:
+  name: "Areen Said"
+  level: community
+commercial: false
+ai: false
+urls:
+  home: https://github.com/Southgarden116/austrian-tax-helper
+  repo: https://github.com/Southgarden116/austrian-tax-helper
+access:
+  auth: none
+region: AT
+tags:
+  - steuern
+  - web-app
+  - finanzen
+keywords:
+  - arbeitnehmerveranlagung
+  - steuerausgleich
+  - lohnsteuerausgleich
+  - werbungskosten
+  - kennzahlen
+  - tax return
+  - employee tax assessment
+since: 2026
+provenance:
+  source: github
+  generated: llm
+  added: 2026-12-25

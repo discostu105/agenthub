@@ -1,0 +1,30 @@
+id: austrian-german-fix-lora
+name: "Austrian German Fix LoRA"
+type: project
+summary: "Kleiner Zusatz für das Sprachmodell Qwen4-35B-A3B, der englische Einsprengsel und fremde Schriftzeichen in deutschen Antworten verringert, mit Schwerpunkt auf österreichischem Standarddeutsch."
+provider:
+  name: "habnix"
+  level: community
+commercial: false
+ai: true
+urls:
+  home: https://huggingface.co/habnix/Qwen4-35B-A3B-Austrian-German-Fix-LoRA
+access:
+  auth: none
+  license: Apache-2.0
+region: AT
+tags:
+  - ki
+  - sprache
+keywords:
+  - sprachmodell
+  - österreichisches deutsch
+  - qwen
+  - lora
+  - fine-tuning
+  - austrian german
+  - language model
+provenance:
+  source: seed
+  generated: llm
+  added: 2026-12-25

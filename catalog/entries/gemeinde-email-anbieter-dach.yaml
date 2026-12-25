@@ -1,0 +1,34 @@
+id: gemeinde-email-anbieter-dach
+name: "E-Mail-Anbieter der Gemeinden (SecAssure 2026)"
+type: project
+summary: "Zeigt, bei welchen Anbietern Gemeinden in Österreich, Deutschland und der Schweiz ihre E-Mails haben und wie gut sie abgesichert sind. Der Code sammelt die Daten automatisch, die Ergebnisse stehen auf einer Website."
+provider:
+  name: "mxmap"
+  level: forschung
+commercial: false
+ai: false
+urls:
+  home: https://secassure2026.mxmap-project.org/
+  repo: https://github.com/mxmap/secassure2026
+access:
+  auth: none
+region: AT
+tags:
+  - gemeinden
+  - sicherheit
+  - forschung
+  - visualisierung
+keywords:
+  - e-mail
+  - digitale souveränität
+  - microsoft 365
+  - cloud
+  - spf
+  - municipalities
+  - email security
+  - digital sovereignty
+since: 2026
+provenance:
+  source: github
+  generated: llm
+  added: 2026-12-25

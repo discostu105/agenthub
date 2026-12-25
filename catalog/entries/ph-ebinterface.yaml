@@ -1,0 +1,32 @@
+id: ph-ebinterface
+name: "ph-ebinterface"
+type: project
+summary: "Java-Bibliothek zum Lesen und Schreiben von E-Rechnungen im Format ebInterface, Versionen 3.0 bis 6.1. Anleitung auf Deutsch und Englisch."
+provider:
+  name: "Philip Helger"
+  level: community
+commercial: false
+ai: false
+urls:
+  home: https://github.com/phax/ph-ebinterface
+  repo: https://github.com/phax/ph-ebinterface
+access:
+  auth: none
+region: AT
+tags:
+  - e-rechnung
+  - unternehmen
+keywords:
+  - ebinterface
+  - java
+  - rechnung
+  - xml
+  - e-invoice
+  - e-invoicing library
+builds_on:
+  - ebinterface-standards
+since: 2014
+provenance:
+  source: github
+  generated: llm
+  added: 2026-12-25

@@ -1,0 +1,32 @@
+id: grestg-autoformalization
+name: "Grunderwerbsteuer als Programmcode"
+type: project
+summary: "Forschungsprojekt, das eine Regel des Grunderwerbsteuergesetzes (§ 1 Abs. 3) von Sprachmodellen in prüfbaren Code übersetzen lässt und an 71 Fällen misst, wie gut das gelingt."
+provider:
+  name: "Raphael Rumberg"
+  level: forschung
+commercial: false
+ai: true
+urls:
+  home: https://github.com/raphaelrumberg/grestg-autoformalization
+  repo: https://github.com/raphaelrumberg/grestg-autoformalization
+access:
+  auth: none
+region: AT
+tags:
+  - recht
+  - ki
+  - steuern
+  - forschung
+keywords:
+  - grunderwerbsteuer
+  - grestg
+  - immobilien
+  - rules as code
+  - autoformalization
+  - tax law
+since: 2026
+provenance:
+  source: github
+  generated: llm
+  added: 2026-12-25

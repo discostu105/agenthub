@@ -1,0 +1,30 @@
+id: php-rksv
+name: "php-rksv"
+type: project
+summary: "PHP-Klassen, die die Daten für den vorgeschriebenen QR-Code auf österreichischen Kassenbelegen nach der Registrierkassensicherheitsverordnung erzeugen. Zuletzt 2023 geändert."
+provider:
+  name: "Peter Buzanits"
+  level: community
+commercial: false
+ai: false
+urls:
+  home: https://github.com/buzanits/php-rksv
+  repo: https://github.com/buzanits/php-rksv
+access:
+  auth: none
+region: AT
+tags:
+  - registrierkasse
+  - steuern
+keywords:
+  - rksv
+  - php
+  - qr-code beleg
+  - kassabon
+  - cash register
+  - receipt qr code
+since: 2017
+provenance:
+  source: github
+  generated: llm
+  added: 2026-12-25

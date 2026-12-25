@@ -1,0 +1,30 @@
+id: erstattungskodex-infotool
+name: "Infotool zum Erstattungskodex"
+type: data-service
+summary: "Zeigt, welche Medikamente die Krankenkasse bezahlt und unter welchen Bedingungen. Suche nach Name, Wirkstoff, ATC-Code oder Regeltext. Vor jeder Suche ist ein Sicherheitscode einzugeben, eine Schnittstelle gibt es nicht."
+provider:
+  name: "Dachverband der österreichischen Sozialversicherungsträger"
+  level: bund
+commercial: false
+ai: false
+urls:
+  home: https://www.sozialversicherung.at/oeko/views/index.xhtml
+access:
+  auth: none
+region: AT
+tags:
+  - gesundheit
+  - medikamente
+  - sozialversicherung
+keywords:
+  - erstattungskodex
+  - eko
+  - kassenrezept
+  - krankenkasse
+  - grüne box
+  - reimbursement
+  - prescription drugs
+provenance:
+  source: seed
+  generated: llm
+  added: 2026-12-25

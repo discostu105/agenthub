@@ -1,0 +1,31 @@
+id: austrian-tennis-league
+name: "austrian-tennis-league"
+type: project
+summary: "Kleine PHP-Bibliothek für die Daten des Österreichischen Tennisverbands: Vereine, Spieler, Ligen und Ergebnisse. Stand Mai 2018, ob sie noch läuft, ist offen."
+provider:
+  name: "Matthias Burtscher"
+  level: community
+commercial: false
+ai: false
+urls:
+  home: https://github.com/mburtscher/austrian-tennis-league
+  repo: https://github.com/mburtscher/austrian-tennis-league
+access:
+  auth: none
+region: AT
+tags:
+  - sport
+  - bibliothek
+keywords:
+  - tennis
+  - ötv
+  - tennisverein
+  - meisterschaft
+  - ergebnisse
+  - league results
+  - clubs
+since: 2018
+provenance:
+  source: github
+  generated: llm
+  added: 2026-12-25

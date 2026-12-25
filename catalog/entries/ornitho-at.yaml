@@ -1,0 +1,29 @@
+id: ornitho-at
+name: "ornitho.at"
+type: data-service
+summary: "Plattform für Vogelbeobachtungen in Österreich: aktuelle Meldungen der letzten Tage, Karten einzelner Arten und Statistik. Wer sich anmeldet, trägt eigene Beobachtungen ein. Keine offene Schnittstelle bekannt."
+provider:
+  name: "BirdLife Österreich"
+  level: community
+commercial: false
+ai: false
+urls:
+  home: https://www.ornitho.at/
+access:
+  auth: none
+region: AT
+tags:
+  - natur
+  - freizeit
+keywords:
+  - vögel
+  - vogelbeobachtung
+  - birdlife
+  - zugvögel
+  - vogel melden
+  - birdwatching
+  - bird sightings
+provenance:
+  source: seed
+  generated: llm
+  added: 2026-12-25

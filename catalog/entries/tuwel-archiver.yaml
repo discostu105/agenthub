@@ -1,0 +1,32 @@
+id: tuwel-archiver
+name: "TUWEL Archiver"
+type: project
+summary: "Sichert alle eigenen TUWEL-Kurse der TU Wien, auch aus früheren Semestern: Dateien, Seiten, Forenbeiträge und Vorlesungsaufzeichnungen. Zwei Python-Skripte und ein Abspielprogramm für die Videos."
+provider:
+  name: "Dominic Leidenfrost"
+  level: community
+commercial: false
+ai: false
+urls:
+  home: https://github.com/Dominic-Leidenfrost/tuwel-archiver
+  repo: https://github.com/Dominic-Leidenfrost/tuwel-archiver
+access:
+  auth: none
+region: Wien
+tags:
+  - hochschulen
+  - python
+  - tool
+keywords:
+  - tu wien
+  - tuwel
+  - moodle
+  - lecturetube
+  - unterlagen sichern
+  - course archive
+  - backup
+since: 2026
+provenance:
+  source: github
+  generated: llm
+  added: 2026-12-25

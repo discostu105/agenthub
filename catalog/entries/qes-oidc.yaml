@@ -1,0 +1,31 @@
+id: qes-oidc
+name: "qes-oidc"
+type: project
+summary: "Anmeldung mit der qualifizierten Signatur von ID Austria statt über den offiziellen Login, daher ohne Registrierung als Diensteanbieter. Enthält eine Offline-Prüfung der Signaturen und einen kleinen OIDC-Dienst für Cloudflare Workers."
+provider:
+  name: "Florian Kleber"
+  level: community
+commercial: false
+ai: false
+urls:
+  home: https://github.com/kleberbaum/qes-oidc
+  repo: https://github.com/kleberbaum/qes-oidc
+access:
+  auth: none
+region: AT
+tags:
+  - signatur
+  - e-government
+keywords:
+  - id austria
+  - qualifizierte elektronische signatur
+  - a-trust
+  - login
+  - oidc
+  - qualified electronic signature
+  - authentication
+since: 2026
+provenance:
+  source: github
+  generated: llm
+  added: 2026-12-25

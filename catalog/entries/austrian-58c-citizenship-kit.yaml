@@ -1,0 +1,32 @@
+id: austrian-58c-citizenship-kit
+name: "Staatsbürgerschaft nach § 58c: Hilfe für Nachkommen"
+type: project
+summary: "Leitfaden und Claude-Skill für Nachkommen von NS-Verfolgten, die nach § 58c Staatsbürgerschaftsgesetz die österreichische Staatsbürgerschaft beantragen. Auf Englisch, laut Autor noch nicht fertig und nicht maßgeblich."
+provider:
+  name: "Jason Yanowitz"
+  level: community
+commercial: false
+ai: true
+urls:
+  home: https://github.com/yanowitz/austrian-58c-citizenship-kit
+  repo: https://github.com/yanowitz/austrian-58c-citizenship-kit
+access:
+  auth: none
+region: AT
+tags:
+  - recht
+  - geschichte
+  - agenten
+keywords:
+  - staatsbürgerschaft
+  - ns-verfolgte
+  - nachkommen
+  - ahnenforschung
+  - austrian citizenship
+  - descendants
+  - holocaust
+since: 2026
+provenance:
+  source: github
+  generated: llm
+  added: 2026-12-25

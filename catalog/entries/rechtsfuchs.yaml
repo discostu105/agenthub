@@ -1,0 +1,33 @@
+id: rechtsfuchs
+name: "Rechtsfuchs"
+type: project
+summary: "Website mit einer vereinfachten Suche nach Gesetzen und Urteilen im RIS. Der Code ist offen, das Speichern von Ergebnissen ist laut Projekt abgeschaltet. Stand 2020."
+provider:
+  name: "Alexander Lehner"
+  level: community
+commercial: false
+ai: false
+urls:
+  home: https://github.com/alexlehner86/rechtsfuchs
+  repo: https://github.com/alexlehner86/rechtsfuchs
+access:
+  auth: none
+region: AT
+tags:
+  - recht
+  - web-app
+  - judikatur
+keywords:
+  - ris
+  - gesetze suchen
+  - urteile
+  - rechtssuche
+  - legal search
+  - case law
+builds_on:
+  - ris-ogd
+since: 2018
+provenance:
+  source: github
+  generated: llm
+  added: 2026-12-25

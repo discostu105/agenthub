@@ -1,0 +1,46 @@
+id: snowgrid-klima
+name: "SNOWGRID: Schneelage seit 1961"
+type: api
+summary: "Berechnete Schneehöhe und Wassergehalt der Schneedecke für ganz Österreich, täglich seit 1961 in einem Raster von einem Kilometer. Zeigt, wie sich die Schneelage an einem Ort über Jahrzehnte verändert."
+provider:
+  name: "GeoSphere Austria"
+  level: bund
+commercial: false
+ai: false
+urls:
+  home: https://data.hub.geosphere.at/dataset/snowgrid_cl-v2-1d-1km
+  docs: https://dataset.api.hub.geosphere.at/v1/docs/
+api:
+  endpoint: "https://dataset.api.hub.geosphere.at/v1/grid/historical/snowgrid_cl-v2-1d-1km?parameters=snow_depth&start={von}&end={bis}&bbox={sued,west,nord,ost}&output_format=geojson"
+  test: https://dataset.api.hub.geosphere.at/v1/grid/historical/snowgrid_cl-v2-1d-1km?parameters=snow_depth&start=2026-12-20T00:00&end=2026-12-20T00:00&bbox=47.2,11.3,47.22,11.33&output_format=geojson
+  note: "snow_depth ist die Schneehöhe in Metern, swe_tot der Wassergehalt. Ausschnitt klein halten, sonst wird die Antwort sehr groß."
+  evidence:
+    kind: official
+    url: https://dataset.api.hub.geosphere.at/v1/docs/
+access:
+  auth: none
+  license: CC BY 4.0
+  formats:
+    - GeoJSON
+    - NetCDF
+region: AT
+tags:
+  - schnee
+  - klima
+  - geosphere
+  - wetter
+keywords:
+  - schneehöhe
+  - schneedecke
+  - klimawandel
+  - winter
+  - skigebiet
+  - snow depth
+  - snow climate
+  - historical snow
+builds_on:
+  - geosphere-data-hub
+provenance:
+  source: seed
+  generated: llm
+  added: 2026-12-25

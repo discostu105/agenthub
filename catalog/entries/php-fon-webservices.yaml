@@ -1,0 +1,33 @@
+id: php-fon-webservices
+name: "php-fon-webservices"
+type: project
+summary: "PHP-Bibliothek für die Webservices von FinanzOnline. Dafür braucht man einen eigenen Webservice-Benutzer in FinanzOnline."
+provider:
+  name: "CSoellinger"
+  level: community
+commercial: false
+ai: false
+urls:
+  home: https://github.com/CSoellinger/php-fon-webservices
+  repo: https://github.com/CSoellinger/php-fon-webservices
+  docs: https://csoellinger.github.io/php-fon-webservices/
+access:
+  auth: none
+region: AT
+tags:
+  - finanzonline
+  - steuern
+  - e-government
+keywords:
+  - finanzamt
+  - bmf
+  - webservice
+  - php
+  - uid abfrage
+  - tax authority
+  - web services client
+since: 2021
+provenance:
+  source: github
+  generated: llm
+  added: 2026-12-25

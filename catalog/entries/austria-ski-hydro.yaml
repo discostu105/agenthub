@@ -1,0 +1,33 @@
+id: austria-ski-hydro
+name: "AustriaSkiHydro"
+type: project
+summary: "Karte, die für jedes österreichische Skigebiet schätzt, wie viel Strom sich dort mit Pumpspeichern sichern ließe, bei höchstens 100 Millionen Euro Investition. Die Annahmen sind im Detail beschrieben."
+provider:
+  name: "Alex Jung"
+  level: community
+commercial: false
+ai: false
+urls:
+  home: https://alexjungaalto.github.io/alpine-battery/
+  repo: https://github.com/alexjungaalto/alpine-battery
+access:
+  auth: none
+region: AT
+tags:
+  - energie
+  - wintersport
+  - karten
+  - simulation
+keywords:
+  - pumpspeicher
+  - wasserkraft
+  - speicherteich
+  - skigebiet
+  - pumped hydro
+  - energy storage
+  - snowmaking ponds
+since: 2026
+provenance:
+  source: github
+  generated: llm
+  added: 2026-12-25

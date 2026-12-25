@@ -1,0 +1,35 @@
+id: austrian-newspapers-ocr
+name: "AustrianNewspapers: Trainingsdaten für Texterkennung"
+type: project
+summary: "Geprüfte Abschriften österreichischer Zeitungsseiten von 1864 bis 1911, um Texterkennung für alte Druckschriften zu trainieren. Die Vorlage stammt von der Österreichischen Nationalbibliothek, die UB Mannheim verbessert sie weiter."
+provider:
+  name: "Universitätsbibliothek Mannheim"
+  level: forschung
+commercial: false
+ai: true
+urls:
+  home: https://github.com/UB-Mannheim/AustrianNewspapers
+  repo: https://github.com/UB-Mannheim/AustrianNewspapers
+access:
+  auth: none
+region: AT
+tags:
+  - kulturerbe
+  - ki
+  - forschungsdaten
+  - medien
+keywords:
+  - fraktur
+  - ocr
+  - historische zeitungen
+  - anno
+  - nationalbibliothek
+  - ground truth
+  - historical newspapers
+builds_on:
+  - onb-labs
+since: 2020
+provenance:
+  source: github
+  generated: llm
+  added: 2026-12-25

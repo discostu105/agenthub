@@ -1,0 +1,31 @@
+id: print-qrk-json
+name: "QRK Registrierkasse für alte Kassenlösungen"
+type: project
+summary: "C#-Beispiel, wie ein altes Rechnungsprogramm über JSON-Dateien Belege an die freie QRK Registrierkasse im Server-Modus übergibt und so die Registrierkassenpflicht erfüllt. Stand 2017."
+provider:
+  name: "Stefan Kugler"
+  level: community
+commercial: false
+ai: false
+urls:
+  home: https://github.com/stefankugler/print-qrk-json
+  repo: https://github.com/stefankugler/print-qrk-json
+access:
+  auth: none
+region: AT
+tags:
+  - registrierkasse
+  - unternehmen
+keywords:
+  - rksv
+  - qrk
+  - rechnungsprogramm
+  - json
+  - kassa
+  - cash register
+  - legacy pos
+since: 2017
+provenance:
+  source: github
+  generated: llm
+  added: 2026-12-25

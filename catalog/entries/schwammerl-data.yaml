@@ -1,0 +1,33 @@
+id: schwammerl-data
+name: "Schwammerl-Daten"
+type: project
+summary: "Tägliche Kartendaten für eine Schwammerl-App: wo die Chancen für 20 Pilzarten gut stehen, wie viel es geregnet hat und welche Bäume wo wachsen. Für Österreich, Deutschland und die Schweiz, als fertige Kartenkacheln."
+provider:
+  name: "Martin Gatzweiler"
+  level: community
+commercial: false
+ai: false
+urls:
+  home: https://github.com/MrGatzi/schwammerl-data
+  repo: https://github.com/MrGatzi/schwammerl-data
+access:
+  auth: none
+region: AT
+tags:
+  - natur
+  - karten
+  - freizeit
+keywords:
+  - schwammerl suchen
+  - pilze
+  - eierschwammerl
+  - steinpilz
+  - wald
+  - mushroom map
+  - foraging
+  - pmtiles
+since: 2026
+provenance:
+  source: github
+  generated: llm
+  added: 2026-12-25

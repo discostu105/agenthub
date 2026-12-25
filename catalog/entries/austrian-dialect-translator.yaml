@@ -1,0 +1,30 @@
+id: austrian-dialect-translator
+name: "Austrian Dialect Translator"
+type: project
+summary: "Übersetzt deutsche Sätze in österreichischen Dialekt, direkt im Browser."
+provider:
+  name: "flojoho"
+  level: community
+commercial: false
+ai: false
+urls:
+  home: https://flojoho.github.io/austrian-dialect-translator/
+  repo: https://github.com/flojoho/austrian-dialect-translator
+access:
+  auth: none
+region: AT
+tags:
+  - sprache
+  - web-app
+keywords:
+  - dialekt
+  - mundart
+  - übersetzer
+  - österreichisch
+  - dialect translator
+  - austrian german
+since: 2021
+provenance:
+  source: github
+  generated: llm
+  added: 2026-12-25

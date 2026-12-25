@@ -1,0 +1,33 @@
+id: evn-smartmeter-virtueller-shelly
+name: "EVN-Smartmeter als virtueller Shelly"
+type: project
+summary: "Liest den Stromzähler Sagemcom T210-D der Netz NÖ über die Kundenschnittstelle, schickt die Werte an Home Assistant und gibt sich als Shelly 3EM aus, etwa für einen Batteriespeicher. Läuft auf einem Raspberry Pi Zero 2 W."
+provider:
+  name: "Josef Lahmer"
+  level: community
+commercial: false
+ai: false
+urls:
+  home: https://github.com/josy1024/SmartMeterEVNwithVShelly
+  repo: https://github.com/josy1024/SmartMeterEVNwithVShelly
+access:
+  auth: none
+region: Niederösterreich
+tags:
+  - smart-meter
+  - raspberry-pi
+  - smart-home
+  - home-assistant
+keywords:
+  - netz niederösterreich
+  - evn
+  - sagemcom
+  - shelly 3em
+  - batteriespeicher
+  - mqtt
+  - battery storage
+since: 2026
+provenance:
+  source: github
+  generated: llm
+  added: 2026-12-25

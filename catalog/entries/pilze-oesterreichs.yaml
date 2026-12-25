@@ -1,0 +1,29 @@
+id: pilze-oesterreichs
+name: "Datenbank der Pilze Österreichs"
+type: data-service
+summary: "Online-Datenbank der Österreichischen Mykologischen Gesellschaft zu den Pilzen in Österreich, mit Verzeichnis, Datenquellen und Roter Liste. Funde melden kann man über den Pilzfinder der Gesellschaft."
+provider:
+  name: "Österreichische Mykologische Gesellschaft"
+  level: community
+commercial: false
+ai: false
+urls:
+  home: https://austria.mykodata.net/
+access:
+  auth: none
+region: AT
+tags:
+  - natur
+  - forschungsdaten
+keywords:
+  - schwammerl
+  - pilzarten
+  - pilzfinder
+  - rote liste
+  - mykologie
+  - fungi
+  - mushroom database
+provenance:
+  source: seed
+  generated: llm
+  added: 2026-12-25

@@ -1,0 +1,36 @@
+id: registrierkasse-odoo-vorstieg
+name: "Registrierkasse für Odoo"
+type: project
+summary: "Offene Erweiterung, die das Kassensystem von Odoo an die Registrierkassensicherheitsverordnung anpasst: verkettete Belege, verschlüsselter Umsatzzähler und Signatur über den Online-Dienst von A-Trust."
+provider:
+  name: "Vorstieg Software"
+  level: unternehmen
+commercial: false
+ai: false
+urls:
+  home: https://github.com/Vorstieg/registrierkasse
+  repo: https://github.com/Vorstieg/registrierkasse
+  docs: https://registrierkasse.vorstieg.eu/
+access:
+  auth: none
+region: AT
+tags:
+  - registrierkasse
+  - erp
+  - unternehmen
+  - open-source
+keywords:
+  - rksv
+  - odoo pos
+  - kassensystem
+  - kassa
+  - point of sale
+  - cash register
+  - fiscalization
+builds_on:
+  - a-trust-rksv
+since: 2024
+provenance:
+  source: github
+  generated: llm
+  added: 2026-12-25

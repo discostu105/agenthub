@@ -1,0 +1,34 @@
+id: tiss-tuwel-cli
+name: "TU Companion CLI"
+type: project
+summary: "Kommandozeile für das Studium an der TU Wien: führt Abgaben aus TUWEL und Prüfungen aus TISS in einer Liste zusammen, warnt vor Übungen ohne Kreuzerl und zeigt Noten und Unterlagen."
+provider:
+  name: "Simon Heppner"
+  level: community
+commercial: false
+ai: false
+urls:
+  home: https://github.com/spheppner/tiss-tuwel-cli
+  repo: https://github.com/spheppner/tiss-tuwel-cli
+access:
+  auth: none
+region: Wien
+tags:
+  - hochschulen
+  - cli
+  - python
+keywords:
+  - tu wien
+  - tiss
+  - tuwel
+  - kreuzerlübung
+  - deadlines
+  - moodle
+  - student tools
+builds_on:
+  - tiss-api
+since: 2026
+provenance:
+  source: github
+  generated: llm
+  added: 2026-12-25

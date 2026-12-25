@@ -1,0 +1,32 @@
+id: hut-reservation-checker
+name: "Hut Availability Checker"
+type: project
+summary: "Prüft über GitHub Actions, ob auf Hütten bei hut-reservation.org Betten frei werden, und meldet das auf Discord. Man legt das Projekt als eigene Kopie an und trägt Hütten und Tage ein."
+provider:
+  name: "Benedikt Wagner"
+  level: community
+commercial: false
+ai: false
+urls:
+  home: https://github.com/b3n3w/hut-reservation-checker
+  repo: https://github.com/b3n3w/hut-reservation-checker
+access:
+  auth: none
+region: AT
+tags:
+  - berge
+  - freizeit
+  - tool
+keywords:
+  - berghütte
+  - alpenverein
+  - schlafplatz
+  - wandern
+  - discord
+  - mountain hut
+  - availability alert
+since: 2025
+provenance:
+  source: github
+  generated: llm
+  added: 2026-12-25

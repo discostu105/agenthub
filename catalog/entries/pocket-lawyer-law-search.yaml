@@ -1,0 +1,32 @@
+id: pocket-lawyer-law-search
+name: "Austrian Law Search (Pocket Lawyer)"
+type: project
+summary: "Java-Programm für die Kommandozeile, das Rechtstexte aus dem RIS lädt, lokal durchsuchbar macht und Fragen auf Deutsch und Englisch annimmt."
+provider:
+  name: "yara"
+  level: community
+commercial: false
+ai: false
+urls:
+  home: https://github.com/nebulai13/law-search
+  repo: https://github.com/nebulai13/law-search
+access:
+  auth: none
+region: AT
+tags:
+  - recht
+  - cli
+keywords:
+  - ris
+  - rechtssuche
+  - gesetze
+  - volltextsuche
+  - legal search
+  - offline
+builds_on:
+  - ris-ogd
+since: 2025
+provenance:
+  source: github
+  generated: llm
+  added: 2026-12-25

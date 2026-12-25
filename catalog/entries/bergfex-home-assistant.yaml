@@ -1,0 +1,32 @@
+id: bergfex-home-assistant
+name: "bergfex Schneebericht für Home Assistant"
+type: project
+summary: "Integration, die Schneehöhen und offene Lifte von bergfex in Home Assistant zeigt. Seit 17. November 2026 blockiert bergfex laut Projekt solche Abfragen, bei vielen kommen daher keine neuen Werte mehr."
+provider:
+  name: "Tim Maurice Bayer"
+  level: community
+commercial: false
+ai: false
+urls:
+  home: https://github.com/timmaurice/bergfex
+  repo: https://github.com/timmaurice/bergfex
+access:
+  auth: none
+region: AT
+tags:
+  - wintersport
+  - home-assistant
+  - smart-home
+keywords:
+  - bergfex
+  - schneebericht
+  - schneehöhe
+  - skigebiet
+  - lifte
+  - snow report
+  - ski resort
+since: 2025
+provenance:
+  source: github
+  generated: llm
+  added: 2026-12-25

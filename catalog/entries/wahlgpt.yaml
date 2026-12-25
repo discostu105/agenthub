@@ -1,0 +1,31 @@
+id: wahlgpt
+name: "WahlGPT"
+type: project
+summary: "Beantwortete Fragen zu den Wahlprogrammen der Parteien vor der Nationalratswahl 2024 mit einem Sprachmodell. Der Code ist offen, die Website war im Dezember 2026 nicht erreichbar."
+provider:
+  name: "Joachim Leonfellner"
+  level: community
+commercial: false
+ai: true
+urls:
+  home: https://github.com/nor0x/wahlgpt
+  repo: https://github.com/nor0x/wahlgpt
+access:
+  auth: none
+region: AT
+tags:
+  - politik
+  - ki
+keywords:
+  - nationalratswahl 2024
+  - wahlprogramm
+  - parteien
+  - wahlhilfe
+  - rag
+  - election manifestos
+  - chatbot
+since: 2024
+provenance:
+  source: github
+  generated: llm
+  added: 2026-12-25

@@ -1,0 +1,31 @@
+id: orfodon
+name: "ORFodon"
+type: project
+summary: "Bringt Meldungen von ORF.at ins Fediverse: Der Dienst liest die Nachrichten und veröffentlicht sie als Beiträge auf der Mastodon-Instanz orfodon.org. Inoffiziell."
+provider:
+  name: "Cymaphore"
+  level: community
+commercial: false
+ai: false
+urls:
+  home: https://orfodon.org/about
+  repo: https://github.com/Cymaphore/orfodon-service
+access:
+  auth: none
+region: AT
+tags:
+  - medien
+  - gesellschaft
+  - open-source
+keywords:
+  - orf.at
+  - nachrichten
+  - mastodon
+  - fediverse
+  - news bot
+  - rss
+since: 2023
+provenance:
+  source: github
+  generated: llm
+  added: 2026-12-25

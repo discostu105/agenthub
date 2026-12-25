@@ -1,0 +1,33 @@
+id: dialekt-spracherkennung-oral-history
+name: "Spracherkennung für Dialekt-Interviews"
+type: project
+summary: "Code, der Zeitzeugen-Interviews in teils starkem Dialekt als Trainingsdaten aufbereitet und damit die Spracherkenner Whisper und Parakeet nachtrainiert. Die Aufnahmen selbst sind nicht enthalten, sie bleiben im Archiv."
+provider:
+  name: "Michael Fleck"
+  level: forschung
+commercial: false
+ai: true
+urls:
+  home: https://github.com/MichaelFleck92/finetune-dialect-oral-history-asr
+  repo: https://github.com/MichaelFleck92/finetune-dialect-oral-history-asr
+access:
+  auth: none
+region: AT
+tags:
+  - sprache
+  - ki
+  - forschung
+  - geschichte
+keywords:
+  - dialekt
+  - oral history
+  - zeitzeugen
+  - transkription
+  - whisper
+  - speech recognition
+  - fine-tuning
+since: 2026
+provenance:
+  source: github
+  generated: llm
+  added: 2026-12-25

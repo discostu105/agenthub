@@ -1,0 +1,33 @@
+id: ebinterface-web
+name: "ebInterface Web"
+type: project
+summary: "Webdienst, der österreichische E-Rechnungen im Format ebInterface prüft, von Version 3.0 bis 6.1, samt Regeln und digitaler Signatur. Wandelt sie außerdem in lesbares HTML oder PDF um."
+provider:
+  name: "AUSTRIAPRO"
+  level: unternehmen
+commercial: false
+ai: false
+urls:
+  home: https://github.com/austriapro/ebinterface-web
+  repo: https://github.com/austriapro/ebinterface-web
+access:
+  auth: none
+region: AT
+tags:
+  - e-rechnung
+  - unternehmen
+  - buchhaltung
+keywords:
+  - ebinterface prüfen
+  - rechnung
+  - xml
+  - validierung
+  - e-invoice
+  - invoice validation
+builds_on:
+  - ebinterface-standards
+since: 2015
+provenance:
+  source: github
+  generated: llm
+  added: 2026-12-25

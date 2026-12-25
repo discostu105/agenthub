@@ -1,0 +1,34 @@
+id: iobroker-apg-info
+name: "ioBroker.apg-info"
+type: project
+summary: "Adapter für ioBroker, der die Spitzenzeiten im Stromnetz der Austrian Power Grid und die Day-Ahead-Preise für Österreich liefert. Gebühren, Steuern und Netzkosten lassen sich dazurechnen."
+provider:
+  name: "HGlab"
+  level: community
+commercial: false
+ai: false
+urls:
+  home: https://github.com/HGlab01/ioBroker.apg-info
+  repo: https://github.com/HGlab01/ioBroker.apg-info
+access:
+  auth: none
+region: AT
+tags:
+  - strompreis
+  - smart-home
+  - energie
+keywords:
+  - austrian power grid
+  - peak hours
+  - stromspartipp
+  - börsenpreis
+  - iobroker
+  - day-ahead price
+  - spot price
+builds_on:
+  - apg-transparency
+since: 2023
+provenance:
+  source: github
+  generated: llm
+  added: 2026-12-25

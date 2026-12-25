@@ -1,0 +1,30 @@
+id: fm4cast
+name: "fm4cast"
+type: project
+summary: "Web-App, die Radio FM4 auf Chromecast-Geräten abspielt, mit eigenem Empfänger. Zuletzt 2021 geändert."
+provider:
+  name: "Sebastian Haas"
+  level: community
+commercial: false
+ai: false
+urls:
+  home: https://github.com/sehaas/fm4cast
+  repo: https://github.com/sehaas/fm4cast
+  docs: https://fm4cast.deebas.com
+access:
+  auth: none
+region: AT
+tags:
+  - medien
+  - web-app
+keywords:
+  - fm4
+  - orf radio
+  - chromecast
+  - google cast
+  - radio streaming
+since: 2013
+provenance:
+  source: github
+  generated: llm
+  added: 2026-12-25

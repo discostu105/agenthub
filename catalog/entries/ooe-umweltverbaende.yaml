@@ -1,0 +1,29 @@
+id: ooe-umweltverbaende
+name: "OÖ Umweltverbände: Abfuhrtermine"
+type: data-service
+summary: "Auskunft für Oberösterreich, welcher Abfall wohin gehört, wo die nächste Sammelstelle liegt und wann die Müllabfuhr kommt. Keine dokumentierte Schnittstelle, für Home Assistant und LoxBerry gibt es Projekte."
+provider:
+  name: "OÖ Umweltverbände"
+  level: land
+ai: false
+urls:
+  home: https://www.ooe-umweltverbaende.at/
+access:
+  auth: none
+region: Oberösterreich
+tags:
+  - müll
+  - umwelt
+  - verwaltung
+keywords:
+  - müllabfuhr
+  - abfuhrkalender
+  - altstoffsammelzentrum
+  - mülltrennung
+  - umweltprofis
+  - waste collection calendar
+  - recycling center
+provenance:
+  source: seed
+  generated: llm
+  added: 2026-12-25

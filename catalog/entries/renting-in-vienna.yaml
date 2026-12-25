@@ -1,0 +1,33 @@
+id: renting-in-vienna
+name: "Renting in Vienna"
+type: project
+summary: "Sammelt alle paar Minuten neue Mietwohnungen in Wien von willhaben.at, meldet passende auf Telegram und legt sie als Datensatz auf Kaggle ab, brauchbar für Auswertungen zu Mieten."
+provider:
+  name: "Thomas Gaehtgens"
+  level: community
+commercial: false
+ai: false
+urls:
+  home: https://github.com/AthomsG/renting-in-vienna
+  repo: https://github.com/AthomsG/renting-in-vienna
+access:
+  auth: none
+region: Wien
+tags:
+  - immobilien
+  - datenaufbereitungstools
+  - stadt
+keywords:
+  - mietwohnung
+  - miete
+  - mietpreise
+  - wohnungssuche
+  - willhaben
+  - kaggle
+  - rental dataset
+  - rent prices
+since: 2024
+provenance:
+  source: github
+  generated: llm
+  added: 2026-12-25

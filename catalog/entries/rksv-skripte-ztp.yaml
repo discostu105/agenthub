@@ -1,0 +1,34 @@
+id: rksv-skripte-ztp
+name: "RKSV-Skripte von ZTP.at"
+type: project
+summary: "Python-Skripte, die Kassenprotokolle (DEP) und signierte Belege nach der Registrierkassensicherheitsverordnung prüfen und auswerten. Eine deutsche Anleitung steht im Wiki. Laut Projekt kein Nachweis, dass eine Kassa richtig arbeitet."
+provider:
+  name: "ZTP.at"
+  level: community
+commercial: false
+ai: false
+urls:
+  home: https://github.com/ztp-at/RKSV
+  repo: https://github.com/ztp-at/RKSV
+  docs: https://github.com/ztp-at/RKSV/wiki
+access:
+  auth: none
+region: AT
+tags:
+  - registrierkasse
+  - steuern
+  - python
+keywords:
+  - rksv
+  - kassenbeleg prüfen
+  - dep prüfen
+  - qr-code
+  - cash register
+  - receipt verification
+builds_on:
+  - rksv-mustercode-bmf
+since: 2017
+provenance:
+  source: github
+  generated: llm
+  added: 2026-12-25

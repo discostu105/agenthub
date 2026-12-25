@@ -1,0 +1,35 @@
+id: einvoice-at
+name: "einvoice-at"
+type: project
+summary: "Selbst betreibbare Plattform, die E-Rechnungen als ebInterface 6.1 und Peppol BIS 3.0 erzeugt, prüft und umwandelt, mit Prüfbericht auf Deutsch. Der Validator der Demo geht ohne Konto. Java und Spring Boot."
+provider:
+  name: "stoicera software group"
+  level: unternehmen
+commercial: false
+ai: false
+urls:
+  home: https://github.com/Stoicera/einvoice_at
+  repo: https://github.com/Stoicera/einvoice_at
+  docs: https://einvoice.sebastiankern.net
+access:
+  auth: none
+region: AT
+tags:
+  - e-rechnung
+  - unternehmen
+  - self-hosted
+keywords:
+  - ebinterface
+  - peppol
+  - ubl
+  - rechnung prüfen
+  - e-invoice
+  - invoice converter
+  - spring boot
+builds_on:
+  - ebinterface-standards
+since: 2026
+provenance:
+  source: github
+  generated: llm
+  added: 2026-12-25

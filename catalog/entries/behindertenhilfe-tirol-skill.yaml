@@ -1,0 +1,32 @@
+id: behindertenhilfe-tirol-skill
+name: "Regelwerk der Tiroler Behindertenhilfe"
+type: project
+summary: "Sammlung der Regeln zur Tiroler Behindertenhilfe, aufbereitet als Skill für KI-Assistenten: Teilhabegesetz, Verordnungen, Richtlinien, Leistungsbeschreibungen und Qualitätsstandards."
+provider:
+  name: "sts-ibk"
+  level: community
+commercial: false
+ai: true
+urls:
+  home: https://github.com/sts-ibk/skill_behindertenhilfe_tirol
+  repo: https://github.com/sts-ibk/skill_behindertenhilfe_tirol
+access:
+  auth: none
+region: Tirol
+tags:
+  - recht
+  - barrierefreiheit
+  - ki
+keywords:
+  - behindertenhilfe
+  - tthg
+  - teilhabegesetz
+  - persönliche assistenz
+  - inklusion
+  - disability support
+  - ai skill
+since: 2026
+provenance:
+  source: github
+  generated: llm
+  added: 2026-12-25

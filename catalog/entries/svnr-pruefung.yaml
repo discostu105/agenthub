@@ -1,0 +1,32 @@
+id: svnr-pruefung
+name: "SVNR-Prüfung in 15 Sprachen"
+type: project
+summary: "Prüft, ob eine österreichische Sozialversicherungsnummer formal stimmt, samt Prüfziffer und Datum. Fertige Pakete für 15 Programmiersprachen und eine Beschreibung der Regeln, die von keiner Sprache abhängt."
+provider:
+  name: "Public Projects"
+  level: community
+commercial: false
+ai: false
+urls:
+  home: https://github.com/publicprojects-io/osterreich-sozialversicherungsnummer
+  repo: https://github.com/publicprojects-io/osterreich-sozialversicherungsnummer
+access:
+  auth: none
+region: AT
+tags:
+  - sozialversicherung
+  - gesundheit
+  - bibliothek
+keywords:
+  - svnr
+  - sozialversicherungsnummer
+  - prüfziffer
+  - validierung
+  - e-card
+  - social security number
+  - checksum validation
+since: 2026
+provenance:
+  source: github
+  generated: llm
+  added: 2026-12-25

@@ -1,0 +1,31 @@
+id: ha-eg-austria
+name: "EG Austria für Home Assistant"
+type: project
+summary: "Inoffizielle Integration, die Stundenwerte aus dem Mitgliederportal von EG Austria in Home Assistant bringt. EG Austria organisiert Energiegemeinschaften in Österreich. Greift nur lesend zu."
+provider:
+  name: "Gerd Naschenweng"
+  level: community
+commercial: false
+ai: false
+urls:
+  home: https://github.com/magicdude4eva/ha-eg-austria
+  repo: https://github.com/magicdude4eva/ha-eg-austria
+access:
+  auth: none
+region: AT
+tags:
+  - energiegemeinschaft
+  - home-assistant
+  - smart-home
+keywords:
+  - eg austria
+  - eeg
+  - beg
+  - bürgerenergiegemeinschaft
+  - strom teilen
+  - energy community
+since: 2026
+provenance:
+  source: github
+  generated: llm
+  added: 2026-12-25

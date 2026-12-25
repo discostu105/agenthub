@@ -1,0 +1,31 @@
+id: tinetz-smartmeter-dl
+name: "tinetz-smartmeter-dl"
+type: project
+summary: "Kleines Hilfsprogramm, das die Smart-Meter-Daten des letzten Tages aus dem Kundenportal der TINETZ in Tirol herunterlädt."
+provider:
+  name: "alexruetz"
+  level: community
+commercial: false
+ai: false
+urls:
+  home: https://github.com/alexruetz/tinetz-smartmeter-dl
+  repo: https://github.com/alexruetz/tinetz-smartmeter-dl
+access:
+  auth: none
+region: Tirol
+tags:
+  - smart-meter
+  - tool
+  - energie
+keywords:
+  - tinetz
+  - tiwag
+  - stromverbrauch
+  - kundenportal
+  - download
+  - electricity consumption
+since: 2022
+provenance:
+  source: github
+  generated: llm
+  added: 2026-12-25

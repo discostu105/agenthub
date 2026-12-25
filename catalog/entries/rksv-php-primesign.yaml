@@ -1,0 +1,31 @@
+id: rksv-php-primesign
+name: "RKSV-Paket für PHP mit PrimeSign"
+type: project
+summary: "PHP-Paket, das Kassenbelege über den Online-Signaturdienst PrimeSign signieren lässt und für die RKSV aufbereitet. Das Repository ist archiviert und wird nicht mehr weiterentwickelt."
+provider:
+  name: "Friendly Fire"
+  level: community
+commercial: false
+ai: false
+urls:
+  home: https://github.com/gamebay/rksv
+  repo: https://github.com/gamebay/rksv
+access:
+  auth: none
+region: AT
+tags:
+  - registrierkasse
+  - signatur
+keywords:
+  - rksv
+  - php
+  - primesign
+  - cryptas
+  - belegsignatur
+  - cash register
+  - fiscalization
+since: 2019
+provenance:
+  source: github
+  generated: llm
+  added: 2026-12-25

@@ -1,0 +1,32 @@
+id: ha-oesterreichische-post
+name: "Österreichische Post Parcel Tracker"
+type: project
+summary: "Paketverfolgung der Österreichischen Post für Home Assistant, Teil einer Familie von Integrationen für viele Paketdienste mit gemeinsamem Format. Praktisch, wenn man mehrere Zusteller zusammen anzeigen will."
+provider:
+  name: "Home Assistant Parcel Integrations"
+  level: community
+commercial: false
+ai: false
+urls:
+  home: https://github.com/ha-parcel-integrations/ha-oesterreichische-post
+  repo: https://github.com/ha-parcel-integrations/ha-oesterreichische-post
+  docs: https://ha-parcel-integrations.github.io/
+access:
+  auth: none
+region: AT
+tags:
+  - post
+  - home-assistant
+  - smart-home
+keywords:
+  - paketverfolgung
+  - sendungsverfolgung
+  - post.at
+  - parcel tracking
+  - austrian post
+  - multi carrier
+since: 2026
+provenance:
+  source: github
+  generated: llm
+  added: 2026-12-25

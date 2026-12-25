@@ -1,0 +1,32 @@
+id: willhaben-api-doku
+name: "Willhaben API: inoffizielle Dokumentation"
+type: project
+summary: "Beschreibt die Schnittstelle hinter der App von willhaben.at, soweit bekannt, samt dem nötigen Token. Nicht von willhaben, noch in Arbeit. Eine offizielle öffentliche API für alle ist das nicht."
+provider:
+  name: "DepriSheep"
+  level: community
+commercial: false
+ai: false
+urls:
+  home: https://github.com/Vernoxvernax/willhaben-api
+  repo: https://github.com/Vernoxvernax/willhaben-api
+  docs: https://vernoxvernax.github.io/willhaben-api/
+access:
+  auth: none
+region: AT
+tags:
+  - einkaufen
+  - immobilien
+keywords:
+  - willhaben api
+  - schnittstelle
+  - kleinanzeigen
+  - marktplatz
+  - api documentation
+  - classifieds
+  - reverse engineering
+since: 2025
+provenance:
+  source: github
+  generated: llm
+  added: 2026-12-25

@@ -1,0 +1,30 @@
+id: smart-meter-vie-local
+name: "Wiener Netze Smart Meter lokal"
+type: project
+summary: "Integration für Home Assistant, die den Stromzähler der Wiener Netze direkt über seine Kundenschnittstelle liest. Die Daten bleiben im eigenen Netz. Den nötigen Schlüssel für den Zähler gibt es im Portal der Wiener Netze."
+provider:
+  name: "Tobias Perschon"
+  level: community
+commercial: false
+ai: false
+urls:
+  home: https://github.com/tofuSCHNITZEL/home-assistant-smart-meter-vie-local
+  repo: https://github.com/tofuSCHNITZEL/home-assistant-smart-meter-vie-local
+access:
+  auth: none
+region: Wien
+tags:
+  - smart-meter
+  - home-assistant
+  - smart-home
+keywords:
+  - wiener netze
+  - kundenschnittstelle
+  - stromzähler auslesen
+  - local
+  - energy dashboard
+since: 2023
+provenance:
+  source: github
+  generated: llm
+  added: 2026-12-25

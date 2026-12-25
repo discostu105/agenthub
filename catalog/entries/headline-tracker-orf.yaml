@@ -1,0 +1,31 @@
+id: headline-tracker-orf
+name: "Headline Tracker für ORF.at"
+type: project
+summary: "Prüft alle zehn Minuten die Schlagzeilen auf news.orf.at und speichert, wenn eine Überschrift nachträglich geändert wurde. Mit Python und PHP, zum selbst Betreiben."
+provider:
+  name: "autootto69"
+  level: community
+commercial: false
+ai: false
+urls:
+  home: https://github.com/autootto69/headline-tracker
+  repo: https://github.com/autootto69/headline-tracker
+access:
+  auth: none
+region: AT
+tags:
+  - medien
+  - transparenz
+  - self-hosted
+keywords:
+  - orf.at
+  - schlagzeilen
+  - journalismus
+  - änderungen
+  - headline changes
+  - news monitoring
+since: 2025
+provenance:
+  source: github
+  generated: llm
+  added: 2026-12-25

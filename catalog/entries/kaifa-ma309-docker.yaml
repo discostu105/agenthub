@@ -1,0 +1,31 @@
+id: kaifa-ma309-docker
+name: "Kaifa MA309 auslesen mit Docker"
+type: project
+summary: "Liest den Drehstromzähler Kaifa MA309 aus, in Vorarlberg laut Projekt das übliche Modell, und zeigt die Werte in Grafana. Alles läuft in Docker-Containern mit Node-RED und InfluxDB."
+provider:
+  name: "Simeon-byte"
+  level: community
+commercial: false
+ai: false
+urls:
+  home: https://github.com/Simeon-byte/SmartMeter
+  repo: https://github.com/Simeon-byte/SmartMeter
+access:
+  auth: none
+region: Vorarlberg
+tags:
+  - smart-meter
+  - self-hosted
+  - visualisierung
+keywords:
+  - kaifa
+  - drehstromzähler
+  - kundenschnittstelle
+  - stromzähler auslesen
+  - docker
+  - meter data logging
+since: 2023
+provenance:
+  source: github
+  generated: llm
+  added: 2026-12-25

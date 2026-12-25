@@ -1,0 +1,30 @@
+id: leitstellensimulator-feuerwehr
+name: "Community Fire Dispatch Simulator"
+type: project
+summary: "Leitstellensimulator für die Feuerwehr in Österreich, geschrieben in Java. Das Projekt ist noch jung und kaum beschrieben."
+provider:
+  name: "Ben Faist"
+  level: community
+commercial: false
+ai: false
+urls:
+  home: https://github.com/bfa-faistdev/Community-Fire-Dispatch-Simulator
+  repo: https://github.com/bfa-faistdev/Community-Fire-Dispatch-Simulator
+access:
+  auth: none
+region: AT
+tags:
+  - feuerwehr
+  - spiel
+  - simulation
+keywords:
+  - leitstelle
+  - alarmierung
+  - einsatz
+  - fire dispatch
+  - emergency simulator
+since: 2025
+provenance:
+  source: github
+  generated: llm
+  added: 2026-12-25

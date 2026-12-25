@@ -1,0 +1,31 @@
+id: netznoe-smartmeterportal-api
+name: "NetzNÖ Smartmeter Portal API"
+type: project
+summary: "Inoffizielle Python-Bibliothek für das Smart-Meter-Portal der Netz Niederösterreich. Bereinigt die Antworten des Portals und liefert sie als Python-Objekte."
+provider:
+  name: "Mathias Schüpany"
+  level: community
+commercial: false
+ai: false
+urls:
+  home: https://github.com/schue30/NetzNoe-SmartmeterPortal-Api
+  repo: https://github.com/schue30/NetzNoe-SmartmeterPortal-Api
+access:
+  auth: none
+region: Niederösterreich
+tags:
+  - smart-meter
+  - python
+  - energie
+keywords:
+  - netz niederösterreich
+  - evn
+  - stromverbrauch
+  - zählpunkt
+  - smart meter api
+  - electricity consumption
+since: 2023
+provenance:
+  source: github
+  generated: llm
+  added: 2026-12-25

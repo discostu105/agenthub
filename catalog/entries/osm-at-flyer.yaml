@@ -1,0 +1,31 @@
+id: osm-at-flyer
+name: "OpenStreetMap-Flyer für Österreich"
+type: project
+summary: "Faltblatt, das OpenStreetMap vorstellt, mit Text und Kartenbeispielen für Österreich. Vorlage für das Programm Scribus zum Anpassen und Drucken. Stand 2018."
+provider:
+  name: "Markus Mayr"
+  level: community
+commercial: false
+ai: false
+urls:
+  home: https://github.com/scubbx/osm-at-flyer
+  repo: https://github.com/scubbx/osm-at-flyer
+access:
+  auth: none
+region: AT
+tags:
+  - karten
+  - gesellschaft
+keywords:
+  - openstreetmap
+  - flyer
+  - folder
+  - werbung
+  - community
+  - leaflet
+  - scribus
+since: 2015
+provenance:
+  source: github
+  generated: llm
+  added: 2026-12-25

@@ -1,0 +1,33 @@
+id: ngx-idat-sign
+name: "ngx-idat-sign"
+type: project
+summary: "Angular-Bibliothek, mit der Webseiten PDF-Dokumente über den Signaturdienst von A-Trust mit ID Austria unterschreiben lassen."
+provider:
+  name: "terrexgroup"
+  level: community
+commercial: false
+ai: false
+urls:
+  home: https://github.com/terrexgroup/ngx-idat-sign
+  repo: https://github.com/terrexgroup/ngx-idat-sign
+access:
+  auth: none
+region: AT
+tags:
+  - signatur
+  - e-government
+  - javascript
+keywords:
+  - id austria
+  - handysignatur
+  - angular
+  - pdf signieren
+  - a-trust
+  - sign pdf
+builds_on:
+  - id-austria-anbindung
+since: 2023
+provenance:
+  source: github
+  generated: llm
+  added: 2026-12-25

@@ -1,0 +1,33 @@
+id: parlamint-at-rag
+name: "Fragen an Parlamentsreden (ParlaMint-AT)"
+type: project
+summary: "Beantwortet Fragen zu Reden im österreichischen Parlament mit Quellenangabe. Läuft vollständig am eigenen Rechner, Grundlage ist die Sammlung ParlaMint-AT. Samt Messung, wie gut die Suche trifft."
+provider:
+  name: "Robert Seidel"
+  level: community
+commercial: false
+ai: true
+urls:
+  home: https://github.com/Rob-96-hash/parlamint
+  repo: https://github.com/Rob-96-hash/parlamint
+access:
+  auth: none
+region: AT
+tags:
+  - parlament
+  - politik
+  - ki
+  - self-hosted
+keywords:
+  - parlamentsreden
+  - nationalrat
+  - stenographische protokolle
+  - rag
+  - parliamentary speeches
+  - question answering
+  - ollama
+since: 2026
+provenance:
+  source: github
+  generated: llm
+  added: 2026-12-25

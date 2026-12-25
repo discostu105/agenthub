@@ -1,0 +1,35 @@
+id: schneehoehen-tirol
+name: "Schneehöhen Tirol"
+type: data-service
+summary: "Schneehöhen der Messstellen in Tirol aus den letzten 24 Stunden, alle zehn Minuten ein Wert, als CSV. Mit Seehöhe und Koordinaten jeder Station."
+provider:
+  name: "Land Tirol, Hydrographischer Dienst"
+  level: land
+commercial: false
+ai: false
+urls:
+  home: https://www.data.gv.at/datasets/52eb2f79-bac3-4e26-add3-47e246b8adde
+  probe: https://hydro.tirol.gv.at/ogd/OGD_HS.csv
+access:
+  auth: none
+  license: CC BY 4.0
+  formats:
+    - CSV
+region: Tirol
+tags:
+  - schnee
+  - wetter
+  - open-data
+  - echtzeit
+keywords:
+  - schneehöhe
+  - neuschnee
+  - messstation
+  - skitour
+  - hydrographischer dienst
+  - snow depth
+  - snow data
+provenance:
+  source: seed
+  generated: llm
+  added: 2026-12-25

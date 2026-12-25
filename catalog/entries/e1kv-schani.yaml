@@ -1,0 +1,34 @@
+id: e1kv-schani
+name: "e1kv-schani"
+type: project
+summary: "Hilft beim Ausfüllen der Beilage E1kv für Kapitalerträge bei ausländischen Brokern. Liest CSV-Exporte von Brokern und Mitarbeiteraktien ein und rechnet die Werte für die Steuererklärung samt Übertrag ins nächste Jahr."
+provider:
+  name: "erebks"
+  level: community
+commercial: false
+ai: false
+urls:
+  home: https://github.com/erebks/e1kv-schani
+  repo: https://github.com/erebks/e1kv-schani
+access:
+  auth: none
+region: AT
+tags:
+  - steuern
+  - finanzen
+  - cli
+keywords:
+  - kest
+  - kapitalertragsteuer
+  - aktien
+  - broker
+  - mitarbeiteraktien
+  - e1kv
+  - capital gains tax
+  - rsu
+  - espp
+since: 2025
+provenance:
+  source: github
+  generated: llm
+  added: 2026-12-25

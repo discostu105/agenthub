@@ -1,0 +1,32 @@
+id: tasmota-td3511-netz-ooe
+name: "Tasmota-Skript für den Zähler TD-3511"
+type: project
+summary: "Skript für Tasmota auf dem ESP32, das den Siemens-Zähler TD-3511 der Netz Oberösterreich über die M-Bus-Schnittstelle ausliest."
+provider:
+  name: "Charly-2"
+  level: community
+commercial: false
+ai: false
+urls:
+  home: https://github.com/Charly-2/Tasmota-TD3511-MBus
+  repo: https://github.com/Charly-2/Tasmota-TD3511-MBus
+access:
+  auth: none
+region: Oberösterreich
+tags:
+  - smart-meter
+  - esp32
+  - smart-home
+keywords:
+  - netz oö
+  - energie ag
+  - siemens
+  - m-bus
+  - tasmota
+  - stromzähler auslesen
+  - meter reader
+since: 2024
+provenance:
+  source: github
+  generated: llm
+  added: 2026-12-25

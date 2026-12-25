@@ -1,0 +1,31 @@
+id: schnapsen-ai
+name: "SchnapsenAI"
+type: project
+summary: "Rechnet beim Kartenspiel Schnapsen den besten Zug aus: spielt viele mögliche Verteilungen der unbekannten Karten durch und wertet sie aus. In Julia geschrieben."
+provider:
+  name: "Markus"
+  level: community
+commercial: false
+ai: false
+urls:
+  home: https://github.com/markus7800/SchnapsenAI
+  repo: https://github.com/markus7800/SchnapsenAI
+access:
+  auth: none
+region: AT
+tags:
+  - spiel
+  - ki
+  - simulation
+keywords:
+  - schnapsen
+  - kartenspiel
+  - spielstrategie
+  - julia
+  - card game engine
+  - game ai
+since: 2021
+provenance:
+  source: github
+  generated: llm
+  added: 2026-12-25

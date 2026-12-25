@@ -1,0 +1,31 @@
+id: wortuhr-oberoesterreichisch
+name: "Wortuhr auf Oberösterreichisch"
+type: project
+summary: "Uhr, die die Zeit in Worten auf Oberösterreichisch anzeigt. Läuft auf einem ESP8266 und zeigt das Buchstabenfeld auf einer Webseite, gedacht auch für eine LED-Matrix mit 11 mal 11 Feldern."
+provider:
+  name: "e1025"
+  level: community
+commercial: false
+ai: false
+urls:
+  home: https://github.com/e1025/WordClock
+  repo: https://github.com/e1025/WordClock
+access:
+  auth: none
+region: Oberösterreich
+tags:
+  - sprache
+  - smart-home
+keywords:
+  - dialekt
+  - mundart
+  - word clock
+  - esp8266
+  - led
+  - basteln
+  - upper austrian
+since: 2026
+provenance:
+  source: github
+  generated: llm
+  added: 2026-12-25

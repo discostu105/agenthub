@@ -1,0 +1,32 @@
+id: elbacsv
+name: "ELBA CSV Tool"
+type: project
+summary: "Bereinigt CSV-Exporte aus dem Online-Banking ELBA der Raiffeisenbanken, damit Finanzprogramme wie iFinance sie lesen können."
+provider:
+  name: "Dominik Rappaport"
+  level: community
+commercial: false
+ai: false
+urls:
+  home: https://github.com/dominikrappaport/elbacsv
+  repo: https://github.com/dominikrappaport/elbacsv
+access:
+  auth: none
+region: AT
+tags:
+  - banken
+  - finanzen
+  - python
+  - cli
+keywords:
+  - raiffeisen
+  - elba
+  - kontoauszug
+  - csv
+  - ifinance
+  - bank statement
+since: 2025
+provenance:
+  source: github
+  generated: llm
+  added: 2026-12-25

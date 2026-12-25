@@ -1,0 +1,33 @@
+id: loxone-wallbox-reporter
+name: "Loxone Wallbox Reporter"
+type: project
+summary: "Docker-Container, der die Ladungen eines Firmen-E-Autos an einer Loxone-Wallbox auswertet, die Kosten berechnet und den Bericht für den Kostenersatz durch österreichische Arbeitgeber per E-Mail verschickt."
+provider:
+  name: "anlx-sw"
+  level: community
+commercial: false
+ai: false
+urls:
+  home: https://github.com/anlx-sw/loxone-wallbox-reporter
+  repo: https://github.com/anlx-sw/loxone-wallbox-reporter
+access:
+  auth: none
+region: AT
+tags:
+  - energie
+  - mobilität
+  - steuern
+  - smart-home
+keywords:
+  - e-auto laden
+  - firmenwagen
+  - kostenersatz
+  - wallbox
+  - loxone
+  - ev charging
+  - reimbursement
+since: 2025
+provenance:
+  source: github
+  generated: llm
+  added: 2026-12-25

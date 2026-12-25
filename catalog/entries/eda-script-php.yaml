@@ -1,0 +1,30 @@
+id: eda-script-php
+name: "EDA-script-php"
+type: project
+summary: "PHP-Skript für Betreiber von Energiegemeinschaften, das sich am EDA-Portal anmeldet und Daten abruft. Zum Anpassen gedacht, nicht vom Betreiber des Portals."
+provider:
+  name: "badgir2"
+  level: community
+commercial: false
+ai: false
+urls:
+  home: https://github.com/badgir2/EDA-script-php
+  repo: https://github.com/badgir2/EDA-script-php
+access:
+  auth: none
+region: AT
+tags:
+  - energiegemeinschaft
+  - energie
+keywords:
+  - eda portal
+  - eeg
+  - energiewirtschaftlicher datenaustausch
+  - php
+  - energy community
+  - data exchange
+since: 2025
+provenance:
+  source: github
+  generated: llm
+  added: 2026-12-25

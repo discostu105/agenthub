@@ -1,0 +1,31 @@
+id: austro-bird-classifier
+name: "austro_bird_classifier"
+type: project
+summary: "Erkennt auf Fotos die 72 häufigsten Vogelarten Österreichs. Mit Code für Training und Website, die öffentliche Demo ist laut Projekt derzeit nicht aktiv. Stand 2023."
+provider:
+  name: "Lukas Linauer"
+  level: community
+commercial: false
+ai: true
+urls:
+  home: https://github.com/llinauer/austro_bird_classifier
+  repo: https://github.com/llinauer/austro_bird_classifier
+access:
+  auth: none
+region: AT
+tags:
+  - natur
+  - ki
+  - python
+keywords:
+  - vögel
+  - vogelbestimmung
+  - bilderkennung
+  - birdlife
+  - bird identification
+  - image classifier
+since: 2022
+provenance:
+  source: github
+  generated: llm
+  added: 2026-12-25

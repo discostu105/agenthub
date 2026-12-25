@@ -1,0 +1,32 @@
+id: pylottosimu
+name: "pyLottoSimu"
+type: project
+summary: "Programm, das Lottoziehungen nachspielt und Tipps erzeugt, unter anderem für Lotto 6 aus 45 in Österreich, Lotto in Deutschland und EuroMillionen."
+provider:
+  name: "Markus Hackspacher"
+  level: community
+commercial: false
+ai: false
+urls:
+  home: https://github.com/MarkusHackspacher/pyLottoSimu
+  repo: https://github.com/MarkusHackspacher/pyLottoSimu
+  docs: https://pylottosimu.readthedocs.io/en/latest/
+access:
+  auth: none
+region: AT
+tags:
+  - spiel
+  - python
+  - desktop
+keywords:
+  - lotto
+  - 6 aus 45
+  - euromillionen
+  - ziehung
+  - lottery simulator
+  - random numbers
+since: 2012
+provenance:
+  source: github
+  generated: llm
+  added: 2026-12-25

@@ -1,0 +1,45 @@
+id: aufstiegshilfen-tirol
+name: "Seilbahnen und Lifte in Tirol"
+type: api
+summary: "Rund 900 Seilbahnen und Lifte in Tirol mit Verlauf, Typ, Baujahr, Länge und Förderleistung. Offene Daten des Landes, abrufbar als GeoJSON oder über WFS."
+provider:
+  name: "Land Tirol"
+  level: land
+commercial: false
+ai: false
+urls:
+  home: https://www.data.gv.at/datasets/e527be89-5193-43b2-8388-1f7feee2f8fd
+  docs: https://gis.tirol.gv.at/statisch/AnleitungGeodatendienste.pdf
+api:
+  endpoint: "https://services3.arcgis.com/hG7UfxX49PQ8XkXh/arcgis/rest/services/Aufstiegshilfen/FeatureServer/0/query?where={bedingung}&outFields=*&f=geojson"
+  test: https://services3.arcgis.com/hG7UfxX49PQ8XkXh/arcgis/rest/services/Aufstiegshilfen/FeatureServer/0/query?where=1%3D1&outFields=*&resultRecordCount=1&f=geojson
+  note: "where=1=1 liefert alle Anlagen. Die Felder nennen Typ, Baujahr, Länge und Förderleistung."
+  evidence:
+    kind: open-data
+    url: https://www.data.gv.at/datasets/e527be89-5193-43b2-8388-1f7feee2f8fd
+access:
+  auth: none
+  license: CC BY 4.0
+  formats:
+    - GeoJSON
+    - WFS
+    - CSV
+region: Tirol
+tags:
+  - wintersport
+  - geodaten
+  - open-data
+  - freizeit
+keywords:
+  - seilbahn
+  - skilift
+  - sessellift
+  - gondel
+  - skigebiet
+  - cable car
+  - ski lifts
+  - lift map
+provenance:
+  source: seed
+  generated: llm
+  added: 2026-12-25

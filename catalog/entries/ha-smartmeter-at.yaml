@@ -1,0 +1,32 @@
+id: ha-smartmeter-at
+name: "Austrian Smart Meter Add-on"
+type: project
+summary: "Add-on für Home Assistant, das österreichische Stromzähler über die M-Bus-Kundenschnittstelle liest und alle fünf Sekunden 15 Werte liefert. Den Schlüssel für den eigenen Zähler gibt es beim Netzbetreiber."
+provider:
+  name: "Hechi"
+  level: community
+commercial: false
+ai: false
+urls:
+  home: https://github.com/Alexander423/ha-smartmeter-at
+  repo: https://github.com/Alexander423/ha-smartmeter-at
+access:
+  auth: none
+region: AT
+tags:
+  - smart-meter
+  - home-assistant
+  - smart-home
+keywords:
+  - kundenschnittstelle
+  - m-bus
+  - stromzähler auslesen
+  - mqtt
+  - netzbetreiber
+  - meter reader
+  - energy dashboard
+since: 2026
+provenance:
+  source: github
+  generated: llm
+  added: 2026-12-25

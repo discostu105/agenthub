@@ -1,0 +1,29 @@
+id: tarock-koenigrufen
+name: "Tarock: Königrufen"
+type: project
+summary: "Umsetzung des österreichischen Tarockspiels Königrufen als Programm. Das Projekt ist neu und noch nicht beschrieben, der Code ist offen."
+provider:
+  name: "Felix"
+  level: community
+commercial: false
+ai: false
+urls:
+  home: https://github.com/Octocodist/Tarock
+  repo: https://github.com/Octocodist/Tarock
+access:
+  auth: none
+region: AT
+tags:
+  - spiel
+keywords:
+  - tarock
+  - königrufen
+  - königsrufen
+  - kartenspiel
+  - card game
+  - tarot game
+since: 2026
+provenance:
+  source: github
+  generated: llm
+  added: 2026-12-25

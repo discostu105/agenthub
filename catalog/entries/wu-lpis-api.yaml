@@ -1,0 +1,30 @@
+id: wu-lpis-api
+name: "WU LPIS API"
+type: project
+summary: "Inoffizielle Python-Bibliothek für LPIS, das Anmeldesystem der WU Wien für Lehrveranstaltungen und Prüfungen. Bedient die Website wie ein Browser. Stand 2020, ob sie noch läuft, ist offen."
+provider:
+  name: "Alexander Hofstätter"
+  level: community
+commercial: false
+ai: false
+urls:
+  home: https://github.com/alexanderhofstaetter/wu-lpis-api
+  repo: https://github.com/alexanderhofstaetter/wu-lpis-api
+access:
+  auth: none
+region: Wien
+tags:
+  - hochschulen
+  - python
+keywords:
+  - wu wien
+  - wirtschaftsuniversität
+  - lpis
+  - lv anmeldung
+  - prüfungsanmeldung
+  - course registration
+since: 2018
+provenance:
+  source: github
+  generated: llm
+  added: 2026-12-25

@@ -1,0 +1,33 @@
+id: aircraft-on-approach-vie
+name: "Aircraft on Approach"
+type: project
+summary: "Zeigt in Echtzeit Flugzeuge im Anflug auf den Flughafen Wien, samt Piste und Stand des Anflugs. Nutzt Positionsdaten des OpenSky Network, zum selbst Betreiben."
+provider:
+  name: "spacegrizzly"
+  level: community
+commercial: false
+ai: false
+urls:
+  home: https://github.com/spacegrizzly/aircraft-on-approach-public
+  repo: https://github.com/spacegrizzly/aircraft-on-approach-public
+access:
+  auth: none
+region: Wien
+tags:
+  - luftfahrt
+  - echtzeit
+  - karten
+  - self-hosted
+keywords:
+  - flughafen wien
+  - schwechat
+  - flugzeug
+  - anflug
+  - ads-b
+  - flight tracking
+  - vienna airport
+since: 2026
+provenance:
+  source: github
+  generated: llm
+  added: 2026-12-25

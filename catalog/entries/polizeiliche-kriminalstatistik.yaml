@@ -1,0 +1,30 @@
+id: polizeiliche-kriminalstatistik
+name: "Polizeiliche Kriminalstatistik"
+type: data-service
+summary: "Jährliche Berichte des Bundeskriminalamts zu angezeigten Straftaten in Österreich, seit 2001 elektronisch erfasst. Erscheint als Bericht zum Lesen, offene Rohdaten sind dort nicht zu finden."
+provider:
+  name: "Bundeskriminalamt"
+  level: bund
+commercial: false
+ai: false
+urls:
+  home: https://www.bundeskriminalamt.at/501/start.html
+access:
+  auth: none
+region: AT
+tags:
+  - sicherheit
+  - statistik
+  - justiz
+keywords:
+  - kriminalität
+  - straftaten
+  - anzeigen
+  - polizei
+  - einbruch
+  - crime statistics
+  - police reports
+provenance:
+  source: seed
+  generated: llm
+  added: 2026-12-25

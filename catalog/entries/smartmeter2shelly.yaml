@@ -1,0 +1,31 @@
+id: smartmeter2shelly
+name: "SmartMeter2Shelly"
+type: project
+summary: "Macht aus dem Stromzähler der Wiener Netze ein Shelly EM: Ein ESP8266 liest die Kundenschnittstelle, entschlüsselt die Daten und meldet sich im Netz wie ein Shelly-Messgerät. Zusätzlich gibt es MQTT."
+provider:
+  name: "Andreas Maikisch"
+  level: community
+commercial: false
+ai: false
+urls:
+  home: https://github.com/maikischa/smartmeter2shelly-wiener-netze
+  repo: https://github.com/maikischa/smartmeter2shelly-wiener-netze
+access:
+  auth: none
+region: Wien
+tags:
+  - smart-meter
+  - smart-home
+  - home-assistant
+keywords:
+  - wiener netze
+  - shelly em
+  - esp8266
+  - kundenschnittstelle
+  - mqtt
+  - energy monitor
+since: 2026
+provenance:
+  source: github
+  generated: llm
+  added: 2026-12-25

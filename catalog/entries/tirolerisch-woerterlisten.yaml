@@ -1,0 +1,29 @@
+id: tirolerisch-woerterlisten
+name: "Wörterlisten Tirolerisch–Deutsch"
+type: data-service
+summary: "Freie Wörterliste vom Tiroler Dialekt ins Hochdeutsche, ohne Einschränkung nutzbar. Eine zweite Liste mit mehr als 200 Wörtern steht unter huggingface.co/datasets/morgendigital/dialect-at-tirol."
+provider:
+  name: "kraxla"
+  level: community
+ai: false
+urls:
+  home: https://huggingface.co/datasets/kraxla/tirolerisch-deutsch-woerterliste
+access:
+  auth: none
+  license: CC0 1.0
+region: Tirol
+tags:
+  - sprache
+  - open-data
+keywords:
+  - tirolerisch
+  - dialekt
+  - mundart
+  - wörterbuch
+  - tyrolean dialect
+  - word list
+  - translation
+provenance:
+  source: seed
+  generated: llm
+  added: 2026-12-25

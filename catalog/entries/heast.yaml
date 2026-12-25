@@ -1,0 +1,32 @@
+id: heast
+name: "Heast!"
+type: project
+summary: "Lern-App für oberösterreichischen Dialekt mit spielerischen Aufgaben aus dem Alltag, gedacht für Zugezogene. Als Portfolio-Projekt entstanden."
+provider:
+  name: "EimanMohamed"
+  level: community
+commercial: false
+ai: false
+urls:
+  home: https://github.com/EmeeMohamed/heast
+  repo: https://github.com/EmeeMohamed/heast
+access:
+  auth: none
+region: Oberösterreich
+tags:
+  - sprache
+  - mobile-app
+  - bildung
+keywords:
+  - dialekt lernen
+  - mundart
+  - deutsch lernen
+  - integration
+  - learn dialect
+  - language learning
+  - austrian german
+since: 2026
+provenance:
+  source: github
+  generated: llm
+  added: 2026-12-25

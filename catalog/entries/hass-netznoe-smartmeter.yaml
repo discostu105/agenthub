@@ -1,0 +1,32 @@
+id: hass-netznoe-smartmeter
+name: "Netz NÖ Smartmeter für Home Assistant"
+type: project
+summary: "Integration für Home Assistant, die Verbrauchsdaten aus dem Smart-Meter-Portal der Netz Niederösterreich übernimmt und stündlich im Energie-Dashboard zeigt. Inoffiziell."
+provider:
+  name: "TobiKr"
+  level: community
+commercial: false
+ai: false
+urls:
+  home: https://github.com/TobiKr/hass-NetzNOESmartMeter
+  repo: https://github.com/TobiKr/hass-NetzNOESmartMeter
+access:
+  auth: none
+region: Niederösterreich
+tags:
+  - smart-meter
+  - home-assistant
+  - smart-home
+keywords:
+  - netz niederösterreich
+  - evn
+  - stromverbrauch
+  - zählpunkt
+  - electricity consumption
+builds_on:
+  - netz-noe-smart-meter
+since: 2026
+provenance:
+  source: github
+  generated: llm
+  added: 2026-12-25

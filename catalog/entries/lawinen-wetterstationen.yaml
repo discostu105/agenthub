@@ -1,0 +1,43 @@
+id: lawinen-wetterstationen
+name: "Wetterstationen der Lawinenwarndienste"
+type: api
+summary: "Aktuelle Messwerte der Bergstationen in Tirol und Umgebung als eine GeoJSON-Datei: Temperatur, Wind, Luftfeuchte, Schneehöhe und Neuschnee der letzten 6 bis 72 Stunden."
+provider:
+  name: "Lawinenwarndienste der Euregio"
+  level: land
+commercial: false
+ai: false
+urls:
+  home: https://avalanche.report/weather/measurements
+api:
+  endpoint: "https://static.avalanche.report/weather_stations/stations.geojson"
+  test: https://static.avalanche.report/weather_stations/stations.geojson
+  note: "Eine Datei mit allen Stationen und dem letzten Messwert. LT ist die Lufttemperatur, HS die Schneehöhe, N24 der Neuschnee in 24 Stunden, WG die Windgeschwindigkeit."
+  docs_note: "Eine eigene Beschreibung der Felder gibt es nicht, die Kürzel erklären sich über die Messwerte-Seite des Lawinenreports."
+  evidence:
+    kind: response
+    url: https://static.avalanche.report/weather_stations/stations.geojson
+access:
+  auth: none
+  formats:
+    - GeoJSON
+region: Tirol
+tags:
+  - wetter
+  - lawinen
+  - wintersport
+  - echtzeit
+keywords:
+  - schneehöhe
+  - neuschnee
+  - bergwetter
+  - skitour
+  - messstation
+  - snow depth
+  - mountain weather stations
+builds_on:
+  - avalanche-report
+provenance:
+  source: seed
+  generated: llm
+  added: 2026-12-25

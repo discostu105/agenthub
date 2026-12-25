@@ -1,0 +1,35 @@
+id: awattar-backtesting
+name: "aWATTar Backtesting"
+type: project
+summary: "Rechnet mit den eigenen Verbrauchsdaten vom Netzbetreiber durch, was Strom mit einem stündlichen Tarif von aWATTar gekostet hätte. Die Auswertung läuft im Browser."
+provider:
+  name: "awattar-backtesting"
+  level: community
+commercial: false
+ai: false
+urls:
+  home: https://awattar-backtesting.github.io/
+  repo: https://github.com/awattar-backtesting/awattar-backtesting.github.io
+access:
+  auth: none
+region: AT
+tags:
+  - strompreis
+  - web-app
+  - smart-meter
+  - visualisierung
+keywords:
+  - awattar
+  - dynamischer stromtarif
+  - spotpreis
+  - lastprofil
+  - stromkosten vergleichen
+  - dynamic tariff
+  - backtesting
+builds_on:
+  - awattar-at
+since: 2023
+provenance:
+  source: github
+  generated: llm
+  added: 2026-12-25

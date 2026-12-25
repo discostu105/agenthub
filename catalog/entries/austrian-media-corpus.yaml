@@ -1,0 +1,31 @@
+id: austrian-media-corpus
+name: "Austrian Media Corpus"
+type: data-service
+summary: "Rund 50 Millionen Artikel österreichischer Printmedien aus den letzten Jahrzehnten, aufbereitet für die Sprachforschung. Einer der größten Textbestände auf Deutsch, der Zugang ist für Forschung gedacht."
+provider:
+  name: "Österreichische Akademie der Wissenschaften"
+  level: forschung
+commercial: false
+ai: false
+urls:
+  home: https://amc.acdh.oeaw.ac.at/
+  docs: https://amc.acdh.oeaw.ac.at/
+access:
+  auth: registration
+region: AT
+tags:
+  - sprache
+  - medien
+  - forschungsdaten
+keywords:
+  - zeitungstexte
+  - textkorpus
+  - amc
+  - sprachwissenschaft
+  - text corpus
+  - news corpus
+  - linguistics
+provenance:
+  source: seed
+  generated: llm
+  added: 2026-12-25

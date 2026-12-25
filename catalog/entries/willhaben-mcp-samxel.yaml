@@ -1,0 +1,35 @@
+id: willhaben-mcp-samxel
+name: "willhaben-mcp von Samxel"
+type: project
+summary: "Inoffizieller MCP-Server, mit dem KI-Assistenten auf willhaben.at suchen und Anzeigen im Detail lesen: Marktplatz, Auto und Motor sowie Immobilien. Nutzt die Schnittstelle der App."
+provider:
+  name: "Samuel L."
+  level: community
+commercial: false
+ai: true
+urls:
+  home: https://github.com/Samxel/willhaben-mcp
+  repo: https://github.com/Samxel/willhaben-mcp
+access:
+  auth: none
+  formats:
+    - MCP
+region: AT
+tags:
+  - mcp
+  - einkaufen
+  - immobilien
+  - agenten
+keywords:
+  - willhaben
+  - gebraucht
+  - kleinanzeigen
+  - flohmarkt
+  - second hand
+  - classifieds
+  - ai shopping
+since: 2026
+provenance:
+  source: github
+  generated: llm
+  added: 2026-12-25

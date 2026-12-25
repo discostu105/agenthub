@@ -1,0 +1,35 @@
+id: rksv-mustercode-bmf
+name: "RKSV Mustercode und Prüftools des BMF"
+type: project
+summary: "Offizieller Java-Mustercode des Finanzministeriums zur Registrierkassensicherheitsverordnung, mit Prüfwerkzeugen für Belege und das Datenerfassungsprotokoll. Im Repository stehen auch technische Hinweise, etwa zum Steuersatz von 4,9 Prozent ab 1. Juli 2026."
+provider:
+  name: "Bundesministerium für Finanzen"
+  level: bund
+commercial: false
+ai: false
+urls:
+  home: https://github.com/BMF-RKSV-Technik/at-registrierkassen-mustercode
+  repo: https://github.com/BMF-RKSV-Technik/at-registrierkassen-mustercode
+access:
+  auth: none
+region: AT
+tags:
+  - registrierkasse
+  - steuern
+  - unternehmen
+  - signatur
+keywords:
+  - rksv
+  - kassa
+  - kassenbeleg
+  - datenerfassungsprotokoll
+  - dep prüfen
+  - belegprüfung
+  - cash register
+  - fiscalization
+  - receipt signature
+since: 2015
+provenance:
+  source: github
+  generated: llm
+  added: 2026-12-25

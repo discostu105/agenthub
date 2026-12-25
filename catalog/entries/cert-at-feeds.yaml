@@ -1,0 +1,40 @@
+id: cert-at-feeds
+name: "CERT.at: Sicherheitswarnungen als Feed"
+type: api
+summary: "Warnungen vor Sicherheitslücken, Tagesberichte und Beiträge des österreichischen Computer-Notfallteams als RSS und Atom. Zum Abonnieren oder zum Einbinden in eigene Systeme."
+provider:
+  name: "CERT.at"
+  level: community
+ai: false
+urls:
+  home: https://www.cert.at/de/services/feeds/
+  docs: https://www.cert.at/de/services/feeds/
+api:
+  endpoint: "https://www.cert.at/cert-at.de.{liste}.rss_2.0.xml"
+  test: https://www.cert.at/cert-at.de.warnings.rss_2.0.xml
+  note: "Für {liste} gehen warnings, current, daily, blog und specials."
+  evidence:
+    kind: official
+    url: https://www.cert.at/de/services/feeds/
+access:
+  auth: none
+  formats:
+    - RSS
+    - Atom
+region: AT
+tags:
+  - sicherheit
+  - warnungen
+keywords:
+  - it-sicherheit
+  - cybersecurity
+  - sicherheitslücke
+  - cert
+  - schwachstelle
+  - phishing
+  - security advisories
+  - vulnerability alerts
+provenance:
+  source: seed
+  generated: llm
+  added: 2026-12-25

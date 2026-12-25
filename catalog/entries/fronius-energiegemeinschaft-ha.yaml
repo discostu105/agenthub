@@ -1,0 +1,32 @@
+id: fronius-energiegemeinschaft-ha
+name: "Fronius Energiegemeinschaft für Home Assistant"
+type: project
+summary: "Integration, die das Energiegemeinschafts-Portal von Fronius an Home Assistant anbindet: Verbrauch und Erzeugung der Gemeinschaft, Anteile aus Netz und Gemeinschaft und eigene Zählpunkte."
+provider:
+  name: "lethyro85"
+  level: community
+commercial: false
+ai: false
+urls:
+  home: https://github.com/lethyro85/fronius-energiegemeinde-homeassistant
+  repo: https://github.com/lethyro85/fronius-energiegemeinde-homeassistant
+access:
+  auth: none
+region: AT
+tags:
+  - energiegemeinschaft
+  - home-assistant
+  - smart-home
+  - photovoltaik
+keywords:
+  - fronius
+  - eeg
+  - strom teilen
+  - zählpunkt
+  - energy community
+  - solar
+since: 2026
+provenance:
+  source: github
+  generated: llm
+  added: 2026-12-25

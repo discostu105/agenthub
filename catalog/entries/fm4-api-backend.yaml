@@ -1,0 +1,31 @@
+id: fm4-api-backend
+name: "FM4 Backend API"
+type: project
+summary: "Selbst betreibbarer Server, der Sendungen, Musiktitel und Livestream von Radio FM4 sammelt und als Schnittstelle mit Volltextsuche anbietet. Gedacht für eine Website zum Nachhören, die es noch nicht gibt."
+provider:
+  name: "craeckor"
+  level: community
+commercial: false
+ai: false
+urls:
+  home: https://github.com/craeckor/fm4-api-backend
+  repo: https://github.com/craeckor/fm4-api-backend
+access:
+  auth: none
+region: AT
+tags:
+  - medien
+  - self-hosted
+keywords:
+  - fm4
+  - orf radio
+  - playlist
+  - musiktitel
+  - nachhören
+  - radio archive
+  - music metadata
+since: 2025
+provenance:
+  source: github
+  generated: llm
+  added: 2026-12-25

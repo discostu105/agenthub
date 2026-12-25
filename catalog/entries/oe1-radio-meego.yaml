@@ -1,0 +1,31 @@
+id: oe1-radio-meego
+name: "Ö1 Radio für Nokia N9"
+type: project
+summary: "App für Radio Ö1 auf den alten Nokia-Handys N9 und N950: Livestream, Sendungen der letzten sieben Tage, Podcasts und Programmsuche."
+provider:
+  name: "smatkovi"
+  level: community
+commercial: false
+ai: false
+urls:
+  home: https://github.com/smatkovi/oe1-radio
+  repo: https://github.com/smatkovi/oe1-radio
+access:
+  auth: none
+region: AT
+tags:
+  - medien
+  - mobile-app
+keywords:
+  - ö1
+  - orf radio
+  - meego
+  - harmattan
+  - podcast
+  - radio streaming
+  - retro
+since: 2026
+provenance:
+  source: github
+  generated: llm
+  added: 2026-12-25

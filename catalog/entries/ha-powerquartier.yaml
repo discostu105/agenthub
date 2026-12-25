@@ -1,0 +1,31 @@
+id: ha-powerquartier
+name: "Powerquartier für Home Assistant"
+type: project
+summary: "Inoffizielle Integration für das Portal der Energiegemeinschaft Fanclub Burgenland Energieunabhängig: zeigt stündlich, wie viel Strom aus der Gemeinschaft und wie viel aus dem Netz kam, dazu Stromampel und Tarif."
+provider:
+  name: "musicpete"
+  level: community
+commercial: false
+ai: false
+urls:
+  home: https://github.com/musicpete/ha-powerquartier
+  repo: https://github.com/musicpete/ha-powerquartier
+access:
+  auth: none
+region: Burgenland
+tags:
+  - energiegemeinschaft
+  - home-assistant
+  - smart-home
+keywords:
+  - powerquartier
+  - burgenland energie
+  - stromampel
+  - strom teilen
+  - energy community
+  - tariff
+since: 2026
+provenance:
+  source: github
+  generated: llm
+  added: 2026-12-25

@@ -1,0 +1,31 @@
+id: neural-politician
+name: "Neural Politician"
+type: project
+summary: "Erzeugt mit einem neuronalen Netz erfundene Reden im Stil österreichischer Abgeordneter, trainiert mit Protokollen aus dem Parlament. Ein Experiment aus dem Jahr 2018."
+provider:
+  name: "Johannes Innerbichler"
+  level: community
+commercial: false
+ai: true
+urls:
+  home: https://github.com/jinnerbichler/neural-politician-ai
+  repo: https://github.com/jinnerbichler/neural-politician-ai
+access:
+  auth: none
+region: AT
+tags:
+  - politik
+  - ki
+  - parlament
+keywords:
+  - parlament
+  - reden
+  - nationalrat
+  - textgenerator
+  - speech generation
+  - neural network
+since: 2018
+provenance:
+  source: github
+  generated: llm
+  added: 2026-12-25

@@ -1,0 +1,34 @@
+id: austrian-law-watcher
+name: "Austrian Law Watcher"
+type: project
+summary: "Skill für KI-Agenten, der neue Ministerialentwürfe auf der Website des Parlaments sucht, kurz zusammenfasst und verlinkt. Standardmäßig für die letzten acht Tage."
+provider:
+  name: "Felix Morocutti"
+  level: community
+commercial: false
+ai: true
+urls:
+  home: https://github.com/FelixM2011/AustrianLawWatcher
+  repo: https://github.com/FelixM2011/AustrianLawWatcher
+access:
+  auth: none
+region: AT
+tags:
+  - gesetzgebung
+  - recht
+  - parlament
+  - agenten
+keywords:
+  - ministerialentwurf
+  - begutachtung
+  - gesetzesentwurf
+  - neue gesetze
+  - draft laws
+  - legislation monitoring
+builds_on:
+  - parlament-open-data
+since: 2026
+provenance:
+  source: github
+  generated: llm
+  added: 2026-12-25

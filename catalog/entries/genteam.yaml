@@ -1,0 +1,29 @@
+id: genteam
+name: "GenTeam"
+type: data-service
+summary: "Fünfzig kostenlose Datenbanken für Ahnenforschung mit mehr als 23 Millionen Einträgen: Taufen, Trauungen und Sterbefälle in Wien, jüdische Matriken, Ortsverzeichnis und mehr. Zum Suchen muss man sich registrieren."
+provider:
+  name: "GenTeam"
+  level: community
+ai: false
+urls:
+  home: https://www.genteam.at/de/
+access:
+  auth: registration
+region: AT
+tags:
+  - geschichte
+  - kulturerbe
+keywords:
+  - ahnenforschung
+  - stammbaum
+  - familienforschung
+  - jüdische matriken
+  - index
+  - genealogy
+  - vienna records
+  - family history
+provenance:
+  source: seed
+  generated: llm
+  added: 2026-12-25

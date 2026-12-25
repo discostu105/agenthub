@@ -1,0 +1,30 @@
+id: schnapslet
+name: "schnapslet"
+type: project
+summary: "Das Kartenspiel Schnapsen gegen den Computer, als Android-App, Java-Programm und im Browser. Offener Quellcode unter GPL."
+provider:
+  name: "Heinrich Elsigan"
+  level: community
+commercial: false
+ai: false
+urls:
+  home: https://github.com/heinrichelsigan/schnapslet
+  repo: https://github.com/heinrichelsigan/schnapslet
+access:
+  auth: none
+region: AT
+tags:
+  - spiel
+  - android
+  - open-source
+keywords:
+  - schnapsen
+  - kartenspiel
+  - sechsundsechzig
+  - card game
+  - sixty-six
+since: 2018
+provenance:
+  source: github
+  generated: llm
+  added: 2026-12-25

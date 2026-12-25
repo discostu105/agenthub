@@ -1,0 +1,31 @@
+id: ha-oesterreichsenergie-adapter
+name: "Smart-Meter-Adapter von Oesterreichs Energie"
+type: project
+summary: "Bindet den Smart-Meter-Adapter nach der Vorgabe von Oesterreichs Energie in Home Assistant ein. Die Werte kommen direkt vom Adapter, entweder über seine JSON-Schnittstelle oder über MQTT."
+provider:
+  name: "David Prodinger"
+  level: community
+commercial: false
+ai: false
+urls:
+  home: https://github.com/DavidProdinger/ha-oesterreichsenergie
+  repo: https://github.com/DavidProdinger/ha-oesterreichsenergie
+access:
+  auth: none
+region: AT
+tags:
+  - smart-meter
+  - home-assistant
+  - smart-home
+keywords:
+  - oesterreichs energie
+  - smart meter adapter
+  - kundenschnittstelle
+  - stromzähler
+  - json api
+  - mqtt
+since: 2025
+provenance:
+  source: github
+  generated: llm
+  added: 2026-12-25

@@ -1,0 +1,34 @@
+id: id-austria-connect
+name: "id-austria-connect"
+type: project
+summary: "Wiederverwendbare Bausteine für den Login mit ID Austria über OpenID Connect, für Node, Flutter und Web. Das Geheimnis bleibt am Server. Inoffiziell, unter Apache-Lizenz."
+provider:
+  name: "Kreiseck Software Solutions"
+  level: unternehmen
+commercial: false
+ai: false
+urls:
+  home: https://github.com/kreiseck-at/id-austria-connect
+  repo: https://github.com/kreiseck-at/id-austria-connect
+access:
+  auth: none
+region: AT
+tags:
+  - e-government
+  - javascript
+  - open-source
+keywords:
+  - id austria einbinden
+  - login
+  - oidc
+  - flutter
+  - node
+  - digital identity
+  - openid connect
+builds_on:
+  - id-austria-anbindung
+since: 2026
+provenance:
+  source: github
+  generated: llm
+  added: 2026-12-25

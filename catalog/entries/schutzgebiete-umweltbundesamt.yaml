@@ -1,0 +1,34 @@
+id: schutzgebiete-umweltbundesamt
+name: "Naturschutzgebiete Österreich 2026"
+type: data-service
+summary: "Alle Schutzgebiete der Bundesländer in einer Datei: Nationalparks, Europaschutzgebiete, Natur- und Landschaftsschutzgebiete, Ramsar, UNESCO und Naturdenkmäler. Stand 7. Mai 2026."
+provider:
+  name: "Umweltbundesamt"
+  level: bund
+commercial: false
+ai: false
+urls:
+  home: https://www.data.gv.at/datasets/08891cf2-8e33-461e-99c0-43146cef0536
+access:
+  auth: none
+  license: CC BY 4.0
+  formats:
+    - GeoPackage
+region: AT
+tags:
+  - natur
+  - umwelt
+  - geodaten
+  - open-data
+keywords:
+  - naturschutz
+  - nationalpark
+  - natura 2000
+  - naturdenkmal
+  - schutzgebiet
+  - protected areas
+  - nature reserves
+provenance:
+  source: seed
+  generated: llm
+  added: 2026-12-25

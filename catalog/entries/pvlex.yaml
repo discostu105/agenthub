@@ -1,0 +1,32 @@
+id: pvlex
+name: "pvlex: Aussprachevarianten für gesprochenes Österreichisch"
+type: project
+summary: "Erzeugt Aussprachewörterbücher für österreichisches Umgangsdeutsch: zu jedem Wort mehrere Varianten nach Lautregeln. Gedacht für Sprachforschung und Spracherkennung."
+provider:
+  name: "TU Graz, Signal Processing and Speech Communication Laboratory"
+  level: forschung
+commercial: false
+ai: false
+urls:
+  home: https://github.com/SPSC-TUGraz/pvlex
+  repo: https://github.com/SPSC-TUGraz/pvlex
+access:
+  auth: none
+region: AT
+tags:
+  - sprache
+  - forschung
+  - python
+keywords:
+  - aussprache
+  - phonetik
+  - spracherkennung
+  - tu graz
+  - pronunciation lexicon
+  - austrian german
+  - speech recognition
+since: 2025
+provenance:
+  source: github
+  generated: llm
+  added: 2026-12-25

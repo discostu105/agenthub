@@ -1,0 +1,34 @@
+id: austria-apartment-hunt
+name: "austria-apartment-hunt"
+type: project
+summary: "Wohnungssuche in Wien mit Claude Code: MCP-Server für ImmoScout24, wahlweise auch willhaben, erkennt doppelte Inserate, bewertet den Preis je Quadratmeter und erstellt einen Bericht. Inoffiziell."
+provider:
+  name: "Ilya Belov"
+  level: community
+commercial: false
+ai: true
+urls:
+  home: https://github.com/Ayliki/austria-apartment-hunt
+  repo: https://github.com/Ayliki/austria-apartment-hunt
+access:
+  auth: none
+  formats:
+    - MCP
+region: Wien
+tags:
+  - immobilien
+  - mcp
+  - agenten
+keywords:
+  - wohnungssuche
+  - mietwohnung
+  - immoscout24
+  - quadratmeterpreis
+  - apartment hunting
+  - rental search
+  - claude code
+since: 2026
+provenance:
+  source: github
+  generated: llm
+  added: 2026-12-25

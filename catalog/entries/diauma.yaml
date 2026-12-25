@@ -1,0 +1,33 @@
+id: diauma
+name: "DIAUMA: Österreichische Dialektkarten"
+type: project
+summary: "Webanwendung der Akademie der Wissenschaften zu digitalisierten Dialektkarten aus den Jahren 1924 bis 1956. Der Code wird laut Projekt gerade überarbeitet und ist noch nicht einsatzbereit."
+provider:
+  name: "Austrian Centre for Digital Humanities"
+  level: forschung
+commercial: false
+ai: false
+urls:
+  home: https://github.com/acdh-oeaw/diauma
+  repo: https://github.com/acdh-oeaw/diauma
+access:
+  auth: none
+region: AT
+tags:
+  - sprache
+  - karten
+  - kulturerbe
+  - forschung
+keywords:
+  - dialekt
+  - mundart
+  - dialektkarten
+  - sprachatlas
+  - öaw
+  - dialect maps
+  - digital humanities
+since: 2017
+provenance:
+  source: github
+  generated: llm
+  added: 2026-12-25

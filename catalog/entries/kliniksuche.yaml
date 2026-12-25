@@ -1,0 +1,29 @@
+id: kliniksuche
+name: "Kliniksuche.at"
+type: data-service
+summary: "Amtliche Suche nach Spitälern in Österreich: nach Diagnose oder Leistung, Bundesland, Abteilung und Ambulanz. Zeigt Leistungs- und Diagnosedaten je Haus. Nur als Website."
+provider:
+  name: "Bundesministerium für Arbeit, Soziales, Gesundheit, Pflege und Konsumentenschutz"
+  level: bund
+commercial: false
+ai: false
+urls:
+  home: https://kliniksuche.at/
+access:
+  auth: none
+region: AT
+tags:
+  - gesundheit
+  - verwaltung
+keywords:
+  - krankenhaus
+  - spital
+  - ambulanz
+  - operation
+  - qualität
+  - hospital finder
+  - hospital quality
+provenance:
+  source: seed
+  generated: llm
+  added: 2026-12-25

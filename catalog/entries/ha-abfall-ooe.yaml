@@ -1,0 +1,33 @@
+id: ha-abfall-ooe
+name: "Abfall OÖ für Home Assistant"
+type: project
+summary: "Zeigt in Home Assistant, wann welcher Müll abgeholt wird, für Adressen in Oberösterreich. Liest den Abfuhrkalender der OÖ Umweltverbände aus."
+provider:
+  name: "swagner"
+  level: community
+commercial: false
+ai: false
+urls:
+  home: https://github.com/swagner/ha-abfall-ooe
+  repo: https://github.com/swagner/ha-abfall-ooe
+access:
+  auth: none
+region: Oberösterreich
+tags:
+  - müll
+  - home-assistant
+  - smart-home
+keywords:
+  - müllabfuhr
+  - abfuhrkalender
+  - abholtermine
+  - restmüll
+  - gelber sack
+  - umweltprofis
+  - waste collection
+  - garbage pickup
+since: 2026
+provenance:
+  source: github
+  generated: llm
+  added: 2026-12-25

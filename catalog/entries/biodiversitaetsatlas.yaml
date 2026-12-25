@@ -1,0 +1,41 @@
+id: biodiversitaetsatlas
+name: "Biodiversitäts-Atlas Österreich"
+type: api
+summary: "Mehr als 17 Millionen Fundmeldungen von Tieren, Pflanzen und Pilzen in Österreich. Auf der Karte erkunden, nach Region vergleichen oder über die Schnittstelle als JSON abfragen."
+provider:
+  name: "Biodiversitäts-Atlas Österreich"
+  level: forschung
+ai: false
+urls:
+  home: https://biodiversityatlas.at/
+api:
+  endpoint: "https://biocache.biodiversityatlas.at/ws/occurrences/search?q={art}&pageSize={anzahl}"
+  test: https://biocache.biodiversityatlas.at/ws/occurrences/search?q=Marmota%20marmota&pageSize=1
+  note: "Das Beispiel sucht Funde des Murmeltiers. totalRecords nennt die Zahl der Treffer, startIndex blättert weiter."
+  docs_note: "Die Software stammt vom Atlas of Living Australia, dessen Beschreibung unter api.ala.org.au gilt im Wesentlichen auch hier."
+  evidence:
+    kind: response
+    url: https://biocache.biodiversityatlas.at/ws
+access:
+  auth: none
+  formats:
+    - JSON
+region: AT
+tags:
+  - natur
+  - umwelt
+  - forschungsdaten
+  - karten
+keywords:
+  - artenvielfalt
+  - tiere
+  - pflanzen
+  - fundorte
+  - artenschutz
+  - biodiversity
+  - species occurrences
+  - wildlife data
+provenance:
+  source: seed
+  generated: llm
+  added: 2026-12-25

@@ -1,0 +1,30 @@
+id: tuwel-api-doku
+name: "TUWEL Student API: Dokumentation"
+type: project
+summary: "Inoffizielle Beschreibung der Schnittstelle, über die Studierende auf TUWEL, die Moodle-Lernplattform der TU Wien, zugreifen können. Stand Juli 2021, einzelne Stellen sind noch offen."
+provider:
+  name: "tuwel-api"
+  level: community
+commercial: false
+ai: false
+urls:
+  home: https://github.com/tuwel-api/student-api-documentation
+  repo: https://github.com/tuwel-api/student-api-documentation
+access:
+  auth: none
+region: Wien
+tags:
+  - hochschulen
+  - bildung
+keywords:
+  - tu wien
+  - tuwel
+  - moodle
+  - webservice
+  - api documentation
+  - student api
+since: 2021
+provenance:
+  source: github
+  generated: llm
+  added: 2026-12-25

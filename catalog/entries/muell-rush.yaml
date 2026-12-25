@@ -1,0 +1,33 @@
+id: muell-rush
+name: "Müll Rush"
+type: project
+summary: "Schnelles Spiel zum Mülltrennen nach den Regeln von Wien, Graz und Linz. Die 51 Gegenstände folgen den Trennanleitungen der Städte, Stand November 2026. Kostenlos, ohne Anmeldung und auch offline."
+provider:
+  name: "Francis Akoji"
+  level: community
+commercial: false
+ai: false
+urls:
+  home: https://muell-rush.vercel.app
+  repo: https://github.com/akojif/muell-rush
+access:
+  auth: none
+region: AT
+tags:
+  - müll
+  - spiel
+  - umwelt
+keywords:
+  - mülltrennung
+  - recycling
+  - abfalltrennung
+  - biomüll
+  - waste sorting game
+  - vienna
+  - graz
+  - linz
+since: 2026
+provenance:
+  source: github
+  generated: llm
+  added: 2026-12-25

@@ -1,0 +1,31 @@
+id: nationalratswahl-tsv
+name: "Nationalratswahlen als TSV"
+type: project
+summary: "Einheitlich aufbereitete Ergebnisse von Nationalratswahlen als TSV-Dateien, mit Code für Abruf und Umwandlung. Bisher für Tirol (1994 bis 2019) und Oberösterreich (2002 bis 2019)."
+provider:
+  name: "Simon Reisinger"
+  level: community
+commercial: false
+ai: false
+urls:
+  home: https://github.com/simonreisinger/Nationalratswahl-Austria-Ergebnisse
+  repo: https://github.com/simonreisinger/Nationalratswahl-Austria-Ergebnisse
+access:
+  auth: none
+region: AT
+tags:
+  - politik
+  - datenaufbereitungstools
+  - statistik
+keywords:
+  - nationalratswahl
+  - wahlergebnisse
+  - wahlen
+  - election results
+  - tyrol
+  - upper austria
+since: 2020
+provenance:
+  source: github
+  generated: llm
+  added: 2026-12-25

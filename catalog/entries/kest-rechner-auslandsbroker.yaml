@@ -1,0 +1,31 @@
+id: kest-rechner-auslandsbroker
+name: "Tax Calculator Austria (E1kv)"
+type: project
+summary: "Berechnet aus den CSV-Exporten nicht steuereinfacher Broker die Kennzahlen für die Beilage E1kv. Der Autor weist darauf hin, dass man jeden Wert vor der Abgabe selbst prüfen muss."
+provider:
+  name: "Andreas Wagner"
+  level: community
+commercial: false
+ai: false
+urls:
+  home: https://github.com/EGZX/Tax-Calculator-Austria
+  repo: https://github.com/EGZX/Tax-Calculator-Austria
+access:
+  auth: none
+region: AT
+tags:
+  - steuern
+  - finanzen
+keywords:
+  - kest
+  - kapitalertragsteuer
+  - aktien
+  - ausländischer broker
+  - e1kv
+  - capital gains tax
+  - stocks
+since: 2026
+provenance:
+  source: github
+  generated: llm
+  added: 2026-12-25

@@ -1,0 +1,31 @@
+id: subway-builder-wien
+name: "Wien für Subway Builder"
+type: project
+summary: "Karte von Wien für das Spiel Subway Builder, in dem man U-Bahn-Netze plant. Umfasst alle 23 Bezirke und den Flughafen Schwechat, samt Anleitung zum Bauen und Veröffentlichen."
+provider:
+  name: "Rmerr1"
+  level: community
+commercial: false
+ai: false
+urls:
+  home: https://github.com/Rmerr1/sb-vienna-map
+  repo: https://github.com/Rmerr1/sb-vienna-map
+access:
+  auth: none
+region: Wien
+tags:
+  - spiel
+  - öffi
+  - stadt
+keywords:
+  - u-bahn
+  - subway builder
+  - wiener linien
+  - metro game
+  - custom map
+  - transport simulation
+since: 2026
+provenance:
+  source: github
+  generated: llm
+  added: 2026-12-25
