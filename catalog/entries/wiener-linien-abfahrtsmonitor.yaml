@@ -1,0 +1,36 @@
+id: wiener-linien-abfahrtsmonitor
+name: Wiener Linien Abfahrtsmonitor
+type: project
+summary: Next.js-Webanwendung, die Echtzeit-Abfahrten für bis zu zwei Haltestellen in Wien auf einer Karte anzeigt. Sie eignet sich als Grundlage für eigene Abfahrtsmonitore, die über die Wiener Linien OGD Realtime API Daten abrufen.
+provider:
+  name: musdey
+  level: community
+commercial: false
+ai: false
+urls:
+  home: https://github.com/musdey/wienerlinien-monitor
+  repo: https://github.com/musdey/wienerlinien-monitor
+access:
+  auth: none
+  formats:
+    - csv
+region: Wien
+tags:
+  - wien
+  - öffentlicher-verkehr
+  - abfahrten
+  - echtzeit
+  - wiener-linien
+keywords:
+  - vienna departures
+  - public transport monitor
+  - wiener linien
+  - real-time transit
+  - stop departures
+  - nextjs app
+  - leaflet map
+  - transit dashboard
+provenance:
+  source: github
+  generated: llm
+  added: 2026-12-26

@@ -1,0 +1,37 @@
+id: pipeworx-geosphere-at
+name: "@pipeworx/geosphere-at"
+type: project
+summary: MCP-Server mit aktuellen 10-Minuten-Wetterbeobachtungen der automatischen TAWES-Stationen von GeoSphere Austria. Damit lassen sich Stationen suchen und Temperatur, Wind, Luftfeuchte, Luftdruck, Niederschlag und Sonnenschein für KI-Agenten abfragen.
+provider:
+  name: Pipeworx (pipeworx-io)
+  level: community
+commercial: true
+ai: true
+urls:
+  home: https://github.com/pipeworx-io/mcp-geosphere-at
+  repo: https://github.com/pipeworx-io/mcp-geosphere-at
+access:
+  auth: none
+  license: MIT
+  formats:
+    - json
+    - mcp
+region: AT
+tags:
+  - wetter
+  - geosphere
+  - mcp
+  - tawes
+keywords:
+  - austria weather
+  - weather stations
+  - temperature
+  - wind
+  - precipitation
+  - sunshine
+  - ai agent
+  - weather observations
+provenance:
+  source: github
+  generated: llm
+  added: 2026-12-26

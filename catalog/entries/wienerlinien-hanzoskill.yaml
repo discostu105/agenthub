@@ -1,0 +1,36 @@
+id: wienerlinien-hanzoskill
+name: wienerlinien
+type: project
+summary: Ein Skill für Bot-Systeme, der Echtzeit-Abfahrten der Wiener Linien, Störungsmeldungen und Aufzugsausfälle abfragt. Damit lassen sich Haltestellen-IDs suchen und Abfahrtsmonitore oder Störungsübersichten für Wien bauen.
+provider:
+  name: hjanuschka
+  level: community
+commercial: false
+ai: false
+urls:
+  home: https://github.com/hanzoskill/wienerlinien
+  repo: https://github.com/hanzoskill/wienerlinien
+access:
+  auth: none
+  formats:
+    - json
+    - csv
+region: Wien
+tags:
+  - öffentlicher-verkehr
+  - wiener-linien
+  - echtzeit
+  - bot-skill
+keywords:
+  - vienna transit
+  - public transport
+  - real-time departures
+  - service disruptions
+  - elevator outages
+  - stop search
+  - bash
+  - wiener linien open data
+provenance:
+  source: github
+  generated: llm
+  added: 2026-12-26

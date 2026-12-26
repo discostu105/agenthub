@@ -1,0 +1,35 @@
+id: netz-ooe-eservice
+name: Netz OÖ eService
+type: project
+summary: Home-Assistant-Integration, die Energiedaten aus dem Netz OÖ eService-Portal ausliest, etwa Zählerstände, Spitzenleistung und Energiegemeinschaften. Damit lassen sich Energie-Dashboards in Home Assistant mit stündlicher Statistik aufbauen.
+provider:
+  name: superbox-dev
+  level: community
+commercial: false
+ai: false
+urls:
+  home: https://superbox-dev.github.io/netzooe_eservice/
+  repo: https://github.com/superbox-dev/netzooe_eservice
+  docs: https://superbox-dev.github.io/netzooe_eservice/
+access:
+  auth: registration
+  license: Apache-2.0
+region: Oberösterreich
+tags:
+  - home-assistant
+  - smart-meter
+  - energie
+  - netz-oö
+keywords:
+  - smart meter
+  - electricity consumption
+  - energy dashboard
+  - home assistant integration
+  - energy community
+  - meter readings
+  - upper austria
+  - hacs
+provenance:
+  source: github
+  generated: llm
+  added: 2026-12-26

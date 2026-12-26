@@ -1,0 +1,34 @@
+id: wiener-linien-line-1-live-dashboard
+name: Wiener Linien – Line 1 Live Dashboard
+type: project
+summary: React-Dashboard für die Wiener Straßenbahnlinie 1 mit Echtzeit-Abfahrten in beide Richtungen, Verspätungsanzeige und Aktualisierung alle 30 Sekunden. Es nutzt die Echtzeitdaten der Wiener Linien OGD-API.
+provider:
+  name: Nexay-021
+  level: community
+commercial: false
+ai: false
+urls:
+  home: https://github.com/Nexay-021/wiener-linien-dashboard
+  repo: https://github.com/Nexay-021/wiener-linien-dashboard
+access:
+  auth: unknown
+region: Wien
+tags:
+  - wiener-linien
+  - straßenbahn
+  - echtzeit
+  - react
+  - abfahrtsmonitor
+keywords:
+  - vienna tram
+  - live departures
+  - realtime transit
+  - wiener linien dashboard
+  - tram line 1
+  - departure board
+  - react dashboard
+  - delay indicator
+provenance:
+  source: github
+  generated: llm
+  added: 2026-12-26

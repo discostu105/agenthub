@@ -1,4 +1,10 @@
 {
+  "a-trust-rksv": {
+    "repo": "A-Trust/RKSV",
+    "checked": "2026-12-26",
+    "kind": "source",
+    "command": "git clone https://github.com/A-Trust/RKSV.git"
+  },
   "abfahrt-android-widget": {
     "repo": "JonasLaux/abfahrt",
     "checked": "2026-12-24",
@@ -16,6 +22,18 @@
     "checked": "2026-12-25",
     "kind": "source",
     "command": "git clone https://github.com/elementarteilchen-charm/abfahrtsmonitor-wienerlinien-cli.git"
+  },
+  "abm-economy-austria": {
+    "repo": "cormach/abm_economy_austria",
+    "checked": "2026-12-26",
+    "kind": "source",
+    "command": "git clone https://github.com/cormach/abm_economy_austria.git"
+  },
+  "agent-hub-austria": {
+    "repo": "discostu105/agenthub",
+    "checked": "2026-12-26",
+    "kind": "source",
+    "command": "git clone https://github.com/discostu105/agenthub.git"
   },
   "amadeus": {
     "repo": "cpietsch/amadeus",
@@ -39,7 +57,7 @@
   },
   "at-ris-mcp": {
     "repo": "paragraflabs/at-ris-mcp",
-    "checked": "2026-12-25",
+    "checked": "2026-12-26",
     "kind": "package",
     "command": "pip install at-ris-mcp",
     "registry": "PyPI",
@@ -53,6 +71,12 @@
     "command": "pip install git+https://github.com/ralphmayr/atparlpy",
     "registry": "GitHub",
     "page": "https://github.com/ralphmayr/atparlpy"
+  },
+  "austria-gov-connect": {
+    "repo": "kreiseck-at/austria-gov-connect",
+    "checked": "2026-12-26",
+    "kind": "source",
+    "command": "git clone https://github.com/kreiseck-at/austria-gov-connect.git"
   },
   "austria-map-card-oesterreichkarte-fuer-home-assistant": {
     "repo": "rolandzeiner/austria-map-card",
@@ -81,17 +105,97 @@
     "registry": "HACS",
     "page": "https://my.home-assistant.io/redirect/hacs_repository/?owner=nedimat&repository=Austria-Public-Transit-Home-Assistant&category=integration"
   },
+  "austrian-law-kit": {
+    "repo": "martinderm/austrian-law-kit",
+    "checked": "2026-12-26",
+    "kind": "source",
+    "command": "git clone https://github.com/martinderm/austrian-law-kit.git"
+  },
   "austrian-law-lean": {
     "repo": "haraldschilly/austrian-law-lean",
     "checked": "2026-12-23",
     "kind": "source",
     "command": "git clone https://github.com/haraldschilly/austrian-law-lean.git"
   },
+  "austrian-law-watcher": {
+    "repo": "FelixM2011/AustrianLawWatcher",
+    "checked": "2026-12-26",
+    "kind": "source",
+    "command": "git clone https://github.com/FelixM2011/AustrianLawWatcher.git"
+  },
+  "austrian-legal-claude": {
+    "repo": "MoMarcode1/austrian-legal-claude",
+    "checked": "2026-12-26",
+    "kind": "source",
+    "command": "git clone https://github.com/MoMarcode1/austrian-legal-claude.git"
+  },
+  "austrian-local-tts": {
+    "repo": "matthias/austrian-local-tts",
+    "checked": "2026-12-26",
+    "kind": "source",
+    "command": "git clone https://github.com/matthias/austrian-local-tts.git"
+  },
+  "austrian-tax-law-benchmark": {
+    "repo": "rabotnev/austrian-tax-law-llm-finetuning",
+    "checked": "2026-12-26",
+    "kind": "source",
+    "command": "git clone https://github.com/rabotnev/austrian-tax-law-llm-finetuning.git"
+  },
+  "austriawebcamwatch": {
+    "repo": "AydinAcme/austriawebcamwatch",
+    "checked": "2026-12-26",
+    "kind": "source",
+    "command": "git clone https://github.com/AydinAcme/austriawebcamwatch.git"
+  },
+  "av-huettenchecker": {
+    "repo": "pLum0/avhuettenchecker",
+    "checked": "2026-12-26",
+    "kind": "source",
+    "command": "git clone https://github.com/pLum0/avhuettenchecker.git"
+  },
+  "avalanche-warning-eaws": {
+    "repo": "Schleifmaschine/Avalanche-Warning-EAWS",
+    "checked": "2026-12-26",
+    "kind": "home-assistant",
+    "registry": "HACS",
+    "page": "https://my.home-assistant.io/redirect/hacs_repository/?owner=Schleifmaschine&repository=Avalanche-Warning-EAWS&category=integration"
+  },
+  "awattar-backtesting": {
+    "repo": "awattar-backtesting/awattar-backtesting.github.io",
+    "checked": "2026-12-26",
+    "kind": "source",
+    "command": "git clone https://github.com/awattar-backtesting/awattar-backtesting.github.io.git"
+  },
+  "batchday": {
+    "repo": "JonasLaux/batchday",
+    "checked": "2026-12-26",
+    "kind": "source",
+    "command": "git clone https://github.com/JonasLaux/batchday.git"
+  },
+  "bawag-csv-enhancer": {
+    "repo": "tgoessler/BawagCsvEnhancer",
+    "checked": "2026-12-26",
+    "kind": "source",
+    "command": "git clone https://github.com/tgoessler/BawagCsvEnhancer.git"
+  },
   "begutachtungs-monitor": {
     "repo": "viewyourstate-org/begutachtungs-monitor",
     "checked": "2026-12-23",
     "kind": "source",
     "command": "git clone https://github.com/viewyourstate-org/begutachtungs-monitor.git"
+  },
+  "bergfex-home-assistant": {
+    "repo": "timmaurice/bergfex",
+    "checked": "2026-12-26",
+    "kind": "home-assistant",
+    "registry": "HACS",
+    "page": "https://my.home-assistant.io/redirect/hacs_repository/?owner=timmaurice&repository=bergfex&category=integration"
+  },
+  "better-tiss-calendar": {
+    "repo": "flofriday/better-tiss-calendar",
+    "checked": "2026-12-26",
+    "kind": "source",
+    "command": "git clone https://github.com/flofriday/better-tiss-calendar.git"
   },
   "bimfo": {
     "repo": "livus/bimfo",
@@ -105,6 +209,12 @@
     "kind": "source",
     "command": "git clone https://github.com/Grenadier7/bim-guesser.git"
   },
+  "brutto-netto-ownyourdata": {
+    "repo": "OwnYourData/app-brutto_netto",
+    "checked": "2026-12-26",
+    "kind": "source",
+    "command": "git clone https://github.com/OwnYourData/app-brutto_netto.git"
+  },
   "coceso-coordination-center-software": {
     "repo": "wrk-fmd/CoCeSo",
     "checked": "2026-12-23",
@@ -117,11 +227,29 @@
     "kind": "source",
     "command": "git clone https://github.com/ardapkr/crosswise.git"
   },
+  "curriculum-planner-data-science": {
+    "repo": "Emile-Jn/curriculum-planner",
+    "checked": "2026-12-26",
+    "kind": "source",
+    "command": "git clone https://github.com/Emile-Jn/curriculum-planner.git"
+  },
+  "de-at-recht": {
+    "repo": "dankofly/de-at-recht",
+    "checked": "2026-12-26",
+    "kind": "source",
+    "command": "git clone https://github.com/dankofly/de-at-recht.git"
+  },
   "departure-monitor-vienna-micropython": {
     "repo": "jananica/DepartureMonitorViennaPublicTransit",
     "checked": "2026-12-24",
     "kind": "source",
     "command": "git clone https://github.com/jananica/DepartureMonitorViennaPublicTransit.git"
+  },
+  "derstandard-feeds": {
+    "repo": "chris-lep/derstandard-feeds",
+    "checked": "2026-12-26",
+    "kind": "source",
+    "command": "git clone https://github.com/chris-lep/derstandard-feeds.git"
   },
   "deskpulse-transit": {
     "repo": "fm94/deskpulse-transit",
@@ -129,17 +257,87 @@
     "kind": "source",
     "command": "git clone https://github.com/fm94/deskpulse-transit.git"
   },
+  "dialekt-spracherkennung-oral-history": {
+    "repo": "MichaelFleck92/finetune-dialect-oral-history-asr",
+    "checked": "2026-12-26",
+    "kind": "source",
+    "command": "git clone https://github.com/MichaelFleck92/finetune-dialect-oral-history-asr.git"
+  },
+  "diauma": {
+    "repo": "acdh-oeaw/diauma",
+    "checked": "2026-12-26",
+    "kind": "source",
+    "command": "git clone https://github.com/acdh-oeaw/diauma.git"
+  },
   "dms-wiener-linien": {
     "repo": "wolfsblu/dms-wiener-linien",
     "checked": "2026-12-24",
     "kind": "source",
     "command": "git clone https://github.com/wolfsblu/dms-wiener-linien.git"
   },
+  "e-control-tarifkalkulator-ha": {
+    "repo": "acdcnow/EControl-Tarifkalkulator-for-Home-Assistant",
+    "checked": "2026-12-26",
+    "kind": "home-assistant",
+    "registry": "HACS",
+    "page": "https://my.home-assistant.io/redirect/hacs_repository/?owner=acdcnow&repository=EControl-Tarifkalkulator-for-Home-Assistant&category=integration"
+  },
+  "e1kv-schani": {
+    "repo": "erebks/e1kv-schani",
+    "checked": "2026-12-26",
+    "kind": "source",
+    "command": "git clone https://github.com/erebks/e1kv-schani.git"
+  },
+  "ebinterface-net": {
+    "repo": "haraldrohan/EbInterface.Net",
+    "checked": "2026-12-26",
+    "kind": "source",
+    "command": "git clone https://github.com/haraldrohan/EbInterface.Net.git"
+  },
+  "ebinterface-web": {
+    "repo": "austriapro/ebinterface-web",
+    "checked": "2026-12-26",
+    "kind": "source",
+    "command": "git clone https://github.com/austriapro/ebinterface-web.git"
+  },
+  "eegfaktura": {
+    "repo": "eegfaktura/eegfaktura-docker-compose",
+    "checked": "2026-12-26",
+    "kind": "source",
+    "command": "git clone https://github.com/eegfaktura/eegfaktura-docker-compose.git"
+  },
+  "eegfaktura-api-doku": {
+    "repo": "neuhubereco/eegfaktura_api",
+    "checked": "2026-12-26",
+    "kind": "source",
+    "command": "git clone https://github.com/neuhubereco/eegfaktura_api.git"
+  },
+  "egoptimizer": {
+    "repo": "Bleialf/EGOptimizer",
+    "checked": "2026-12-26",
+    "kind": "home-assistant",
+    "registry": "HACS",
+    "page": "https://my.home-assistant.io/redirect/hacs_repository/?owner=Bleialf&repository=EGOptimizer&category=integration"
+  },
   "eink-frame": {
     "repo": "internetztube/frame",
     "checked": "2026-12-24",
     "kind": "source",
     "command": "git clone https://github.com/internetztube/frame.git"
+  },
+  "einvoice-at": {
+    "repo": "Stoicera/einvoice_at",
+    "checked": "2026-12-26",
+    "kind": "source",
+    "command": "git clone https://github.com/Stoicera/einvoice_at.git"
+  },
+  "epp-at-go": {
+    "repo": "ParadoxTR/epp-at-go",
+    "checked": "2026-12-26",
+    "kind": "package",
+    "command": "go get github.com/ParadoxTR/epp-at-go",
+    "registry": "Go",
+    "page": "https://pkg.go.dev/github.com/ParadoxTR/epp-at-go"
   },
   "eta-cli": {
     "repo": "bancsdan/eta",
@@ -149,6 +347,12 @@
     "registry": "Go",
     "page": "https://pkg.go.dev/github.com/bancsdan/eta"
   },
+  "evn-smartmeter-virtueller-shelly": {
+    "repo": "josy1024/SmartMeterEVNwithVShelly",
+    "checked": "2026-12-26",
+    "kind": "source",
+    "command": "git clone https://github.com/josy1024/SmartMeterEVNwithVShelly.git"
+  },
   "feiertage": {
     "repo": "wlbr/feiertage",
     "checked": "2026-12-23",
@@ -157,17 +361,96 @@
     "registry": "Go",
     "page": "https://pkg.go.dev/github.com/wlbr/feiertage"
   },
+  "finanzonline-databox": {
+    "repo": "bitranox/finanzonline_databox",
+    "checked": "2026-12-26",
+    "kind": "package",
+    "command": "pip install finanzonline_databox",
+    "registry": "PyPI",
+    "page": "https://pypi.org/project/finanzonline_databox/",
+    "version": "1.2.29"
+  },
+  "finanzonline-uid": {
+    "repo": "bitranox/finanzonline_uid",
+    "checked": "2026-12-26",
+    "kind": "package",
+    "command": "pip install finanzonline_uid",
+    "registry": "PyPI",
+    "page": "https://pypi.org/project/finanzonline_uid/",
+    "version": "3.0.3"
+  },
   "fire-where": {
     "repo": "JPromi/fire-where",
     "checked": "2026-12-23",
     "kind": "source",
     "command": "git clone https://github.com/JPromi/fire-where.git"
   },
+  "fiskaltrust-middleware": {
+    "repo": "fiskaltrust/middleware-interface-dotnet",
+    "checked": "2026-12-26",
+    "kind": "source",
+    "command": "git clone https://github.com/fiskaltrust/middleware-interface-dotnet.git"
+  },
+  "fm4-api-backend": {
+    "repo": "craeckor/fm4-api-backend",
+    "checked": "2026-12-26",
+    "kind": "source",
+    "command": "git clone https://github.com/craeckor/fm4-api-backend.git"
+  },
+  "fm4-download": {
+    "repo": "citronalco/FM4-Download",
+    "checked": "2026-12-26",
+    "kind": "source",
+    "command": "git clone https://github.com/citronalco/FM4-Download.git"
+  },
   "fon-api": {
     "repo": "FlorianRauscha/fon-api",
     "checked": "2026-12-23",
     "kind": "source",
     "command": "git clone https://github.com/FlorianRauscha/fon-api.git"
+  },
+  "forager-preisvergleicher": {
+    "repo": "jonaskroedel/food-scraper",
+    "checked": "2026-12-26",
+    "kind": "source",
+    "command": "git clone https://github.com/jonaskroedel/food-scraper.git"
+  },
+  "fronius-energiegemeinschaft-ha": {
+    "repo": "lethyro85/fronius-energiegemeinde-homeassistant",
+    "checked": "2026-12-26",
+    "kind": "home-assistant",
+    "registry": "HACS",
+    "page": "https://my.home-assistant.io/redirect/hacs_repository/?owner=lethyro85&repository=fronius-energiegemeinde-homeassistant&category=integration"
+  },
+  "gehaltat": {
+    "repo": "wieserd/GehaltAT",
+    "checked": "2026-12-26",
+    "kind": "package",
+    "command": "pip install git+https://github.com/wieserd/GehaltAT",
+    "registry": "GitHub",
+    "page": "https://github.com/wieserd/GehaltAT"
+  },
+  "geizhals-mcp": {
+    "repo": "Samxel/geizhals-mcp",
+    "checked": "2026-12-26",
+    "kind": "package",
+    "command": "pip install git+https://github.com/Samxel/geizhals-mcp",
+    "registry": "GitHub",
+    "page": "https://github.com/Samxel/geizhals-mcp"
+  },
+  "gemeinde-email-anbieter-dach": {
+    "repo": "mxmap/secassure2026",
+    "checked": "2026-12-26",
+    "kind": "package",
+    "command": "pip install git+https://github.com/mxmap/secassure2026",
+    "registry": "GitHub",
+    "page": "https://github.com/mxmap/secassure2026"
+  },
+  "george-json-to-camt53": {
+    "repo": "slhck/george-json-to-camt53",
+    "checked": "2026-12-26",
+    "kind": "source",
+    "command": "git clone https://github.com/slhck/george-json-to-camt53.git"
   },
   "geosphere-austria-forecast-home-assistant-integration-fuer-w": {
     "repo": "Ziykuna/ha-geosphere-austria-forecast",
@@ -182,6 +465,12 @@
     "kind": "home-assistant",
     "registry": "HACS",
     "page": "https://my.home-assistant.io/redirect/hacs_repository/?owner=coding-pagro&repository=GeoSphere-Austria-Plus&category=integration"
+  },
+  "geosphere-austria-wetter-fuer-gladys-assistant": {
+    "repo": "guim31/gladys-geosphere",
+    "checked": "2026-12-26",
+    "kind": "source",
+    "command": "git clone https://github.com/guim31/gladys-geosphere.git"
   },
   "geosphere-mcp-server": {
     "repo": "slettmayer/geosphere-mcp-server",
@@ -220,11 +509,111 @@
     "kind": "source",
     "command": "git clone https://github.com/emils1988/grad-no.git"
   },
+  "gspart-vorarlberg": {
+    "repo": "jessehaemmerle/price-tracker",
+    "checked": "2026-12-26",
+    "kind": "source",
+    "command": "git clone https://github.com/jessehaemmerle/price-tracker.git"
+  },
+  "gurkerl-meal-agent": {
+    "repo": "mario589736/gurkerl-meal-agent",
+    "checked": "2026-12-26",
+    "kind": "source",
+    "command": "git clone https://github.com/mario589736/gurkerl-meal-agent.git"
+  },
+  "gurkerl-recommender-mcp": {
+    "repo": "Fernise/gurkerl-recommender-mcp",
+    "checked": "2026-12-26",
+    "kind": "package",
+    "command": "pip install git+https://github.com/Fernise/gurkerl-recommender-mcp",
+    "registry": "GitHub",
+    "page": "https://github.com/Fernise/gurkerl-recommender-mcp"
+  },
+  "gurkerlcli": {
+    "repo": "pasogott/gurkerlcli",
+    "checked": "2026-12-26",
+    "kind": "package",
+    "command": "pip install git+https://github.com/pasogott/gurkerlcli",
+    "registry": "GitHub",
+    "page": "https://github.com/pasogott/gurkerlcli"
+  },
+  "ha-abfall-ooe": {
+    "repo": "swagner/ha-abfall-ooe",
+    "checked": "2026-12-26",
+    "kind": "home-assistant",
+    "registry": "HACS",
+    "page": "https://my.home-assistant.io/redirect/hacs_repository/?owner=swagner&repository=ha-abfall-ooe&category=integration"
+  },
+  "ha-eg-austria": {
+    "repo": "magicdude4eva/ha-eg-austria",
+    "checked": "2026-12-26",
+    "kind": "home-assistant",
+    "registry": "HACS",
+    "page": "https://my.home-assistant.io/redirect/hacs_repository/?owner=magicdude4eva&repository=ha-eg-austria&category=integration"
+  },
+  "ha-oesterreichische-post": {
+    "repo": "ha-parcel-integrations/ha-oesterreichische-post",
+    "checked": "2026-12-26",
+    "kind": "home-assistant",
+    "registry": "HACS",
+    "page": "https://my.home-assistant.io/redirect/hacs_repository/?owner=ha-parcel-integrations&repository=ha-oesterreichische-post&category=integration"
+  },
+  "ha-oesterreichsenergie-adapter": {
+    "repo": "DavidProdinger/ha-oesterreichsenergie",
+    "checked": "2026-12-26",
+    "kind": "home-assistant",
+    "registry": "HACS",
+    "page": "https://my.home-assistant.io/redirect/hacs_repository/?owner=DavidProdinger&repository=ha-oesterreichsenergie&category=integration"
+  },
+  "ha-post-at-ch-rit": {
+    "repo": "ch-rit/ha-post-at",
+    "checked": "2026-12-26",
+    "kind": "home-assistant",
+    "registry": "HACS",
+    "page": "https://my.home-assistant.io/redirect/hacs_repository/?owner=ch-rit&repository=ha-post-at&category=integration"
+  },
+  "ha-post-at-slettmayer": {
+    "repo": "slettmayer/ha-post-at",
+    "checked": "2026-12-26",
+    "kind": "home-assistant",
+    "registry": "HACS",
+    "page": "https://my.home-assistant.io/redirect/hacs_repository/?owner=slettmayer&repository=ha-post-at&category=integration"
+  },
+  "ha-powerquartier": {
+    "repo": "musicpete/ha-powerquartier",
+    "checked": "2026-12-26",
+    "kind": "home-assistant",
+    "registry": "HACS",
+    "page": "https://my.home-assistant.io/redirect/hacs_repository/?owner=musicpete&repository=ha-powerquartier&category=integration"
+  },
+  "ha-smartmeter-at": {
+    "repo": "Alexander423/ha-smartmeter-at",
+    "checked": "2026-12-26",
+    "kind": "package",
+    "command": "pip install git+https://github.com/Alexander423/ha-smartmeter-at",
+    "registry": "GitHub",
+    "page": "https://github.com/Alexander423/ha-smartmeter-at"
+  },
   "haben-at": {
     "repo": "Speicherstadt/haben-at",
     "checked": "2026-12-25",
     "kind": "source",
     "command": "git clone https://github.com/Speicherstadt/haben-at.git"
+  },
+  "hallo-eltern-cli": {
+    "repo": "somechris/hallo-eltern-cli",
+    "checked": "2026-12-26",
+    "kind": "package",
+    "command": "pip install git+https://github.com/somechris/hallo-eltern-cli",
+    "registry": "GitHub",
+    "page": "https://github.com/somechris/hallo-eltern-cli"
+  },
+  "hass-netznoe-smartmeter": {
+    "repo": "TobiKr/hass-NetzNOESmartMeter",
+    "checked": "2026-12-26",
+    "kind": "home-assistant",
+    "registry": "HACS",
+    "page": "https://my.home-assistant.io/redirect/hacs_repository/?owner=TobiKr&repository=hass-NetzNOESmartMeter&category=integration"
   },
   "hassio-blaulichtsms": {
     "repo": "r00tat/hassio_blaulichtsms",
@@ -247,17 +636,109 @@
     "kind": "source",
     "command": "git clone https://github.com/neppma/home-display.git"
   },
+  "id-austria-connect": {
+    "repo": "kreiseck-at/id-austria-connect",
+    "checked": "2026-12-26",
+    "kind": "source",
+    "command": "git clone https://github.com/kreiseck-at/id-austria-connect.git"
+  },
+  "id-austria-demo": {
+    "repo": "rudgal/id-austria-demo",
+    "checked": "2026-12-26",
+    "kind": "source",
+    "command": "git clone https://github.com/rudgal/id-austria-demo.git"
+  },
+  "id-austria-termine-wien": {
+    "repo": "matejmjaw/id-austria-slot-tracker",
+    "checked": "2026-12-26",
+    "kind": "source",
+    "command": "git clone https://github.com/matejmjaw/id-austria-slot-tracker.git"
+  },
+  "iobroker-apg-info": {
+    "repo": "HGlab01/ioBroker.apg-info",
+    "checked": "2026-12-26",
+    "kind": "package",
+    "command": "npm install iobroker.apg-info",
+    "registry": "npm",
+    "page": "https://www.npmjs.com/package/iobroker.apg-info",
+    "version": "0.1.36"
+  },
+  "iobroker-awattar": {
+    "repo": "sirjojo69/ioBroker.awattar",
+    "checked": "2026-12-26",
+    "kind": "package",
+    "command": "npm install iobroker.awattar",
+    "registry": "npm",
+    "page": "https://www.npmjs.com/package/iobroker.awattar",
+    "version": "1.6.0"
+  },
   "iobroker-weather-warnings": {
     "repo": "ticaki/ioBroker.weather-warnings",
     "checked": "2026-12-25",
     "kind": "source",
     "command": "git clone https://github.com/ticaki/ioBroker.weather-warnings.git"
   },
+  "ischlstrom-plattform": {
+    "repo": "maigner/Energiegemeinschaft",
+    "checked": "2026-12-26",
+    "kind": "source",
+    "command": "git clone https://github.com/maigner/Energiegemeinschaft.git"
+  },
+  "kaifa-ma309-docker": {
+    "repo": "Simeon-byte/SmartMeter",
+    "checked": "2026-12-26",
+    "kind": "source",
+    "command": "git clone https://github.com/Simeon-byte/SmartMeter.git"
+  },
+  "kest-calculator": {
+    "repo": "Felixink333/kest-calculator",
+    "checked": "2026-12-26",
+    "kind": "source",
+    "command": "git clone https://github.com/Felixink333/kest-calculator.git"
+  },
+  "kest-rechner-auslandsbroker": {
+    "repo": "EGZX/Tax-Calculator-Austria",
+    "checked": "2026-12-26",
+    "kind": "package",
+    "command": "pip install git+https://github.com/EGZX/Tax-Calculator-Austria",
+    "registry": "GitHub",
+    "page": "https://github.com/EGZX/Tax-Calculator-Austria"
+  },
   "kraken-tram-display": {
     "repo": "sorrovvs/kraken-tram-display",
     "checked": "2026-12-24",
     "kind": "source",
     "command": "git clone https://github.com/sorrovvs/kraken-tram-display.git"
+  },
+  "krypto-steuerrechner": {
+    "repo": "sonnyblackk/krypto-steuerrechner",
+    "checked": "2026-12-26",
+    "kind": "source",
+    "command": "git clone https://github.com/sonnyblackk/krypto-steuerrechner.git"
+  },
+  "kusss-ects-rechner": {
+    "repo": "lexst64/ects",
+    "checked": "2026-12-26",
+    "kind": "source",
+    "command": "git clone https://github.com/lexst64/ects.git"
+  },
+  "kusss-to-ics": {
+    "repo": "ykonyshev/kusss-to-ics",
+    "checked": "2026-12-26",
+    "kind": "source",
+    "command": "git clone https://github.com/ykonyshev/kusss-to-ics.git"
+  },
+  "laravel-post-plc": {
+    "repo": "AlexanderPoellmann/laravel-post-plc",
+    "checked": "2026-12-26",
+    "kind": "source",
+    "command": "git clone https://github.com/AlexanderPoellmann/laravel-post-plc.git"
+  },
+  "loxone-wallbox-reporter": {
+    "repo": "anlx-sw/loxone-wallbox-reporter",
+    "checked": "2026-12-26",
+    "kind": "source",
+    "command": "git clone https://github.com/anlx-sw/loxone-wallbox-reporter.git"
   },
   "made-in-austria": {
     "repo": "IonicaBizau/made-in-austria",
@@ -271,6 +752,15 @@
     "kind": "source",
     "command": "git clone https://github.com/tommasodesantis/Make_Vienna_Cool.git"
   },
+  "marktguru-cli-mcp": {
+    "repo": "udondan/marktguru",
+    "checked": "2026-12-26",
+    "kind": "package",
+    "command": "npx @udondan/marktguru",
+    "registry": "npm",
+    "page": "https://www.npmjs.com/package/@udondan/marktguru",
+    "version": "1.4.2"
+  },
   "martas-magpys-automated-real-time-acquisition-system": {
     "repo": "geomagpy/MARTAS",
     "checked": "2026-12-23",
@@ -278,6 +768,37 @@
     "command": "pip install git+https://github.com/geomagpy/MARTAS",
     "registry": "GitHub",
     "page": "https://github.com/geomagpy/MARTAS"
+  },
+  "matheworkout": {
+    "repo": "Dosenpfand/matheworkout",
+    "checked": "2026-12-26",
+    "kind": "source",
+    "command": "git clone https://github.com/Dosenpfand/matheworkout.git"
+  },
+  "matricula-mcp": {
+    "repo": "ianderso/matricula-mcp",
+    "checked": "2026-12-26",
+    "kind": "package",
+    "command": "pip install matricula-mcp",
+    "registry": "PyPI",
+    "page": "https://pypi.org/project/matricula-mcp/",
+    "version": "0.1.0"
+  },
+  "matricula-online-scraper": {
+    "repo": "lsg551/matricula-online-scraper",
+    "checked": "2026-12-26",
+    "kind": "package",
+    "command": "pip install git+https://github.com/lsg551/matricula-online-scraper",
+    "registry": "GitHub",
+    "page": "https://github.com/lsg551/matricula-online-scraper"
+  },
+  "mcp-austrian-firmenbuch": {
+    "repo": "fat-operator/mcp-austrian-firmenbuch",
+    "checked": "2026-12-26",
+    "kind": "package",
+    "command": "pip install git+https://github.com/fat-operator/mcp-austrian-firmenbuch",
+    "registry": "GitHub",
+    "page": "https://github.com/fat-operator/mcp-austrian-firmenbuch"
   },
   "mcp-scotty": {
     "repo": "StefanOOEOrg/mcp-scotty",
@@ -299,11 +820,32 @@
     "kind": "source",
     "command": "git clone https://github.com/mpwg/metro.git"
   },
+  "mila-mitgliederplattform": {
+    "repo": "MILA-Wien/mila-server",
+    "checked": "2026-12-26",
+    "kind": "source",
+    "command": "git clone https://github.com/MILA-Wien/mila-server.git"
+  },
   "mmm-viennatransit": {
     "repo": "bastianferch/MMM-ViennaTransit",
     "checked": "2026-12-24",
     "kind": "source",
     "command": "git clone https://github.com/bastianferch/MMM-ViennaTransit.git"
+  },
+  "mopidy-orfradio": {
+    "repo": "mopidy/mopidy-orfradio",
+    "checked": "2026-12-26",
+    "kind": "package",
+    "command": "pip install mopidy-orfradio",
+    "registry": "PyPI",
+    "page": "https://pypi.org/project/mopidy-orfradio/",
+    "version": "3.0.0"
+  },
+  "muell-rush": {
+    "repo": "akojif/muell-rush",
+    "checked": "2026-12-26",
+    "kind": "source",
+    "command": "git clone https://github.com/akojif/muell-rush.git"
   },
   "naechtigungsprognose-fuer-oesterreichische-tourismusregionen": {
     "repo": "kan-jr/Naechtigungsprognose",
@@ -311,11 +853,38 @@
     "kind": "source",
     "command": "git clone https://github.com/kan-jr/Naechtigungsprognose.git"
   },
+  "netz-noe-smart-meter": {
+    "repo": "phiilu/netz-noe-smartmeter",
+    "checked": "2026-12-26",
+    "kind": "home-assistant",
+    "registry": "HACS",
+    "page": "https://my.home-assistant.io/redirect/hacs_repository/?owner=phiilu&repository=netz-noe-smartmeter&category=integration"
+  },
+  "netznoe-smartmeterportal-api": {
+    "repo": "schue30/NetzNoe-SmartmeterPortal-Api",
+    "checked": "2026-12-26",
+    "kind": "package",
+    "command": "pip install git+https://github.com/schue30/NetzNoe-SmartmeterPortal-Api",
+    "registry": "GitHub",
+    "page": "https://github.com/schue30/NetzNoe-SmartmeterPortal-Api"
+  },
+  "ngx-idat-sign": {
+    "repo": "terrexgroup/ngx-idat-sign",
+    "checked": "2026-12-26",
+    "kind": "source",
+    "command": "git clone https://github.com/terrexgroup/ngx-idat-sign.git"
+  },
   "node-wili": {
     "repo": "idleberg/node-wili",
     "checked": "2026-12-24",
     "kind": "source",
     "command": "git clone https://github.com/idleberg/node-wili.git"
+  },
+  "odoo-partner-firmenbuch-at": {
+    "repo": "Alex0176/odoo-partner-firmenbuch-at",
+    "checked": "2026-12-26",
+    "kind": "source",
+    "command": "git clone https://github.com/Alex0176/odoo-partner-firmenbuch-at.git"
   },
   "oebb-hafas": {
     "repo": "derhuerst/oebb-hafas",
@@ -325,7 +894,7 @@
   },
   "oebb-mcp-server": {
     "repo": "slettmayer/oebb-mcp-server",
-    "checked": "2026-12-25",
+    "checked": "2026-12-26",
     "kind": "package",
     "command": "pip install oebb-mcp-server",
     "registry": "PyPI",
@@ -344,11 +913,26 @@
     "kind": "source",
     "command": "git clone https://github.com/maikischa/Oeffi.git"
   },
+  "oeffi-quiz": {
+    "repo": "r7d9Y/ubahnquiz",
+    "checked": "2026-12-26",
+    "kind": "source",
+    "command": "git clone https://github.com/r7d9Y/ubahnquiz.git"
+  },
   "oeffimonitor": {
     "repo": "Metalab/oeffimonitor",
     "checked": "2026-12-23",
     "kind": "source",
     "command": "git clone https://github.com/Metalab/oeffimonitor.git"
+  },
+  "oenb-python-paket": {
+    "repo": "franzmohr/oenb-py",
+    "checked": "2026-12-26",
+    "kind": "package",
+    "command": "pip install oenb",
+    "registry": "PyPI",
+    "page": "https://pypi.org/project/oenb/",
+    "version": "0.1.0"
   },
   "open-einsatzmonitor": {
     "repo": "maxibvh/open-einsatzmonitor",
@@ -375,6 +959,20 @@
     "kind": "source",
     "command": "git clone https://github.com/JannikHerter/openwebmap.git"
   },
+  "orf-on-kodi": {
+    "repo": "s0faking/plugin.video.orftvthek",
+    "checked": "2026-12-26",
+    "kind": "source",
+    "command": "git clone https://github.com/s0faking/plugin.video.orftvthek.git"
+  },
+  "parlamentplattform": {
+    "repo": "parlamentplattform/parlamentplattform",
+    "checked": "2026-12-26",
+    "kind": "package",
+    "command": "pip install git+https://github.com/parlamentplattform/parlamentplattform",
+    "registry": "GitHub",
+    "page": "https://github.com/parlamentplattform/parlamentplattform"
+  },
   "pdf-over": {
     "repo": "a-sit/PDF-Over",
     "checked": "2026-12-23",
@@ -389,14 +987,32 @@
     "registry": "GitHub",
     "page": "https://github.com/NoName1805/Perron"
   },
+  "ph-ebinterface": {
+    "repo": "phax/ph-ebinterface",
+    "checked": "2026-12-26",
+    "kind": "source",
+    "command": "git clone https://github.com/phax/ph-ebinterface.git"
+  },
+  "php-fon-webservices": {
+    "repo": "CSoellinger/php-fon-webservices",
+    "checked": "2026-12-26",
+    "kind": "source",
+    "command": "git clone https://github.com/CSoellinger/php-fon-webservices.git"
+  },
   "pi": {
     "repo": "earendil-works/pi",
-    "checked": "2026-12-25",
+    "checked": "2026-12-26",
     "kind": "package",
     "command": "npx @earendil-works/pi-coding-agent",
     "registry": "npm",
     "page": "https://www.npmjs.com/package/@earendil-works/pi-coding-agent",
-    "version": "1.11.0"
+    "version": "1.12.0"
+  },
+  "pida": {
+    "repo": "a-sit/pida",
+    "checked": "2026-12-26",
+    "kind": "source",
+    "command": "git clone https://github.com/a-sit/pida.git"
   },
   "pixoo-wiener-linien": {
     "repo": "christianwirth1-sudo/Pixoo16_ESP32_Wiener_Linien",
@@ -426,17 +1042,60 @@
     "registry": "GitHub",
     "page": "https://github.com/sandraschi/publictransport-mcp"
   },
+  "pv-management-ha": {
+    "repo": "hoizi89/pv_management",
+    "checked": "2026-12-26",
+    "kind": "home-assistant",
+    "registry": "HACS",
+    "page": "https://my.home-assistant.io/redirect/hacs_repository/?owner=hoizi89&repository=pv_management&category=integration"
+  },
+  "pvlex": {
+    "repo": "SPSC-TUGraz/pvlex",
+    "checked": "2026-12-26",
+    "kind": "package",
+    "command": "pip install git+https://github.com/SPSC-TUGraz/pvlex",
+    "registry": "GitHub",
+    "page": "https://github.com/SPSC-TUGraz/pvlex"
+  },
+  "pylottosimu": {
+    "repo": "MarkusHackspacher/pyLottoSimu",
+    "checked": "2026-12-26",
+    "kind": "package",
+    "command": "pip install git+https://github.com/MarkusHackspacher/pyLottoSimu",
+    "registry": "GitHub",
+    "page": "https://github.com/MarkusHackspacher/pyLottoSimu"
+  },
   "python-zamg": {
     "repo": "killer0071234/python-zamg",
     "checked": "2026-12-25",
     "kind": "source",
     "command": "git clone https://github.com/killer0071234/python-zamg.git"
   },
+  "qes-oidc": {
+    "repo": "kleberbaum/qes-oidc",
+    "checked": "2026-12-26",
+    "kind": "source",
+    "command": "git clone https://github.com/kleberbaum/qes-oidc.git"
+  },
+  "rabatt-mcp": {
+    "repo": "Samxel/rabatt-mcp",
+    "checked": "2026-12-26",
+    "kind": "package",
+    "command": "pip install git+https://github.com/Samxel/rabatt-mcp",
+    "registry": "GitHub",
+    "page": "https://github.com/Samxel/rabatt-mcp"
+  },
   "raspberry-pi-dashboard": {
     "repo": "RaederDev/iot-display",
     "checked": "2026-12-23",
     "kind": "source",
     "command": "git clone https://github.com/RaederDev/iot-display.git"
+  },
+  "relay-esign-bundle": {
+    "repo": "digital-blueprint/relay-esign-bundle",
+    "checked": "2026-12-26",
+    "kind": "source",
+    "command": "git clone https://github.com/digital-blueprint/relay-esign-bundle.git"
   },
   "remote-sensing-crop-forecast": {
     "repo": "philkas97/remote-sensing-crop-forecast",
@@ -451,6 +1110,14 @@
     "checked": "2026-12-23",
     "kind": "source",
     "command": "git clone https://github.com/madebyarthouse/rental-monitor.git"
+  },
+  "renting-in-vienna": {
+    "repo": "AthomsG/renting-in-vienna",
+    "checked": "2026-12-26",
+    "kind": "package",
+    "command": "pip install git+https://github.com/AthomsG/renting-in-vienna",
+    "registry": "GitHub",
+    "page": "https://github.com/AthomsG/renting-in-vienna"
   },
   "ris-austria-mcp-server": {
     "repo": "cyanheads/ris-austria-mcp-server",
@@ -468,12 +1135,18 @@
   },
   "ris-mcp-server-honeyfield": {
     "repo": "Honeyfield-Org/ris-mcp-ts",
-    "checked": "2026-12-25",
+    "checked": "2026-12-26",
     "kind": "package",
     "command": "npx ris-mcp-ts",
     "registry": "npm",
     "page": "https://www.npmjs.com/package/ris-mcp-ts",
     "version": "1.10.0"
+  },
+  "rksv-web-prueftool": {
+    "repo": "SynCore-Systems/rksvWebPrueftool",
+    "checked": "2026-12-26",
+    "kind": "source",
+    "command": "git clone https://github.com/SynCore-Systems/rksvWebPrueftool.git"
   },
   "route-card-widget-wla-route-card-widget": {
     "repo": "iaver/WLA-route-card-widget",
@@ -487,11 +1160,56 @@
     "kind": "source",
     "command": "git clone https://github.com/rtr-ai/aia-rag.git"
   },
+  "schnapslet": {
+    "repo": "heinrichelsigan/schnapslet",
+    "checked": "2026-12-26",
+    "kind": "source",
+    "command": "git clone https://github.com/heinrichelsigan/schnapslet.git"
+  },
   "schulfinder": {
     "repo": "entttom/SchulFinder",
     "checked": "2026-12-23",
     "kind": "source",
     "command": "git clone https://github.com/entttom/SchulFinder.git"
+  },
+  "schulwahl-enns": {
+    "repo": "BG-BRG-Enns/school-allocation",
+    "checked": "2026-12-26",
+    "kind": "source",
+    "command": "git clone https://github.com/BG-BRG-Enns/school-allocation.git"
+  },
+  "shopsmart-ai": {
+    "repo": "IvanSytnik/shopsmart-ai",
+    "checked": "2026-12-26",
+    "kind": "source",
+    "command": "git clone https://github.com/IvanSytnik/shopsmart-ai.git"
+  },
+  "smart-meter-vie-local": {
+    "repo": "tofuSCHNITZEL/home-assistant-smart-meter-vie-local",
+    "checked": "2026-12-26",
+    "kind": "home-assistant",
+    "registry": "HACS",
+    "page": "https://my.home-assistant.io/redirect/hacs_repository/?owner=tofuSCHNITZEL&repository=home-assistant-smart-meter-vie-local&category=integration"
+  },
+  "smartmeter-austria-kundenschnittstelle": {
+    "repo": "r00tat/smartmeter_homeassistant_burgenland",
+    "checked": "2026-12-26",
+    "kind": "home-assistant",
+    "registry": "HACS",
+    "page": "https://my.home-assistant.io/redirect/hacs_repository/?owner=r00tat&repository=smartmeter_homeassistant_burgenland&category=integration"
+  },
+  "smartmeter2shelly": {
+    "repo": "maikischa/smartmeter2shelly-wiener-netze",
+    "checked": "2026-12-26",
+    "kind": "source",
+    "command": "git clone https://github.com/maikischa/smartmeter2shelly-wiener-netze.git"
+  },
+  "sonnenfenster-eda-portal": {
+    "repo": "joergzambo/ha-eda-portal",
+    "checked": "2026-12-26",
+    "kind": "home-assistant",
+    "registry": "HACS",
+    "page": "https://my.home-assistant.io/redirect/hacs_repository/?owner=joergzambo&repository=ha-eda-portal&category=integration"
   },
   "statcuber": {
     "repo": "statistikat/STATcubeR",
@@ -509,17 +1227,50 @@
     "registry": "GitHub",
     "page": "https://github.com/DV155/Statistik-Austria-MCP-Server"
   },
+  "steuer-skill": {
+    "repo": "neubauerwilli/steuer-skill",
+    "checked": "2026-12-26",
+    "kind": "source",
+    "command": "git clone https://github.com/neubauerwilli/steuer-skill.git"
+  },
+  "stromnetz-graz-smartmeter": {
+    "repo": "mgorfer/ha-stromnetz-graz-smartmeter",
+    "checked": "2026-12-26",
+    "kind": "home-assistant",
+    "registry": "HACS",
+    "page": "https://my.home-assistant.io/redirect/hacs_repository/?owner=mgorfer&repository=ha-stromnetz-graz-smartmeter&category=integration"
+  },
   "subregion-derivation": {
     "repo": "Geosphere-Austria/subregion-derivation",
     "checked": "2026-12-23",
     "kind": "source",
     "command": "git clone https://github.com/Geosphere-Austria/subregion-derivation.git"
   },
+  "sunny-hems": {
+    "repo": "wkampich/sunny-hems",
+    "checked": "2026-12-26",
+    "kind": "source",
+    "command": "git clone https://github.com/wkampich/sunny-hems.git"
+  },
+  "sv-lotse": {
+    "repo": "STORM0090/sv-lotse",
+    "checked": "2026-12-26",
+    "kind": "package",
+    "command": "pip install git+https://github.com/STORM0090/sv-lotse",
+    "registry": "GitHub",
+    "page": "https://github.com/STORM0090/sv-lotse"
+  },
   "sv-und-steuer-rechner": {
     "repo": "hundert11/sv-steuer-rechner",
     "checked": "2026-12-25",
     "kind": "source",
     "command": "git clone https://github.com/hundert11/sv-steuer-rechner.git"
+  },
+  "svs-steuer-rechner": {
+    "repo": "chris-lep/svs-steuer-rechner",
+    "checked": "2026-12-26",
+    "kind": "source",
+    "command": "git clone https://github.com/chris-lep/svs-steuer-rechner.git"
   },
   "switch-tram-display": {
     "repo": "sorrovvs/switch-tram-display",
@@ -540,6 +1291,18 @@
     "registry": "HACS",
     "page": "https://my.home-assistant.io/redirect/hacs_repository/?owner=rolandzeiner&repository=tankstellen-austria&category=integration"
   },
+  "tarock-koenigrufen": {
+    "repo": "Octocodist/Tarock",
+    "checked": "2026-12-26",
+    "kind": "source",
+    "command": "git clone https://github.com/Octocodist/Tarock.git"
+  },
+  "tasmota-td3511-netz-ooe": {
+    "repo": "Charly-2/Tasmota-TD3511-MBus",
+    "checked": "2026-12-26",
+    "kind": "source",
+    "command": "git clone https://github.com/Charly-2/Tasmota-TD3511-MBus.git"
+  },
   "time-space-maps": {
     "repo": "martinvolk91/time-space-maps",
     "checked": "2026-12-24",
@@ -551,6 +1314,26 @@
     "checked": "2026-12-23",
     "kind": "source",
     "command": "git clone https://github.com/moritzgloeckl/time-to-leave.git"
+  },
+  "tinetz-smartmeter-dl": {
+    "repo": "alexruetz/tinetz-smartmeter-dl",
+    "checked": "2026-12-26",
+    "kind": "source",
+    "command": "git clone https://github.com/alexruetz/tinetz-smartmeter-dl.git"
+  },
+  "tiss-overhaul": {
+    "repo": "Eletronitar/TISS-Overhaul",
+    "checked": "2026-12-26",
+    "kind": "source",
+    "command": "git clone https://github.com/Eletronitar/TISS-Overhaul.git"
+  },
+  "tiss-tuwel-cli": {
+    "repo": "spheppner/tiss-tuwel-cli",
+    "checked": "2026-12-26",
+    "kind": "package",
+    "command": "pip install git+https://github.com/spheppner/tiss-tuwel-cli",
+    "registry": "GitHub",
+    "page": "https://github.com/spheppner/tiss-tuwel-cli"
   },
   "trmnl-plugin-wienerlinien": {
     "repo": "johannesnagl/trmnl-plugin-wienerlinien",
@@ -575,6 +1358,18 @@
     "checked": "2026-12-24",
     "kind": "source",
     "command": "git clone https://github.com/johannesmutter95/ttgo-departure-board.git"
+  },
+  "tucal": {
+    "repo": "NerLOR/tucal",
+    "checked": "2026-12-26",
+    "kind": "source",
+    "command": "git clone https://github.com/NerLOR/tucal.git"
+  },
+  "tuwel-archiver": {
+    "repo": "Dominic-Leidenfrost/tuwel-archiver",
+    "checked": "2026-12-26",
+    "kind": "source",
+    "command": "git clone https://github.com/Dominic-Leidenfrost/tuwel-archiver.git"
   },
   "vienna-eink-departure-board": {
     "repo": "PherricOxide/vienna-eink-departure-board",
@@ -632,17 +1427,35 @@
     "kind": "source",
     "command": "git clone https://github.com/Peym4n/viennaflow-app.git"
   },
+  "voro-tree-qa": {
+    "repo": "MR73BIIO/voro-tree-qa",
+    "checked": "2026-12-26",
+    "kind": "source",
+    "command": "git clone https://github.com/MR73BIIO/voro-tree-qa.git"
+  },
   "weckplan": {
     "repo": "DerRealeHier/WeckPlan",
     "checked": "2026-12-24",
     "kind": "source",
     "command": "git clone https://github.com/DerRealeHier/WeckPlan.git"
   },
+  "westirol-skikarte": {
+    "repo": "octdobre/westirol",
+    "checked": "2026-12-26",
+    "kind": "source",
+    "command": "git clone https://github.com/octdobre/westirol.git"
+  },
   "wien-infoscreen": {
     "repo": "funkekaiser/wien-infoscreen",
     "checked": "2026-12-24",
     "kind": "source",
     "command": "git clone https://github.com/funkekaiser/wien-infoscreen.git"
+  },
+  "wien-ticker-echtzeit-abfahrten-der-wiener-linien-als-desktop": {
+    "repo": "bkubinszky/wien-ticker",
+    "checked": "2026-12-26",
+    "kind": "source",
+    "command": "git clone https://github.com/bkubinszky/wien-ticker.git"
   },
   "wiener-abfahrten-alexa": {
     "repo": "FelixKyven/wiener-abfahrten",
@@ -721,6 +1534,26 @@
     "registry": "HACS",
     "page": "https://my.home-assistant.io/redirect/hacs_repository/?owner=DarwinsBuddy&repository=WienerNetzeSmartmeter&category=integration"
   },
+  "willhaben-cli": {
+    "repo": "tomLadder/willhaben-cli",
+    "checked": "2026-12-26",
+    "kind": "source",
+    "command": "git clone https://github.com/tomLadder/willhaben-cli.git"
+  },
+  "willhaben-mcp-samxel": {
+    "repo": "Samxel/willhaben-mcp",
+    "checked": "2026-12-26",
+    "kind": "package",
+    "command": "pip install git+https://github.com/Samxel/willhaben-mcp",
+    "registry": "GitHub",
+    "page": "https://github.com/Samxel/willhaben-mcp"
+  },
+  "willmap": {
+    "repo": "karatemuffin/willmap",
+    "checked": "2026-12-26",
+    "kind": "source",
+    "command": "git clone https://github.com/karatemuffin/willmap.git"
+  },
   "wlcli": {
     "repo": "Oqaan/wlcli",
     "checked": "2026-12-23",
@@ -740,6 +1573,14 @@
     "checked": "2026-12-25",
     "kind": "source",
     "command": "git clone https://github.com/appusidharthan/wohnfinder.git"
+  },
+  "wohnkompass-oss": {
+    "repo": "SwitchmanPlay/wohnkompass-oss",
+    "checked": "2026-12-26",
+    "kind": "package",
+    "command": "pip install git+https://github.com/SwitchmanPlay/wohnkompass-oss",
+    "registry": "GitHub",
+    "page": "https://github.com/SwitchmanPlay/wohnkompass-oss"
   },
   "xlstm": {
     "repo": "NX-AI/xlstm",

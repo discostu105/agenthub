@@ -1,0 +1,34 @@
+id: offenevergaben
+name: OffeneVergaben
+type: project
+summary: OffeneVergaben ist der Quellcode einer Plattform, die offene Vergabedaten österreichischer Behörden und staatlicher Unternehmen sammelt, aggregiert, analysiert und visualisiert. Damit lassen sich Auftragsvergaben über 50.000 EUR nachvollziehen und auswerten.
+provider:
+  name: Forum Informationsfreiheit
+  level: community
+commercial: false
+ai: false
+urls:
+  home: https://github.com/Forum-Informationsfreiheit/OffeneVergaben
+  repo: https://github.com/Forum-Informationsfreiheit/OffeneVergaben
+access:
+  auth: unknown
+  license: BSD-2-Clause
+region: AT
+tags:
+  - vergabe
+  - open-data
+  - transparenz
+  - öffentliche-aufträge
+keywords:
+  - public procurement
+  - tender data
+  - procurement analysis
+  - austria
+  - open government
+  - contract awards
+  - data visualisation
+  - transparency
+provenance:
+  source: github
+  generated: llm
+  added: 2026-12-26

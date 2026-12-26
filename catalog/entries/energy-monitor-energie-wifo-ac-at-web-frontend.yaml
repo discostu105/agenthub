@@ -1,0 +1,37 @@
+id: energy-monitor-energie-wifo-ac-at-web-frontend
+name: Energy Monitor (energie.wifo.ac.at) Web-Frontend
+type: project
+summary: Frontend des Energy Monitor, der Strom-, Gas-, Öl-, Kohle-, Emissions- und Mobilitätsdaten in Diagrammen zeigt. Mit dem Code lässt sich die Seite lokal betreiben und eigene Diagramme aus Parquet- und CSV-Daten mit gen-vis bauen.
+provider:
+  name: Johannes Schmidt und energy-monitor (WIFO)
+  level: forschung
+commercial: false
+ai: false
+urls:
+  home: https://energie.wifo.ac.at
+  repo: https://github.com/energy-monitor/web
+access:
+  auth: none
+  formats:
+    - parquet
+    - csv
+    - json
+region: AT
+tags:
+  - energie
+  - monitor
+  - visualisierung
+  - wifo
+keywords:
+  - energy monitor
+  - energy dashboard
+  - energy data visualization
+  - electricity
+  - gas prices
+  - emissions
+  - vue.js frontend
+  - open source
+provenance:
+  source: github
+  generated: llm
+  added: 2026-12-26

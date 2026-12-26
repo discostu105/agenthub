@@ -1,0 +1,39 @@
+id: vienna-pulse-vlad-dancea
+name: Vienna Pulse
+type: project
+summary: Live-Karte des Wiener Öffi-Netzes mit Haltestellen, heute verkehrenden Linien, Fahrzeugen nach Fahrplan und nächsten Abfahrten. Basiert auf dem GTFS-Feed und der Echtzeit-API der Wiener Linien, das Backend liefert GeoJSON und JSON.
+provider:
+  name: vlad-dancea
+  level: community
+commercial: false
+ai: false
+urls:
+  home: https://github.com/vlad-dancea/vienna-pulse-v2
+  repo: https://github.com/vlad-dancea/vienna-pulse-v2
+access:
+  auth: none
+  license: MIT
+  formats:
+    - GeoJSON
+    - JSON
+    - GTFS
+region: Wien
+tags:
+  - öffi
+  - gtfs
+  - echtzeit
+  - karte
+  - wien
+keywords:
+  - vienna transit map
+  - live departures
+  - public transport map
+  - gtfs
+  - wiener linien
+  - realtime transit
+  - transit visualization
+  - vehicle positions
+provenance:
+  source: github
+  generated: llm
+  added: 2026-12-26

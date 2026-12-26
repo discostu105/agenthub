@@ -1,0 +1,38 @@
+id: oeffi-quiz-r7d9y
+name: Öffi-Quiz
+type: project
+summary: Ein Kartenquiz zu U-Bahn-, S-Bahn-, Straßenbahn- und Badner-Bahn-Stationen in Wien und Umland, gebaut mit Vue 3 und Vite. Es braucht kein Backend und keinen API-Schlüssel und lässt sich lokal starten oder über GitHub Pages veröffentlichen.
+provider:
+  name: r7d9Y
+  level: community
+commercial: false
+ai: false
+urls:
+  home: https://r7d9y.github.io/oeffi-quiz/
+  repo: https://github.com/r7d9Y/oeffi-quiz
+access:
+  auth: none
+  license: GPL-3.0
+  formats:
+    - SVG
+    - GTFS
+region: Wien
+tags:
+  - quiz
+  - öffis
+  - wien
+  - u-bahn
+  - vue
+keywords:
+  - vienna quiz
+  - public transport quiz
+  - metro map game
+  - u-bahn quiz
+  - transit map
+  - s-bahn
+  - geography game
+  - vue 3 app
+provenance:
+  source: github
+  generated: llm
+  added: 2026-12-26

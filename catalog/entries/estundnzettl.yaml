@@ -1,0 +1,36 @@
+id: estundnzettl
+name: eStundnzettl
+type: project
+summary: Kostenlose Android-App zur Zeiterfassung, die Stunden, Pausen und Fahrten offline erfasst und Stundenzettel als PDF exportiert. Der Quellcode steht unter MIT-Lizenz; ein optionaler Abgleich läuft über Google Drive oder Nextcloud.
+provider:
+  name: kAInerlei Plan (Markus Kainer)
+  level: community
+commercial: false
+ai: false
+urls:
+  home: https://kainer.co.at/projekte/estundnzettl/
+  repo: https://github.com/D3rPaPaH0d3n/eStundnzettl
+access:
+  auth: none
+  license: MIT
+  formats:
+    - pdf
+region: Steiermark
+tags:
+  - android
+  - zeiterfassung
+  - stundenzettel
+  - kotlin
+keywords:
+  - time tracking
+  - timesheet
+  - work hours
+  - pdf export
+  - offline app
+  - android app
+  - nextcloud
+  - google drive
+provenance:
+  source: github
+  generated: llm
+  added: 2026-12-26

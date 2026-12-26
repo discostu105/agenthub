@@ -1,0 +1,36 @@
+id: wetterwarte-light-fuer-shuttleberg-com
+name: Wetterwarte Light für shuttleberg.com
+type: project
+summary: Einbau-Widget für shuttleberg.com mit stündlich aktualisierten Wetter-, Schneebericht- und Lawinendaten für Gäste. Die Quellen sind GeoSphere Austria, Open-Meteo Open Data und der Lawinenwarndienst Salzburg.
+provider:
+  name: Absolutpark-Shuttleberg
+  level: unternehmen
+commercial: true
+ai: false
+urls:
+  home: https://github.com/Absolutpark-Shuttleberg/sb-wetter
+  repo: https://github.com/Absolutpark-Shuttleberg/sb-wetter
+access:
+  auth: none
+  formats:
+    - json
+    - javascript
+region: Salzburg
+tags:
+  - wetter
+  - skigebiet
+  - lawinen
+  - widget
+keywords:
+  - weather widget
+  - snow report
+  - avalanche bulletin
+  - ski resort
+  - weather forecast
+  - open-meteo
+  - home integration
+  - salzburg
+provenance:
+  source: github
+  generated: llm
+  added: 2026-12-26

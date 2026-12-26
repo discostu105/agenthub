@@ -1,0 +1,36 @@
+id: ha-austrian-air-quality
+name: ha-austrian-air-quality
+type: project
+summary: Home-Assistant-Integration, die Luftqualitätsmessungen aus Österreich vom Umweltbundesamt einliest und als Sensoren bereitstellt. Mit den Werten lassen sich Dashboards, Benachrichtigungen und Automatisierungen zu Feinstaub, Ozon oder NO₂ bauen.
+provider:
+  name: karlrt
+  level: community
+commercial: false
+ai: false
+urls:
+  home: https://github.com/karlrt/ha-austrian-air-quality
+  repo: https://github.com/karlrt/ha-austrian-air-quality
+access:
+  auth: none
+  license: Apache-2.0
+  formats:
+    - json
+region: AT
+tags:
+  - luftqualitaet
+  - home-assistant
+  - umweltbundesamt
+  - air-quality
+keywords:
+  - air quality
+  - pm10
+  - ozone
+  - home assistant
+  - smart home
+  - feinstaub
+  - no2
+  - eaqi
+provenance:
+  source: github
+  generated: llm
+  added: 2026-12-26

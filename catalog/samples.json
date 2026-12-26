@@ -6,6 +6,13 @@
     "text": "{\n  \"ResponseData\": {\n    \"Description\": \"(EU) Nr. 543/2013\\n---------------------------------------------------\\nArticle 16.1.b Actual aggregated generation per type\",\n    \"ValueColumns\": [\n      {\n        \"InternalName\": \"B19\"\n      },\n      {\n        \"InternalName\": \"B16\"\n      },\n      {\n        \"InternalName\": \"B01\"\n      },\n      {\n        \"InternalName\": \"B04\"\n      },\n      {\n        \"InternalName\": \"B05\"\n      },\n      {\n        \"InternalName\": \"B06\"\n      },\n      {\n        \"InternalName\": \"B09\"",
     "cut": true
   },
+  "aufstiegshilfen-tirol": {
+    "url": "https://services3.arcgis.com/hG7UfxX49PQ8XkXh/arcgis/rest/services/Aufstiegshilfen/FeatureServer/0/query?where=1%3D1&outFields=*&resultRecordCount=1&f=geojson",
+    "fetched": "2026-12-26T10:15:06.401Z",
+    "format": "JSON",
+    "text": "{\n  \"type\": \"FeatureCollection\",\n  \"properties\": {\n    \"exceededTransferLimit\": true\n  },\n  \"features\": [\n    {\n      \"type\": \"Feature\",\n      \"id\": 1,\n      \"geometry\": {\n        \"type\": \"LineString\",\n        \"coordinates\": [\n          \"…\"\n        ]\n      },\n      \"properties\": {\n        \"STAND\": 1675339614000,\n        \"OBJECTID\": 1,\n        \"OBJEKT\": \"SCHL\",\n        \"UPDATETIMESTAMP\": 1775341868000,\n        \"STAETTE_ID\": 292,\n        \"STAETTE_NAME\": \"Galtwiesenlift\",\n        \"ANLAGE_NAME\": null,\n        \"ATTR_SCHRAEGELAENGE\": 425,",
+    "cut": true
+  },
   "awattar-at": {
     "url": "https://api.awattar.at/v1/marketdata",
     "fetched": "2026-12-21T20:50:46.384Z",
@@ -18,6 +25,27 @@
     "fetched": "2026-12-21T20:50:46.384Z",
     "format": "XML",
     "text": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<Capabilities xmlns=\"http://www.opengis.net/wmts/1.0\" xmlns:ows=\"http://www.opengis.net/ows/1.1\" xmlns:xlink=\"http://www.w3.org/1999/xlink\" xmlns:xsi=\"http://w…\n<ows:ServiceIdentification>\n<ows:Title>basemap.at</ows:Title>\n<ows:Abstract>basemap.at ist eine Rasterkarte in Form eines vorgenerierten Kachel-Caches,\n     in der Web Mercator Auxiliary Sphere und damit kompatibel zu den g&#x00E4;ngigen weltweiten \n     Basiskarten wie beispielsweise jenen von OpenStreetMap, Google Maps und Bing Maps.\n    </ows:Abstract>\n<ows:ServiceType>OGC WMTS</ows:ServiceType>\n<ows:ServiceTypeVersion>1.0.0</ows:ServiceTypeVersion>\n<ows:Fees>none</ows:Fees>\n<ows:AccessConstraints>https://www.basemap.at</ows:AccessConstraints>\n</ows:ServiceIdentification>\n<ows:ServiceProvider>\n<ows:ProviderName>City of Vienna</ows:ProviderName>\n<ows:ProviderSite xlink:href=\"https://www.wien.gv.at/viennagis\"/>\n<ows:ServiceContact>\n<ows:ContactInfo>\n<ows:Address>\n<ows:City>Vienna</ows:City>\n<ows:Country>Austria</ows:Country>\n<ows:ElectronicMailAddress>viennagis@post.wien.gv.at</ows:ElectronicMailAddress>\n</ows:Address>\n</ows:ContactInfo>",
+    "cut": true
+  },
+  "basg-vertriebseinschraenkungen": {
+    "url": "https://www.basg.gv.at/fileadmin/uploadVERE/VertriebseinschraenkungenASP.xml",
+    "fetched": "2026-12-26T10:15:06.401Z",
+    "format": "XML",
+    "text": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<VEASP xmlns:vc=\"http://www.w3.org/2007/XMLSchema-versioning\" xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\" xsi:noNamespaceSchemaLocation=\"veasp.xsd\">\n<Meta version=\"1\" countryScope=\"AUT\" producedOn=\"2026-12-26T02:00:13\">\n<Author>AGES</Author>\n<Notes>\n</Notes>\n<MD5sum>AD842AC942069E7E7C300CD22A40871D</MD5sum>\n</Meta>\n<Packungen>\n<Packung PZN=\"3508325\" Zulassungsnummer=\"1-26756\" Datum_Meldung=\"2026-04-09\" Datum_letzte_Aenderung=\"2026-07-08\" Beginn_Vertriebseinschraenkung=\"2026-04-10\">\n<Bezeichnung_Arzneispezialitaet>Grazax 75.000 SQ-T - Lyophilisat zur sublingualen Anwendung</Bezeichnung_Arzneispezialitaet>\n<Status>eingeschränkt verfügbar</Status>\n<Staerke>75000</Staerke>\n<Unit>SQ-T</Unit>\n<ATCCodes>V01AA02</ATCCodes>\n<Darreichungsform>Lyophilisat zur sublingualen Anwendung</Darreichungsform>\n<Parallelexportverbot>Ja</Parallelexportverbot>\n<Packungsgroesse>30</Packungsgroesse>\n<Packungseinheit>Stück</Packungseinheit>\n<Packungscontainer>Schachtel, Blisterpackung</Packungscontainer>\n<Packungsbeschreibung>30 (3 x 10) Stück in Aluminiumblisterstreifen mit entfernbarer Aluminiumfolie</Packungsbeschreibung>",
+    "cut": true
+  },
+  "biodiversitaetsatlas": {
+    "url": "https://biocache.biodiversityatlas.at/ws/occurrences/search?q=Marmota%20marmota&pageSize=1",
+    "fetched": "2026-12-26T10:15:06.401Z",
+    "format": "JSON",
+    "text": "{\n  \"pageSize\": 1,\n  \"startIndex\": 0,\n  \"totalRecords\": 7100,\n  \"sort\": \"score\",\n  \"dir\": \"asc\",\n  \"status\": \"OK\",\n  \"occurrences\": [\n    {\n      \"uuid\": \"20f1e345-75fd-4003-9bf3-84a0a71fa660\",\n      \"occurrenceID\": \"1137145175\",\n      \"dataHubUid\": [\n        \"dh0\",\n        \"dh5\"\n      ],\n      \"institutionUid\": \"in4\",\n      \"raw_institutionCode\": \"HNS\",\n      \"institutionName\": \"Haus der Natur Salzburg\",\n      \"collectionUid\": \"co2\",\n      \"raw_collectionCode\": \"BDDB_HNS\",\n      \"collectionName\": \"Biodiversitätsdatenbank Salzburg\",\n      \"raw_catalogNumber\": \"BD963F45-D2D3-48CE-8172-68049AB86775\",\n      \"taxonConceptID\": \"735R2\",\n      \"occurrenceYear\": 1325376000000,",
+    "cut": true
+  },
+  "cert-at-feeds": {
+    "url": "https://www.cert.at/cert-at.de.warnings.rss_2.0.xml",
+    "fetched": "2026-12-26T10:15:06.401Z",
+    "format": "XML",
+    "text": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<rss xmlns:dc=\"http://purl.org/dc/elements/1.1/\" version=\"2.0\">\n<channel>\n<title>CERT.at - Warnungen</title>\n<link>https://www.cert.at</link>\n<description>Dieser Feed beinhaltet alle Warnungen von www.CERT.at</description>\n<item>\n<title>Weitere kritische Sicherheitslücke in Microsoft Internet Information Services (IIS) - aktiv ausgenutzt - Updates verfügbar</title>\n<link>https://www.cert.at/de/warnungen/2026/12/weitere-kritische-sicherheitslucke-in-microsoft-internet-information-services-iis-aktiv-ausgenutzt-updates-verfu…\n<description>&lt;p class=&quot;block&quot;&gt;11. Dezember 2026&lt;/p&gt;&#13;\n&lt;h2 class=&quot;block&quot;&gt;Beschreibung&lt;/h2&gt;&#13;\n&lt;p class=&quot;block&quot;&gt;Microsoft hat au&amp;szlig;erhalb des regul&amp;auml;ren Patch-Zyklus Sicherheitsupdates f&amp;uuml;r eine Schwachstelle in de…\n&lt;p class=&quot;block&quot;&gt;CVE-Nummer(n):&amp;nbsp;CVE-2026-105519&lt;/p&gt;&#13;\n&lt;p class=&quot;block&quot;&gt;CVSS Base Score: 8.1&lt;/p&gt;&#13;\n&lt;h2 class=&quot;block&quot;&gt;Auswirkungen&lt;/h2&gt;&#13;",
     "cut": true
   },
   "data-gv-at": {
@@ -53,6 +81,13 @@
     "fetched": "2026-12-21T21:53:26.026Z",
     "format": "JSON",
     "text": "{\n  \"license_info\": \"CC BY 4.0 (creativecommons.org/licenses/by/4.0) from Bundesnetzagentur | SMARD.de\",\n  \"unix_seconds\": [\n    1797807600,\n    1797808500,\n    1797809400,\n    1797810300,\n    1797811200,\n    1797812100,\n    1797813000,\n    1797813900,\n    1797814800,\n    1797815700,\n    1797816600,\n    1797817500,\n    1797818400,\n    1797819300,\n    1797820200,\n    1797821100,\n    1797822000,\n    1797822900,\n    1797823800,\n    1797824700,\n    1797825600,",
+    "cut": true
+  },
+  "gbif-austria": {
+    "url": "https://api.gbif.org/v1/occurrence/search?country=AT&limit=1",
+    "fetched": "2026-12-26T10:15:06.401Z",
+    "format": "JSON",
+    "text": "{\n  \"offset\": 0,\n  \"limit\": 1,\n  \"endOfRecords\": false,\n  \"count\": 20134757,\n  \"results\": [\n    {\n      \"key\": 5937961378,\n      \"datasetKey\": \"6ac3f774-d9fb-4796-b3e9-92bf6c81c084\",\n      \"publishingOrgKey\": \"bb646dff-a905-4403-a49b-6d378c2cf0d9\",\n      \"datasetCategory\": [\n        \"CitizenScience\"\n      ],\n      \"installationKey\": \"36cae45c-1983-48be-9cf9-0672c4a60612\",\n      \"hostingOrganizationKey\": \"bb646dff-a905-4403-a49b-6d378c2cf0d9\",\n      \"publishingCountry\": \"DE\",\n      \"protocol\": \"BIOCASE\",\n      \"lastCrawled\": \"2026-11-25T22:33:40.092+00:00\",\n      \"lastParsed\": \"2026-11-26T00:14:19.683+00:00\",\n      \"crawlId\": 447,\n      \"extensions\": {},\n      \"basisOfRecord\": \"HUMAN_OBSERVATION\",\n      \"occurrenceStatus\": \"DETECTED\",\n      \"classifications\": {",
     "cut": true
   },
   "geosphere-data-hub": {
@@ -130,6 +165,13 @@
     "fetched": "2026-12-21T20:50:46.384Z",
     "format": "JSON",
     "text": "{\n  \"openapi\": \"3.0.1\",\n  \"info\": {\n    \"title\": \"\",\n    \"description\": \"\",\n    \"contact\": {\n      \"name\": \"Land Oberösterreich, Abteilung Informationstechnologie\",\n      \"url\": \"https://www.land-oberoesterreich.gv.at\",\n      \"email\": \"it.post@ooe.gv.at\"\n    },\n    \"version\": \"\"\n  },\n  \"servers\": [\n    {\n      \"url\": \"https://e-gov.ooe.gv.at/at.gv.ooe.ogd2-ckan/\"\n    }\n  ],\n  \"tags\": [\n    {\n      \"name\": \"LandOOE OGD API\",\n      \"externalDocs\": {\n        \"description\": \"Find out more in the Documentation here: \",\n        \"url\": \"../ckan-docu.html\"\n      }",
+    "cut": true
+  },
+  "lawinen-wetterstationen": {
+    "url": "https://static.avalanche.report/weather_stations/stations.geojson",
+    "fetched": "2026-12-26T10:15:06.401Z",
+    "format": "JSON",
+    "text": "{\n  \"features\": [\n    {\n      \"id\": \"01766df3-cdec-b653-3d29-9a1acf03a479\",\n      \"geometry\": {\n        \"coordinates\": [\n          11.132125,\n          47.243247,\n          2419\n        ],\n        \"type\": \"Point\"\n      },\n      \"properties\": {\n        \"LD\": 767.6,\n        \"LT\": 1.2,\n        \"LT_MAX\": 1.2,\n        \"LT_MIN\": -1.9,\n        \"LWD-Region\": \"AT-07-09 Grieskogelgruppe\",\n        \"N24\": 0,\n        \"N48\": 0,\n        \"N6\": 0,\n        \"N72\": 0,\n        \"RH\": 84,\n        \"TD\": -1.196,",
     "cut": true
   },
   "lfrz-inspire-geodienste": {
@@ -249,6 +291,13 @@
     "fetched": "2026-12-21T20:50:46.384Z",
     "format": "JSON",
     "text": "{\n  \"type\": \"FeatureCollection\",\n  \"features\": [\n    {\n      \"type\": \"Feature\",\n      \"id\": \"SCHULEN_2024_25.101010\",\n      \"geometry\": {\n        \"type\": \"Point\",\n        \"coordinates\": [\n          1840679.837,\n          6081590.74\n        ]\n      },\n      \"geometry_name\": \"geom\",\n      \"properties\": {\n        \"SKZ\": \"101010\",\n        \"GMNR\": \"10101\",\n        \"GEMNAME\": \"Eisenstadt\",\n        \"BEZEICHNUNG\": \"Schule für allgemeine Gesundheits- und Krankenpflege - Expositur Eisenstadt\",\n        \"ERHALTER\": \"öffentl.\",\n        \"TYP\": \"GKS\"\n      },\n      \"bbox\": [\n        1840679.837,",
+    "cut": true
+  },
+  "snowgrid-klima": {
+    "url": "https://dataset.api.hub.geosphere.at/v1/grid/historical/snowgrid_cl-v2-1d-1km?parameters=snow_depth&start=2026-12-20T00:00&end=2026-12-20T00:00&bbox=47.2,11.3,47.22,11.33&output_format=geojson",
+    "fetched": "2026-12-26T10:15:06.401Z",
+    "format": "JSON",
+    "text": "{\n  \"media_type\": \"application/json\",\n  \"type\": \"FeatureCollection\",\n  \"version\": \"v1\",\n  \"timestamps\": [\n    \"2026-12-20T00:00+00:00\"\n  ],\n  \"features\": [\n    {\n      \"type\": \"Feature\",\n      \"geometry\": {\n        \"type\": \"Point\",\n        \"coordinates\": [\n          11.306328773498535,\n          47.207557678222656\n        ]\n      },\n      \"properties\": {\n        \"parameters\": {\n          \"snow_depth\": {\n            \"name\": \"total snow depth\",\n            \"unit\": \"m\",\n            \"data\": [\n              0.39",
     "cut": true
   },
   "statistik-austria-regionale-gliederungen": {

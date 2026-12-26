@@ -174,5 +174,29 @@
   "https://github.com/JohannesHenz/mmam-public": {
     "reason": "Modell: Student coursework project from FH Technikum Wien, which the source describes as homework-style rather than a maintained public tool",
     "date": "2026-12-25"
+  },
+  "https://github.com/WienerLinienGH/WienerLinien": {
+    "reason": "Modell: source too thin: only a repository name and a one-line description 'WienerLinien-Contact' with no stated functionality, licence or documentation",
+    "date": "2026-12-26"
+  },
+  "https://github.com/alexisforestier/H5temperature": {
+    "reason": "Modell: No clear relation to Austria: a scientific GUI tool for diamond anvil cell temperature analysis; 'Wien' refers to the Wien (Wien's law) formula, not Vienna.",
+    "date": "2026-12-26"
+  },
+  "https://github.com/PROJEKTIONISTEN-GmbH/netex-rs": {
+    "reason": "Modell: Allgemeines europäisches NeTEx-Werkzeug; Österreich ist nur eines von über zehn unterstützten Ländern und kein klarer Österreichbezug",
+    "date": "2026-12-26"
+  },
+  "https://github.com/sletuffe/OpenHikingMap": {
+    "reason": "Modell: Globale Wander-Kartenstil ohne klaren Österreich-Bezug; Österreich taucht nur als eine von vielen Höhendatenquellen in der Danksagung auf",
+    "date": "2026-12-26"
+  },
+  "https://github.com/Sodi22/vienna-air-weather-1992-2024": {
+    "reason": "Modell: Personal homework repository for a TU Wien course (Intro to Research Data Management), not a maintained software project, API or data service",
+    "date": "2026-12-26"
+  },
+  "https://github.com/py-Alti/geosphere_weather-app": {
+    "reason": "Modell: Abschlussprojekt eines Diplomlehrgangs (Hausarbeit-Charakter), kein eigenständiges Werkzeug oder Datenangebot",
+    "date": "2026-12-26"
   }
 }

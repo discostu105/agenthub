@@ -1,0 +1,37 @@
+id: wienerlinien
+name: wienerlinien
+type: project
+summary: Python- und R-Funktionen, die Echtzeit-Abfahrten der Wiener Linien über die Monitor-API für eine Haltestelle abrufen. Damit lassen sich Abfahrtsanzeigen oder Skripte mit Countdown für Wiener Haltestellen bauen.
+provider:
+  name: nandomgu
+  level: community
+commercial: false
+ai: false
+urls:
+  home: https://github.com/nandomgu/wienerlinien
+  repo: https://github.com/nandomgu/wienerlinien
+access:
+  auth: unknown
+  license: GPL-3.0
+  formats:
+    - csv
+region: Wien
+tags:
+  - wiener-linien
+  - öffis
+  - abfahrten
+  - python
+  - r
+keywords:
+  - public transport
+  - departures
+  - vienna
+  - realtime
+  - stop id
+  - transit
+  - monitor api
+  - countdown
+provenance:
+  source: github
+  generated: llm
+  added: 2026-12-26
