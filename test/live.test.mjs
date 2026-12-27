@@ -1,7 +1,13 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { handleRpc } from '../mcp/worker.mjs';
-import { LIVE_TOOLS, clearLiveCache, parseCsv, matchStations, nearestStation, shapeForecast, shapeRisHit, htmlToText, shapePrices, registerNumbers } from '../mcp/live.mjs';
+import { LIVE_TOOLS } from '../mcp/live.mjs';
+import { registerNumbers } from '../mcp/live/companies.mjs';
+import { shapePrices } from '../mcp/live/electricity.mjs';
+import { nearestStation, shapeForecast } from '../mcp/live/geosphere.mjs';
+import { shapeRisHit, htmlToText } from '../mcp/live/ris.mjs';
+import { clearLiveCache } from '../mcp/live/shared.mjs';
+import { parseCsv, matchStations } from '../mcp/live/wiener-linien.mjs';
 
 // Shortened copies of real answers from the three services.
 const STATIONS_CSV = '\uFEFFDIVA;PlatformText;Municipality;MunicipalityID;Longitude;Latitude\r\n60200196;Bösendorfer Str., Karlsplatz;Wien;49000001;16.3705923;48.2012967\r\n60200657;Karlsplatz;Wien;49000001;16.3689484;48.2009554\r\n60201184;Schottentor;Wien;49000001;16.3620;48.2140\r\n';

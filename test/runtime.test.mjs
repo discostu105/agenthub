@@ -8,7 +8,7 @@ import { LIVE_TOOLS } from '../mcp/live.mjs';
 import { buildIndex } from '../mcp/search.mjs';
 
 // The entry module has to come first.
-const MODULES = ['mcp/worker.mjs', ...readdirSync('mcp').filter((f) => f.endsWith('.mjs') && f !== 'worker.mjs').map((f) => `mcp/${f}`), 'site/search.js']
+const MODULES = ['mcp/worker.mjs', ...readdirSync('mcp', { recursive: true }).filter((f) => f.endsWith('.mjs') && f !== 'worker.mjs').map((f) => `mcp/${f}`), 'site/search.js']
   .map((path) => ({ type: 'ESModule', path }));
 const CSV = 'DIVA;PlatformText;Municipality;MunicipalityID;Longitude;Latitude\r\n60200657;Karlsplatz;Wien;49000001;16.3689484;48.2009554\r\n';
 const upstream = (request) => {

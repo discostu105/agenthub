@@ -1,6 +1,6 @@
 // Turns the name of a place into the keys Austrian sources ask for. Pure lookup in api/v1/orte.json, no network.
 import { fold } from '../site/search.js';
-import { distanceKm } from './live.mjs';
+import { distanceKm } from './live/shared.mjs';
 
 export const PLACE_TOOLS = [{
   name: 'resolve_place',

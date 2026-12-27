@@ -1,0 +1,63 @@
+// What all live tools share: fetching with a time limit, a size limit and a short cache, and reading arguments.
+// This folder is bundled for Cloudflare: no Node modules here.
+
+const TIMEOUT_MS = 12000;
+const MAX_BYTES = 3 * 1024 * 1024;
+export const MINUTE = 60 * 1000;
+export const cache = new Map();
+export const clearLiveCache = () => cache.clear();
+
+export async function load(url, { ttl, as = 'json', fetchImpl, what, timeout = TIMEOUT_MS }) {
+  const hit = cache.get(url);
+  if (hit && Date.now() - hit.at < ttl) return hit.value;
+  let res;
+  try {
+    // Workers know no redirect: 'error'. With 'manual' a redirect arrives as a 3xx answer and fails the check below.
+    res = await fetchImpl(url, { headers: { accept: as === 'json' ? 'application/json' : '*/*' }, signal: AbortSignal.timeout(timeout), redirect: 'manual' });
+  } catch (err) {
+    console.warn(`${what}: ${err}`);
+    throw new Error(`${what} did not answer (${err.name === 'TimeoutError' ? 'timeout' : 'network error'}). Try again later.`, { cause: err });
+  }
+  if (!res.ok) {
+    // Pass on a short JSON error message (GeoSphere explains bad parameters that way), never an HTML error page.
+    const raw = (await res.text().catch(() => '')).trim();
+    const detail = raw.startsWith('{') ? raw.replace(/\s+/g, ' ').slice(0, 200) : '';
+    throw Object.assign(new Error(`${what} answered HTTP ${res.status}${detail ? `: ${detail}` : ''}`), { status: res.status });
+  }
+  const text = await res.text();
+  if (text.length > MAX_BYTES) throw new Error(`${what} answered with more data than this server passes on.`);
+  let value = text;
+  if (as === 'json') {
+    try { value = JSON.parse(text); } catch { throw new Error(`${what} did not answer with JSON.`); }
+  }
+  return keep(url, value);
+}
+
+export function keep(key, value) {
+  if (cache.size >= 300) cache.delete(cache.keys().next().value);
+  cache.set(key, { at: Date.now(), value });
+  return value;
+}
+
+export const clampInt = (v, min, max, dflt) => Math.min(Math.max(Math.trunc(Number(v)) || dflt, min), max);
+
+// The date in Vienna, as YYYY-MM-DD.
+export const viennaDay = (at = new Date()) => at.toLocaleDateString('sv-SE', { timeZone: 'Europe/Vienna' });
+
+export const list = (v) => (v == null ? [] : Array.isArray(v) ? v : [v]);
+
+export function coords(args) {
+  const lat = Number(args?.lat);
+  const lon = Number(args?.lon);
+  if (args?.lat == null || args?.lon == null || !Number.isFinite(lat) || !Number.isFinite(lon)) throw new Error('lat and lon are required as numbers.');
+  if (lat < 46.2 || lat > 49.1 || lon < 9.4 || lon > 17.3) throw new Error('The point lies outside Austria (lat 46.2 to 49.1, lon 9.4 to 17.3).');
+  return { lat, lon };
+}
+
+export function distanceKm(lat1, lon1, lat2, lon2) {
+  const rad = Math.PI / 180;
+  const a = Math.sin(((lat2 - lat1) * rad) / 2) ** 2 + Math.cos(lat1 * rad) * Math.cos(lat2 * rad) * Math.sin(((lon2 - lon1) * rad) / 2) ** 2;
+  return 12742 * Math.asin(Math.sqrt(a));
+}
+
+export const round = (v, digits = 1) => (typeof v === 'number' && Number.isFinite(v) ? Math.round(v * 10 ** digits) / 10 ** digits : null);
