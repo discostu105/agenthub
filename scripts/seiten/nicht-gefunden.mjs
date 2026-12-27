@@ -14,7 +14,10 @@ export function notFoundPage() {
       root,
       title: 'Hier ist das Licht ausgegangen',
       lede: 'Diese Seite gibt es nicht. Vielleicht wurde der Eintrag archiviert, weil seine Adresse 30 Tage lang nicht erreichbar war.',
-      links: LINKS([['Zum Katalog', `${root}#katalog`], ['Zur Karte', `${root}atlas/`]]),
+      links: LINKS([
+        ['Zum Katalog', `${root}#katalog`],
+        ['Zur Karte', `${root}atlas/`],
+      ]),
       view: { ...viewOf({ place: 'Linz' }), zoom: 2.2, label: 'nicht gefunden' },
       body: '',
     }),

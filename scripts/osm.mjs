@@ -12,13 +12,19 @@ const RAW = 'https://wiki.openstreetmap.org/w/index.php?title=Contributors&actio
 const FILE = join(CATALOG, 'osm.json');
 const STATUS = join(CATALOG, 'osm-status.json');
 
-export const OSM_LABEL = { yes: 'Freigegeben', partial: 'Teilweise freigegeben', unclear: 'Unklar, vor einem Import nachfragen', no: 'Keine Freigabe bekannt' };
+export const OSM_LABEL = {
+  yes: 'Freigegeben',
+  partial: 'Teilweise freigegeben',
+  unclear: 'Unklar, vor einem Import nachfragen',
+  no: 'Keine Freigabe bekannt',
+};
 
 // The part of the wiki page about Austria, up to the next country.
 export function austriaSection(wikitext) {
   const start = wikitext.search(/^===\s*\{\{Flag\|Austria\}\}\s*===\s*$/m);
   if (start < 0) return null;
-  const rest = wikitext.slice(start + 3), end = rest.search(/^={2,3}[^=]/m);
+  const rest = wikitext.slice(start + 3),
+    end = rest.search(/^={2,3}[^=]/m);
   return end < 0 ? null : rest.slice(0, end);
 }
 
@@ -26,12 +32,14 @@ export const fingerprint = (text) => createHash('sha256').update(text.replace(/\
 
 export function osmErrors(osm, ids) {
   const problems = [];
-  if (!/^[0-9a-f]{16}$/.test(osm.fingerprint ?? '') || !/^\d{4}-\d\d-\d\d$/.test(osm.reviewed ?? '')) problems.push('osm.json: reviewed oder fingerprint fehlt');
+  if (!/^[0-9a-f]{16}$/.test(osm.fingerprint ?? '') || !/^\d{4}-\d\d-\d\d$/.test(osm.reviewed ?? ''))
+    problems.push('osm.json: reviewed oder fingerprint fehlt');
   for (const [id, v] of Object.entries(osm.entries)) {
     if (!ids.has(id)) problems.push(`osm.json: unbekannter Eintrag "${id}"`);
     if (!OSM_LABEL[v.state]) problems.push(`osm.json: ${id} hat keinen gültigen state`);
     if (v.state !== 'no' && !v.note) problems.push(`osm.json: ${id} braucht eine note`);
-    if (['yes', 'partial'].includes(v.state) && !v.proof?.startsWith('https://')) problems.push(`osm.json: ${id} ist freigegeben, aber ohne Beleg`);
+    if (['yes', 'partial'].includes(v.state) && !v.proof?.startsWith('https://'))
+      problems.push(`osm.json: ${id} ist freigegeben, aber ohne Beleg`);
   }
   return problems;
 }
@@ -56,9 +64,14 @@ if (isMain(import.meta.url)) {
     if (!res.ok) throw new Error(`HTTP ${res.status}`);
     const section = austriaSection(await res.text());
     if (!section) throw new Error('Abschnitt über Österreich nicht gefunden');
-    const now = fingerprint(section), next = nextStatus(osm, status, now, today());
+    const now = fingerprint(section),
+      next = nextStatus(osm, status, now, today());
     writeJson(STATUS, next);
-    console.log(next.changed ? `::warning::Die OSM-Liste für Österreich hat sich geändert (${now}). catalog/osm.json neu prüfen.` : 'OSM-Liste unverändert.');
+    console.log(
+      next.changed
+        ? `::warning::Die OSM-Liste für Österreich hat sich geändert (${now}). catalog/osm.json neu prüfen.`
+        : 'OSM-Liste unverändert.',
+    );
   } catch (e) {
     console.log(`::warning::OSM-Liste nicht lesbar (${e.message}), der vorige Stand bleibt.`);
   }

@@ -13,17 +13,36 @@ import { placeFinder } from './gemeinden.mjs';
 const OUT = join(ROOT, 'index');
 const MAX_AGE_DAYS = 7;
 // What the search API has to deliver for one row.
-export const FIELDS = 'id,title,description,publisher.name,catalog.id,keywords.label,categories.id,issued,modified,distributions.access_url,distributions.download_url,distributions.format,distributions.license';
+export const FIELDS =
+  'id,title,description,publisher.name,catalog.id,keywords.label,categories.id,issued,modified,distributions.access_url,distributions.download_url,distributions.format,distributions.license';
 
 const first = (v) => (Array.isArray(v) ? v : [v]).filter((x) => typeof x === 'string' && x.trim());
-export const german = (t) => (typeof t === 'string' ? t : t?.de ?? Object.values(t ?? {})[0] ?? '');
+export const german = (t) => (typeof t === 'string' ? t : (t?.de ?? Object.values(t ?? {})[0] ?? ''));
 // Many datasets still link to plain http. The rules for public addresses are the same.
 export const isPublicUrl = (url) => isPublicHttpsUrl(String(url).replace(/^http:/i, 'https:'));
 
 // The portal writes the same format in several ways, and leaves it out for one file in sixteen.
 const FORMATS = {
-  'ESRI SHAPE': 'SHP', SHAPE: 'SHP', SHAPEFILE: 'SHP', 'EXCEL XLSX': 'XLSX', 'EXCEL XLS': 'XLS', 'PLAIN TEXT': 'TXT', GEOPACKAGE: 'GPKG', JPEG: 'JPG', TIF: 'TIFF', HTM: 'HTML', XHTML: 'HTML', SHTML: 'HTML', 'POWERPOINT PPTX': 'PPTX',
-  'XYZ CHEMICAL FILE': 'XYZ', 'WORD DOCX': 'DOCX', 'WORD DOC': 'DOC', DBASE: 'DBF', 'ATOM FEED': 'ATOM', 'RSS FEED': 'RSS', 'CSV-DATEI': 'CSV',
+  'ESRI SHAPE': 'SHP',
+  SHAPE: 'SHP',
+  SHAPEFILE: 'SHP',
+  'EXCEL XLSX': 'XLSX',
+  'EXCEL XLS': 'XLS',
+  'PLAIN TEXT': 'TXT',
+  GEOPACKAGE: 'GPKG',
+  JPEG: 'JPG',
+  TIF: 'TIFF',
+  HTM: 'HTML',
+  XHTML: 'HTML',
+  SHTML: 'HTML',
+  'POWERPOINT PPTX': 'PPTX',
+  'XYZ CHEMICAL FILE': 'XYZ',
+  'WORD DOCX': 'DOCX',
+  'WORD DOC': 'DOC',
+  DBASE: 'DBF',
+  'ATOM FEED': 'ATOM',
+  'RSS FEED': 'RSS',
+  'CSV-DATEI': 'CSV',
 };
 // Endings of programs on a server say nothing about what they deliver.
 const PROGRAMS = new Set(['PHP', 'ASHX', 'ASP', 'ASPX', 'JSP', 'WXE', 'SEARCH']);
@@ -31,8 +50,13 @@ const PROGRAMS = new Set(['PHP', 'ASHX', 'ASP', 'ASPX', 'JSP', 'WXE', 'SEARCH'])
 const CLEAR_ENDINGS = new Set(['ZIP', 'CSV', 'JSON', 'GEOJSON', 'GPKG', 'XLSX', 'XLS', 'XML']);
 export function formatName(label, url = '') {
   const ending = /\.([a-z][a-z0-9]{1,7})$/i.exec(URL.parse(url)?.pathname ?? '')?.[1].toUpperCase();
-  const name = clean(label, 40).toUpperCase().replace(/^\./, '').replace(/\s*\(W[FM]S\)$/, '').replace(/^EXTERNAL$/, '') || (PROGRAMS.has(ending) ? '' : ending);
-  const format = name ? FORMATS[name] ?? name : null;
+  const name =
+    clean(label, 40)
+      .toUpperCase()
+      .replace(/^\./, '')
+      .replace(/\s*\(W[FM]S\)$/, '')
+      .replace(/^EXTERNAL$/, '') || (PROGRAMS.has(ending) ? '' : ending);
+  const format = name ? (FORMATS[name] ?? name) : null;
   return format === 'TXT' && CLEAR_ENDINGS.has(ending) ? ending : format;
 }
 
@@ -85,7 +109,7 @@ export function day(value) {
 
 // The same licence has several addresses: with http, with the language of the page, or as a code of the EU.
 export function licenceUrl(license) {
-  const url = clean(typeof license === 'string' ? license : license?.resource ?? license?.id, 1000);
+  const url = clean(typeof license === 'string' ? license : (license?.resource ?? license?.id), 1000);
   const eu = /\/authority\/licence\/CC_(BY(?:NC|ND|SA)*)_(\d)_(\d)$/.exec(url);
   if (eu) return `https://creativecommons.org/licenses/${eu[1].toLowerCase().match(/../g).join('-')}/${eu[2]}.${eu[3]}/`;
   return url.replace(/^https?:\/\/(?:www\.)?(creativecommons\.org\/.*?)(?:\/(?:deed|legalcode)[.\w-]*)?\/?$/, 'https://$1/') || null;
@@ -134,7 +158,7 @@ export function rowMaker(places, gone = new Set()) {
       herausgeber: known?.name ?? null,
       herausgeber_original: original || null,
       art: kindOf(titel, files),
-      ebene: place ? 'gemeinde' : /^(BH|Bezirkshauptmannschaft) /.test(known?.name) ? 'bezirk' : known?.level ?? null,
+      ebene: place ? 'gemeinde' : /^(BH|Bezirkshauptmannschaft) /.test(known?.name) ? 'bezirk' : (known?.level ?? null),
       gkz: place ? Number(place.code) : null,
       gemeinde: place?.name ?? null,
       land: place?.state ?? known?.land ?? null,
@@ -157,7 +181,8 @@ const SERVICES = new Set(['WMS', 'WMTS', 'WFS']);
 const isService = (f) => SERVICES.has(f.format) || /[?&]service=w(?:ms|mts|fs)\b/i.test(f.url);
 const MAX_LINKS = 3;
 // Marks for the machinery of the EU, on hundreds of datasets that have nothing in common.
-const EMPTY_KEYWORDS = /^(?:hvd|high.?value.?datasets?|national|regional|lokal|inspire(?:identifiziert)?|opendata|open data|ogd|daten|österreich)$/i;
+const EMPTY_KEYWORDS =
+  /^(?:hvd|high.?value.?datasets?|national|regional|lokal|inspire(?:identifiziert)?|opendata|open data|ogd|daten|österreich)$/i;
 
 // Notices, guidelines and tenders that the state publishes as XML. They are texts, but look like data.
 const NOTICES = /^Preiskundmachung|^Kundmachung des|^Metadatensatz zur Kerndaten|^Lieferung von \d|Arbeitsrichtlinie|Verhandlungsschrift/;
@@ -168,13 +193,15 @@ export function bestLinks(files, main = mainFile(files)) {
   const useful = own.filter((f) => isData(f) || isService(f));
   const seen = new Set();
   return [...useful.filter((f) => f.url === main), ...useful.filter((f) => f.format), ...useful, ...own]
-    .filter((f) => !seen.has(f.format) && seen.add(f.format)).slice(0, MAX_LINKS);
+    .filter((f) => !seen.has(f.format) && seen.add(f.format))
+    .slice(0, MAX_LINKS);
 }
 
 // One row of the index in the short form the search needs, or null if it leads to no data.
 export function searchRow(row) {
   const files = row.links.map((url, i) => ({ url, format: row.formate[i] ?? null }));
-  if (!row.titel || row.links_tot || row.art === 'budget' || NOTICES.test(row.titel) || !(row.art === 'daten' || files.some(isService))) return null;
+  if (!row.titel || row.links_tot || row.art === 'budget' || NOTICES.test(row.titel) || !(row.art === 'daten' || files.some(isService)))
+    return null;
   const links = bestLinks(files, row.daten_url);
   return {
     id: row.id,
@@ -193,10 +220,16 @@ export function searchRow(row) {
 // One line per dataset, in a fixed order, so that Git stores only what has changed.
 export const SEARCH_FILE = join(CATALOG, 'datensatzsuche.json');
 export function writeSearchList(rows, date, file = SEARCH_FILE) {
-  const list = rows.map(searchRow).filter(Boolean).sort((a, b) => (a.id < b.id ? -1 : 1));
+  const list = rows
+    .map(searchRow)
+    .filter(Boolean)
+    .sort((a, b) => (a.id < b.id ? -1 : 1));
   // Half of the datasets do not vanish within a week. Then the portal has a problem, and the old list stays.
   const before = readJson(file, { datasets: [] }).datasets.length;
-  if (list.length < before / 2) { console.warn(`Datensatzsuche: nur ${list.length} statt ${before} Datensätze, die alte Liste bleibt.`); return before; }
+  if (list.length < before / 2) {
+    console.warn(`Datensatzsuche: nur ${list.length} statt ${before} Datensätze, die alte Liste bleibt.`);
+    return before;
+  }
   writeFileSync(file, `{"date":${JSON.stringify(date)},"datasets":[\n${list.map((r) => JSON.stringify(r)).join(',\n')}\n]}\n`);
   return list.length;
 }
@@ -218,15 +251,23 @@ const SCHEMA = {
 export function toParquet(rows, date) {
   // Similar rows next to each other compress better, and the same data always gives the same file.
   const key = (r) => `${r.katalog}\t${r.herausgeber}\t${r.titel}\t${r.id}`;
-  const sorted = rows.map((r) => [key(r), r]).sort(([a], [b]) => (a < b ? -1 : a > b ? 1 : 0)).map(([, r]) => r);
-  return Buffer.from(parquetWriteBuffer({
-    columnData: COLUMNS.map(([name]) => ({ name, data: sorted.map((r) => r[name]) })),
-    schema: [{ name: 'root', num_children: COLUMNS.length }, ...COLUMNS.flatMap(([name, type]) => SCHEMA[type](name))],
-    codec: 'ZSTD',
-    compressors: { ZSTD: (bytes) => zstdCompressSync(bytes) },
-    rowGroupSize: 100000,
-    kvMetadata: [{ key: 'stand', value: date }, { key: 'quelle', value: 'data.gv.at, aufbereitet von agenthub.at' }],
-  }));
+  const sorted = rows
+    .map((r) => [key(r), r])
+    .sort(([a], [b]) => (a < b ? -1 : a > b ? 1 : 0))
+    .map(([, r]) => r);
+  return Buffer.from(
+    parquetWriteBuffer({
+      columnData: COLUMNS.map(([name]) => ({ name, data: sorted.map((r) => r[name]) })),
+      schema: [{ name: 'root', num_children: COLUMNS.length }, ...COLUMNS.flatMap(([name, type]) => SCHEMA[type](name))],
+      codec: 'ZSTD',
+      compressors: { ZSTD: (bytes) => zstdCompressSync(bytes) },
+      rowGroupSize: 100000,
+      kvMetadata: [
+        { key: 'stand', value: date },
+        { key: 'quelle', value: 'data.gv.at, aufbereitet von agenthub.at' },
+      ],
+    }),
+  );
 }
 
 // All snapshots that are online, newest first.
@@ -244,7 +285,16 @@ export function writeSnapshot(raws, gone, date, { out = OUT, known = loadSnapsho
   const art = {};
   for (const r of rows) art[r.art] = (art[r.art] ?? 0) + 1;
   const { repo } = readJson(join(ROOT, 'site.config.json'));
-  const snapshot = { date, rows: rows.length, bytes: bytes.length, dead: rows.filter((r) => r.links_tot).length, art, release, file, url: `${repo}/releases/download/${release}/${file}` };
+  const snapshot = {
+    date,
+    rows: rows.length,
+    bytes: bytes.length,
+    dead: rows.filter((r) => r.links_tot).length,
+    art,
+    release,
+    file,
+    url: `${repo}/releases/download/${release}/${file}`,
+  };
   mkdirSync(out, { recursive: true });
   writeFileSync(join(out, file), bytes);
   writeJson(join(out, 'datensaetze.json'), [snapshot, ...known.filter((s) => s.date !== date)]);

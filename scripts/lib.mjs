@@ -61,7 +61,10 @@ export function mergeSubmissions(queue, submissions, max = Infinity) {
   const fresh = [];
   const done = [];
   submissions.forEach((c, i) => {
-    if (!c?.url || keys.has(candidateKey(c.url))) { done.push(i); return; }
+    if (!c?.url || keys.has(candidateKey(c.url))) {
+      done.push(i);
+      return;
+    }
     if (queue.length + fresh.length >= max) return;
     keys.add(candidateKey(c.url));
     fresh.push(c);
@@ -82,7 +85,11 @@ const validateSchema = ajv.compile(readJson(join(CATALOG, 'schema.json')));
 // Hosts that must never be probed or linked: loopback, private ranges, bare IPs.
 export function isPublicHttpsUrl(value) {
   let url;
-  try { url = new URL(value); } catch { return false; }
+  try {
+    url = new URL(value);
+  } catch {
+    return false;
+  }
   if (url.protocol !== 'https:' || url.username || url.password) return false;
   const host = url.hostname.toLowerCase();
   if (!host.includes('.') || host.endsWith('.local') || host.endsWith('.internal')) return false;
@@ -100,7 +107,10 @@ export function entryErrors(entry) {
   for (const [key, value] of Object.entries(entry?.urls ?? {})) {
     if (typeof value === 'string' && !isPublicHttpsUrl(value)) errors.push(`/urls/${key} ist keine öffentliche https-Adresse`);
   }
-  for (const [key, value] of [['test', entry?.api?.test], ['evidence/url', entry?.api?.evidence?.url]]) {
+  for (const [key, value] of [
+    ['test', entry?.api?.test],
+    ['evidence/url', entry?.api?.evidence?.url],
+  ]) {
     if (typeof value === 'string' && !isPublicHttpsUrl(value)) errors.push(`/api/${key} ist keine öffentliche https-Adresse`);
   }
   if (entry?.type === 'api') errors.push(...apiErrors(entry));
@@ -113,7 +123,8 @@ export function apiErrors(entry) {
   const { urls = {}, api } = entry;
   const errors = [];
   if (!api?.evidence) errors.push('/api/evidence fehlt: Woher ist bekannt, dass es die API gibt?');
-  if (!urls.docs && !urls.spec && !api?.endpoint && !api?.test) errors.push('/api braucht Dokumentation, Spezifikation oder eine Adresse zum Aufrufen');
+  if (!urls.docs && !urls.spec && !api?.endpoint && !api?.test)
+    errors.push('/api braucht Dokumentation, Spezifikation oder eine Adresse zum Aufrufen');
   if (!urls.docs && !urls.spec && !api?.docs_note) errors.push('/api/docs_note fehlt: Ohne Dokumentation muss das dabeistehen');
   return errors;
 }
@@ -143,20 +154,32 @@ export function githubRepo(url) {
 }
 
 // A name as the schema allows it. Names end up in HTML, Markdown and texts that agents read, and some come from strangers.
-export const plainName = (value) => String(value ?? '').replace(/["`]/g, "'").replace(/[<>[\]]/g, '').replace(/[\s\p{Cc}]+/gu, ' ').trim();
+export const plainName = (value) =>
+  String(value ?? '')
+    .replace(/["`]/g, "'")
+    .replace(/[<>[\]]/g, '')
+    .replace(/[\s\p{Cc}]+/gu, ' ')
+    .trim();
 
 // Lower case, with umlauts the way addresses write them.
-export const spelledOut = (text) => String(text).toLowerCase().replace(/ä/g, 'ae').replace(/ö/g, 'oe').replace(/ü/g, 'ue').replace(/ß/g, 'ss');
+export const spelledOut = (text) =>
+  String(text).toLowerCase().replace(/ä/g, 'ae').replace(/ö/g, 'oe').replace(/ü/g, 'ue').replace(/ß/g, 'ss');
 
 export function slugify(text) {
   return spelledOut(text)
-    .normalize('NFKD').replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '').slice(0, 60).replace(/-+$/, '');
+    .normalize('NFKD')
+    .replace(/[^a-z0-9]+/g, '-')
+    .replace(/^-+|-+$/g, '')
+    .slice(0, 60)
+    .replace(/-+$/, '');
 }
 
 // A list or object as JSON with one item per line, so a change shows up as such in the history. For use inside a larger file.
 export function itemLines(value) {
   const [open, close] = Array.isArray(value) ? '[]' : '{}';
-  const items = Array.isArray(value) ? value.map((v) => JSON.stringify(v)) : Object.entries(value).map(([k, v]) => `${JSON.stringify(k)}: ${JSON.stringify(v)}`);
+  const items = Array.isArray(value)
+    ? value.map((v) => JSON.stringify(v))
+    : Object.entries(value).map(([k, v]) => `${JSON.stringify(k)}: ${JSON.stringify(v)}`);
   return items.length ? `${open}\n${items.map((item) => `    ${item}`).join(',\n')}\n  ${close}` : open + close;
 }
 

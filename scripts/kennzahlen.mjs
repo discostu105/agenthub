@@ -18,9 +18,17 @@ const SINCE = CENSUS.indexOf(2001);
 const MERGED = { 62280: ['62252', '62267'], 70370: ['70327', '70330', '70341'] };
 
 const table = (csv) => {
-  const [head, ...rows] = csv.replace(/^\uFEFF/, '').trim().split(/\r?\n/).map((l) => l.split(';'));
+  const [head, ...rows] = csv
+    .replace(/^\uFEFF/, '')
+    .trim()
+    .split(/\r?\n/)
+    .map((l) => l.split(';'));
   return (...names) => {
-    const at = names.map((n) => { const i = head.indexOf(n); if (i < 0) throw new Error(`Spalte ${n} fehlt`); return i; });
+    const at = names.map((n) => {
+      const i = head.indexOf(n);
+      if (i < 0) throw new Error(`Spalte ${n} fehlt`);
+      return i;
+    });
     return rows.map((r) => at.map((i) => r[i]));
   };
 };
@@ -34,12 +42,20 @@ export function parseFigures(csv) {
 export function parseBudget(csv) {
   const rows = table(csv)('C-A10-0', 'C-C41-2', 'F-EINWOHNER', 'F-SCHU_SUMME');
   const year = Math.max(...rows.map((r) => Number(r[0].replace('A10-', ''))));
-  return { year, places: Object.fromEntries(rows.filter((r) => r[0] === `A10-${year}` && value(r[2]) && value(r[3]) !== null).map(([, code, people, debt]) => [code, [value(people), value(debt)]])) };
+  return {
+    year,
+    places: Object.fromEntries(
+      rows
+        .filter((r) => r[0] === `A10-${year}` && value(r[2]) && value(r[3]) !== null)
+        .map(([, code, people, debt]) => [code, [value(people), value(debt)]]),
+    ),
+  };
 }
 export function parseHistory(csv) {
   const places = {};
   for (const [area, census, n] of table(csv)('C-GRGEMAKT-0', 'C-H88-0', 'F-ISIS-1')) {
-    const code = area.replace('GRGEMAKT-', ''), i = Number(census.replace('H88-', '')) - 1;
+    const code = area.replace('GRGEMAKT-', ''),
+      i = Number(census.replace('H88-', '')) - 1;
     if (/^\d{5}$/.test(code) && CENSUS[i]) (places[code] ??= CENSUS.map(() => null))[i] = value(n);
   }
   return { places };
@@ -62,8 +78,15 @@ export const ROWS = [
 ];
 
 const mean = (rows, at, weight) => {
-  let sum = 0, all = 0;
-  for (const r of rows) { const w = r?.[at] == null ? 0 : weight(r); if (w > 0) { sum += r[at] * w; all += w; } }
+  let sum = 0,
+    all = 0;
+  for (const r of rows) {
+    const w = r?.[at] == null ? 0 : weight(r);
+    if (w > 0) {
+      sum += r[at] * w;
+      all += w;
+    }
+  }
   return all ? sum / all : null;
 };
 const round = (n, digits) => (n === null || !Number.isFinite(n) ? null : Number(n.toFixed(digits)));
@@ -71,9 +94,16 @@ const round = (n, digits) => (n === null || !Number.isFinite(n) ? null : Number(
 // Everything the pages need, computed once: valueOf(codes, row) for one place or any group of them.
 export function prepare(data, places) {
   const now = new Map(places.map((p) => [p.code, p.population]));
-  const pick = (source, codes) => codes.flatMap((c) => (source[c] ? [source[c]] : (MERGED[c] ?? []).flatMap((o) => (source[o] ? [source[o]] : []))));
+  const pick = (source, codes) =>
+    codes.flatMap((c) => (source[c] ? [source[c]] : (MERGED[c] ?? []).flatMap((o) => (source[o] ? [source[o]] : []))));
   const history = (code) => {
-    const parts = code === '90001' ? pick(data.history, [...now.keys()].filter((c) => c[0] === '9' && c !== '90001')) : pick(data.history, [code]);
+    const parts =
+      code === '90001'
+        ? pick(
+            data.history,
+            [...now.keys()].filter((c) => c[0] === '9' && c !== '90001'),
+          )
+        : pick(data.history, [code]);
     return parts.length ? CENSUS.map((_, i) => (parts.some((r) => r[i] === null) ? null : parts.reduce((n, r) => n + r[i], 0))) : null;
   };
   function valueOf(codes, row) {
@@ -94,15 +124,28 @@ export function prepare(data, places) {
     const key = `${start}|${row.id}`;
     if (!groups.has(key)) {
       const source = row.id === 'schulden' ? data.budget : row.id === 'wachstum' ? Object.fromEntries(now) : data.figures;
-      groups.set(key, valueOf(Object.keys(source).filter((c) => c !== '90001' && c.startsWith(start)), row));
+      groups.set(
+        key,
+        valueOf(
+          Object.keys(source).filter((c) => c !== '90001' && c.startsWith(start)),
+          row,
+        ),
+      );
     }
     return groups.get(key);
   };
-  const own = new Map(places.map((p) => [p.code, Object.fromEntries(ROWS.map((row) => {
-    // Vienna's budget stands under the code of its first district.
-    if (row.id === 'schulden' && p.code[0] === '9') return [row.id, p.code === '90001' ? valueOf(['90101'], row) : null];
-    return [row.id, p.code === '90001' ? group('9', row) : valueOf([p.code], row)];
-  }))]));
+  const own = new Map(
+    places.map((p) => [
+      p.code,
+      Object.fromEntries(
+        ROWS.map((row) => {
+          // Vienna's budget stands under the code of its first district.
+          if (row.id === 'schulden' && p.code[0] === '9') return [row.id, p.code === '90001' ? valueOf(['90101'], row) : null];
+          return [row.id, p.code === '90001' ? group('9', row) : valueOf([p.code], row)];
+        }),
+      ),
+    ]),
+  );
   const others = (p) => places.filter((o) => o.state === p.state && o.code !== '90001');
   return { data, own, group, history, now, others, alone: (p) => others(p).filter((o) => o.district === p.district).length < 2 };
 }
@@ -110,43 +153,71 @@ export function prepare(data, places) {
 export function figuresOf(p, ready) {
   const { data, own, group, history, now, others, alone } = ready;
   const mine = own.get(p.code);
-  const vienna = p.code[0] === '9', city = p.code === '90001';
-  const columns = city ? [['austria', 'Österreich', '']] : vienna ? [['state', 'Wien', '9']]
-    : [...(alone(p) ? [] : [['district', 'Bezirk', p.code.slice(0, 3)]]), ['state', 'Land', p.code[0]]];
+  const vienna = p.code[0] === '9',
+    city = p.code === '90001';
+  const columns = city
+    ? [['austria', 'Österreich', '']]
+    : vienna
+      ? [['state', 'Wien', '9']]
+      : [...(alone(p) ? [] : [['district', 'Bezirk', p.code.slice(0, 3)]]), ['state', 'Land', p.code[0]]];
   const same = city ? [] : others(p);
   const rows = ROWS.filter((r) => mine[r.id] !== null).map((r) => {
     const values = same.map((o) => own.get(o.code)[r.id]).filter((v) => v !== null);
-    const below = values.filter((v) => v < mine[r.id]).length, above = values.filter((v) => v > mine[r.id]).length;
+    const below = values.filter((v) => v < mine[r.id]).length,
+      above = values.filter((v) => v > mine[r.id]).length;
     return {
-      id: r.id, label: r.label, sub: r.sub, unit: r.unit, year: r.id === 'schulden' ? data.budget_year : r.id === 'wachstum' ? undefined : data.year,
-      value: mine[r.id], ...Object.fromEntries(columns.map(([key, , start]) => [key, group(start, r)])),
+      id: r.id,
+      label: r.label,
+      sub: r.sub,
+      unit: r.unit,
+      year: r.id === 'schulden' ? data.budget_year : r.id === 'wachstum' ? undefined : data.year,
+      value: mine[r.id],
+      ...Object.fromEntries(columns.map(([key, , start]) => [key, group(start, r)])),
       // Of the municipalities in the state (in Vienna: the districts), how many have a lower and how many a higher value
       ...(values.length ? { lower: below, higher: above, compared: values.length } : {}),
     };
   });
   const past = history(p.code);
   return {
-    columns: columns.map(([key, label]) => ({ key, label })), rows,
+    columns: columns.map(([key, label]) => ({ key, label })),
+    rows,
     history: past ? [...past.flatMap((n, i) => (n === null ? [] : [[CENSUS[i], n]])), [Number(data.population_year), now.get(p.code)]] : [],
   };
 }
 
 // What sets the place apart: figures where at least nine tenths of the others lie on one side.
-export const standouts = (rows) => rows.filter((r) => r.compared).map((r) => {
-  const more = r.lower >= r.higher, n = more ? r.lower : r.higher;
-  return { id: r.id, label: r.label, more, share: n / Math.max(1, r.compared - 1) };
-}).filter((s) => s.share >= 0.9).sort((a, b) => b.share - a.share).slice(0, 3);
+export const standouts = (rows) =>
+  rows
+    .filter((r) => r.compared)
+    .map((r) => {
+      const more = r.lower >= r.higher,
+        n = more ? r.lower : r.higher;
+      return { id: r.id, label: r.label, more, share: n / Math.max(1, r.compared - 1) };
+    })
+    .filter((s) => s.share >= 0.9)
+    .sort((a, b) => b.share - a.share)
+    .slice(0, 3);
 
-export const loadFigures = (orte) => { const d = readJson(FILE); return prepare({ ...d, population_year: orte.as_of.slice(0, 4) }, orte.places); };
+export const loadFigures = (orte) => {
+  const d = readJson(FILE);
+  return prepare({ ...d, population_year: orte.as_of.slice(0, 4) }, orte.places);
+};
 
 if (isMain(import.meta.url)) {
   const old = readJson(FILE, { as_of: '' });
   if (process.argv.includes('--force') || !old.as_of || Date.now() - Date.parse(old.as_of) >= 30 * DAY) {
     try {
-      const [figures, budget, history] = await Promise.all([fetchBody(BASE + FILES.figures, 'text').then(parseFigures), fetchBody(BASE + FILES.budget, 'text').then(parseBudget), fetchBody(BASE + FILES.history, 'text').then(parseHistory)]);
-      for (const [name, part] of Object.entries({ figures, budget, history })) if (Object.keys(part.places).length < 2000) throw new Error(`${FILES[name]}: nur ${Object.keys(part.places).length} Gemeinden`);
+      const [figures, budget, history] = await Promise.all([
+        fetchBody(BASE + FILES.figures, 'text').then(parseFigures),
+        fetchBody(BASE + FILES.budget, 'text').then(parseBudget),
+        fetchBody(BASE + FILES.history, 'text').then(parseHistory),
+      ]);
+      for (const [name, part] of Object.entries({ figures, budget, history }))
+        if (Object.keys(part.places).length < 2000) throw new Error(`${FILES[name]}: nur ${Object.keys(part.places).length} Gemeinden`);
       const sorted = (o) => itemLines(Object.fromEntries(Object.entries(o).sort(([a], [b]) => a.localeCompare(b))));
-      writeFileSync(FILE, `{
+      writeFileSync(
+        FILE,
+        `{
   "as_of": "${today()}",
   "year": ${figures.year},
   "budget_year": ${budget.year},
@@ -154,8 +225,11 @@ if (isMain(import.meta.url)) {
   "figures": ${sorted(figures.places)},
   "budget": ${sorted(budget.places)},
   "history": ${sorted(history.places)}
-}\n`);
+}\n`,
+      );
       console.log(`Kennzahlen ${figures.year}, Schulden ${budget.year} für ${Object.keys(figures.places).length} Gemeinden gelesen.`);
-    } catch (err) { console.log(`Kennzahlen nicht erneuert: ${err.message}`); }
+    } catch (err) {
+      console.log(`Kennzahlen nicht erneuert: ${err.message}`);
+    }
   } else console.log(`Kennzahlen vom ${old.as_of} sind aktuell.`);
 }

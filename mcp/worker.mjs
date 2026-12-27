@@ -22,13 +22,27 @@ const CORS = {
 const TOOLS = [
   {
     name: 'search_catalog',
-    description: 'Find Austrian public APIs, open-data services and projects for a task. Takes whole questions in German or English, e.g. "electricity price tomorrow" or "Wettervorhersage Graz". Best match first; a hit may name live_tools of this server that answer directly, tested_calls that get_entry describes, and matching_resources (datasets, map layers, endpoints) inside the source. matching_datasets are single datasets of data.gv.at on the topic; search_resources finds more of them. If match is "weak", nothing covers the question: missing names the words that were not found.',
+    description:
+      'Find Austrian public APIs, open-data services and projects for a task. Takes whole questions in German or English, e.g. "electricity price tomorrow" or "Wettervorhersage Graz". Best match first; a hit may name live_tools of this server that answer directly, tested_calls that get_entry describes, and matching_resources (datasets, map layers, endpoints) inside the source. matching_datasets are single datasets of data.gv.at on the topic; search_resources finds more of them. If match is "weak", nothing covers the question: missing names the words that were not found.',
     inputSchema: {
       type: 'object',
       properties: {
-        query: { type: 'string', description: 'What you need, in German or English. A place (Wien, Tyrol) favours sources for it and keeps nationwide ones. Empty returns the top entries.' },
-        type: { type: 'string', enum: ['api', 'data-service', 'building-block', 'project', 'product'], description: '"building-block": open-source projects with a free licence and recent changes, each with an install command where one exists.' },
-        auth: { type: 'string', enum: ['none', 'api-key', 'registration'], description: 'Only entries with this kind of access; "none" means usable right away.' },
+        query: {
+          type: 'string',
+          description:
+            'What you need, in German or English. A place (Wien, Tyrol) favours sources for it and keeps nationwide ones. Empty returns the top entries.',
+        },
+        type: {
+          type: 'string',
+          enum: ['api', 'data-service', 'building-block', 'project', 'product'],
+          description:
+            '"building-block": open-source projects with a free licence and recent changes, each with an install command where one exists.',
+        },
+        auth: {
+          type: 'string',
+          enum: ['none', 'api-key', 'registration'],
+          description: 'Only entries with this kind of access; "none" means usable right away.',
+        },
         ai_only: { type: 'boolean', description: 'Only entries about AI or built for AI agents, such as MCP servers.' },
         limit: { type: 'integer', minimum: 1, maximum: 50, default: 10 },
       },
@@ -36,11 +50,16 @@ const TOOLS = [
   },
   {
     name: 'search_resources',
-    description: 'Search single datasets, map layers and API endpoints, in German or English, e.g. "Flächenwidmung Linz", "drinking fountains", "Hochwasser HQ100". Covers the catalogued sources and every dataset of the national portal data.gv.at that leads to data. Datasets come with files (download or service addresses), license, date of the last change and publisher. Of yearly editions you get the newest, unless the query names a year. If match is "weak", nothing covers the query: missing names the words that were not found.',
+    description:
+      'Search single datasets, map layers and API endpoints, in German or English, e.g. "Flächenwidmung Linz", "drinking fountains", "Hochwasser HQ100". Covers the catalogued sources and every dataset of the national portal data.gv.at that leads to data. Datasets come with files (download or service addresses), license, date of the last change and publisher. Of yearly editions you get the newest, unless the query names a year. If match is "weak", nothing covers the query: missing names the words that were not found.',
     inputSchema: {
       type: 'object',
       properties: {
-        query: { type: 'string', description: 'What the dataset or layer is about, in a few words. A place (Wien, Tyrol) or a year narrows it down. Best match first.' },
+        query: {
+          type: 'string',
+          description:
+            'What the dataset or layer is about, in a few words. A place (Wien, Tyrol) or a year narrows it down. Best match first.',
+        },
         entry_id: { type: 'string', description: 'Limit the search to one catalog entry.' },
         limit: { type: 'integer', minimum: 1, maximum: 100, default: 10 },
       },
@@ -49,7 +68,8 @@ const TOOLS = [
   },
   {
     name: 'get_entry',
-    description: 'Get one catalog entry with URLs, access details, how to call the API, status, and what it builds on / is used by. Many APIs have `calls`: ready requests with parameters, a filled-in example, the fields of the answer and whether the last daily test worked, plus `pitfalls`. Read both before you call an API.',
+    description:
+      'Get one catalog entry with URLs, access details, how to call the API, status, and what it builds on / is used by. Many APIs have `calls`: ready requests with parameters, a filled-in example, the fields of the answer and whether the last daily test worked, plus `pitfalls`. Read both before you call an API.',
     inputSchema: { type: 'object', properties: { id: { type: 'string' } }, required: ['id'] },
   },
   {
@@ -89,27 +109,47 @@ export function searchCatalog(index, resources, args = {}, datasets = null) {
   const good = covers(hits);
   if (!good) hits = hits.slice(0, FEW);
   const inside = new Map();
-  if (query) for (const { r } of engine.resources(query, resources, { limit: 200 })) {
-    const [entry, , name, title] = resources[r];
-    const list = inside.get(entry) ?? inside.set(entry, []).get(entry);
-    if (list.length < 3) list.push(title || name);
-  }
+  if (query)
+    for (const { r } of engine.resources(query, resources, { limit: 200 })) {
+      const [entry, , name, title] = resources[r];
+      const list = inside.get(entry) ?? inside.set(entry, []).get(entry);
+      if (list.length < 3) list.push(title || name);
+    }
   // Whoever asks for software or for one kind of entry does not want datasets.
-  const single = datasets && query && !args.ai_only && [undefined, '', 'data-service'].includes(args.type) && !engine.read(query).wantsSoftware
-    ? datasets.search(query, { limit: FEW }).filter((h) => h.cover >= GOOD).map(({ n }) => { const { name, title, publisher, updated, page } = datasets.row(n); return { name, title, publisher, updated, page }; }) : [];
+  const single =
+    datasets && query && !args.ai_only && [undefined, '', 'data-service'].includes(args.type) && !engine.read(query).wantsSoftware
+      ? datasets
+          .search(query, { limit: FEW })
+          .filter((h) => h.cover >= GOOD)
+          .map(({ n }) => {
+            const { name, title, publisher, updated, page } = datasets.row(n);
+            return { name, title, publisher, updated, page };
+          })
+      : [];
   const lost = nowhere(hits);
-  const more = single.length ? ' matching_datasets fit, search_resources gives their files and licences.' : ' Try search_resources for single datasets and map layers, or the topic in one or two words.';
+  const more = single.length
+    ? ' matching_datasets fit, search_resources gives their files and licences.'
+    : ' Try search_resources for single datasets and map layers, or the topic in one or two words.';
   return {
     match: hits.length && !good ? 'weak' : undefined,
     results: hits.map(({ doc, missing }) => ({ ...result(doc), matching_resources: inside.get(doc.id), missing: some(missing) })),
     matching_datasets: some(single),
-    hint: !hits.length ? `Nothing in the catalog fits.${single.length ? more : ' Try the topic in one or two words, or leave out type, auth and ai_only.'}`
-      : good ? undefined : `No entry covers this question${lost.length ? `, nothing found for ${quoted(lost)}` : ''}. The results fit only a part of it.${more}`,
+    hint: !hits.length
+      ? `Nothing in the catalog fits.${single.length ? more : ' Try the topic in one or two words, or leave out type, auth and ai_only.'}`
+      : good
+        ? undefined
+        : `No entry covers this question${lost.length ? `, nothing found for ${quoted(lost)}` : ''}. The results fit only a part of it.${more}`,
   };
 }
 
 // Datasets of an entry are named by their id at data.gv.at.
-const plain = ([entry_id, kind, name, title]) => ({ entry_id, kind, name, title, page: kind === 'dataset' && /^[0-9a-f]{8}-/.test(name) ? datasetPage(name) : undefined });
+const plain = ([entry_id, kind, name, title]) => ({
+  entry_id,
+  kind,
+  name,
+  title,
+  page: kind === 'dataset' && /^[0-9a-f]{8}-/.test(name) ? datasetPage(name) : undefined,
+});
 
 /** @param {any} index @param {any[]} resources @param {{ query?: string, entry_id?: string, limit?: number }} [args] @param {any} [datasets] */
 export function searchResources(index, resources, { query = '', entry_id, limit } = {}, datasets = null) {
@@ -126,7 +166,12 @@ export function searchResources(index, resources, { query = '', entry_id, limit 
   const good = covers(hits);
   if (!good) hits = hits.slice(0, FEW);
   const lost = nowhere(hits);
-  const entries = entry_id ? [] : engine.entries({ query: text, limit: FEW }).filter((h) => h.cover >= GOOD).map(({ doc }) => ({ id: doc.id, name: doc.name }));
+  const entries = entry_id
+    ? []
+    : engine
+        .entries({ query: text, limit: FEW })
+        .filter((h) => h.cover >= GOOD)
+        .map(({ doc }) => ({ id: doc.id, name: doc.name }));
   const elsewhere = `${entries.length ? ' matching_entries are whole sources on the topic, see get_entry.' : ''} The file ${PARQUET} lists all datasets of data.gv.at including budgets and documents, for SQL with DuckDB.`;
   return {
     match: hits.length && !good ? 'weak' : undefined,
@@ -136,8 +181,11 @@ export function searchResources(index, resources, { query = '', entry_id, limit 
       return { entry_id: entry, entry_name: names.get(entry), ...rest, other_editions: editions || undefined, missing: some(missing) };
     }),
     matching_entries: some(entries),
-    hint: !hits.length ? `Nothing fits. Try the topic in one or two words.${elsewhere}`
-      : good ? undefined : `No dataset, layer or endpoint covers this query${lost.length ? `, nothing found for ${quoted(lost)}` : ''}. The results fit only a part of it.${elsewhere}`,
+    hint: !hits.length
+      ? `Nothing fits. Try the topic in one or two words.${elsewhere}`
+      : good
+        ? undefined
+        : `No dataset, layer or endpoint covers this query${lost.length ? `, nothing found for ${quoted(lost)}` : ''}. The results fit only a part of it.${elsewhere}`,
   };
 }
 
@@ -147,7 +195,10 @@ function logged(found, args, feedback) {
   const words = missingWords(args.query);
   if (!feedback || !words.length) return found;
   feedback.note(words);
-  return { ...found, hint: `${found.hint} The single words of this search were counted, unpublished and without any data about you, to find out what is missing.` };
+  return {
+    ...found,
+    hint: `${found.hint} The single words of this search were counted, unpublished and without any data about you, to find out what is missing.`,
+  };
 }
 
 /** @param {string} name @param {any} args @param {any} sources */
@@ -166,7 +217,11 @@ async function callTool(name, args, { entries: getEntries, resources, index, dat
     const entry = byId.get(String(args?.id ?? ''));
     if (!entry) throw new Error(`Unknown entry id "${args?.id}". Use search_catalog to find ids.`);
     if (name === 'get_entry') return { ...entry, live_tools: LIVE_FOR[entry.id] };
-    const pick = (ids) => ids.map((id) => byId.get(id)).filter(Boolean).map((e) => result(brief(e)));
+    const pick = (ids) =>
+      ids
+        .map((id) => byId.get(id))
+        .filter(Boolean)
+        .map((e) => result(brief(e)));
     return { id: entry.id, builds_on: pick(entry.builds_on ?? []), used_by: pick(entry.used_by ?? []) };
   }
   throw new Error(`Unknown tool "${name}"`);
@@ -220,7 +275,11 @@ async function load(env, file, read) {
   caches.set(file, { at: Date.now(), value });
   return value;
 }
-const loadJson = (env, file, field) => load(env, file, async (res) => { const body = await res.json(); return field ? body[field] : body; });
+const loadJson = (env, file, field) =>
+  load(env, file, async (res) => {
+    const body = await res.json();
+    return field ? body[field] : body;
+  });
 const loadEntries = (env) => loadJson(env, 'catalog.json', 'entries');
 const loadResources = (env) => loadJson(env, 'resources.json', 'resources');
 const loadPlaces = (env) => loadJson(env, 'orte.json');
@@ -229,7 +288,11 @@ const loadIndex = (env) => loadJson(env, 'search-index.json', 'index');
 const datasetEngines = new WeakMap();
 async function loadDatasets(env) {
   try {
-    const [index, lines, { places }] = await Promise.all([loadJson(env, 'datensatzsuche.json'), load(env, 'datensatzsuche.ndjson', (res) => res.text()), loadIndex(env)]);
+    const [index, lines, { places }] = await Promise.all([
+      loadJson(env, 'datensatzsuche.json'),
+      load(env, 'datensatzsuche.ndjson', (res) => res.text()),
+      loadIndex(env),
+    ]);
     if (!datasetEngines.has(index)) datasetEngines.set(index, createDatasets({ index, lines }, places));
     return datasetEngines.get(index);
   } catch (err) {
@@ -240,9 +303,8 @@ async function loadDatasets(env) {
 
 // At most as many live requests per minute and address as wrangler.toml says, so nobody can load the public services
 // through this server. Without the binding (tests, own hosting) there is no limit.
-const limiter = (request, limit) => (limit
-  ? async () => (await limit.limit({ key: request.headers.get('cf-connecting-ip') ?? 'unknown' })).success
-  : undefined);
+const limiter = (request, limit) =>
+  limit ? async () => (await limit.limit({ key: request.headers.get('cf-connecting-ip') ?? 'unknown' })).success : undefined;
 
 // Feedback has its own, tighter limit. Words are written after the answer is sent, and never hold it up.
 function feedbackFor(request, env, ctx) {
@@ -250,20 +312,37 @@ function feedbackFor(request, env, ctx) {
   if (!store) return undefined;
   const allow = limiter(request, env.FEEDBACK_LIMIT);
   const note = async (words) => {
-    try { if (!allow || await allow()) await store.words(words); } catch (err) { console.warn(`Feedback: ${err}`); }
+    try {
+      if (!allow || (await allow())) await store.words(words);
+    } catch (err) {
+      console.warn(`Feedback: ${err}`);
+    }
   };
   return { ...store, allow, note: (words) => ctx.waitUntil(note(words)) };
 }
 
-const json = (body, status = 200) => new Response(JSON.stringify(body), { status, headers: { 'content-type': 'application/json', ...CORS } });
+const json = (body, status = 200) =>
+  new Response(JSON.stringify(body), { status, headers: { 'content-type': 'application/json', ...CORS } });
 
 async function answer(request, env, ctx) {
   const { pathname, searchParams } = new URL(request.url);
   // The same search for agents without MCP: GET /api/v1/search?q=...
   if (pathname === '/api/v1/search') {
     if (request.method !== 'GET') return json({ error: 'Use GET.' }, 405);
-    const args = { query: searchParams.get('q') ?? '', type: searchParams.get('type') ?? undefined, auth: searchParams.get('auth') ?? undefined, limit: searchParams.get('limit') ?? undefined };
-    return json({ query: args.query, ...logged(searchCatalog(await loadIndex(env), await loadResources(env), args, await loadDatasets(env)), args, feedbackFor(request, env, ctx)) });
+    const args = {
+      query: searchParams.get('q') ?? '',
+      type: searchParams.get('type') ?? undefined,
+      auth: searchParams.get('auth') ?? undefined,
+      limit: searchParams.get('limit') ?? undefined,
+    };
+    return json({
+      query: args.query,
+      ...logged(
+        searchCatalog(await loadIndex(env), await loadResources(env), args, await loadDatasets(env)),
+        args,
+        feedbackFor(request, env, ctx),
+      ),
+    });
   }
   // A place name to the keys of other sources: GET /api/v1/ort?q=Graz
   if (pathname === '/api/v1/ort') {
@@ -274,7 +353,8 @@ async function answer(request, env, ctx) {
   }
   // Reports and suggestions, read by the daily pipeline. Public, because nothing in them is private.
   if (pathname === '/api/v1/feedback') {
-    if (request.method !== 'GET') return json({ error: 'Use GET. To send feedback use the MCP tools report_problem and suggest_entry.' }, 405);
+    if (request.method !== 'GET')
+      return json({ error: 'Use GET. To send feedback use the MCP tools report_problem and suggest_entry.' }, 405);
     const store = feedbackStore(env ?? {});
     return store ? json(await store.read()) : json({ error: 'No feedback here.' }, 404);
   }
@@ -283,10 +363,17 @@ async function answer(request, env, ctx) {
   }
   if (request.method === 'OPTIONS') return new Response(null, { status: 204, headers: CORS });
   if (request.method !== 'POST') {
-    return new Response('Agent Hub Austria MCP server. Send JSON-RPC via POST.', { status: 405, headers: { allow: 'POST, OPTIONS', ...CORS } });
+    return new Response('Agent Hub Austria MCP server. Send JSON-RPC via POST.', {
+      status: 405,
+      headers: { allow: 'POST, OPTIONS', ...CORS },
+    });
   }
   let body;
-  try { body = await request.json(); } catch { return json({ jsonrpc: '2.0', id: null, error: { code: -32700, message: 'Parse error' } }, 400); }
+  try {
+    body = await request.json();
+  } catch {
+    return json({ jsonrpc: '2.0', id: null, error: { code: -32700, message: 'Parse error' } }, 400);
+  }
   const source = {
     entries: () => loadEntries(env),
     resources: () => loadResources(env),

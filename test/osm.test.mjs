@@ -15,7 +15,8 @@ test('osm: only the Austrian part counts, spaces do not', () => {
 });
 
 test('osm: verdicts are valid and a permission needs evidence', () => {
-  const ids = new Set(loadEntries().map((l) => l.entry.id)), { osm } = loadOsm();
+  const ids = new Set(loadEntries().map((l) => l.entry.id)),
+    { osm } = loadOsm();
   assert.deepEqual(osmErrors(osm, ids), []);
   const bad = { ...osm, entries: { nope: { state: 'yes', note: 'x' } } };
   assert.equal(osmErrors(bad, ids).length, 2);

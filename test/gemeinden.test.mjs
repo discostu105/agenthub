@@ -31,19 +31,33 @@ test('publishers are assigned to the right municipality or to none', () => {
 
 test('yearly datasets become one line, dead files are told apart', () => {
   const d = (id, title, urls = ['https://x.at/a'], modified = '2025-01-01') => ({ id, title, urls, modified, theme: 'GOVE' });
-  const r = condense([
-    d('1', 'Rechnungsabschluss Navis 2019 (Statistik Austria)', ['https://tot.at/1']), d('2', 'Rechnungsabschluss Navis 2020 (Gemeinde)'),
-    d('3', 'Rechnungsabschluss Navis 2020 (Statistik Austria)', ['https://tot.at/2']), d('4', 'Voranschlag Navis 2026 (Gemeinde)'),
-    d('5', 'Hundeabgabe 2023'), d('6', 'Hundeabgabe 2024'), d('7', 'Budget 2003-2012'), d('8', 'Budget 2013-2019'), d('9', 'Spielplätze'),
-  ], new Set(['tot.at']));
+  const r = condense(
+    [
+      d('1', 'Rechnungsabschluss Navis 2019 (Statistik Austria)', ['https://tot.at/1']),
+      d('2', 'Rechnungsabschluss Navis 2020 (Gemeinde)'),
+      d('3', 'Rechnungsabschluss Navis 2020 (Statistik Austria)', ['https://tot.at/2']),
+      d('4', 'Voranschlag Navis 2026 (Gemeinde)'),
+      d('5', 'Hundeabgabe 2023'),
+      d('6', 'Hundeabgabe 2024'),
+      d('7', 'Budget 2003-2012'),
+      d('8', 'Budget 2013-2019'),
+      d('9', 'Spielplätze'),
+    ],
+    new Set(['tot.at']),
+  );
   assert.equal(r.total, 9);
   assert.deepEqual(r.finance, { result: { live: [2020], dead: [2019] }, plan: { live: [2026], dead: [] } });
-  assert.deepEqual(r.other.find((o) => o.title === 'Hundeabgabe'), { id: '6', title: 'Hundeabgabe', theme: 'GOVE', modified: '2025-01-01', from: 2023, to: 2024, n: 2 });
+  assert.deepEqual(
+    r.other.find((o) => o.title === 'Hundeabgabe'),
+    { id: '6', title: 'Hundeabgabe', theme: 'GOVE', modified: '2025-01-01', from: 2023, to: 2024, n: 2 },
+  );
   assert.deepEqual(r.other.map((o) => o.title).sort(), ['Budget 2003-2012', 'Budget 2013-2019', 'Hundeabgabe', 'Spielplätze']);
 });
 
 test('the definitions fit together', () => {
-  const ids = new Set(definitions.sources.map((s) => s.id)), themes = new Set(definitions.themes.map((t) => t.id)), entries = new Set(loadEntries().map((l) => l.entry.id));
+  const ids = new Set(definitions.sources.map((s) => s.id)),
+    themes = new Set(definitions.themes.map((t) => t.id)),
+    entries = new Set(loadEntries().map((l) => l.entry.id));
   assert.equal(ids.size, definitions.sources.length);
   for (const s of definitions.sources) {
     assert.ok(themes.has(s.theme) && entries.has(s.entry) && s.name && s.text, s.id);
@@ -71,7 +85,8 @@ test('every place gets its own address and complete questions', () => {
   for (const p of orte.places) {
     const d = view(p.code);
     assert.ok(d.sources.length >= 8 && d.questions.length >= 3, p.name);
-    for (const q of d.questions) assert.ok(q.prompt.includes(p.name) && !/\{name\}|\{code\}|undefined/.test(q.prompt), `${p.name}: ${q.question}`);
+    for (const q of d.questions)
+      assert.ok(q.prompt.includes(p.name) && !/\{name\}|\{code\}|undefined/.test(q.prompt), `${p.name}: ${q.question}`);
   }
   const peers = peersOf(place('41605'), orte.places);
   assert.equal(peers.length, 5);

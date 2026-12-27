@@ -15,14 +15,23 @@ const wordsOf = (text) => fold(text).match(/[\p{L}\p{N}]+/gu) ?? [];
 export function stem(word) {
   if (/\d/.test(word) || word.length < 4) return word;
   if (word.endsWith('ies') && word.length > 5) return `${word.slice(0, -3)}y`;
-  for (const end of ['en', 'er', 'es', 'em', 'e', 's', 'n']) if (word.endsWith(end) && !word.endsWith('ss') && word.length - end.length >= 4) return word.slice(0, -end.length);
+  for (const end of ['en', 'er', 'es', 'em', 'e', 's', 'n'])
+    if (word.endsWith(end) && !word.endsWith('ss') && word.length - end.length >= 4) return word.slice(0, -end.length);
   return /[^s]s$/.test(word) ? word.slice(0, -1) : word;
 }
 export const stems = (text) => wordsOf(text).map(stem);
 // Several words that mean one thing ("public transport", "u-bahn") become one key.
 const phrase = (text) => stems(text).join(' ');
 
-const FIELDS = [['name', 4], ['keywords', 3.5], ['tags', 3.5], ['provider', 1.5], ['region', 1], ['summary', 2], ['form', 2.5]];
+const FIELDS = [
+  ['name', 4],
+  ['keywords', 3.5],
+  ['tags', 3.5],
+  ['provider', 1.5],
+  ['region', 1],
+  ['summary', 2],
+  ['form', 2.5],
+];
 const RESOURCE_WEIGHT = 1.6;
 // Names of the 2,000 publishers are full of places and everyday words, so they hardly count.
 const PUBLISHER_WEIGHT = 0.6;
@@ -31,25 +40,53 @@ const INSIDE_FIT = 0.55;
 
 // What a search result shows of an entry.
 export const brief = (e) => ({
-  id: e.id, name: e.name, type: e.type, summary: e.summary, provider: e.provider.name, home: e.urls.home,
-  docs: e.urls.docs ?? e.urls.spec, endpoint: e.api?.endpoint ?? e.urls.spec, auth: e.access.auth, license: e.access.license,
-  status: e.status.state, score: e.score, tested_calls: e.calls?.filter((c) => c.works !== false).map((c) => c.name),
+  id: e.id,
+  name: e.name,
+  type: e.type,
+  summary: e.summary,
+  provider: e.provider.name,
+  home: e.urls.home,
+  docs: e.urls.docs ?? e.urls.spec,
+  endpoint: e.api?.endpoint ?? e.urls.spec,
+  auth: e.access.auth,
+  license: e.access.license,
+  status: e.status.state,
+  score: e.score,
+  tested_calls: e.calls?.filter((c) => c.works !== false).map((c) => c.name),
   reuse: e.reuse && { kind: e.reuse.kind, command: e.reuse.command, license: e.reuse.license, language: e.reuse.language },
 });
 
 export function buildIndex(items, resources, places) {
   const vocab = new Map(); // stem -> { d: Map(entry -> weight), r: [resource] }
-  const at = (word) => { let v = vocab.get(word); if (!v) vocab.set(word, (v = { d: new Map(), r: [] })); return v; };
-  const add = (word, doc, weight) => { const { d } = at(word); d.set(doc, Math.max(d.get(doc) ?? 0, weight)); };
+  const at = (word) => {
+    let v = vocab.get(word);
+    if (!v) vocab.set(word, (v = { d: new Map(), r: [] }));
+    return v;
+  };
+  const add = (word, doc, weight) => {
+    const { d } = at(word);
+    d.set(doc, Math.max(d.get(doc) ?? 0, weight));
+  };
   const number = new Map(items.map((e, i) => [e.id, i]));
   items.forEach((e, i) => {
-    const text = { name: e.name, keywords: (e.keywords ?? []).join(' '), tags: e.tags.join(' '), provider: e.provider.name, region: e.region ?? '', summary: e.summary, form: e.reuse ? `${e.reuse.language ?? ''} ${e.reuse.registry ?? ''} library bibliothek` : '' };
+    const text = {
+      name: e.name,
+      keywords: (e.keywords ?? []).join(' '),
+      tags: e.tags.join(' '),
+      provider: e.provider.name,
+      region: e.region ?? '',
+      summary: e.summary,
+      form: e.reuse ? `${e.reuse.language ?? ''} ${e.reuse.registry ?? ''} library bibliothek` : '',
+    };
     for (const [field, weight] of FIELDS) for (const word of stems(text[field])) add(word, i, weight);
   });
   resources.forEach(([entry, kind, name, title], r) => {
     const doc = number.get(entry);
     // Technical names repeat the title or are ids; they help only if there is no title.
-    for (const word of new Set(stems(title || name))) { add(word, doc, kind === 'publisher' ? PUBLISHER_WEIGHT : RESOURCE_WEIGHT); at(word).r.push(r); }
+    for (const word of new Set(stems(title || name))) {
+      add(word, doc, kind === 'publisher' ? PUBLISHER_WEIGHT : RESOURCE_WEIGHT);
+      at(word).r.push(r);
+    }
   });
   return {
     docs: items.map((e) => ({ ...brief(e), ai: e.ai || undefined, land: e.land, place: e.place })),
@@ -69,13 +106,19 @@ const link = (from, to, weight) => {
   const list = meanings.get(from) ?? meanings.set(from, new Map()).get(from);
   list.set(to, Math.max(list.get(to) ?? 0, weight));
 };
-for (const group of SAME) { const keys = group.map(phrase); for (const a of keys) for (const b of keys) link(a, b, 0.85); }
+for (const group of SAME) {
+  const keys = group.map(phrase);
+  for (const a of keys) for (const b of keys) link(a, b, 0.85);
+}
 for (const [word, wider] of Object.entries(RELATED)) {
   const from = phrase(word);
   const same = [from, ...[...(meanings.get(from) ?? [])].filter(([, w]) => w > 0.8).map(([k]) => k)];
   for (const a of same) for (const b of wider) link(a, phrase(b), 0.4);
 }
-const phrases = [...new Set([...meanings.keys(), ...software])].filter((k) => k.includes(' ')).map((k) => k.split(' ')).sort((a, b) => b.length - a.length);
+const phrases = [...new Set([...meanings.keys(), ...software])]
+  .filter((k) => k.includes(' '))
+  .map((k) => k.split(' '))
+  .sort((a, b) => b.length - a.length);
 
 const TYPE_WEIGHT = { api: 1.5, 'data-service': 1.4 };
 const STATUS_WEIGHT = { down: 0.5, degraded: 0.6, moved: 0.6 };
@@ -126,7 +169,9 @@ export function createReader(places, list) {
     if (word.length < 8) return null;
     for (let cut = word.length - 4; cut >= 4; cut--) {
       const right = stem(word.slice(cut));
-      const left = [word.slice(0, cut), word.slice(0, cut).replace(/s$/, ''), word.slice(0, cut).replace(/en$|n$/, '')].map(stem).find((l) => l.length >= 3 && known(l));
+      const left = [word.slice(0, cut), word.slice(0, cut).replace(/s$/, ''), word.slice(0, cut).replace(/en$|n$/, '')]
+        .map(stem)
+        .find((l) => l.length >= 3 && known(l));
       if (left && right.length >= 4 && (known(right) || stopStems.has(right))) return [left, right];
     }
     // "firmenbuchauszug": nobody writes about an "auszug", but the front half alone still says what is meant.
@@ -141,7 +186,10 @@ export function createReader(places, list) {
   return function read(query) {
     let found = stems(query);
     const raw = wordsOf(query);
-    const typed = String(query).normalize('NFC').match(/[\p{L}\p{N}]+/gu) ?? [];
+    const typed =
+      String(query)
+        .normalize('NFC')
+        .match(/[\p{L}\p{N}]+/gu) ?? [];
     const spelled = typed.length === raw.length ? typed : raw;
     const terms = [];
     let place = null;
@@ -151,10 +199,22 @@ export function createReader(places, list) {
       const multi = phrases.find(starts);
       // "wiener linien" is a company, not something in Vienna: the longer reading wins.
       const where = placeWords.find((p) => starts(p) && p.length >= (multi?.length ?? 0));
-      if (where) { place ??= placeOf.get(where.join(' ')); terms.push({ key: where.join(' '), parts: where, place: true }); i += where.length; continue; }
-      if (multi) { const key = multi.join(' '); if (software.has(key)) wantsSoftware = true; terms.push({ key, parts: multi, said: spelled.slice(i, i + multi.length).join(' '), phrase: true }); i += multi.length; continue; }
+      if (where) {
+        place ??= placeOf.get(where.join(' '));
+        terms.push({ key: where.join(' '), parts: where, place: true });
+        i += where.length;
+        continue;
+      }
+      if (multi) {
+        const key = multi.join(' ');
+        if (software.has(key)) wantsSoftware = true;
+        terms.push({ key, parts: multi, said: spelled.slice(i, i + multi.length).join(' '), phrase: true });
+        i += multi.length;
+        continue;
+      }
       if (software.has(found[i])) wantsSoftware = true;
-      if (!STOP.has(raw[i]) && (raw[i].length > 1 || /\d/.test(raw[i]))) terms.push({ key: found[i], parts: [found[i]], raw: raw[i], said: spelled[i] });
+      if (!STOP.has(raw[i]) && (raw[i].length > 1 || /\d/.test(raw[i])))
+        terms.push({ key: found[i], parts: [found[i]], raw: raw[i], said: spelled[i] });
       i++;
     }
     // Compounds: if the catalog does not know the whole word, each half becomes a term of its own.
@@ -209,7 +269,12 @@ function weigh(term, source) {
     take(term.halves, 0.7);
     // "stromverbrauch" also fits "elektrische energie … verbrauch": one half may be said in other words.
     term.halves.forEach((half, i) => {
-      for (const [key, factor] of meanings.get(half) ?? []) if (factor > 0.8 || term.halves.length === 1) take(term.halves.flatMap((h, k) => (k === i ? key.split(' ') : [h])), factor * 0.7);
+      for (const [key, factor] of meanings.get(half) ?? [])
+        if (factor > 0.8 || term.halves.length === 1)
+          take(
+            term.halves.flatMap((h, k) => (k === i ? key.split(' ') : [h])),
+            factor * 0.7,
+          );
     });
   }
   return found;
@@ -225,7 +290,11 @@ export function rank(terms, source, total) {
   const solid = terms.some((t) => !weak.has(t.key));
   terms.forEach((term, t) => {
     const found = weigh(term, source);
-    const idf = Math.log(1 + total / (1 + found.size)) * (term.half ? 0.7 : 1) * (topic && software.has(term.key) ? 0.4 : 1) * (solid && weak.has(term.key) ? 0.25 : 1);
+    const idf =
+      Math.log(1 + total / (1 + found.size)) *
+      (term.half ? 0.7 : 1) *
+      (topic && software.has(term.key) ? 0.4 : 1) *
+      (solid && weak.has(term.key) ? 0.25 : 1);
     all += idf;
     for (const [n, [w, fit]] of found) {
       const r = result.get(n) ?? { sum: 0, share: 0, cover: 0, terms: [] };
@@ -236,37 +305,71 @@ export function rank(terms, source, total) {
       result.set(n, r);
     }
   });
-  for (const r of result.values()) { r.sum /= all; r.share /= all; r.cover /= all; }
+  for (const r of result.values()) {
+    r.sum /= all;
+    r.share /= all;
+    r.cover /= all;
+  }
   return result;
 }
 
 // The words of the question a hit does not contain, as the question spells them.
-export const missing = (terms, hit) => [...new Set(terms.filter((t, i) => !hit.terms.includes(i) && !software.has(t.key) && !weak.has(t.key)).map((t) => t.said))];
+export const missing = (terms, hit) => [
+  ...new Set(terms.filter((t, i) => !hit.terms.includes(i) && !software.has(t.key) && !weak.has(t.key)).map((t) => t.said)),
+];
 
 const PUBLISHER_FACTOR = 0.5;
 
 export function createSearch({ docs, places, vocab }) {
   const list = wordList(Object.keys(vocab), (word) => Object.hasOwn(vocab, word));
-  const inEntries = { find: list.find, each: (word, hit) => { const post = vocab[word][0]; for (let i = 0; i < post.length; i += 2) hit(post[i], post[i + 1], post[i + 1] === RESOURCE_WEIGHT || post[i + 1] === PUBLISHER_WEIGHT ? INSIDE_FIT : 1); } };
-  const inResources = { find: list.find, each: (word, hit) => { for (const r of vocab[word][1]) hit(r, 1); } };
+  const inEntries = {
+    find: list.find,
+    each: (word, hit) => {
+      const post = vocab[word][0];
+      for (let i = 0; i < post.length; i += 2)
+        hit(post[i], post[i + 1], post[i + 1] === RESOURCE_WEIGHT || post[i + 1] === PUBLISHER_WEIGHT ? INSIDE_FIT : 1);
+    },
+  };
+  const inResources = {
+    find: list.find,
+    each: (word, hit) => {
+      for (const r of vocab[word][1]) hit(r, 1);
+    },
+  };
   const read = createReader(places, list);
   const byId = new Map(docs.map((d) => [d.id, d]));
 
   /** @param {{ query?: string, type?: string, ai_only?: boolean, auth?: string, limit?: number }} [args] */
   function entries({ query = '', type, ai_only, auth, limit = 10 } = {}) {
     const { terms, place, placeTerms, wantsSoftware } = read(query);
-    const allowed = (doc) => (!type || (type === 'building-block' ? doc.reuse : doc.type === type)) && (!ai_only || doc.ai) && (!auth || doc.auth === auth);
+    const allowed = (doc) =>
+      (!type || (type === 'building-block' ? doc.reuse : doc.type === type)) && (!ai_only || doc.ai) && (!auth || doc.auth === auth);
     const quality = (doc) => (STATUS_WEIGHT[doc.status] ?? 1) * (1 + doc.score / 200);
     let ranked;
     if (terms.length) {
       const named = placeTerms.length ? rank(placeTerms, inEntries, docs.length) : new Map();
       ranked = [...rank(terms, inEntries, docs.length)].map(([n, hit]) => ({
-        doc: docs[n], share: hit.share, cover: hit.cover, missing: missing(terms, hit),
-        rank: hit.sum * (0.4 + 0.6 * hit.share) * placeFactor(docs[n], place) * (named.has(n) ? 1.1 : 1) * (wantsSoftware ? (docs[n].reuse ? 1.4 : 1) : TYPE_WEIGHT[docs[n].type] ?? (docs[n].reuse ? 1.15 : 1)) * quality(docs[n]),
+        doc: docs[n],
+        share: hit.share,
+        cover: hit.cover,
+        missing: missing(terms, hit),
+        rank:
+          hit.sum *
+          (0.4 + 0.6 * hit.share) *
+          placeFactor(docs[n], place) *
+          (named.has(n) ? 1.1 : 1) *
+          (wantsSoftware ? (docs[n].reuse ? 1.4 : 1) : (TYPE_WEIGHT[docs[n].type] ?? (docs[n].reuse ? 1.15 : 1))) *
+          quality(docs[n]),
       }));
     } else {
       // Nothing but places or filler words: the best entries for the place, or the best overall.
-      ranked = docs.map((doc) => ({ doc, share: 1, cover: 1, missing: [], rank: placeFactor(doc, place) * (place && doc.land === 'AT' ? 0.5 : 1) * (TYPE_WEIGHT[doc.type] ?? 1) * quality(doc) }));
+      ranked = docs.map((doc) => ({
+        doc,
+        share: 1,
+        cover: 1,
+        missing: [],
+        rank: placeFactor(doc, place) * (place && doc.land === 'AT' ? 0.5 : 1) * (TYPE_WEIGHT[doc.type] ?? 1) * quality(doc),
+      }));
       if (place) ranked = ranked.filter(({ doc }) => doc.land === place.land);
     }
     ranked = ranked.filter(({ doc }) => allowed(doc)).sort((a, b) => b.rank - a.rank);
@@ -284,8 +387,15 @@ export function createSearch({ docs, places, vocab }) {
     const ranked = [...rank(used, inResources, 5000)]
       .filter(([r, { cover }]) => (!entry_id || items[r][0] === entry_id) && (items[r][1] !== 'publisher' || cover > 0.9))
       .map(([r, hit]) => ({
-        r, share: hit.share, cover: hit.cover, missing: missing(used, hit),
-        rank: hit.sum * hit.share * (items[r][1] === 'publisher' ? PUBLISHER_FACTOR : 1) * (terms.length ? Math.max(placeFactor(byId.get(items[r][0]), place), named.has(r) ? 1.4 : 0) : 1),
+        r,
+        share: hit.share,
+        cover: hit.cover,
+        missing: missing(used, hit),
+        rank:
+          hit.sum *
+          hit.share *
+          (items[r][1] === 'publisher' ? PUBLISHER_FACTOR : 1) *
+          (terms.length ? Math.max(placeFactor(byId.get(items[r][0]), place), named.has(r) ? 1.4 : 0) : 1),
       }))
       .sort((a, b) => b.rank - a.rank || a.r - b.r);
     const best = ranked[0]?.rank ?? 0;

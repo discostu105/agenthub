@@ -3,11 +3,12 @@
 export const USER_AGENT = 'agenthub-bot/1.0 (+https://github.com/discostu105/agenthub)';
 
 // The limit covers the body as well: a server that stalls halfway through its answer must not hold up the daily run.
-export const fetchWithTimeout = (url, options = {}, ms = 15000) => fetch(url, {
-  ...options,
-  signal: AbortSignal.timeout(ms),
-  headers: { 'user-agent': USER_AGENT, ...(options.headers ?? {}) },
-});
+export const fetchWithTimeout = (url, options = {}, ms = 15000) =>
+  fetch(url, {
+    ...options,
+    signal: AbortSignal.timeout(ms),
+    headers: { 'user-agent': USER_AGENT, ...(options.headers ?? {}) },
+  });
 
 // The body of a successful answer as 'json' or 'text'; anything else is an error.
 export async function fetchBody(url, as = 'json', ms = 120000) {
@@ -25,7 +26,9 @@ export async function readHead(res, max = 20000) {
       text += decoder.decode(chunk, { stream: true });
       if (text.length >= max) break;
     }
-  } catch { /* the title may already be there */ }
+  } catch {
+    /* the title may already be there */
+  }
   return text.slice(0, max);
 }
 
@@ -41,11 +44,13 @@ export const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
 export async function mapLimit(items, limit, fn) {
   const results = new Array(items.length);
   let next = 0;
-  await Promise.all(Array.from({ length: Math.min(limit, items.length) }, async () => {
-    while (next < items.length) {
-      const i = next++;
-      results[i] = await fn(items[i], i);
-    }
-  }));
+  await Promise.all(
+    Array.from({ length: Math.min(limit, items.length) }, async () => {
+      while (next < items.length) {
+        const i = next++;
+        results[i] = await fn(items[i], i);
+      }
+    }),
+  );
   return results;
 }

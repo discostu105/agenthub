@@ -24,7 +24,11 @@ export const SAMPLE = 12;
 const HOSTS_AT_ONCE = 24;
 const PAUSE_MS = 1000;
 const EXAMPLES = 3;
-const NAMESERVERS = [['1.1.1.1', '1.0.0.1'], ['9.9.9.9', '149.112.112.112'], ['8.8.8.8', '8.8.4.4']];
+const NAMESERVERS = [
+  ['1.1.1.1', '1.0.0.1'],
+  ['9.9.9.9', '149.112.112.112'],
+  ['8.8.8.8', '8.8.4.4'],
+];
 
 const call = (url, accept, ms) => fetchWithTimeout(url, { redirect: 'manual', headers: { accept } }, ms);
 
@@ -32,7 +36,18 @@ const call = (url, accept, ms) => fetchWithTimeout(url, { redirect: 'manual', he
 // so every address is resolved before it is called, and nothing that is not on the public internet is called at all.
 // One list per family: the rule for IPv4 written as IPv6 (::ffff:) would otherwise match every IPv4 address.
 const INTERNAL = {
-  ipv4: ['0.0.0.0/8', '10.0.0.0/8', '100.64.0.0/10', '127.0.0.0/8', '169.254.0.0/16', '172.16.0.0/12', '192.0.0.0/24', '192.168.0.0/16', '198.18.0.0/15', '224.0.0.0/3'],
+  ipv4: [
+    '0.0.0.0/8',
+    '10.0.0.0/8',
+    '100.64.0.0/10',
+    '127.0.0.0/8',
+    '169.254.0.0/16',
+    '172.16.0.0/12',
+    '192.0.0.0/24',
+    '192.168.0.0/16',
+    '198.18.0.0/15',
+    '224.0.0.0/3',
+  ],
   ipv6: ['::/96', '::ffff:0:0/96', '64:ff9b::/96', '64:ff9b:1::/48', '2002::/16', 'fc00::/7', 'fe80::/10', 'fec0::/10', 'ff00::/8'],
 };
 for (const [family, nets] of Object.entries(INTERNAL)) {
@@ -100,7 +115,14 @@ export function hostVerdict(answers) {
 async function askNameserver(host, servers) {
   const resolver = new Resolver({ timeout: 4000, tries: 2 });
   resolver.setServers(servers);
-  const answers = await Promise.all(['resolve4', 'resolve6'].map((method) => resolver[method](host).then((a) => (a.length ? 'da' : 'weg'), (err) => (['ENOTFOUND', 'ENODATA'].includes(err.code) ? 'weg' : 'offen'))));
+  const answers = await Promise.all(
+    ['resolve4', 'resolve6'].map((method) =>
+      resolver[method](host).then(
+        (a) => (a.length ? 'da' : 'weg'),
+        (err) => (['ENOTFOUND', 'ENODATA'].includes(err.code) ? 'weg' : 'offen'),
+      ),
+    ),
+  );
   return hostVerdict(answers);
 }
 
@@ -162,7 +184,11 @@ export function believe(results, startPage) {
 export function sample(list, n, seed) {
   if (list.length <= n) return list;
   const order = (x) => createHash('sha1').update(`${seed}|${x.url}`).digest('hex');
-  return list.map((x) => [order(x), x]).sort(([a], [b]) => (a < b ? -1 : 1)).slice(0, n).map(([, x]) => x);
+  return list
+    .map((x) => [order(x), x])
+    .sort(([a], [b]) => (a < b ? -1 : 1))
+    .slice(0, n)
+    .map(([, x]) => x);
 }
 
 const example = ({ url, dataset }) => ({ id: dataset.id, title: dataset.title, publisher: dataset.publisher, url });
@@ -175,7 +201,16 @@ export function report(datasets, hostState, calls, previous, date) {
   const hosts = new Map();
   const publishers = new Set();
   const answers = (host) => (calls.get(host) ?? []).some((r) => r.verdict !== 'offen');
-  const counts = { datasets: datasets.length, with_links: 0, links: 0, dead_links: 0, dead_datasets: 0, partly_dead_datasets: 0, unchecked_datasets: 0, answering_datasets: 0 };
+  const counts = {
+    datasets: datasets.length,
+    with_links: 0,
+    links: 0,
+    dead_links: 0,
+    dead_datasets: 0,
+    partly_dead_datasets: 0,
+    unchecked_datasets: 0,
+    answering_datasets: 0,
+  };
   for (const dataset of datasets) {
     if (!dataset.urls.length) continue;
     counts.with_links++;
@@ -206,8 +241,16 @@ export function report(datasets, hostState, calls, previous, date) {
   const since = new Map((previous?.gone ?? []).map((g) => [g.host, g.since]));
   const byLinks = (a, b) => b.datasets - a.datasets || b.links - a.links || a.host.localeCompare(b.host);
   const all = [...hosts.values()];
-  const gone = all.filter((h) => hostState.get(h.host) === 'weg')
-    .map((h) => ({ host: h.host, since: since.get(h.host) ?? date, links: h.links, datasets: h.datasets.size, publishers: h.publishers.size, examples: h.list }))
+  const gone = all
+    .filter((h) => hostState.get(h.host) === 'weg')
+    .map((h) => ({
+      host: h.host,
+      since: since.get(h.host) ?? date,
+      links: h.links,
+      datasets: h.datasets.size,
+      publishers: h.publishers.size,
+      examples: h.list,
+    }))
     .sort(byLinks);
   const checked = { links: 0, ok: 0, weg: 0, offen: 0 };
   const missing = [];
@@ -220,7 +263,18 @@ export function report(datasets, hostState, calls, previous, date) {
     if (n.offen === results.length) unchecked.push({ host: h.host, links: h.links, datasets: h.datasets.size });
     checked.links += results.length;
     for (const k of ['ok', 'weg', 'offen']) checked[k] += n[k];
-    if (n.weg) missing.push({ host: h.host, links: h.links, datasets: h.datasets.size, checked: results.length, missing: n.weg, examples: results.filter((r) => r.verdict === 'weg').slice(0, EXAMPLES).map(example) });
+    if (n.weg)
+      missing.push({
+        host: h.host,
+        links: h.links,
+        datasets: h.datasets.size,
+        checked: results.length,
+        missing: n.weg,
+        examples: results
+          .filter((r) => r.verdict === 'weg')
+          .slice(0, EXAMPLES)
+          .map(example),
+      });
   }
   missing.sort((a, b) => b.missing / b.checked - a.missing / a.checked || byLinks(a, b));
   return {
@@ -247,26 +301,32 @@ export async function checkLinks(datasets, previous, date) {
   console.log(`  ${datasets.length} Datensätze gelesen, ${hosts.length} Server.`);
 
   const hostState = new Map();
-  await mapLimit(hosts, 20, async (host) => { hostState.set(host, await lookUp(host)); });
+  await mapLimit(hosts, 20, async (host) => {
+    hostState.set(host, await lookUp(host));
+  });
   // If no name server can be reached, every host looks open and nothing was learned.
   if (hosts.filter((h) => hostState.get(h) === 'da').length < hosts.length / 2) throw new Error('Namensauflösung gestört');
 
   // One host gets one call at a time with a pause in between.
   const calls = new Map();
-  await mapLimit(hosts.filter((h) => hostState.get(h) === 'da'), HOSTS_AT_ONCE, async (host) => {
-    const results = [];
-    let silent = 0;
-    for (const link of sample(byHost.get(host), SAMPLE, date)) {
-      // A host that refuses three calls in a row will refuse the rest too.
-      if (silent >= 3) break;
-      if (results.length) await sleep(PAUSE_MS);
-      const verdict = await callLink(link.url);
-      silent = verdict === 'offen' ? silent + 1 : 0;
-      results.push({ ...link, verdict });
-    }
-    const doubtful = results.some((r) => r.verdict === 'weg') && !results.some((r) => r.verdict === 'ok');
-    calls.set(host, doubtful ? believe(results, await callOnce(`${new URL(results[0].url).origin}/`)) : results);
-  });
+  await mapLimit(
+    hosts.filter((h) => hostState.get(h) === 'da'),
+    HOSTS_AT_ONCE,
+    async (host) => {
+      const results = [];
+      let silent = 0;
+      for (const link of sample(byHost.get(host), SAMPLE, date)) {
+        // A host that refuses three calls in a row will refuse the rest too.
+        if (silent >= 3) break;
+        if (results.length) await sleep(PAUSE_MS);
+        const verdict = await callLink(link.url);
+        silent = verdict === 'offen' ? silent + 1 : 0;
+        results.push({ ...link, verdict });
+      }
+      const doubtful = results.some((r) => r.verdict === 'weg') && !results.some((r) => r.verdict === 'ok');
+      calls.set(host, doubtful ? believe(results, await callOnce(`${new URL(results[0].url).origin}/`)) : results);
+    },
+  );
   return report(datasets, hostState, calls, previous, date);
 }
 
@@ -286,8 +346,12 @@ if (isMain(import.meta.url)) {
       if (due) {
         result = await checkLinks(raws.map(toDataset), previous, date);
         writeJson(LINKS_FILE, result);
-        console.log(`${result.dead_links} von ${result.links} Links zeigen auf ${result.hosts.gone} Server, die es nicht gibt. ${result.dead_datasets} Datensätze sind dadurch ohne Daten.`);
-        console.log(`Stichprobe: ${result.sampled.weg} von ${result.sampled.links} Links melden „nicht gefunden“, ${result.sampled.offen} nicht prüfbar.`);
+        console.log(
+          `${result.dead_links} von ${result.links} Links zeigen auf ${result.hosts.gone} Server, die es nicht gibt. ${result.dead_datasets} Datensätze sind dadurch ohne Daten.`,
+        );
+        console.log(
+          `Stichprobe: ${result.sampled.weg} von ${result.sampled.links} Links melden „nicht gefunden“, ${result.sampled.offen} nicht prüfbar.`,
+        );
       }
     } catch (err) {
       // The report is an extra. If the portal is down, the last one stays and shows its date.

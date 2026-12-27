@@ -4,13 +4,41 @@ import { existsSync, readFileSync, statSync } from 'node:fs';
 import { join, posix } from 'node:path';
 import { ROOT, filesBelow, isMain, readJson } from './lib.mjs';
 
-const PAGES = ['index.html', '404.html', 'atlas/index.html', 'aenderungen/index.html', 'bausteine/index.html', 'beispiele/index.html', 'einstieg/index.html', 'entwickler/index.html', 'lebensdauer/index.html', 'ort/index.html', 'tote-links/index.html', 'ueber/index.html'];
-const FILES = ['aenderungen.xml', 'llms.txt', 'llms-full.txt', 'robots.txt', 'sitemap.xml', ...['atlas', 'catalog', 'changes', 'datensatzsuche', 'orte', 'resources', 'schema', 'search-index', 'tote-links'].map((n) => `api/v1/${n}.json`)];
+const PAGES = [
+  'index.html',
+  '404.html',
+  'atlas/index.html',
+  'aenderungen/index.html',
+  'bausteine/index.html',
+  'beispiele/index.html',
+  'einstieg/index.html',
+  'entwickler/index.html',
+  'lebensdauer/index.html',
+  'ort/index.html',
+  'tote-links/index.html',
+  'ueber/index.html',
+];
+const FILES = [
+  'aenderungen.xml',
+  'llms.txt',
+  'llms-full.txt',
+  'robots.txt',
+  'sitemap.xml',
+  ...['atlas', 'catalog', 'changes', 'datensatzsuche', 'orte', 'resources', 'schema', 'search-index', 'tote-links'].map(
+    (n) => `api/v1/${n}.json`,
+  ),
+];
 // A missing value printed as an attribute, as a piece of an address or as the whole content of an element. The word alone
 // may be part of a title somebody else wrote.
 const MISSING = /(?:[>"/=]\s*(?:undefined|NaN|null)\s*[<"/])|\[object (?:Object|Promise)\]/;
 
-const decode = (s) => s.replace(/&quot;/g, '"').replace(/&#39;/g, "'").replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&amp;/g, '&');
+const decode = (s) =>
+  s
+    .replace(/&quot;/g, '"')
+    .replace(/&#39;/g, "'")
+    .replace(/&lt;/g, '<')
+    .replace(/&gt;/g, '>')
+    .replace(/&amp;/g, '&');
 
 // The addresses a page refers to on this site, as [file or folder, anchor]. `page` is its path below the root.
 export function internalLinks(html, page, site) {
@@ -33,7 +61,8 @@ export function checkPages(pages, { read, has, site }) {
   for (const page of pages) {
     const html = read(page);
     const missing = MISSING.exec(html);
-    if (missing) problems.push(`${page}: fehlender Wert: ${html.slice(Math.max(0, missing.index - 60), missing.index + 40).replace(/\s+/g, ' ')}`);
+    if (missing)
+      problems.push(`${page}: fehlender Wert: ${html.slice(Math.max(0, missing.index - 60), missing.index + 40).replace(/\s+/g, ' ')}`);
     if (!/<title>[^<]+<\/title>/.test(html)) problems.push(`${page}: kein Titel`);
     const ids = [...html.matchAll(/\sid="([^"]*)"/g)].map((m) => decode(m[1]));
     anchors.set(page, new Set(ids));
@@ -54,8 +83,16 @@ export function checkPages(pages, { read, has, site }) {
 if (isMain(import.meta.url)) {
   const DIST = join(ROOT, 'dist');
   const site = (process.env.SITE_URL ?? readJson(join(ROOT, 'site.config.json')).url).replace(/\/$/, '');
-  const pages = filesBelow(DIST).filter((f) => f.endsWith('.html')).map((f) => f.split('\\').join('/')).sort();
-  const redirects = existsSync(join(DIST, '_redirects')) ? readFileSync(join(DIST, '_redirects'), 'utf8').split('\n').map((l) => l.split(' ')[0].slice(1)).filter(Boolean) : [];
+  const pages = filesBelow(DIST)
+    .filter((f) => f.endsWith('.html'))
+    .map((f) => f.split('\\').join('/'))
+    .sort();
+  const redirects = existsSync(join(DIST, '_redirects'))
+    ? readFileSync(join(DIST, '_redirects'), 'utf8')
+        .split('\n')
+        .map((l) => l.split(' ')[0].slice(1))
+        .filter(Boolean)
+    : [];
   // The worker answers these itself, see wrangler.toml.
   const served = new Set([...redirects, 'mcp', 'api/v1/search', 'api/v1/ort', 'api/v1/feedback']);
   const has = (path) => {
@@ -65,7 +102,9 @@ if (isMain(import.meta.url)) {
     return !statSync(file).isDirectory() || existsSync(join(file, 'index.html'));
   };
   const problems = [
-    ...[...PAGES, ...FILES].filter((f) => !existsSync(join(DIST, f)) || !statSync(join(DIST, f)).size).map((f) => `${f} fehlt oder ist leer`),
+    ...[...PAGES, ...FILES]
+      .filter((f) => !existsSync(join(DIST, f)) || !statSync(join(DIST, f)).size)
+      .map((f) => `${f} fehlt oder ist leer`),
     ...checkPages(pages, { read: (p) => readFileSync(join(DIST, p), 'utf8'), has, site }),
   ];
   if (problems.length) {

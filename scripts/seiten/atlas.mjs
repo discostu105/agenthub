@@ -11,22 +11,42 @@ import { placeSlugs } from './orte.mjs';
 // Everything the atlas draws, in one compact file.
 export function atlasData(items) {
   // Every municipality has a page, so every one is on the map, also those that publish nothing themselves.
-  const { places } = readJson(join(CATALOG, 'orte.json')), own = readJson(join(CATALOG, 'gemeinde-daten.json')).places, slugs = placeSlugs(places);
-  const towns = places.filter((p) => p.code[0] !== '9' || p.code === '90001').map((p) => [p.name, p.state, p.lon, p.lat, own[p.code]?.total ?? 0, slugs.get(p.code), p.district, p.population]);
+  const { places } = readJson(join(CATALOG, 'orte.json')),
+    own = readJson(join(CATALOG, 'gemeinde-daten.json')).places,
+    slugs = placeSlugs(places);
+  const towns = places
+    .filter((p) => p.code[0] !== '9' || p.code === '90001')
+    .map((p) => [p.name, p.state, p.lon, p.lat, own[p.code]?.total ?? 0, slugs.get(p.code), p.district, p.population]);
   return {
     themes: THEMES.map(({ id, label, color }) => ({ id, label, color })),
     laender: GEO,
     places: PLACES,
     capitals: Object.fromEntries(Object.entries(CAPITALS).filter(([, place]) => PLACES[place])),
     towns,
-    entries: items.map((e) => ({ id: e.id, name: e.name, type: e.type, theme: e.theme, level: e.provider.level, provider: e.provider.name, land: e.land, place: e.place ?? null, ai: e.ai === true, score: e.score, year: e.year, summary: e.summary, builds_on: e.builds_on ?? [], used_by: e.used_by })),
+    entries: items.map((e) => ({
+      id: e.id,
+      name: e.name,
+      type: e.type,
+      theme: e.theme,
+      level: e.provider.level,
+      provider: e.provider.name,
+      land: e.land,
+      place: e.place ?? null,
+      ai: e.ai === true,
+      score: e.score,
+      year: e.year,
+      summary: e.summary,
+      builds_on: e.builds_on ?? [],
+      used_by: e.used_by,
+    })),
   };
 }
 
 export function atlasPage(items, resourceCount) {
   return page({
     title: `Karte | ${config.title}`,
-    description: 'Vier Ansichten auf den Katalog: wo in Österreich offene Daten entstehen, was es zu welchem Thema gibt, wer worauf aufbaut und wie alles seit 2012 gewachsen ist.',
+    description:
+      'Vier Ansichten auf den Katalog: wo in Österreich offene Daten entstehen, was es zu welchem Thema gibt, wer worauf aufbaut und wie alles seit 2012 gewachsen ist.',
     root: '../',
     bodyClass: 'atlas-page',
     active: 'karte',

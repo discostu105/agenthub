@@ -28,7 +28,8 @@
     "osm": "node scripts/osm.mjs",
     "build": "node scripts/build.mjs",
     "check-dist": "node scripts/check-dist.mjs",
-    "lint": "eslint .",
+    "lint": "eslint . && prettier --check .",
+    "format": "prettier --write .",
     "typecheck": "tsc -p .",
     "test": "node --test"
   },

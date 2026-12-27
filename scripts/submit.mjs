@@ -2,8 +2,20 @@
 // Prints a German reply for the issue comment. The body is untrusted: only one URL is taken from it.
 // The URL goes into its own file under catalog/submissions/, named after the issue; enrich.mjs moves it into the queue.
 import { join } from 'node:path';
-import { CATALOG, MAX_QUEUE, QUEUE_FILE, SUBMISSIONS_DIR, candidateKey, isMain, isPublicHttpsUrl, loadEntries, readJson, readSubmissions, today, writeJson } from './lib.mjs';
-
+import {
+  CATALOG,
+  MAX_QUEUE,
+  QUEUE_FILE,
+  SUBMISSIONS_DIR,
+  candidateKey,
+  isMain,
+  isPublicHttpsUrl,
+  loadEntries,
+  readJson,
+  readSubmissions,
+  today,
+  writeJson,
+} from './lib.mjs';
 
 export function extractUrl(body) {
   const match = /https:\/\/[^\s<>()"'\]]+/.exec(body ?? '');
@@ -14,17 +26,24 @@ export function extractUrl(body) {
 
 // Decides about one submitted address. Returns { reply } and, if it is accepted, { candidate }.
 export function decide(url, { entries, queue, pending, rejected }) {
-  if (!url) return { reply: 'In der Einreichung wurde keine gültige https-Adresse gefunden. Bitte eine neue Einreichung mit einer vollständigen URL anlegen.' };
+  if (!url)
+    return {
+      reply:
+        'In der Einreichung wurde keine gültige https-Adresse gefunden. Bitte eine neue Einreichung mit einer vollständigen URL anlegen.',
+    };
   const key = candidateKey(url);
   const known = new Set(entries.flatMap((e) => [e.urls.home, e.urls.repo].filter(Boolean).map(candidateKey)));
   if (known.has(key)) return { reply: 'Dieser Eintrag ist bereits im Katalog.' };
-  if ([...queue, ...pending].some((c) => candidateKey(c.url) === key)) return { reply: 'Diese Adresse steht bereits in der Warteschlange.' };
+  if ([...queue, ...pending].some((c) => candidateKey(c.url) === key))
+    return { reply: 'Diese Adresse steht bereits in der Warteschlange.' };
   const earlier = Object.entries(rejected).find(([u]) => candidateKey(u) === key)?.[1];
   if (earlier) return { reply: `Diese Adresse wurde bereits geprüft und nicht aufgenommen (${earlier.reason}).` };
-  if (queue.length + pending.length >= MAX_QUEUE) return { reply: 'Die Warteschlange ist gerade voll. Bitte in ein paar Tagen erneut einreichen.' };
+  if (queue.length + pending.length >= MAX_QUEUE)
+    return { reply: 'Die Warteschlange ist gerade voll. Bitte in ein paar Tagen erneut einreichen.' };
   return {
     candidate: { url, source: 'submission', found: today() },
-    reply: 'Danke. Die Adresse steht in der Warteschlange und wird beim nächsten täglichen Lauf automatisch geprüft. Aufgenommen wird, was erreichbar ist und einen belegbaren Österreich-Bezug hat.',
+    reply:
+      'Danke. Die Adresse steht in der Warteschlange und wird beim nächsten täglichen Lauf automatisch geprüft. Aufgenommen wird, was erreichbar ist und einen belegbaren Österreich-Bezug hat.',
   };
 }
 

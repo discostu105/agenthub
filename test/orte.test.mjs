@@ -20,11 +20,28 @@ test('the place file is complete', () => {
   }
   const districts = data.places.filter((p) => p.code[0] === '9' && p.code !== '90001');
   assert.equal(districts.length, 23);
-  assert.equal(districts.reduce((n, p) => n + p.population, 0), data.places.find((p) => p.code === '90001').population);
+  assert.equal(
+    districts.reduce((n, p) => n + p.population, 0),
+    data.places.find((p) => p.code === '90001').population,
+  );
 });
 
 test('names are found the way people write them', () => {
-  for (const [query, code] of Object.entries({ Graz: '60101', '60101': '60101', Wien: '90001', Vienna: '90001', 'Sankt Poelten': '30201', 'st pölten': '30201', Klagenfurt: '20101', 'Wien 2': '90201', 'Wien, 22. Bezirk': '92201', Leopoldstadt: '90201', 'Krumbach Vorarlberg': '80221', 'Innsbruck Tirol': '70101' })) assert.deepEqual(codes(query), [code], query);
+  for (const [query, code] of Object.entries({
+    Graz: '60101',
+    60101: '60101',
+    Wien: '90001',
+    Vienna: '90001',
+    'Sankt Poelten': '30201',
+    'st pölten': '30201',
+    Klagenfurt: '20101',
+    'Wien 2': '90201',
+    'Wien, 22. Bezirk': '92201',
+    Leopoldstadt: '90201',
+    'Krumbach Vorarlberg': '80221',
+    'Innsbruck Tirol': '70101',
+  }))
+    assert.deepEqual(codes(query), [code], query);
 });
 
 test('doubt is shown, not hidden', () => {
@@ -40,7 +57,11 @@ test('doubt is shown, not hidden', () => {
 });
 
 test('keys come ready to use', () => {
-  const [graz] = resolvePlace(data, { query: 'Graz' }, [{ id: 'a', name: 'A', type: 'api', land: 'Steiermark', score: 5 }, { id: 'b', name: 'B', type: 'api', land: 'Steiermark', place: 'Leoben', score: 9 }, { id: 'c', name: 'C', type: 'project', land: 'Steiermark', score: 9 }]).matches;
+  const [graz] = resolvePlace(data, { query: 'Graz' }, [
+    { id: 'a', name: 'A', type: 'api', land: 'Steiermark', score: 5 },
+    { id: 'b', name: 'B', type: 'api', land: 'Steiermark', place: 'Leoben', score: 9 },
+    { id: 'c', name: 'C', type: 'project', land: 'Steiermark', score: 9 },
+  ]).matches;
   assert.deepEqual(graz.keys.statistik_austria, ['GRGEMAKT-60101']);
   assert.equal(graz.keys.lat_lon, `${graz.lat},${graz.lon}`);
   assert.match(graz.keys.wfs_bbox, /^15\.\d+,47\.\d+,15\.\d+,47\.\d+,EPSG:4326$/);
@@ -50,7 +71,10 @@ test('keys come ready to use', () => {
 });
 
 test('resolve_place answers over MCP', async () => {
-  const res = await handleRpc({ jsonrpc: '2.0', id: 1, method: 'tools/call', params: { name: 'resolve_place', arguments: { query: 'Bregenz' } } }, { places: async () => data, index: async () => ({ docs: [] }) });
+  const res = await handleRpc(
+    { jsonrpc: '2.0', id: 1, method: 'tools/call', params: { name: 'resolve_place', arguments: { query: 'Bregenz' } } },
+    { places: async () => data, index: async () => ({ docs: [] }) },
+  );
   assert.equal(JSON.parse(res.result.content[0].text).matches[0].name, 'Bregenz');
 });
 
@@ -58,16 +82,42 @@ test('the table suits German-language spreadsheets', () => {
   const rows = placesCsv(data).split('\r\n');
   assert.ok(rows[0].startsWith('\uFEFFgkz;name;'));
   assert.equal(rows.length, data.places.length + 2);
-  assert.match(rows.find((r) => r.startsWith('60101;')), /^60101;Graz;Graz \(Stadt\);Steiermark;\d+;47,\d+;15,\d+;\d+;\d/);
+  assert.match(
+    rows.find((r) => r.startsWith('60101;')),
+    /^60101;Graz;Graz \(Stadt\);Steiermark;\d+;47,\d+;15,\d+;\d+;\d/,
+  );
 });
 
 test('places are built from the three sources, gaps are an error', () => {
   const at = (id, name, geometry) => ({ features: [{ properties: { g_id: id, g_name: name }, geometry }] });
-  const area = { type: 'MultiPolygon', coordinates: [[[[15.12345, 47], [15.2, 47.00001], [15.2, 47.1], [15.12345, 47]]]] };
+  const area = {
+    type: 'MultiPolygon',
+    coordinates: [
+      [
+        [
+          [15.12345, 47],
+          [15.2, 47.00001],
+          [15.2, 47.1],
+          [15.12345, 47],
+        ],
+      ],
+    ],
+  };
   const csv = 'C-A10-0;C-C11-0;C-GRGEMAKT-0;C-GALTEJ112-0;F-ISIS-1\r\nA;1;GRGEMAKT-60101;1;3\r\nA;2;GRGEMAKT-60101;1;4\r\n';
   const parts = [at('60101', 'Graz', area), at('60101', 'Graz', { coordinates: [15.15, 47.05] }), at('601', 'Graz(Stadt)')];
   assert.deepEqual(boundsOf(area), [15.12345, 47, 15.2, 47.1]);
-  assert.deepEqual(toPlaces(...parts, sumPopulation(csv)), [{ code: '60101', name: 'Graz', district: 'Graz (Stadt)', state: 'Steiermark', lat: 47.05, lon: 15.15, bbox: [15.1234, 47, 15.2, 47.1], population: 7 }]);
+  assert.deepEqual(toPlaces(...parts, sumPopulation(csv)), [
+    {
+      code: '60101',
+      name: 'Graz',
+      district: 'Graz (Stadt)',
+      state: 'Steiermark',
+      lat: 47.05,
+      lon: 15.15,
+      bbox: [15.1234, 47, 15.2, 47.1],
+      population: 7,
+    },
+  ]);
   assert.throws(() => toPlaces(...parts, new Map()), /60101/);
   assert.throws(() => sumPopulation('a;b\n1;2'), /andere Spalten/);
 });

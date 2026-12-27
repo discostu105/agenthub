@@ -13,9 +13,15 @@ import worker from '../mcp/worker.mjs';
 
 // Sends the headers and the start of a page, then nothing more.
 async function stalling(t) {
-  const server = createServer((_, res) => { res.writeHead(200, { 'content-type': 'text/html' }); res.write('<title>404 nicht gefunden</title>'); });
+  const server = createServer((_, res) => {
+    res.writeHead(200, { 'content-type': 'text/html' });
+    res.write('<title>404 nicht gefunden</title>');
+  });
   await new Promise((r) => server.listen(0, '127.0.0.1', r));
-  t.after(() => { server.closeAllConnections(); server.close(); });
+  t.after(() => {
+    server.closeAllConnections();
+    server.close();
+  });
   return `http://127.0.0.1:${server.address().port}/`;
 }
 
@@ -37,7 +43,11 @@ const names = (r) => r.resources.map((x) => x.name);
 
 test('Beschreibungen: fällt eine von zwei Quellen aus, verschwindet nichts', () => {
   const before = reading('2026-12-01T00:00:00Z', [true, true], ['a', 'b', 'c']);
-  assert.equal(settle(before, reading('2026-12-09T00:00:00Z', [true, false], ['a']), true), null, 'alter Stand bleibt, der nächste Lauf versucht es wieder');
+  assert.equal(
+    settle(before, reading('2026-12-09T00:00:00Z', [true, false], ['a']), true),
+    null,
+    'alter Stand bleibt, der nächste Lauf versucht es wieder',
+  );
   const later = settle(before, reading('2026-12-16T00:00:00Z', [true, false], ['a', 'd']), true);
   assert.deepEqual(names(later), ['a', 'd', 'b', 'c'], 'nach zwei Wochen zählt das Neue, das Fehlende wird übernommen');
 });
@@ -47,7 +57,11 @@ test('Beschreibungen: vollständige und erste Abrufe werden übernommen, leere A
   assert.deepEqual(names(settle(before, reading('2026-12-09T00:00:00Z', [true], ['a']), true)), ['a']);
   assert.equal(settle(before, reading('2027-03-01T00:00:00Z', [false], []), true), null);
   assert.deepEqual(names(settle(null, reading('2026-12-09T00:00:00Z', [true, false], ['a']), false)), ['a']);
-  assert.deepEqual(names(settle(before, reading('2026-12-09T00:00:00Z', [true, false], ['x']), false)), ['x'], 'andere Quellen: nichts Altes übernehmen');
+  assert.deepEqual(
+    names(settle(before, reading('2026-12-09T00:00:00Z', [true, false], ['x']), false)),
+    ['x'],
+    'andere Quellen: nichts Altes übernehmen',
+  );
 });
 
 test('Täglicher Lauf: ein Absturz macht nur den eigenen Schritt rückgängig', (t) => {
@@ -62,12 +76,19 @@ test('Täglicher Lauf: ein Absturz macht nur den eigenen Schritt rückgängig', 
     seen.push(name);
     if (name === 'gut') writeFileSync(file, 'neu');
     if (name === 'ungültig') writeFileSync(file, 'ungültig');
-    if (name === 'absturz') { writeFileSync(file, 'halb'); writeFileSync(join(dir, 'rest.json'), ''); return 'beendet mit Code 1'; }
+    if (name === 'absturz') {
+      writeFileSync(file, 'halb');
+      writeFileSync(join(dir, 'rest.json'), '');
+      return 'beendet mit Code 1';
+    }
     return null;
   };
   const failed = runSteps(['gut', 'absturz', 'ungültig', 'danach'], { dir, run });
   assert.deepEqual(seen, ['gut', 'absturz', 'ungültig', 'danach']);
-  assert.deepEqual(failed.map((f) => f.name), ['absturz', 'ungültig']);
+  assert.deepEqual(
+    failed.map((f) => f.name),
+    ['absturz', 'ungültig'],
+  );
   assert.equal(readFileSync(file, 'utf8'), 'neu');
   assert.ok(!existsSync(join(dir, 'rest.json')));
   rmSync(dir, { recursive: true });

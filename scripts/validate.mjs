@@ -4,7 +4,11 @@ import { loadRecipes, recipeErrors } from './recipes.mjs';
 
 const loaded = loadEntries();
 const recipes = loadRecipes();
-const problems = [...catalogErrors(loaded), ...osmErrors(loadOsm().osm, new Set(loaded.map((l) => l.entry?.id))), ...recipeErrors(recipes, new Set(loaded.map((l) => l.entry?.id)))];
+const problems = [
+  ...catalogErrors(loaded),
+  ...osmErrors(loadOsm().osm, new Set(loaded.map((l) => l.entry?.id))),
+  ...recipeErrors(recipes, new Set(loaded.map((l) => l.entry?.id))),
+];
 if (problems.length) {
   console.error(problems.join('\n'));
   console.error(`\n${problems.length} Problem(e) in ${loaded.length} Einträgen.`);

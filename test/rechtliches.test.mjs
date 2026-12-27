@@ -4,8 +4,12 @@ import { legalPages, sitemap } from '../scripts/seiten/rechtliches.mjs';
 
 test('imprint and privacy page carry name, address and mail', () => {
   const pages = legalPages({ owner: { name: 'A <B>', address: ['Weg 1', '1010 Wien'], email: 'a@x.at' } });
-  assert.deepEqual(pages.map((p) => p.id), ['impressum', 'datenschutz']);
-  for (const { html } of pages) for (const part of ['A &lt;B&gt;', 'Weg 1', '1010 Wien', 'mailto:a@x.at']) assert.ok(html.includes(part), part);
+  assert.deepEqual(
+    pages.map((p) => p.id),
+    ['impressum', 'datenschutz'],
+  );
+  for (const { html } of pages)
+    for (const part of ['A &lt;B&gt;', 'Weg 1', '1010 Wien', 'mailto:a@x.at']) assert.ok(html.includes(part), part);
   assert.match(pages[1].html, /Cloudflare Web Analytics/);
   assert.doesNotMatch(pages[1].html, /zählt keine Besuche/);
 });

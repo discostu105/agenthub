@@ -12,8 +12,12 @@ const MAX_BYTES = 5_000_000;
 
 export function loadRecipes() {
   if (!existsSync(DIR)) return {};
-  return Object.fromEntries(readdirSync(DIR).filter((f) => f.endsWith('.yaml')).sort()
-    .map((f) => [f.slice(0, -5), YAML.parse(readFileSync(join(DIR, f), 'utf8'))]));
+  return Object.fromEntries(
+    readdirSync(DIR)
+      .filter((f) => f.endsWith('.yaml'))
+      .sort()
+      .map((f) => [f.slice(0, -5), YAML.parse(readFileSync(join(DIR, f), 'utf8'))]),
+  );
 }
 
 const names = (template) => [...String(template ?? '').matchAll(/\{(\w+)\}/g)].map((m) => m[1]);
@@ -34,7 +38,10 @@ export function recipeErrors(recipes, ids) {
   for (const [id, recipe] of Object.entries(recipes)) {
     const say = (text) => problems.push(`recipes/${id}.yaml: ${text}`);
     if (!ids.has(id)) say('kein Eintrag mit dieser Kennung');
-    if (!recipe?.calls?.length) { say('calls fehlt'); continue; }
+    if (!recipe?.calls?.length) {
+      say('calls fehlt');
+      continue;
+    }
     if (new Set(recipe.calls.map((c) => c.name)).size !== recipe.calls.length) say('zwei Aufrufe heißen gleich');
     for (const c of recipe.calls) {
       const used = new Set([...names(c.url), ...names(c.body)]);
@@ -66,8 +73,17 @@ export function publishedCalls({ calls }, status = {}) {
     const { url, body } = exampleCall(c);
     const last = settled(status[c.name]);
     return {
-      name: c.name, method: c.method ?? 'GET', url: c.url, body: c.body, params: c.params, example_url: url, example_body: body, returns: c.returns,
-      works: last?.ok, tested: last?.checked, problem: last?.problem,
+      name: c.name,
+      method: c.method ?? 'GET',
+      url: c.url,
+      body: c.body,
+      params: c.params,
+      example_url: url,
+      example_body: body,
+      returns: c.returns,
+      works: last?.ok,
+      tested: last?.checked,
+      problem: last?.problem,
     };
   });
 }
@@ -76,26 +92,51 @@ export function publishedCalls({ calls }, status = {}) {
 export function guideMarkdown(e, page) {
   const day = (iso) => iso.slice(0, 10);
   const rows = (pairs) => pairs.map(([k, v]) => `- \`${k}\`: ${v}`).join('\n');
-  const state = (c) => (c.works === undefined ? '' : c.works ? `Funktioniert, zuletzt getestet am ${day(c.tested)}.` : `Achtung: beim letzten Test am ${day(c.tested)} fehlgeschlagen (${c.problem}).`);
-  const call = (c) => [
-    `### ${c.name}`,
-    `\`\`\`\n${c.method} ${c.url}\n${c.body ? `\n${c.body}\n` : ''}\`\`\``,
-    Object.keys(c.params ?? {}).length ? `Angaben:\n\n${rows(Object.entries(c.params).map(([k, p]) => [k, `${p.hint}${p.values ? ` Möglich: ${p.values.join(', ')}.` : ''} Beispiel: \`${p.example}\``]))}` : '',
-    `Beispiel: <${c.example_url}>${c.example_body ? `\n\n\`\`\`json\n${c.example_body}\n\`\`\`` : ''}`,
-    `Antwort:\n\n${rows(Object.entries(c.returns))}`,
-    state(c),
-  ].filter(Boolean).join('\n\n');
-  const access = { none: 'ohne Anmeldung', 'api-key': 'mit API-Schlüssel', registration: 'nach Registrierung', oauth: 'mit OAuth' }[e.access.auth];
-  const facts = [['Anbieter', e.provider.name], ['Zugang', access], ['Lizenz', e.access.license ?? 'keine gefunden'], ['Dokumentation', e.urls.docs], ['Spezifikation', e.urls.spec], ['Website', e.urls.home], ['Katalogeintrag', page]];
+  const state = (c) =>
+    c.works === undefined
+      ? ''
+      : c.works
+        ? `Funktioniert, zuletzt getestet am ${day(c.tested)}.`
+        : `Achtung: beim letzten Test am ${day(c.tested)} fehlgeschlagen (${c.problem}).`;
+  const call = (c) =>
+    [
+      `### ${c.name}`,
+      `\`\`\`\n${c.method} ${c.url}\n${c.body ? `\n${c.body}\n` : ''}\`\`\``,
+      Object.keys(c.params ?? {}).length
+        ? `Angaben:\n\n${rows(Object.entries(c.params).map(([k, p]) => [k, `${p.hint}${p.values ? ` Möglich: ${p.values.join(', ')}.` : ''} Beispiel: \`${p.example}\``]))}`
+        : '',
+      `Beispiel: <${c.example_url}>${c.example_body ? `\n\n\`\`\`json\n${c.example_body}\n\`\`\`` : ''}`,
+      `Antwort:\n\n${rows(Object.entries(c.returns))}`,
+      state(c),
+    ]
+      .filter(Boolean)
+      .join('\n\n');
+  const access = { none: 'ohne Anmeldung', 'api-key': 'mit API-Schlüssel', registration: 'nach Registrierung', oauth: 'mit OAuth' }[
+    e.access.auth
+  ];
+  const facts = [
+    ['Anbieter', e.provider.name],
+    ['Zugang', access],
+    ['Lizenz', e.access.license ?? 'keine gefunden'],
+    ['Dokumentation', e.urls.docs],
+    ['Spezifikation', e.urls.spec],
+    ['Website', e.urls.home],
+    ['Katalogeintrag', page],
+  ];
   return `${[
     `# ${e.name}: Kurzanleitung`,
     e.summary,
-    facts.filter(([, v]) => v).map(([k, v]) => `- ${k}: ${v}`).join('\n'),
+    facts
+      .filter(([, v]) => v)
+      .map(([k, v]) => `- ${k}: ${v}`)
+      .join('\n'),
     e.pitfalls?.length ? `## Worauf man achten muss\n\n${e.pitfalls.map((p) => `- ${p}`).join('\n')}` : '',
     '## Abfragen',
     'Teile in {geschweiften Klammern} ersetzen und für die Adresse kodieren.',
     ...e.calls.map(call),
-  ].filter(Boolean).join('\n\n')}\n`;
+  ]
+    .filter(Boolean)
+    .join('\n\n')}\n`;
 }
 
 const at = (data, path) => path.split('.').reduce((v, key) => v?.[key], data);
@@ -106,7 +147,11 @@ export function judge(call, { status, type, body }) {
   if (call.expect_type) return type.startsWith(call.expect_type) ? null : `Inhaltstyp ${type || 'fehlt'}`;
   if (call.expect_text) return body.includes(call.expect_text) ? null : `Antwort ohne ${call.expect_text}`;
   let data;
-  try { data = JSON.parse(body); } catch { return 'Antwort ist kein JSON'; }
+  try {
+    data = JSON.parse(body);
+  } catch {
+    return 'Antwort ist kein JSON';
+  }
   if (data?.error && !call.expect.length) return 'Antwort meldet einen Fehler';
   const missing = call.expect.filter((path) => at(data, path) === undefined);
   return missing.length ? `Feld fehlt: ${missing.join(', ')}` : null;
@@ -127,10 +172,19 @@ export async function readText(res, max = MAX_BYTES) {
 async function tryCall(call) {
   const { method, url, body } = exampleCall(call);
   try {
-    const res = await fetchWithTimeout(url, {
-      method, body, headers: { accept: 'application/json, */*;q=0.8', ...(body ? { 'content-type': 'application/json' } : {}) },
-    }, 30000);
-    if (!isPublicHttpsUrl(res.url)) { await res.body?.cancel(); return 'Weiterleitung auf eine nicht öffentliche Adresse'; }
+    const res = await fetchWithTimeout(
+      url,
+      {
+        method,
+        body,
+        headers: { accept: 'application/json, */*;q=0.8', ...(body ? { 'content-type': 'application/json' } : {}) },
+      },
+      30000,
+    );
+    if (!isPublicHttpsUrl(res.url)) {
+      await res.body?.cancel();
+      return 'Weiterleitung auf eine nicht öffentliche Adresse';
+    }
     const text = await readText(res);
     if (text === null) return 'Antwort ist zu groß';
     return judge(call, { status: res.status, type: res.headers.get('content-type') ?? '', body: text });
@@ -147,10 +201,13 @@ if (isMain(import.meta.url)) {
     const results = {};
     for (const call of calls) {
       let problem = await tryCall(call);
-      if (problem) { await sleep(2000); problem = await tryCall(call); }
+      if (problem) {
+        await sleep(2000);
+        problem = await tryCall(call);
+      }
       const before = previous[id]?.[call.name];
       results[call.name] = problem
-        ? { ok: false, checked: now, problem, last_ok: before?.ok ? before.checked : before?.last_ok ?? null }
+        ? { ok: false, checked: now, problem, last_ok: before?.ok ? before.checked : (before?.last_ok ?? null) }
         : { ok: true, checked: now };
       if (problem) console.log(`  ${id}: ${call.name}: ${problem}`);
     }

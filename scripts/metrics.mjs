@@ -6,7 +6,9 @@ import { fetchWithTimeout, githubHeaders, mapLimit } from './net.mjs';
 const METRICS_FILE = join(CATALOG, 'metrics.json');
 
 if (isMain(import.meta.url)) {
-  const entries = loadEntries().map((l) => l.entry).filter((e) => githubRepo(e.urls.repo));
+  const entries = loadEntries()
+    .map((l) => l.entry)
+    .filter((e) => githubRepo(e.urls.repo));
   const previous = readJson(METRICS_FILE, {});
   const metrics = {};
 

@@ -1,0 +1,12 @@
+# Written by the pipeline or generated
+catalog/
+geo/
+dist/
+index/
+test/fixtures/
+package-lock.json
+# Texts and pages with their own line breaks
+*.md
+*.html
+*.yml
+*.yaml

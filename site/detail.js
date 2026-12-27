@@ -25,7 +25,11 @@ function apply(value) {
 }
 
 all.textContent = `Alle ${items.length} zeigen`;
-all.addEventListener('click', () => { open = true; apply(''); items[SHORT].querySelector('a')?.focus(); });
+all.addEventListener('click', () => {
+  open = true;
+  apply('');
+  items[SHORT].querySelector('a')?.focus();
+});
 
 const initial = new URLSearchParams(location.search).get('q') ?? '';
 if (input) {

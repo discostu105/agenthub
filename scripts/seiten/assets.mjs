@@ -13,7 +13,9 @@ export function assetText(name) {
   if (name === 'nacht.svg') return nightSvg(lightsData());
   const text = readFileSync(join(ROOT, 'site', name), 'utf8');
   // Imports between modules carry the version too, otherwise an old module could meet a new page.
-  return name.endsWith('.js') ? text.replace(/(from '\.\/)([\w-]+\.js)'/g, (_, start, file) => `${start}${file}?v=${hash(assetText(file))}'`) : text;
+  return name.endsWith('.js')
+    ? text.replace(/(from '\.\/)([\w-]+\.js)'/g, (_, start, file) => `${start}${file}?v=${hash(assetText(file))}'`)
+    : text;
 }
 
 export function asset(root, name) {

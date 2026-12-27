@@ -21,7 +21,11 @@ async function readStart(res) {
   }
   const charset = /charset=([\w-]+)/i.exec(res.headers.get('content-type') ?? '')?.[1] ?? 'utf-8';
   const bytes = Buffer.concat(chunks);
-  try { return new TextDecoder(charset).decode(bytes); } catch { return new TextDecoder().decode(bytes); }
+  try {
+    return new TextDecoder(charset).decode(bytes);
+  } catch {
+    return new TextDecoder().decode(bytes);
+  }
 }
 
 // Turns an answer into a short readable excerpt. Returns null if it is a web page, empty or binary.
@@ -52,8 +56,15 @@ export function excerpt(body) {
 export async function loadSample(url) {
   if (!isPublicHttpsUrl(url)) return null;
   try {
-    const res = await fetchWithTimeout(url, { redirect: 'follow', headers: { accept: 'application/json, application/xml;q=0.9, */*;q=0.8' } }, 25000);
-    if (!res.ok) { await res.body?.cancel(); return null; }
+    const res = await fetchWithTimeout(
+      url,
+      { redirect: 'follow', headers: { accept: 'application/json, application/xml;q=0.9, */*;q=0.8' } },
+      25000,
+    );
+    if (!res.ok) {
+      await res.body?.cancel();
+      return null;
+    }
     return excerpt(await readStart(res));
   } catch {
     return null;
@@ -65,16 +76,23 @@ if (isMain(import.meta.url)) {
   const now = new Date();
   // An entry reported by agents is fetched again before the week is over.
   const reports = readJson(join(CATALOG, 'reports.json'), {});
-  const withTest = loadEntries().map((l) => l.entry).filter((e) => e.api?.test);
+  const withTest = loadEntries()
+    .map((l) => l.entry)
+    .filter((e) => e.api?.test);
   const samples = {};
   let fetched = 0;
   await mapLimit(withTest, 6, async ({ id, api }) => {
     const old = previous[id]?.url === api.test ? previous[id] : null;
     const reported = reports[id] && Date.parse(reports[id].last) + DAY > Date.parse(old?.fetched);
-    if (old && !reported && now.getTime() - Date.parse(old.fetched) < MAX_AGE_DAYS * DAY) { samples[id] = old; return; }
+    if (old && !reported && now.getTime() - Date.parse(old.fetched) < MAX_AGE_DAYS * DAY) {
+      samples[id] = old;
+      return;
+    }
     const sample = await loadSample(api.test);
-    if (sample) { samples[id] = { url: api.test, fetched: now.toISOString(), ...sample }; fetched++; }
-    else {
+    if (sample) {
+      samples[id] = { url: api.test, fetched: now.toISOString(), ...sample };
+      fetched++;
+    } else {
       console.log(`  keine Antwort: ${id} (${api.test})`);
       if (old) samples[id] = old;
     }

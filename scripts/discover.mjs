@@ -24,13 +24,16 @@ const QUERIES = [
 // Takes one new repository from each result list in turn, so that no topic fills a whole run.
 export function pick(lists, known, room) {
   const seen = new Set(known);
-  const rest = lists.map((list) => list.filter((repo) => !repo.fork && !repo.archived && (repo.stargazers_count > 0 || repo.description?.trim())));
+  const rest = lists.map((list) =>
+    list.filter((repo) => !repo.fork && !repo.archived && (repo.stargazers_count > 0 || repo.description?.trim())),
+  );
   const picked = [];
   while (picked.length < room && rest.some((list) => list.length)) {
     for (const list of rest) {
       if (picked.length >= room) break;
       let repo;
-      do repo = list.shift(); while (repo && seen.has(repo.full_name.toLowerCase()));
+      do repo = list.shift();
+      while (repo && seen.has(repo.full_name.toLowerCase()));
       if (!repo) continue;
       seen.add(repo.full_name.toLowerCase());
       picked.push(repo);
@@ -46,7 +49,10 @@ async function search(query) {
     // Last active first: a new project is always near the top, however few stars it has.
     const url = `https://api.github.com/search/repositories?q=${encodeURIComponent(q)}&sort=updated&order=desc&per_page=100`;
     const res = await fetchWithTimeout(url, { headers: githubHeaders() });
-    if (!res.ok) { console.log(`  Suche fehlgeschlagen (${res.status}): ${query}`); return []; }
+    if (!res.ok) {
+      console.log(`  Suche fehlgeschlagen (${res.status}): ${query}`);
+      return [];
+    }
     return (await res.json()).items ?? [];
   } catch (err) {
     console.log(`  Suche fehlgeschlagen: ${query}: ${err.message}`);
@@ -61,12 +67,16 @@ if (isMain(import.meta.url)) {
     console.log(`Warteschlange voll genug (${queue.length}), keine Suche.`);
     process.exit(0);
   }
-  const known = new Set([
-    ...loadEntries().map(({ entry }) => entry.urls.repo).filter(Boolean),
-    ...queue.map((c) => c.url),
-    ...readSubmissions().map((s) => s.candidate.url),
-    ...Object.keys(readJson(REJECTED_FILE, {})),
-  ].map(candidateKey));
+  const known = new Set(
+    [
+      ...loadEntries()
+        .map(({ entry }) => entry.urls.repo)
+        .filter(Boolean),
+      ...queue.map((c) => c.url),
+      ...readSubmissions().map((s) => s.candidate.url),
+      ...Object.keys(readJson(REJECTED_FILE, {})),
+    ].map(candidateKey),
+  );
 
   const lists = [];
   for (const query of QUERIES) {

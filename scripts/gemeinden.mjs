@@ -19,14 +19,24 @@ export const loadPlaceData = () => parse(readFileSync(join(CATALOG, 'ortsdaten.y
 
 // Finds the code for a dataset. Three names exist twice (Krumbach, Mühldorf, Warth). For those the publisher's name
 // does not decide it, only a code in the address of a file or a state in the title does. Otherwise: no guess.
-const plain = (name) => name.toLowerCase().replace(/\bsankt\b/g, 'st.').replace(/st\.\s*/g, 'st. ').replace(/[\s-]+/g, ' ').trim();
+const plain = (name) =>
+  name
+    .toLowerCase()
+    .replace(/\bsankt\b/g, 'st.')
+    .replace(/st\.\s*/g, 'st. ')
+    .replace(/[\s-]+/g, ' ')
+    .trim();
 const LOCAL = /^(?:Stadtgemeinde|Marktgemeinde|Statutarstadt|Landeshauptstadt|Gemeinde|Stadt|Markt)\s+/;
 export function placeFinder(places) {
   const byName = new Map();
   for (const p of places) byName.set(plain(p.name), [...(byName.get(plain(p.name)) ?? []), p]);
   const codes = new Map(places.map((p) => [p.code, p]));
   return (publisher, title = '', urls = []) => {
-    const bare = publisher.split(',')[0].replace(/^\d{5}\s+/, '').replace(/\s*\([^)]*\)\s*$/, '').replace(LOCAL, '');
+    const bare = publisher
+      .split(',')[0]
+      .replace(/^\d{5}\s+/, '')
+      .replace(/\s*\([^)]*\)\s*$/, '')
+      .replace(LOCAL, '');
     let same = byName.get(plain(bare)) ?? [];
     if (!same.length) {
       const known = normalizePublisher(publisher);
@@ -65,27 +75,55 @@ export function condense(datasets, gone = new Set()) {
   }
   for (const f of Object.values(finance)) {
     for (const y of f.live) f.dead.delete(y);
-    f.live = [...f.live].sort(); f.dead = [...f.dead].sort();
+    f.live = [...f.live].sort();
+    f.dead = [...f.dead].sort();
   }
-  const other = [...groups.values()].map((list) => {
-    const newest = list.reduce((a, b) => ((b.year ?? 0) > (a.year ?? 0) || (b.year === a.year && b.modified > a.modified) ? b : a));
-    const years = [...new Set(list.map((d) => d.year))].sort();
-    const title = years.length > 1 ? newest.title.replace(YEAR, '').replace(/\(\s*\)/g, '').replace(/\s+/g, ' ').replace(/^[\s,:–-]+|[\s,:–-]+$/g, '') : newest.title;
-    return { id: newest.id, title: title || newest.title, theme: newest.theme, modified: newest.modified, ...(years.length > 1 ? { from: years[0], to: years.at(-1), n: list.length } : {}) };
-  }).sort((a, b) => b.modified.localeCompare(a.modified) || a.title.localeCompare(b.title, 'de') || a.id.localeCompare(b.id));
+  const other = [...groups.values()]
+    .map((list) => {
+      const newest = list.reduce((a, b) => ((b.year ?? 0) > (a.year ?? 0) || (b.year === a.year && b.modified > a.modified) ? b : a));
+      const years = [...new Set(list.map((d) => d.year))].sort();
+      const title =
+        years.length > 1
+          ? newest.title
+              .replace(YEAR, '')
+              .replace(/\(\s*\)/g, '')
+              .replace(/\s+/g, ' ')
+              .replace(/^[\s,:–-]+|[\s,:–-]+$/g, '')
+          : newest.title;
+      return {
+        id: newest.id,
+        title: title || newest.title,
+        theme: newest.theme,
+        modified: newest.modified,
+        ...(years.length > 1 ? { from: years[0], to: years.at(-1), n: list.length } : {}),
+      };
+    })
+    .sort((a, b) => b.modified.localeCompare(a.modified) || a.title.localeCompare(b.title, 'de') || a.id.localeCompare(b.id));
   return { total: datasets.length, finance, other };
 }
 
 async function readDatasets(places, gone) {
   const find = placeFinder(places);
   const facets = (await fetchBody(`${SEARCH}&limit=0`)).result.facets.find((f) => f.id === 'publisher')?.items ?? [];
-  const local = facets.filter((f) => { const p = normalizePublisher(f.id); return (p?.level === 'gemeinde' && !p.name.startsWith('BH ')) || find(f.id); });
+  const local = facets.filter((f) => {
+    const p = normalizePublisher(f.id);
+    return (p?.level === 'gemeinde' && !p.name.startsWith('BH ')) || find(f.id);
+  });
   const batches = [];
   for (const f of local) {
     const last = batches.at(-1);
-    if (last && last.count + f.count <= 900 && last.names.length < 25) { last.names.push(f.id); last.count += f.count; } else batches.push({ names: [f.id], count: f.count });
+    if (last && last.count + f.count <= 900 && last.names.length < 25) {
+      last.names.push(f.id);
+      last.count += f.count;
+    } else batches.push({ names: [f.id], count: f.count });
   }
-  const pages = batches.flatMap((b) => Array.from({ length: Math.ceil(b.count / 1000) }, (_, page) => `${SEARCH}&limit=1000&page=${page}&includes=id,title,modified,publisher.name,categories.id,distributions.access_url&facets=${encodeURIComponent(JSON.stringify({ publisher: b.names }))}`));
+  const pages = batches.flatMap((b) =>
+    Array.from(
+      { length: Math.ceil(b.count / 1000) },
+      (_, page) =>
+        `${SEARCH}&limit=1000&page=${page}&includes=id,title,modified,publisher.name,categories.id,distributions.access_url&facets=${encodeURIComponent(JSON.stringify({ publisher: b.names }))}`,
+    ),
+  );
   const lists = new Map();
   const unknown = new Map();
   const seen = new Set();
@@ -93,18 +131,30 @@ async function readDatasets(places, gone) {
     for (const x of result.results) {
       if (seen.has(x.id)) continue;
       seen.add(x.id);
-      const title = String(x.title?.de ?? Object.values(x.title ?? {})[0] ?? '').replace(/\s+/g, ' ').trim();
+      const title = String(x.title?.de ?? Object.values(x.title ?? {})[0] ?? '')
+        .replace(/\s+/g, ' ')
+        .trim();
       const urls = (x.distributions ?? []).flatMap((d) => d.access_url ?? []);
       const name = x.publisher?.name ?? '';
       const code = title && find(name, title, urls);
-      if (!code) { unknown.set(name, (unknown.get(name) ?? 0) + 1); continue; }
-      lists.set(code, [...(lists.get(code) ?? []), { id: x.id, title: title.slice(0, 160), urls, modified: String(x.modified ?? '').slice(0, 10), theme: x.categories?.[0]?.id ?? '' }]);
+      if (!code) {
+        unknown.set(name, (unknown.get(name) ?? 0) + 1);
+        continue;
+      }
+      lists.set(code, [
+        ...(lists.get(code) ?? []),
+        { id: x.id, title: title.slice(0, 160), urls, modified: String(x.modified ?? '').slice(0, 10), theme: x.categories?.[0]?.id ?? '' },
+      ]);
     }
   }
   const expected = local.reduce((n, f) => n + f.count, 0);
   // Half an answer must not make municipalities look empty.
   if (seen.size < expected * 0.98 || lists.size < 1000) throw new Error(`nur ${seen.size} von ${expected} Datensätzen gelesen`);
-  return { lists, unknown, places: Object.fromEntries([...lists].sort(([a], [b]) => a.localeCompare(b)).map(([code, list]) => [code, condense(list, gone)])) };
+  return {
+    lists,
+    unknown,
+    places: Object.fromEntries([...lists].sort(([a], [b]) => a.localeCompare(b)).map(([code, list]) => [code, condense(list, gone)])),
+  };
 }
 
 // ---- Nationwide sources ----
@@ -128,8 +178,16 @@ export function fill(source, p, data) {
   // Apostrophes too, otherwise the address cannot stand in a shell command.
   const enc = (v) => encodeURIComponent(v).replaceAll("'", '%27');
   const values = {
-    code: p.code, lat: p.lat, lon: p.lon, w, s, e, n, name: enc(p.name),
-    station: () => near(data.current, p)[0]?.id, climate: () => near(data.climate, p)[0]?.id,
+    code: p.code,
+    lat: p.lat,
+    lon: p.lon,
+    w,
+    s,
+    e,
+    n,
+    name: enc(p.name),
+    station: () => near(data.current, p)[0]?.id,
+    climate: () => near(data.climate, p)[0]?.id,
     codes: enc(isCity(p) ? "LIKE '9%'" : `= '${p.code}'`),
   };
   return source.url.replace(/\{(\w+)\}/g, (_, key) => {
@@ -154,19 +212,24 @@ async function checkCall(source, places, data) {
     if (!res.ok) return `HTTP ${res.status}`;
     if (source.row) continue;
     const text = source.type ? '' : await res.text();
-    if (source.type ? !(res.headers.get('content-type') ?? '').startsWith(source.type) : !text.includes(source.expect)) return `Antwort für ${p.name} ohne ${source.type ?? source.expect}`;
+    if (source.type ? !(res.headers.get('content-type') ?? '').startsWith(source.type) : !text.includes(source.expect))
+      return `Antwort für ${p.name} ohne ${source.type ?? source.expect}`;
   }
   return null;
 }
 
-const save = (d) => writeFileSync(FILE, `{
+const save = (d) =>
+  writeFileSync(
+    FILE,
+    `{
   "datasets_as_of": ${JSON.stringify(d.datasets_as_of)},
   "coverage_as_of": ${JSON.stringify(d.coverage_as_of)},
   "calls_as_of": ${JSON.stringify(d.calls_as_of)},
   "missing": ${itemLines(d.missing)},
   "failing": ${itemLines(d.failing)},
   "places": ${itemLines(d.places)}
-}\n`);
+}\n`,
+  );
 
 if (isMain(import.meta.url)) {
   const force = process.argv.includes('--force');
@@ -176,19 +239,50 @@ if (isMain(import.meta.url)) {
   const due = (key, days) => force || !data[key] || Date.now() - Date.parse(data[key]) >= days * DAY;
   const { sources } = loadPlaceData();
   await Promise.all([
-    due('datasets_as_of', 7) && readDatasets(orte.places, gone).then(({ places, unknown }) => {
-      data.places = places; data.datasets_as_of = today();
-      const lost = [...unknown].sort((a, b) => b[1] - a[1]);
-      console.log(`  ${Object.keys(places).length} Orte mit eigenen Datensätzen. Nicht zugeordnet: ${lost.reduce((n, [, c]) => n + c, 0)} Datensätze von ${lost.length} Herausgebern (${lost.slice(0, 25).map(([n, c]) => `${n} ${c}`).join('; ')})`);
-    }).catch((err) => console.log(`  Datensätze nicht erneuert: ${err.message}`)),
-    due('coverage_as_of', 30) && mapLimit(sources.filter((s) => s.row && !s.huge), 3, async (s) => {
-      try { data.missing[s.id] = await readCoverage(s, orte.places); console.log(`  ${s.id}: ${data.missing[s.id].length} Orte fehlen`); return true; } catch (err) { console.log(`  ${s.id}: Abdeckung nicht gelesen: ${err.message}`); return false; }
-    }).then((ok) => { if (ok.every(Boolean)) data.coverage_as_of = today(); }),
-    (due('calls_as_of', 7) || Object.keys(data.failing).length > 0) && mapLimit(sources, 4, async (s) => {
-      const problem = await checkCall(s, orte.places, orte).catch((err) => err.message);
-      if (problem) { data.failing[s.id] = problem; console.log(`  ${s.id}: ${problem}`); } else delete data.failing[s.id];
-    }).then(() => { data.calls_as_of = today(); }),
+    due('datasets_as_of', 7) &&
+      readDatasets(orte.places, gone)
+        .then(({ places, unknown }) => {
+          data.places = places;
+          data.datasets_as_of = today();
+          const lost = [...unknown].sort((a, b) => b[1] - a[1]);
+          console.log(
+            `  ${Object.keys(places).length} Orte mit eigenen Datensätzen. Nicht zugeordnet: ${lost.reduce((n, [, c]) => n + c, 0)} Datensätze von ${lost.length} Herausgebern (${lost
+              .slice(0, 25)
+              .map(([n, c]) => `${n} ${c}`)
+              .join('; ')})`,
+          );
+        })
+        .catch((err) => console.log(`  Datensätze nicht erneuert: ${err.message}`)),
+    due('coverage_as_of', 30) &&
+      mapLimit(
+        sources.filter((s) => s.row && !s.huge),
+        3,
+        async (s) => {
+          try {
+            data.missing[s.id] = await readCoverage(s, orte.places);
+            console.log(`  ${s.id}: ${data.missing[s.id].length} Orte fehlen`);
+            return true;
+          } catch (err) {
+            console.log(`  ${s.id}: Abdeckung nicht gelesen: ${err.message}`);
+            return false;
+          }
+        },
+      ).then((ok) => {
+        if (ok.every(Boolean)) data.coverage_as_of = today();
+      }),
+    (due('calls_as_of', 7) || Object.keys(data.failing).length > 0) &&
+      mapLimit(sources, 4, async (s) => {
+        const problem = await checkCall(s, orte.places, orte).catch((err) => err.message);
+        if (problem) {
+          data.failing[s.id] = problem;
+          console.log(`  ${s.id}: ${problem}`);
+        } else delete data.failing[s.id];
+      }).then(() => {
+        data.calls_as_of = today();
+      }),
   ]);
   save(data);
-  console.log(`Gemeindedaten: ${Object.keys(data.places).length} Orte, ${sources.length} landesweite Quellen, ${Object.keys(data.failing).length} davon gestört.`);
+  console.log(
+    `Gemeindedaten: ${Object.keys(data.places).length} Orte, ${sources.length} landesweite Quellen, ${Object.keys(data.failing).length} davon gestört.`,
+  );
 }

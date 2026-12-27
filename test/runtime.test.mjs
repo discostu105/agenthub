@@ -8,9 +8,15 @@ import { LIVE_TOOLS } from '../mcp/live.mjs';
 import { buildIndex } from '../mcp/search.mjs';
 
 // The entry module has to come first.
-const MODULES = ['mcp/worker.mjs', ...readdirSync('mcp', { recursive: true }).filter((f) => f.endsWith('.mjs') && f !== 'worker.mjs').map((f) => `mcp/${f}`), 'site/search.js']
-  .map((path) => ({ type: 'ESModule', path }));
-const CSV = 'DIVA;PlatformText;Municipality;MunicipalityID;Longitude;Latitude\r\n60200657;Karlsplatz;Wien;49000001;16.3689484;48.2009554\r\n';
+const MODULES = [
+  'mcp/worker.mjs',
+  ...readdirSync('mcp', { recursive: true })
+    .filter((f) => f.endsWith('.mjs') && f !== 'worker.mjs')
+    .map((f) => `mcp/${f}`),
+  'site/search.js',
+].map((path) => ({ type: 'ESModule', path }));
+const CSV =
+  'DIVA;PlatformText;Municipality;MunicipalityID;Longitude;Latitude\r\n60200657;Karlsplatz;Wien;49000001;16.3689484;48.2009554\r\n';
 const upstream = (request) => {
   const { pathname } = new URL(request.url);
   if (pathname.endsWith('.csv')) return new Response(CSV);
@@ -21,13 +27,21 @@ const upstream = (request) => {
 };
 
 async function start(t, limit = 1000) {
-  const mf = new Miniflare(convertV4MiniflareOptions({
-    modulesRoot: '.', modules: MODULES, compatibilityDate: '2026-01-01',
-    outboundService: upstream, ratelimits: { LIVE_LIMIT: { namespace_id: '1', simple: { limit, period: 60 } } },
-  }));
+  const mf = new Miniflare(
+    convertV4MiniflareOptions({
+      modulesRoot: '.',
+      modules: MODULES,
+      compatibilityDate: '2026-01-01',
+      outboundService: upstream,
+      ratelimits: { LIVE_LIMIT: { namespace_id: '1', simple: { limit, period: 60 } } },
+    }),
+  );
   t.after(() => mf.dispose());
   return async (name, args) => {
-    const res = await mf.dispatchFetch('https://x/mcp', { method: 'POST', body: JSON.stringify({ jsonrpc: '2.0', id: 1, method: 'tools/call', params: { name, arguments: args } }) });
+    const res = await mf.dispatchFetch('https://x/mcp', {
+      method: 'POST',
+      body: JSON.stringify({ jsonrpc: '2.0', id: 1, method: 'tools/call', params: { name, arguments: args } }),
+    });
     return (await res.json()).result;
   };
 }
@@ -51,19 +65,44 @@ test('Workers runtime: electricity prices are shared between instances', async (
   const from = Date.parse('2026-11-30T23:00:00Z');
   const day = { data: Array.from({ length: 24 }, (_, i) => ({ start_timestamp: from + i * 3600000, marketprice: 100 + i })) };
   let requests = 0;
-  const mf = new Miniflare(convertV4MiniflareOptions({
-    modulesRoot: '.', modules: MODULES, compatibilityDate: '2026-01-01',
-    outboundService: (request) => { requests++; return request.url.includes('awattar') ? Response.json(day) : new Response('Too Many Requests', { status: 429 }); },
-  }));
+  const mf = new Miniflare(
+    convertV4MiniflareOptions({
+      modulesRoot: '.',
+      modules: MODULES,
+      compatibilityDate: '2026-01-01',
+      outboundService: (request) => {
+        requests++;
+        return request.url.includes('awattar') ? Response.json(day) : new Response('Too Many Requests', { status: 429 });
+      },
+    }),
+  );
   t.after(() => mf.dispose());
-  const call = async (date) => JSON.parse((await (await mf.dispatchFetch('https://x/mcp', { method: 'POST', body: JSON.stringify({ jsonrpc: '2.0', id: 1, method: 'tools/call', params: { name: 'electricity_prices', arguments: { day: date } } }) })).json()).result.content[0].text);
+  const call = async (date) =>
+    JSON.parse(
+      (
+        await (
+          await mf.dispatchFetch('https://x/mcp', {
+            method: 'POST',
+            body: JSON.stringify({
+              jsonrpc: '2.0',
+              id: 1,
+              method: 'tools/call',
+              params: { name: 'electricity_prices', arguments: { day: date } },
+            }),
+          })
+        ).json()
+      ).result.content[0].text,
+    );
   assert.equal((await call('2026-12-01')).hours.length, 24);
   assert.equal(requests, 2);
   const shared = (await mf.getCaches()).default;
   const kept = await shared.match('https://agenthub.at/cache/electricity/2026-12-01');
   assert.ok(kept, 'the day is in the shared cache');
   // What another instance has stored is used without asking anyone.
-  await shared.put('https://agenthub.at/cache/electricity/2026-12-02', new Response(await kept.text(), { headers: { 'cache-control': 'public, max-age=60' } }));
+  await shared.put(
+    'https://agenthub.at/cache/electricity/2026-12-02',
+    new Response(await kept.text(), { headers: { 'cache-control': 'public, max-age=60' } }),
+  );
   assert.equal((await call('2026-12-02')).average, 11.15);
   assert.equal(requests, 2);
 });
@@ -76,35 +115,100 @@ test('Workers runtime: live requests are limited per address', async (t) => {
 });
 
 test('Workers runtime: the search answers over plain HTTP', async (t) => {
-  const docs = [{ id: 'a', name: 'Wetter', type: 'api', summary: 'x', provider: { name: 'p' }, tags: ['wetter'], urls: { home: 'h' }, access: { auth: 'none' }, status: { state: 'live' }, score: 1, land: 'AT' }];
-  const orte = { as_of: '2026-01-01', places: [{ code: '60101', name: 'Graz', district: 'Graz (Stadt)', state: 'Steiermark', lat: 47.066, lon: 15.436, bbox: [15.3, 47, 15.6, 47.2], population: 1 }], current: [], climate: [] };
+  const docs = [
+    {
+      id: 'a',
+      name: 'Wetter',
+      type: 'api',
+      summary: 'x',
+      provider: { name: 'p' },
+      tags: ['wetter'],
+      urls: { home: 'h' },
+      access: { auth: 'none' },
+      status: { state: 'live' },
+      score: 1,
+      land: 'AT',
+    },
+  ];
+  const orte = {
+    as_of: '2026-01-01',
+    places: [
+      {
+        code: '60101',
+        name: 'Graz',
+        district: 'Graz (Stadt)',
+        state: 'Steiermark',
+        lat: 47.066,
+        lon: 15.436,
+        bbox: [15.3, 47, 15.6, 47.2],
+        population: 1,
+      },
+    ],
+    current: [],
+    climate: [],
+  };
   const files = { 'search-index.json': { index: buildIndex(docs, [], {}) }, 'resources.json': { resources: [] }, 'orte.json': orte };
-  const mf = new Miniflare(convertV4MiniflareOptions({
-    modulesRoot: '.', modules: MODULES, compatibilityDate: '2026-01-01', bindings: { CATALOG_URL: 'https://catalog.test/catalog.json' },
-    outboundService: (request) => Response.json(files[new URL(request.url).pathname.slice(1)]),
-  }));
+  const mf = new Miniflare(
+    convertV4MiniflareOptions({
+      modulesRoot: '.',
+      modules: MODULES,
+      compatibilityDate: '2026-01-01',
+      bindings: { CATALOG_URL: 'https://catalog.test/catalog.json' },
+      outboundService: (request) => Response.json(files[new URL(request.url).pathname.slice(1)]),
+    }),
+  );
   t.after(() => mf.dispose());
   const res = await mf.dispatchFetch('https://x/api/v1/search?q=weather%20forecast%20vienna');
   assert.equal(res.headers.get('access-control-allow-origin'), '*');
   assert.equal((await res.json()).results[0].id, 'a');
   // Places: found, not found and missing question are all proper JSON answers.
-  const place = async (query) => { const r = await mf.dispatchFetch(`https://x/api/v1/ort${query}`); return [r.status, await r.json()]; };
+  const place = async (query) => {
+    const r = await mf.dispatchFetch(`https://x/api/v1/ort${query}`);
+    return [r.status, await r.json()];
+  };
   assert.equal((await place('?q=graz'))[1].matches[0].code, '60101');
-  assert.deepEqual((await place('?q=Tirol')).map((x) => x.total ?? x), [200, 0]);
+  assert.deepEqual(
+    (await place('?q=Tirol')).map((x) => x.total ?? x),
+    [200, 0],
+  );
   assert.equal((await place(''))[0], 400);
 });
 
 test('Workers runtime: feedback is stored without data about the sender', async (t) => {
-  const docs = [{ id: 'a', name: 'Wetter', type: 'api', summary: 'x', provider: { name: 'p' }, tags: ['wetter'], urls: { home: 'https://known.at/' }, access: { auth: 'none' }, status: { state: 'live' }, score: 1, land: 'AT' }];
+  const docs = [
+    {
+      id: 'a',
+      name: 'Wetter',
+      type: 'api',
+      summary: 'x',
+      provider: { name: 'p' },
+      tags: ['wetter'],
+      urls: { home: 'https://known.at/' },
+      access: { auth: 'none' },
+      status: { state: 'live' },
+      score: 1,
+      land: 'AT',
+    },
+  ];
   const files = { 'search-index.json': { index: buildIndex(docs, [], {}) }, 'resources.json': { resources: [] } };
-  const mf = new Miniflare(convertV4MiniflareOptions({
-    modulesRoot: '.', modules: MODULES, compatibilityDate: '2026-01-01', bindings: { CATALOG_URL: 'https://catalog.test/catalog.json' },
-    outboundService: (request) => Response.json(files[new URL(request.url).pathname.slice(1)]),
-    durableObjects: { FEEDBACK: { className: 'Feedback', useSQLite: true } }, ratelimits: { FEEDBACK_LIMIT: { namespace_id: '2', simple: { limit: 9, period: 60 } } },
-  }));
+  const mf = new Miniflare(
+    convertV4MiniflareOptions({
+      modulesRoot: '.',
+      modules: MODULES,
+      compatibilityDate: '2026-01-01',
+      bindings: { CATALOG_URL: 'https://catalog.test/catalog.json' },
+      outboundService: (request) => Response.json(files[new URL(request.url).pathname.slice(1)]),
+      durableObjects: { FEEDBACK: { className: 'Feedback', useSQLite: true } },
+      ratelimits: { FEEDBACK_LIMIT: { namespace_id: '2', simple: { limit: 9, period: 60 } } },
+    }),
+  );
   t.after(() => mf.dispose());
   const call = async (name, args) => {
-    const res = await mf.dispatchFetch('https://x/mcp', { method: 'POST', headers: { 'cf-connecting-ip': '203.0.113.7' }, body: JSON.stringify({ jsonrpc: '2.0', id: 1, method: 'tools/call', params: { name, arguments: args } }) });
+    const res = await mf.dispatchFetch('https://x/mcp', {
+      method: 'POST',
+      headers: { 'cf-connecting-ip': '203.0.113.7' },
+      body: JSON.stringify({ jsonrpc: '2.0', id: 1, method: 'tools/call', params: { name, arguments: args } }),
+    });
     const { content, isError } = (await res.json()).result;
     return isError ? content[0].text : JSON.parse(content[0].text);
   };
@@ -118,8 +222,14 @@ test('Workers runtime: feedback is stored without data about the sender', async 
   assert.match((await call('search_catalog', { query: 'Angelkarten Muster' })).hint, /were counted/);
   const res = await mf.dispatchFetch('https://x/api/v1/feedback');
   const stored = await res.json();
-  assert.deepEqual(stored.reports.map(({ entry, problem, count }) => [entry, problem, count]), [['a', 'unreachable', 2]]);
-  assert.deepEqual(stored.suggestions.map((s) => s.url), ['https://new.at/api']);
+  assert.deepEqual(
+    stored.reports.map(({ entry, problem, count }) => [entry, problem, count]),
+    [['a', 'unreachable', 2]],
+  );
+  assert.deepEqual(
+    stored.suggestions.map((s) => s.url),
+    ['https://new.at/api'],
+  );
   // Words of a search can be names and are never published, the sender is not stored.
   assert.doesNotMatch(JSON.stringify(stored), /203\.0\.113|angelkarten|muster/i);
   await call('suggest_entry', { url: 'https://b.at/' });
@@ -128,12 +238,23 @@ test('Workers runtime: feedback is stored without data about the sender', async 
 });
 
 test('Workers runtime: one sender cannot use up the day for everyone', async (t) => {
-  const mf = new Miniflare(convertV4MiniflareOptions({ modulesRoot: '.', modules: MODULES, compatibilityDate: '2026-01-01', durableObjects: { FEEDBACK: { className: 'Feedback', useSQLite: true } } }));
+  const mf = new Miniflare(
+    convertV4MiniflareOptions({
+      modulesRoot: '.',
+      modules: MODULES,
+      compatibilityDate: '2026-01-01',
+      durableObjects: { FEEDBACK: { className: 'Feedback', useSQLite: true } },
+    }),
+  );
   t.after(() => mf.dispose());
   const store = await mf.getDurableObjectNamespace('FEEDBACK');
   const stub = store.get(store.idFromName('main'));
   const post = async (path, body) => (await stub.fetch(`https://feedback${path}`, { method: 'POST', body: JSON.stringify(body) })).json();
-  const from = async (sender, n) => { const out = []; for (let i = 0; i < n; i++) out.push((await post('/suggest', { sender, url: `https://${sender}${i}.at/` })).stored); return out; };
+  const from = async (sender, n) => {
+    const out = [];
+    for (let i = 0; i < n; i++) out.push((await post('/suggest', { sender, url: `https://${sender}${i}.at/` })).stored);
+    return out;
+  };
   assert.deepEqual(await from('a', 7), [true, true, true, true, true, false, false]);
   assert.deepEqual(await from('b', 1), [true]);
   for (let i = 0; i < 25; i++) await post('/report', { sender: 'a', entry: 'x', problem: 'outdated' });

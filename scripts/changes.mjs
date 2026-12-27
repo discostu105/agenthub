@@ -8,12 +8,20 @@ const KEEP_DAYS = 400;
 const MAX_LISTED = 200;
 
 const key = (r) => `${r.kind}|${r.name ?? r.title}`;
-const brief = (r) => ({ kind: r.kind, name: r.name ?? r.title, ...(r.title && r.title !== r.name ? { title: r.title } : {}), ...(r.url ? { url: r.url } : {}) });
+const brief = (r) => ({
+  kind: r.kind,
+  name: r.name ?? r.title,
+  ...(r.title && r.title !== r.name ? { title: r.title } : {}),
+  ...(r.url ? { url: r.url } : {}),
+});
 
 // Only a reading in which every source answered and none was cut off at its limit shows what is really there.
 // Anything less would turn an outage or a long list into a wave of removals.
 export function complete(details, limits = []) {
-  return Boolean(details?.sources?.length) && details.sources.every((s, i) => s.ok && !s.truncated && (limits[i] === undefined || s.count < limits[i]));
+  return (
+    Boolean(details?.sources?.length) &&
+    details.sources.every((s, i) => s.ok && !s.truncated && (limits[i] === undefined || s.count < limits[i]))
+  );
 }
 
 // What changed between two readings of the same sources, or null if they cannot be compared fairly.

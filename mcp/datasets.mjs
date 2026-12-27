@@ -10,11 +10,13 @@ const WEIGHTS = [1, 0.7, 0.35];
 export const datasetPage = (id) => `https://www.data.gv.at/datasets/${id}`;
 
 // "INVEKOS Schläge Österreich 2026-1" and "… 2025" are one dataset in several editions, and so are the tiles of one height model.
-const editionKey = (row) => `${fold(row.title)
-  .replace(/crs\d+res\w+/g, ' ')
-  .replace(/\b\d{1,2}\.\s?\d{1,2}\.\s?(?:19|20)\d\d\b/g, ' ')
-  .replace(/\b(?:19|20)\d\d(?:\s?[-/]\s?\d{1,4})?\b/g, ' ')
-  .replace(/[^\p{L}\p{N}]+/gu, ' ').trim()}|${row.publisher ?? ''}`;
+const editionKey = (row) =>
+  `${fold(row.title)
+    .replace(/crs\d+res\w+/g, ' ')
+    .replace(/\b\d{1,2}\.\s?\d{1,2}\.\s?(?:19|20)\d\d\b/g, ' ')
+    .replace(/\b(?:19|20)\d\d(?:\s?[-/]\s?\d{1,4})?\b/g, ' ')
+    .replace(/[^\p{L}\p{N}]+/gu, ' ')
+    .trim()}|${row.publisher ?? ''}`;
 const newestYear = (row) => Math.max(0, ...(row.title.match(/(?<!\d)(?:19|20)\d\d(?!\d)/g) ?? []).map(Number));
 
 // Some publishers leave out where they are, but the title says it: "Apotheken Graz".
@@ -37,18 +39,22 @@ export function buildDatasets({ date = null, datasets: listed }, resources = [],
   const groups = Map.groupBy(datasets, editionKey);
   // The newest edition first, and the datasets changed last: whatever comes first wins when several fit equally well.
   const younger = (a, b) => (b.updated ?? '').localeCompare(a.updated ?? '') || (a.id < b.id ? -1 : 1);
-  const rows = [...groups.values()].map((g) => g.sort((a, b) => newestYear(b) - newestYear(a) || (b.title > a.title ? 1 : b.title < a.title ? -1 : 0) || younger(a, b)))
-    .sort(([a], [b]) => younger(a, b)).flat();
+  const rows = [...groups.values()]
+    .map((g) => g.sort((a, b) => newestYear(b) - newestYear(a) || (b.title > a.title ? 1 : b.title < a.title ? -1 : 0) || younger(a, b)))
+    .sort(([a], [b]) => younger(a, b))
+    .flat();
   // Vienna is a city and a state. The state is enough, as in the entries of the catalog.
   const towns = rows.map((row) => (row.land === 'Wien' ? undefined : row.place));
   const names = [...new Set(towns.filter(Boolean))].sort();
   const vocab = new Map(); // stem -> Map(row -> place in WEIGHTS)
-  rows.forEach((row, n) => [row.title, (row.keywords ?? []).join(' '), row.publisher ?? ''].forEach((text, field) => {
-    for (const word of stems(text)) {
-      const at = vocab.get(word) ?? vocab.set(word, new Map()).get(word);
-      if (!at.has(n)) at.set(n, field);
-    }
-  }));
+  rows.forEach((row, n) =>
+    [row.title, (row.keywords ?? []).join(' '), row.publisher ?? ''].forEach((text, field) => {
+      for (const word of stems(text)) {
+        const at = vocab.get(word) ?? vocab.set(word, new Map()).get(word);
+        if (!at.has(n)) at.set(n, field);
+      }
+    }),
+  );
   const words = [...vocab.keys()].sort();
   let last;
   let group = -1;
@@ -56,7 +62,12 @@ export function buildDatasets({ date = null, datasets: listed }, resources = [],
     date,
     rows: rows.length,
     // Which edition belongs to which dataset, and where it is from: one number per row.
-    group: rows.map((row) => { const key = editionKey(row); if (key !== last) group++; last = key; return group; }),
+    group: rows.map((row) => {
+      const key = editionKey(row);
+      if (key !== last) group++;
+      last = key;
+      return group;
+    }),
     land: rows.map((row) => STATES.indexOf(row.land) + 1).join(''),
     place: towns.map((town) => names.indexOf(town) + 1),
     names,
@@ -65,7 +76,19 @@ export function buildDatasets({ date = null, datasets: listed }, resources = [],
     covered,
     words: words.join(' '),
     // Per word the rows it stands in, each as distance to the one before, times three plus the field.
-    posts: words.map((word) => { let before = 0; return [...vocab.get(word)].sort(([a], [b]) => a - b).map(([n, field]) => { const step = n - before; before = n; return (step * 3 + field).toString(36); }).join(','); }).join(' '),
+    posts: words
+      .map((word) => {
+        let before = 0;
+        return [...vocab.get(word)]
+          .sort(([a], [b]) => a - b)
+          .map(([n, field]) => {
+            const step = n - before;
+            before = n;
+            return (step * 3 + field).toString(36);
+          })
+          .join(',');
+      })
+      .join(' '),
   };
   const lines = rows.map(({ keywords, land, place, ...row }) => JSON.stringify({ ...row, place: place ?? land }));
   return { index, lines: lines.join('\n') };
@@ -76,7 +99,11 @@ export function createDatasets({ index, lines }, places) {
   const posts = index.posts.split(' ');
   const numberOf = (word) => {
     let [low, high] = [0, words.length - 1];
-    while (low < high) { const mid = (low + high) >> 1; if (words[mid] < word) low = mid + 1; else high = mid; }
+    while (low < high) {
+      const mid = (low + high) >> 1;
+      if (words[mid] < word) low = mid + 1;
+      else high = mid;
+    }
     return low;
   };
   const list = wordList(words, (word) => words[numberOf(word)] === word);
@@ -84,7 +111,11 @@ export function createDatasets({ index, lines }, places) {
     find: list.find,
     each(word, hit) {
       let n = 0;
-      for (const step of posts[numberOf(word)].split(',')) { const v = parseInt(step, 36); n += Math.floor(v / 3); hit(n, WEIGHTS[v % 3]); }
+      for (const step of posts[numberOf(word)].split(',')) {
+        const v = parseInt(step, 36);
+        n += Math.floor(v / 3);
+        hit(n, WEIGHTS[v % 3]);
+      }
     },
   };
   const read = createReader(places, list);
@@ -96,7 +127,15 @@ export function createDatasets({ index, lines }, places) {
   function row(n) {
     texts ??= lines.split('\n');
     const { id, links, files, ...rest } = JSON.parse(texts[n]);
-    return { entry_id: index.owners[index.owner[n] - 1] ?? 'data-gv-at', kind: 'dataset', name: id, ...rest, files: links.map(([format, url]) => ({ format: format || undefined, url })), all_files: files, page: datasetPage(id) };
+    return {
+      entry_id: index.owners[index.owner[n] - 1] ?? 'data-gv-at',
+      kind: 'dataset',
+      name: id,
+      ...rest,
+      files: links.map(([format, url]) => ({ format: format || undefined, url })),
+      all_files: files,
+      page: datasetPage(id),
+    };
   }
 
   // [{ n, rank, cover, missing, editions }], one per dataset. A year in the question picks the edition.
@@ -110,16 +149,27 @@ export function createDatasets({ index, lines }, places) {
     for (const [n, hit] of rank(used, source, 5000)) {
       if (entry_id && entry_id !== 'data-gv-at' && index.owners[index.owner[n] - 1] !== entry_id) continue;
       const from = where(n);
-      const value = hit.sum * hit.share * (terms.length ? placeFactor(from, place) : 1) * (place ? 1 : from.land === 'AT' ? (nationwide ? 1.4 : 1.1) : nationwide ? 0.8 : 1);
+      const value =
+        hit.sum *
+        hit.share *
+        (terms.length ? placeFactor(from, place) : 1) *
+        (place ? 1 : from.land === 'AT' ? (nationwide ? 1.4 : 1.1) : nationwide ? 0.8 : 1);
       const known = best.get(index.group[n]);
       if (!known || value > known.rank * 1.001) best.set(index.group[n], { n, rank: value, hit });
     }
     const ranked = [...best.values()].sort((a, b) => b.rank - a.rank || a.n - b.n);
     const top = ranked[0]?.rank ?? 0;
-    return ranked.filter((r) => r.rank >= top * 0.35).slice(0, limit).map(({ n, rank: value, hit }) => ({
-      n, rank: value, share: hit.share, cover: hit.cover, missing: missing(used, hit),
-      editions: index.group.lastIndexOf(index.group[n]) - index.group.indexOf(index.group[n]),
-    }));
+    return ranked
+      .filter((r) => r.rank >= top * 0.35)
+      .slice(0, limit)
+      .map(({ n, rank: value, hit }) => ({
+        n,
+        rank: value,
+        share: hit.share,
+        cover: hit.cover,
+        missing: missing(used, hit),
+        editions: index.group.lastIndexOf(index.group[n]) - index.group.indexOf(index.group[n]),
+      }));
   }
 
   return { search, row, covers: (r) => covered.has(r) };

@@ -22,7 +22,10 @@ const xml = new XMLParser({
 // Everything read from a remote description is untrusted text: strip markup, collapse whitespace, cap the length.
 export function clean(value, max = 300) {
   if (value === null || value === undefined || typeof value === 'object') return '';
-  const text = String(value).replace(/<[^>]*>/g, ' ').replace(/\s+/g, ' ').trim();
+  const text = String(value)
+    .replace(/<[^>]*>/g, ' ')
+    .replace(/\s+/g, ' ')
+    .trim();
   return text.length > max ? `${text.slice(0, max - 1)}…` : text;
 }
 
@@ -45,8 +48,16 @@ export function parseOpenApi(spec) {
       const op = item[method];
       if (!op || typeof op !== 'object') continue;
       const params = [...(item.parameters ?? []), ...(op.parameters ?? [])].map((p) => clean(p?.name, 40)).filter(Boolean);
-      const description = [clean(op.description), params.length ? `Parameter: ${[...new Set(params)].join(', ')}` : ''].filter(Boolean).join(' ');
-      out.push(resource('endpoint', { name: `${method.toUpperCase()} ${clean(path, 160)}`, title: clean(op.summary, 160), description: clean(description, 400) }));
+      const description = [clean(op.description), params.length ? `Parameter: ${[...new Set(params)].join(', ')}` : '']
+        .filter(Boolean)
+        .join(' ');
+      out.push(
+        resource('endpoint', {
+          name: `${method.toUpperCase()} ${clean(path, 160)}`,
+          title: clean(op.summary, 160),
+          description: clean(description, 400),
+        }),
+      );
     }
   }
   return out.filter(Boolean);
@@ -55,7 +66,9 @@ export function parseOpenApi(spec) {
 export function parseWfs(text) {
   const doc = xml.parse(text);
   const types = doc?.WFS_Capabilities?.FeatureTypeList?.FeatureType ?? [];
-  return types.map((t) => resource('layer', { name: clean(t.Name, 160), title: layerTitle(t.Title), description: clean(t.Abstract) })).filter(Boolean);
+  return types
+    .map((t) => resource('layer', { name: clean(t.Name, 160), title: layerTitle(t.Title), description: clean(t.Abstract) }))
+    .filter(Boolean);
 }
 
 export function parseWms(text) {
@@ -63,7 +76,8 @@ export function parseWms(text) {
   const out = [];
   const walk = (layers) => {
     for (const layer of layers ?? []) {
-      if (layer.Name) out.push(resource('layer', { name: clean(layer.Name, 160), title: layerTitle(layer.Title), description: clean(layer.Abstract) }));
+      if (layer.Name)
+        out.push(resource('layer', { name: clean(layer.Name, 160), title: layerTitle(layer.Title), description: clean(layer.Abstract) }));
       walk(layer.Layer);
     }
   };
@@ -74,36 +88,48 @@ export function parseWms(text) {
 export function parseWmts(text) {
   const doc = xml.parse(text);
   const layers = doc?.Capabilities?.Contents?.Layer ?? [];
-  return layers.map((l) => resource('layer', { name: clean(l.Identifier, 160), title: layerTitle(l.Title), description: clean(l.Abstract) })).filter(Boolean);
+  return layers
+    .map((l) => resource('layer', { name: clean(l.Identifier, 160), title: layerTitle(l.Title), description: clean(l.Abstract) }))
+    .filter(Boolean);
 }
 
 // A text the portal keeps per language: German if there is one.
-export const pickLanguage = (value) => (value && typeof value === 'object' ? value.de ?? value.en ?? Object.values(value)[0] : value);
+export const pickLanguage = (value) => (value && typeof value === 'object' ? (value.de ?? value.en ?? Object.values(value)[0]) : value);
 
 export function parseDataGvAt(body) {
-  return (body?.result?.results ?? []).map((item) => {
-    const formats = [...new Set((item.distributions ?? []).map((d) => clean(d?.format?.label ?? d?.format?.id, 20)).filter(Boolean))].slice(0, 6);
-    const id = clean(item.id, 80);
-    return resource('dataset', {
-      name: id,
-      title: clean(pickLanguage(item.title), 200),
-      description: clean(pickLanguage(item.description)),
-      url: /^[\w-]+$/.test(id) ? `https://www.data.gv.at/datasets/${id}` : '',
-      updated: /^\d{4}-\d{2}-\d{2}/.test(String(item.modified ?? '')) ? String(item.modified).slice(0, 10) : '',
-      formats,
-    });
-  }).filter(Boolean);
+  return (body?.result?.results ?? [])
+    .map((item) => {
+      const formats = [
+        ...new Set((item.distributions ?? []).map((d) => clean(d?.format?.label ?? d?.format?.id, 20)).filter(Boolean)),
+      ].slice(0, 6);
+      const id = clean(item.id, 80);
+      return resource('dataset', {
+        name: id,
+        title: clean(pickLanguage(item.title), 200),
+        description: clean(pickLanguage(item.description)),
+        url: /^[\w-]+$/.test(id) ? `https://www.data.gv.at/datasets/${id}` : '',
+        updated: /^\d{4}-\d{2}-\d{2}/.test(String(item.modified ?? '')) ? String(item.modified).slice(0, 10) : '',
+        formats,
+      });
+    })
+    .filter(Boolean);
 }
 
 const GEMEINDEN = readJson(join(ROOT, 'geo', 'gemeinden.json'), { gemeinden: {} }).gemeinden;
-const BUND = /^(Bundes|BM[A-ZÖ]|BKA\b|BEV\b|Parlament|Statistik Austria|Umweltbundesamt|FMA\b|AMS\b|Rechnungshof|ASFINAG|ÖBB|RTR|AGES\b|AMA\b|GeoSphere|ZAMG|E-Control|Austro Control|Österreichische Nationalbibliothek|Volksanwaltschaft|Verfassungsgerichtshof|Verwaltungsgerichtshof)/;
+const BUND =
+  /^(Bundes|BM[A-ZÖ]|BKA\b|BEV\b|Parlament|Statistik Austria|Umweltbundesamt|FMA\b|AMS\b|Rechnungshof|ASFINAG|ÖBB|RTR|AGES\b|AMA\b|GeoSphere|ZAMG|E-Control|Austro Control|Österreichische Nationalbibliothek|Volksanwaltschaft|Verfassungsgerichtshof|Verwaltungsgerichtshof)/;
 
 const GEMEINDE_BY_LOWER = new Map(Object.keys(GEMEINDEN).map((key) => [key.toLowerCase(), key]));
 
 // Finds the official municipality behind a loosely written place name: "St.Pölten", "Graz - Stadtbaudirektion",
 // "80239 Warth (Vbg.)", "Saalfelden" (officially "Saalfelden am Steinernen Meer"). Returns the official name or null.
 export function resolvePlace(text, loose = true) {
-  const base = String(text).replace(/^\d+\s+/, '').replace(/\s*\([^)]*\)\s*$/, '').replace(/St\.(?=\S)/g, 'St. ').replace(/-NÖ$/, '').trim();
+  const base = String(text)
+    .replace(/^\d+\s+/, '')
+    .replace(/\s*\([^)]*\)\s*$/, '')
+    .replace(/St\.(?=\S)/g, 'St. ')
+    .replace(/-NÖ$/, '')
+    .trim();
   const exact = GEMEINDE_BY_LOWER.get(base.toLowerCase());
   if (exact || !loose) return exact ?? null;
   const beforeDash = GEMEINDE_BY_LOWER.get(base.split(' - ')[0].trim().toLowerCase());
@@ -120,13 +146,22 @@ export function resolvePlace(text, loose = true) {
 // data.gv.at lists the same publisher under several spellings, often with a postal address or a department attached.
 // This reduces a raw name to one form and says on which level of government it sits and, for municipalities, where.
 export function normalizePublisher(raw) {
-  let name = clean(String(raw ?? '').split(',')[0], 120).replace(/\s*\(IFG\)\s*$/, '').trim();
+  let name = clean(String(raw ?? '').split(',')[0], 120)
+    .replace(/\s*\(IFG\)\s*$/, '')
+    .trim();
   const magistrat = /^Magistrat(?:sdirektion)? (?:der )?(?:Landeshaupt)?[Ss]tadt (.+)$/.exec(name);
   if (magistrat) name = `Stadt ${magistrat[1]}`;
   if (!name) return null;
   const land = /^Land (.+)$/.exec(name);
   if (land && STATES.includes(land[1])) return { name, level: 'land', land: land[1] };
-  const municipality = (key, title = key) => ({ name: title, level: 'gemeinde', place: title, land: GEMEINDEN[key][0], lon: GEMEINDEN[key][1], lat: GEMEINDEN[key][2] });
+  const municipality = (key, title = key) => ({
+    name: title,
+    level: 'gemeinde',
+    place: title,
+    land: GEMEINDEN[key][0],
+    lon: GEMEINDEN[key][1],
+    lat: GEMEINDEN[key][2],
+  });
   const local = /^(Stadtgemeinde|Marktgemeinde|Statutarstadt|Landeshauptstadt|Gemeinde|Stadt|Bezirkshauptmannschaft) (.+)$/.exec(name);
   if (local) {
     const key = resolvePlace(local[2]);
@@ -146,7 +181,8 @@ export function mergePublishers(items) {
     const count = Number(item?.count) || 0;
     if (!p || !count) continue;
     const known = merged.get(p.name);
-    if (known) known.count += count; else merged.set(p.name, { ...p, count });
+    if (known) known.count += count;
+    else merged.set(p.name, { ...p, count });
   }
   return [...merged.values()].sort((a, b) => b.count - a.count || a.name.localeCompare(b.name, 'de'));
 }
@@ -165,13 +201,15 @@ async function loadPublishers(url) {
 export function publisherResources(publishers, source) {
   return publishers
     .filter((p) => p.level === source.level && (!source.land || p.land === source.land))
-    .map((p) => resource('publisher', {
-      name: p.name,
-      title: p.place ?? p.name,
-      description: `${p.count} ${p.count === 1 ? 'Datensatz' : 'Datensätze'} auf data.gv.at`,
-      url: `https://www.data.gv.at/datasets?locale=de&query=${encodeURIComponent(p.place ?? p.name)}`,
-      count: p.count,
-    }));
+    .map((p) =>
+      resource('publisher', {
+        name: p.name,
+        title: p.place ?? p.name,
+        description: `${p.count} ${p.count === 1 ? 'Datensatz' : 'Datensätze'} auf data.gv.at`,
+        url: `https://www.data.gv.at/datasets?locale=de&query=${encodeURIComponent(p.place ?? p.name)}`,
+        count: p.count,
+      }),
+    );
 }
 
 async function fetchText(url, accept) {
@@ -188,10 +226,14 @@ export const limitOf = (source) => Math.min(source.limit ?? DEFAULT_LIMIT, 3000)
 async function readSource(source) {
   const limit = limitOf(source);
   switch (source.kind) {
-    case 'openapi': return parseOpenApi(JSON.parse(await fetchText(source.url, 'application/json'))).slice(0, limit);
-    case 'wfs': return parseWfs(await fetchText(source.url, 'application/xml')).slice(0, limit);
-    case 'wms': return parseWms(await fetchText(source.url, 'application/xml')).slice(0, limit);
-    case 'wmts': return parseWmts(await fetchText(source.url, 'application/xml')).slice(0, limit);
+    case 'openapi':
+      return parseOpenApi(JSON.parse(await fetchText(source.url, 'application/json'))).slice(0, limit);
+    case 'wfs':
+      return parseWfs(await fetchText(source.url, 'application/xml')).slice(0, limit);
+    case 'wms':
+      return parseWms(await fetchText(source.url, 'application/xml')).slice(0, limit);
+    case 'wmts':
+      return parseWmts(await fetchText(source.url, 'application/xml')).slice(0, limit);
     case 'datagvat': {
       const out = [];
       for (let page = 0; out.length < limit && page < 40; page++) {
@@ -206,8 +248,10 @@ async function readSource(source) {
       }
       return out.slice(0, limit);
     }
-    case 'datagvat-publishers': return publisherResources(await loadPublishers(source.url), source).slice(0, limit);
-    default: throw new Error(`unbekannte Art "${source.kind}"`);
+    case 'datagvat-publishers':
+      return publisherResources(await loadPublishers(source.url), source).slice(0, limit);
+    default:
+      throw new Error(`unbekannte Art "${source.kind}"`);
   }
 }
 
@@ -228,7 +272,9 @@ export function settle(previous, next, sameSources) {
 
 if (isMain(import.meta.url)) {
   const force = process.argv.includes('--force');
-  const entries = loadEntries().map((l) => l.entry).filter((e) => e.describe?.length);
+  const entries = loadEntries()
+    .map((l) => l.entry)
+    .filter((e) => e.describe?.length);
   const now = Date.now();
   let refreshed = 0;
   let changes = readChanges();
@@ -254,24 +300,54 @@ if (isMain(import.meta.url)) {
           resources.push(r);
           added++;
         }
-        sources.push({ kind: source.kind, url: source.url, ...(source.level ? { level: source.level } : {}), ...(source.land ? { land: source.land } : {}), ok: true, count: added, ...(truncated ? { truncated: true } : {}) });
+        sources.push({
+          kind: source.kind,
+          url: source.url,
+          ...(source.level ? { level: source.level } : {}),
+          ...(source.land ? { land: source.land } : {}),
+          ok: true,
+          count: added,
+          ...(truncated ? { truncated: true } : {}),
+        });
       } catch (err) {
-        sources.push({ kind: source.kind, url: source.url, ...(source.level ? { level: source.level } : {}), ...(source.land ? { land: source.land } : {}), ok: false, error: clean(err.message, 120) });
+        sources.push({
+          kind: source.kind,
+          url: source.url,
+          ...(source.level ? { level: source.level } : {}),
+          ...(source.land ? { land: source.land } : {}),
+          ok: false,
+          error: clean(err.message, 120),
+        });
       }
     }
     const next = settle(previous, { fetched: new Date(now).toISOString(), sources, resources }, sameSources);
     if (!next) {
-      console.log(`  ${entry.id}: Abruf fehlgeschlagen, alter Stand bleibt (${sources.map((s) => s.error).filter(Boolean).join('; ')})`);
+      console.log(
+        `  ${entry.id}: Abruf fehlgeschlagen, alter Stand bleibt (${sources
+          .map((s) => s.error)
+          .filter(Boolean)
+          .join('; ')})`,
+      );
       continue;
     }
     if (sameSources) {
       const diff = diffDetails(previous, next, entry.describe.map(limitOf));
       changes = recordChange(changes, entry.id, diff, next.fetched.slice(0, 10));
-      if (diff && (diff.added.length || diff.removed.length)) console.log(`  ${entry.id}: ${diff.added.length} neu, ${diff.removed.length} entfernt`);
+      if (diff && (diff.added.length || diff.removed.length))
+        console.log(`  ${entry.id}: ${diff.added.length} neu, ${diff.removed.length} entfernt`);
     }
     writeJson(file, next);
     refreshed++;
-    console.log(`  ${entry.id}: ${next.resources.length} Einzelposten${sources.some((s) => !s.ok) ? ` (Fehler: ${sources.filter((s) => !s.ok).map((s) => `${s.kind} ${s.error}`).join('; ')})` : ''}`);
+    console.log(
+      `  ${entry.id}: ${next.resources.length} Einzelposten${
+        sources.some((s) => !s.ok)
+          ? ` (Fehler: ${sources
+              .filter((s) => !s.ok)
+              .map((s) => `${s.kind} ${s.error}`)
+              .join('; ')})`
+          : ''
+      }`,
+    );
   }
   writeChanges(changes);
   if (publisherCache) {

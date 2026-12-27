@@ -6,21 +6,37 @@ const CREDIT = { source: 'Wiener Linien, Open Data', license: 'CC BY 4.0' };
 const WL = 'https://www.wienerlinien.at/ogd_realtime';
 
 export function parseCsv(text) {
-  const lines = String(text).replace(/^\uFEFF/, '').split(/\r?\n/).filter((l) => l.trim());
+  const lines = String(text)
+    .replace(/^\uFEFF/, '')
+    .split(/\r?\n/)
+    .filter((l) => l.trim());
   const cells = (l) => l.split(';').map((c) => c.trim().replace(/^"(.*)"$/, '$1'));
   const head = cells(lines[0] ?? '').map((h) => h.toLowerCase());
   return lines.slice(1).map((l) => Object.fromEntries(cells(l).map((c, i) => [head[i], c])));
 }
 
 async function stations(ctx) {
-  const csv = await load(`${WL}/doku/ogd/wienerlinien-ogd-haltestellen.csv`, { ...ctx, ttl: 24 * 60 * MINUTE, as: 'text', what: 'Wiener Linien station list' });
+  const csv = await load(`${WL}/doku/ogd/wienerlinien-ogd-haltestellen.csv`, {
+    ...ctx,
+    ttl: 24 * 60 * MINUTE,
+    as: 'text',
+    what: 'Wiener Linien station list',
+  });
   return parseCsv(csv)
     .filter((r) => r.diva && r.platformtext)
-    .map((r) => ({ diva: r.diva, name: r.platformtext, municipality: r.municipality || undefined, lat: Number(r.latitude) || undefined, lon: Number(r.longitude) || undefined }));
+    .map((r) => ({
+      diva: r.diva,
+      name: r.platformtext,
+      municipality: r.municipality || undefined,
+      lat: Number(r.latitude) || undefined,
+      lon: Number(r.longitude) || undefined,
+    }));
 }
 
 export function matchStations(all, query, limit = 10) {
-  const words = fold(query ?? '').split(/\s+/).filter(Boolean);
+  const words = fold(query ?? '')
+    .split(/\s+/)
+    .filter(Boolean);
   if (!words.length) throw new Error('query must not be empty');
   const q = words.join(' ');
   return all
@@ -49,13 +65,21 @@ export function shapeDepartures(data, { line, perLine = 3 } = {}) {
     const stop = m.locationStop?.properties?.title;
     for (const l of list(m.lines)) {
       if (want && fold(l.name) !== want) continue;
-      const deps = list(l.departures?.departure).slice(0, perLine).map((d) => {
-        const t = d.departureTime ?? {};
-        return { in_min: t.countdown, planned: t.timePlanned, real: t.timeReal };
-      });
+      const deps = list(l.departures?.departure)
+        .slice(0, perLine)
+        .map((d) => {
+          const t = d.departureTime ?? {};
+          return { in_min: t.countdown, planned: t.timePlanned, real: t.timeReal };
+        });
       out.push({
-        stop, line: l.name, towards: String(l.towards ?? '').trim(), type: l.type,
-        barrier_free: l.barrierFree, realtime: l.realtimeSupported, traffic_jam: l.trafficjam || undefined, departures: deps,
+        stop,
+        line: l.name,
+        towards: String(l.towards ?? '').trim(),
+        type: l.type,
+        barrier_free: l.barrierFree,
+        realtime: l.realtimeSupported,
+        traffic_jam: l.trafficjam || undefined,
+        departures: deps,
       });
     }
   }
@@ -64,15 +88,21 @@ export function shapeDepartures(data, { line, perLine = 3 } = {}) {
 
 export function shapeDisruptions(data, limit = 20) {
   const cats = new Map(list(data.trafficInfoCategories).map((c) => [c.id, c.name]));
-  return list(data.trafficInfos).slice(0, limit).map((t) => ({
-    category: cats.get(t.refTrafficInfoCategoryId) ?? t.name,
-    title: t.title,
-    description: String(t.description ?? '').replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim().slice(0, 600),
-    lines: list(t.relatedLines),
-    from: t.time?.start,
-    until: t.time?.end,
-    resumes: t.time?.resume,
-  }));
+  return list(data.trafficInfos)
+    .slice(0, limit)
+    .map((t) => ({
+      category: cats.get(t.refTrafficInfoCategoryId) ?? t.name,
+      title: t.title,
+      description: String(t.description ?? '')
+        .replace(/<[^>]+>/g, ' ')
+        .replace(/\s+/g, ' ')
+        .trim()
+        .slice(0, 600),
+      lines: list(t.relatedLines),
+      from: t.time?.start,
+      until: t.time?.end,
+      resumes: t.time?.resume,
+    }));
 }
 
 async function wlStops(args, ctx) {
@@ -97,8 +127,10 @@ async function wlDepartures(args, ctx) {
   const data = wlCheck(body);
   const lines = shapeDepartures(data, { line: args?.line, perLine: clampInt(args?.departures_per_line, 1, 10, 3) });
   return {
-    station: station.name ?? list(data.monitors)[0]?.locationStop?.properties?.title, diva: station.diva,
-    server_time: body.message?.serverTime, lines,
+    station: station.name ?? list(data.monitors)[0]?.locationStop?.properties?.title,
+    diva: station.diva,
+    server_time: body.message?.serverTime,
+    lines,
     disruptions: shapeDisruptions(data, 10),
     note: lines.length ? undefined : 'No departures right now for this station' + (args?.line ? ` and line ${args.line}.` : '.'),
     ...CREDIT,
@@ -123,7 +155,8 @@ export default {
   tools: [
     {
       name: 'wiener_linien_stops',
-      description: 'Find Vienna public transport stations (Wiener Linien) by name. Returns the station number (diva) needed for wiener_linien_departures.',
+      description:
+        'Find Vienna public transport stations (Wiener Linien) by name. Returns the station number (diva) needed for wiener_linien_departures.',
       inputSchema: {
         type: 'object',
         properties: {
@@ -136,7 +169,8 @@ export default {
     },
     {
       name: 'wiener_linien_departures',
-      description: 'Real-time departures of Wiener Linien (U-Bahn, tram, bus) at one station in Vienna, by station name or diva number. Live data, a few seconds old.',
+      description:
+        'Real-time departures of Wiener Linien (U-Bahn, tram, bus) at one station in Vienna, by station name or diva number. Live data, a few seconds old.',
       inputSchema: {
         type: 'object',
         properties: {

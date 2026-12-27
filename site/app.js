@@ -13,29 +13,66 @@ const num = (n) => n.toLocaleString('de-AT');
 const list = (text) => (text ? text.split(',') : []);
 const PAGE = 40;
 
-const q = $('q'), sort = $('sort'), box = $('list'), more = $('more'), finder = $('finder'), catalog = $('katalog'), facets = $('facets');
+const q = $('q'),
+  sort = $('sort'),
+  box = $('list'),
+  more = $('more'),
+  finder = $('finder'),
+  catalog = $('katalog'),
+  facets = $('facets');
 const rows = new Map([...box.children].map((row) => [row.dataset.id, row]));
 
-const engine = createEngine([...rows.values()].map((row) => {
-  const d = row.dataset;
-  return {
-    id: d.id, name: row.querySelector('.name').textContent, summary: row.querySelector('.summary').textContent, provider: row.querySelector('.prov').textContent,
-    type: d.type, theme: d.theme, level: d.level, land: d.land, region: d.region, auth: d.auth === 'unknown' ? '' : d.auth,
-    tags: list(d.tags), formats: list(d.formats), sources: list(d.sources), props: list(d.props),
-    year: d.year ? Number(d.year) : null, used: Number(d.used), score: Number(d.score),
-  };
-}));
+const engine = createEngine(
+  [...rows.values()].map((row) => {
+    const d = row.dataset;
+    return {
+      id: d.id,
+      name: row.querySelector('.name').textContent,
+      summary: row.querySelector('.summary').textContent,
+      provider: row.querySelector('.prov').textContent,
+      type: d.type,
+      theme: d.theme,
+      level: d.level,
+      land: d.land,
+      region: d.region,
+      auth: d.auth === 'unknown' ? '' : d.auth,
+      tags: list(d.tags),
+      formats: list(d.formats),
+      sources: list(d.sources),
+      props: list(d.props),
+      year: d.year ? Number(d.year) : null,
+      used: Number(d.used),
+      score: Number(d.score),
+    };
+  }),
+);
 
 // ---- Facets as the server rendered them ----
 
-const groups = [...facets.querySelectorAll('.facet')].filter((g) => g.dataset.key !== 'years').map((g) => ({
-  key: g.dataset.key, title: g.dataset.title, node: g, long: 'long' in g.dataset, open: false,
-  badge: g.querySelector('.fsel'), ul: g.querySelector('ul'), all: g.querySelector('.all'), none: g.querySelector('.none'), find: g.querySelector('.ffind'),
-  options: [...g.querySelectorAll('.opt')].map((li, i) => ({
-    i, li, value: li.dataset.value, label: li.querySelector('.ol').textContent, names: li.dataset.names.split('|').map(fold),
-    input: li.querySelector('input'), not: li.querySelector('.not'), n: li.querySelector('.on'),
-  })),
-}));
+const groups = [...facets.querySelectorAll('.facet')]
+  .filter((g) => g.dataset.key !== 'years')
+  .map((g) => ({
+    key: g.dataset.key,
+    title: g.dataset.title,
+    node: g,
+    long: 'long' in g.dataset,
+    open: false,
+    badge: g.querySelector('.fsel'),
+    ul: g.querySelector('ul'),
+    all: g.querySelector('.all'),
+    none: g.querySelector('.none'),
+    find: g.querySelector('.ffind'),
+    options: [...g.querySelectorAll('.opt')].map((li, i) => ({
+      i,
+      li,
+      value: li.dataset.value,
+      label: li.querySelector('.ol').textContent,
+      names: li.dataset.names.split('|').map(fold),
+      input: li.querySelector('input'),
+      not: li.querySelector('.not'),
+      n: li.querySelector('.on'),
+    })),
+  }));
 const groupOf = Object.fromEntries(groups.map((g) => [g.key, g]));
 const known = Object.fromEntries(FACETS.map((f) => [f.key, new Set(groupOf[f.key]?.options.map((o) => o.value))]));
 const options = groups.flatMap((g) => g.options.map((o) => ({ key: g.key, value: o.value, names: o.names, label: o.label })));
@@ -44,7 +81,8 @@ const lands = [...facets.querySelectorAll('[data-land]')];
 const yearBox = facets.querySelector('[data-key="years"]');
 const span = [Number(yearBox.dataset.from), Number(yearBox.dataset.to)];
 const bars = [...yearBox.querySelectorAll('.bars i')];
-const yFrom = $('yfrom'), yTo = $('yto');
+const yFrom = $('yfrom'),
+  yTo = $('yto');
 const wide = matchMedia('(min-width: 60.01rem)');
 
 let state = emptyState();
@@ -78,8 +116,10 @@ function change(next, { typing = false, reveal = false } = {}) {
   limit = PAGE;
   if (!typing && q.value !== state.q) q.value = state.q;
   render();
-  if (typing) { clearTimeout(pending); pending = setTimeout(() => writeAddress(false), 300); }
-  else writeAddress(true);
+  if (typing) {
+    clearTimeout(pending);
+    pending = setTimeout(() => writeAddress(false), 300);
+  } else writeAddress(true);
   toResults(reveal);
 }
 
@@ -96,17 +136,29 @@ let loading = null;
 let places = null;
 let failed = false;
 function loadResources() {
-  if (!places) { places = []; loadPlaces('').then((list) => { places = list; if (state.q) drawPlaces(); }); }
-  loading ??= fetch('api/v1/resources.json').then((r) => {
-    if (!r.ok) throw new Error(`HTTP ${r.status}`);
-    return r.json();
-  }).then((data) => {
-    engine.addResources(data.resources.map((r) => ({ entry: r[0], label: r[3] || r[2], text: `${r[2]} ${r[3]}` })));
-  }).catch((error) => {
-    console.warn('Inhalte der Quellen nicht geladen', error);
-    failed = true;
-    engine.settle();
-  }).then(() => { if (state.q) render(); });
+  if (!places) {
+    places = [];
+    loadPlaces('').then((list) => {
+      places = list;
+      if (state.q) drawPlaces();
+    });
+  }
+  loading ??= fetch('api/v1/resources.json')
+    .then((r) => {
+      if (!r.ok) throw new Error(`HTTP ${r.status}`);
+      return r.json();
+    })
+    .then((data) => {
+      engine.addResources(data.resources.map((r) => ({ entry: r[0], label: r[3] || r[2], text: `${r[2]} ${r[3]}` })));
+    })
+    .catch((error) => {
+      console.warn('Inhalte der Quellen nicht geladen', error);
+      failed = true;
+      engine.settle();
+    })
+    .then(() => {
+      if (state.q) render();
+    });
 }
 
 // ---- Drawing ----
@@ -130,11 +182,15 @@ function drawRows(result) {
     marked(row.querySelector('.name'), doc.name, result.terms, true);
     marked(row.querySelector('.summary'), doc.summary, result.terms);
     row.querySelector('.hits')?.remove();
-    if (result.terms.length) markedRows.add(doc.id); else markedRows.delete(doc.id);
+    if (result.terms.length) markedRows.add(doc.id);
+    else markedRows.delete(doc.id);
     if (!inside.length) continue;
     const text = el('span');
     marked(text, inside.slice(0, 3).join(', ') + (inside.length > 3 ? ' und weitere' : ''), result.terms);
-    const link = el('a', { href: `e/${doc.id}/?q=${encodeURIComponent(insideQuery)}`, textContent: `${num(inside.length)} Treffer in den Inhalten` });
+    const link = el('a', {
+      href: `e/${doc.id}/?q=${encodeURIComponent(insideQuery)}`,
+      textContent: `${num(inside.length)} Treffer in den Inhalten`,
+    });
     row.querySelector('.main').append(el('p', { className: 'hits' }, link, ' ', text));
   }
   box.replaceChildren(...shown.map((h) => rows.get(h.doc.id)));
@@ -207,7 +263,8 @@ function drawYears(counts) {
   badge.hidden = !state.years;
   badge.textContent = yearText();
 }
-const yearText = () => (state.years ? (state.years[0] === state.years[1] ? String(state.years[0]) : `${state.years[0]} bis ${state.years[1]}`) : '');
+const yearText = () =>
+  state.years ? (state.years[0] === state.years[1] ? String(state.years[0]) : `${state.years[0]} bis ${state.years[1]}`) : '';
 
 const svg = (name) => {
   const s = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
@@ -235,9 +292,19 @@ function drawStrip() {
   live.replaceChildren(
     ...offers.map((s) => {
       const what = s.filters.map(nameOf).join(' + ') + (s.rest ? ` und „${s.rest}“` : '');
-      const b = el('button', { type: 'button', className: 'pill offer', title: 'Als Filter verwenden' }, svg('plus'), what, ' ', el('span', { textContent: num(s.count) }));
+      const b = el(
+        'button',
+        { type: 'button', className: 'pill offer', title: 'Als Filter verwenden' },
+        svg('plus'),
+        what,
+        ' ',
+        el('span', { textContent: num(s.count) }),
+      );
       b.setAttribute('aria-label', `Filtern nach ${what}, ${s.count === 1 ? '1 Eintrag' : `${num(s.count)} Einträge`}`);
-      b.addEventListener('click', () => { change(s.state, { reveal: true }); q.focus({ preventScroll: true }); });
+      b.addEventListener('click', () => {
+        change(s.state, { reveal: true });
+        q.focus({ preventScroll: true });
+      });
       return b;
     }),
     ...active.map((a, i) => {
@@ -250,7 +317,19 @@ function drawStrip() {
       });
       return b;
     }),
-    ...(active.length > 1 ? [el('button', { type: 'button', className: 'link', textContent: 'Alle entfernen', onclick: () => { clear(); q.focus({ preventScroll: true }); } })] : []),
+    ...(active.length > 1
+      ? [
+          el('button', {
+            type: 'button',
+            className: 'link',
+            textContent: 'Alle entfernen',
+            onclick: () => {
+              clear();
+              q.focus({ preventScroll: true });
+            },
+          }),
+        ]
+      : []),
   );
   for (const b of document.querySelectorAll('[data-reset]')) b.hidden = !active.length;
   $('fnum').hidden = !active.length;
@@ -263,16 +342,51 @@ function drawPlaces() {
   const hits = state.q ? placesIn(places ?? [], state.q) : [];
   const node = $('orte');
   node.hidden = !hits.length;
-  node.replaceChildren(...hits.map((p) => el('a', { href: `ort/${p.slug}/` },
-    el('b', { textContent: p.name }), el('span', { textContent: p.area }), el('span', { className: 'what', textContent: 'Welche Daten es über den Ort gibt und was man damit herausfinden kann' }))));
+  node.replaceChildren(
+    ...hits.map((p) =>
+      el(
+        'a',
+        { href: `ort/${p.slug}/` },
+        el('b', { textContent: p.name }),
+        el('span', { textContent: p.area }),
+        el('span', { className: 'what', textContent: 'Welche Daten es über den Ort gibt und was man damit herausfinden kann' }),
+      ),
+    ),
+  );
 }
 
 function drawEmpty() {
   const ways = engine.relax(state);
-  $('relax').replaceChildren(...(ways.length ? [
-    el('p', { textContent: ways.length === 1 ? 'So gibt es wieder Treffer:' : 'So gibt es wieder Treffer, mit einem davon weniger:' }),
-    el('div', { className: 'ways' }, ...ways.map((w) => el('button', { type: 'button', className: 'pill', onclick: () => change(w.state) }, w.value[0] === '-' ? `${nameOf(w)} aufheben ` : `Ohne ${nameOf(w)} `, el('span', { textContent: num(w.count) })))),
-  ] : activeFilters(state).length || state.q ? [el('button', { type: 'button', className: 'btn', textContent: 'Suche und Filter leeren', onclick: () => change({ ...emptyState(), sort: state.sort }) })] : []));
+  $('relax').replaceChildren(
+    ...(ways.length
+      ? [
+          el('p', {
+            textContent: ways.length === 1 ? 'So gibt es wieder Treffer:' : 'So gibt es wieder Treffer, mit einem davon weniger:',
+          }),
+          el(
+            'div',
+            { className: 'ways' },
+            ...ways.map((w) =>
+              el(
+                'button',
+                { type: 'button', className: 'pill', onclick: () => change(w.state) },
+                w.value[0] === '-' ? `${nameOf(w)} aufheben ` : `Ohne ${nameOf(w)} `,
+                el('span', { textContent: num(w.count) }),
+              ),
+            ),
+          ),
+        ]
+      : activeFilters(state).length || state.q
+        ? [
+            el('button', {
+              type: 'button',
+              className: 'btn',
+              textContent: 'Suche und Filter leeren',
+              onclick: () => change({ ...emptyState(), sort: state.sort }),
+            }),
+          ]
+        : []),
+  );
 }
 
 function render() {
@@ -286,7 +400,8 @@ function render() {
   $('count').textContent = total === all ? `${num(all)} Einträge` : `${num(total)} von ${num(all)} Einträgen`;
   $('fdone').textContent = total ? `${total === 1 ? '1 Eintrag' : `${num(total)} Einträge`} zeigen` : 'Kein Eintrag passt';
   const notes = result.corrections.map((c) => `Nichts zu „${c.from}“ gefunden. Gezeigt wird „${c.to}“.`);
-  if (failed && state.q) notes.push('Endpunkte, Ebenen und Datensätze der Quellen konnten nicht geladen werden. Durchsucht werden nur die Einträge selbst.');
+  if (failed && state.q)
+    notes.push('Endpunkte, Ebenen und Datensätze der Quellen konnten nicht geladen werden. Durchsucht werden nur die Einträge selbst.');
   $('notice').textContent = notes.join(' ');
   $('notice').hidden = !notes.length;
   more.hidden = total <= limit;
@@ -309,7 +424,10 @@ for (const g of groups) {
       const shape = lands.find((l) => l.dataset.land === o.value);
       if (!shape) continue;
       shape.addEventListener('click', () => change(toggle(state, 'land', o.value)));
-      for (const [from, to] of [[shape, o.li], [o.li, shape]]) {
+      for (const [from, to] of [
+        [shape, o.li],
+        [o.li, shape],
+      ]) {
         from.addEventListener('pointerenter', () => to.classList.add('hover'));
         from.addEventListener('pointerleave', () => to.classList.remove('hover'));
       }
@@ -331,12 +449,16 @@ function yearsFrom(a, b) {
 for (const input of [yFrom, yTo]) {
   // While dragging only the picture changes; letting go makes it a step in the history.
   input.addEventListener('input', () => {
-    if (input === yFrom) yFrom.value = Math.min(yFrom.value, yTo.value); else yTo.value = Math.max(yFrom.value, yTo.value);
+    if (input === yFrom) yFrom.value = Math.min(yFrom.value, yTo.value);
+    else yTo.value = Math.max(yFrom.value, yTo.value);
     state = { ...state, years: yearsFrom(Number(yFrom.value), Number(yTo.value)) };
     limit = PAGE;
     render();
   });
-  input.addEventListener('change', () => { writeAddress(true); toResults(false); });
+  input.addEventListener('change', () => {
+    writeAddress(true);
+    toResults(false);
+  });
 }
 for (const bar of bars) {
   bar.addEventListener('click', () => {
@@ -352,7 +474,12 @@ q.addEventListener('input', () => {
   const starts = q.value.trim() && !state.q.trim();
   change({ ...state, q: q.value.trim() }, { typing: true, reveal: Boolean(starts) });
 });
-q.addEventListener('keydown', (e) => { if (e.key === 'Enter') { writeAddress(false); toResults(true); } });
+q.addEventListener('keydown', (e) => {
+  if (e.key === 'Enter') {
+    writeAddress(false);
+    toResults(true);
+  }
+});
 sort.addEventListener('change', () => change({ ...state, sort: sort.value }));
 more.addEventListener('click', () => {
   const next = box.children.length;
@@ -380,13 +507,20 @@ box.addEventListener('click', (e) => {
 $('fopen').addEventListener('click', () => facets.showModal());
 $('fclose').addEventListener('click', () => facets.close());
 $('fdone').addEventListener('click', () => facets.close());
-facets.addEventListener('click', (e) => { if (e.target === facets) facets.close(); });
+facets.addEventListener('click', (e) => {
+  if (e.target === facets) facets.close();
+});
 facets.addEventListener('close', () => toResults(false));
-wide.addEventListener('change', () => { if (wide.matches && facets.open) facets.close(); });
+wide.addEventListener('change', () => {
+  if (wide.matches && facets.open) facets.close();
+});
 
 const stuck = () => finder.classList.toggle('stuck', finder.getBoundingClientRect().top < 1);
 addEventListener('scroll', stuck, { passive: true });
-addEventListener('popstate', () => { readAddress(); render(); });
+addEventListener('popstate', () => {
+  readAddress();
+  render();
+});
 
 readAddress();
 render();

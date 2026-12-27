@@ -5,7 +5,11 @@ import { join } from 'node:path';
 import { ROOT, CATALOG, readJson } from '../scripts/lib.mjs';
 import { SIZE, previewSvgs, renderPreviews, woffToTtf } from '../scripts/seiten/vorschau.mjs';
 
-const svgs = previewSvgs({ examples: readJson(join(CATALOG, 'beispiele.json')), count: 699, map: '<svg viewBox="0 0 1 1"><path d="M0 0h1"/></svg>' });
+const svgs = previewSvgs({
+  examples: readJson(join(CATALOG, 'beispiele.json')),
+  count: 699,
+  map: '<svg viewBox="0 0 1 1"><path d="M0 0h1"/></svg>',
+});
 
 test('preview images have the size that services expect, and stay small', () => {
   const images = renderPreviews(svgs);
@@ -17,7 +21,10 @@ test('preview images have the size that services expect, and stay small', () => 
 });
 
 test('text is really drawn, not dropped for want of a font', () => {
-  const { a, b } = renderPreviews({ a: svgs.verordnungen, b: { ...svgs.verordnungen, svg: svgs.verordnungen.svg.replace(/<text.*?<\/text>/g, '') } });
+  const { a, b } = renderPreviews({
+    a: svgs.verordnungen,
+    b: { ...svgs.verordnungen, svg: svgs.verordnungen.svg.replace(/<text.*?<\/text>/g, '') },
+  });
   assert.ok(a.png.length > b.png.length * 1.5);
 });
 

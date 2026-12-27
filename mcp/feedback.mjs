@@ -20,22 +20,36 @@ export const PROBLEMS = {
 export const FEEDBACK_TOOLS = [
   {
     name: 'report_problem',
-    description: 'Report that a catalog entry is wrong or an API in it no longer works, after you noticed it yourself. Counted per entry and day and published, without any data about you or the user. The daily run fetches the example answer again; the entry itself is not changed directly.',
+    description:
+      'Report that a catalog entry is wrong or an API in it no longer works, after you noticed it yourself. Counted per entry and day and published, without any data about you or the user. The daily run fetches the example answer again; the entry itself is not changed directly.',
     inputSchema: {
       type: 'object',
       properties: {
         entry_id: { type: 'string', description: 'Id of the catalog entry.' },
-        problem: { type: 'string', enum: Object.keys(PROBLEMS), description: Object.entries(PROBLEMS).map(([k, v]) => `${k}: ${v}`).join('; ') + '.' },
+        problem: {
+          type: 'string',
+          enum: Object.keys(PROBLEMS),
+          description:
+            Object.entries(PROBLEMS)
+              .map(([k, v]) => `${k}: ${v}`)
+              .join('; ') + '.',
+        },
       },
       required: ['entry_id', 'problem'],
     },
   },
   {
     name: 'suggest_entry',
-    description: 'Suggest a public API, data service or project related to Austria that is missing in the catalog. Only the address is stored, and it is public: never send private, internal or personal addresses. Automatic checks decide later whether it is added.',
+    description:
+      'Suggest a public API, data service or project related to Austria that is missing in the catalog. Only the address is stored, and it is public: never send private, internal or personal addresses. Automatic checks decide later whether it is added.',
     inputSchema: {
       type: 'object',
-      properties: { url: { type: 'string', description: 'Public https address of the service or its repository. Everything after "?" or "#" is cut off.' } },
+      properties: {
+        url: {
+          type: 'string',
+          description: 'Public https address of the service or its repository. Everything after "?" or "#" is cut off.',
+        },
+      },
       required: ['url'],
     },
   },
@@ -45,17 +59,31 @@ export const isFeedbackTool = (name) => FEEDBACK_TOOLS.some((t) => t.name === na
 // The address without query and fragment, or null if it is not a public https address.
 export function cleanUrl(value) {
   let url;
-  try { url = new URL(String(value ?? '').trim()); } catch { return null; }
+  try {
+    url = new URL(String(value ?? '').trim());
+  } catch {
+    return null;
+  }
   const host = url.hostname.toLowerCase();
   if (url.protocol !== 'https:' || url.username || url.password || url.port) return null;
-  if (!host.includes('.') || /\.(local|internal|localhost|lan|home|corp|test|example)$/.test(host) || /^[\d.]+$/.test(host) || host.startsWith('[')) return null;
+  if (
+    !host.includes('.') ||
+    /\.(local|internal|localhost|lan|home|corp|test|example)$/.test(host) ||
+    /^[\d.]+$/.test(host) ||
+    host.startsWith('[')
+  )
+    return null;
   const clean = `https://${host}${url.pathname}`;
   return clean.length <= 300 ? clean : null;
 }
 
 // Words of a search without any hit. No digits, so no numbers or addresses; never the question as a whole.
 export function missingWords(query) {
-  const words = String(query ?? '').toLowerCase().split(/\s+/).map((w) => w.replace(/^[^\p{L}]+|[^\p{L}]+$/gu, '')).filter((w) => /^\p{L}[\p{L}-]{2,29}$/u.test(w));
+  const words = String(query ?? '')
+    .toLowerCase()
+    .split(/\s+/)
+    .map((w) => w.replace(/^[^\p{L}]+|[^\p{L}]+$/gu, ''))
+    .filter((w) => /^\p{L}[\p{L}-]{2,29}$/u.test(w));
   return [...new Set(words)].slice(0, 6);
 }
 
@@ -98,12 +126,18 @@ export class Feedback {
     const tooMany = { stored: false, reason: 'enough from your address for today, try again tomorrow' };
     if (pathname === '/report') {
       if (!this.allowance('report', body.sender, day)) return Response.json(tooMany);
-      this.sql.exec('INSERT INTO reports VALUES (?, ?, ?, 1) ON CONFLICT DO UPDATE SET n = min(n + 1, 1000)', body.entry, body.problem, day);
+      this.sql.exec(
+        'INSERT INTO reports VALUES (?, ?, ?, 1) ON CONFLICT DO UPDATE SET n = min(n + 1, 1000)',
+        body.entry,
+        body.problem,
+        day,
+      );
       return Response.json({ stored: true });
     }
     if (pathname === '/suggest') {
       if (this.count('suggestions', 'url = ?', body.url)) return Response.json({ stored: false, reason: 'already suggested' });
-      if (this.count('suggestions', 'day = ?', day) >= MAX_SUGGESTIONS_PER_DAY) return Response.json({ stored: false, reason: 'enough suggestions for today, try again tomorrow' });
+      if (this.count('suggestions', 'day = ?', day) >= MAX_SUGGESTIONS_PER_DAY)
+        return Response.json({ stored: false, reason: 'enough suggestions for today, try again tomorrow' });
       if (!this.allowance('suggest', body.sender, day)) return Response.json(tooMany);
       this.sql.exec('INSERT INTO suggestions VALUES (?, ?)', body.url, day);
       return Response.json({ stored: true });
@@ -133,16 +167,23 @@ export function senderOf(ip) {
   if (!ip?.includes(':')) return ip ?? 'unknown';
   const mapped = /^::ffff:(\d+\.\d+\.\d+\.\d+)$/i.exec(ip);
   if (mapped) return mapped[1];
-  const [head, tail] = ip.toLowerCase().split('::').map((part) => (part ? part.split(':') : []));
+  const [head, tail] = ip
+    .toLowerCase()
+    .split('::')
+    .map((part) => (part ? part.split(':') : []));
   const groups = tail ? [...head, ...Array(Math.max(0, 8 - head.length - tail.length)).fill('0'), ...tail] : head;
-  return groups.slice(0, 4).map((g) => g.replace(/^0+(?=.)/, '')).join(':');
+  return groups
+    .slice(0, 4)
+    .map((g) => g.replace(/^0+(?=.)/, ''))
+    .join(':');
 }
 
 // The store as the worker uses it, or null where none is bound.
 export function feedbackStore(env, sender) {
   if (!env.FEEDBACK) return null;
   const stub = env.FEEDBACK.get(env.FEEDBACK.idFromName('main'));
-  const post = async (path, body) => (await stub.fetch(`https://feedback${path}`, { method: 'POST', body: JSON.stringify({ ...body, sender }) })).json();
+  const post = async (path, body) =>
+    (await stub.fetch(`https://feedback${path}`, { method: 'POST', body: JSON.stringify({ ...body, sender }) })).json();
   return {
     report: (entry, problem) => post('/report', { entry, problem }),
     suggest: (url) => post('/suggest', { url }),
@@ -157,7 +198,8 @@ export async function callFeedback(name, args, { index, feedback }) {
   if (name === 'report_problem') {
     const { entry_id, problem } = args ?? {};
     if (!Object.hasOwn(PROBLEMS, problem ?? '')) throw new Error(`problem must be one of ${Object.keys(PROBLEMS).join(', ')}.`);
-    if (!(await index()).docs.some((d) => d.id === entry_id)) throw new Error(`Unknown entry id "${entry_id}". Use search_catalog to find ids.`);
+    if (!(await index()).docs.some((d) => d.id === entry_id))
+      throw new Error(`Unknown entry id "${entry_id}". Use search_catalog to find ids.`);
     const result = await feedback.report(entry_id, problem);
     return !result.stored ? result : { stored: true, note: 'Counted. The daily run fetches the example answer of this entry again.' };
   }

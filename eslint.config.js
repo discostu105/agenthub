@@ -14,7 +14,12 @@ export default [
   js.configs.recommended,
   { files: ['**/*.mjs', '*.js'], languageOptions: { globals: globals.node }, rules: strict },
   // Runs on Cloudflare: Node's own globals do not exist there.
-  { files: ['mcp/**/*.mjs'], languageOptions: { globals: { ...Object.fromEntries(Object.keys(globals.node).map((name) => [name, 'off'])), ...globals.serviceworker } } },
+  {
+    files: ['mcp/**/*.mjs'],
+    languageOptions: {
+      globals: { ...Object.fromEntries(Object.keys(globals.node).map((name) => [name, 'off'])), ...globals.serviceworker },
+    },
+  },
   { files: ['site/*.js'], languageOptions: { globals: globals.browser }, rules: strict },
   // Classic scripts, loaded without type="module".
   { files: ['site/atlas.js', 'site/hero.js', 'site/keys.js'], languageOptions: { sourceType: 'script' }, rules: { 'prefer-const': 'off' } },

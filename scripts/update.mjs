@@ -8,11 +8,32 @@ import { join } from 'node:path';
 import { ROOT, CATALOG, isMain } from './lib.mjs';
 
 // The order matters: what is found (discover, feedback) is described right after it (enrich), and gemeinden needs orte.
-export const STEPS = ['check', 'metrics', 'bausteine', 'describe', 'discover', 'import-apps', 'feedback', 'enrich', 'samples', 'recipes', 'links', 'osm', 'orte', 'beispiele', 'gemeinden', 'kennzahlen'];
+export const STEPS = [
+  'check',
+  'metrics',
+  'bausteine',
+  'describe',
+  'discover',
+  'import-apps',
+  'feedback',
+  'enrich',
+  'samples',
+  'recipes',
+  'links',
+  'osm',
+  'orte',
+  'beispiele',
+  'gemeinden',
+  'kennzahlen',
+];
 const STEP_MINUTES = 12;
 
 function runScript(name) {
-  const { status, signal, error } = spawnSync(process.execPath, [join(ROOT, 'scripts', `${name}.mjs`)], { stdio: 'inherit', timeout: STEP_MINUTES * 60000, killSignal: 'SIGKILL' });
+  const { status, signal, error } = spawnSync(process.execPath, [join(ROOT, 'scripts', `${name}.mjs`)], {
+    stdio: 'inherit',
+    timeout: STEP_MINUTES * 60000,
+    killSignal: 'SIGKILL',
+  });
   if (/** @type {any} */ (error)?.code === 'ETIMEDOUT') return `nach ${STEP_MINUTES} Minuten abgebrochen`;
   if (error) return error.message;
   return status === 0 ? null : `beendet mit ${signal ?? `Code ${status}`}`;
@@ -51,5 +72,7 @@ if (isMain(import.meta.url)) {
   // The run goes on with what worked. The workflow reads this and reports the failure at the very end.
   if (process.env.GITHUB_OUTPUT) appendFileSync(process.env.GITHUB_OUTPUT, `failed=${failed.map((f) => f.name).join(' ')}\n`);
   else if (failed.length) process.exitCode = 1;
-  console.log(failed.length ? `\nFehlgeschlagen: ${failed.map((f) => `${f.name} (${f.problem})`).join(', ')}` : '\nAlle Schritte erledigt.');
+  console.log(
+    failed.length ? `\nFehlgeschlagen: ${failed.map((f) => `${f.name} (${f.problem})`).join(', ')}` : '\nAlle Schritte erledigt.',
+  );
 }

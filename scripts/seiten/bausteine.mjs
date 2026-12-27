@@ -6,9 +6,15 @@ import { dateDe, esc } from './text.mjs';
 // What a licence asks for, in one sentence. Only the families that occur; anything else is left to the licence text.
 /** @type {[RegExp, string][]} */
 const ASKS = [
-  [/^(MIT(?!-0)|Apache-2\.0|BSD-|ISC|Zlib|BSL-1\.0)/, 'Du darfst den Code auch in kommerziellen und geschlossenen Projekten verwenden, der Lizenztext muss dabeibleiben.'],
+  [
+    /^(MIT(?!-0)|Apache-2\.0|BSD-|ISC|Zlib|BSL-1\.0)/,
+    'Du darfst den Code auch in kommerziellen und geschlossenen Projekten verwenden, der Lizenztext muss dabeibleiben.',
+  ],
   [/^(0BSD|MIT-0|Unlicense|CC0|WTFPL)/, 'Du darfst den Code ohne Auflagen verwenden.'],
-  [/^AGPL/, 'Wer den Code weitergibt oder damit einen Dienst im Netz betreibt, muss den Quellcode des Ganzen unter derselben Lizenz anbieten.'],
+  [
+    /^AGPL/,
+    'Wer den Code weitergibt oder damit einen Dienst im Netz betreibt, muss den Quellcode des Ganzen unter derselben Lizenz anbieten.',
+  ],
   [/^GPL/, 'Wer ein Programm mit diesem Code weitergibt, muss den Quellcode des Ganzen unter derselben Lizenz anbieten.'],
   [/^(LGPL|MPL|EPL|EUPL)/, 'Änderungen an diesem Code müssen offen bleiben, wenn du ihn weitergibst.'],
 ];
@@ -19,7 +25,12 @@ const isMcp = (e) => e.tags.includes('mcp') || /\bmcp\b/i.test(e.name);
 const GROUPS = [
   ['mcp', 'Für KI-Agenten', 'MCP-Server, die einem Assistenten österreichische Daten zugänglich machen.', isMcp],
   ['pakete', 'Pakete für deinen Code', 'Mit einem Befehl eingebunden.', (e) => e.reuse.kind === 'package'],
-  ['smart-home', 'Für Home Assistant', 'Integrationen und Karten, die sich über HACS installieren lassen.', (e) => e.reuse.kind === 'home-assistant'],
+  [
+    'smart-home',
+    'Für Home Assistant',
+    'Integrationen und Karten, die sich über HACS installieren lassen.',
+    (e) => e.reuse.kind === 'home-assistant',
+  ],
   ['quellcode', 'Zum Weiterbauen', 'Ganze Programme mit offener Lizenz. Klonen, anpassen, veröffentlichen.', () => true],
 ];
 export function groupBlocks(items) {
@@ -35,12 +46,18 @@ export function groupBlocks(items) {
 
 const LABEL = { package: 'Installieren', source: 'Klonen' };
 const command = (e) => (e.reuse.command ? codeBox(/^npx /.test(e.reuse.command) ? 'Starten' : LABEL[e.reuse.kind], e.reuse.command) : '');
-const hacs = (e) => (e.reuse.kind === 'home-assistant' ? `<p class="hacs"><a class="btn" href="${esc(e.reuse.page)}" rel="noopener">In HACS öffnen</a></p>` : '');
+const hacs = (e) =>
+  e.reuse.kind === 'home-assistant'
+    ? `<p class="hacs"><a class="btn" href="${esc(e.reuse.page)}" rel="noopener">In HACS öffnen</a></p>`
+    : '';
 
 // One row: what it is, what it runs on, how to get it. `root` leads to the top of the site.
 export function blockRow(e, byId, root) {
   const sources = (e.builds_on ?? []).map((id) => byId.get(id)).filter(Boolean);
-  const facts = [e.reuse.language, e.reuse.license, `geändert am ${dateDe(e.reuse.pushed)}`].filter(Boolean).map((f) => `<span>${esc(f)}</span>`).join('');
+  const facts = [e.reuse.language, e.reuse.license, `geändert am ${dateDe(e.reuse.pushed)}`]
+    .filter(Boolean)
+    .map((f) => `<span>${esc(f)}</span>`)
+    .join('');
   return `<li class="block" id="${e.id}">
 <h3><a href="${root}e/${e.id}/">${esc(e.name)}</a></h3>
 <p>${esc(e.summary)}</p>
@@ -52,7 +69,10 @@ ${command(e)}${hacs(e)}
 
 // On the page of a source: what is ready to use with it.
 export function blocksFor(e, byId) {
-  const list = e.used_by.map((id) => byId.get(id)).filter((o) => o?.reuse).sort((a, b) => b.score - a.score);
+  const list = e.used_by
+    .map((id) => byId.get(id))
+    .filter((o) => o?.reuse)
+    .sort((a, b) => b.score - a.score);
   if (!list.length) return '';
   const shown = list.slice(0, 6);
   return `<section class="blocks" id="bausteine"><h2>${list.length === 1 ? 'Ein Baustein dafür' : 'Bausteine dafür'}</h2>
@@ -67,10 +87,14 @@ export function useSection(e) {
   if (!e.reuse) return '';
   const r = e.reuse;
   const link = (url, label) => `<a href="${esc(url)}" rel="noopener">${esc(label)}</a>`;
-  const from = r.kind === 'package' && r.version ? `Aus ${link(r.page, r.registry)}, Version ${esc(r.version)}. Laut ${esc(r.registry)} aus genau diesem Repository gebaut.`
-    : r.kind === 'package' ? 'Direkt aus dem Repository.'
-      : r.kind === 'home-assistant' ? 'Der Knopf öffnet dein eigenes Home Assistant. HACS muss dort eingerichtet sein.'
-        : 'Direkt aus dem Repository. Wie es startet und ob es auch ein fertiges Paket gibt, steht in der README.';
+  const from =
+    r.kind === 'package' && r.version
+      ? `Aus ${link(r.page, r.registry)}, Version ${esc(r.version)}. Laut ${esc(r.registry)} aus genau diesem Repository gebaut.`
+      : r.kind === 'package'
+        ? 'Direkt aus dem Repository.'
+        : r.kind === 'home-assistant'
+          ? 'Der Knopf öffnet dein eigenes Home Assistant. HACS muss dort eingerichtet sein.'
+          : 'Direkt aus dem Repository. Wie es startet und ob es auch ein fertiges Paket gibt, steht in der README.';
   return `<section class="use-it" id="verwenden"><h2>So verwendest du es</h2>
 ${command(e)}${hacs(e)}
 <p>${from}</p>
@@ -97,11 +121,19 @@ export function blocksPage(items, byId) {
       lede: `${total} Projekte, auf denen du aufbauen kannst, statt von vorn zu beginnen. Jedes hat offenen Code, eine freie Lizenz und wurde im letzten Jahr geändert.`,
       links: LINKS(groups.map((g) => [`${g.title} (${g.list.length})`, `#${g.id}`])),
       body: `${groups.map((g) => section(g.id, g.title, `<p>${g.text}</p><ul class="blocklist">${g.list.map((e) => blockRow(e, byId, '../')).join('')}</ul>`)).join('\n')}
-${section('auswahl', 'Wie die Auswahl entsteht', `<p>Automatisch und täglich. Ein Projekt steht hier, wenn GitHub eine anerkannte freie Lizenz erkennt, das Repository nicht archiviert ist und es in den letzten zwölf Monaten eine Änderung gab. Ob der Code gut ist, sagt das nicht.</p>
+${section(
+  'auswahl',
+  'Wie die Auswahl entsteht',
+  `<p>Automatisch und täglich. Ein Projekt steht hier, wenn GitHub eine anerkannte freie Lizenz erkennt, das Repository nicht archiviert ist und es in den letzten zwölf Monaten eine Änderung gab. Ob der Code gut ist, sagt das nicht.</p>
 <p>Ein Paketname allein beweist nichts, denn einen freien Namen kann jeder belegen. Einen Befehl für PyPI oder npm zeigen wir deshalb nur, wenn das Verzeichnis bestätigt, dass die neueste Version aus genau diesem Repository gebaut wurde. Sonst führt der Befehl direkt zum Repository. Trotzdem gilt wie immer: lies, was du installierst.</p>
-<p>Dein Paket steht nur mit <code>git clone</code> da? Veröffentliche es aus GitHub Actions mit Herkunftsnachweis, bei PyPI über einen <a href="https://docs.pypi.org/trusted-publishers/" rel="noopener">Trusted Publisher</a>, bei npm mit <a href="https://docs.npmjs.com/generating-provenance-statements" rel="noopener">Provenance</a>. Dann erscheint der Paketbefehl von selbst.</p>`)}
-${section('mitmachen', 'Dein Projekt fehlt?', `<p>Schlag es vor, es genügt die Adresse des Repositorys. Eine Lizenzdatei ist der wichtigste Schritt, damit andere es verwenden dürfen. Baut dein Projekt auf einem anderen aus dem Katalog auf, schreib das dazu, dann werden die beiden verknüpft.</p>
-<p><a class="btn" href="${esc(config.repo)}/issues/new?template=eintrag.yml">Projekt vorschlagen</a></p>`)}`,
+<p>Dein Paket steht nur mit <code>git clone</code> da? Veröffentliche es aus GitHub Actions mit Herkunftsnachweis, bei PyPI über einen <a href="https://docs.pypi.org/trusted-publishers/" rel="noopener">Trusted Publisher</a>, bei npm mit <a href="https://docs.npmjs.com/generating-provenance-statements" rel="noopener">Provenance</a>. Dann erscheint der Paketbefehl von selbst.</p>`,
+)}
+${section(
+  'mitmachen',
+  'Dein Projekt fehlt?',
+  `<p>Schlag es vor, es genügt die Adresse des Repositorys. Eine Lizenzdatei ist der wichtigste Schritt, damit andere es verwenden dürfen. Baut dein Projekt auf einem anderen aus dem Katalog auf, schreib das dazu, dann werden die beiden verknüpft.</p>
+<p><a class="btn" href="${esc(config.repo)}/issues/new?template=eintrag.yml">Projekt vorschlagen</a></p>`,
+)}`,
     }),
   });
 }

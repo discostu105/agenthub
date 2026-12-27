@@ -29,7 +29,13 @@ export function foldMap(text) {
   const map = [];
   let i = 0;
   for (const ch of String(text)) {
-    const f = ch === 'ß' || ch === 'ẞ' ? 'ss' : ch.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+    const f =
+      ch === 'ß' || ch === 'ẞ'
+        ? 'ss'
+        : ch
+            .toLowerCase()
+            .normalize('NFD')
+            .replace(/[\u0300-\u036f]/g, '');
     for (let k = 0; k < f.length; k++) map.push(i);
     out += f;
     i += ch.length;
@@ -76,7 +82,11 @@ function spellings(word) {
   const known = new Set(out.map((s) => s.t));
   for (const group of SYNONYMS) {
     if (!group.some((g) => g === word || g === plain)) continue;
-    for (const t of group) if (!known.has(t)) { known.add(t); out.push({ t, w: 0.35, synonym: true }); }
+    for (const t of group)
+      if (!known.has(t)) {
+        known.add(t);
+        out.push({ t, w: 0.35, synonym: true });
+      }
   }
   return out;
 }
@@ -94,7 +104,9 @@ const best = (word, list) => list.reduce((max, s) => Math.max(max, fit(word, s))
 // "-word" excludes, "quoted words" belong together, and so does everything with a dot or hyphen in it.
 export function parseQuery(q) {
   const terms = [];
-  for (const m of String(q).slice(0, 200).matchAll(/(-?)(?:"([^"]+)"?|([^\s,;"]+))/g)) {
+  for (const m of String(q)
+    .slice(0, 200)
+    .matchAll(/(-?)(?:"([^"]+)"?|([^\s,;"]+))/g)) {
     const text = fold(m[2] ?? m[3]).trim();
     const parts = wordsOf(text);
     if (!parts.length) continue;
@@ -153,7 +165,8 @@ export function marks(text, terms, loose = false) {
   }
   for (const term of terms) {
     if (term.neg || !term.phrase) continue;
-    for (let i = folded.indexOf(term.word); i !== -1; i = folded.indexOf(term.word, i + term.word.length)) out.push([map[i], end(i + term.word.length)]);
+    for (let i = folded.indexOf(term.word); i !== -1; i = folded.indexOf(term.word, i + term.word.length))
+      out.push([map[i], end(i + term.word.length)]);
   }
   out.sort((a, b) => a[0] - b[0] || b[1] - a[1]);
   return out.filter((r, i) => !out.slice(0, i).some((o) => o[1] > r[0]));
@@ -163,7 +176,13 @@ export function marks(text, terms, loose = false) {
 
 const WEIGHTS = { name: 10, tags: 6, provider: 4, region: 4, formats: 3, kind: 3, summary: 2 };
 // Searchable even where the text of an entry does not say it.
-const KIND = { api: 'API Schnittstelle', 'data-service': 'Datendienst Daten', baustein: 'Baustein Bibliothek Paket Projekt', project: 'Anwendung App Projekt', product: 'Produkt' };
+const KIND = {
+  api: 'API Schnittstelle',
+  'data-service': 'Datendienst Daten',
+  baustein: 'Baustein Bibliothek Paket Projekt',
+  project: 'Anwendung App Projekt',
+  product: 'Produkt',
+};
 
 // docs: { id, name, summary, provider, region, tags, formats, type, theme, land, level, auth, sources, props, year, used, score }
 export function createEngine(docs) {
@@ -176,9 +195,25 @@ export function createEngine(docs) {
   // Keeps the original spelling of every word, so a correction reads "öffi" and not "offi".
   const eachWord = (text, use) => {
     const { text: folded, map } = foldMap(text);
-    for (const m of folded.matchAll(/[\p{L}\p{N}]+/gu)) use(m[0], String(text).slice(map[m.index], map[m.index + m[0].length] ?? undefined).toLowerCase());
+    for (const m of folded.matchAll(/[\p{L}\p{N}]+/gu))
+      use(
+        m[0],
+        String(text)
+          .slice(map[m.index], map[m.index + m[0].length] ?? undefined)
+          .toLowerCase(),
+      );
   };
-  const values = docs.map((d) => ({ type: [d.type], theme: [d.theme], land: [d.land], prop: d.props, source: d.sources, auth: [d.auth], level: [d.level], format: d.formats, tag: d.tags }));
+  const values = docs.map((d) => ({
+    type: [d.type],
+    theme: [d.theme],
+    land: [d.land],
+    prop: d.props,
+    source: d.sources,
+    auth: [d.auth],
+    level: [d.level],
+    format: d.formats,
+    tag: d.tags,
+  }));
   const fullText = docs.map((d) => fold([d.name, d.provider, d.region, d.tags.join(' '), d.formats.join(' '), d.summary].join('\n')));
   const foldedNames = docs.map((d) => fold(d.name));
   docs.forEach((d, i) => {
@@ -211,15 +246,22 @@ export function createEngine(docs) {
     complete = true;
   }
   // Without the contents the entries alone decide what counts as a typo.
-  function settle() { complete = true; cache.clear(); }
+  function settle() {
+    complete = true;
+    cache.clear();
+  }
 
   // Entries and resources one term matches.
   function lookup(term) {
     const inDocs = new Map();
     const inRes = new Set();
     if (term.phrase) {
-      fullText.forEach((text, i) => { if (text.includes(term.word)) inDocs.set(i, foldedNames[i].includes(term.word) ? 9 : 4); });
-      resources.forEach((r, n) => { if (r.folded.includes(term.word)) inRes.add(n); });
+      fullText.forEach((text, i) => {
+        if (text.includes(term.word)) inDocs.set(i, foldedNames[i].includes(term.word) ? 9 : 4);
+      });
+      resources.forEach((r, n) => {
+        if (r.folded.includes(term.word)) inRes.add(n);
+      });
       return { inDocs, inRes };
     }
     const literal = term.forms.filter((s) => !s.synonym);
@@ -277,7 +319,11 @@ export function createEngine(docs) {
       for (const k of plus) rank += looked[k].inDocs.get(i) ?? 0;
       if (foldedNames[i] === whole) rank += 12;
       else if (whole.length > 2 && foldedNames[i].includes(whole)) rank += 4;
-      return { rank, inside, need: inside.length ? need.map((k) => (terms[k].phrase ? `"${terms[k].word}"` : terms[k].word)).join(' ') : '' };
+      return {
+        rank,
+        inside,
+        need: inside.length ? need.map((k) => (terms[k].phrase ? `"${terms[k].word}"` : terms[k].word)).join(' ') : '',
+      };
     });
     const result = { terms, corrections, found };
     if (cache.size > 40) cache.clear();
@@ -311,14 +357,24 @@ export function createEngine(docs) {
         for (const v of values[i][f.key]) counts[f.key][v] = (counts[f.key][v] ?? 0) + 1;
       }
       if ((!failed.length || failed[0] === 'years') && d.year !== null) years[d.year] = (years[d.year] ?? 0) + 1;
-      if (!failed.length) hits.push({ doc: d, rank: text.found[i].rank, inside: text.found[i].inside.map((n) => resources[n].label), insideQuery: text.found[i].need });
+      if (!failed.length)
+        hits.push({
+          doc: d,
+          rank: text.found[i].rank,
+          inside: text.found[i].inside.map((n) => resources[n].label),
+          insideQuery: text.found[i].need,
+        });
     });
     const searching = text.terms.some((t) => !t.neg);
-    const order = {
-      name: (a, b) => a.doc.name.localeCompare(b.doc.name, 'de'),
-      neu: (a, b) => (b.doc.year ?? 0) - (a.doc.year ?? 0) || b.doc.score - a.doc.score,
-      nutzung: (a, b) => b.doc.used - a.doc.used || b.doc.score - a.doc.score,
-    }[state.sort] ?? (searching ? (a, b) => b.rank - a.rank || Number(a.doc.type === 'project') - Number(b.doc.type === 'project') || b.doc.score - a.doc.score : null);
+    const order =
+      {
+        name: (a, b) => a.doc.name.localeCompare(b.doc.name, 'de'),
+        neu: (a, b) => (b.doc.year ?? 0) - (a.doc.year ?? 0) || b.doc.score - a.doc.score,
+        nutzung: (a, b) => b.doc.used - a.doc.used || b.doc.score - a.doc.score,
+      }[state.sort] ??
+      (searching
+        ? (a, b) => b.rank - a.rank || Number(a.doc.type === 'project') - Number(b.doc.type === 'project') || b.doc.score - a.doc.score
+        : null);
     if (order) hits.sort(order);
     return { hits, counts, years, terms: text.terms, corrections: text.corrections };
   }
@@ -329,7 +385,11 @@ export function createEngine(docs) {
     const out = activeFilters(state).map((a) => ({ ...a, state: without(state, a) }));
     const words = state.q.match(/-?"[^"]*"?|[^\s,;"]+/g) ?? [];
     words.forEach((w, k) => out.push({ key: 'q', value: w, state: { ...state, q: words.filter((_, j) => j !== k).join(' ') } }));
-    return out.map((o) => ({ ...o, count: count(o.state) })).filter((o) => o.count).sort((a, b) => b.count - a.count).slice(0, 4);
+    return out
+      .map((o) => ({ ...o, count: count(o.state) }))
+      .filter((o) => o.count)
+      .sort((a, b) => b.count - a.count)
+      .slice(0, 4);
   }
 
   // Filters the typed words stand for, e.g. "wetter api tirol". options: { key, value, names: [folded text] }.
@@ -346,7 +406,12 @@ export function createEngine(docs) {
         for (const option of options) {
           if (chosen(option)) continue;
           if (option.names.includes(piece)) readings.push({ from, to, option, exact: 1 });
-          else if (open && piece.length >= 2 && option.names.some((n) => n.startsWith(piece) || (piece.length >= 3 && n.includes(` ${piece}`)))) readings.push({ from, to, option, exact: 0 });
+          else if (
+            open &&
+            piece.length >= 2 &&
+            option.names.some((n) => n.startsWith(piece) || (piece.length >= 3 && n.includes(` ${piece}`)))
+          )
+            readings.push({ from, to, option, exact: 0 });
         }
       }
     }
@@ -361,7 +426,7 @@ export function createEngine(docs) {
       return { filters: list.map((r) => r.option), rest: next.q, state: next, count: count(next) };
     };
     const order = new Map(FACETS.map((f, i) => [f.key, i]));
-    readings.sort((a, b) => (b.to - b.from) - (a.to - a.from) || b.exact - a.exact || order.get(a.option.key) - order.get(b.option.key));
+    readings.sort((a, b) => b.to - b.from - (a.to - a.from) || b.exact - a.exact || order.get(a.option.key) - order.get(b.option.key));
     // The whole query read as filters, one per facet.
     const plan = [];
     for (const r of readings) {

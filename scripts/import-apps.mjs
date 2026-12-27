@@ -3,7 +3,21 @@
 // taken over if its address is public, answers, and is not already in the catalog.
 // catalog/imported.json remembers every application that was looked at, so each one is probed only once.
 import { join } from 'node:path';
-import { CATALOG, DAY, entryErrors, githubRepo, isMain, isPublicHttpsUrl, loadEntries, plainName, readJson, slugify, today, writeEntry, writeJson } from './lib.mjs';
+import {
+  CATALOG,
+  DAY,
+  entryErrors,
+  githubRepo,
+  isMain,
+  isPublicHttpsUrl,
+  loadEntries,
+  plainName,
+  readJson,
+  slugify,
+  today,
+  writeEntry,
+  writeJson,
+} from './lib.mjs';
 import { fetchWithTimeout, mapLimit, readHead, sleep } from './net.mjs';
 import { clean, pickLanguage } from './describe.mjs';
 import { strayed } from './check.mjs';
@@ -48,33 +62,71 @@ export const PUBLISHERS = {
 };
 
 const THEME_TAGS = {
-  TRAN: 'mobilität', ENVI: 'umwelt', GOVE: 'verwaltung', REGI: 'stadt', HEAL: 'gesundheit', SOCI: 'gesellschaft',
-  ECON: 'wirtschaft', AGRI: 'landwirtschaft', JUST: 'recht', ENER: 'energie', TECH: 'technologie',
+  TRAN: 'mobilität',
+  ENVI: 'umwelt',
+  GOVE: 'verwaltung',
+  REGI: 'stadt',
+  HEAL: 'gesundheit',
+  SOCI: 'gesellschaft',
+  ECON: 'wirtschaft',
+  AGRI: 'landwirtschaft',
+  JUST: 'recht',
+  ENER: 'energie',
+  TECH: 'technologie',
 };
 // The theme EDUC means "education, culture and sport", so it holds swimming pools and ski maps as well as schools.
 // It only counts as education when the title or description says so; otherwise it stands for leisure.
-const EDUCATION = /(\b(schul|schül|volksschul|musikschul|hochschul|fachhochschul|kindergart|kinderbetreuung|lehrling|lehrstell|lehrkr|lehrer|matura|lernen\b|e-learning|unterricht|universit|studierend|studium|weiterbildung|erwachsenenbildung|bildung)|bildungs|schulen\b)/i;
+const EDUCATION =
+  /(\b(schul|schül|volksschul|musikschul|hochschul|fachhochschul|kindergart|kinderbetreuung|lehrling|lehrstell|lehrkr|lehrer|matura|lernen\b|e-learning|unterricht|universit|studierend|studium|weiterbildung|erwachsenenbildung|bildung)|bildungs|schulen\b)/i;
 export const isEducation = (text) => EDUCATION.test(String(text ?? ''));
 
-const TYPE_TAGS = new Set(['visualisierung', 'web-app', 'mobile-app', 'datenaufbereitungstools', 'konzept', 'partizipation', 'tutorial', 'tool']);
+const TYPE_TAGS = new Set([
+  'visualisierung',
+  'web-app',
+  'mobile-app',
+  'datenaufbereitungstools',
+  'konzept',
+  'partizipation',
+  'tutorial',
+  'tool',
+]);
 
 // Platforms that host many applications: the host name says nothing about who made the application.
-const PLATFORMS = new Set(['github.com', 'play.google.com', 'apps.apple.com', 'itunes.apple.com', 'public.tableau.com', 'youtube.com', 'chrome.google.com', 'addons.mozilla.org', 'microsoft.com', 'apps.microsoft.com']);
+const PLATFORMS = new Set([
+  'github.com',
+  'play.google.com',
+  'apps.apple.com',
+  'itunes.apple.com',
+  'public.tableau.com',
+  'youtube.com',
+  'chrome.google.com',
+  'addons.mozilla.org',
+  'microsoft.com',
+  'apps.microsoft.com',
+]);
 // Addresses that cannot show whether the application itself still exists.
 const UNVERIFIABLE = new Set(['web.archive.org', 'twitter.com', 'x.com', 'facebook.com', 'm.facebook.com', 't.me']);
 
 // Registrations use http for many sites that have long moved to https; the liveness check decides whether the upgrade works.
 export function endpointOf(app) {
   return (Array.isArray(app.endpoint_url) ? app.endpoint_url : [app.endpoint_url])
-    .map((u) => String(u ?? '').trim().replace(/^http:\/\//i, 'https://'))
+    .map((u) =>
+      String(u ?? '')
+        .trim()
+        .replace(/^http:\/\//i, 'https://'),
+    )
     .find(isPublicHttpsUrl);
 }
 
 function summarize(title, description) {
   const plain = String(description ?? '')
     .replace(/!?\[([^\]]*)\]\([^)]*\)/g, '$1')
-    .replace(/https?:\/\/\S+/g, ' ').replace(/www\.\S+/g, ' ')
-    .replace(/\\([_*[\]()#-])/g, '$1').replace(/[*#`]{1,3}/g, ' ').replace(/(^|\W)_+|_+(?=\W|$)/g, '$1').replace(/[[\]]/g, ' ');
+    .replace(/https?:\/\/\S+/g, ' ')
+    .replace(/www\.\S+/g, ' ')
+    .replace(/\\([_*[\]()#-])/g, '$1')
+    .replace(/[*#`]{1,3}/g, ' ')
+    .replace(/(^|\W)_+|_+(?=\W|$)/g, '$1')
+    .replace(/[[\]]/g, ' ');
   const text = clean(plain, 2000);
   if (text.length < 20) return `${title}: eine auf data.gv.at gemeldete Anwendung auf Basis offener Daten.`.slice(0, 320);
   if (text.length <= 320) return text;
@@ -115,14 +167,21 @@ export function toEntry(app, taken) {
   if (!id) return { skip: 'Name bereits vergeben' };
 
   const publishers = (app.publisher ?? []).map((p) => PUBLISHERS[p]).filter(Boolean);
-  const buildsOn = [...new Set([...publishers.map((p) => p.entry), ...(/firmenbuch/i.test(`${title} ${pickLanguage(app.description) ?? ''}`) ? ['firmenbuch-hvd'] : [])])].filter((entry) => taken.ids.has(entry));
+  const buildsOn = [
+    ...new Set([
+      ...publishers.map((p) => p.entry),
+      ...(/firmenbuch/i.test(`${title} ${pickLanguage(app.description) ?? ''}`) ? ['firmenbuch-hvd'] : []),
+    ]),
+  ].filter((entry) => taken.ids.has(entry));
   const region = publishers.map((p) => p.region).find(Boolean) ?? 'AT';
   const summary = summarize(title, pickLanguage(app.description));
-  const themes = (app.themes ?? []).map((t) => {
-    const code = typeof t === 'string' ? t : t?.id;
-    if (code === 'EDUC') return isEducation(`${title} ${summary}`) ? 'bildung' : 'freizeit';
-    return THEME_TAGS[code];
-  }).filter(Boolean);
+  const themes = (app.themes ?? [])
+    .map((t) => {
+      const code = typeof t === 'string' ? t : t?.id;
+      if (code === 'EDUC') return isEducation(`${title} ${summary}`) ? 'bildung' : 'freizeit';
+      return THEME_TAGS[code];
+    })
+    .filter(Boolean);
   const types = (app.application_type ?? []).filter((t) => TYPE_TAGS.has(t));
   // Applications on the commercial register rarely name the ministry as publisher, so the title and description decide.
   const register = /firmenbuch/i.test(`${title} ${summary}`);
@@ -134,8 +193,14 @@ export function toEntry(app, taken) {
     type: 'project',
     summary,
     provider: { name: PLATFORMS.has(host) ? 'auf data.gv.at gemeldet' : host.slice(0, 100), level: 'community' },
-    ...(/\b(ki|ai|llm|gpt)\b|künstliche intelligenz|machine learning|chatbot|sprachmodell/i.test(`${title} ${summary}`) ? { ai: true } : {}),
-    urls: { home, docs: `https://www.data.gv.at/applications/${appId}`, ...(githubRepo(home.replace(/\/+$/, '')) ? { repo: home.replace(/\/+$/, '') } : {}) },
+    ...(/\b(ki|ai|llm|gpt)\b|künstliche intelligenz|machine learning|chatbot|sprachmodell/i.test(`${title} ${summary}`)
+      ? { ai: true }
+      : {}),
+    urls: {
+      home,
+      docs: `https://www.data.gv.at/applications/${appId}`,
+      ...(githubRepo(home.replace(/\/+$/, '')) ? { repo: home.replace(/\/+$/, '') } : {}),
+    },
     access: { auth: 'unknown' },
     region,
     tags: tags.length ? tags : ['anwendung'],
@@ -179,7 +244,12 @@ if (isMain(import.meta.url)) {
   const existing = loadEntries().map((l) => l.entry);
   const taken = {
     ids: new Set(existing.map((e) => e.id)),
-    addresses: new Set(existing.flatMap((e) => [e.urls.home, e.urls.repo]).filter(Boolean).map((u) => u.replace(/\/+$/, '').toLowerCase())),
+    addresses: new Set(
+      existing
+        .flatMap((e) => [e.urls.home, e.urls.repo])
+        .filter(Boolean)
+        .map((u) => u.replace(/\/+$/, '').toLowerCase()),
+    ),
   };
   let apps;
   try {
@@ -206,7 +276,7 @@ if (isMain(import.meta.url)) {
       seen[app.id] = { status: 'aufgenommen', entry: outcome.entry.id, date: today(), ...facts(app) };
       added++;
     } else {
-      const attempts = outcome.skip === DEAD ? { attempts: (seen[app.id]?.reason === DEAD ? seen[app.id].attempts ?? 1 : 0) + 1 } : {};
+      const attempts = outcome.skip === DEAD ? { attempts: (seen[app.id]?.reason === DEAD ? (seen[app.id].attempts ?? 1) : 0) + 1 } : {};
       seen[app.id] = { status: 'übersprungen', reason: outcome.skip, ...attempts, date: today(), ...facts(app) };
       reasons[outcome.skip.replace(/^Schema:.*/, 'Schema')] = (reasons[outcome.skip.replace(/^Schema:.*/, 'Schema')] ?? 0) + 1;
     }

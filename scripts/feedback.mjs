@@ -46,10 +46,20 @@ if (isMain(import.meta.url)) {
   }
   const entries = loadEntries().map((l) => l.entry);
   const queue = readJson(QUEUE_FILE, []);
-  const next = takeSuggestions(data.suggestions, { entries, queue, pending: readSubmissions().map((s) => s.candidate), rejected: readJson(join(CATALOG, 'rejected.json'), {}) });
+  const next = takeSuggestions(data.suggestions, {
+    entries,
+    queue,
+    pending: readSubmissions().map((s) => s.candidate),
+    rejected: readJson(join(CATALOG, 'rejected.json'), {}),
+  });
   if (next.length > queue.length) writeJson(QUEUE_FILE, next);
   const reports = sumReports(data.reports, new Set(entries.map((e) => e.id)));
   writeJson(join(CATALOG, 'reports.json'), reports);
   console.log(`${next.length - queue.length} Vorschläge übernommen, ${Object.keys(reports).length} Einträge gemeldet.`);
-  for (const [id, r] of Object.entries(reports)) console.log(`  ${id}: ${Object.entries(r.problems).map(([k, n]) => `${k} ${n}`).join(', ')}`);
+  for (const [id, r] of Object.entries(reports))
+    console.log(
+      `  ${id}: ${Object.entries(r.problems)
+        .map(([k, n]) => `${k} ${n}`)
+        .join(', ')}`,
+    );
 }

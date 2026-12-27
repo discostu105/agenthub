@@ -59,7 +59,12 @@ function loadCatalog() {
   const { osm, status: osmStatus } = loadOsm();
   const recipes = loadRecipes();
   const recipeStatus = catalogJson('recipe-status.json', {});
-  const all = assemble(loaded.map((l) => l.entry), catalogJson('status.json', {}), catalogJson('metrics.json', {}), readJson(BLOCKS_FILE, {}));
+  const all = assemble(
+    loaded.map((l) => l.entry),
+    catalogJson('status.json', {}),
+    catalogJson('metrics.json', {}),
+    readJson(BLOCKS_FILE, {}),
+  );
   const items = all.filter((e) => !e.status.archived);
   const byId = new Map(all.map((e) => [e.id, e]));
   const isShown = (id) => !byId.get(id).status.archived;
@@ -89,7 +94,11 @@ function loadPlaces(items) {
   const raw = catalogJson('orte.json');
   const slugs = placeSlugs(raw.places);
   const info = catalogJson('gemeinde-daten.json');
-  const orte = { ...raw, site: SITE_URL, places: raw.places.map((p) => ({ ...p, slug: slugs.get(p.code), datasets: info.places[p.code]?.total })) };
+  const orte = {
+    ...raw,
+    site: SITE_URL,
+    places: raw.places.map((p) => ({ ...p, slug: slugs.get(p.code), datasets: info.places[p.code]?.total })),
+  };
   const context = { orte, data: info, definitions: loadPlaceData(), slugs, items, ready: loadFigures(orte) };
   return { orte, slugs, definitions: context.definitions, dataOf: (place) => placeData(place, context) };
 }
@@ -115,7 +124,10 @@ function writeEntries({ items, byId }, { orte, slugs }, changeLog) {
   const findPlace = placeFinder(orte.places);
   for (const e of items) {
     const town = placeOf(e, orte.places);
-    putPage(`e/${e.id}`, entryPage(e, byId, items, changeLog, town && { name: town.name, slug: town.slug }, (name) => slugs.get(findPlace(name))));
+    putPage(
+      `e/${e.id}`,
+      entryPage(e, byId, items, changeLog, town && { name: town.name, slug: town.slug }, (name) => slugs.get(findPlace(name))),
+    );
     if (e.calls) put(`e/${e.id}/anleitung.md`, guideMarkdown(e, `${SITE_URL}/e/${e.id}/`));
     putApiPretty(`entries/${e.id}.json`, e);
   }
@@ -132,7 +144,10 @@ function writeCatalogApi(items, resources, searchList) {
   const datasets = buildDatasets(searchList, resources, PLACES);
   putApi('datensatzsuche.json', datasets.index);
   put('api/v1/datensatzsuche.ndjson', datasets.lines);
-  putApiPretty('bausteine.json', items.filter((e) => e.reuse).map((e) => ({ id: e.id, name: e.name, summary: e.summary, builds_on: e.builds_on, ...e.reuse })));
+  putApiPretty(
+    'bausteine.json',
+    items.filter((e) => e.reuse).map((e) => ({ id: e.id, name: e.name, summary: e.summary, builds_on: e.builds_on, ...e.reuse })),
+  );
   putApi('atlas.json', atlasData(items));
   putApi('lights.json', lightsData());
   cpSync(join(CATALOG, 'schema.json'), join(DIST, 'api', 'v1', 'schema.json'));
@@ -141,7 +156,10 @@ function writeCatalogApi(items, resources, searchList) {
 function writePlaces({ orte, slugs, definitions, dataOf }, items) {
   putApi('orte.json', { source: PLACE_CREDIT, ...orte });
   put('api/v1/orte.csv', placesCsv(orte));
-  putApi('ortsnamen.json', orte.places.map((p) => [p.name, p.slug, p.code[0] === '9' ? 'Wien' : `${p.district}, ${p.state}`, p.population]));
+  putApi(
+    'ortsnamen.json',
+    orte.places.map((p) => [p.name, p.slug, p.code[0] === '9' ? 'Wien' : `${p.district}, ${p.state}`, p.population]),
+  );
   const names = new Map(items.map((e) => [e.id, e.name]));
   const viennaSlug = slugs.get('90001');
   for (const p of orte.places) {
@@ -159,7 +177,12 @@ function writeExamples(examples, { orte, dataOf }) {
   const prompt = (gkz, question) => dataOf(orte.places.find((p) => p.code === gkz)).questions.find((q) => q.question === question).prompt;
   const shown = [
     ...examplePages({ examples, code, prompt, siteUrl: SITE_URL }),
-    { id: 'trinkbrunnen', title: 'Trinkbrunnen je Einwohner in Wien', short: 'Karten der Stadt Wien mit den Einwohnerzahlen der Statistik Austria verbunden.', html: examplePage(examples.trinkbrunnen, code('trinkbrunnen')) },
+    {
+      id: 'trinkbrunnen',
+      title: 'Trinkbrunnen je Einwohner in Wien',
+      short: 'Karten der Stadt Wien mit den Einwohnerzahlen der Statistik Austria verbunden.',
+      html: examplePage(examples.trinkbrunnen, code('trinkbrunnen')),
+    },
   ];
   for (const e of shown) {
     put(`beispiele/${e.id}.py`, code(e.id));
@@ -173,17 +196,40 @@ function writeChanges({ items, byId }, changeLog) {
   const events = changeLog.events.filter((ev) => visible.has(ev.entry));
   putApiPretty('changes.json', { since: changeLog.since, events });
   putPage('aenderungen', changesPage(items, byId, events, changeLog.since));
-  put('aenderungen.xml', atomFeed({ id: `${SITE_URL}/aenderungen.xml`, title: `Änderungen an den Quellen | ${config.title}`, link: `${SITE_URL}/aenderungen/`, events, byId }));
+  put(
+    'aenderungen.xml',
+    atomFeed({
+      id: `${SITE_URL}/aenderungen.xml`,
+      title: `Änderungen an den Quellen | ${config.title}`,
+      link: `${SITE_URL}/aenderungen/`,
+      events,
+      byId,
+    }),
+  );
   for (const e of items) {
     const watched = watchedFor(e, byId);
     if (!watched.length) continue;
-    put(`feeds/${e.id}.xml`, atomFeed({ id: `${SITE_URL}/feeds/${e.id}.xml`, title: `Änderungen an den Quellen von ${e.name}`, link: `${SITE_URL}/e/${e.id}/#aenderungen`, events: events.filter((ev) => watched.includes(ev.entry)), byId }));
+    put(
+      `feeds/${e.id}.xml`,
+      atomFeed({
+        id: `${SITE_URL}/feeds/${e.id}.xml`,
+        title: `Änderungen an den Quellen von ${e.name}`,
+        link: `${SITE_URL}/e/${e.id}/#aenderungen`,
+        events: events.filter((ev) => watched.includes(ev.entry)),
+        byId,
+      }),
+    );
   }
 }
 
 // Pages about the state of the data itself, each with its numbers as a file.
 function writeReports(all) {
-  const lifespan = survival(catalogJson('imported.json', {}), catalogJson('status.json', {}), new Set(all.map((e) => e.id)), new Map(all.map((e) => [e.id, e.name])));
+  const lifespan = survival(
+    catalogJson('imported.json', {}),
+    catalogJson('status.json', {}),
+    new Set(all.map((e) => e.id)),
+    new Map(all.map((e) => [e.id, e.name])),
+  );
   putApiPretty('lebensdauer.json', { generated: new Date().toISOString(), ...lifespan });
   putPage('lebensdauer', lifespanPage(lifespan));
   const deadLinks = catalogJson('links.json');
@@ -208,7 +254,15 @@ function writeSnapshots(snapshots) {
 // Runs last: it goes through all pages that exist by then.
 function writeForSearchEngines() {
   addCanonical(DIST, SITE_URL);
-  put('sitemap.xml', sitemap(SITE_URL, filesBelow(DIST).filter((f) => f === 'index.html' || f.endsWith('/index.html')).sort()));
+  put(
+    'sitemap.xml',
+    sitemap(
+      SITE_URL,
+      filesBelow(DIST)
+        .filter((f) => f === 'index.html' || f.endsWith('/index.html'))
+        .sort(),
+    ),
+  );
   put('robots.txt', `User-agent: *\nAllow: /\n\nSitemap: ${SITE_URL}/sitemap.xml\n`);
 }
 
@@ -248,7 +302,9 @@ export function build() {
   put('llms.txt', llmsTxt(items, false, snapshots));
   put('llms-full.txt', llmsTxt(items, true, snapshots));
   writeForSearchEngines();
-  console.log(`${items.length} Einträge mit ${resources.length} Inhalten gebaut${all.length > items.length ? `, ${all.length - items.length} archiviert` : ''}.`);
+  console.log(
+    `${items.length} Einträge mit ${resources.length} Inhalten gebaut${all.length > items.length ? `, ${all.length - items.length} archiviert` : ''}.`,
+  );
 }
 
 if (isMain(import.meta.url)) build();

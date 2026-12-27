@@ -7,7 +7,11 @@ import { ROOT, CATALOG, DAY, isMain, readJson, today, writeJson } from './lib.mj
 const FILE = join(CATALOG, 'beispiele.json');
 
 const lines = (csv) => csv.trim().split('\n').slice(1);
-const match = (line, pattern) => { const m = pattern.exec(line); if (!m) throw new Error(`Zeile nicht lesbar: ${line}`); return m; };
+const match = (line, pattern) => {
+  const m = pattern.exec(line);
+  if (!m) throw new Error(`Zeile nicht lesbar: ${line}`);
+  return m;
+};
 
 export function readRows(csv) {
   const rows = lines(csv).map((line) => {
@@ -49,11 +53,15 @@ if (isMain(import.meta.url)) {
     if (kept[id] && Date.parse(today()) - Date.parse(kept[id].run) < days * DAY) continue;
     try {
       const csv = execFileSync('python3', [join(ROOT, 'beispiele', `${id}.py`), ...args], {
-        encoding: 'utf8', timeout: 180000, env: { ...process.env, ORTE_URL: `file://${join(CATALOG, 'orte.json')}` },
+        encoding: 'utf8',
+        timeout: 180000,
+        env: { ...process.env, ORTE_URL: `file://${join(CATALOG, 'orte.json')}` },
       });
       const rows = read(csv);
       writeJson(FILE, { ...kept, [id]: { run: today(), rows } });
       console.log(`Beispiel ${id}: ${rows.length} Zeilen.`);
-    } catch (err) { console.log(`Beispiel ${id} nicht erneuert: ${err.message.split('\n')[0]}`); }
+    } catch (err) {
+      console.log(`Beispiel ${id} nicht erneuert: ${err.message.split('\n')[0]}`);
+    }
   }
 }
