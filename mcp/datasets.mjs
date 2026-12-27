@@ -3,10 +3,45 @@
 // Both are read as text and only the needed lines are parsed: a worker has a few milliseconds per request.
 import { fold } from '../site/search.js';
 import { STATES } from './orte.mjs';
-import { createReader, missing, placeFactor, rank, stems, wordList } from './search.mjs';
+import { createReader, missing, placeFactor, rank, stems, waysToSay, wordList } from './search.mjs';
 
 // Where a word stands: in the title, in the keywords, or in the name of the publisher.
 const WEIGHTS = [1, 0.7, 0.35];
+// The same for words inside the dataset: the name of a column, or one of its values. [weight, fit]
+const INNER = [
+  [0.55, 0.95],
+  [0.45, 0.85],
+];
+const MAX_MATCHED = 3;
+const quickFold = (text) =>
+  text
+    .toLowerCase()
+    .replace(/ß/g, 'ss')
+    .normalize('NFD')
+    .replace(/[\u0300-\u036f]/g, '');
+// The words of the second list that the first one lacks. Both are sorted, so one pass is enough.
+function onlyIn(second, first) {
+  let k = 0;
+  return second.filter((word) => {
+    while (k < first.length && first[k] < word) k++;
+    return first[k] !== word;
+  });
+}
+// Per word the rows it stands in, each as distance to the one before, times the number of fields plus the field.
+const packed = (words, vocab, fields) =>
+  words
+    .map((word) => {
+      let before = 0;
+      return [...vocab.get(word)]
+        .sort(([a], [b]) => a - b)
+        .map(([n, field]) => {
+          const step = n - before;
+          before = n;
+          return (step * fields + field).toString(36);
+        })
+        .join(',');
+    })
+    .join(' ');
 export const datasetPage = (id) => `https://www.data.gv.at/datasets/${id}`;
 
 // "INVEKOS Schläge Österreich 2026-1" and "… 2025" are one dataset in several editions, and so are the tiles of one height model.
@@ -30,7 +65,8 @@ function placeInTitle(row, places) {
 
 // `resources` are the contents of all entries. Some entries list their datasets themselves: those rows point back to the entry,
 // and `covered` names the resources that need not be found a second time.
-export function buildDatasets({ date = null, datasets: listed }, resources = [], places = {}) {
+// `columns` has the names and values of the columns for some datasets: { id: [[label, value, ...], ...] } (merkmale.mjs).
+export function buildDatasets({ date = null, datasets: listed }, resources = [], places = {}, columns = {}) {
   const datasets = listed.map((row) => placeInTitle(row, places));
   const ids = new Set(datasets.map((row) => row.id));
   const covered = resources.flatMap(([, kind, name], r) => (kind === 'dataset' && ids.has(name) ? [r] : []));
@@ -55,7 +91,20 @@ export function buildDatasets({ date = null, datasets: listed }, resources = [],
       }
     }),
   );
+  // Words that stand only inside a dataset, in lists of their own: the lists above keep their public format.
+  const inner = new Map(); // stem -> Map(row -> place in INNER)
+  rows.forEach((row, n) => {
+    const own = columns[row.id] ?? [];
+    [own.map(([label]) => label), own.flatMap(([, ...values]) => values)].forEach((texts, field) => {
+      for (const word of stems(texts.join(' '))) {
+        if (vocab.get(word)?.has(n)) continue;
+        const at = inner.get(word) ?? inner.set(word, new Map()).get(word);
+        if (!at.has(n)) at.set(n, field);
+      }
+    });
+  });
   const words = [...vocab.keys()].sort();
+  const innerWords = [...inner.keys()].sort();
   let last;
   let group = -1;
   const index = {
@@ -76,27 +125,19 @@ export function buildDatasets({ date = null, datasets: listed }, resources = [],
     covered,
     words: words.join(' '),
     // Per word the rows it stands in, each as distance to the one before, times three plus the field.
-    posts: words
-      .map((word) => {
-        let before = 0;
-        return [...vocab.get(word)]
-          .sort(([a], [b]) => a - b)
-          .map(([n, field]) => {
-            const step = n - before;
-            before = n;
-            return (step * 3 + field).toString(36);
-          })
-          .join(',');
-      })
-      .join(' '),
+    posts: packed(words, vocab, WEIGHTS.length),
+    // The same for words in columns and values, times two plus the field.
+    inner_words: innerWords.join(' '),
+    inner_posts: packed(innerWords, inner, INNER.length),
   };
-  const lines = rows.map(({ keywords, land, place, ...row }) => JSON.stringify({ ...row, place: place ?? land }));
+  const lines = rows.map(({ keywords, land, place, ...row }) => JSON.stringify({ ...row, place: place ?? land, columns: columns[row.id] }));
   return { index, lines: lines.join('\n') };
 }
 
-export function createDatasets({ index, lines }, places) {
-  const words = index.words.split(' ');
-  const posts = index.posts.split(' ');
+// One word list with the rows of each word. The lists are sorted, so a word is found by halving.
+function lookup(wordText, postText, fields) {
+  const words = wordText ? wordText.split(' ') : [];
+  const posts = postText.split(' ');
   const numberOf = (word) => {
     let [low, high] = [0, words.length - 1];
     while (low < high) {
@@ -104,29 +145,54 @@ export function createDatasets({ index, lines }, places) {
       if (words[mid] < word) low = mid + 1;
       else high = mid;
     }
-    return low;
+    return words[low] === word ? low : -1;
   };
-  const list = wordList(words, (word) => words[numberOf(word)] === word);
+  return {
+    words,
+    has: (word) => numberOf(word) >= 0,
+    each(word, hit) {
+      const at = numberOf(word);
+      if (at < 0) return;
+      let n = 0;
+      for (const step of posts[at].split(',')) {
+        const v = parseInt(step, 36);
+        n += Math.floor(v / fields);
+        hit(n, v % fields);
+      }
+    },
+  };
+}
+
+export function createDatasets({ index, lines }, places) {
+  const outer = lookup(index.words, index.posts, WEIGHTS.length);
+  const inner = lookup(index.inner_words ?? '', index.inner_posts ?? '', INNER.length);
+  const list = wordList([...outer.words, ...onlyIn(inner.words, outer.words)], (word) => outer.has(word) || inner.has(word));
   const source = {
     find: list.find,
     each(word, hit) {
-      let n = 0;
-      for (const step of posts[numberOf(word)].split(',')) {
-        const v = parseInt(step, 36);
-        n += Math.floor(v / 3);
-        hit(n, WEIGHTS[v % 3]);
-      }
+      outer.each(word, (n, field) => hit(n, WEIGHTS[field]));
+      inner.each(word, (n, field) => hit(n, ...INNER[field]));
     },
   };
   const read = createReader(places, list);
   const where = (n) => ({ land: STATES[index.land[n] - 1] ?? 'AT', place: index.names[index.place[n] - 1] });
 
   const covered = new Set(index.covered);
-  let texts;
+  // Where each line starts. Cutting the file into thousands of texts costs more than all the rest of an answer.
+  let starts;
+  function line(n) {
+    if (!starts) {
+      starts = [0];
+      for (let at = lines.indexOf('\n'); at >= 0; at = lines.indexOf('\n', at + 1)) starts.push(at + 1);
+    }
+    return lines.slice(starts[n], n + 1 < starts.length ? starts[n + 1] - 1 : undefined);
+  }
+  let waysOf; // the words of the last question, the same for all its rows
   // What an answer shows of one row. `files` are the links worth calling, the one with the data first.
-  function row(n) {
-    texts ??= lines.split('\n');
-    const { id, links, files, ...rest } = JSON.parse(texts[n]);
+  // `query` adds where in the columns its words stand.
+  /** @param {number} n @param {string} [query] */
+  function row(n, query) {
+    const { id, links, files, columns, ...rest } = JSON.parse(line(n));
     return {
       entry_id: index.owners[index.owner[n] - 1] ?? 'data-gv-at',
       kind: 'dataset',
@@ -135,7 +201,36 @@ export function createDatasets({ index, lines }, places) {
       files: links.map(([format, url]) => ({ format: format || undefined, url })),
       all_files: files,
       page: datasetPage(id),
+      ...(query && columns ? { matched_in: matchedIn(columns, query) } : {}),
     };
+  }
+
+  // "Voll-, Teilzeitbeschäftigung: Teilzeitbeschäftigte": for each word the best place in the columns, with the value if it
+  // stands there. The longest reading of the word wins, then the shortest text around it.
+  function matchedIn(columns, query) {
+    waysOf = waysOf?.query === query ? waysOf : { query, terms: read(query).terms.map((t) => waysToSay(t).map((way) => way.split(' '))) };
+    const places = columns.flatMap(([label, ...values]) => [[label, label], ...values.map((v) => [v, `${label}: ${v}`])]);
+    // Folding hundreds of texts one by one takes longer than the search itself, so all are folded at once, and only
+    // those with the letters of a word in them are taken apart.
+    const folded = quickFold(places.map(([text]) => text).join('\n')).split('\n');
+    const out = new Set();
+    for (const ways of waysOf.terms) {
+      let best = null;
+      for (const parts of ways) {
+        const size = parts.join(' ').length;
+        for (const [k, [text, shown]] of places.entries()) {
+          if (!parts.every((p) => folded[k].includes(p))) continue;
+          const own = stems(text);
+          if (!parts.every((p) => own.some((o) => (p.length >= 5 ? o.includes(p) : o.startsWith(p))))) continue;
+          // The word itself before a longer one around it: "Einkommen" before "Einkommensteuer".
+          const value = size + (parts.every((p) => own.includes(p)) ? 0.5 : 0);
+          if (!best || value > best.value || (value === best.value && text.length < best.length))
+            best = { value, shown, length: text.length };
+        }
+      }
+      if (best) out.add(best.shown);
+    }
+    return out.size ? [...out].slice(0, MAX_MATCHED) : undefined;
   }
 
   // [{ n, rank, cover, missing, editions }], one per dataset. A year in the question picks the edition.
@@ -167,6 +262,7 @@ export function createDatasets({ index, lines }, places) {
         rank: value,
         share: hit.share,
         cover: hit.cover,
+        telling: hit.telling,
         missing: missing(used, hit),
         editions: index.group.lastIndexOf(index.group[n]) - index.group.indexOf(index.group[n]),
       }));

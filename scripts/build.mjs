@@ -13,6 +13,7 @@ import { loadPlaceData, placeFinder } from './gemeinden.mjs';
 import { PLACES, lightsData } from './karte.mjs';
 import { assemble, projectsUsing, watchedFor } from './katalog.mjs';
 import { loadFigures } from './kennzahlen.mjs';
+import { loadColumns } from './merkmale.mjs';
 import { CATALOG, ROOT, catalogErrors, filesBelow, isMain, loadEntries, readJson } from './lib.mjs';
 import { loadOsm, osmOf } from './osm.mjs';
 import { guideMarkdown, loadRecipes, publishedCalls } from './recipes.mjs';
@@ -141,7 +142,7 @@ function writeCatalogApi(items, resources, searchList) {
   // Words of all entries and resources, looked up by the MCP server and /api/v1/search.
   putApi('search-index.json', { generated, index: buildIndex(items, resources, PLACES) });
   // The same for the datasets of data.gv.at, plus one line per dataset with title, licence and links.
-  const datasets = buildDatasets(searchList, resources, PLACES);
+  const datasets = buildDatasets(searchList, resources, PLACES, loadColumns().datasets);
   putApi('datensatzsuche.json', datasets.index);
   put('api/v1/datensatzsuche.ndjson', datasets.lines);
   putApiPretty(

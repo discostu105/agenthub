@@ -1,5 +1,5 @@
 {
-  "about": "Questions for search_resources. The regular expression has to match 'title | publisher' of one of the first five results. 'tuned' are questions from real agent sessions, used while building the search. 'holdout' was written before the tuning, 'holdout2' from randomly drawn titles before the synonyms were added; both only measure. For 'nothing' there is no such data: the answer must say so instead of offering something else.",
+  "about": "Questions for search_resources. The regular expression has to match 'title | publisher' of one of the first five results. 'tuned' are questions from real agent sessions, used while building the search. 'holdout' was written before the tuning, 'holdout2' from randomly drawn titles before the synonyms were added; both only measure. For 'nothing' there is no such data: the answer must say so instead of offering something else. 'teilzeit' has to find the survey of earnings 2022 among the first three, where the word stands only in keywords and columns.",
   "tuned": [
     ["Überflutungsflächen Österreich", "^Überflutungsflächen HQ\\d+, HWRL"],
     ["Hochwasser HQ100", "HQ100"],
@@ -77,6 +77,14 @@
     ["Mitglieder der Wirtschaftskammer nach Bundesland", "Spartenmitglieder|[Mm]itglieder"],
     ["Öffentliche Brunnen Graz", "Brunnen Graz"],
     ["Freizeit auf der Donauinsel", "Donauinsel"]
+  ],
+  "teilzeit": [
+    "Teilzeit",
+    "Teilzeitbeschäftigte",
+    "Teilzeitbeschäftigung",
+    "Teilzeitbeschäftigung in Österreich",
+    "Welche Datenquellen gibt es zu Teilzeitbeschäftigung?",
+    "part-time employment"
   ],
   "nothing": [
     "Immobilienpreise je Bezirk",

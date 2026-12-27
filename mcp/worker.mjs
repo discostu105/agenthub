@@ -1,7 +1,7 @@
 // Minimal stateless MCP server (Streamable HTTP, JSON responses) for Cloudflare Workers.
 import { LIVE_TOOLS, LIVE_FOR, isLiveTool, callLive } from './live.mjs';
 import { clampInt } from './live/shared.mjs';
-import { brief, createSearch } from './search.mjs';
+import { brief, createSearch, worthShowing } from './search.mjs';
 import { createDatasets, datasetPage } from './datasets.mjs';
 import { PLACE_TOOLS, isPlaceTool, resolvePlace } from './orte.mjs';
 import { FEEDBACK_TOOLS, isFeedbackTool, callFeedback, feedbackStore, senderOf, missingWords } from './feedback.mjs';
@@ -23,7 +23,7 @@ const TOOLS = [
   {
     name: 'search_catalog',
     description:
-      'Find Austrian public APIs, open-data services and projects for a task. Takes whole questions in German or English, e.g. "electricity price tomorrow" or "Wettervorhersage Graz". Best match first; a hit may name live_tools of this server that answer directly, tested_calls that get_entry describes, and matching_resources (datasets, map layers, endpoints) inside the source. matching_datasets are single datasets of data.gv.at on the topic; search_resources finds more of them. If match is "weak", nothing covers the question: missing names the words that were not found.',
+      'Find Austrian public APIs, open-data services and projects for a task. Takes whole questions in German or English, e.g. "electricity price tomorrow" or "Wettervorhersage Graz". Best match first; a hit may name live_tools of this server that answer directly, tested_calls that get_entry describes, and matching_resources (datasets, map layers, endpoints) inside the source. matching_datasets are single datasets of data.gv.at on the topic; search_resources finds more of them. If no entry fits, they are the answer and come with files and license; matched_in names the column or value that fits. If match is "weak", nothing covers the question: missing names the words that were not found.',
     inputSchema: {
       type: 'object',
       properties: {
@@ -51,7 +51,7 @@ const TOOLS = [
   {
     name: 'search_resources',
     description:
-      'Search single datasets, map layers and API endpoints, in German or English, e.g. "Flächenwidmung Linz", "drinking fountains", "Hochwasser HQ100". Covers the catalogued sources and every dataset of the national portal data.gv.at that leads to data. Datasets come with files (download or service addresses), license, date of the last change and publisher. Of yearly editions you get the newest, unless the query names a year. If match is "weak", nothing covers the query: missing names the words that were not found.',
+      'Search single datasets, map layers and API endpoints, in German or English, e.g. "Flächenwidmung Linz", "drinking fountains", "Hochwasser HQ100". Covers the catalogued sources and every dataset of the national portal data.gv.at that leads to data. Datasets come with files (download or service addresses), license, date of the last change and publisher. For Statistik Austria the names and values of the columns are searched too, and matched_in names the ones that fit. Of yearly editions you get the newest, unless the query names a year. If match is "weak", nothing covers the query: missing names the words that were not found.',
     inputSchema: {
       type: 'object',
       properties: {
@@ -105,9 +105,10 @@ const some = (list) => (list.length ? list : undefined);
 export function searchCatalog(index, resources, args = {}, datasets = null) {
   const engine = engineFor(index);
   const query = String(args.query ?? '').slice(0, 300);
-  let hits = engine.entries({ ...args, query, limit: clampInt(args.limit, 1, 50, 10) });
+  const max = clampInt(args.limit, 1, 50, 10);
+  let hits = engine.entries({ ...args, query, limit: max });
   const good = covers(hits);
-  if (!good) hits = hits.slice(0, FEW);
+  if (!good) hits = worthShowing(hits).slice(0, FEW);
   const inside = new Map();
   if (query)
     for (const { r } of engine.resources(query, resources, { limit: 200 })) {
@@ -119,16 +120,19 @@ export function searchCatalog(index, resources, args = {}, datasets = null) {
   const single =
     datasets && query && !args.ai_only && [undefined, '', 'data-service'].includes(args.type) && !engine.read(query).wantsSoftware
       ? datasets
-          .search(query, { limit: FEW })
+          // Without a fitting entry the datasets are the answer, so there are more of them, ready to use.
+          .search(query, { limit: good ? FEW : max })
           .filter((h) => h.cover >= GOOD)
           .map(({ n }) => {
-            const { name, title, publisher, updated, page } = datasets.row(n);
-            return { name, title, publisher, updated, page };
+            const { name, title, publisher, updated, page, entry_id, license, files, matched_in } = datasets.row(n, query);
+            return { name, title, publisher, updated, page, entry_id, ...(good ? {} : { license, files }), matched_in };
           })
       : [];
+  // Datasets that fit are a better answer than sources that do not.
+  if (!good && single.length) hits = [];
   const lost = nowhere(hits);
   const more = single.length
-    ? ' matching_datasets fit, search_resources gives their files and licences.'
+    ? ' matching_datasets fit: they are single datasets, get_entry with their entry_id describes the source.'
     : ' Try search_resources for single datasets and map layers, or the topic in one or two words.';
   return {
     match: hits.length && !good ? 'weak' : undefined,
@@ -164,7 +168,7 @@ export function searchResources(index, resources, { query = '', entry_id, limit 
   let hits = [...layers, ...single].sort((a, b) => b.rank - a.rank);
   hits = hits.filter((h) => h.rank >= hits[0].rank * 0.35).slice(0, max);
   const good = covers(hits);
-  if (!good) hits = hits.slice(0, FEW);
+  if (!good) hits = worthShowing(hits).slice(0, FEW);
   const lost = nowhere(hits);
   const entries = entry_id
     ? []
@@ -176,7 +180,7 @@ export function searchResources(index, resources, { query = '', entry_id, limit 
   return {
     match: hits.length && !good ? 'weak' : undefined,
     results: hits.map(({ r, n, missing, editions }) => {
-      const found = n === undefined ? plain(resources[r]) : datasets.row(n);
+      const found = n === undefined ? plain(resources[r]) : datasets.row(n, text);
       const { entry_id: entry, ...rest } = found;
       return { entry_id: entry, entry_name: names.get(entry), ...rest, other_editions: editions || undefined, missing: some(missing) };
     }),

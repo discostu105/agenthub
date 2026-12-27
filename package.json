@@ -23,6 +23,7 @@
     "gemeinden": "node scripts/gemeinden.mjs",
     "samples": "node scripts/samples.mjs",
     "links": "node scripts/links.mjs",
+    "merkmale": "node scripts/merkmale.mjs",
     "describe": "node scripts/describe.mjs",
     "import-apps": "node scripts/import-apps.mjs",
     "osm": "node scripts/osm.mjs",

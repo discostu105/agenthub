@@ -7,7 +7,7 @@ export const STOPWORDS =
 prüfen zeige alle nächste nächsten nähe aktuell aktuelle aktuellen heute jetzt morgen österreich österreichische österreichischen österreichs
 the a an of for in on at by to from with and or is are does do when where what which how who i me my can find get show list all near next
 current currently today now tomorrow latest look lookup check query search via using use name austria austrian österreichweit
-nummer nummern number numbers
+nummer nummern number numbers datenquelle datenquellen datensatz datensätze dataset datasets
 api apis schnittstelle daten data dienst service services information informationen info je pro per`.split(/\s+/);
 
 // Words that say how somebody wants the data, not what it is about. They only break ties.
@@ -226,6 +226,10 @@ export const SAME = [
     'demographics',
   ],
   ['arbeitsmarkt', 'arbeitslosigkeit', 'arbeitslose', 'unemployment', 'labour market', 'labor market', 'jobs', 'employment'],
+  ['beschäftigung', 'beschäftigte', 'employment', 'employees', 'workforce'],
+  ['teilzeit', 'part time'],
+  ['vollzeit', 'full time'],
+  ['geschlecht', 'gender', 'sex'],
   ['wirtschaft', 'economy', 'economic'],
   ['zins', 'zinsen', 'zinssatz', 'zinssätze', 'interest rate', 'interest rates'],
   ['wechselkurs', 'wechselkurse', 'exchange rate', 'exchange rates'],

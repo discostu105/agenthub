@@ -7,11 +7,13 @@ import { join } from 'node:path';
 import { ROOT, readJson } from '../scripts/lib.mjs';
 import { bestLinks, filesOf, formatName, kindOf, loadSearchList, searchRow, writeSearchList } from '../scripts/datensaetze.mjs';
 import { buildDatasets, createDatasets } from '../mcp/datasets.mjs';
-import { buildIndex } from '../mcp/search.mjs';
+import { buildIndex, stem } from '../mcp/search.mjs';
+import { collect, loadColumns, parseColumns, parseValues } from '../scripts/merkmale.mjs';
 import { searchCatalog, searchResources } from '../mcp/worker.mjs';
 
 const PLACES = readJson(join(ROOT, 'geo', 'places.json'));
-const engineOf = (list, resources = []) => createDatasets(JSON.parse(JSON.stringify(buildDatasets(list, resources, PLACES))), PLACES);
+const engineOf = (list, resources = [], columns = {}) =>
+  createDatasets(JSON.parse(JSON.stringify(buildDatasets(list, resources, PLACES, columns))), PLACES);
 const row = (more) => ({
   id: 'x',
   titel: 'Bäume',
@@ -200,7 +202,7 @@ test('Datensatzsuche: die Antwort sagt, wenn nichts passt', () => {
 
 // The portal changes every week, so single questions may slip without stopping the daily update.
 const questions = readJson(join(ROOT, 'test', 'fixtures', 'datensatz-fragen.json'));
-const real = engineOf(loadSearchList());
+const real = engineOf(loadSearchList(), [], loadColumns().datasets);
 test('Datensatzsuche: neun von zehn Fragen finden ihren Datensatz unter den ersten fünf', (t) => {
   const all = [...questions.tuned, ...questions.holdout, ...questions.holdout2];
   const missed = all
@@ -222,4 +224,90 @@ test('Datensatzsuche: was es nicht gibt, wird nicht als Treffer ausgegeben', () 
       real.search(question).every((h) => h.cover < 0.6),
       question,
     );
+});
+
+const work = {
+  date: '2026-01-01',
+  datasets: [
+    { id: 'verdienst', title: 'Verdienste 2022', publisher: 'Statistik', keywords: [], links: [['CSV', 'https://x.at/v.csv']] },
+    { id: 'forschung', title: 'Beschäftigte in der Forschung', keywords: [], links: [] },
+    { id: 'gendern', title: 'Gendering-Wortkatalog', keywords: [], links: [] },
+  ],
+};
+const workColumns = {
+  verdienst: [
+    ['Geschlecht', 'weiblich'],
+    ['Arbeitszeit', 'Voll- und Teilzeitbeschäftigte', 'Teilzeitbeschäftigte'],
+  ],
+};
+
+test('Datensatzsuche: Wortformen, Spalten und Ausprägungen führen zum Datensatz, die halbe Zusammensetzung nicht', () => {
+  const engine = engineOf(work, [], workColumns);
+  const names = (q) => engine.search(q).map((h) => engine.row(h.n).name);
+  for (const q of ['Teilzeit', 'Teilzeitbeschäftigte', 'Teilzeitbeschäftigung', 'part-time']) assert.deepEqual(names(q), ['verdienst'], q);
+  assert.equal(names('Beschäftigung')[0], 'forschung', 'der Titel zählt mehr als eine Ausprägung');
+  assert.equal(names('Gender Teilzeit')[0], 'verdienst');
+  const [hit] = engine.search('Teilzeitbeschäftigung');
+  assert.deepEqual(engine.row(hit.n, 'Teilzeitbeschäftigung').matched_in, ['Arbeitszeit: Teilzeitbeschäftigte']);
+  assert.equal(engine.row(hit.n).columns, undefined);
+  assert.deepEqual(names('Forschungsbeschäftigte'), ['forschung']);
+});
+
+test('Datensatzsuche: ohne passenden Eintrag antwortet der Katalog mit Datensätzen samt Dateien', () => {
+  const found = searchCatalog(
+    buildIndex([item], [], PLACES),
+    [],
+    { query: 'Teilzeitbeschäftigung in Österreich' },
+    engineOf(work, [], workColumns),
+  );
+  assert.deepEqual(found.results, []);
+  assert.deepEqual(
+    found.matching_datasets.map((d) => [d.name, d.entry_id, d.files]),
+    [['verdienst', 'data-gv-at', [{ format: 'CSV', url: 'https://x.at/v.csv' }]]],
+  );
+});
+
+test('Wortstämme: Ableitungen werden eins, verschiedene Wörter nicht', () => {
+  const same = (a, b) => stem(a) === stem(b);
+  assert.ok(same('beschaftigung', 'beschaftigte') && same('forderungen', 'fordern') && same('genehmigung', 'genehmigte'));
+  for (const [a, b] of [
+    ['zeitung', 'zeit'],
+    ['tageszeitung', 'tageszeit'],
+    ['stromung', 'strom'],
+    ['steuerung', 'steuer'],
+    ['schulung', 'schule'],
+    ['stellung', 'stelle'],
+  ])
+    assert.ok(!same(a, b), a);
+});
+
+test('Merkmale: Spalten und Codelisten lesen, bei zu vielen Fehlern bleibt der alte Stand', async () => {
+  assert.deepEqual(parseColumns('F-A_1:Mittel;C-VZTZ-0:Voll-, Teilzeit;C-X-0:Alter; in Jahren'), [
+    ['F-A_1', 'Mittel'],
+    ['C-VZTZ-0', 'Voll-, Teilzeit'],
+    ['C-X-0', 'Alter; in Jahren'],
+  ]);
+  assert.deepEqual(parseColumns(undefined), []);
+  assert.deepEqual(parseValues('\uFEFFcode;name;en_name\nA;Teilzeit;Part\nB;Vollzeit;Full\n'), ['Teilzeit', 'Vollzeit']);
+  assert.deepEqual(parseValues(`code;name\n${Array.from({ length: 61 }, (_, i) => `${i};n${i}`).join('\n')}`), []);
+  assert.throws(() => parseValues('<html>'));
+  const rows = [{ id: 'x', links: [['CSV', 'https://data.statistik.gv.at/data/OGD_x_1.csv']] }];
+  const load = async (path) =>
+    path.startsWith('ogd/')
+      ? { resources: [{ name: 'OGD_x_1_C-A-0' }], extras: { attribute_description: 'C-A-0:Arbeitszeit;F-B:Zahl' } }
+      : 'code;name\nA;Teilzeit';
+  assert.deepEqual(await collect(rows, {}, load), { x: [['Arbeitszeit', 'Teilzeit'], ['Zahl']] });
+  const broken = async () => Promise.reject(new Error('weg'));
+  assert.equal(await collect(rows, { x: [['alt']] }, broken), null);
+});
+
+test('Datensatzsuche: Teilzeit in allen Wortformen findet die Verdienststrukturerhebung, nicht den Wortkatalog', () => {
+  const titles = (q, limit) => real.search(q, { limit }).map((h) => real.row(h.n).title);
+  for (const q of questions.teilzeit)
+    assert.ok(
+      titles(q, 3).some((t) => /^Verdienststrukturerhebung 2022/.test(t)),
+      q,
+    );
+  for (const q of [...questions.teilzeit, 'Gender Index Teilzeitquote'])
+    assert.ok(!titles(q, 20).some((t) => /Gendering|F&E|FuE|Außenhandel|Direktinvestition/.test(t)), q);
 });

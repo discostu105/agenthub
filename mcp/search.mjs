@@ -11,8 +11,17 @@ import { STOPWORDS, WEAK, SAME, RELATED, PLACE_NAMES, SOFTWARE } from './words.m
 
 const wordsOf = (text) => fold(text).match(/[\p{L}\p{N}]+/gu) ?? [];
 
-// Cuts common endings, the same way for the index and for the question.
+// Cuts common endings, the same way for the index and for the question. "Beschäftigung" and "Beschäftigte" end up as one
+// word, "Förderung" and "fördern" too. Short words keep their -ung, and so do compounds of those that mean something else
+// without it: a "Tageszeitung" has nothing to do with the "Tageszeit", nor "Steuerung" with "Steuer".
+const OTHER_WORD = /(?:zeit|steuer|gewinn|strom|schul|grund|richt|schatz|leist|stell|regel)ung$/;
 export function stem(word) {
+  const base = ending(word);
+  if (/\d/.test(base)) return base;
+  if (base.endsWith('ung') && base.length >= 9 && !OTHER_WORD.test(base)) return base.slice(0, -3);
+  return base.endsWith('igt') && base.length >= 8 ? base.slice(0, -1) : base;
+}
+function ending(word) {
   if (/\d/.test(word) || word.length < 4) return word;
   if (word.endsWith('ies') && word.length > 5) return `${word.slice(0, -3)}y`;
   for (const end of ['en', 'er', 'es', 'em', 'e', 's', 'n'])
@@ -166,7 +175,8 @@ export function createReader(places, list) {
   const contained = (key) => known(key) || list.find(key).length > 0;
   // "wettervorhersag" -> wetter + vorhersage. Both halves must be words the catalog or the dictionary knows.
   function split(word) {
-    if (word.length < 8) return null;
+    // What the dictionary knows is one word: "Teilzeit" is neither a part nor a time.
+    if (word.length < 8 || meanings.has(stem(word))) return null;
     for (let cut = word.length - 4; cut >= 4; cut--) {
       const right = stem(word.slice(cut));
       const left = [word.slice(0, cut), word.slice(0, cut).replace(/s$/, ''), word.slice(0, cut).replace(/en$|n$/, '')]
@@ -222,7 +232,9 @@ export function createReader(places, list) {
       const halves = !t.place && !t.phrase ? split(t.raw)?.filter((h) => !stopStems.has(h)) : null;
       if (!halves?.length) return [t];
       // "firmendaten" is a word of its own in two entries, but "firma" finds the rest as well.
-      return contained(t.key) ? [{ ...t, halves }] : halves.map((key) => ({ key, parts: [key], raw: t.raw, said: t.said, half: true }));
+      return contained(t.key)
+        ? [{ ...t, halves }]
+        : halves.map((key, k) => ({ key, parts: [key], raw: t.raw, said: t.said, half: true, front: k === 0 && halves.length > 1 }));
     });
     return { terms: found.filter((t) => !t.place), place, placeTerms: found.filter((t) => t.place), wantsSoftware };
   };
@@ -236,6 +248,12 @@ export function placeFactor(doc, place) {
   // Vienna is a city and a state.
   return doc.place === place.name || (!doc.place && place.land === place.name) ? 1.35 : doc.place ? 0.4 : 1.2;
 }
+
+// Every way to say one term, as stems: for showing where in a dataset it stands.
+export const waysToSay = (term) =>
+  [term.key, ...(term.halves ?? []), ...[...(meanings.get(term.key) ?? [])].filter(([, w]) => w > 0.8).map(([k]) => k)].filter(
+    (k) => k.length >= 4,
+  );
 
 // Weights of one term for everything in a source: Map(n -> [weight, fit]). The fit is 1 for the word itself, less for a
 // synonym or a part of a longer word. `source` is { find(part) -> [[word, fit]], each(word, (n, weight, fit) => ...) }.
@@ -288,14 +306,24 @@ export function rank(terms, source, total) {
   // "wiener linien python" is first of all about Wiener Linien: words for the form of software only break ties.
   const topic = terms.some((t) => !software.has(t.key));
   const solid = terms.some((t) => !weak.has(t.key));
+  const weights = [];
+  let front = null;
   terms.forEach((term, t) => {
-    const found = weigh(term, source);
+    let found = weigh(term, source);
+    // The front of a compound says which kind is meant: "Beschäftigte" alone is no answer to "Teilzeitbeschäftigte".
+    if (term.front) front = { said: term.said, found };
+    else if (term.half && front?.said === term.said) {
+      // If the halves never meet, the back is still better than nothing: "Ärzte" for "Hausärzte".
+      const both = new Map([...found].filter(([n]) => front.found.has(n)));
+      if (both.size) found = both;
+    }
     const idf =
       Math.log(1 + total / (1 + found.size)) *
       (term.half ? 0.7 : 1) *
       (topic && software.has(term.key) ? 0.4 : 1) *
       (solid && weak.has(term.key) ? 0.25 : 1);
     all += idf;
+    weights.push(found.size && !(solid && weak.has(term.key)) && !(topic && software.has(term.key)) ? idf : 0);
     for (const [n, [w, fit]] of found) {
       const r = result.get(n) ?? { sum: 0, share: 0, cover: 0, terms: [] };
       r.sum += idf * w;
@@ -305,13 +333,19 @@ export function rank(terms, source, total) {
       result.set(n, r);
     }
   });
+  // The rarest word that was found at all says most about what is meant.
+  const telling = weights.indexOf(Math.max(...weights));
   for (const r of result.values()) {
+    r.telling = r.terms.includes(telling);
     r.sum /= all;
     r.share /= all;
     r.cover /= all;
   }
   return result;
 }
+
+// If nothing covers the question, only hits with its most telling word are worth showing. Anything else is chance.
+export const worthShowing = (hits) => hits.filter((h) => h.telling);
 
 // The words of the question a hit does not contain, as the question spells them.
 export const missing = (terms, hit) => [
@@ -352,6 +386,7 @@ export function createSearch({ docs, places, vocab }) {
         doc: docs[n],
         share: hit.share,
         cover: hit.cover,
+        telling: hit.telling,
         missing: missing(terms, hit),
         rank:
           hit.sum *
@@ -367,6 +402,7 @@ export function createSearch({ docs, places, vocab }) {
         doc,
         share: 1,
         cover: 1,
+        telling: true,
         missing: [],
         rank: placeFactor(doc, place) * (place && doc.land === 'AT' ? 0.5 : 1) * (TYPE_WEIGHT[doc.type] ?? 1) * quality(doc),
       }));
@@ -390,6 +426,7 @@ export function createSearch({ docs, places, vocab }) {
         r,
         share: hit.share,
         cover: hit.cover,
+        telling: hit.telling,
         missing: missing(used, hit),
         rank:
           hit.sum *

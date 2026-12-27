@@ -20,6 +20,7 @@ export const STEPS = [
   'samples',
   'recipes',
   'links',
+  'merkmale',
   'osm',
   'orte',
   'beispiele',

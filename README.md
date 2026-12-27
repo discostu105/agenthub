@@ -115,6 +115,7 @@ Die Suche (`mcp/search.mjs`) versteht ganze Fragen auf Deutsch und Englisch. Der
 `search_resources` durchsucht zusätzlich die einzelnen Datensätze von data.gv.at (`mcp/datasets.mjs`).
 
 - `npm run links` schreibt einmal pro Woche `catalog/datensatzsuche.json`: nur Zeilen mit Daten zum Auswerten, ohne Gemeindebudgets, Dokumente und Kundmachungen. Ist die neue Liste nicht einmal halb so lang wie die alte, bleibt die alte.
+- `npm run merkmale` schreibt einmal pro Woche `catalog/merkmale.json`: Spalten und Ausprägungen der Datensätze der Statistik Austria, bei Listen bis 60 Werte. So findet die Suche „Teilzeit“ auch dort, wo es nur in den Daten steht. `matched_in` nennt die Stelle.
 - Der Build macht daraus zwei Dateien: `api/v1/datensatzsuche.json` ist das Wortverzeichnis, `api/v1/datensatzsuche.ndjson` hat eine Zeile je Datensatz. Der Worker liest nur die Zeilen der Treffer, sonst reicht die Rechenzeit des Free-Plans nicht.
 - Jahrgänge desselben Datensatzes ergeben einen Treffer. Steht ein Jahr in der Frage, führt der Link auf diesen Jahrgang.
 - `test/fixtures/datensatz-fragen.json` enthält Fragen mit dem erwarteten Titel und solche, zu denen es nichts gibt.
