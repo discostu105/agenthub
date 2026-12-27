@@ -254,43 +254,61 @@ function feedbackFor(request, env, ctx) {
 
 const json = (body, status = 200) => new Response(JSON.stringify(body), { status, headers: { 'content-type': 'application/json', ...CORS } });
 
+async function answer(request, env, ctx) {
+  const { pathname, searchParams } = new URL(request.url);
+  // The same search for agents without MCP: GET /api/v1/search?q=...
+  if (pathname === '/api/v1/search') {
+    if (request.method !== 'GET') return json({ error: 'Use GET.' }, 405);
+    const args = { query: searchParams.get('q') ?? '', type: searchParams.get('type') ?? undefined, auth: searchParams.get('auth') ?? undefined, limit: searchParams.get('limit') ?? undefined };
+    return json({ query: args.query, ...logged(searchCatalog(await loadIndex(env), await loadResources(env), args, await loadDatasets(env)), args, feedbackFor(request, env, ctx)) });
+  }
+  // A place name to the keys of other sources: GET /api/v1/ort?q=Graz
+  if (pathname === '/api/v1/ort') {
+    if (request.method !== 'GET') return json({ error: 'Use GET.' }, 405);
+    const query = searchParams.get('q') ?? '';
+    if (!query.trim()) return json({ error: 'Add ?q= with the name of a municipality, e.g. ?q=Graz' }, 400);
+    return json(resolvePlace(await loadPlaces(env), { query, limit: searchParams.get('limit') ?? undefined }, (await loadIndex(env)).docs));
+  }
+  // Reports and suggestions, read by the daily pipeline. Public, because nothing in them is private.
+  if (pathname === '/api/v1/feedback') {
+    if (request.method !== 'GET') return json({ error: 'Use GET. To send feedback use the MCP tools report_problem and suggest_entry.' }, 405);
+    const store = feedbackStore(env ?? {});
+    return store ? json(await store.read()) : json({ error: 'No feedback here.' }, 404);
+  }
+  if (pathname !== '/mcp') {
+    return env?.ASSETS ? env.ASSETS.fetch(request) : new Response('Not found', { status: 404 });
+  }
+  if (request.method === 'OPTIONS') return new Response(null, { status: 204, headers: CORS });
+  if (request.method !== 'POST') {
+    return new Response('Agent Hub Austria MCP server. Send JSON-RPC via POST.', { status: 405, headers: { allow: 'POST, OPTIONS', ...CORS } });
+  }
+  let body;
+  try { body = await request.json(); } catch { return json({ jsonrpc: '2.0', id: null, error: { code: -32700, message: 'Parse error' } }, 400); }
+  const source = {
+    entries: () => loadEntries(env),
+    resources: () => loadResources(env),
+    index: () => loadIndex(env),
+    datasets: () => loadDatasets(env),
+    places: () => loadPlaces(env),
+    live: { allow: limiter(request, env?.LIVE_LIMIT) },
+    feedback: feedbackFor(request, env, ctx),
+  };
+  if (Array.isArray(body)) {
+    const out = (await Promise.all(body.slice(0, 20).map((m) => handleRpc(m, source)))).filter(Boolean);
+    return out.length ? json(out) : new Response(null, { status: 202, headers: CORS });
+  }
+  const out = await handleRpc(body, source);
+  return out ? json(out) : new Response(null, { status: 202, headers: CORS });
+}
+
+// Agents read every answer as JSON, so a failure is one too, with the headers a browser needs to see it.
 export default {
   async fetch(request, env, ctx) {
-    const { pathname, searchParams } = new URL(request.url);
-    // The same search for agents without MCP: GET /api/v1/search?q=...
-    if (pathname === '/api/v1/search') {
-      if (request.method !== 'GET') return json({ error: 'Use GET.' }, 405);
-      const args = { query: searchParams.get('q') ?? '', type: searchParams.get('type') ?? undefined, auth: searchParams.get('auth') ?? undefined, limit: searchParams.get('limit') ?? undefined };
-      return json({ query: args.query, ...logged(searchCatalog(await loadIndex(env), await loadResources(env), args, await loadDatasets(env)), args, feedbackFor(request, env, ctx)) });
+    try {
+      return await answer(request, env, ctx);
+    } catch (err) {
+      console.error(`${new URL(request.url).pathname}: ${err?.stack ?? err}`);
+      return json({ error: 'The catalog cannot be read right now. Try again in a minute.' }, 503);
     }
-    // A place name to the keys of other sources: GET /api/v1/ort?q=Graz
-    if (pathname === '/api/v1/ort') {
-      if (request.method !== 'GET') return json({ error: 'Use GET.' }, 405);
-      const query = searchParams.get('q') ?? '';
-      if (!query.trim()) return json({ error: 'Add ?q= with the name of a municipality, e.g. ?q=Graz' }, 400);
-      return json(resolvePlace(await loadPlaces(env), { query, limit: searchParams.get('limit') ?? undefined }, (await loadIndex(env)).docs));
-    }
-    // Reports and suggestions, read by the daily pipeline. Public, because nothing in them is private.
-    if (pathname === '/api/v1/feedback') {
-      if (request.method !== 'GET') return json({ error: 'Use GET. To send feedback use the MCP tools report_problem and suggest_entry.' }, 405);
-      const store = feedbackStore(env ?? {});
-      return store ? json(await store.read()) : json({ error: 'No feedback here.' }, 404);
-    }
-    if (pathname !== '/mcp') {
-      return env?.ASSETS ? env.ASSETS.fetch(request) : new Response('Not found', { status: 404 });
-    }
-    if (request.method === 'OPTIONS') return new Response(null, { status: 204, headers: CORS });
-    if (request.method !== 'POST') {
-      return new Response('Agent Hub Austria MCP server. Send JSON-RPC via POST.', { status: 405, headers: { allow: 'POST, OPTIONS', ...CORS } });
-    }
-    let body;
-    try { body = await request.json(); } catch { return json({ jsonrpc: '2.0', id: null, error: { code: -32700, message: 'Parse error' } }, 400); }
-    const source = { entries: () => loadEntries(env), resources: () => loadResources(env), index: () => loadIndex(env), datasets: () => loadDatasets(env), places: () => loadPlaces(env), live: { allow: limiter(request, env?.LIVE_LIMIT) }, feedback: feedbackFor(request, env, ctx) };
-    if (Array.isArray(body)) {
-      const out = (await Promise.all(body.slice(0, 20).map((m) => handleRpc(m, source)))).filter(Boolean);
-      return out.length ? json(out) : new Response(null, { status: 202, headers: CORS });
-    }
-    const out = await handleRpc(body, source);
-    return out ? json(out) : new Response(null, { status: 202, headers: CORS });
   },
 };
