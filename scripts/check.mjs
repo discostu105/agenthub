@@ -1,6 +1,6 @@
 // Daily health check. Writes catalog/status.json; entries themselves stay untouched.
 import { join } from 'node:path';
-import { CATALOG, loadEntries, readJson, writeJson, fetchWithTimeout, mapLimit, isPublicHttpsUrl } from './lib.mjs';
+import { CATALOG, loadEntries, readJson, writeJson, fetchWithTimeout, readHead, mapLimit, isPublicHttpsUrl } from './lib.mjs';
 
 const STATUS_FILE = join(CATALOG, 'status.json');
 const ARCHIVE_AFTER_DAYS = 30;
@@ -70,7 +70,7 @@ async function probe(entry) {
       let status = classify(res.status);
       // Some sites answer "200 OK" and show a not-found page. The page title gives that away.
       if (status === 'live' && /html/i.test(res.headers.get('content-type') ?? '')) {
-        const head = (await res.text().catch(() => '')).slice(0, 20000);
+        const head = await readHead(res);
         if (looksMissing(head)) return { status: 'degraded', http: res.status, soft404: true, ms: Date.now() - started };
         const where = url === entry.urls.home ? strayed(entry.name, url, res.url, /<title[^>]*>([^<]{0,200})/i.exec(head)?.[1]) : null;
         if (where === 'login') status = 'blocked';

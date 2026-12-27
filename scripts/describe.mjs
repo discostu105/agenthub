@@ -209,6 +209,21 @@ async function readSource(source) {
   }
 }
 
+const resourceKey = (r) => `${r.kind}|${r.name ?? r.title}`;
+
+// What to store after a reading, or null if the previous state stays and the next run tries again.
+// If only some sources of an entry fail, theirs would be missing from the new list. So the old state stays for up to
+// two weeks. After that the new list counts, and whatever it lacks is carried over: the failed source may still have it.
+export function settle(previous, next, sameSources) {
+  const failed = next.sources.some((s) => !s.ok);
+  if (!failed || !previous?.resources?.length) return next;
+  if (!next.resources.length) return null;
+  if (!sameSources) return next;
+  if (Date.parse(next.fetched) - Date.parse(previous.fetched) < 2 * MAX_AGE_DAYS * 86400000) return null;
+  const found = new Set(next.resources.map(resourceKey));
+  return { ...next, resources: [...next.resources, ...previous.resources.filter((r) => !found.has(resourceKey(r)))] };
+}
+
 if (import.meta.url === `file://${process.argv[1]}`) {
   const force = process.argv.includes('--force');
   const entries = loadEntries().map((l) => l.entry).filter((e) => e.describe?.length);
@@ -232,9 +247,8 @@ if (import.meta.url === `file://${process.argv[1]}`) {
         const truncated = found.length >= limitOf(source);
         let added = 0;
         for (const r of found) {
-          const key = `${r.kind}|${r.name ?? r.title}`;
-          if (seen.has(key)) continue;
-          seen.add(key);
+          if (seen.has(resourceKey(r))) continue;
+          seen.add(resourceKey(r));
           resources.push(r);
           added++;
         }
@@ -243,12 +257,11 @@ if (import.meta.url === `file://${process.argv[1]}`) {
         sources.push({ kind: source.kind, url: source.url, ...(source.level ? { level: source.level } : {}), ...(source.land ? { land: source.land } : {}), ok: false, error: clean(err.message, 120) });
       }
     }
-    // A source that fails keeps the last good list instead of wiping it.
-    if (!resources.length && previous?.resources?.length) {
+    const next = settle(previous, { fetched: new Date(now).toISOString(), sources, resources }, sameSources);
+    if (!next) {
       console.log(`  ${entry.id}: Abruf fehlgeschlagen, alter Stand bleibt (${sources.map((s) => s.error).filter(Boolean).join('; ')})`);
       continue;
     }
-    const next = { fetched: new Date(now).toISOString(), sources, resources };
     if (sameSources) {
       const diff = diffDetails(previous, next, entry.describe.map(limitOf));
       changes = recordChange(changes, entry.id, diff, next.fetched.slice(0, 10));
@@ -256,7 +269,7 @@ if (import.meta.url === `file://${process.argv[1]}`) {
     }
     writeJson(file, next);
     refreshed++;
-    console.log(`  ${entry.id}: ${resources.length} Einzelposten${sources.some((s) => !s.ok) ? ` (Fehler: ${sources.filter((s) => !s.ok).map((s) => `${s.kind} ${s.error}`).join('; ')})` : ''}`);
+    console.log(`  ${entry.id}: ${next.resources.length} Einzelposten${sources.some((s) => !s.ok) ? ` (Fehler: ${sources.filter((s) => !s.ok).map((s) => `${s.kind} ${s.error}`).join('; ')})` : ''}`);
   }
   writeChanges(changes);
   if (publisherCache) {

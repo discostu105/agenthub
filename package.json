@@ -8,6 +8,7 @@
     "node": ">=22.15"
   },
   "scripts": {
+    "update": "node scripts/update.mjs",
     "validate": "node scripts/validate.mjs",
     "check": "node scripts/check.mjs",
     "metrics": "node scripts/metrics.mjs",

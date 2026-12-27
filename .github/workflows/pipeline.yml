@@ -23,6 +23,7 @@ jobs:
     timeout-minutes: 45
     outputs:
       target: ${{ steps.target.outputs.target }}
+      failed: ${{ steps.update.outputs.failed }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -33,7 +34,9 @@ jobs:
       - run: npm run validate
       - run: npm test
 
+      # One failing script does not stop the others, see scripts/update.mjs. The last job reports it.
       - name: Katalog aktualisieren
+        id: update
         if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
@@ -41,24 +44,7 @@ jobs:
           OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
           ENRICH_MAX: ${{ vars.ENRICH_MAX || 5 }}
           SITE_URL_VAR: ${{ vars.SITE_URL }}
-        run: |
-          npm run check
-          npm run metrics
-          npm run bausteine
-          npm run describe
-          npm run discover
-          npm run import-apps
-          npm run feedback
-          npm run enrich
-          npm run samples
-          npm run recipes
-          npm run links
-          npm run osm
-          npm run orte
-          npm run beispiele
-          npm run gemeinden
-          npm run kennzahlen
-          npm run validate
+        run: npm run update
 
       # links.mjs writes the index of all datasets once a week. The file goes to the release of its year and stays there.
       # The list in the catalog changes only after the upload, so the website never points to a file that is not there.
@@ -152,3 +138,16 @@ jobs:
     steps:
       - id: deployment
         uses: actions/deploy-pages@v4
+
+  # The website is up to date by now, only one part of the update is missing. A red run makes GitHub send a mail.
+  report:
+    needs: build
+    if: needs.build.outputs.failed != ''
+    runs-on: ubuntu-latest
+    permissions: {}
+    steps:
+      - env:
+          FAILED: ${{ needs.build.outputs.failed }}
+        run: |
+          echo "::error::Beim täglichen Lauf fehlgeschlagen: $FAILED. Der Rest ist aktualisiert und veröffentlicht."
+          exit 1

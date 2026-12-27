@@ -4,7 +4,7 @@
 // catalog/imported.json remembers every application that was looked at, so each one is probed only once.
 import { join } from 'node:path';
 import {
-  CATALOG, loadEntries, readJson, writeJson, writeEntry, entryErrors, fetchWithTimeout, isPublicHttpsUrl, slugify, mapLimit, today, githubRepo,
+  CATALOG, loadEntries, readJson, writeJson, writeEntry, entryErrors, fetchWithTimeout, readHead, isPublicHttpsUrl, slugify, mapLimit, today, githubRepo,
 } from './lib.mjs';
 import { clean } from './describe.mjs';
 import { strayed } from './check.mjs';
@@ -168,7 +168,7 @@ async function fetchAll() {
 async function isLive(url, name) {
   try {
     const res = await fetchWithTimeout(url, { redirect: 'follow' }, 9000);
-    const head = /html/i.test(res.headers.get('content-type') ?? '') ? (await res.text().catch(() => '')).slice(0, 20000) : (await res.body?.cancel(), '');
+    const head = /html/i.test(res.headers.get('content-type') ?? '') ? await readHead(res) : (await res.body?.cancel(), '');
     // Only what can actually be verified gets in. A site that refuses the check may be long gone, and an address
     // that leads to something else or to a login does not show the application.
     return res.status >= 200 && res.status < 400 && !strayed(name, url, res.url, /<title[^>]*>([^<]{0,200})/i.exec(head)?.[1]);

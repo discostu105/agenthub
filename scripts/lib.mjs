@@ -138,18 +138,24 @@ export function slugify(text) {
     .normalize('NFKD').replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '').slice(0, 60).replace(/-+$/, '');
 }
 
-export async function fetchWithTimeout(url, options = {}, ms = 15000) {
-  const controller = new AbortController();
-  const timer = setTimeout(() => controller.abort(), ms);
+// The limit covers the body as well: a server that stalls halfway through its answer must not hold up the daily run.
+export const fetchWithTimeout = (url, options = {}, ms = 15000) => fetch(url, {
+  ...options,
+  signal: AbortSignal.timeout(ms),
+  headers: { 'user-agent': USER_AGENT, ...(options.headers ?? {}) },
+});
+
+// The start of a page, enough for its title. What has arrived counts, also if the rest never comes.
+export async function readHead(res, max = 20000) {
+  const decoder = new TextDecoder();
+  let text = '';
   try {
-    return await fetch(url, {
-      ...options,
-      signal: controller.signal,
-      headers: { 'user-agent': USER_AGENT, ...(options.headers ?? {}) },
-    });
-  } finally {
-    clearTimeout(timer);
-  }
+    for await (const chunk of res.body ?? []) {
+      text += decoder.decode(chunk, { stream: true });
+      if (text.length >= max) break;
+    }
+  } catch { /* the title may already be there */ }
+  return text.slice(0, max);
 }
 
 export function githubHeaders() {
