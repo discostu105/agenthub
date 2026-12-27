@@ -1,0 +1,53 @@
+id: simoelation
+name: Sim-Ö-lation
+type: project
+summary: "Österreich als Aufbauspiel im Browser, gebaut aus offenen Daten. Die 3D-Karte zeigt für Viertel und Gemeinden unter anderem Bevölkerung, Schulen, Nahversorgung, Verkehr, Lärm, Klima und Hochwasser, dazu Öffis nach Fahrplan im Lauf eines Tages und für Wien eine Zeitreise bis 1981. Ein Prototyp."
+provider:
+  name: discostu105
+  level: community
+commercial: false
+urls:
+  home: https://simoelation.at/
+access:
+  auth: none
+region: AT
+tags:
+  - karten
+  - spiel
+  - visualisierung
+  - 3d
+  - open-data
+  - gemeinden
+  - öffi
+  - web-app
+keywords:
+  - simoelation
+  - simölation
+  - city builder
+  - simcity
+  - cities skylines
+  - 3d map
+  - game
+  - open data map
+  - städtebau
+  - population
+  - public transport
+  - noise
+  - flood
+  - climate
+builds_on:
+  - openstreetmap-oesterreich
+  - wien-ogd
+  - statistik-austria-ogd
+  - geosphere-data-hub
+  - bev-stichtagsdaten
+  - invekos-agrarflaechen
+  - oebb-open-data
+  - mobilitaetsverbuende-fahrplandaten
+  - ueberflutungsflaechen-hochwasser
+  - umgebungslaerm-oesterreich
+since: 2026
+provenance:
+  source: submission
+  generated: llm
+  added: 2026-12-27
