@@ -22,6 +22,7 @@
     },
     "name": {
       "type": "string",
+      "pattern": "^[^<>\\[\\]\"`\\u0000-\\u001f\\u007f]+$",
       "minLength": 2,
       "maxLength": 80
     },
@@ -35,6 +36,7 @@
     },
     "summary": {
       "type": "string",
+      "pattern": "^[^\\u0000-\\u001f\\u007f]+$",
       "minLength": 20,
       "maxLength": 320
     },
@@ -48,6 +50,7 @@
       "properties": {
         "name": {
           "type": "string",
+          "pattern": "^[^<>\\[\\]\"`\\u0000-\\u001f\\u007f]+$",
           "minLength": 2,
           "maxLength": 100
         },
@@ -302,7 +305,7 @@
   "$defs": {
     "url": {
       "type": "string",
-      "pattern": "^https://[^\\s]+$",
+      "pattern": "^https://[^\\s\"`$\\\\<>]+$",
       "maxLength": 300
     }
   }

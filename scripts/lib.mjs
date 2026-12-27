@@ -142,6 +142,9 @@ export function githubRepo(url) {
   return m ? `${m[1]}/${m[2]}` : null;
 }
 
+// A name as the schema allows it. Names end up in HTML, Markdown and texts that agents read, and some come from strangers.
+export const plainName = (value) => String(value ?? '').replace(/["`]/g, "'").replace(/[<>[\]]/g, '').replace(/[\s\p{Cc}]+/gu, ' ').trim();
+
 // Lower case, with umlauts the way addresses write them.
 export const spelledOut = (text) => String(text).toLowerCase().replace(/ä/g, 'ae').replace(/ö/g, 'oe').replace(/ü/g, 'ue').replace(/ß/g, 'ss');
 

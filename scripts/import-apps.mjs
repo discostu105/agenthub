@@ -3,7 +3,7 @@
 // taken over if its address is public, answers, and is not already in the catalog.
 // catalog/imported.json remembers every application that was looked at, so each one is probed only once.
 import { join } from 'node:path';
-import { CATALOG, DAY, entryErrors, githubRepo, isMain, isPublicHttpsUrl, loadEntries, readJson, slugify, today, writeEntry, writeJson } from './lib.mjs';
+import { CATALOG, DAY, entryErrors, githubRepo, isMain, isPublicHttpsUrl, loadEntries, plainName, readJson, slugify, today, writeEntry, writeJson } from './lib.mjs';
 import { fetchWithTimeout, mapLimit, readHead, sleep } from './net.mjs';
 import { clean, pickLanguage } from './describe.mjs';
 import { strayed } from './check.mjs';
@@ -130,7 +130,7 @@ export function toEntry(app, taken) {
 
   const entry = {
     id,
-    name: title,
+    name: plainName(title),
     type: 'project',
     summary,
     provider: { name: PLATFORMS.has(host) ? 'auf data.gv.at gemeldet' : host.slice(0, 100), level: 'community' },

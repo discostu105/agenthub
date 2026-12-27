@@ -30,6 +30,6 @@ export function badgeSection(e, byId) {
   return `<details class="fold" id="abzeichen"><summary>Abzeichen für die eigene Website${icon('winkel')}</summary>
 <p>Es zeigt, wie viele Projekte im Katalog auf ${esc(e.name)} aufbauen. Die Zahl wird täglich aktualisiert.</p>
 <p><a href="${esc(link)}"><img src="../../badge/${e.id}.svg" alt="${esc(alt)}"></a></p>
-${codeBox('HTML', `<a href="${link}"><img src="${img}" alt="${alt}"></a>`)}
+${codeBox('HTML', `<a href="${esc(link)}"><img src="${esc(img)}" alt="${esc(alt)}"></a>`)}
 ${codeBox('Markdown', `[![${alt}](${img})](${link})`)}</details>`;
 }

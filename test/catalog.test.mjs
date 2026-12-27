@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { join } from 'node:path';
-import { ROOT, CATALOG, apiErrors, catalogErrors, isPublicHttpsUrl, loadEntries, mergeSubmissions, readJson, slugify } from '../scripts/lib.mjs';
+import { ROOT, CATALOG, apiErrors, catalogErrors, entryErrors, isPublicHttpsUrl, loadEntries, mergeSubmissions, readJson, slugify } from '../scripts/lib.mjs';
 import { classify, nextState } from '../scripts/check.mjs';
 import { gate, draftEntry, parseDraft, proveApi, afterFailure, ServiceError, modelServiceFault, modelTarget } from '../scripts/enrich.mjs';
 import { excerpt } from '../scripts/samples.mjs';
@@ -60,6 +60,15 @@ const draft = {
   spec: null, austria_evidence: 'Linz AG Linien',
 };
 const existing = new Map([['data-gv-at', 'data.gv.at'], ['ris-ogd', 'ris.bka.gv.at']]);
+
+test('names cannot carry markup or line breaks, addresses no shell syntax', () => {
+  const { entry } = gate({ ...draft, name: 'Tool"><b>x</b>](https://evil.example)\n- neu' }, source, { source: 'github' }, existing);
+  assert.equal(entry.name, "Tool'bx/b(https://evil.example) - neu");
+  const good = { ...entry, name: 'Gutes Tool' };
+  assert.deepEqual(entryErrors(good), []);
+  for (const name of ['a<b', 'a"b', 'a]b', 'a\nb', 'a`b']) assert.notDeepEqual(entryErrors({ ...good, name }), [], name);
+  for (const home of ['https://a.at/$(id)', 'https://a.at/`id`', 'https://a.at/"x']) assert.notDeepEqual(entryErrors({ ...good, urls: { home } }), [], home);
+});
 
 test('gate accepts a supported draft and strips what it cannot verify', () => {
   const { entry, reject } = gate(draft, source, { source: 'github' }, existing);

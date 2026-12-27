@@ -3,7 +3,7 @@
 // Everything fetched from a candidate is untrusted text: the model only fills fields,
 // and every field is checked again here before anything is written.
 import { rmSync } from 'node:fs';
-import { MAX_QUEUE, QUEUE_FILE, REJECTED_FILE, entryErrors, githubRepo, isMain, isPublicHttpsUrl, loadEntries, mergeSubmissions, readJson, readSubmissions, slugify, today, writeEntry, writeJson } from './lib.mjs';
+import { MAX_QUEUE, QUEUE_FILE, REJECTED_FILE, entryErrors, githubRepo, isMain, isPublicHttpsUrl, loadEntries, mergeSubmissions, readJson, plainName, readSubmissions, slugify, today, writeEntry, writeJson } from './lib.mjs';
 import { fetchWithTimeout, githubHeaders } from './net.mjs';
 import { loadSample } from './samples.mjs';
 
@@ -207,7 +207,7 @@ export function gate(draft, source, candidate, existing) {
   const evidenceOk = evidence.length >= 3 && lower.includes(evidence.toLowerCase()) && AUSTRIA.test(evidence);
   if (!homeIsAt && !evidenceOk) return { reject: 'Österreich-Bezug nicht belegbar' };
 
-  const summary = String(draft.summary ?? '').trim();
+  const summary = String(draft.summary ?? '').replace(/\s+/g, ' ').trim();
   if (/https?:|www\.|[<>]/i.test(summary)) return { reject: 'Beschreibung enthält Links oder Markup' };
 
   const id = [slugify(String(draft.name ?? '')), slugify(`${draft.name ?? ''}-${source.owner ?? ''}`)]
@@ -227,10 +227,10 @@ export function gate(draft, source, candidate, existing) {
   /** @type {Record<string, any>} */
   const entry = {
     id,
-    name: String(draft.name ?? '').trim(),
+    name: plainName(draft.name),
     type: draft.type,
     summary,
-    provider: { name: String(draft.provider_name ?? source.owner ?? '').trim(), level: draft.provider_level },
+    provider: { name: plainName(draft.provider_name ?? source.owner), level: draft.provider_level },
     commercial: draft.commercial === true,
     ai: draft.ai === true,
     urls,
