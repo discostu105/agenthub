@@ -3,10 +3,9 @@
 // taken over if its address is public, answers, and is not already in the catalog.
 // catalog/imported.json remembers every application that was looked at, so each one is probed only once.
 import { join } from 'node:path';
-import {
-  CATALOG, loadEntries, readJson, writeJson, writeEntry, entryErrors, fetchWithTimeout, readHead, isPublicHttpsUrl, slugify, mapLimit, today, githubRepo,
-} from './lib.mjs';
-import { clean } from './describe.mjs';
+import { CATALOG, DAY, entryErrors, githubRepo, isMain, isPublicHttpsUrl, loadEntries, readJson, slugify, today, writeEntry, writeJson } from './lib.mjs';
+import { fetchWithTimeout, mapLimit, readHead, sleep } from './net.mjs';
+import { clean, pickLanguage } from './describe.mjs';
 import { strayed } from './check.mjs';
 
 const API = 'https://www.data.gv.at/api/hub/search/search?filter=resource_applications';
@@ -21,7 +20,7 @@ const MAX_LIVENESS_ATTEMPTS = 3;
 export function dueForCheck(record, now = Date.now()) {
   if (!record) return true;
   if (record.reason !== DEAD) return false;
-  return (record.attempts ?? 1) < MAX_LIVENESS_ATTEMPTS && now - Date.parse(record.date) >= RETRY_AFTER_DAYS * 86400000;
+  return (record.attempts ?? 1) < MAX_LIVENESS_ATTEMPTS && now - Date.parse(record.date) >= RETRY_AFTER_DAYS * DAY;
 }
 
 // Publishers of the datasets an application uses, mapped to the catalog entry that stands for them.
@@ -59,8 +58,6 @@ export const isEducation = (text) => EDUCATION.test(String(text ?? ''));
 
 const TYPE_TAGS = new Set(['visualisierung', 'web-app', 'mobile-app', 'datenaufbereitungstools', 'konzept', 'partizipation', 'tutorial', 'tool']);
 
-const pick = (value) => (value && typeof value === 'object' && !Array.isArray(value) ? value.de ?? value.en ?? Object.values(value)[0] : value);
-
 // Platforms that host many applications: the host name says nothing about who made the application.
 const PLATFORMS = new Set(['github.com', 'play.google.com', 'apps.apple.com', 'itunes.apple.com', 'public.tableau.com', 'youtube.com', 'chrome.google.com', 'addons.mozilla.org', 'microsoft.com', 'apps.microsoft.com']);
 // Addresses that cannot show whether the application itself still exists.
@@ -77,7 +74,7 @@ function summarize(title, description) {
   const plain = String(description ?? '')
     .replace(/!?\[([^\]]*)\]\([^)]*\)/g, '$1')
     .replace(/https?:\/\/\S+/g, ' ').replace(/www\.\S+/g, ' ')
-    .replace(/\\([_*\[\]()#-])/g, '$1').replace(/[*#`]{1,3}/g, ' ').replace(/(^|\W)_+|_+(?=\W|$)/g, '$1').replace(/[\[\]]/g, ' ');
+    .replace(/\\([_*[\]()#-])/g, '$1').replace(/[*#`]{1,3}/g, ' ').replace(/(^|\W)_+|_+(?=\W|$)/g, '$1').replace(/[[\]]/g, ' ');
   const text = clean(plain, 2000);
   if (text.length < 20) return `${title}: eine auf data.gv.at gemeldete Anwendung auf Basis offener Daten.`.slice(0, 320);
   if (text.length <= 320) return text;
@@ -102,7 +99,7 @@ export function facts(app) {
 
 // Turns one registered application into a catalog entry, or says why not. `taken` holds ids and addresses already in use.
 export function toEntry(app, taken) {
-  const title = clean(pick(app.title), 80);
+  const title = clean(pickLanguage(app.title), 80);
   const home = endpointOf(app);
   const appId = clean(app.id, 80);
   if (!title || title.length < 2) return { skip: 'kein Titel' };
@@ -118,9 +115,9 @@ export function toEntry(app, taken) {
   if (!id) return { skip: 'Name bereits vergeben' };
 
   const publishers = (app.publisher ?? []).map((p) => PUBLISHERS[p]).filter(Boolean);
-  const buildsOn = [...new Set([...publishers.map((p) => p.entry), ...(/firmenbuch/i.test(`${title} ${pick(app.description) ?? ''}`) ? ['firmenbuch-hvd'] : [])])].filter((entry) => taken.ids.has(entry));
+  const buildsOn = [...new Set([...publishers.map((p) => p.entry), ...(/firmenbuch/i.test(`${title} ${pickLanguage(app.description) ?? ''}`) ? ['firmenbuch-hvd'] : [])])].filter((entry) => taken.ids.has(entry));
   const region = publishers.map((p) => p.region).find(Boolean) ?? 'AT';
-  const summary = summarize(title, pick(app.description));
+  const summary = summarize(title, pickLanguage(app.description));
   const themes = (app.themes ?? []).map((t) => {
     const code = typeof t === 'string' ? t : t?.id;
     if (code === 'EDUC') return isEducation(`${title} ${summary}`) ? 'bildung' : 'freizeit';
@@ -160,7 +157,7 @@ async function fetchAll() {
     const items = body?.result?.results ?? [];
     apps.push(...items);
     if (items.length < 100 || apps.length >= (body?.result?.count ?? 0)) break;
-    await new Promise((r) => setTimeout(r, 400));
+    await sleep(400);
   }
   return apps;
 }
@@ -177,7 +174,7 @@ async function isLive(url, name) {
   }
 }
 
-if (import.meta.url === `file://${process.argv[1]}`) {
+if (isMain(import.meta.url)) {
   const seen = readJson(SEEN_FILE, {});
   const existing = loadEntries().map((l) => l.entry);
   const taken = {
@@ -194,7 +191,7 @@ if (import.meta.url === `file://${process.argv[1]}`) {
   const fresh = apps.filter((a) => a?.id && dueForCheck(seen[a.id])).slice(0, MAX_NEW_PER_RUN);
   const live = await mapLimit(fresh, 12, async (app) => {
     const url = endpointOf(app);
-    return url ? isLive(url, clean(pick(app.title), 80)) : false;
+    return url ? isLive(url, clean(pickLanguage(app.title), 80)) : false;
   });
 
   const reasons = {};

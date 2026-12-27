@@ -1,5 +1,6 @@
 // Diagnostic helper: fetches the URLs in PROBE_URLS (whitespace-separated) and prints status, type, size and the start of the body.
-import { fetchWithTimeout, isPublicHttpsUrl } from './lib.mjs';
+import { isPublicHttpsUrl } from './lib.mjs';
+import { fetchWithTimeout } from './net.mjs';
 
 const head = Number(process.env.PROBE_HEAD ?? 400);
 for (const url of (process.env.PROBE_URLS ?? '').split(/\s+/).filter(Boolean)) {

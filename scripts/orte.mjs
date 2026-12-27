@@ -1,23 +1,18 @@
 // Municipalities of Austria (Vienna by district) with the keys other sources ask for. Writes catalog/orte.json.
 // Areas and population change once a year, on 1 January; the list of weather stations is read again every 30 days.
 // If a service fails, the file stays as it is.
-import { join } from 'node:path';
-import { CATALOG, readJson, USER_AGENT } from './lib.mjs';
 import { writeFileSync } from 'node:fs';
+import { join } from 'node:path';
+import { CATALOG, DAY, isMain, itemLines, readJson } from './lib.mjs';
+import { fetchBody } from './net.mjs';
+import { STATES } from '../mcp/orte.mjs';
 
 const FILE = join(CATALOG, 'orte.json');
 const WFS = 'https://www.statistik.at/gs-open/GEODATA/ows?service=WFS&version=2.0.0&request=GetFeature&outputFormat=application/json&srsName=EPSG:4326';
 const POPULATION = (year) => `https://data.statistik.gv.at/data/OGD_bevstandjbab2002_BevStand_${year}.csv`;
+// Time for the big answers, in milliseconds.
+const LARGE = 180000;
 const STATIONS = 'https://dataset.api.hub.geosphere.at/v1/station';
-const STATES = ['', 'Burgenland', 'Kärnten', 'Niederösterreich', 'Oberösterreich', 'Salzburg', 'Steiermark', 'Tirol', 'Vorarlberg', 'Wien'];
-const DAY = 86400000;
-
-async function get(url, as = 'json', ms = 180000) {
-  // Covers the body as well, some answers are large.
-  const res = await fetch(url, { headers: { 'user-agent': USER_AGENT }, signal: AbortSignal.timeout(ms) });
-  if (!res.ok) throw new Error(`HTTP ${res.status}: ${url}`);
-  return res[as]();
-}
 
 const round = (n, digits = 4) => Number(n.toFixed(digits));
 
@@ -50,7 +45,7 @@ export function toPlaces(areas, centres, districts, population) {
     if (lon === undefined || !Number.isFinite(people) || !district.has(gkz.slice(0, 3))) throw new Error(`Angaben zu ${gkz} ${name} fehlen`);
     const [w, s, e, n] = boundsOf(geometry);
     // Outwards, so that nothing of the area is cut off.
-    return { code: gkz, name, district: district.get(gkz.slice(0, 3)), state: STATES[gkz[0]], lat: round(lat), lon: round(lon), bbox: [Math.floor(w * 1e4) / 1e4, Math.floor(s * 1e4) / 1e4, Math.ceil(e * 1e4) / 1e4, Math.ceil(n * 1e4) / 1e4], population: people };
+    return { code: gkz, name, district: district.get(gkz.slice(0, 3)), state: STATES[gkz[0] - 1], lat: round(lat), lon: round(lon), bbox: [Math.floor(w * 1e4) / 1e4, Math.floor(s * 1e4) / 1e4, Math.ceil(e * 1e4) / 1e4, Math.ceil(n * 1e4) / 1e4], population: people };
   }).sort((a, b) => a.code.localeCompare(b.code));
   // The source knows Vienna only by its districts.
   const wien = places.filter((p) => p.code[0] === '9');
@@ -63,8 +58,8 @@ export const toStations = (meta) => meta.stations.filter((s) => s.is_active)
 
 async function readPlaces(year) {
   const layer = (name) => `${WFS}&typeNames=GEODATA:STATISTIK_AUSTRIA_${name}_${year}0101`;
-  const centres = await get(layer('GEM_MP'));
-  const [areas, districts, csv] = await Promise.all([get(layer('GEM')), get(`${layer('POLBEZ')}&propertyName=g_id,g_name`), get(POPULATION(year), 'text')]);
+  const centres = await fetchBody(layer('GEM_MP'), 'json', LARGE);
+  const [areas, districts, csv] = await Promise.all([fetchBody(layer('GEM'), 'json', LARGE), fetchBody(`${layer('POLBEZ')}&propertyName=g_id,g_name`, 'json', LARGE), fetchBody(POPULATION(year), 'text', LARGE)]);
   const places = toPlaces(areas, centres, districts, sumPopulation(csv));
   if (places.length < 2000) throw new Error(`nur ${places.length} Gemeinden`);
   return places;
@@ -81,25 +76,23 @@ const KINDS = {
 
 async function readStations({ path, query }) {
   const day = (back) => new Date(Date.now() - back * DAY).toISOString().slice(0, 10);
-  const all = toStations(await get(`${STATIONS}/${path}/metadata`));
-  const alive = reporting(await get(`${STATIONS}/${path}?${query(day)}&station_ids=${all.map((s) => s.id).join(',')}`, 'json', 45000));
+  const all = toStations(await fetchBody(`${STATIONS}/${path}/metadata`, 'json', LARGE));
+  const alive = reporting(await fetchBody(`${STATIONS}/${path}?${query(day)}&station_ids=${all.map((s) => s.id).join(',')}`, 'json', 45000));
   const found = all.filter((s) => alive.has(s.id));
   if (found.length < 100) throw new Error(`nur ${found.length} Stationen mit Werten`);
   return found;
 }
 
-// One place or station per line, so a change shows up as such in the history.
-const lines = (list) => `[\n${list.map((x) => `    ${JSON.stringify(x)}`).join(',\n')}\n  ]`;
 const save = (d) => writeFileSync(FILE, `{
   "as_of": ${JSON.stringify(d.as_of)},
   "current_as_of": ${JSON.stringify(d.current_as_of)},
   "climate_as_of": ${JSON.stringify(d.climate_as_of)},
-  "places": ${lines(d.places)},
-  "current": ${lines(d.current)},
-  "climate": ${lines(d.climate)}
+  "places": ${itemLines(d.places)},
+  "current": ${itemLines(d.current)},
+  "climate": ${itemLines(d.climate)}
 }\n`);
 
-if (import.meta.url === `file://${process.argv[1]}`) {
+if (isMain(import.meta.url)) {
   const data = readJson(FILE, { as_of: '', current_as_of: '', climate_as_of: '', places: [], current: [], climate: [] });
   const now = new Date();
   const year = now.getUTCFullYear();

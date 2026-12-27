@@ -2,11 +2,11 @@
 // the weekly run writes. The build makes two files of it: the index with all words, and one line per dataset with the rest.
 // Both are read as text and only the needed lines are parsed: a worker has a few milliseconds per request.
 import { fold } from '../site/search.js';
+import { STATES } from './orte.mjs';
 import { createReader, missing, placeFactor, rank, stems, wordList } from './search.mjs';
 
 // Where a word stands: in the title, in the keywords, or in the name of the publisher.
 const WEIGHTS = [1, 0.7, 0.35];
-const STATES = ['Burgenland', 'Kärnten', 'Niederösterreich', 'Oberösterreich', 'Salzburg', 'Steiermark', 'Tirol', 'Vorarlberg', 'Wien'];
 export const datasetPage = (id) => `https://www.data.gv.at/datasets/${id}`;
 
 // "INVEKOS Schläge Österreich 2026-1" and "… 2025" are one dataset in several editions, and so are the tiles of one height model.

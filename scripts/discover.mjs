@@ -1,13 +1,11 @@
 // Finds new candidates on GitHub and queues them in catalog/candidates.json.
 // Candidates are only suggestions; enrich.mjs decides whether they become entries.
-import { join } from 'node:path';
-import { CATALOG, loadEntries, readJson, writeJson, readSubmissions, fetchWithTimeout, githubHeaders, githubRepo, today } from './lib.mjs';
+import { DAY, QUEUE_FILE, REJECTED_FILE, candidateKey, isMain, loadEntries, readJson, readSubmissions, today, writeJson } from './lib.mjs';
+import { fetchWithTimeout, githubHeaders, sleep } from './net.mjs';
 
-const QUEUE_FILE = join(CATALOG, 'candidates.json');
-const REJECTED_FILE = join(CATALOG, 'rejected.json');
 // enrich.mjs works off a few candidates a day and takes submissions only while the queue has room (200).
 // Filling it from here to the brim would lock them out, so this stops far below.
-const MAX_QUEUE = 50;
+const FULL = 50;
 const MAX_NEW_PER_RUN = 20;
 
 // Most small projects have no star at all. Where the words alone say "Austria", none is needed;
@@ -42,7 +40,7 @@ export function pick(lists, known, room) {
 }
 
 async function search(query) {
-  const active = new Date(Date.now() - 2 * 365 * 86400000).toISOString().slice(0, 10);
+  const active = new Date(Date.now() - 2 * 365 * DAY).toISOString().slice(0, 10);
   const q = `${query} archived:false pushed:>=${active}`;
   try {
     // Last active first: a new project is always near the top, however few stars it has.
@@ -56,24 +54,23 @@ async function search(query) {
   }
 }
 
-if (import.meta.url === `file://${process.argv[1]}`) {
+if (isMain(import.meta.url)) {
   const queue = readJson(QUEUE_FILE, []);
-  const room = Math.min(MAX_NEW_PER_RUN, MAX_QUEUE - queue.length);
+  const room = Math.min(MAX_NEW_PER_RUN, FULL - queue.length);
   if (room <= 0) {
     console.log(`Warteschlange voll genug (${queue.length}), keine Suche.`);
     process.exit(0);
   }
-  const key = (url) => (githubRepo(url) ?? url).toLowerCase();
   const known = new Set([
     ...loadEntries().map(({ entry }) => entry.urls.repo).filter(Boolean),
     ...queue.map((c) => c.url),
     ...readSubmissions().map((s) => s.candidate.url),
     ...Object.keys(readJson(REJECTED_FILE, {})),
-  ].map(key));
+  ].map(candidateKey));
 
   const lists = [];
   for (const query of QUERIES) {
-    if (lists.length) await new Promise((r) => setTimeout(r, 2500)); // search API allows few requests per minute
+    if (lists.length) await sleep(2500); // search API allows few requests per minute
     lists.push(await search(query));
   }
   const picked = pick(lists, known, room);

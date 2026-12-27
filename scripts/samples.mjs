@@ -1,7 +1,8 @@
 // Calls the test address of every API once a week and keeps the start of the answer in catalog/samples.json,
 // so an entry page can show what the API really returns.
 import { join } from 'node:path';
-import { CATALOG, loadEntries, readJson, writeJson, fetchWithTimeout, mapLimit, isPublicHttpsUrl } from './lib.mjs';
+import { CATALOG, DAY, isMain, isPublicHttpsUrl, loadEntries, readJson, writeJson } from './lib.mjs';
+import { fetchWithTimeout, mapLimit } from './net.mjs';
 
 const SAMPLES_FILE = join(CATALOG, 'samples.json');
 const MAX_AGE_DAYS = 7;
@@ -59,7 +60,7 @@ export async function loadSample(url) {
   }
 }
 
-if (import.meta.url === `file://${process.argv[1]}`) {
+if (isMain(import.meta.url)) {
   const previous = readJson(SAMPLES_FILE, {});
   const now = new Date();
   // An entry reported by agents is fetched again before the week is over.
@@ -69,8 +70,8 @@ if (import.meta.url === `file://${process.argv[1]}`) {
   let fetched = 0;
   await mapLimit(withTest, 6, async ({ id, api }) => {
     const old = previous[id]?.url === api.test ? previous[id] : null;
-    const reported = reports[id] && Date.parse(reports[id].last) + 86400000 > Date.parse(old?.fetched);
-    if (old && !reported && now - Date.parse(old.fetched) < MAX_AGE_DAYS * 86400000) { samples[id] = old; return; }
+    const reported = reports[id] && Date.parse(reports[id].last) + DAY > Date.parse(old?.fetched);
+    if (old && !reported && now - Date.parse(old.fetched) < MAX_AGE_DAYS * DAY) { samples[id] = old; return; }
     const sample = await loadSample(api.test);
     if (sample) { samples[id] = { url: api.test, fetched: now.toISOString(), ...sample }; fetched++; }
     else {

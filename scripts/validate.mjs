@@ -1,4 +1,4 @@
-import { loadEntries, catalogErrors } from './lib.mjs';
+import { catalogErrors, loadEntries } from './lib.mjs';
 import { loadOsm, osmErrors } from './osm.mjs';
 import { loadRecipes, recipeErrors } from './recipes.mjs';
 

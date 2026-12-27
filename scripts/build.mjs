@@ -1,11 +1,10 @@
 // Builds the static site, the JSON API and llms.txt into dist/.
 import { FILE as BLOCKS_FILE, reuseOf } from './bausteine.mjs';
 import { blocksFor, blocksPage, useSection } from './bausteinseiten.mjs';
-import { cpSync, mkdirSync, rmSync, writeFileSync, readdirSync } from 'node:fs';
+import { cpSync, mkdirSync, readFileSync, readdirSync, rmSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { createHash } from 'node:crypto';
-import { readFileSync } from 'node:fs';
-import { ROOT, CATALOG, loadEntries, catalogErrors, readJson, writeJson, slugify } from './lib.mjs';
+import { ROOT, CATALOG, DAY, catalogErrors, isMain, loadEntries, readJson, slugify, writeJson } from './lib.mjs';
 import { readChanges } from './changes.mjs';
 import { buildIndex } from '../mcp/search.mjs';
 import { buildDatasets } from '../mcp/datasets.mjs';
@@ -115,7 +114,7 @@ export function score(entry, status, metrics, dependents) {
   let sum = 0;
   let max = WEIGHT.reuse + WEIGHT.substance + WEIGHT.fresh;
   if (metrics) {
-    const age = (Date.now() - Date.parse(metrics.pushed ?? 0)) / 86400000;
+    const age = (Date.now() - Date.parse(metrics.pushed ?? 0)) / DAY;
     fresh = age < 90 ? 20 : age < 365 ? 12 : age < 1095 ? 5 : 0;
     max += WEIGHT.stars;
     sum += WEIGHT.stars * Math.min(1, Math.log10((metrics.stars ?? 0) + 1) / 3.5);
@@ -1289,7 +1288,7 @@ ${full ? projects.map(line).join('\n') : `${num(projects.length)} applications t
 `;
 }
 
-if (import.meta.url === `file://${process.argv[1]}`) {
+if (isMain(import.meta.url)) {
   const loaded = loadEntries();
   const problems = catalogErrors(loaded);
   if (problems.length) { console.error(problems.join('\n')); process.exit(1); }

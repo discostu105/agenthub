@@ -1,5 +1,7 @@
 // Live tools: fixed, read-only calls to public APIs with Austrian data (see CREDIT for the services).
 // The upstream hosts are hard-coded; no tool fetches a caller-supplied host. Answers are cached briefly and capped in size.
+import { fold } from '../site/search.js';
+
 const WL = 'https://www.wienerlinien.at/ogd_realtime';
 const GEO = 'https://dataset.api.hub.geosphere.at/v1';
 const RIS = 'https://data.bka.gv.at/ris/api/v2.6';
@@ -183,7 +185,7 @@ async function load(url, { ttl, as = 'json', fetchImpl, what, timeout = TIMEOUT_
     res = await fetchImpl(url, { headers: { accept: as === 'json' ? 'application/json' : '*/*' }, signal: AbortSignal.timeout(timeout), redirect: 'manual' });
   } catch (err) {
     console.warn(`${what}: ${err}`);
-    throw new Error(`${what} did not answer (${err.name === 'TimeoutError' ? 'timeout' : 'network error'}). Try again later.`);
+    throw new Error(`${what} did not answer (${err.name === 'TimeoutError' ? 'timeout' : 'network error'}). Try again later.`, { cause: err });
   }
   if (!res.ok) {
     // Pass on a short JSON error message (GeoSphere explains bad parameters that way), never an HTML error page.
@@ -206,11 +208,10 @@ function keep(key, value) {
   return value;
 }
 
-const clampInt = (v, min, max, dflt) => Math.min(Math.max(Math.trunc(Number(v)) || dflt, min), max);
+export const clampInt = (v, min, max, dflt) => Math.min(Math.max(Math.trunc(Number(v)) || dflt, min), max);
 // The date in Vienna, as YYYY-MM-DD.
 const viennaDay = (at = new Date()) => at.toLocaleDateString('sv-SE', { timeZone: 'Europe/Vienna' });
 const list = (v) => (v == null ? [] : Array.isArray(v) ? v : [v]);
-const fold = (s) => String(s ?? '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/ß/g, 'ss');
 
 function coords(args) {
   const lat = Number(args?.lat);
@@ -237,7 +238,7 @@ async function stations(ctx) {
 }
 
 export function matchStations(all, query, limit = 10) {
-  const words = fold(query).split(/\s+/).filter(Boolean);
+  const words = fold(query ?? '').split(/\s+/).filter(Boolean);
   if (!words.length) throw new Error('query must not be empty');
   const q = words.join(' ');
   return all

@@ -5,7 +5,7 @@ import { spawnSync } from 'node:child_process';
 import { appendFileSync, cpSync, mkdtempSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
-import { CATALOG, ROOT } from './lib.mjs';
+import { ROOT, CATALOG, isMain } from './lib.mjs';
 
 // The order matters: what is found (discover, feedback) is described right after it (enrich), and gemeinden needs orte.
 export const STEPS = ['check', 'metrics', 'bausteine', 'describe', 'discover', 'import-apps', 'feedback', 'enrich', 'samples', 'recipes', 'links', 'osm', 'orte', 'beispiele', 'gemeinden', 'kennzahlen'];
@@ -40,7 +40,7 @@ export function runSteps(steps, { dir = CATALOG, run = runScript } = {}) {
   return failed;
 }
 
-if (import.meta.url === `file://${process.argv[1]}`) {
+if (isMain(import.meta.url)) {
   const asked = process.argv.slice(2);
   const unknown = asked.filter((name) => !STEPS.includes(name));
   if (unknown.length) {

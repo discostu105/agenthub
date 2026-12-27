@@ -1,6 +1,6 @@
 // The pages under /ort/: what data exists about a municipality and what one can do with it.
 // placeData() is the content, also published as api/v1/orte/<code>.json; placePage() and placeIndex() render it.
-import { covers, fill, rowPattern } from './gemeinden.mjs';
+import { covers, fill, isCity, isDistrict, rowPattern } from './gemeinden.mjs';
 import { figuresOf, standouts } from './kennzahlen.mjs';
 import { near } from '../mcp/orte.mjs';
 import { slugify } from './lib.mjs';
@@ -10,7 +10,6 @@ const de = (n) => n.toLocaleString('de-AT');
 const samePlace = (a, b) => { const key = (s) => slugify(s.replace(/ \(Stadt\)$/, '').replace(/^Sankt /, 'St. ')); return key(a) === key(b); };
 // The municipality an entry of the catalog belongs to.
 export const placeOf = (e, places) => (e.place ? places.find((p) => p.state === e.land && samePlace(e.place, p.name)) : undefined);
-const isDistrict = (p) => p.code[0] === '9' && p.code !== '90001';
 
 // Names that exist twice carry the state, so that neither address stands for both.
 export function placeSlugs(places) {
@@ -61,7 +60,7 @@ export function placeData(p, { orte, data, definitions, slugs, items, ready }) {
     };
   });
   const by = new Map(sources.map((s) => [s.id, s]));
-  const peers = isDistrict(p) || p.code === '90001' ? [] : peersOf(p, orte.places);
+  const peers = isDistrict(p) || isCity(p) ? [] : peersOf(p, orte.places);
   const questions = definitions.questions.filter((q) => q.needs.every((id) => by.has(id)) && (!q.peers || peers.length))
     .map((q) => ({ question: q.text, sources: q.needs, prompt: promptFor(q, p, q.needs.map((id) => by.get(id)), peers, orte.as_of) }));
   return {

@@ -2,7 +2,7 @@
 // If a service fails, the last good result stays.
 import { execFileSync } from 'node:child_process';
 import { join } from 'node:path';
-import { ROOT, CATALOG, readJson, writeJson, today } from './lib.mjs';
+import { ROOT, CATALOG, DAY, isMain, readJson, today, writeJson } from './lib.mjs';
 
 const FILE = join(CATALOG, 'beispiele.json');
 
@@ -43,10 +43,10 @@ const EXAMPLES = [
   { id: 'erste-klasse', args: ['Navis'], read: readPupils, days: 30 },
 ];
 
-if (import.meta.url === `file://${process.argv[1]}`) {
+if (isMain(import.meta.url)) {
   for (const { id, args, read, days } of EXAMPLES) {
     const kept = readJson(FILE, {});
-    if (kept[id] && Date.parse(today()) - Date.parse(kept[id].run) < days * 864e5) continue;
+    if (kept[id] && Date.parse(today()) - Date.parse(kept[id].run) < days * DAY) continue;
     try {
       const csv = execFileSync('python3', [join(ROOT, 'beispiele', `${id}.py`), ...args], {
         encoding: 'utf8', timeout: 180000, env: { ...process.env, ORTE_URL: `file://${join(CATALOG, 'orte.json')}` },

@@ -1,10 +1,10 @@
 // Fetches what agents sent through the MCP server and puts it where the daily run finds it:
 // suggested addresses into the queue, reported entries into catalog/reports.json. The answers are untrusted.
 import { join } from 'node:path';
-import { CATALOG, ROOT, loadEntries, readJson, writeJson, readSubmissions, fetchWithTimeout, isPublicHttpsUrl } from './lib.mjs';
+import { ROOT, CATALOG, QUEUE_FILE, isMain, isPublicHttpsUrl, loadEntries, readJson, readSubmissions, writeJson } from './lib.mjs';
+import { fetchWithTimeout } from './net.mjs';
 import { decide } from './submit.mjs';
 
-const QUEUE_FILE = join(CATALOG, 'candidates.json');
 // Agents may fill only part of the queue, so there is always room for people and for the search on GitHub.
 const MAX_FROM_AGENTS = 30;
 
@@ -32,7 +32,7 @@ export function sumReports(reports, ids) {
   return Object.fromEntries(Object.entries(out).sort(([a], [b]) => a.localeCompare(b)));
 }
 
-if (import.meta.url === `file://${process.argv[1]}`) {
+if (isMain(import.meta.url)) {
   const base = process.env.SITE_URL_VAR || process.env.SITE_URL || readJson(join(ROOT, 'site.config.json'), {}).url;
   let data;
   try {

@@ -2,12 +2,8 @@
 // Prints a German reply for the issue comment. The body is untrusted: only one URL is taken from it.
 // The URL goes into its own file under catalog/submissions/, named after the issue; enrich.mjs moves it into the queue.
 import { join } from 'node:path';
-import {
-  CATALOG, SUBMISSIONS_DIR, loadEntries, readJson, writeJson, readSubmissions, isPublicHttpsUrl, candidateKey, today,
-} from './lib.mjs';
+import { CATALOG, MAX_QUEUE, QUEUE_FILE, SUBMISSIONS_DIR, candidateKey, isMain, isPublicHttpsUrl, loadEntries, readJson, readSubmissions, today, writeJson } from './lib.mjs';
 
-const QUEUE_FILE = join(CATALOG, 'candidates.json');
-const MAX_QUEUE = 200;
 
 export function extractUrl(body) {
   const match = /https:\/\/[^\s<>()"'\]]+/.exec(body ?? '');
@@ -32,7 +28,7 @@ export function decide(url, { entries, queue, pending, rejected }) {
   };
 }
 
-if (import.meta.url === `file://${process.argv[1]}`) {
+if (isMain(import.meta.url)) {
   const issue = /^\d+$/.test(process.env.ISSUE_NUMBER ?? '') ? process.env.ISSUE_NUMBER : String(Date.now());
   const { candidate, reply } = decide(extractUrl(process.env.ISSUE_BODY), {
     entries: loadEntries().map((l) => l.entry),

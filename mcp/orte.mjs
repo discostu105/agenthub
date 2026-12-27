@@ -18,6 +18,9 @@ export const isPlaceTool = (name) => PLACE_TOOLS.some((t) => t.name === name);
 
 export const PLACE_CREDIT = 'Statistik Austria (municipalities, population), GeoSphere Austria (stations), CC BY 4.0';
 
+// The states in the order of the official code: a municipality 6xxxx lies in the sixth one.
+export const STATES = ['Burgenland', 'Kärnten', 'Niederösterreich', 'Oberösterreich', 'Salzburg', 'Steiermark', 'Tirol', 'Vorarlberg', 'Wien'];
+
 // "St. Pölten", "Sankt Pölten" and "st poelten" are the same name.
 const words = (text) => (fold(text).match(/[\p{L}\p{N}]+/gu) ?? []).map((w) => (w === 'sankt' ? 'st' : w)).map((w) => w.replace(/ae/g, 'a').replace(/oe/g, 'o').replace(/ue/g, 'u'));
 const STATE_CODES = { burgenland: 1, karnten: 2, niederosterreich: 3, oberosterreich: 4, salzburg: 5, steiermark: 6, tirol: 7, vorarlberg: 8, wien: 9, carinthia: 2, styria: 6, tyrol: 7 };

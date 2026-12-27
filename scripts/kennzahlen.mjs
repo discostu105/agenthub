@@ -3,7 +3,8 @@
 // figuresOf() turns that into the table of one place. If the service fails, the previous state stays.
 import { join } from 'node:path';
 import { writeFileSync } from 'node:fs';
-import { CATALOG, readJson, USER_AGENT } from './lib.mjs';
+import { CATALOG, DAY, isMain, itemLines, readJson, today } from './lib.mjs';
+import { fetchBody } from './net.mjs';
 
 const FILE = join(CATALOG, 'kennzahlen.json');
 const BASE = 'https://data.statistik.gv.at/data/';
@@ -136,29 +137,23 @@ export const standouts = (rows) => rows.filter((r) => r.compared).map((r) => {
   return { id: r.id, label: r.label, more, share: n / Math.max(1, r.compared - 1) };
 }).filter((s) => s.share >= 0.9).sort((a, b) => b.share - a.share).slice(0, 3);
 
-async function get(name) {
-  const res = await fetch(BASE + name, { headers: { 'user-agent': USER_AGENT }, signal: AbortSignal.timeout(120000) });
-  if (!res.ok) throw new Error(`HTTP ${res.status}: ${name}`);
-  return res.text();
-}
-
 export const loadFigures = (orte) => { const d = readJson(FILE); return prepare({ ...d, population_year: orte.as_of.slice(0, 4) }, orte.places); };
 
-if (import.meta.url === `file://${process.argv[1]}`) {
+if (isMain(import.meta.url)) {
   const old = readJson(FILE, { as_of: '' });
-  if (process.argv.includes('--force') || !old.as_of || Date.now() - Date.parse(old.as_of) >= 30 * 86400000) {
+  if (process.argv.includes('--force') || !old.as_of || Date.now() - Date.parse(old.as_of) >= 30 * DAY) {
     try {
-      const [figures, budget, history] = await Promise.all([get(FILES.figures).then(parseFigures), get(FILES.budget).then(parseBudget), get(FILES.history).then(parseHistory)]);
+      const [figures, budget, history] = await Promise.all([fetchBody(BASE + FILES.figures, 'text').then(parseFigures), fetchBody(BASE + FILES.budget, 'text').then(parseBudget), fetchBody(BASE + FILES.history, 'text').then(parseHistory)]);
       for (const [name, part] of Object.entries({ figures, budget, history })) if (Object.keys(part.places).length < 2000) throw new Error(`${FILES[name]}: nur ${Object.keys(part.places).length} Gemeinden`);
-      const lines = (o) => `{\n${Object.entries(o).sort(([a], [b]) => a.localeCompare(b)).map(([k, v]) => `    "${k}": ${JSON.stringify(v)}`).join(',\n')}\n  }`;
+      const sorted = (o) => itemLines(Object.fromEntries(Object.entries(o).sort(([a], [b]) => a.localeCompare(b))));
       writeFileSync(FILE, `{
-  "as_of": "${new Date().toISOString().slice(0, 10)}",
+  "as_of": "${today()}",
   "year": ${figures.year},
   "budget_year": ${budget.year},
   "columns": ${JSON.stringify(COLUMNS)},
-  "figures": ${lines(figures.places)},
-  "budget": ${lines(budget.places)},
-  "history": ${lines(history.places)}
+  "figures": ${sorted(figures.places)},
+  "budget": ${sorted(budget.places)},
+  "history": ${sorted(history.places)}
 }\n`);
       console.log(`Kennzahlen ${figures.year}, Schulden ${budget.year} für ${Object.keys(figures.places).length} Gemeinden gelesen.`);
     } catch (err) { console.log(`Kennzahlen nicht erneuert: ${err.message}`); }

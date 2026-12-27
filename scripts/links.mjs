@@ -7,7 +7,8 @@ import { createHash } from 'node:crypto';
 import { Resolver, lookup } from 'node:dns/promises';
 import { BlockList, isIP } from 'node:net';
 import { join } from 'node:path';
-import { CATALOG, USER_AGENT, readJson, writeJson, mapLimit } from './lib.mjs';
+import { CATALOG, DAY, isMain, readJson, writeJson } from './lib.mjs';
+import { fetchWithTimeout, mapLimit, sleep } from './net.mjs';
 import { looksMissing } from './check.mjs';
 import { clean, normalizePublisher } from './describe.mjs';
 import { FIELDS, SEARCH_FILE, filesOf, german, isPublicUrl, loadSnapshots, snapshotDue, writeSnapshot } from './datensaetze.mjs';
@@ -25,9 +26,7 @@ const PAUSE_MS = 1000;
 const EXAMPLES = 3;
 const NAMESERVERS = [['1.1.1.1', '1.0.0.1'], ['9.9.9.9', '149.112.112.112'], ['8.8.8.8', '8.8.4.4']];
 
-const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
-// The limit covers the body too. One server that stalls halfway through an answer must not hold up the whole pipeline.
-const call = (url, accept, ms) => fetch(url, { redirect: 'manual', signal: AbortSignal.timeout(ms), headers: { 'user-agent': USER_AGENT, accept } });
+const call = (url, accept, ms) => fetchWithTimeout(url, { redirect: 'manual', headers: { accept } }, ms);
 
 // The links are written by strangers. A public name or a redirect can still lead into the network this script runs in,
 // so every address is resolved before it is called, and nothing that is not on the public internet is called at all.
@@ -271,11 +270,11 @@ export async function checkLinks(datasets, previous, date) {
   return report(datasets, hostState, calls, previous, date);
 }
 
-if (import.meta.url === `file://${process.argv[1]}`) {
+if (isMain(import.meta.url)) {
   const previous = readJson(LINKS_FILE, null);
   const now = new Date();
   const date = now.toISOString().slice(0, 10);
-  const due = process.argv.includes('--force') || !previous || now - Date.parse(previous.checked) >= MAX_AGE_DAYS * 86400000;
+  const due = process.argv.includes('--force') || !previous || now - Date.parse(previous.checked) >= MAX_AGE_DAYS * DAY;
   const indexDue = snapshotDue(loadSnapshots(), now);
   if (!due && !indexDue) {
     console.log(`Links zuletzt am ${previous.checked} geprüft, nächste Prüfung nach ${MAX_AGE_DAYS} Tagen.`);

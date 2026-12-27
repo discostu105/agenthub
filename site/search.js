@@ -254,7 +254,7 @@ export function createEngine(docs) {
     if (cache.has(q)) return cache.get(q);
     const terms = parseQuery(q);
     const corrections = [];
-    let looked = terms.map(lookup);
+    const looked = terms.map(lookup);
     terms.forEach((term, k) => {
       if (term.neg || term.phrase || !complete || looked[k].inDocs.size || looked[k].inRes.size) return;
       const other = correct(term.word);

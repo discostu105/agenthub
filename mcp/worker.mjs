@@ -1,5 +1,5 @@
 // Minimal stateless MCP server (Streamable HTTP, JSON responses) for Cloudflare Workers.
-import { LIVE_TOOLS, LIVE_FOR, isLiveTool, callLive } from './live.mjs';
+import { LIVE_TOOLS, LIVE_FOR, isLiveTool, callLive, clampInt } from './live.mjs';
 import { brief, createSearch } from './search.mjs';
 import { createDatasets, datasetPage } from './datasets.mjs';
 import { PLACE_TOOLS, isPlaceTool, resolvePlace } from './orte.mjs';
@@ -62,7 +62,6 @@ const TOOLS = [
 ].map((tool) => ({ ...tool, annotations: { readOnlyHint: !isFeedbackTool(tool.name), destructiveHint: false } }));
 
 const result = ({ ai, land, place, ...doc }) => ({ ...doc, live_tools: LIVE_FOR[doc.id] });
-const clamp = (value, max, dflt) => Math.min(Math.max(Math.trunc(Number(value)) || dflt, 1), max);
 
 // The engine lives as long as the index it was made from.
 const engines = new WeakMap();
@@ -84,7 +83,7 @@ const some = (list) => (list.length ? list : undefined);
 export function searchCatalog(index, resources, args = {}, datasets = null) {
   const engine = engineFor(index);
   const query = String(args.query ?? '').slice(0, 300);
-  let hits = engine.entries({ ...args, query, limit: clamp(args.limit, 50, 10) });
+  let hits = engine.entries({ ...args, query, limit: clampInt(args.limit, 1, 50, 10) });
   const good = covers(hits);
   if (!good) hits = hits.slice(0, FEW);
   const inside = new Map();
@@ -116,7 +115,7 @@ export function searchResources(index, resources, { query = '', entry_id, limit 
   const names = new Map(index.docs.map((d) => [d.id, d.name]));
   if (entry_id && !names.has(entry_id)) throw new Error(`Unknown entry id "${entry_id}". Use search_catalog to find ids.`);
   const text = String(query).slice(0, 300);
-  const max = clamp(limit, 100, 10);
+  const max = clampInt(limit, 1, 100, 10);
   const layers = engine.resources(text, resources, { entry_id, limit: 200 }).filter(({ r }) => !datasets?.covers(r));
   const single = datasets?.search(text, { entry_id, limit: max }) ?? [];
   let hits = [...layers, ...single].sort((a, b) => b.rank - a.rank);

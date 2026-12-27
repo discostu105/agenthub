@@ -28,6 +28,7 @@
     "osm": "node scripts/osm.mjs",
     "build": "node scripts/build.mjs",
     "check-dist": "node scripts/check-dist.mjs",
+    "lint": "eslint .",
     "test": "node --test"
   },
   "dependencies": {
@@ -41,8 +42,14 @@
     "yaml": "^2.5.0"
   },
   "devDependencies": {
+    "@eslint/js": "^10.0.1",
+    "@types/node": "^26.6.12",
+    "eslint": "^10.17.0",
+    "globals": "^17.15.1",
     "hyparquet": "^1.35.3",
     "miniflare": "^5.20261217.1",
+    "prettier": "^3.10.3",
+    "typescript": "^7.1.2",
     "wrangler": "^4.176.2"
   }
 }

@@ -4,7 +4,8 @@
 // If the list has changed, the website says so until somebody has read it again. Sources without a verdict show nothing.
 import { join } from 'node:path';
 import { createHash } from 'node:crypto';
-import { CATALOG, readJson, writeJson, fetchWithTimeout, today } from './lib.mjs';
+import { CATALOG, isMain, readJson, today, writeJson } from './lib.mjs';
+import { fetchWithTimeout } from './net.mjs';
 
 export const OSM_WIKI = 'https://wiki.openstreetmap.org/wiki/Contributors#Austria';
 const RAW = 'https://wiki.openstreetmap.org/w/index.php?title=Contributors&action=raw';
@@ -48,7 +49,7 @@ export function nextStatus(osm, before, now, date) {
 
 export const loadOsm = () => ({ osm: readJson(FILE), status: readJson(STATUS, null) });
 
-if (import.meta.url === `file://${process.argv[1]}`) {
+if (isMain(import.meta.url)) {
   const { osm, status } = loadOsm();
   try {
     const res = await fetchWithTimeout(RAW, {}, 30000);

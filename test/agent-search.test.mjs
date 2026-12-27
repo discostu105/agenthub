@@ -2,7 +2,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { join } from 'node:path';
-import { CATALOG, ROOT, loadEntries, readJson } from '../scripts/lib.mjs';
+import { ROOT, CATALOG, loadEntries, readJson } from '../scripts/lib.mjs';
 import { assemble } from '../scripts/build.mjs';
 import { buildIndex, createSearch, stem } from '../mcp/search.mjs';
 

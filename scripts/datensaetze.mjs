@@ -6,7 +6,7 @@ import { mkdirSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { zstdCompressSync } from 'node:zlib';
 import { parquetWriteBuffer } from 'hyparquet-writer';
-import { CATALOG, ROOT, isPublicHttpsUrl, readJson, writeJson } from './lib.mjs';
+import { ROOT, CATALOG, DAY, isPublicHttpsUrl, readJson, writeJson } from './lib.mjs';
 import { clean, normalizePublisher } from './describe.mjs';
 import { placeFinder } from './gemeinden.mjs';
 
@@ -231,7 +231,7 @@ export function toParquet(rows, date) {
 
 // All snapshots that are online, newest first.
 export const loadSnapshots = () => readJson(join(CATALOG, 'datensaetze.json'), []);
-export const snapshotDue = (list, now = new Date()) => !list.length || now - Date.parse(list[0].date) >= MAX_AGE_DAYS * 86400000;
+export const snapshotDue = (list, now = new Date()) => !list.length || now - Date.parse(list[0].date) >= MAX_AGE_DAYS * DAY;
 
 // Writes the file and the list as it looks once the file is online.
 export function writeSnapshot(raws, gone, date, { out = OUT, known = loadSnapshots(), search } = {}) {

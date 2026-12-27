@@ -1,6 +1,7 @@
 // Daily health check. Writes catalog/status.json; entries themselves stay untouched.
 import { join } from 'node:path';
-import { CATALOG, loadEntries, readJson, writeJson, fetchWithTimeout, readHead, mapLimit, isPublicHttpsUrl } from './lib.mjs';
+import { CATALOG, DAY, isMain, isPublicHttpsUrl, loadEntries, readJson, spelledOut, writeJson } from './lib.mjs';
+import { fetchWithTimeout, mapLimit, readHead } from './net.mjs';
 
 const STATUS_FILE = join(CATALOG, 'status.json');
 const ARCHIVE_AFTER_DAYS = 30;
@@ -24,7 +25,7 @@ export function looksMissing(html) {
 const SHORT = /^(bit\.ly|t\.co|goo\.gl|tinyurl\.com|arcg\.is|flic\.kr|m\.me|youtu\.be|t\.me)$/;
 const PARKED = /(^|\.)(hugedomains\.com|sedo\.com|sedoparking\.com|dan\.com|afternic\.com|parkingcrew\.net|bodis\.com)$/;
 const SIGN_IN = /(^|\/)(login|signin|sign-in|anmelden|anmeldung)(\/|$)/i;
-const plain = (text) => String(text).toLowerCase().replace(/ä/g, 'ae').replace(/ö/g, 'oe').replace(/ü/g, 'ue').replace(/ß/g, 'ss').normalize('NFD').replace(/[^a-z0-9 ]/g, '');
+const plain = (text) => spelledOut(text).normalize('NFD').replace(/[^a-z0-9 ]/g, '');
 // "www.stadt.wien.gv.at" -> "wien.gv.at": the part somebody has registered.
 function registered(host) {
   const parts = host.split('.');
@@ -56,7 +57,7 @@ const HAND_CHECK_DAYS = 180;
 // Some servers accept no connection from the computer this check runs on, though they answer in Austria. Somebody
 // tried it by hand and wrote down the day; that holds for half a year.
 export function trusted(entry, result, now = Date.now()) {
-  const recent = entry.hand_checked && now - Date.parse(entry.hand_checked) < HAND_CHECK_DAYS * 86400000;
+  const recent = entry.hand_checked && now - Date.parse(entry.hand_checked) < HAND_CHECK_DAYS * DAY;
   return result.status === 'down' && result.http === 0 && recent ? { ...result, status: 'blocked' } : result;
 }
 
@@ -90,13 +91,13 @@ export function nextState(previous, result, now) {
   // An outage may pass, so unreachable entries get 30 days. A page that answers "not found" is gone, a week is enough.
   if (result.status === 'down' || result.status === 'degraded') {
     state.down_since = previous?.down_since ?? now;
-    const days = (Date.parse(now) - Date.parse(state.down_since)) / 86400000;
+    const days = (Date.parse(now) - Date.parse(state.down_since)) / DAY;
     state.archived = days >= (result.status === 'down' ? ARCHIVE_AFTER_DAYS : MISSING_AFTER_DAYS);
   }
   return state;
 }
 
-if (import.meta.url === `file://${process.argv[1]}`) {
+if (isMain(import.meta.url)) {
   const entries = loadEntries().map((l) => l.entry);
   const previous = readJson(STATUS_FILE, {});
   const now = new Date().toISOString();

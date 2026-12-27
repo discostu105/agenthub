@@ -1,7 +1,7 @@
 // Notices when a source adds or drops endpoints, map layers or datasets, by comparing two readings of catalog/details.
 // The log lives in catalog/changes.json, newest first. Projects that build on a source can follow it as a feed.
 import { join } from 'node:path';
-import { CATALOG, readJson, writeJson } from './lib.mjs';
+import { CATALOG, DAY, readJson, writeJson } from './lib.mjs';
 
 export const CHANGES_FILE = join(CATALOG, 'changes.json');
 const KEEP_DAYS = 400;
@@ -40,7 +40,7 @@ export function recordChange(log, entry, diff, date) {
     added: diff.added.slice(0, MAX_LISTED),
     removed: diff.removed.slice(0, MAX_LISTED),
   };
-  const cutoff = Date.parse(date) - KEEP_DAYS * 86400000;
+  const cutoff = Date.parse(date) - KEEP_DAYS * DAY;
   return { ...log, events: [event, ...events].filter((e) => Date.parse(e.date) >= cutoff) };
 }
 

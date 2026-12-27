@@ -1,6 +1,6 @@
 import { readFileSync, readdirSync, writeFileSync, existsSync, mkdirSync } from 'node:fs';
 import { join, dirname } from 'node:path';
-import { fileURLToPath } from 'node:url';
+import { fileURLToPath, pathToFileURL } from 'node:url';
 import YAML from 'yaml';
 import Ajv from 'ajv/dist/2020.js';
 import addFormats from 'ajv-formats';
@@ -10,7 +10,14 @@ export const CATALOG = join(ROOT, 'catalog');
 export const ENTRIES_DIR = join(CATALOG, 'entries');
 // Each submission lands in its own file, so the submission workflow and the daily run never edit the same file.
 export const SUBMISSIONS_DIR = join(CATALOG, 'submissions');
-export const USER_AGENT = 'agenthub-bot/1.0 (+https://github.com/discostu105/agenthub)';
+// Candidates wait here for enrich.mjs; what it turned down is remembered so that nobody proposes it again.
+export const QUEUE_FILE = join(CATALOG, 'candidates.json');
+export const REJECTED_FILE = join(CATALOG, 'rejected.json');
+export const MAX_QUEUE = 200;
+export const DAY = 24 * 60 * 60 * 1000;
+
+// Whether a file was started as a program and not imported by another one.
+export const isMain = (url) => Boolean(process.argv[1]) && url === pathToFileURL(process.argv[1]).href;
 
 export function readJson(path, fallback) {
   return existsSync(path) ? JSON.parse(readFileSync(path, 'utf8')) : fallback;
@@ -132,48 +139,20 @@ export function githubRepo(url) {
   return m ? `${m[1]}/${m[2]}` : null;
 }
 
+// Lower case, with umlauts the way addresses write them.
+export const spelledOut = (text) => String(text).toLowerCase().replace(/ä/g, 'ae').replace(/ö/g, 'oe').replace(/ü/g, 'ue').replace(/ß/g, 'ss');
+
 export function slugify(text) {
-  return text.toLowerCase()
-    .replace(/ä/g, 'ae').replace(/ö/g, 'oe').replace(/ü/g, 'ue').replace(/ß/g, 'ss')
+  return spelledOut(text)
     .normalize('NFKD').replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '').slice(0, 60).replace(/-+$/, '');
 }
 
-// The limit covers the body as well: a server that stalls halfway through its answer must not hold up the daily run.
-export const fetchWithTimeout = (url, options = {}, ms = 15000) => fetch(url, {
-  ...options,
-  signal: AbortSignal.timeout(ms),
-  headers: { 'user-agent': USER_AGENT, ...(options.headers ?? {}) },
-});
-
-// The start of a page, enough for its title. What has arrived counts, also if the rest never comes.
-export async function readHead(res, max = 20000) {
-  const decoder = new TextDecoder();
-  let text = '';
-  try {
-    for await (const chunk of res.body ?? []) {
-      text += decoder.decode(chunk, { stream: true });
-      if (text.length >= max) break;
-    }
-  } catch { /* the title may already be there */ }
-  return text.slice(0, max);
+// A list or object as JSON with one item per line, so a change shows up as such in the history. For use inside a larger file.
+export function itemLines(value) {
+  const [open, close] = Array.isArray(value) ? '[]' : '{}';
+  const items = Array.isArray(value) ? value.map((v) => JSON.stringify(v)) : Object.entries(value).map(([k, v]) => `${JSON.stringify(k)}: ${JSON.stringify(v)}`);
+  return items.length ? `${open}\n${items.map((item) => `    ${item}`).join(',\n')}\n  ${close}` : open + close;
 }
 
-export function githubHeaders() {
-  const headers = { accept: 'application/vnd.github+json', 'x-github-api-version': '2022-11-28' };
-  if (process.env.GITHUB_TOKEN) headers.authorization = `Bearer ${process.env.GITHUB_TOKEN}`;
-  return headers;
-}
-
-export async function mapLimit(items, limit, fn) {
-  const results = new Array(items.length);
-  let next = 0;
-  await Promise.all(Array.from({ length: Math.min(limit, items.length) }, async () => {
-    while (next < items.length) {
-      const i = next++;
-      results[i] = await fn(items[i], i);
-    }
-  }));
-  return results;
-}
-
+// The day in UTC, as YYYY-MM-DD.
 export const today = () => new Date().toISOString().slice(0, 10);

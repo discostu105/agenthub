@@ -2,6 +2,8 @@
 
 // Plans, names and availability change often. Everything here was compared with the pages under `sources` on the day in `checked`.
 // Prices are left out on purpose: "free", "subscription" or "by use" stays true for longer.
+import { DAY } from './lib.mjs';
+
 export const TOOLS = {
   checked: '2026-12-23',
   groups: [
@@ -25,7 +27,7 @@ export const TASKS = [
 ];
 
 // The page is rebuilt every day, so it can say by itself that its facts have grown old.
-export const isStale = (checked, now = new Date()) => now - new Date(checked) > 180 * 86400000;
+export const isStale = (checked, now = new Date()) => now - new Date(checked) > 180 * DAY;
 
 const host = (url) => new URL(url).hostname.replace(/^www\./, '');
 

@@ -6,30 +6,16 @@
 import { join } from 'node:path';
 import { readFileSync, writeFileSync } from 'node:fs';
 import { parse } from 'yaml';
-import { CATALOG, readJson, USER_AGENT } from './lib.mjs';
+import { CATALOG, DAY, isMain, itemLines, readJson, today } from './lib.mjs';
+import { fetchBody, fetchWithTimeout, mapLimit } from './net.mjs';
 import { normalizePublisher } from './describe.mjs';
 import { near } from '../mcp/orte.mjs';
 
 const FILE = join(CATALOG, 'gemeinde-daten.json');
 const SEARCH = 'https://www.data.gv.at/api/hub/search/search?filter=dataset';
-const DAY = 86400000;
 export const STATE_NOTE = { NÖ: 'Niederösterreich', 'Vbg.': 'Vorarlberg', Vbg: 'Vorarlberg', 'Ktn.': 'Kärnten', Ktn: 'Kärnten' };
 
 export const loadPlaceData = () => parse(readFileSync(join(CATALOG, 'ortsdaten.yaml'), 'utf8'));
-
-async function get(url, as = 'json', ms = 120000) {
-  const res = await fetch(url, { headers: { 'user-agent': USER_AGENT }, signal: AbortSignal.timeout(ms) });
-  if (!res.ok) throw new Error(`HTTP ${res.status}: ${url.slice(0, 160)}`);
-  return res[as]();
-}
-
-// Runs the tasks a few at a time, so that no service gets a burst of requests.
-async function pool(tasks, size) {
-  const out = new Array(tasks.length);
-  let next = 0;
-  await Promise.all(Array.from({ length: size }, async () => { while (next < tasks.length) { const i = next++; out[i] = await tasks[i](); } }));
-  return out;
-}
 
 // Finds the code for a dataset. Three names exist twice (Krumbach, Mühldorf, Warth). For those the publisher's name
 // does not decide it, only a code in the address of a file or a state in the title does. Otherwise: no guess.
@@ -92,18 +78,18 @@ export function condense(datasets, gone = new Set()) {
 
 async function readDatasets(places, gone) {
   const find = placeFinder(places);
-  const facets = (await get(`${SEARCH}&limit=0`)).result.facets.find((f) => f.id === 'publisher')?.items ?? [];
+  const facets = (await fetchBody(`${SEARCH}&limit=0`)).result.facets.find((f) => f.id === 'publisher')?.items ?? [];
   const local = facets.filter((f) => { const p = normalizePublisher(f.id); return (p?.level === 'gemeinde' && !p.name.startsWith('BH ')) || find(f.id); });
   const batches = [];
   for (const f of local) {
     const last = batches.at(-1);
     if (last && last.count + f.count <= 900 && last.names.length < 25) { last.names.push(f.id); last.count += f.count; } else batches.push({ names: [f.id], count: f.count });
   }
-  const pages = batches.flatMap((b) => Array.from({ length: Math.ceil(b.count / 1000) }, (_, page) => () => get(`${SEARCH}&limit=1000&page=${page}&includes=id,title,modified,publisher.name,categories.id,distributions.access_url&facets=${encodeURIComponent(JSON.stringify({ publisher: b.names }))}`)));
+  const pages = batches.flatMap((b) => Array.from({ length: Math.ceil(b.count / 1000) }, (_, page) => `${SEARCH}&limit=1000&page=${page}&includes=id,title,modified,publisher.name,categories.id,distributions.access_url&facets=${encodeURIComponent(JSON.stringify({ publisher: b.names }))}`));
   const lists = new Map();
   const unknown = new Map();
   const seen = new Set();
-  for (const { result } of await pool(pages, 4)) {
+  for (const { result } of await mapLimit(pages, 4, (url) => fetchBody(url))) {
     for (const x of result.results) {
       if (seen.has(x.id)) continue;
       seen.add(x.id);
@@ -123,8 +109,8 @@ async function readDatasets(places, gone) {
 
 // ---- Nationwide sources ----
 
-const isCity = (p) => p.code === '90001';
-const isDistrict = (p) => p.code[0] === '9' && !isCity(p);
+export const isCity = (p) => p.code === '90001';
+export const isDistrict = (p) => p.code[0] === '9' && !isCity(p);
 // Some files know Vienna only as a whole and file it under the code of the first district.
 export function rowPattern(source, p) {
   const code = isCity(p) ? (source.vienna === 'whole' ? '90101' : '9[0-9][0-9]01') : p.code;
@@ -154,7 +140,7 @@ export function fill(source, p, data) {
 }
 
 async function readCoverage(source, places) {
-  const text = await get(source.url, 'text', 180000);
+  const text = await fetchBody(source.url, 'text', 180000);
   const found = new Set([...text.matchAll(new RegExp(source.row.replace('{code}', '(\\d{5})'), 'gm'))].map((m) => m[1]));
   if (found.size < 1500) throw new Error(`nur ${found.size} Gemeinden erkannt`);
   return places.filter((p) => !isCity(p) && !found.has(p.code)).map((p) => p.code);
@@ -164,7 +150,7 @@ async function checkCall(source, places, data) {
   // A town and a small village, so that a call that only works for large places is noticed.
   for (const code of source.sample ?? ['41605', '70333']) {
     const p = places.find((x) => x.code === code);
-    const res = await fetch(fill(source, p, data), { headers: { 'user-agent': USER_AGENT }, signal: AbortSignal.timeout(45000), method: source.row ? 'HEAD' : 'GET' });
+    const res = await fetchWithTimeout(fill(source, p, data), { method: source.row ? 'HEAD' : 'GET' }, 45000);
     if (!res.ok) return `HTTP ${res.status}`;
     if (source.row) continue;
     const text = source.type ? '' : await res.text();
@@ -173,37 +159,35 @@ async function checkCall(source, places, data) {
   return null;
 }
 
-const lines = (o) => { const list = Object.entries(o); return list.length ? `{\n${list.map(([k, v]) => `    ${JSON.stringify(k)}: ${JSON.stringify(v)}`).join(',\n')}\n  }` : '{}'; };
 const save = (d) => writeFileSync(FILE, `{
   "datasets_as_of": ${JSON.stringify(d.datasets_as_of)},
   "coverage_as_of": ${JSON.stringify(d.coverage_as_of)},
   "calls_as_of": ${JSON.stringify(d.calls_as_of)},
-  "missing": ${lines(d.missing)},
-  "failing": ${lines(d.failing)},
-  "places": ${lines(d.places)}
+  "missing": ${itemLines(d.missing)},
+  "failing": ${itemLines(d.failing)},
+  "places": ${itemLines(d.places)}
 }\n`);
 
-if (import.meta.url === `file://${process.argv[1]}`) {
+if (isMain(import.meta.url)) {
   const force = process.argv.includes('--force');
   const orte = readJson(join(CATALOG, 'orte.json'));
   const gone = new Set((readJson(join(CATALOG, 'links.json'), {}).gone ?? []).map((g) => g.host));
   const data = { datasets_as_of: '', coverage_as_of: '', calls_as_of: '', missing: {}, failing: {}, places: {}, ...readJson(FILE, {}) };
-  const today = new Date().toISOString().slice(0, 10);
   const due = (key, days) => force || !data[key] || Date.now() - Date.parse(data[key]) >= days * DAY;
   const { sources } = loadPlaceData();
   await Promise.all([
     due('datasets_as_of', 7) && readDatasets(orte.places, gone).then(({ places, unknown }) => {
-      data.places = places; data.datasets_as_of = today;
+      data.places = places; data.datasets_as_of = today();
       const lost = [...unknown].sort((a, b) => b[1] - a[1]);
       console.log(`  ${Object.keys(places).length} Orte mit eigenen Datensätzen. Nicht zugeordnet: ${lost.reduce((n, [, c]) => n + c, 0)} Datensätze von ${lost.length} Herausgebern (${lost.slice(0, 25).map(([n, c]) => `${n} ${c}`).join('; ')})`);
     }).catch((err) => console.log(`  Datensätze nicht erneuert: ${err.message}`)),
-    due('coverage_as_of', 30) && pool(sources.filter((s) => s.row && !s.huge).map((s) => async () => {
+    due('coverage_as_of', 30) && mapLimit(sources.filter((s) => s.row && !s.huge), 3, async (s) => {
       try { data.missing[s.id] = await readCoverage(s, orte.places); console.log(`  ${s.id}: ${data.missing[s.id].length} Orte fehlen`); return true; } catch (err) { console.log(`  ${s.id}: Abdeckung nicht gelesen: ${err.message}`); return false; }
-    }), 3).then((ok) => { if (ok.every(Boolean)) data.coverage_as_of = today; }),
-    (due('calls_as_of', 7) || Object.keys(data.failing).length > 0) && pool(sources.map((s) => async () => {
+    }).then((ok) => { if (ok.every(Boolean)) data.coverage_as_of = today(); }),
+    (due('calls_as_of', 7) || Object.keys(data.failing).length > 0) && mapLimit(sources, 4, async (s) => {
       const problem = await checkCall(s, orte.places, orte).catch((err) => err.message);
       if (problem) { data.failing[s.id] = problem; console.log(`  ${s.id}: ${problem}`); } else delete data.failing[s.id];
-    }), 4).then(() => { data.calls_as_of = today; }),
+    }).then(() => { data.calls_as_of = today(); }),
   ]);
   save(data);
   console.log(`Gemeindedaten: ${Object.keys(data.places).length} Orte, ${sources.length} landesweite Quellen, ${Object.keys(data.failing).length} davon gestört.`);

@@ -3,7 +3,8 @@
 import { existsSync, readFileSync, readdirSync } from 'node:fs';
 import { join } from 'node:path';
 import YAML from 'yaml';
-import { CATALOG, readJson, writeJson, mapLimit, USER_AGENT, isPublicHttpsUrl } from './lib.mjs';
+import { CATALOG, DAY, isMain, isPublicHttpsUrl, readJson, writeJson } from './lib.mjs';
+import { fetchWithTimeout, mapLimit, sleep } from './net.mjs';
 
 const DIR = join(CATALOG, 'recipes');
 const STATUS_FILE = join(CATALOG, 'recipe-status.json');
@@ -56,7 +57,7 @@ export function recipeErrors(recipes, ids) {
 // after the last success the last good result stands. A wrong answer counts at once.
 export function settled(last) {
   if (!last || last.ok || !/^(nicht erreichbar|Zeitüberschreitung|HTTP (429|5\d\d))$/.test(last.problem)) return last;
-  return last.last_ok && Date.parse(last.checked) - Date.parse(last.last_ok) < 3 * 86400000 ? { ok: true, checked: last.last_ok } : last;
+  return last.last_ok && Date.parse(last.checked) - Date.parse(last.last_ok) < 3 * DAY ? { ok: true, checked: last.last_ok } : last;
 }
 
 // What the site and the MCP server publish: every call with a filled-in example and the result of the last test.
@@ -126,20 +127,19 @@ export async function readText(res, max = MAX_BYTES) {
 async function tryCall(call) {
   const { method, url, body } = exampleCall(call);
   try {
-    // The time limit covers the body as well.
-    const res = await fetch(url, {
-      signal: AbortSignal.timeout(30000),  method, body, headers: { 'user-agent': USER_AGENT, accept: 'application/json, */*;q=0.8', ...(body ? { 'content-type': 'application/json' } : {}) },
-    });
+    const res = await fetchWithTimeout(url, {
+      method, body, headers: { accept: 'application/json, */*;q=0.8', ...(body ? { 'content-type': 'application/json' } : {}) },
+    }, 30000);
     if (!isPublicHttpsUrl(res.url)) { await res.body?.cancel(); return 'Weiterleitung auf eine nicht öffentliche Adresse'; }
     const text = await readText(res);
     if (text === null) return 'Antwort ist zu groß';
     return judge(call, { status: res.status, type: res.headers.get('content-type') ?? '', body: text });
   } catch (err) {
-    return err.name === 'AbortError' || err.name === 'TimeoutError' ? 'Zeitüberschreitung' : 'nicht erreichbar';
+    return err.name === 'TimeoutError' ? 'Zeitüberschreitung' : 'nicht erreichbar';
   }
 }
 
-if (import.meta.url === `file://${process.argv[1]}`) {
+if (isMain(import.meta.url)) {
   const previous = readJson(STATUS_FILE, {});
   const now = new Date().toISOString();
   // One API after the other gets its calls in sequence, so no service sees a burst.
@@ -147,7 +147,7 @@ if (import.meta.url === `file://${process.argv[1]}`) {
     const results = {};
     for (const call of calls) {
       let problem = await tryCall(call);
-      if (problem) { await new Promise((r) => setTimeout(r, 2000)); problem = await tryCall(call); }
+      if (problem) { await sleep(2000); problem = await tryCall(call); }
       const before = previous[id]?.[call.name];
       results[call.name] = problem
         ? { ok: false, checked: now, problem, last_ok: before?.ok ? before.checked : before?.last_ok ?? null }

@@ -3,7 +3,9 @@
 // An entry opts in with a `describe` list; each item names a kind and the address to read.
 import { join } from 'node:path';
 import { XMLParser } from 'fast-xml-parser';
-import { ROOT, CATALOG, loadEntries, readJson, writeJson, fetchWithTimeout, isPublicHttpsUrl } from './lib.mjs';
+import { ROOT, CATALOG, DAY, isMain, isPublicHttpsUrl, loadEntries, readJson, writeJson } from './lib.mjs';
+import { fetchWithTimeout, sleep } from './net.mjs';
+import { STATES } from '../mcp/orte.mjs';
 import { diffDetails, recordChange, readChanges, writeChanges } from './changes.mjs';
 
 export const DETAILS_DIR = join(CATALOG, 'details');
@@ -75,7 +77,8 @@ export function parseWmts(text) {
   return layers.map((l) => resource('layer', { name: clean(l.Identifier, 160), title: layerTitle(l.Title), description: clean(l.Abstract) })).filter(Boolean);
 }
 
-const pickLanguage = (value) => (value && typeof value === 'object' ? value.de ?? value.en ?? Object.values(value)[0] : value);
+// A text the portal keeps per language: German if there is one.
+export const pickLanguage = (value) => (value && typeof value === 'object' ? value.de ?? value.en ?? Object.values(value)[0] : value);
 
 export function parseDataGvAt(body) {
   return (body?.result?.results ?? []).map((item) => {
@@ -93,7 +96,6 @@ export function parseDataGvAt(body) {
 }
 
 const GEMEINDEN = readJson(join(ROOT, 'geo', 'gemeinden.json'), { gemeinden: {} }).gemeinden;
-const LAENDER = ['Burgenland', 'Kärnten', 'Niederösterreich', 'Oberösterreich', 'Salzburg', 'Steiermark', 'Tirol', 'Vorarlberg', 'Wien'];
 const BUND = /^(Bundes|BM[A-ZÖ]|BKA\b|BEV\b|Parlament|Statistik Austria|Umweltbundesamt|FMA\b|AMS\b|Rechnungshof|ASFINAG|ÖBB|RTR|AGES\b|AMA\b|GeoSphere|ZAMG|E-Control|Austro Control|Österreichische Nationalbibliothek|Volksanwaltschaft|Verfassungsgerichtshof|Verwaltungsgerichtshof)/;
 
 const GEMEINDE_BY_LOWER = new Map(Object.keys(GEMEINDEN).map((key) => [key.toLowerCase(), key]));
@@ -123,7 +125,7 @@ export function normalizePublisher(raw) {
   if (magistrat) name = `Stadt ${magistrat[1]}`;
   if (!name) return null;
   const land = /^Land (.+)$/.exec(name);
-  if (land && LAENDER.includes(land[1])) return { name, level: 'land', land: land[1] };
+  if (land && STATES.includes(land[1])) return { name, level: 'land', land: land[1] };
   const municipality = (key, title = key) => ({ name: title, level: 'gemeinde', place: title, land: GEMEINDEN[key][0], lon: GEMEINDEN[key][1], lat: GEMEINDEN[key][2] });
   const local = /^(Stadtgemeinde|Marktgemeinde|Statutarstadt|Landeshauptstadt|Gemeinde|Stadt|Bezirkshauptmannschaft) (.+)$/.exec(name);
   if (local) {
@@ -200,7 +202,7 @@ async function readSource(source) {
         const items = parseDataGvAt(body);
         out.push(...items);
         if (items.length < 100 || out.length >= (body?.result?.count ?? 0)) break;
-        await new Promise((r) => setTimeout(r, 500));
+        await sleep(500);
       }
       return out.slice(0, limit);
     }
@@ -219,12 +221,12 @@ export function settle(previous, next, sameSources) {
   if (!failed || !previous?.resources?.length) return next;
   if (!next.resources.length) return null;
   if (!sameSources) return next;
-  if (Date.parse(next.fetched) - Date.parse(previous.fetched) < 2 * MAX_AGE_DAYS * 86400000) return null;
+  if (Date.parse(next.fetched) - Date.parse(previous.fetched) < 2 * MAX_AGE_DAYS * DAY) return null;
   const found = new Set(next.resources.map(resourceKey));
   return { ...next, resources: [...next.resources, ...previous.resources.filter((r) => !found.has(resourceKey(r)))] };
 }
 
-if (import.meta.url === `file://${process.argv[1]}`) {
+if (isMain(import.meta.url)) {
   const force = process.argv.includes('--force');
   const entries = loadEntries().map((l) => l.entry).filter((e) => e.describe?.length);
   const now = Date.now();
@@ -235,7 +237,7 @@ if (import.meta.url === `file://${process.argv[1]}`) {
     const previous = readJson(file, null);
     const key = (list) => JSON.stringify(list.map((s) => [s.kind, s.url, s.level ?? '', s.land ?? '']));
     const sameSources = previous && key(previous.sources) === key(entry.describe);
-    if (!force && sameSources && now - Date.parse(previous.fetched) < MAX_AGE_DAYS * 86400000) continue;
+    if (!force && sameSources && now - Date.parse(previous.fetched) < MAX_AGE_DAYS * DAY) continue;
 
     const sources = [];
     const resources = [];

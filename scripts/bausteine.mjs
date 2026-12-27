@@ -4,7 +4,8 @@
 // whoever publishes it. So a package only counts with provenance: PyPI and npm then attest which repository built it.
 // Without that the command points at the repository itself.
 import { join } from 'node:path';
-import { CATALOG, loadEntries, readJson, writeJson, fetchWithTimeout, githubHeaders, githubRepo, mapLimit, today } from './lib.mjs';
+import { CATALOG, DAY, githubRepo, isMain, loadEntries, readJson, today, writeJson } from './lib.mjs';
+import { fetchWithTimeout, githubHeaders, mapLimit } from './net.mjs';
 
 export const FILE = join(CATALOG, 'bausteine.json');
 const MAX_AGE_DAYS = 14;
@@ -147,7 +148,7 @@ const OPEN = /^(MIT|MIT-0|Apache-2\.0|0BSD|ISC|Unlicense|Zlib|BSL-1\.0|WTFPL|CC0
 // A building block can be taken into another project: its code is public, its licence allows it, and somebody looks after it.
 export function reusable(entry, metrics, now = Date.now()) {
   if (!githubRepo(entry.urls.repo) || !metrics || metrics.archived || entry.type !== 'project') return false;
-  return OPEN.test(metrics.license ?? '') && now - Date.parse(metrics.pushed ?? 0) < ACTIVE_DAYS * 86400000;
+  return OPEN.test(metrics.license ?? '') && now - Date.parse(metrics.pushed ?? 0) < ACTIVE_DAYS * DAY;
 }
 
 // What the site and the API say about it, or null if it is no building block.
@@ -157,7 +158,7 @@ export function reuseOf(entry, metrics, found, now) {
   return { ...how, license: metrics.license, ...(metrics.language ? { language: metrics.language } : {}), pushed: metrics.pushed };
 }
 
-if (import.meta.url === `file://${process.argv[1]}`) {
+if (isMain(import.meta.url)) {
   const metrics = readJson(join(CATALOG, 'metrics.json'), {});
   const known = readJson(FILE, {});
   const entries = loadEntries().map((l) => l.entry).filter((e) => reusable(e, metrics[e.id]));
@@ -167,7 +168,7 @@ if (import.meta.url === `file://${process.argv[1]}`) {
     const old = known[e.id];
     const repo = githubRepo(e.urls.repo);
     // Packages are looked at on every run: the command installs the newest version, and that may no longer have proof.
-    if (old?.repo === repo && !old.version && Date.now() - Date.parse(old.checked) < MAX_AGE_DAYS * 86400000) { out[e.id] = old; return; }
+    if (old?.repo === repo && !old.version && Date.now() - Date.parse(old.checked) < MAX_AGE_DAYS * DAY) { out[e.id] = old; return; }
     try {
       out[e.id] = { repo, checked: today(), ...(await inspect(repo)) };
       looked++;

@@ -3,21 +3,15 @@
 // Everything fetched from a candidate is untrusted text: the model only fills fields,
 // and every field is checked again here before anything is written.
 import { rmSync } from 'node:fs';
-import { join } from 'node:path';
-import {
-  CATALOG, loadEntries, readJson, writeJson, writeEntry, entryErrors, fetchWithTimeout,
-  githubHeaders, githubRepo, isPublicHttpsUrl, slugify, today, readSubmissions, mergeSubmissions,
-} from './lib.mjs';
+import { MAX_QUEUE, QUEUE_FILE, REJECTED_FILE, entryErrors, githubRepo, isMain, isPublicHttpsUrl, loadEntries, mergeSubmissions, readJson, readSubmissions, slugify, today, writeEntry, writeJson } from './lib.mjs';
+import { fetchWithTimeout, githubHeaders } from './net.mjs';
 import { loadSample } from './samples.mjs';
 
-const QUEUE_FILE = join(CATALOG, 'candidates.json');
-const REJECTED_FILE = join(CATALOG, 'rejected.json');
 const MAX_PER_RUN = Number(process.env.ENRICH_MAX ?? 5);
 // Long READMEs often name the Austrian part late, in a table of supported services.
 const SOURCE_LIMIT = 40000;
 // Covers the model's thinking as well as the answer. The answer alone needs about 600.
 const MAX_TOKENS = 8000;
-const MAX_QUEUE = 200;
 
 // Places plus a few organisations that exist only in Austria.
 const AUSTRIA = /(österreich|austria|wien|vienna|graz|linz|salzburg|innsbruck|klagenfurt|st\. pölten|tirol|steiermark|kärnten|vorarlberg|burgenland|öbb|oebb|asfinag|geosphere|zamg|finanzonline|\.gv\.at|\.at\b)/i;
@@ -275,7 +269,7 @@ async function isLive(url) {
   }
 }
 
-if (import.meta.url === `file://${process.argv[1]}`) {
+if (isMain(import.meta.url)) {
   if (!modelTarget(process.env)) {
     console.log('ANTHROPIC_API_KEY oder OPENROUTER_API_KEY fehlt: Anreicherung übersprungen.');
     process.exit(0);

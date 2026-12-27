@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { join } from 'node:path';
-import { CATALOG, ROOT, readJson, loadEntries, catalogErrors, apiErrors, isPublicHttpsUrl, slugify, mergeSubmissions } from '../scripts/lib.mjs';
+import { ROOT, CATALOG, apiErrors, catalogErrors, isPublicHttpsUrl, loadEntries, mergeSubmissions, readJson, slugify } from '../scripts/lib.mjs';
 import { classify, nextState } from '../scripts/check.mjs';
 import { gate, draftEntry, parseDraft, proveApi, afterFailure, ServiceError, modelServiceFault, modelTarget } from '../scripts/enrich.mjs';
 import { excerpt } from '../scripts/samples.mjs';
