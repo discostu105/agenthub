@@ -1,6 +1,9 @@
 // Imprint and privacy page. Name and address come from "owner" in site.config.json; without them neither page is built.
-export function legalPages({ h, owner }) {
-  const { page, sub, section, esc, config } = h;
+import { config } from '../config.mjs';
+import { page, section, sub } from './layout.mjs';
+import { esc } from './text.mjs';
+
+export function legalPages({ owner }) {
   const mail = `<a href="mailto:${esc(owner.email)}">${esc(owner.email)}</a>`;
   const who = `<p>${[owner.name, ...owner.address].map(esc).join('<br>')}<br>${mail}</p>`;
   const make = (id, title, description, body) => ({ id, html: page({ title: `${title} | ${config.title}`, description, root: '../', active: id, body: sub({ root: '../', title, body }) }) });

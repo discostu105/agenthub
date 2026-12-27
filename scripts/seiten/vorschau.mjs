@@ -5,13 +5,12 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { inflateSync } from 'node:zlib';
 import { Resvg } from '@resvg/resvg-js';
-import { ROOT } from './lib.mjs';
-import { FEES, climateFacts, schoolFacts } from './beispielseiten.mjs';
+import { ROOT } from '../lib.mjs';
+import { FEES, climateFacts, schoolFacts } from './beispiele.mjs';
+import { de, esc } from './text.mjs';
 
 export const SIZE = { width: 1200, height: 630 };
 const C = { night: '#0b1020', ink: '#edf0f7', muted: '#a3aec6', line: '#2a3350', lamp: '#ffc464' };
-const de = (n, digits = 0) => n.toLocaleString('de-AT', { minimumFractionDigits: digits, maximumFractionDigits: digits });
-const esc = (v) => String(v).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 
 // The renderer reads TrueType only. A WOFF file is the same font with each table packed, so unpack them.
 export function woffToTtf(woff) {

@@ -3,7 +3,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { join } from 'node:path';
 import { ROOT, CATALOG, loadEntries, readJson } from '../scripts/lib.mjs';
-import { assemble } from '../scripts/build.mjs';
+import { assemble } from '../scripts/katalog.mjs';
 import { buildIndex, createSearch, stem } from '../mcp/search.mjs';
 
 const items = assemble(loadEntries().map((l) => l.entry), {}, readJson(join(CATALOG, 'metrics.json'), {}));

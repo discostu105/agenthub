@@ -4,7 +4,7 @@ import { join } from 'node:path';
 import { CATALOG, loadEntries, readJson } from '../scripts/lib.mjs';
 import { condense, covers, fill, loadPlaceData, placeFinder, rowPattern } from '../scripts/gemeinden.mjs';
 import { findPlaces, placesIn, toNames } from '../site/orte.js';
-import { commandFor, peersOf, placeData, placeSlugs, spans } from '../scripts/ortsseiten.mjs';
+import { commandFor, peersOf, placeData, placeSlugs, spans } from '../scripts/seiten/orte.mjs';
 
 const orte = readJson(join(CATALOG, 'orte.json'));
 const data = readJson(join(CATALOG, 'gemeinde-daten.json'));

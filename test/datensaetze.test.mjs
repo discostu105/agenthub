@@ -6,7 +6,7 @@ import { join } from 'node:path';
 import { zstdDecompressSync } from 'node:zlib';
 import { parquetReadObjects } from 'hyparquet';
 import { COLUMNS, day, filesOf, formatName, kindOf, licenceUrl, mainFile, rowMaker, snapshotDue, toParquet, writeSnapshot } from '../scripts/datensaetze.mjs';
-import { datasetIndexSection } from '../scripts/build.mjs';
+import { datasetIndexSection } from '../scripts/seiten/entwickler.mjs';
 
 const places = [
   { code: '60101', name: 'Graz', state: 'Steiermark' },

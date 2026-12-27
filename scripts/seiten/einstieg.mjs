@@ -2,7 +2,10 @@
 
 // Plans, names and availability change often. Everything here was compared with the pages under `sources` on the day in `checked`.
 // Prices are left out on purpose: "free", "subscription" or "by use" stays true for longer.
-import { DAY } from './lib.mjs';
+import { config } from '../config.mjs';
+import { LINKS, codeBox, page, section, sub } from './layout.mjs';
+import { dateDe, esc } from './text.mjs';
+import { DAY } from '../lib.mjs';
 
 export const TOOLS = {
   checked: '2026-12-23',
@@ -31,8 +34,7 @@ export const isStale = (checked, now = new Date()) => now - new Date(checked) > 
 
 const host = (url) => new URL(url).hostname.replace(/^www\./, '');
 
-export function introPage({ h, items, mcpUrl, now = new Date() }) {
-  const { page, sub, section, codeBox, esc, dateDe, config, LINKS } = h;
+export function introPage({ items, mcpUrl, now = new Date() }) {
   const out = (url, label) => `<a href="${esc(url)}"${url.startsWith('#') ? '' : ' rel="noopener"'}>${label}</a>`;
   const pi = items.find((e) => e.id === 'pi');
   const tool = (t) => `<li class="block">

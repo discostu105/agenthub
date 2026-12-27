@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { createServer } from 'node:http';
 import { SAMPLE, isPublicUrl, toDataset, hostVerdict, linkVerdict, callOnce, isInternalAddress, believe, sample, report } from '../scripts/links.mjs';
-import { deadLinksPage } from '../scripts/build.mjs';
+import { deadLinksPage } from '../scripts/seiten/tote-links.mjs';
 
 const raw = (id, publisher, ...urls) => ({ id, title: { en: `Titel ${id}` }, publisher: { name: publisher }, distributions: urls.map((u) => ({ access_url: [u] })) });
 

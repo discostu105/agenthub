@@ -1,14 +1,8 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { TASKS, TOOLS, introPage, isStale } from '../scripts/einstieg.mjs';
+import { TASKS, TOOLS, introPage, isStale } from '../scripts/seiten/einstieg.mjs';
 
-const esc = (v) => String(v);
-const h = {
-  esc, config: { title: 'T', repo: 'https://example.org' }, dateDe: String, LINKS: () => '',
-  page: (p) => p.body, sub: (p) => p.body, section: (id, title, body) => `<section id="${id}"><h2>${title}</h2>${body}</section>`,
-  codeBox: (label, text) => `<pre>${text}</pre>`,
-};
-const build = (extra = {}) => introPage({ h, items: [], mcpUrl: 'https://example.org/mcp', now: new Date('2026-12-24'), ...extra });
+const build = (extra = {}) => introPage({ items: [], mcpUrl: 'https://example.org/mcp', now: new Date('2026-12-24'), ...extra });
 
 test('every tool says what it costs and where that was read', () => {
   for (const t of TOOLS.groups.flatMap((g) => g.tools)) {

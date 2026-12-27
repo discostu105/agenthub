@@ -6,7 +6,11 @@ import { classify, nextState } from '../scripts/check.mjs';
 import { gate, draftEntry, parseDraft, proveApi, afterFailure, ServiceError, modelServiceFault, modelTarget } from '../scripts/enrich.mjs';
 import { excerpt } from '../scripts/samples.mjs';
 import { extractUrl, decide } from '../scripts/submit.mjs';
-import { assemble, score, themeOf, locate, fateOf, survival, badgeSvg, nightSvg, viewOf, canonical } from '../scripts/build.mjs';
+import { nightSvg, viewOf } from '../scripts/karte.mjs';
+import { assemble, locate, score, themeOf } from '../scripts/katalog.mjs';
+import { badgeSvg } from '../scripts/seiten/badge.mjs';
+import { canonical } from '../scripts/seiten/layout.mjs';
+import { fateOf, survival } from '../scripts/seiten/lebensdauer.mjs';
 import { diffDetails, recordChange, complete } from '../scripts/changes.mjs';
 import worker, { handleRpc, searchCatalog } from '../mcp/worker.mjs';
 import { buildIndex } from '../mcp/search.mjs';
@@ -311,7 +315,7 @@ test('Meldejahr einer Anwendung wird nur aus plausiblen Datumsangaben gelesen', 
 });
 
 test('Atlas-Daten enthalten jeden Eintrag und nur bekannte Verknüpfungen', async () => {
-  const { atlasData } = await import('../scripts/build.mjs');
+  const { atlasData } = await import('../scripts/seiten/atlas.mjs');
   const items = assemble(loadEntries().map((l) => l.entry), {}, { 'data-gv-at': { created: '2011-05-01T00:00:00Z' } });
   const atlas = atlasData(items);
   assert.equal(atlas.entries.length, items.length);
@@ -562,7 +566,7 @@ test('an address that leads to something else is noticed, a move under the same 
 });
 
 test('only what is known to be free of charge counts as not commercial', async () => {
-  const { propsOf } = await import('../scripts/build.mjs');
+  const { propsOf } = await import('../scripts/katalog.mjs');
   const e = { urls: { home: 'https://a.at' }, status: { state: 'live' } };
   assert.ok(!propsOf(e).includes('frei'));
   assert.ok(propsOf({ ...e, commercial: false }).includes('frei'));

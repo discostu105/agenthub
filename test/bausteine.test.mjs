@@ -1,8 +1,8 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { candidates, describe, published, reusable, reuseOf, signedBy } from '../scripts/bausteine.mjs';
-import { blockRow, blocksFor, groupBlocks, licenceHint, useSection } from '../scripts/bausteinseiten.mjs';
-import { assemble } from '../scripts/build.mjs';
+import { blockRow, blocksFor, groupBlocks, licenceHint, useSection } from '../scripts/seiten/bausteine.mjs';
+import { assemble } from '../scripts/katalog.mjs';
 import { createSearch, buildIndex } from '../mcp/search.mjs';
 import { searchCatalog } from '../mcp/worker.mjs';
 
@@ -83,20 +83,18 @@ const items = assemble([
   entry('app', { builds_on: ['quelle'], summary: 'Zeigt Abfahrten.' }),
 ], {}, { tool: { ...fresh, pushed } }, { tool: { repo: 'me/tool', checked: '2026-12-23', kind: 'package', command: 'pip install tool', registry: 'PyPI', page: 'https://pypi.org/project/tool/', version: '1.0' } });
 const byId = new Map(items.map((e) => [e.id, e]));
-const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/"/g, '&quot;');
-const h = { esc, dateDe: () => '1.12.2026', codeBox: (label, text) => `<pre data-label="${label}">${esc(text)}</pre>` };
 
 test('sources show the building blocks made for them, applications stay out', () => {
-  const html = blocksFor(byId.get('quelle'), byId, h);
+  const html = blocksFor(byId.get('quelle'), byId);
   assert.match(html, /Ein Baustein dafür/);
   assert.match(html, /pip install tool/);
-  assert.match(html, /Tool &lt;b>/);
+  assert.match(html, /Tool &lt;b&gt;/);
   assert.doesNotMatch(html, /Zeigt Abfahrten/);
   assert.doesNotMatch(html, /Nutzt/, 'the page itself is not repeated');
-  assert.match(blockRow(byId.get('tool'), byId, '../', h), /Nutzt <a href="..\/e\/quelle\/">/);
-  assert.equal(blocksFor(byId.get('app'), byId, h), '');
-  assert.equal(useSection(byId.get('app'), h), '');
-  assert.match(useSection(byId.get('tool'), h), /Laut PyPI aus genau diesem Repository gebaut/);
+  assert.match(blockRow(byId.get('tool'), byId, '../'), /Nutzt <a href="..\/e\/quelle\/">/);
+  assert.equal(blocksFor(byId.get('app'), byId), '');
+  assert.equal(useSection(byId.get('app')), '');
+  assert.match(useSection(byId.get('tool')), /Laut PyPI aus genau diesem Repository gebaut/);
 });
 
 test('every building block stands in exactly one group', () => {

@@ -1,5 +1,8 @@
 // The pages under /beispiele/: a question, its answer, the calls in between and a program to run for any other place.
-const de = (n, digits = 0) => n.toLocaleString('de-AT', { minimumFractionDigits: digits, maximumFractionDigits: digits });
+import { config } from '../config.mjs';
+import { LINKS, codeBox, page, section, sub } from './layout.mjs';
+import { dateDe, de, esc } from './text.mjs';
+
 const mean = (list) => list.reduce((n, v) => n + v, 0) / list.length;
 
 // Fees of Navis and its neighbours in size, copied from the ordinances and compared with their text by hand on 22 December 2026.
@@ -35,7 +38,7 @@ export function schoolFacts(rows) {
 }
 
 // One bar per year. pale marks bars that mean something else (named in the legend) and stay out of the averages.
-function bars(rows, { esc, title, unit, label, ticks }) {
+function bars(rows, { title, unit, label, ticks }) {
   const W = 720, H = 230, top = 26, base = 200;
   const first = rows[0].year, count = rows.at(-1).year - first + 1, step = W / count, width = Math.min(step - (step > 12 ? 4 : 2), 24);
   const max = Math.max(...rows.map((r) => r.value));
@@ -52,8 +55,7 @@ ${rows.map((r) => `<g class="pt${r.pale ? ' pale' : ''}" tabindex="0" role="img"
 const asTable = (head, rows) => `<details class="ftable"><summary>Als Tabelle</summary><table class="tbl"><thead><tr>${head.map((t, i) => `<th${i ? ' class="n"' : ''}>${t}</th>`).join('')}</tr></thead><tbody>${rows.map((r) => `<tr>${r.map((c, i) => `<td${i ? ' class="n"' : ''}>${c}</td>`).join('')}</tr>`).join('')}</tbody></table></details>`;
 
 // examples: catalog/beispiele.json; code(id): text of the program; prompt(code, question): the published prompt of a place
-export function examplePages({ h, examples, code, prompt, siteUrl }) {
-  const { page, sub, section, codeBox, LINKS, esc, dateDe, config } = h;
+export function examplePages({ examples, code, prompt, siteUrl }) {
   const make = (id, { title, short, description, lede, links = [], body }) => ({
     id, title, short,
     html: page({
@@ -115,7 +117,7 @@ ${run('verordnungen', 'Navis', 'verordnungen.txt', 'Holt alle Verordnungen einer
     body: `<section class="chart" id="ergebnis">
 <h2>Tage mit mindestens 30 Grad</h2>
 <p>Station Linz Stadt, ${climate[0].year} bis ${running ? `Dezember ${now.year}`.replace('Dezember', new Date(climateRun).toLocaleDateString('de-AT', { month: 'long' })) : now.year}</p>
-${bars(climate.map((r) => ({ year: r.year, value: r.hot, pale: r.days < 365 && r !== now, note: r.days < 365 ? `nur ${r.days} Tage mit Werten` : '' })), { esc, title: `Hitzetage je Jahr, höchster Wert ${record.hot} im Jahr ${record.year}`, unit: 'Hitzetage', label: [...new Set([1950, 2015, record.year])], ticks: [climate[0].year, 1950, 1970, 1990, 2010, now.year] })}
+${bars(climate.map((r) => ({ year: r.year, value: r.hot, pale: r.days < 365 && r !== now, note: r.days < 365 ? `nur ${r.days} Tage mit Werten` : '' })), { title: `Hitzetage je Jahr, höchster Wert ${record.hot} im Jahr ${record.year}`, unit: 'Hitzetage', label: [...new Set([1950, 2015, record.year])], ticks: [climate[0].year, 1950, 1970, 1990, 2010, now.year] })}
 <p class="note">Blass: Jahre mit Lücken, sie zählen in keinem Schnitt mit. 1941, 1942, 1946 und 1947 fehlen ganz.${running ? ` ${now.year} ist noch nicht zu Ende.` : ''} Quelle: GeoSphere Austria, CC BY 4.0, gezählt am ${dateDe(climateRun)}.</p>
 ${asTable(['Jahr', 'Hitzetage', 'Frosttage', 'Tage mit Werten'], [...climate].reverse().map((r) => [r.year, r.hot, r.frost, r.days]))}
 </section>
@@ -151,7 +153,7 @@ ${run('hitzetage', 'Engerwitzdorf', 'hitzetage.csv')}`,
 <h2>Kinder in der ersten Klasse</h2>
 <p>Navis, nach dem Herbst, in dem die Schule beginnt</p>
 <ul class="flegend"><li><i style="--c:var(--acc)"></i>Erste Klasse, gezählt</li><li><i class="pale" style="--c:var(--acc)"></i>Kinder im Ort, die schulpflichtig werden</li></ul>
-${bars(pupils.map((r) => ({ year: r.year, value: Math.round(r.children), pale: r.expected, note: r.expected ? 'erwartet' : '' })), { esc, title: `Erste Klasse in Navis, ${past[0].year} bis ${past.at(-1).year}, und erwartete Kinder bis ${end.year}`, unit: 'Kinder', label: [2022, past.at(-1).year, end.year], ticks: [past[0].year, 2010, 2015, 2020, past.at(-1).year, end.year] })}
+${bars(pupils.map((r) => ({ year: r.year, value: Math.round(r.children), pale: r.expected, note: r.expected ? 'erwartet' : '' })), { title: `Erste Klasse in Navis, ${past[0].year} bis ${past.at(-1).year}, und erwartete Kinder bis ${end.year}`, unit: 'Kinder', label: [2022, past.at(-1).year, end.year], ticks: [past[0].year, 2010, 2015, 2020, past.at(-1).year, end.year] })}
 <p class="note">Quelle: Statistik Austria, CC BY 4.0. Einwohner vom 1. Jänner 2026, gerechnet am ${dateDe(pupilsRun)}.</p>
 ${asTable(['Herbst', 'Kinder', ''], pupils.map((r) => [r.year, de(r.children, r.expected ? 1 : 0), r.expected ? 'erwartet' : 'gezählt']))}
 </section>
@@ -172,8 +174,7 @@ ${run('erste-klasse', 'Navis', 'erste-klasse.csv')}`,
   return [fees, hot, school];
 }
 
-export function exampleIndex(pages, { h }) {
-  const { page, sub, section, config } = h;
+export function exampleIndex(pages) {
   return page({
     title: `Beispiele | ${config.title}`,
     description: 'Was man mit offenen Daten aus Österreich herausfinden kann: echte Fragen mit Antwort, Quellen, Auftrag für KI-Assistenten und fertigem Code.',

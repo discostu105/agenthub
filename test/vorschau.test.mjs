@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { ROOT, CATALOG, readJson } from '../scripts/lib.mjs';
-import { SIZE, previewSvgs, renderPreviews, woffToTtf } from '../scripts/vorschau.mjs';
+import { SIZE, previewSvgs, renderPreviews, woffToTtf } from '../scripts/seiten/vorschau.mjs';
 
 const svgs = previewSvgs({ examples: readJson(join(CATALOG, 'beispiele.json')), count: 699, map: '<svg viewBox="0 0 1 1"><path d="M0 0h1"/></svg>' });
 

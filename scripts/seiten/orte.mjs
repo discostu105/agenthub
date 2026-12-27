@@ -1,11 +1,15 @@
 // The pages under /ort/: what data exists about a municipality and what one can do with it.
 // placeData() is the content, also published as api/v1/orte/<code>.json; placePage() and placeIndex() render it.
-import { covers, fill, isCity, isDistrict, rowPattern } from './gemeinden.mjs';
-import { figuresOf, standouts } from './kennzahlen.mjs';
-import { near } from '../mcp/orte.mjs';
-import { slugify } from './lib.mjs';
+import { config } from '../config.mjs';
+import { viewAt } from '../karte.mjs';
+import { asset } from './assets.mjs';
+import { LINKS, codeBox, icon, page, section, sub } from './layout.mjs';
+import { dateDe, de, esc, num } from './text.mjs';
+import { covers, fill, isCity, isDistrict, rowPattern } from '../gemeinden.mjs';
+import { figuresOf, standouts } from '../kennzahlen.mjs';
+import { near } from '../../mcp/orte.mjs';
+import { slugify } from '../lib.mjs';
 
-const de = (n) => n.toLocaleString('de-AT');
 // geo/places.json writes "St. Pölten" and "Salzburg (Stadt)", the official list "Sankt Pölten" and "Salzburg".
 const samePlace = (a, b) => { const key = (s) => slugify(s.replace(/ \(Stadt\)$/, '').replace(/^Sankt /, 'St. ')); return key(a) === key(b); };
 // The municipality an entry of the catalog belongs to.
@@ -35,11 +39,11 @@ const sh = (text) => `'${text.replaceAll("'", "'\\''")}'`;
 export const commandFor = (url, pattern, headless) => (pattern ? `curl -s ${sh(url)} | sed -nE ${headless ? '' : '-e 1p '}-e ${sh(`/${pattern}/p`)}` : `curl -s ${sh(url)}`);
 
 function promptFor(q, p, used, peers, asOf) {
-  const list = used.map((s, i) => `${i + 1}. ${s.name} (${s.years ?? 'laufend'}): ${s.text}${s.station ? ` Nächste Station: ${s.station.name}, ${s.station.distance_km.toLocaleString('de-AT')} km entfernt.` : ''}
+  const list = used.map((s, i) => `${i + 1}. ${s.name} (${s.years ?? 'laufend'}): ${s.text}${s.station ? ` Nächste Station: ${s.station.name}, ${num(s.station.distance_km)} km entfernt.` : ''}
    ${s.command}${s.note ? `\n   Hinweis: ${s.note}` : ''}`).join('\n');
   return `${q.ask.replaceAll('{name}', p.name)}
 
-Ort: ${p.name}, Gemeindekennziffer ${p.code}, Bezirk ${p.district}, ${p.state}, ${de(p.population)} Einwohner (${asOf.slice(0, 4)})
+Ort: ${p.name}, Gemeindekennziffer ${p.code}, Bezirk ${p.district}, ${p.state}, ${num(p.population)} Einwohner (${asOf.slice(0, 4)})
 ${q.peers ? `Ähnlich große Gemeinden zum Vergleich: ${peers.map((o) => `${o.name} (${o.code})`).join(', ')}. Tausche dafür Kennziffer oder Namen im Abruf aus.\n` : ''}
 Daten:
 ${list}
@@ -82,12 +86,12 @@ const PER_THEME = 12;
 const figure = (r, v) => {
   if (v === null || v === undefined) return '–';
   const digits = r.id === 'haushalt' ? 2 : r.unit === '€' ? 0 : 1;
-  const text = Math.abs(v).toLocaleString('de-AT', { minimumFractionDigits: digits, maximumFractionDigits: digits });
+  const text = de(Math.abs(v), digits);
   return `${v < 0 ? '−' : r.id === 'wachstum' && v > 0 ? '+' : ''}${text}${r.unit ? `\u00a0${r.unit}` : ''}`;
 };
 
 // Population since 1869: one line, every census can be pointed at or reached with the keyboard.
-function curve(d, esc) {
+function curve(d) {
   const points = d.figures.history;
   if (points.length < 3) return '';
   const W = 720, H = 190, top = 34, base = 160, left = 8, right = 712;
@@ -95,19 +99,19 @@ function curve(d, esc) {
   const x = (year) => Math.round((left + ((year - first[0]) / (last[0] - first[0])) * (right - left)) * 10) / 10;
   const y = (n) => Math.round((base - (n / max) * (base - top)) * 10) / 10;
   const anchor = (px) => (px < 60 ? 'start' : px > W - 60 ? 'end' : 'middle');
-  const label = (p, cls, down = -12) => `<text class="${cls}" x="${x(p[0])}" y="${y(p[1]) + down}" text-anchor="${anchor(x(p[0]))}">${de(p[1])}</text>`;
+  const label = (p, cls, down = -12) => `<text class="${cls}" x="${x(p[0])}" y="${y(p[1]) + down}" text-anchor="${anchor(x(p[0]))}">${num(p[1])}</text>`;
   const edges = points.map((p, i) => (i ? (x(points[i - 1][0]) + x(p[0])) / 2 : 0));
   return `<figure class="curve"><figcaption>Einwohner von ${esc(d.name)} seit ${first[0]}</figcaption>
-<svg viewBox="0 0 ${W} ${H}" role="group" aria-label="Einwohner seit ${first[0]}: ${first[0]} ${de(first[1])}, ${last[0]} ${de(last[1])}">
+<svg viewBox="0 0 ${W} ${H}" role="group" aria-label="Einwohner seit ${first[0]}: ${first[0]} ${num(first[1])}, ${last[0]} ${num(last[1])}">
 <path class="base" d="M${left} ${base}H${right}"/>
 <path class="line" d="M${points.map((p) => `${x(p[0])} ${y(p[1])}`).join('L')}"/>
 <circle class="end" cx="${x(last[0])}" cy="${y(last[1])}" r="4.5"/>
 <g class="ends">${label(first, '', y(points[2][1]) < y(first[1]) - 3 && base - y(first[1]) > 30 ? 24 : -12)}${label(last, '')}<text class="year" x="${left}" y="${H - 10}">${first[0]}</text><text class="year" x="${right}" y="${H - 10}" text-anchor="end">${last[0]}</text></g>
-${points.map((p, i) => `<g class="pt" tabindex="0" role="img" aria-label="${p[0]}: ${de(p[1])} Einwohner"><rect x="${edges[i]}" y="0" width="${Math.round(((edges[i + 1] ?? W) - edges[i]) * 10) / 10}" height="${H}"/><path d="M${x(p[0])} ${y(p[1])}V${base}"/><circle cx="${x(p[0])}" cy="${y(p[1])}" r="4.5"/>${label(p, 'n')}<text class="year" x="${x(p[0])}" y="${H - 10}" text-anchor="${anchor(x(p[0]))}">${p[0]}</text></g>`).join('\n')}
+${points.map((p, i) => `<g class="pt" tabindex="0" role="img" aria-label="${p[0]}: ${num(p[1])} Einwohner"><rect x="${edges[i]}" y="0" width="${Math.round(((edges[i + 1] ?? W) - edges[i]) * 10) / 10}" height="${H}"/><path d="M${x(p[0])} ${y(p[1])}V${base}"/><circle cx="${x(p[0])}" cy="${y(p[1])}" r="4.5"/>${label(p, 'n')}<text class="year" x="${x(p[0])}" y="${H - 10}" text-anchor="${anchor(x(p[0]))}">${p[0]}</text></g>`).join('\n')}
 </svg></figure>`;
 }
 
-function glance(d, esc) {
+function glance(d) {
   const { rows, columns } = d.figures;
   const vienna = d.code[0] === '9';
   const special = standouts(rows);
@@ -124,13 +128,12 @@ function glance(d, esc) {
   return `${special.length ? `<ul class="special">${special.map((s) => `<li><b>${esc(s.label)}:</b> ${s.more ? 'höherer' : 'niedrigerer'} Wert als in ${s.share === 1 ? 'allen anderen' : `${Math.floor(s.share * 100)} % der`} ${s.share === 1 && vienna ? 'Wiener Bezirken' : others}</li>`).join('')}</ul>` : ''}
 ${rows.length ? `<table class="tbl key"><thead><tr><th scope="col"><span class="sr">Kennzahl</span></th><th scope="col" class="n own">${d.name.length > 9 ? 'Ort' : esc(d.name)}</th>${columns.map((c) => `<th scope="col" class="n">${c.label}</th>`).join('')}</tr></thead>
 <tbody>${rows.map((r) => `<tr><th scope="row">${esc(r.label).replace('österreichische Staatsbürgerschaft', 'österrei&shy;chische Staats&shy;bürger&shy;schaft').replace('Hochschule', 'Hoch&shy;schule')}${r.sub || r.id === 'schulden' ? `<span class="sub">${esc(r.sub ?? String(r.year))}</span>` : ''}</th><td class="n own">${figure(r, r.value)}</td>${columns.map((c) => `<td class="n">${figure(r, r[c.key])}</td>`).join('')}</tr>`).join('')}</tbody></table>` : ''}
-${curve(d, esc)}
+${curve(d)}
 <p class="note">${notes.join(' ')}</p>`;
 }
 
 // h: the helpers of the site (build.mjs)
-export function placePage(d, { h, definitions, names, twins, viennaSlug }) {
-  const { esc, section, codeBox, LINKS } = h;
+export function placePage(d, { definitions, names, twins, viennaSlug }) {
   const root = '../../';
   const vienna = d.code[0] === '9';
   const district = isDistrict(d);
@@ -140,7 +143,7 @@ export function placePage(d, { h, definitions, names, twins, viennaSlug }) {
 
   const source = (s) => `<details class="src">
 <summary><b>${esc(s.name)}</b>${s.years ? `<span>${esc(s.years)}</span>` : ''}</summary>
-<p>${esc(s.text)}${s.station ? ` Die Station ist ${esc(s.station.name)}, ${s.station.distance_km.toLocaleString('de-AT')} km entfernt auf ${de(s.station.altitude_m)} m.` : ''}</p>
+<p>${esc(s.text)}${s.station ? ` Die Station ist ${esc(s.station.name)}, ${num(s.station.distance_km)} km entfernt auf ${num(s.station.altitude_m)} m.` : ''}</p>
 ${s.failing ? '<p class="warn">Bei der letzten Prüfung hat dieser Abruf nicht funktioniert.</p>' : ''}
 ${s.command ? codeBox(s.filter ? `Nur die Zeilen zu ${esc(d.name)}${s.size ? `, lädt ${esc(s.size)}` : ''}` : 'Abruf', s.command) : ''}
 ${s.note ? `<p>${esc(s.note)}</p>` : ''}
@@ -152,7 +155,7 @@ ${s.note ? `<p>${esc(s.note)}</p>` : ''}
     const f = finance[key];
     return f?.live.length ? [`<li><a href="${esc(search(`${one} ${d.name}`))}" rel="noopener">${many}</a> <span>${spans(f.live)}</span></li>`] : [];
   });
-  const dataset = (x) => `<li><a href="${esc(x.url)}" rel="noopener">${esc(x.title)}</a> <span>${x.n ? `${x.from}–${x.to}, ${x.n} Datensätze` : `geändert ${h.dateDe(x.modified)}`}</span></li>`;
+  const dataset = (x) => `<li><a href="${esc(x.url)}" rel="noopener">${esc(x.title)}</a> <span>${x.n ? `${x.from}–${x.to}, ${x.n} Datensätze` : `geändert ${dateDe(x.modified)}`}</span></li>`;
   const theme = (t) => {
     const wide = d.sources.filter((s) => s.theme === t.id), mine = other.filter((x) => x.theme === t.id);
     const rows = [...(t.id === 'geld' ? money : []), ...mine.map(dataset)];
@@ -162,7 +165,7 @@ ${s.note ? `<p>${esc(s.note)}</p>` : ''}
 ${wide.map(source).join('\n')}
 ${rows.length ? `<p class="mine">Von der Gemeinde selbst</p>
 <ul class="own">${shown.join('')}</ul>
-${rest.length ? `<details class="rest"><summary>${de(rows.length - PER_THEME)} weitere</summary><ul class="own">${rest.join('')}</ul>${rows.length > PER_THEME + 200 ? `<p><a href="${root}api/v1/orte/${d.code}.json">Alle ${de(rows.length)} als JSON</a></p>` : ''}</details>` : ''}
+${rest.length ? `<details class="rest"><summary>${num(rows.length - PER_THEME)} weitere</summary><ul class="own">${rest.join('')}</ul>${rows.length > PER_THEME + 200 ? `<p><a href="${root}api/v1/orte/${d.code}.json">Alle ${num(rows.length)} als JSON</a></p>` : ''}</details>` : ''}
 ${t.id === 'geld' && money.length ? '<p>Rechnungsabschlüsse und Voranschläge liegen auf offenerhaushalt.at. Im Browser lassen sie sich herunterladen, Programme weist die Seite ab.</p>' : ''}` : ''}`;
   };
 
@@ -176,23 +179,23 @@ ${t.id === 'geld' && money.length ? '<p>Rechnungsabschlüsse und Voranschläge l
     !d.sources.some((s) => s.id === 'schueler') && 'Die Schulstatistik kennt hier keine Schule.',
   ].filter(Boolean);
 
-  const lede = `${de(d.population)} Einwohner${vienna ? '' : `, Bezirk ${esc(d.district)}`}. ${district ? '' : total ? `Die Gemeinde selbst veröffentlicht ${total === 1 ? 'einen Datensatz' : `${de(total)} Datensätze`}${financeOnly ? ', alle zu ihren Finanzen' : ''}. ` : ''}${d.sources.length} österreichweite Quellen haben Daten über den Ort.`;
+  const lede = `${num(d.population)} Einwohner${vienna ? '' : `, Bezirk ${esc(d.district)}`}. ${district ? '' : total ? `Die Gemeinde selbst veröffentlicht ${total === 1 ? 'einen Datensatz' : `${num(total)} Datensätze`}${financeOnly ? ', alle zu ihren Finanzen' : ''}. ` : ''}${d.sources.length} österreichweite Quellen haben Daten über den Ort.`;
   const list = (xs) => `<ul class="watched">${xs.map((e) => `<li><a href="${root}e/${e.id}/">${esc(e.name)}</a><span>${esc(e.summary)}</span></li>`).join('')}</ul>`;
   const key = (label, value) => `<div><dt>${label}</dt><dd>${value}</dd></div>`;
-  return h.page({
-    title: `${d.name}: offene Daten zur Gemeinde | ${h.config.title}`,
+  return page({
+    title: `${d.name}: offene Daten zur Gemeinde | ${config.title}`,
     description: `Welche offenen Daten es über ${d.name} (${d.state}) gibt und was man damit herausfinden kann, mit fertigen Abrufen und Fragen für KI-Assistenten.`,
     root,
     active: 'ort',
-    body: h.sub({
+    body: sub({
       root,
       crumbs: `<a href="../">Orte</a><a href="../#${slugify(d.state)}">${esc(d.state)}</a>`,
       title: esc(d.name),
       lede,
       links: LINKS([['Was kann ich fragen?', '#fragen'], ['Welche Daten gibt es?', '#daten'], ...(district ? [] : [['Auf der Karte', `${root}atlas/?ort=${d.slug}`]]), ['Alles als JSON', `${root}api/v1/orte/${d.code}.json`]]),
-      view: h.viewAt(d),
+      view: viewAt(d),
       cls: 'place',
-      body: `${d.figures ? section('ueberblick', 'Auf einen Blick', glance(d, esc)) : ''}
+      body: `${d.figures ? section('ueberblick', 'Auf einen Blick', glance(d)) : ''}
 ${d.questions.length ? section('fragen', 'Was du herausfinden kannst', `<p>Jede Frage enthält einen fertigen Auftrag mit den richtigen Abrufen für ${esc(d.name)}. Kopiere ihn in einen KI-Assistenten, der Daten aus dem Internet laden darf.</p>
 ${d.questions.map((q, i) => `<details class="src ask"${i ? '' : ' open'}><summary><b>${esc(q.question)}</b></summary>${codeBox('Auftrag', q.prompt)}</details>`).join('\n')}`) : ''}
 ${section('daten', 'Welche Daten es gibt', definitions.themes.map(theme).filter(Boolean).join('\n'))}
@@ -204,33 +207,33 @@ ${section('schluessel', 'Kennungen', `<dl class="facts plain">${key('Kennziffer'
   });
 }
 
-export const finder = (h, root, label) => `<form class="ortfind" action="${root}ort/" method="get" role="search" data-root="${root}">
-  <label class="find">${h.icon('suche')}<span class="sr">${label}</span><input name="q" type="search" placeholder="${label}" autocomplete="off" spellcheck="false" role="combobox" aria-expanded="false" aria-controls="orttreffer" aria-autocomplete="list"></label>
+export const finder = (root, label) => `<form class="ortfind" action="${root}ort/" method="get" role="search" data-root="${root}">
+  <label class="find">${icon('suche')}<span class="sr">${label}</span><input name="q" type="search" placeholder="${label}" autocomplete="off" spellcheck="false" role="combobox" aria-expanded="false" aria-controls="orttreffer" aria-autocomplete="list"></label>
   <ul id="orttreffer" role="listbox" aria-label="Orte" hidden></ul>
 </form>`;
 
-export function placeIndex(places, slugs, { h }) {
+export function placeIndex(places, slugs) {
   const states = [...new Set(places.map((p) => p.state))];
-  const link = (p) => `<a href="${slugs.get(p.code)}/">${h.esc(p.name)}</a>`;
+  const link = (p) => `<a href="${slugs.get(p.code)}/">${esc(p.name)}</a>`;
   const inState = (state) => {
     const mine = places.filter((p) => p.state === state);
     const districts = [...new Set(mine.map((p) => p.district))];
-    return districts.map((name) => { const list = mine.filter((p) => p.district === name); return `<details class="src"><summary><b>${h.esc(name)}</b><span>${de(list.length)}</span></summary><p class="towns">${list.sort((a, b) => a.name.localeCompare(b.name, 'de', { numeric: true })).map(link).join(' ')}</p></details>`; }).join('\n');
+    return districts.map((name) => { const list = mine.filter((p) => p.district === name); return `<details class="src"><summary><b>${esc(name)}</b><span>${num(list.length)}</span></summary><p class="towns">${list.sort((a, b) => a.name.localeCompare(b.name, 'de', { numeric: true })).map(link).join(' ')}</p></details>`; }).join('\n');
   };
-  return h.page({
-    title: `Offene Daten zu deiner Gemeinde | ${h.config.title}`,
+  return page({
+    title: `Offene Daten zu deiner Gemeinde | ${config.title}`,
     description: 'Für jede Gemeinde Österreichs: welche offenen Daten es gibt und was man damit herausfinden kann.',
     root: '../',
     active: 'ort',
-    body: h.sub({
+    body: sub({
       root: '../',
       title: 'Was gibt es über deine Gemeinde?',
       lede: 'Für jede Gemeinde Österreichs und jeden Wiener Bezirk: welche offenen Daten es gibt, was fehlt und welche Fragen man damit beantworten kann.',
-      links: h.LINKS([['Auf der Karte suchen', '../atlas/']]),
+      links: LINKS([['Auf der Karte suchen', '../atlas/']]),
       cls: 'place',
-      body: `${h.section('suche', 'Ort suchen', finder(h, '../', 'Name der Gemeinde'))}
-${states.map((s) => h.section(slugify(s), h.esc(s), inState(s))).join('\n')}
-<script src="${h.asset('../', 'ort.js')}" type="module"></script>`,
+      body: `${section('suche', 'Ort suchen', finder('../', 'Name der Gemeinde'))}
+${states.map((s) => section(slugify(s), esc(s), inState(s))).join('\n')}
+<script src="${asset('../', 'ort.js')}" type="module"></script>`,
     }),
   });
 }
