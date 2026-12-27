@@ -30,6 +30,8 @@ keywords:
   - open-meteo
   - home integration
   - salzburg
+builds_on:
+  - open-meteo
 provenance:
   source: github
   generated: llm

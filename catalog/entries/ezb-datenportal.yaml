@@ -1,0 +1,46 @@
+id: ezb-datenportal
+name: "EZB-Datenportal: Zinsen, Inflation, Wechselkurse"
+type: api
+summary: "Statistiken der Europäischen Zentralbank mit eigenen Reihen für Österreich: Zinsen für Wohnkredite und Einlagen, harmonisierte Inflation je Warengruppe und die täglichen Referenzkurse des Euro."
+provider:
+  name: Europäische Zentralbank
+  level: eu
+commercial: false
+urls:
+  home: https://data.ecb.europa.eu/
+  docs: https://data.ecb.europa.eu/help/api/overview
+api:
+  endpoint: https://data-api.ecb.europa.eu/service/data/{Datensatz}/{Reihe}?format=csvdata
+  test: https://data-api.ecb.europa.eu/service/data/EXR/D.USD.EUR.SP00.A?lastNObservations=2&format=csvdata
+  note: "Österreich hat in der Reihe das Kürzel AT. format=csvdata liefert CSV, jsondata JSON."
+  evidence:
+    kind: official
+    url: https://data.ecb.europa.eu/help/api/overview
+access:
+  auth: none
+  license: "Nutzung mit Quellenangabe EZB"
+  formats:
+    - CSV
+    - JSON
+    - XML
+region: AT
+tags:
+  - wirtschaft
+  - finanzen
+  - statistik
+  - eu
+keywords:
+  - interest rates
+  - kreditzinsen
+  - wohnkredit
+  - hypothekarzinsen
+  - inflation
+  - hvpi
+  - exchange rates
+  - wechselkurse
+  - leitzins
+  - ecb
+provenance:
+  source: seed
+  generated: llm
+  added: 2026-12-28

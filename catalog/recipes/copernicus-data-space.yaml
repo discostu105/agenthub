@@ -1,0 +1,17 @@
+calls:
+  - name: Wolkenarme Bilder eines Gebiets
+    url: https://stac.dataspace.copernicus.eu/v1/search?collections=sentinel-2-l2a&bbox={gebiet}&datetime={von}T00:00:00Z/{bis}T23:59:59Z&filter-lang=cql2-text&filter=eo:cloud_cover%3C{wolken}&limit={anzahl}
+    params:
+      gebiet: { hint: "West, Süd, Ost, Nord in Grad.", example: "16.2,48.1,16.5,48.3" }
+      von: { hint: Erster Tag., example: "2026-07-01" }
+      bis: { hint: Letzter Tag., example: "2026-07-31" }
+      wolken: { hint: Höchster Anteil an Wolken in Prozent., example: 20 }
+      anzahl: { hint: Zahl der Bilder., example: 3 }
+    returns:
+      features: Bilder mit Aufnahmezeit, Wolkenanteil und den Dateien unter assets
+      links: rel next führt zur nächsten Seite
+    expect: [features, links]
+pitfalls:
+  - "Die Dateien unter assets beginnen mit s3://. Dafür braucht es ein Konto und Zugangsschlüssel."
+  - Der Wolkenanteil gilt für das ganze Bild mit rund 100 Kilometern Seitenlänge und nicht für das gesuchte Gebiet.
+  - Ein Ort kann in mehreren Kacheln liegen, dann kommt derselbe Überflug mehrmals.

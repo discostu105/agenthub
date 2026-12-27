@@ -1,0 +1,21 @@
+calls:
+  - name: Österreichische Gesetze zur Umsetzung einer Richtlinie
+    url: https://publications.europa.eu/webapi/rdf/sparql?format=application%2Fsparql-results%2Bjson&query=PREFIX%20cdm%3A%20%3Chttp%3A%2F%2Fpublications.europa.eu%2Fontology%2Fcdm%23%3E%20SELECT%20DISTINCT%20%3Fcelex%20%3Ftitel%20%3Fris%20WHERE%20%7B%20%3Fr%20cdm%3Aresource_legal_id_celex%20%22{celex}%22%5E%5E%3Chttp%3A%2F%2Fwww.w3.org%2F2001%2FXMLSchema%23string%3E%20.%20%3Fm%20cdm%3Ameasure_national_implementing_implements_resource_legal%20%3Fr%20%3B%20cdm%3Ameasure_national_implementing_implemented_by_country%20%3Chttp%3A%2F%2Fpublications.europa.eu%2Fresource%2Fauthority%2Fcountry%2FAUT%3E%20%3B%20cdm%3Aresource_legal_id_celex%20%3Fcelex%20.%20OPTIONAL%20%7B%20%3Fm%20cdm%3Aeli%20%3Fris%20%7D%20OPTIONAL%20%7B%20%3Fe%20cdm%3Aexpression_belongs_to_work%20%3Fm%20%3B%20cdm%3Aexpression_title%20%3Ftitel%20%7D%20%7D%20LIMIT%20200
+    params:
+      celex: { hint: "CELEX-Nummer der Richtlinie: 3, Jahr, L, vierstellige Nummer.", example: 32019L1024 }
+    returns:
+      results: "unter bindings je Gesetz: celex, titel und, wenn gemeldet, ris mit dem Link ins RIS"
+    expect: [results]
+  - name: Neueste Entscheidungen der EU-Gerichte mit Herkunft Österreich
+    url: https://publications.europa.eu/webapi/rdf/sparql?format=application%2Fsparql-results%2Bjson&query=PREFIX%20cdm%3A%20%3Chttp%3A%2F%2Fpublications.europa.eu%2Fontology%2Fcdm%23%3E%20SELECT%20%3Fcelex%20%3Fdatum%20%3Ftitel%20WHERE%20%7B%20%3Fw%20cdm%3Acase-law_originates_in_country%20%3Chttp%3A%2F%2Fpublications.europa.eu%2Fresource%2Fauthority%2Fcountry%2FAUT%3E%20%3B%20cdm%3Aresource_legal_id_celex%20%3Fcelex%20%3B%20cdm%3Awork_date_document%20%3Fdatum%20.%20%3Fe%20cdm%3Aexpression_belongs_to_work%20%3Fw%20%3B%20cdm%3Aexpression_uses_language%20%3Chttp%3A%2F%2Fpublications.europa.eu%2Fresource%2Fauthority%2Flanguage%2FDEU%3E%20%3B%20cdm%3Aexpression_title%20%3Ftitel%20%7D%20ORDER%20BY%20DESC%28%3Fdatum%29%20LIMIT%20{anzahl}
+    params:
+      anzahl: { hint: Zahl der Treffer., example: 10 }
+    returns:
+      results: "unter bindings je Dokument: celex, datum und titel"
+    expect: [results]
+pitfalls:
+  - "Den Text eines Rechtsakts gibt https://publications.europa.eu/resource/celex/32019L1024 zurück, aber nur mit den Kopfzeilen Accept: application/xhtml+xml und Accept-Language: de. Ohne sie kommen mehrere Megabyte Metadaten."
+  - Die Umsetzung melden die Staaten selbst. Fehlt ein Gesetz, heißt das nicht, dass es keines gibt.
+  - "Der geltende Text eines österreichischen Gesetzes steht im RIS, siehe den Eintrag ris-ogd."
+  - "Unter der CELEX-Nummer steht die ursprüngliche Fassung ohne spätere Änderungen."
+  - Die Website eur-lex.europa.eu wehrt automatische Aufrufe ab. Deshalb die Adressen unter publications.europa.eu verwenden.

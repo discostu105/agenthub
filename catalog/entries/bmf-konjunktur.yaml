@@ -26,6 +26,8 @@ keywords:
   - gdp
   - interest rates
   - dashboard
+builds_on:
+  - ezb-datenportal
 provenance:
   source: seed
   generated: llm

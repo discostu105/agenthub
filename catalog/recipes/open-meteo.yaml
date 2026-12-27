@@ -1,0 +1,30 @@
+calls:
+  - name: Vorhersage für einen Punkt
+    url: https://api.open-meteo.com/v1/forecast?latitude={breite}&longitude={laenge}&daily={werte}&timezone=Europe%2FVienna&forecast_days={tage}&models={modell}
+    params:
+      breite: { hint: "Geografische Breite, etwa aus resolve_place.", example: 48.21 }
+      laenge: { hint: Geografische Länge., example: 16.37 }
+      werte: { hint: Tageswerte mit Beistrich., example: "temperature_2m_max,precipitation_sum" }
+      tage: { hint: 1 bis 16., example: 3 }
+      modell: { hint: "best_match wählt selbst, geosphere_seamless nimmt das Modell der GeoSphere Austria.", example: geosphere_seamless }
+    returns:
+      daily: Tage unter time und je Wert eine gleich lange Liste
+      daily_units: Einheiten
+      elevation: Seehöhe in Metern
+    expect: [daily, daily_units, elevation]
+  - name: Wetter an vergangenen Tagen
+    url: https://archive-api.open-meteo.com/v1/archive?latitude={breite}&longitude={laenge}&start_date={von}&end_date={bis}&daily=temperature_2m_max,precipitation_sum&timezone=Europe%2FVienna
+    params:
+      breite: { hint: Geografische Breite., example: 47.27 }
+      laenge: { hint: Geografische Länge., example: 11.39 }
+      von: { hint: Erster Tag., example: "1950-07-01" }
+      bis: { hint: Letzter Tag., example: "1950-07-02" }
+    returns:
+      daily: Tage unter time und je Wert eine gleich lange Liste
+      daily_units: Einheiten
+    expect: [daily, daily_units]
+pitfalls:
+  - Der Gratiszugang ist nur für nichtkommerzielle Zwecke. Dazu zählen laut Anbieter keine Angebote mit Werbung oder Abo.
+  - "Archivwerte sind berechnet und nicht gemessen. Messwerte von Stationen hat der Eintrag geosphere-data-hub."
+  - Im Gebirge weicht die Seehöhe des Rasterpunkts vom Ort ab. elevation in der Antwort zeigt sie, mit dem Parameter elevation lässt sie sich vorgeben.
+  - Die Lizenz verlangt einen Link auf Open-Meteo neben den angezeigten Daten.

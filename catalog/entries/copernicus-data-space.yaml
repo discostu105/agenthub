@@ -1,0 +1,45 @@
+id: copernicus-data-space
+name: "Copernicus: Satellitenbilder der Sentinel-Satelliten"
+type: api
+summary: "Satellitenbilder des EU-Programms Copernicus, die ganz Österreich alle paar Tage erfassen. Etwa für Landwirtschaft, Wald, Schnee und Überschwemmungen. Suche ohne Anmeldung, Herunterladen mit kostenlosem Konto."
+provider:
+  name: Copernicus Data Space Ecosystem
+  level: eu
+commercial: false
+urls:
+  home: https://dataspace.copernicus.eu/
+  docs: https://documentation.dataspace.copernicus.eu/APIs/STAC.html
+api:
+  endpoint: https://stac.dataspace.copernicus.eu/v1/search
+  test: https://stac.dataspace.copernicus.eu/v1/search?collections=sentinel-2-l2a&bbox=16.2,48.1,16.5,48.3&limit=1
+  note: "Die Suche nach Bildern geht ohne Anmeldung. Zum Herunterladen braucht es ein kostenloses Konto. bbox ist West, Süd, Ost, Nord."
+  evidence:
+    kind: official
+    url: https://documentation.dataspace.copernicus.eu/APIs/STAC.html
+access:
+  auth: none
+  license: "frei nutzbar, siehe Sentinel Legal Notice"
+  formats:
+    - JSON
+    - GeoTIFF
+    - JPEG 2000
+region: AT
+tags:
+  - satellitenbilder
+  - geodaten
+  - umwelt
+  - landwirtschaft
+keywords:
+  - sentinel-2
+  - sentinel-1
+  - satellite imagery
+  - remote sensing
+  - fernerkundung
+  - stac
+  - ndvi
+  - hochwasser
+  - schnee
+provenance:
+  source: seed
+  generated: llm
+  added: 2026-12-28

@@ -1,0 +1,40 @@
+id: opensky-network
+name: "OpenSky Network: Flugzeuge über Österreich"
+type: api
+summary: "Aktuelle Positionen, Höhe und Geschwindigkeit der Flugzeuge über Österreich, gesammelt von freiwilligen Empfangsstationen. Ohne Anmeldung nutzbar, für Forschung und nichtkommerzielle Zwecke."
+provider:
+  name: OpenSky Network
+  level: forschung
+commercial: false
+urls:
+  home: https://opensky-network.org/
+  docs: https://openskynetwork.github.io/opensky-api/rest.html
+  probe: https://openskynetwork.github.io/opensky-api/rest.html
+api:
+  endpoint: https://opensky-network.org/api/states/all?lamin=46.37&lomin=9.53&lamax=49.02&lomax=17.16
+  note: "Der Ausschnitt deckt Österreich ab. Ohne Konto 400 Abfragen am Tag. Aufrufe aus großen Rechenzentren werden zum Teil gesperrt."
+  evidence:
+    kind: official
+    url: https://openskynetwork.github.io/opensky-api/rest.html
+access:
+  auth: none
+  license: "nur nichtkommerziell, sonst Anfrage nötig"
+  formats:
+    - JSON
+region: AT
+tags:
+  - flugverkehr
+  - verkehr
+  - echtzeit
+keywords:
+  - aircraft
+  - ads-b
+  - flights
+  - flugzeuge
+  - flughafen wien
+  - fluglärm
+  - air traffic
+provenance:
+  source: seed
+  generated: llm
+  added: 2026-12-28

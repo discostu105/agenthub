@@ -17,6 +17,8 @@ tags:
   - landwirtschaft
   - fernerkundung
   - prognose
+builds_on:
+  - copernicus-data-space
 provenance:
   source: github
   generated: llm

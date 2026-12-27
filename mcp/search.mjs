@@ -103,7 +103,13 @@ export function buildIndex(items, resources, places) {
     }
   });
   return {
-    docs: items.map((e) => ({ ...brief(e), ai: e.ai || undefined, land: e.land, place: e.place })),
+    docs: items.map((e) => ({
+      ...brief(e),
+      ai: e.ai || undefined,
+      land: e.land,
+      place: e.place,
+      eu: e.provider.level === 'eu' || undefined,
+    })),
     places: Object.fromEntries(Object.entries(places).map(([name, { land }]) => [name, { land }])),
     vocab: Object.fromEntries([...vocab].sort(([a], [b]) => (a < b ? -1 : 1)).map(([word, { d, r }]) => [word, [[...d].flat(), r]])),
   };
@@ -135,6 +141,8 @@ const phrases = [...new Set([...meanings.keys(), ...software])]
   .sort((a, b) => b.length - a.length);
 
 const TYPE_WEIGHT = { api: 1.5, 'data-service': 1.4 };
+// European sources complete the national ones. Where both fit equally well, the national one comes first.
+const EU_WEIGHT = 0.75;
 const STATUS_WEIGHT = { down: 0.5, degraded: 0.6, moved: 0.6 };
 
 // Looks up words and parts of words. All words stand in one string, because a search in it is far quicker than a loop.
@@ -385,7 +393,7 @@ export function createSearch({ docs, places, vocab }) {
     const { terms, place, placeTerms, wantsSoftware } = read(query);
     const allowed = (doc) =>
       (!type || (type === 'building-block' ? doc.reuse : doc.type === type)) && (!ai_only || doc.ai) && (!auth || doc.auth === auth);
-    const quality = (doc) => (STATUS_WEIGHT[doc.status] ?? 1) * (1 + doc.score / 200);
+    const quality = (doc) => (STATUS_WEIGHT[doc.status] ?? 1) * (doc.eu ? EU_WEIGHT : 1) * (1 + doc.score / 200);
     let ranked;
     if (terms.length) {
       const named = placeTerms.length ? rank(placeTerms, inEntries, docs.length) : new Map();

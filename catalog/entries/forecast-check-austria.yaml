@@ -31,6 +31,8 @@ keywords:
   - icon
   - open-meteo
   - temperature error
+builds_on:
+  - open-meteo
 provenance:
   source: github
   generated: llm

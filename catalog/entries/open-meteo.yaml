@@ -1,0 +1,43 @@
+id: open-meteo
+name: "Open-Meteo: Wettermodelle und Wetterarchiv"
+type: api
+summary: "Wettervorhersagen vieler Modelle für jeden Punkt in Österreich, auch das der GeoSphere Austria, und stündliche Werte zurück bis 1940. Als JSON ohne Schlüssel, gratis nur für nichtkommerzielle Zwecke."
+provider:
+  name: Open-Meteo
+  level: unternehmen
+commercial: false
+urls:
+  home: https://open-meteo.com/
+  docs: https://open-meteo.com/en/docs
+api:
+  endpoint: https://api.open-meteo.com/v1/forecast?latitude={Breite}&longitude={Länge}&hourly=temperature_2m&timezone=Europe/Vienna
+  test: https://api.open-meteo.com/v1/forecast?latitude=48.21&longitude=16.37&daily=temperature_2m_max,precipitation_sum&timezone=Europe%2FVienna&forecast_days=2
+  note: "Gratis nur nichtkommerziell, bis 10.000 Aufrufe am Tag. Vergangene Tage liefert archive-api.open-meteo.com."
+  evidence:
+    kind: official
+    url: https://open-meteo.com/en/docs
+access:
+  auth: none
+  license: "CC BY 4.0, gratis nur nichtkommerziell"
+  formats:
+    - JSON
+    - CSV
+region: AT
+tags:
+  - wetter
+  - klima
+  - vorhersage
+  - umwelt
+keywords:
+  - weather forecast
+  - historical weather
+  - wetterarchiv
+  - wettermodelle
+  - temperatur
+  - niederschlag
+  - ecmwf
+  - icon
+provenance:
+  source: seed
+  generated: llm
+  added: 2026-12-28

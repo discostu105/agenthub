@@ -1,0 +1,33 @@
+calls:
+  - name: Zinsen für neue Wohnkredite in Österreich
+    url: https://data-api.ecb.europa.eu/service/data/MIR/M.AT.B.A2C.AM.R.A.2250.EUR.N?lastNObservations={monate}&format=csvdata
+    params:
+      monate: { hint: Zahl der letzten Monate., example: 12 }
+    returns:
+      TIME_PERIOD: Monat
+      OBS_VALUE: Zinssatz in Prozent im Jahr
+      TITLE_COMPL: genaue Beschreibung der Reihe
+    expect_text: MIR.M.AT
+  - name: Inflation in Österreich nach Warengruppe
+    url: https://data-api.ecb.europa.eu/service/data/HICP/M.AT.N.{gruppe}.4D0.ANR?lastNObservations={monate}&format=csvdata
+    params:
+      gruppe: { hint: "000000 alles, 010000 Nahrungsmittel und alkoholfreie Getränke.", example: "000000" }
+      monate: { hint: Zahl der letzten Monate., example: 12 }
+    returns:
+      TIME_PERIOD: Monat
+      OBS_VALUE: Veränderung zum Vorjahr in Prozent
+    expect_text: HICP.M.AT
+  - name: Referenzkurs des Euro
+    url: https://data-api.ecb.europa.eu/service/data/EXR/D.{waehrung}.EUR.SP00.A?lastNObservations={tage}&format=csvdata
+    params:
+      waehrung: { hint: Kürzel der Währung., example: USD }
+      tage: { hint: Zahl der letzten Handelstage., example: 5 }
+    returns:
+      TIME_PERIOD: Tag
+      OBS_VALUE: so viele Einheiten der Währung kostet ein Euro
+    expect_text: EXR.D
+pitfalls:
+  - "Die Inflation steht im Datensatz HICP. Der alte Datensatz ICP antwortet weiter, bekommt aber keine neuen Monate."
+  - Eine Reihe, die es nicht gibt, liefert 404 mit „No Series was returned“.
+  - An Wochenenden und Feiertagen gibt es keinen Referenzkurs.
+  - Der harmonisierte Index weicht vom nationalen Verbraucherpreisindex der Statistik Austria ab. Mietverträge verwenden meist den nationalen.

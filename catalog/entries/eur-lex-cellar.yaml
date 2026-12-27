@@ -1,0 +1,47 @@
+id: eur-lex-cellar
+name: "EUR-Lex: EU-Recht mit Bezug zu Österreich"
+type: api
+summary: "Rechtsakte und Urteile der EU auf Deutsch, per Abfrage ohne Anmeldung. Zeigt, mit welchen Bundes- und Landesgesetzen Österreich eine Richtlinie umgesetzt hat, und Entscheidungen der EU-Gerichte mit Herkunft Österreich."
+provider:
+  name: Amt für Veröffentlichungen der EU
+  level: eu
+commercial: false
+urls:
+  home: https://eur-lex.europa.eu/homepage.html?locale=de
+  docs: https://op.europa.eu/de/web/eu-vocabularies/cellar
+api:
+  endpoint: https://publications.europa.eu/webapi/rdf/sparql
+  test: https://publications.europa.eu/webapi/rdf/sparql?format=application%2Fsparql-results%2Bjson&query=SELECT%20%3Fp%20%3Fo%20WHERE%20%7B%20%3Chttp%3A%2F%2Fpublications.europa.eu%2Fresource%2Fauthority%2Fcountry%2FAUT%3E%20%3Fp%20%3Fo%20%7D%20LIMIT%203
+  note: "SPARQL-Abfrage der Datenbank Cellar hinter EUR-Lex. Texte gibt es unter publications.europa.eu/resource/celex/ mit der CELEX-Nummer und den Kopfzeilen Accept und Accept-Language."
+  evidence:
+    kind: official
+    url: https://op.europa.eu/de/web/eu-vocabularies/cellar
+access:
+  auth: none
+  license: "frei weiterverwendbar (Beschluss 2011/833/EU)"
+  formats:
+    - JSON
+    - XML
+    - HTML
+    - PDF
+region: AT
+tags:
+  - recht
+  - eu
+  - gesetze
+  - gerichte
+keywords:
+  - eu law
+  - eur-lex
+  - richtlinie
+  - verordnung
+  - eugh
+  - celex
+  - umsetzung
+  - directive
+  - transposition
+  - sparql
+provenance:
+  source: seed
+  generated: llm
+  added: 2026-12-28

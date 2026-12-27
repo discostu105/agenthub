@@ -108,6 +108,7 @@ Die Suche (`mcp/search.mjs`) versteht ganze Fragen auf Deutsch und Englisch. Der
 
 - Fehlt ein Wort, sinkt der Rang, der Treffer bleibt. Seltene Wörter zählen mehr.
 - Übersetzungen und Synonyme stehen in `mcp/words.mjs`, Suchwörter je Eintrag im Feld `keywords`. Zusammengesetzte Wörter werden zerlegt.
+- Europäische und weltweite Quellen kommen in den Katalog, wenn sie nachweislich Werte für Österreich haben, die es national nicht gleich gut gibt, oder ein Projekt im Katalog darauf aufbaut. Zugang und Lizenz müssen geprüft sein. Quellen der EU stehen in der Suche hinter gleich guten nationalen.
 - Orte verschieben den Rang: Österreichweite Quellen bleiben, Einträge anderer Länder fallen zurück.
 - Jeder Treffer trägt, wie viel der Frage er abdeckt. Liegt der beste unter 0,6, meldet die Antwort `match: "weak"`, nennt die Wörter, die nirgends vorkommen, und zeigt höchstens drei Treffer.
 - `test/fixtures/questions.json` enthält Fragen, wie Agenten sie stellen. Bei jeder muss die richtige Quelle unter den ersten drei stehen. Findet die Suche etwas nicht, gehört die Frage dort hinein.

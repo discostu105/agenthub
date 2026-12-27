@@ -338,6 +338,11 @@ test('Datensatzsuche: Eurostat und Themenseiten ergänzen die österreichischen 
       query,
     );
   }
+  const found = (query) => searchCatalog(index, inside, { query }, engine).results.map((r) => r.id);
+  assert.ok(found('Inflation').indexOf('statistik-austria-ogd') < found('Inflation').indexOf('ezb-datenportal'));
+  assert.equal(found('Wohnkredit Zinsen')[0], 'ezb-datenportal');
+  assert.equal(found('Umsetzung EU-Richtlinie Österreich')[0], 'eur-lex-cellar');
+  assert.equal(found('Satellitenbilder')[0], 'copernicus-data-space');
   for (const query of questions.nothing) {
     const { match, results } = searchResources(index, inside, { query }, engine);
     assert.ok(match === 'weak' || !results.length, query);

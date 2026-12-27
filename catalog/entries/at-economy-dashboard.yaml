@@ -33,6 +33,8 @@ keywords:
   - euro area
 builds_on:
   - statistik-austria-ogd
+  - eurostat-oesterreich
+  - ezb-datenportal
 since: 2026
 provenance:
   source: github

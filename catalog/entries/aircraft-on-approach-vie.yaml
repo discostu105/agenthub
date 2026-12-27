@@ -26,6 +26,8 @@ keywords:
   - ads-b
   - flight tracking
   - vienna airport
+builds_on:
+  - opensky-network
 since: 2026
 provenance:
   source: github
