@@ -1,0 +1,34 @@
+id: geosphere-austria-weather-fuer-home-assistant
+name: GeoSphere Austria Weather für Home Assistant
+type: project
+summary: Eine HACS-Integration für Home Assistant, die Wetterdaten, Nowcast und Prognosen von GeoSphere Austria einbindet. Damit lassen sich Wetter-Entitäten, Sensoren, Luftqualität und Gewittersignale in Smart-Home-Dashboards nutzen.
+provider:
+  name: haladam
+  level: community
+commercial: false
+ai: false
+urls:
+  home: https://github.com/haladam/ha-geosphere-austria
+  repo: https://github.com/haladam/ha-geosphere-austria
+access:
+  auth: none
+  license: MIT
+region: AT
+tags:
+  - home-assistant
+  - geosphere
+  - wetter
+  - hacs
+keywords:
+  - weather
+  - forecast
+  - nowcast
+  - home assistant integration
+  - air quality
+  - thunderstorm
+  - austria weather
+  - hacs
+provenance:
+  source: github
+  generated: llm
+  added: 2026-12-27

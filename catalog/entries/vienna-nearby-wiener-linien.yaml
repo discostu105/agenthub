@@ -1,0 +1,33 @@
+id: vienna-nearby-wiener-linien
+name: vienna-nearby (维也纳附近车站 · Wiener Linien)
+type: project
+summary: Zeigt Wiener-Linien-Haltestellen in der Nähe und deren Echtzeit-Abfahrten an. Das Projekt wird lokal über einen Python-Proxy gestartet und im Browser unter 127.0.0.1 aufgerufen.
+provider:
+  name: jujuJuliazz
+  level: community
+commercial: false
+ai: false
+urls:
+  home: https://github.com/jujuJuliazz/vienna-nearby
+  repo: https://github.com/jujuJuliazz/vienna-nearby
+access:
+  auth: unknown
+region: Wien
+tags:
+  - wiener-linien
+  - öffis
+  - echtzeit
+  - wien
+keywords:
+  - vienna
+  - nearby stations
+  - departures
+  - public transport
+  - real-time
+  - wiener linien
+  - python proxy
+  - transit
+provenance:
+  source: github
+  generated: llm
+  added: 2026-12-27

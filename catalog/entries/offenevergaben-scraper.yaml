@@ -1,0 +1,36 @@
+id: offenevergaben-scraper
+name: OffeneVergaben-Scraper
+type: project
+summary: Eine PHP-Kommandozeilen-Toolchain, die Ausschreibungs-XML-Daten nach BVergG 2018 von data.gv.at abruft. Damit lassen sich Vergabedaten lokal herunterladen oder in einer MySQL-/MariaDB-Datenbank für Auswertungen sammeln.
+provider:
+  name: Forum Informationsfreiheit
+  level: community
+commercial: false
+ai: false
+urls:
+  home: https://github.com/Forum-Informationsfreiheit/OffeneVergaben-Scraper
+  repo: https://github.com/Forum-Informationsfreiheit/OffeneVergaben-Scraper
+access:
+  auth: unknown
+  license: BSD-2-Clause
+  formats:
+    - xml
+region: AT
+tags:
+  - vergaberecht
+  - open-data
+  - scraper
+  - php
+keywords:
+  - public procurement
+  - tenders
+  - austria
+  - bvergg
+  - ckan
+  - data scraper
+  - open government data
+  - xml
+provenance:
+  source: github
+  generated: llm
+  added: 2026-12-27

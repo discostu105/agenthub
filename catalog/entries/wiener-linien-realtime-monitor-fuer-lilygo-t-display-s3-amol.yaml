@@ -1,0 +1,37 @@
+id: wiener-linien-realtime-monitor-fuer-lilygo-t-display-s3-amol
+name: Wiener Linien Realtime Monitor für LilyGo T-Display S3 AMOLED
+type: project
+summary: Arduino-Firmware für das LilyGo T-Display S3 AMOLED, die Echtzeit-Abfahrten der Wiener Linien per WLAN abruft und mit großem Countdown anzeigt. Damit lässt sich ein eigener Abfahrtsmonitor für eine Haltestelle über die RBL-Nummer bauen.
+provider:
+  name: xCite1986
+  level: community
+commercial: false
+ai: false
+urls:
+  home: https://github.com/xCite1986/esp32_t-display-s3-amoled_wienerlinien_realtime
+  repo: https://github.com/xCite1986/esp32_t-display-s3-amoled_wienerlinien_realtime
+access:
+  auth: none
+  license: MIT
+  formats:
+    - JSON
+region: Wien
+tags:
+  - wiener-linien
+  - esp32
+  - abfahrtsmonitor
+  - echtzeit
+  - display
+keywords:
+  - public transport
+  - departure board
+  - vienna
+  - esp32
+  - arduino
+  - real-time
+  - rbl number
+  - microcontroller display
+provenance:
+  source: github
+  generated: llm
+  added: 2026-12-27

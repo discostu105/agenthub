@@ -1,0 +1,34 @@
+id: wienabfahrt-ios
+name: WienAbfahrt-iOS
+type: project
+summary: Inoffizielle iOS-App mit Echtzeit-Abfahrtsmonitor für die Wiener Linien, entwickelt mit SwiftUI. Sie richtet sich an Nutzerinnen und Nutzer, die Abfahrtszeiten der Wiener Öffis direkt auf dem iPhone sehen möchten.
+provider:
+  name: Andorin1985
+  level: community
+commercial: false
+ai: false
+urls:
+  home: https://github.com/Andorin1985/WienAbfahrt-iOS
+  repo: https://github.com/Andorin1985/WienAbfahrt-iOS
+access:
+  auth: unknown
+region: Wien
+tags:
+  - wiener-linien
+  - ios
+  - swiftui
+  - öffis
+  - abfahrtsmonitor
+keywords:
+  - vienna departures
+  - public transport
+  - ios app
+  - swiftui
+  - real-time departures
+  - wiener linien
+  - transit monitor
+  - iphone
+provenance:
+  source: github
+  generated: llm
+  added: 2026-12-27

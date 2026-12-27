@@ -1,0 +1,40 @@
+id: wetter-ooe-live-weather-for-upper-austria
+name: Wetter OÖ – Live Weather for Upper Austria
+type: project
+summary: Eine Flutter-App (Android, iOS, Web) zeigt Live-Messwerte aller Wetterstationen in Oberösterreich, etwa Temperatur, Wind und Niederschlag. Sie basiert auf der offenen API von GeoSphere Austria und lässt sich als Vorlage für eigene Wetter-Dashboards nutzen.
+provider:
+  name: muhammedfidann06
+  level: community
+commercial: false
+ai: false
+urls:
+  home: https://github.com/muhammedfidann06/wetter-ooe
+  repo: https://github.com/muhammedfidann06/wetter-ooe
+access:
+  auth: unknown
+  license: MIT
+  formats:
+    - json
+    - http
+region: Oberösterreich
+tags:
+  - wetter
+  - flutter
+  - geosphere
+  - open-data
+  - oberösterreich
+keywords:
+  - weather app
+  - weather stations
+  - upper austria
+  - flutter app
+  - tawes
+  - live weather
+  - geosphere austria
+  - temperature
+builds_on:
+  - geosphere-data-hub
+provenance:
+  source: github
+  generated: llm
+  added: 2026-12-27

@@ -1,0 +1,36 @@
+id: moodle-local-oer
+name: moodle-local_oer
+type: project
+summary: Moodle-Plugin, mit dem Dateien aus Kursen als Open Educational Resources für die öffentliche Nutzung freigegeben werden. Die Metadaten lassen sich als JSON über einen Pull-Service abrufen, Subplugins erweitern die Quellen, etwa um Opencast.
+provider:
+  name: Technische Universität Graz (llttugraz)
+  level: forschung
+commercial: false
+ai: false
+urls:
+  home: https://github.com/llttugraz/moodle-local_oer
+  repo: https://github.com/llttugraz/moodle-local_oer
+access:
+  auth: none
+  license: GPL-3.0
+  formats:
+    - JSON
+region: AT
+tags:
+  - moodle
+  - oer
+  - bildung
+  - hochschule
+keywords:
+  - moodle plugin
+  - open educational resources
+  - learning materials
+  - course files
+  - metadata json
+  - university
+  - graz
+  - lms
+provenance:
+  source: github
+  generated: llm
+  added: 2026-12-27

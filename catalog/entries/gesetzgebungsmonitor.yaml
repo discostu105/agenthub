@@ -1,0 +1,37 @@
+id: gesetzgebungsmonitor
+name: Gesetzgebungsmonitor
+type: project
+summary: Open-Source-Werkzeug, das Begutachtungsentwürfe, Fristen und Stellungnahmen von Bund und Ländern verfolgt und zeigt, was aus jedem Entwurf wurde. Fristen lassen sich per RSS-Feed und Kalender abonnieren.
+provider:
+  name: viewyourstate-org
+  level: community
+commercial: false
+ai: false
+urls:
+  home: https://gesetzgebungsmonitor.at
+  repo: https://github.com/viewyourstate-org/gesetzgebungsmonitor
+access:
+  auth: none
+  license: AGPL-3.0
+  formats:
+    - RSS
+    - ICS
+region: AT
+tags:
+  - gesetzgebung
+  - begutachtung
+  - transparenz
+  - open-data
+keywords:
+  - austrian legislation
+  - draft laws
+  - public consultation
+  - parliament tracker
+  - legislative monitoring
+  - eu law transposition
+  - deadlines calendar
+  - civic tech
+provenance:
+  source: github
+  generated: llm
+  added: 2026-12-27

@@ -1,0 +1,38 @@
+id: university-ai-assessment-tool
+name: University AI Assessment Tool
+type: project
+summary: Open-Source-Framework zur Bewertung und Dokumentation von KI-Systemen an Hochschulen, mit Custom-GPT-Systemprompt und Vorlagen. Dient als Vorarbeit für KI-Assessments, ersetzt aber keine DSFA.
+provider:
+  name: Peter Holubar (BOKU University Vienna)
+  level: community
+commercial: false
+ai: true
+urls:
+  home: https://github.com/pholubar/University-AI-Assessment-Tool
+  repo: https://github.com/pholubar/University-AI-Assessment-Tool
+  docs: https://github.com/pholubar/University-AI-Assessment-Tool
+access:
+  auth: none
+  license: MIT (Prompt) / CC BY 4.0 (Dokumentation)
+  formats:
+    - markdown
+region: AT
+tags:
+  - ki-governance
+  - ai-act
+  - datenschutz
+  - hochschule
+  - custom-gpt
+keywords:
+  - ai governance
+  - university
+  - higher education
+  - gdpr
+  - dsfa
+  - ai assessment
+  - eu ai act
+  - system prompt
+provenance:
+  source: github
+  generated: llm
+  added: 2026-12-27

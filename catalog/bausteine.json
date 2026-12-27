@@ -57,12 +57,9 @@
   },
   "at-ris-mcp": {
     "repo": "paragraflabs/at-ris-mcp",
-    "checked": "2026-12-26",
-    "kind": "package",
-    "command": "pip install at-ris-mcp",
-    "registry": "PyPI",
-    "page": "https://pypi.org/project/at-ris-mcp/",
-    "version": "1.1.0"
+    "checked": "2026-12-27",
+    "kind": "source",
+    "command": "git clone https://github.com/paragraflabs/at-ris-mcp.git"
   },
   "atparlpy": {
     "repo": "ralphmayr/atparlpy",
@@ -363,21 +360,15 @@
   },
   "finanzonline-databox": {
     "repo": "bitranox/finanzonline_databox",
-    "checked": "2026-12-26",
-    "kind": "package",
-    "command": "pip install finanzonline_databox",
-    "registry": "PyPI",
-    "page": "https://pypi.org/project/finanzonline_databox/",
-    "version": "1.2.29"
+    "checked": "2026-12-27",
+    "kind": "source",
+    "command": "git clone https://github.com/bitranox/finanzonline_databox.git"
   },
   "finanzonline-uid": {
     "repo": "bitranox/finanzonline_uid",
-    "checked": "2026-12-26",
-    "kind": "package",
-    "command": "pip install finanzonline_uid",
-    "registry": "PyPI",
-    "page": "https://pypi.org/project/finanzonline_uid/",
-    "version": "3.0.3"
+    "checked": "2026-12-27",
+    "kind": "source",
+    "command": "git clone https://github.com/bitranox/finanzonline_uid.git"
   },
   "fire-where": {
     "repo": "JPromi/fire-where",
@@ -544,6 +535,13 @@
     "registry": "HACS",
     "page": "https://my.home-assistant.io/redirect/hacs_repository/?owner=swagner&repository=ha-abfall-ooe&category=integration"
   },
+  "ha-austrian-air-quality": {
+    "repo": "karlrt/ha-austrian-air-quality",
+    "checked": "2026-12-27",
+    "kind": "home-assistant",
+    "registry": "HACS",
+    "page": "https://my.home-assistant.io/redirect/hacs_repository/?owner=karlrt&repository=ha-austrian-air-quality&category=integration"
+  },
   "ha-eg-austria": {
     "repo": "magicdude4eva/ha-eg-austria",
     "checked": "2026-12-26",
@@ -656,16 +654,13 @@
   },
   "iobroker-apg-info": {
     "repo": "HGlab01/ioBroker.apg-info",
-    "checked": "2026-12-26",
-    "kind": "package",
-    "command": "npm install iobroker.apg-info",
-    "registry": "npm",
-    "page": "https://www.npmjs.com/package/iobroker.apg-info",
-    "version": "0.1.36"
+    "checked": "2026-12-27",
+    "kind": "source",
+    "command": "git clone https://github.com/HGlab01/ioBroker.apg-info.git"
   },
   "iobroker-awattar": {
     "repo": "sirjojo69/ioBroker.awattar",
-    "checked": "2026-12-26",
+    "checked": "2026-12-27",
     "kind": "package",
     "command": "npm install iobroker.awattar",
     "registry": "npm",
@@ -754,7 +749,7 @@
   },
   "marktguru-cli-mcp": {
     "repo": "udondan/marktguru",
-    "checked": "2026-12-26",
+    "checked": "2026-12-27",
     "kind": "package",
     "command": "npx @udondan/marktguru",
     "registry": "npm",
@@ -777,7 +772,7 @@
   },
   "matricula-mcp": {
     "repo": "ianderso/matricula-mcp",
-    "checked": "2026-12-26",
+    "checked": "2026-12-27",
     "kind": "package",
     "command": "pip install matricula-mcp",
     "registry": "PyPI",
@@ -834,12 +829,9 @@
   },
   "mopidy-orfradio": {
     "repo": "mopidy/mopidy-orfradio",
-    "checked": "2026-12-26",
-    "kind": "package",
-    "command": "pip install mopidy-orfradio",
-    "registry": "PyPI",
-    "page": "https://pypi.org/project/mopidy-orfradio/",
-    "version": "3.0.0"
+    "checked": "2026-12-27",
+    "kind": "source",
+    "command": "git clone https://github.com/mopidy/mopidy-orfradio.git"
   },
   "muell-rush": {
     "repo": "akojif/muell-rush",
@@ -859,6 +851,13 @@
     "kind": "home-assistant",
     "registry": "HACS",
     "page": "https://my.home-assistant.io/redirect/hacs_repository/?owner=phiilu&repository=netz-noe-smartmeter&category=integration"
+  },
+  "netz-ooe-eservice": {
+    "repo": "superbox-dev/netzooe_eservice",
+    "checked": "2026-12-27",
+    "kind": "home-assistant",
+    "registry": "HACS",
+    "page": "https://my.home-assistant.io/redirect/hacs_repository/?owner=superbox-dev&repository=netzooe_eservice&category=integration"
   },
   "netznoe-smartmeterportal-api": {
     "repo": "schue30/NetzNoe-SmartmeterPortal-Api",
@@ -894,7 +893,7 @@
   },
   "oebb-mcp-server": {
     "repo": "slettmayer/oebb-mcp-server",
-    "checked": "2026-12-26",
+    "checked": "2026-12-27",
     "kind": "package",
     "command": "pip install oebb-mcp-server",
     "registry": "PyPI",
@@ -919,6 +918,12 @@
     "kind": "source",
     "command": "git clone https://github.com/r7d9Y/ubahnquiz.git"
   },
+  "oeffi-quiz-r7d9y": {
+    "repo": "r7d9Y/oeffi-quiz",
+    "checked": "2026-12-27",
+    "kind": "source",
+    "command": "git clone https://github.com/r7d9Y/oeffi-quiz.git"
+  },
   "oeffimonitor": {
     "repo": "Metalab/oeffimonitor",
     "checked": "2026-12-23",
@@ -927,12 +932,15 @@
   },
   "oenb-python-paket": {
     "repo": "franzmohr/oenb-py",
-    "checked": "2026-12-26",
-    "kind": "package",
-    "command": "pip install oenb",
-    "registry": "PyPI",
-    "page": "https://pypi.org/project/oenb/",
-    "version": "0.1.0"
+    "checked": "2026-12-27",
+    "kind": "source",
+    "command": "git clone https://github.com/franzmohr/oenb-py.git"
+  },
+  "offenevergaben": {
+    "repo": "Forum-Informationsfreiheit/OffeneVergaben",
+    "checked": "2026-12-27",
+    "kind": "source",
+    "command": "git clone https://github.com/Forum-Informationsfreiheit/OffeneVergaben.git"
   },
   "open-einsatzmonitor": {
     "repo": "maxibvh/open-einsatzmonitor",
@@ -1001,18 +1009,21 @@
   },
   "pi": {
     "repo": "earendil-works/pi",
-    "checked": "2026-12-26",
-    "kind": "package",
-    "command": "npx @earendil-works/pi-coding-agent",
-    "registry": "npm",
-    "page": "https://www.npmjs.com/package/@earendil-works/pi-coding-agent",
-    "version": "1.12.0"
+    "checked": "2026-12-27",
+    "kind": "source",
+    "command": "git clone https://github.com/earendil-works/pi.git"
   },
   "pida": {
     "repo": "a-sit/pida",
     "checked": "2026-12-26",
     "kind": "source",
     "command": "git clone https://github.com/a-sit/pida.git"
+  },
+  "pipeworx-geosphere-at": {
+    "repo": "pipeworx-io/mcp-geosphere-at",
+    "checked": "2026-12-27",
+    "kind": "source",
+    "command": "git clone https://github.com/pipeworx-io/mcp-geosphere-at.git"
   },
   "pixoo-wiener-linien": {
     "repo": "christianwirth1-sudo/Pixoo16_ESP32_Wiener_Linien",
@@ -1135,12 +1146,9 @@
   },
   "ris-mcp-server-honeyfield": {
     "repo": "Honeyfield-Org/ris-mcp-ts",
-    "checked": "2026-12-26",
-    "kind": "package",
-    "command": "npx ris-mcp-ts",
-    "registry": "npm",
-    "page": "https://www.npmjs.com/package/ris-mcp-ts",
-    "version": "1.10.0"
+    "checked": "2026-12-27",
+    "kind": "source",
+    "command": "git clone https://github.com/Honeyfield-Org/ris-mcp-ts.git"
   },
   "rksv-web-prueftool": {
     "repo": "SynCore-Systems/rksvWebPrueftool",
@@ -1395,6 +1403,12 @@
     "kind": "source",
     "command": "git clone https://github.com/imosudi/poi-map-android.git"
   },
+  "vienna-pulse-vlad-dancea": {
+    "repo": "vlad-dancea/vienna-pulse-v2",
+    "checked": "2026-12-27",
+    "kind": "source",
+    "command": "git clone https://github.com/vlad-dancea/vienna-pulse-v2.git"
+  },
   "vienna-transit-alexa": {
     "repo": "guilhermeprokisch/vienna-transit-alexa",
     "checked": "2026-12-24",
@@ -1533,6 +1547,12 @@
     "kind": "home-assistant",
     "registry": "HACS",
     "page": "https://my.home-assistant.io/redirect/hacs_repository/?owner=DarwinsBuddy&repository=WienerNetzeSmartmeter&category=integration"
+  },
+  "wienerlinien": {
+    "repo": "nandomgu/wienerlinien",
+    "checked": "2026-12-27",
+    "kind": "source",
+    "command": "git clone https://github.com/nandomgu/wienerlinien.git"
   },
   "willhaben-cli": {
     "repo": "tomLadder/willhaben-cli",

@@ -1,0 +1,37 @@
+id: forecast-check-austria
+name: Forecast Check Austria
+type: project
+summary: Vergleicht Vorhersagen dreier Wettermodelle (ECMWF IFS, GFS, ICON) von Open-Meteo für 2025 mit Stationsmessungen von GeoSphere Austria. Die reproduzierbare Python-Pipeline wertet Temperatur- und Niederschlagsfehler nach Vorhersagetag aus.
+provider:
+  name: filutas
+  level: community
+commercial: false
+ai: false
+urls:
+  home: https://github.com/filutas/forecast-check-austria
+  repo: https://github.com/filutas/forecast-check-austria
+access:
+  auth: none
+  license: MIT
+  formats:
+    - csv
+    - png
+region: AT
+tags:
+  - wetter
+  - prognose
+  - open-data
+  - python
+keywords:
+  - weather forecast
+  - forecast verification
+  - model accuracy
+  - ecmwf
+  - gfs
+  - icon
+  - open-meteo
+  - temperature error
+provenance:
+  source: github
+  generated: llm
+  added: 2026-12-27

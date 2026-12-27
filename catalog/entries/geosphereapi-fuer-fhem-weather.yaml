@@ -1,0 +1,37 @@
+id: geosphereapi-fuer-fhem-weather
+name: GeoSphereAPI für FHEM Weather
+type: project
+summary: Provider für das FHEM-Weather-Modul, der Stationsmessungen, Stunden- und Tagesprognosen, 15-Minuten-Niederschlagsnowcasts und Wetterwarnungen von GeoSphere Austria ohne API-Schlüssel abruft. Damit lassen sich österreichische Wetterdaten in FHEM-Automationen und Weblinks anzeigen.
+provider:
+  name: 50watt
+  level: community
+commercial: false
+ai: false
+urls:
+  home: https://github.com/50watt/fhem-geosphere
+  repo: https://github.com/50watt/fhem-geosphere
+access:
+  auth: none
+  license: GPL-2.0
+  formats:
+    - HTTPS
+region: AT
+tags:
+  - wetter
+  - fhem
+  - geosphere
+  - smart-home
+  - nowcast
+keywords:
+  - weather api austria
+  - fhem weather module
+  - precipitation nowcast
+  - weather warnings
+  - station observations
+  - weather forecast
+  - home automation
+  - geosphere austria
+provenance:
+  source: github
+  generated: llm
+  added: 2026-12-27

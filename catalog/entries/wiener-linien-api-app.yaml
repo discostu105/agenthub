@@ -1,0 +1,36 @@
+id: wiener-linien-api-app
+name: Wiener Linien API App
+type: project
+summary: Prototyp für Echtzeit-Abfahrten und Verspätungen der Wiener Linien, gebaut auf der Open-Data-API (ogd_realtime/monitor). Damit lassen sich Haltestellenmonitore und eine U-Bahn-Abfahrtstafel für Wien im Webbrowser umsetzen.
+provider:
+  name: Christoph Barton
+  level: community
+commercial: false
+ai: false
+urls:
+  home: https://wiener-linien-api-app.vercel.app
+  repo: https://github.com/ChristophBarton1/wiener-linien-api-app
+access:
+  auth: none
+  formats:
+    - JSON
+region: Wien
+tags:
+  - öffis
+  - wien
+  - echtzeit
+  - abfahrten
+  - wiener-linien
+keywords:
+  - vienna public transport
+  - real-time departures
+  - wiener linien
+  - departure board
+  - transit delays
+  - vienna transit
+  - open data
+  - u-bahn
+provenance:
+  source: github
+  generated: llm
+  added: 2026-12-27

@@ -1,0 +1,36 @@
+id: foehn-wetter-fuer-oesterreich
+name: Föhn – Wetter für Österreich
+type: project
+summary: Föhn ist eine werbefreie Wetter-Web-App für ganz Österreich mit Stationsmessungen, 60-Stunden-Prognose, Niederschlags-Nowcast, amtlichen Warnungen und 7-Tage-Vorschau. Sie basiert auf Daten von GeoSphere Austria und ist als statische Seite ohne Build-Schritt lauffähig.
+provider:
+  name: fordpepper
+  level: community
+commercial: false
+ai: false
+urls:
+  home: https://fordpepper.github.io/foehn/
+  repo: https://github.com/fordpepper/foehn
+access:
+  auth: none
+  license: MIT
+region: AT
+tags:
+  - wetter
+  - geosphere
+  - open-data
+  - weather
+keywords:
+  - weather forecast
+  - austria
+  - nowcast
+  - weather warnings
+  - weather stations
+  - open data
+  - weather app
+  - precipitation
+builds_on:
+  - geosphere-data-hub
+provenance:
+  source: github
+  generated: llm
+  added: 2026-12-27

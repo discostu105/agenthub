@@ -251,6 +251,13 @@
     "text": "[\n  {\n    \"id\": \"a8827fbc-587a-48b6-8fc9-25a1c9cf2f25\",\n    \"startDate\": \"2027-01-01\",\n    \"endDate\": \"2027-01-01\",\n    \"type\": \"Public\",\n    \"name\": [\n      {\n        \"language\": \"DE\",\n        \"text\": \"Neujahr\"\n      }\n    ],\n    \"regionalScope\": \"National\",\n    \"temporalScope\": \"FullDay\",\n    \"nationwide\": true\n  },\n  {\n    \"id\": \"886497b4-fac6-4ba5-a125-5dc21722866c\",\n    \"startDate\": \"2027-01-06\",\n    \"endDate\": \"2027-01-06\",\n    \"type\": \"Public\",\n    \"name\": [\n      {\n        \"language\": \"DE\",",
     "cut": true
   },
+  "openstreetmap-oesterreich": {
+    "url": "https://overpass-api.de/api/status",
+    "fetched": "2026-12-27T10:31:59.175Z",
+    "format": "Text",
+    "text": "Connected as: 0\nCurrent time: 2026-12-27T10:32:00Z\nData timestamp: 2026-12-27T10:30:08Z\nRate limit: 0\n58 slots available now.\nQueries served: 3513043\nUptime: 151296 seconds",
+    "cut": false
+  },
   "operation-point": {
     "url": "https://api.operation-point.jpromi.com/firedepartment/list?q=Linz&limit=1",
     "fetched": "2026-12-21T20:50:46.384Z",
@@ -326,6 +333,13 @@
     "fetched": "2026-12-21T20:50:46.384Z",
     "format": "XML",
     "text": "<?xml version=\"1.0\" encoding=\"UTF-8\" standalone=\"yes\"?>\n<tuvienna xmlns=\"https://tiss.tuwien.ac.at/api/schemas/course/v10\" xmlns:ns2=\"https://tiss.tuwien.ac.at/api/schemas/i18n/v10\" xmlns:ns3=\"https://tiss.tuwien.ac…\n<course>\n<courseNumber>185A91</courseNumber>\n<semesterCode>2026W</semesterCode>\n<courseType>VU</courseType>\n<title>\n<ns2:de>Einführung in die Programmierung 1</ns2:de>\n<ns2:en>Introduction to Programming 1</ns2:en>\n</title>\n<objective>\n<ns2:de>&lt;p&gt;Nach positiver Absolvierung der Lehrveranstaltung sind Studierende in der Lage&lt;/p&gt;&#13;\n&lt;ul&gt;&#13;\n&lt;li&gt;wichtige Konzepte einer aktuellen alltagstauglichen Programmiersprache zu beschreiben&lt;/li&gt;&#13;\n&lt;li&gt;Inhalte natürlichsprachiger Programmieraufgaben in ausführbare kleine Programme umzusetzen&lt;/li&gt;&#13;\n&lt;li&gt;Vorgehensweisen und Werkzeuge beim Programmieren anzuwenden&lt;/li&gt;&#13;\n&lt;li&gt;ausgewählte Algorithmen zu implementieren und zu analysieren&lt;/li&gt;&#13;\n&lt;/ul&gt;</ns2:de>\n<ns2:en>&lt;p&gt;After successful completion of the course, students are able to&lt;/p&gt;&#13;\n&lt;ul&gt;&#13;",
+    "cut": true
+  },
+  "umgebungslaerm-oesterreich": {
+    "url": "https://gis.lfrz.gv.at/api/geodata/i000804/ogc/features/v1/collections/i000804:laerm_2022_strasse_lden/items?f=application/json&limit=1&bbox=14.28,48.30,14.29,48.31",
+    "fetched": "2026-12-27T10:31:59.175Z",
+    "format": "JSON",
+    "text": "{\n  \"type\": \"FeatureCollection\",\n  \"features\": [\n    {\n      \"type\": \"Feature\",\n      \"id\": \"laerm_2022_strasse_lden.105663\",\n      \"geometry\": {\n        \"type\": \"Polygon\",\n        \"coordinates\": [\n          \"…\"\n        ]\n      },\n      \"geometry_name\": \"geom\",\n      \"properties\": {\n        \"measuretime_beginposition\": null,\n        \"measuretime_endposition\": null,\n        \"category\": \"Lden5559\",\n        \"source\": \"majorRoadsIncludingAgglomeration\"\n      },\n      \"bbox\": [\n        14.27936503,\n        48.3080402,\n        14.27988188,\n        48.30829867",
     "cut": true
   },
   "umweltbundesamt-ozon": {

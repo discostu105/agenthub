@@ -1,0 +1,36 @@
+id: wienerlinienmonitor-jananica
+name: WienerLinienMonitor
+type: project
+summary: Ein Raspberry-Pi-Projekt, das die ungefähren Positionen der Wiener U-Bahn-Züge als LED-Karte live darstellt. Es fragt die Echtzeit-Abfahrten der Wiener Linien ab und berechnet daraus den LED-Zustand je Station und Richtung.
+provider:
+  name: jananica
+  level: community
+commercial: false
+ai: false
+urls:
+  home: https://github.com/jananica/WienerLinienMonitor
+  repo: https://github.com/jananica/WienerLinienMonitor
+access:
+  auth: none
+  license: GPL-3.0
+  formats:
+    - json
+region: Wien
+tags:
+  - raspberry-pi
+  - u-bahn
+  - echtzeit
+  - led
+keywords:
+  - vienna metro
+  - raspberry pi
+  - led map
+  - real-time departures
+  - wiener linien
+  - u-bahn live map
+  - public transport
+  - led display
+provenance:
+  source: github
+  generated: llm
+  added: 2026-12-27

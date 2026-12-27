@@ -198,5 +198,25 @@
   "https://github.com/py-Alti/geosphere_weather-app": {
     "reason": "Modell: Abschlussprojekt eines Diplomlehrgangs (Hausarbeit-Charakter), kein eigenständiges Werkzeug oder Datenangebot",
     "date": "2026-12-26"
+  },
+  "https://github.com/gvbree/wiener-linien-streaming": {
+    "reason": "Modell: Persönliches Lern- und Demoprojekt (Kafka-Streaming-Tutorial) ohne eigenständigen Mehrwert als Catalog-Eintrag",
+    "date": "2026-12-27"
+  },
+  "https://github.com/matheus-erthal/hlib": {
+    "reason": "Modell: Kein klarer Österreich-Bezug: Die Bibliothek unterstützt Portale aus Brasilien, den USA, Großbritannien und weiteren Ländern; data.gv.at wird nur als nicht integriertes Portal erwähnt.",
+    "date": "2026-12-27"
+  },
+  "https://github.com/NoGoitisme/wl-echtzeit": {
+    "reason": "Modell: Persönliches Experimentierprojekt ohne klar beschriebenen Funktionsumfang; die Quelle beschreibt nur ein kleines Skript zum CSV-Download und Parsen, das für einen Katalogeintrag zu dünn ist.",
+    "date": "2026-12-27"
+  },
+  "https://github.com/Sheldan/Sissi": {
+    "reason": "Modell: Source too thin: only a one-line description of a custom Discord bot for the Austria Discord server, with no stated features or functionality to describe truthfully.",
+    "date": "2026-12-27"
+  },
+  "https://github.com/aaditya-data/public-dataset": {
+    "reason": "Modell: Generic international dataset list with no clear relation to Austria; not an Austrian software project, API or data service.",
+    "date": "2026-12-27"
   }
 }

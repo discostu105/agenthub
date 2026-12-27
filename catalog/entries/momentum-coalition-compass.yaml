@@ -1,0 +1,37 @@
+id: momentum-coalition-compass
+name: Momentum Coalition Compass
+type: project
+summary: Webanwendung zur Auswertung und Visualisierung von Daten des politischen Fragebogens wahlkabine.at, unter anderem mit Venn-Diagrammen. Einzelne Wahl-Venn-Diagramme lassen sich als eingebettetes Widget auf anderen Websites einbinden.
+provider:
+  name: Arthouse mit Momentum Institut
+  level: community
+commercial: false
+ai: false
+urls:
+  home: https://momentum-institut.at/koalitions-kompass/
+  repo: https://github.com/madebyarthouse/momentum-coalition-compass
+access:
+  auth: none
+  license: AGPL-3.0
+  formats:
+    - JSON
+region: AT
+tags:
+  - politik
+  - wahlen
+  - visualisierung
+  - fragebogen
+  - venn-diagramm
+keywords:
+  - election data
+  - political questionnaire
+  - venn diagram
+  - data visualization
+  - coalition
+  - voting advice
+  - embed widget
+  - react app
+provenance:
+  source: github
+  generated: llm
+  added: 2026-12-27
