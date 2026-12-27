@@ -206,6 +206,9 @@ const KIND_LABEL = {
   endpoint: ['Endpunkt', 'Endpunkte'],
   layer: ['Ebene', 'Ebenen'],
   dataset: ['Datensatz', 'Datensätze'],
+  table: ['Tabelle', 'Tabellen'],
+  page: ['Themenseite', 'Themenseiten'],
+  publication: ['Publikation', 'Publikationen'],
   publisher: ['Herausgeber', 'Herausgeber'],
 };
 
@@ -228,7 +231,7 @@ function resourcesSection(e, pageOf) {
       const meta = [(r.formats ?? []).join(', '), r.updated ? `aktualisiert ${dateDe(r.updated)}` : ''].filter(Boolean).join(', ');
       return `<li data-text="${esc([r.name, r.title, r.description].filter(Boolean).join(' ').toLowerCase())}">
       <span class="rtitle">${town ? `<a href="../../ort/${town}/">${label}</a>` : r.url ? `<a href="${esc(r.url)}" rel="noopener">${label}</a>` : label}</span>
-      ${r.title && r.name && r.kind !== 'dataset' && r.kind !== 'publisher' ? `<code>${esc(r.name)}</code>` : ''}
+      ${r.title && r.name && !['dataset', 'publisher', 'page', 'publication'].includes(r.kind) ? `<code>${esc(r.name)}</code>` : ''}
       ${r.description && r.description !== r.title ? `<p>${town && r.url ? `<a href="${esc(r.url)}" rel="noopener">${esc(r.description)}</a>` : esc(r.description)}</p>` : ''}
       ${meta ? `<span class="rmeta">${esc(meta)}</span>` : ''}
     </li>`;

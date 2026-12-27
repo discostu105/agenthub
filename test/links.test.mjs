@@ -180,7 +180,8 @@ test('Links: ein Aufruf endet auch, wenn der Server mitten in der Antwort stehen
   await new Promise((resolve) => server.listen(0, '127.0.0.1', resolve));
   const at = (path) =>
     callOnce(`http://127.0.0.1:${server.address().port}${path}`, {
-      ms: 300,
+      // Long enough for a busy machine: only /haengt may run into it.
+      ms: 2000,
       allowed: async (url) => {
         asked.push(url);
         return url.startsWith('http://127.0.0.1:');

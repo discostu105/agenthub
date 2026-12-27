@@ -36,6 +36,8 @@ import {
   normalizePublisher,
   mergePublishers,
   publisherResources,
+  parseEurostat,
+  readPages,
 } from '../scripts/describe.mjs';
 
 const entries = loadEntries().map((l) => l.entry);
@@ -336,6 +338,61 @@ test('describe: WFS, WMS and WMTS layers', () => {
   const wmts =
     '<Capabilities><Contents><Layer><ows:Title xmlns:ows="o">Geoland Basemap</ows:Title><ows:Identifier xmlns:ows="o">geolandbasemap</ows:Identifier></Layer></Contents></Capabilities>';
   assert.deepEqual(parseWmts(wmts), [{ kind: 'layer', name: 'geolandbasemap', title: 'Geoland Basemap' }]);
+});
+
+test('describe: Eurostat tables, only main and regional ones that are still kept up', () => {
+  const row = (...cells) => cells.map((c) => `"${c}"`).join('\t');
+  const text = [
+    row('title', 'code', 'type', 'last update of data', 'last table structure change', 'data start', 'data end', 'values'),
+    row('    Arbeitsmarkt', 'labour', 'folder', ' ', ' ', ' ', ' ', ''),
+    row('    Teilzeit', 'tps1', 'table', '10.12.2026', '10.12.2026', '2014', '2025', '9'),
+    row('    Teilzeit', 'tps1', 'table', '10.12.2026', '10.12.2026', '2014', '2025', '9'),
+    row('    Alt', 'tps2', 'table', '10.12.2016', '10.12.2016', '2004', '2015', '9'),
+    row('    Quoten nach NUTS-2-Region', 'r1', 'dataset', '01.02.2026', '01.02.2026', '2014', '2025-Q3', '9'),
+    row('    Quoten nach Alter', 'd1', 'dataset', '01.02.2026', '01.02.2026', '2014', '2025', '9'),
+  ].join('\r\n');
+  const found = parseEurostat(text, new Date('2026-12-28'));
+  assert.deepEqual(
+    found.map((r) => [r.kind, r.name, r.title, r.updated]),
+    [
+      ['table', 'tps1', 'Teilzeit', '2026-12-10'],
+      ['table', 'r1', 'Quoten nach NUTS-2-Region', '2026-02-01'],
+    ],
+  );
+  assert.throws(() => parseEurostat('<html>Wartung</html>'), /fehlt/);
+});
+
+test('describe: pages of Statistik Austria, only changed ones are read again', async () => {
+  const home = 'https://www.statistik.at';
+  const map = `${home}/sitemap.xml?sitemap=pages`;
+  const url = (path, day) => `<url><loc>${home}${path}</loc><lastmod>${day}T08:00:00+01:00</lastmod></url>`;
+  const pages = {
+    [`${home}/sitemap.xml`]: `<loc>${map.replace('?', '?x=1&amp;')}</loc><loc>https://fremd.example/sitemap.xml?a</loc>`,
+    [map.replace('?', '?x=1&')]: [
+      url('/statistiken/a', '2026-01-02'),
+      url('/statistiken/b', '2026-01-02'),
+      url('/ueber-uns/c', '2026-01-02'),
+    ].join(''),
+    [`${home}/statistiken/a`]:
+      '<title>Teilzeit &amp; Quote - STATISTIK AUSTRIA - Die</title><h2><span>Beschreibung</span></h2><div class="text-content"><p>Anteil der <b>Teilzeit</b></p>',
+  };
+  const asked = [];
+  const load = async (u) => {
+    asked.push(u);
+    if (!pages[u]) throw new Error('weg');
+    return pages[u];
+  };
+  const known = [{ kind: 'page', name: '/statistiken/b', title: 'B', url: `${home}/statistiken/b`, updated: '2026-01-02' }];
+  const found = await readPages('statistik-seiten', `${home}/sitemap.xml`, known, load);
+  assert.deepEqual(
+    found.map((r) => [r.name, r.title, r.description]),
+    [
+      ['/statistiken/a', 'Teilzeit & Quote', 'Anteil der Teilzeit'],
+      ['/statistiken/b', 'B', undefined],
+    ],
+  );
+  assert.ok(!asked.includes(`${home}/statistiken/b`) && !asked.some((u) => u.includes('fremd')));
+  await assert.rejects(readPages('statistik-seiten', `${home}/sitemap.xml`, [], load), /nicht lesbar/);
 });
 
 test('describe: data.gv.at datasets, with untrusted fields cleaned', () => {

@@ -1,7 +1,7 @@
 // Minimal stateless MCP server (Streamable HTTP, JSON responses) for Cloudflare Workers.
 import { LIVE_TOOLS, LIVE_FOR, isLiveTool, callLive } from './live.mjs';
 import { clampInt } from './live/shared.mjs';
-import { brief, createSearch, worthShowing } from './search.mjs';
+import { brief, contentPage, createSearch, worthShowing } from './search.mjs';
 import { createDatasets, datasetPage } from './datasets.mjs';
 import { PLACE_TOOLS, isPlaceTool, resolvePlace } from './orte.mjs';
 import { FEEDBACK_TOOLS, isFeedbackTool, callFeedback, feedbackStore, senderOf, missingWords } from './feedback.mjs';
@@ -152,7 +152,7 @@ const plain = ([entry_id, kind, name, title]) => ({
   kind,
   name,
   title,
-  page: kind === 'dataset' && /^[0-9a-f]{8}-/.test(name) ? datasetPage(name) : undefined,
+  page: kind === 'dataset' && /^[0-9a-f]{8}-/.test(name) ? datasetPage(name) : contentPage(kind, name),
 });
 
 /** @param {any} index @param {any[]} resources @param {{ query?: string, entry_id?: string, limit?: number }} [args] @param {any} [datasets] */

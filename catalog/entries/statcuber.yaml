@@ -18,6 +18,7 @@ tags:
   - bibliothek
 builds_on:
   - statistik-austria-ogd
+  - statcube
 provenance:
   source: seed
   generated: llm

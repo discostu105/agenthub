@@ -1,0 +1,41 @@
+id: statistik-austria-themenseiten
+name: "Statistik Austria: Themenseiten und Publikationen"
+type: data-service
+summary: Aktuelle Kennzahlen, Tabellen als ODS-Datei und Berichte der amtlichen Statistik, eine Seite je Thema. Hier stehen auch Ergebnisse, die es nicht als offene Daten gibt, etwa die Teilzeitquote nach Geschlecht und Bundesland.
+provider:
+  name: Statistik Austria
+  level: bund
+commercial: false
+urls:
+  home: https://www.statistik.at/statistiken
+access:
+  auth: none
+  license: Nutzung mit Quellenangabe, siehe Impressum
+  formats:
+    - ODS
+    - PDF
+    - HTML
+region: AT
+tags:
+  - statistik
+  - arbeitsmarkt
+  - bevölkerung
+  - wirtschaft
+  - publikationen
+keywords:
+  - part-time employment
+  - teilzeitbeschäftigung
+  - labour market
+  - official statistics
+  - reports
+  - tables
+  - kennzahlen
+describe:
+  - kind: statistik-seiten
+    url: https://www.statistik.at/sitemap.xml
+  - kind: statistik-publikationen
+    url: https://www.statistik.at/sitemap.xml
+provenance:
+  source: seed
+  generated: llm
+  added: 2026-12-28

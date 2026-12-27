@@ -31,7 +31,7 @@ Fällt einer aus oder braucht er länger als 30 Minuten, bekommt der Katalog den
 | Messen | `scripts/metrics.mjs` | `catalog/metrics.json`: GitHub-Sterne, Lizenz, Sprache und letzte Aktivität |
 | Bausteine | `scripts/bausteine.mjs` | `catalog/bausteine.json`: wie sich ein Projekt mit offener Lizenz einbinden lässt. Einen Paketbefehl gibt es nur, wenn PyPI oder npm nachweist, dass das Paket aus diesem Repository gebaut wurde |
 | Finden | `scripts/discover.mjs` | `catalog/candidates.json`: neue Kandidaten aus der GitHub-Suche, höchstens 20 je Lauf und reihum aus allen Suchanfragen. Projekte ohne Sterne brauchen eine Beschreibung. Ab 50 offenen Kandidaten pausiert die Suche, damit Einreichungen Platz haben |
-| Lesen | `scripts/describe.mjs` | `catalog/details/`: Endpunkte, Ebenen und Datensätze der Quellen, wöchentlich. Was dazukommt oder wegfällt, landet in `catalog/changes.json` |
+| Lesen | `scripts/describe.mjs` | `catalog/details/`: Endpunkte, Ebenen und Datensätze der Quellen, Tabellen von Eurostat sowie Themenseiten und Publikationen der Statistik Austria, wöchentlich. Was dazukommt oder wegfällt, landet in `catalog/changes.json` |
 | Übernehmen | `scripts/import-apps.mjs` | neue Dateien in `catalog/entries/` für Anwendungen, die auf data.gv.at gemeldet sind, ohne Sprachmodell. `catalog/imported.json` merkt sich, was schon geprüft ist |
 | Beschreiben | `scripts/enrich.mjs` | neue Dateien in `catalog/entries/`, Ablehnungen in `catalog/rejected.json` |
 | Abrufen | `scripts/samples.mjs` | `catalog/samples.json`: der Anfang einer echten Antwort je API, wöchentlich |

@@ -1,0 +1,50 @@
+id: eurostat-oesterreich
+name: "Eurostat: Daten für Österreich"
+type: api
+summary: Statistikdatenbank der EU mit Werten für Österreich und seine Bundesländer, vergleichbar mit allen EU-Staaten. Etwa zu Arbeitsmarkt, Teilzeit, Löhnen, Preisen, Bevölkerung, Bildung und Energie, als JSON ohne Anmeldung.
+provider:
+  name: Eurostat
+  level: eu
+commercial: false
+urls:
+  home: https://ec.europa.eu/eurostat/de/data/database
+  docs: https://ec.europa.eu/eurostat/web/user-guides/data-browser/api-data-access/api-detailed-guidelines/api-statistics
+api:
+  endpoint: https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/{Tabelle}?geo=AT&lang=DE
+  test: https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/tps00159?geo=AT&lang=DE&lastTimePeriod=2
+  note: geo=AT steht für Österreich, AT11 bis AT34 für die Bundesländer (nur in Tabellen nach NUTS-2-Region). Die Antwort ist JSON-stat.
+  evidence:
+    kind: official
+    url: https://ec.europa.eu/eurostat/web/user-guides/data-browser/api-data-access/api-detailed-guidelines/api-statistics
+access:
+  auth: none
+  license: Nutzung mit Quellenangabe, wenige Ausnahmen
+  formats:
+    - JSON
+    - CSV
+region: AT
+tags:
+  - statistik
+  - wirtschaft
+  - arbeitsmarkt
+  - bevölkerung
+  - eu
+keywords:
+  - eu statistics
+  - part-time employment
+  - teilzeitbeschäftigung
+  - eu-vergleich
+  - labour market
+  - wages
+  - living conditions
+  - gdp
+  - population
+  - nuts
+describe:
+  - kind: eurostat
+    url: https://ec.europa.eu/eurostat/api/dissemination/catalogue/toc/txt?lang=de
+    limit: 2500
+provenance:
+  source: seed
+  generated: llm
+  added: 2026-12-28

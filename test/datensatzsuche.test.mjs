@@ -4,7 +4,8 @@ import assert from 'node:assert/strict';
 import { mkdtempSync, readFileSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
-import { ROOT, readJson } from '../scripts/lib.mjs';
+import { CATALOG, ROOT, loadEntries, readJson } from '../scripts/lib.mjs';
+import { assemble } from '../scripts/katalog.mjs';
 import { bestLinks, filesOf, formatName, kindOf, loadSearchList, searchRow, writeSearchList } from '../scripts/datensaetze.mjs';
 import { buildDatasets, createDatasets } from '../mcp/datasets.mjs';
 import { buildIndex, stem } from '../mcp/search.mjs';
@@ -310,4 +311,35 @@ test('Datensatzsuche: Teilzeit in allen Wortformen findet die Verdienststrukture
     );
   for (const q of [...questions.teilzeit, 'Gender Index Teilzeitquote'])
     assert.ok(!titles(q, 20).some((t) => /Gendering|F&E|FuE|Außenhandel|Direktinvestition/.test(t)), q);
+});
+
+test('Datensatzsuche: Eurostat und Themenseiten ergänzen die österreichischen Datensätze und verdrängen sie nicht', () => {
+  const items = assemble(
+    loadEntries().map((l) => l.entry),
+    {},
+    {},
+  );
+  const inside = items.flatMap((e) =>
+    (readJson(join(CATALOG, 'details', `${e.id}.json`), {}).resources ?? []).map((r) => [e.id, r.kind, r.name ?? '', r.title ?? '']),
+  );
+  const places = readJson(join(ROOT, 'geo', 'places.json'));
+  const index = buildIndex(items, inside, places);
+  const engine = createDatasets(buildDatasets(loadSearchList(), inside, places, readJson(join(CATALOG, 'merkmale.json')).datasets), places);
+  for (const query of ['Teilzeit', 'Teilzeitbeschäftigte', 'Teilzeitbeschäftigung']) {
+    const { results } = searchResources(index, inside, { query, limit: 10 }, engine);
+    assert.ok(
+      results.slice(0, 3).some((r) => /^Verdienststrukturerhebung 2022/.test(r.title)),
+      query,
+    );
+    // The page on the topic calls it "Teilzeitarbeit, Teilzeitquote", the tables of Eurostat "Teilzeitbeschäftigung".
+    const page = query === 'Teilzeit' ? /^https:\/\/www\.statistik\.at\/statistiken\// : /databrowser\/view\/\w+\//;
+    assert.ok(
+      results.some((r) => page.test(r.page ?? '')),
+      query,
+    );
+  }
+  for (const query of questions.nothing) {
+    const { match, results } = searchResources(index, inside, { query }, engine);
+    assert.ok(match === 'weak' || !results.length, query);
+  }
 });

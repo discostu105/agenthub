@@ -4,8 +4,9 @@
 import { join } from 'node:path';
 import { XMLParser } from 'fast-xml-parser';
 import { ROOT, CATALOG, DAY, isMain, isPublicHttpsUrl, loadEntries, readJson, writeJson } from './lib.mjs';
-import { fetchWithTimeout, sleep } from './net.mjs';
+import { fetchWithTimeout, mapLimit, sleep } from './net.mjs';
 import { STATES } from '../mcp/orte.mjs';
+import { tablePage } from '../mcp/search.mjs';
 import { diffDetails, recordChange, readChanges, writeChanges } from './changes.mjs';
 
 export const DETAILS_DIR = join(CATALOG, 'details');
@@ -91,6 +92,104 @@ export function parseWmts(text) {
   return layers
     .map((l) => resource('layer', { name: clean(l.Identifier, 160), title: layerTitle(l.Title), description: clean(l.Abstract) }))
     .filter(Boolean);
+}
+
+// The table of contents of Eurostat: main tables, and data by region, as those have the Austrian states.
+// Tables that ended years ago stay out: nobody who asks for a figure wants them.
+const KEPT_YEARS = 4;
+export function parseEurostat(text, now = new Date()) {
+  const [head, ...rows] = text.split(/\r?\n/).map((line) => line.split('\t').map((cell) => cell.replace(/^"|"$/g, '').trim()));
+  const [title, code, type, updated, first, last] = ['title', 'code', 'type', 'last update of data', 'data start', 'data end'].map(
+    (name) => {
+      const at = head.indexOf(name);
+      if (at < 0) throw new Error(`Spalte ${name} fehlt`);
+      return at;
+    },
+  );
+  const out = new Map();
+  for (const r of rows) {
+    if (!(r[type] === 'table' || (r[type] === 'dataset' && /NUTS/.test(r[title]))) || !/^\w+$/.test(r[code])) continue;
+    if (Number(r[last]?.slice(0, 4)) < now.getFullYear() - KEPT_YEARS || out.has(r[code])) continue;
+    const day = /^(\d\d)\.(\d\d)\.(\d{4})$/.exec(r[updated]);
+    out.set(
+      r[code],
+      resource('table', {
+        name: r[code],
+        title: clean(r[title], 200),
+        description: `Daten von ${clean(r[first], 10)} bis ${clean(r[last], 10)}`,
+        url: tablePage(r[code]),
+        updated: day ? `${day[3]}-${day[2]}-${day[1]}` : '',
+      }),
+    );
+  }
+  return [...out.values()].filter(Boolean);
+}
+
+// The sitemap of Statistik Austria: [{ url, updated }]
+export const parseSitemap = (text) =>
+  [...text.matchAll(/<url>[\s\S]*?<\/url>/g)].flatMap(([part]) => {
+    const url = /<loc>([^<]+)<\/loc>/.exec(part)?.[1].replaceAll('&amp;', '&');
+    return url ? [{ url, updated: /<lastmod>(\d{4}-\d\d-\d\d)/.exec(part)?.[1] ?? '' }] : [];
+  });
+
+const ENTITIES = { amp: '&', lt: ' ', gt: ' ', quot: '"', nbsp: ' ', shy: '', ndash: '–', auml: 'ä', ouml: 'ö', uuml: 'ü', szlig: 'ß' };
+const inHtml = (text) =>
+  clean(
+    clean(text, 5000).replace(/&(?:#(\d+)|(\w+));/g, (all, code, name) =>
+      code ? String.fromCodePoint(Number(code)) : (ENTITIES[name] ?? all),
+    ),
+    300,
+  );
+const STATISTIK = 'https://www.statistik.at';
+const PAGES = {
+  'statistik-seiten': {
+    kind: 'page',
+    path: /^\/statistiken\/./,
+    title: (html) => inHtml(/<title>([^<]*)/.exec(html)?.[1]).replace(/ - STATISTIK AUSTRIA.*$/, ''),
+    // The first section of a page. The cut may go through a tag, so its rest is dropped.
+    description: (html) =>
+      inHtml(/>\s*Beschreibung\s*<\/span>[\s\S]*?class="text-content"[^>]*>([\s\S]{0,3000})/.exec(html)?.[1].replace(/<[^>]*$/, '')),
+  },
+  'statistik-publikationen': {
+    kind: 'publication',
+    path: /^\/services\/tools\/serviceangebote\/publikationen\/detail\/\d+$/,
+    years: 2,
+    title: (html) => inHtml(PUBLICATION.exec(html)?.[1]),
+    description: (html) => inHtml(/Veröffentlichung:[^\d]{0,200}\d+\/\d{4}/.exec(html)?.[0]),
+  },
+};
+const PUBLICATION = /<h\d[^>]*>((?:(?!<h\d)[\s\S])*?)<\/h\d>(?:(?!<h\d)[\s\S])*?Veröffentlichung:/;
+const PAGES_AT_ONCE = 4;
+const MAX_UNREADABLE = 0.1;
+
+// Pages about one topic each. The sitemap says when a page changed, so only new and changed ones are read again.
+/** @param {string} kind @param {string} url @param {any[]} known @param {(url: string) => Promise<string>} load */
+export async function readPages(kind, url, known, load, now = new Date()) {
+  const rule = PAGES[kind];
+  const maps = [...(await load(url)).matchAll(/<loc>([^<]+)<\/loc>/g)].map(([, u]) => u.replaceAll('&amp;', '&'));
+  const listed = [];
+  for (const map of maps.filter((u) => u.startsWith(`${STATISTIK}/sitemap.xml?`))) listed.push(...parseSitemap(await load(map)));
+  const oldest = rule.years ? new Date(now.getTime() - rule.years * 365 * DAY).toISOString().slice(0, 10) : '';
+  const wanted = listed.filter(
+    (p) => p.url.startsWith(`${STATISTIK}/`) && rule.path.test(p.url.slice(STATISTIK.length)) && p.updated >= oldest,
+  );
+  const before = new Map(known.filter((r) => r.kind === rule.kind).map((r) => [r.url, r]));
+  let failed = 0;
+  const read = await mapLimit(wanted, PAGES_AT_ONCE, async (page) => {
+    const old = before.get(page.url);
+    if (old && old.updated === page.updated) return old;
+    try {
+      const html = await load(page.url);
+      const title = rule.title(html);
+      if (!title) throw new Error('kein Titel');
+      return resource(rule.kind, { name: page.url.slice(STATISTIK.length), title, description: rule.description(html), ...page });
+    } catch {
+      failed++;
+      return old ?? null;
+    }
+  });
+  if (!wanted.length || failed > wanted.length * MAX_UNREADABLE) throw new Error(`${failed} von ${wanted.length} Seiten nicht lesbar`);
+  return read.filter(Boolean);
 }
 
 // A text the portal keeps per language: German if there is one.
@@ -223,7 +322,7 @@ async function fetchText(url, accept) {
 
 export const limitOf = (source) => Math.min(source.limit ?? DEFAULT_LIMIT, 3000);
 
-async function readSource(source) {
+async function readSource(source, known) {
   const limit = limitOf(source);
   switch (source.kind) {
     case 'openapi':
@@ -248,6 +347,11 @@ async function readSource(source) {
       }
       return out.slice(0, limit);
     }
+    case 'eurostat':
+      return parseEurostat(await fetchText(source.url, 'text/plain')).slice(0, limit);
+    case 'statistik-seiten':
+    case 'statistik-publikationen':
+      return (await readPages(source.kind, source.url, known, (url) => fetchText(url, 'text/html,application/xml'))).slice(0, limit);
     case 'datagvat-publishers':
       return publisherResources(await loadPublishers(source.url), source).slice(0, limit);
     default:
@@ -290,7 +394,7 @@ if (isMain(import.meta.url)) {
     const seen = new Set();
     for (const source of entry.describe) {
       try {
-        const found = await readSource(source);
+        const found = await readSource(source, previous?.resources ?? []);
         // A list that reached its limit may go on; removals cannot be told from what was cut off.
         const truncated = found.length >= limitOf(source);
         let added = 0;

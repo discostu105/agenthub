@@ -1,0 +1,39 @@
+id: statcube
+name: STATcube
+type: data-service
+summary: Datenbank der Statistik Austria zum Zusammenstellen eigener Tabellen, etwa zu Arbeitsmarkt, Teilzeit, Bevölkerung und Handel. Im Browser als Gast gratis, feinere Daten kosten. Automatische Abfragen der Weboberfläche sind verboten, die API gibt es nur mit Abo.
+provider:
+  name: Statistik Austria
+  level: bund
+urls:
+  home: https://www.statistik.at/datenbanken/statcube-statistische-datenbank
+  docs: https://www.statistik.at/datenbanken/statcube-statistische-datenbank/gratis-zugang
+api:
+  endpoint: https://statcube.at/statistik.at/ext/statcube/rest/v1/table
+  note: Nur mit STATcube-Abo. Der Schlüssel steht danach in den Kontoeinstellungen. Ohne Schlüssel kommt eine leere Antwort. Was es auch als offene Daten gibt, steht frei auf data.statistik.gv.at.
+  evidence:
+    kind: official
+    url: https://www.statistik.at/datenbanken/statcube-statistische-datenbank/gratis-zugang
+access:
+  auth: api-key
+  license: siehe Nutzungsbedingungen von STATcube
+region: AT
+tags:
+  - statistik
+  - datenbank
+  - arbeitsmarkt
+  - bevölkerung
+  - wirtschaft
+keywords:
+  - part-time employment
+  - teilzeitbeschäftigung
+  - mikrozensus
+  - arbeitskräfteerhebung
+  - labour force survey
+  - employment
+  - foreign trade
+  - census
+provenance:
+  source: seed
+  generated: llm
+  added: 2026-12-28

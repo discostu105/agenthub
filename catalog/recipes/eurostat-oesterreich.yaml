@@ -1,0 +1,31 @@
+calls:
+  - name: Werte einer Tabelle für Österreich
+    url: https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/{tabelle}?geo={gebiet}&sinceTimePeriod={ab}&lang=DE
+    params:
+      tabelle: { hint: "Code der Tabelle, etwa lfsi_pt_a für Teilzeit. search_resources mit entry_id eurostat-oesterreich nennt Codes.", example: lfsi_pt_a }
+      gebiet: { hint: "AT für Österreich, EU27_2020 für die EU, AT13 für Wien (nur in Tabellen nach NUTS-2-Region).", example: AT }
+      ab: { hint: Erstes Jahr., example: 2023 }
+    returns:
+      label: Name der Tabelle
+      updated: Stand der Daten
+      value: Werte nach laufender Nummer
+      id: Reihenfolge der Merkmale
+      size: Zahl der Ausprägungen je Merkmal
+      dimension: Merkmale mit Codes und deutschen Namen
+    expect: [label, updated, value, id, size, dimension]
+  - name: Teilzeitquote nach Geschlecht
+    url: https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/lfsi_pt_a?geo=AT&wstatus=EMP_PT&unit=PC_EMP&age={alter}&sex={geschlecht}&sinceTimePeriod={ab}&lang=DE
+    params:
+      alter: { hint: Altersgruppe., example: Y15-64, values: [Y15-24, Y15-64, Y20-64, Y25-54, Y55-64] }
+      geschlecht: { hint: "T insgesamt, M Männer, F Frauen.", example: F, values: [T, M, F] }
+      ab: { hint: Erstes Jahr., example: 2023 }
+    returns:
+      value: Anteil an allen Beschäftigten in Prozent, je Jahr
+      dimension: Merkmale mit Codes und deutschen Namen
+    expect: [value, dimension]
+pitfalls:
+  - "value ist nach laufender Nummer geordnet, nicht nach Jahr: Die Nummer ergibt sich aus id und size, das letzte Merkmal läuft am schnellsten. Fehlende Werte fehlen auch im Objekt."
+  - Ein unbekanntes Gebiet ist kein Fehler. Es kommt eine Antwort mit leerem value.
+  - Ohne Filter werden Antworten sehr groß, manche über 16 MB. Merkmale wie sex, age und unit deshalb angeben.
+  - Manche Tabellen haben keine Werte für Österreich, weil sie nur einzelne Länder oder den Euroraum abdecken.
+  - Eurostat rechnet nach EU-Definition und meist für 15- bis 64-Jährige. Nationale Quoten der Statistik Austria können deshalb abweichen.

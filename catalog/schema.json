@@ -264,7 +264,10 @@
               "wms",
               "wmts",
               "datagvat",
-              "datagvat-publishers"
+              "datagvat-publishers",
+              "eurostat",
+              "statistik-seiten",
+              "statistik-publikationen"
             ]
           },
           "url": {

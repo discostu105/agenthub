@@ -47,6 +47,11 @@ const PUBLISHER_WEIGHT = 0.6;
 // An entry with hundreds of datasets has almost every word somewhere. That says less than a word in its own description.
 const INSIDE_FIT = 0.55;
 
+// The pages of single contents that have only a code or a path as their name.
+export const tablePage = (code) => `https://ec.europa.eu/eurostat/databrowser/view/${code}/default/table?lang=de`;
+export const contentPage = (kind, name) =>
+  kind === 'table' ? tablePage(name) : kind === 'page' || kind === 'publication' ? `https://www.statistik.at${name}` : undefined;
+
 // What a search result shows of an entry.
 export const brief = (e) => ({
   id: e.id,
@@ -353,6 +358,8 @@ export const missing = (terms, hit) => [
 ];
 
 const PUBLISHER_FACTOR = 0.5;
+// Tables of Eurostat cover the same topics as the national data, but coarser. They come after them, not instead of them.
+const TABLE_FACTOR = 0.55;
 
 export function createSearch({ docs, places, vocab }) {
   const list = wordList(Object.keys(vocab), (word) => Object.hasOwn(vocab, word));
@@ -425,13 +432,14 @@ export function createSearch({ docs, places, vocab }) {
       .map(([r, hit]) => ({
         r,
         share: hit.share,
-        cover: hit.cover,
+        // A table for all of Europe that lacks a word of the question ("je Gemeinde") does not answer it.
+        cover: items[r][1] === 'table' && missing(used, hit).length ? hit.cover * TABLE_FACTOR : hit.cover,
         telling: hit.telling,
         missing: missing(used, hit),
         rank:
           hit.sum *
           hit.share *
-          (items[r][1] === 'publisher' ? PUBLISHER_FACTOR : 1) *
+          (items[r][1] === 'publisher' ? PUBLISHER_FACTOR : items[r][1] === 'table' ? TABLE_FACTOR : 1) *
           (terms.length ? Math.max(placeFactor(byId.get(items[r][0]), place), named.has(r) ? 1.4 : 0) : 1),
       }))
       .sort((a, b) => b.rank - a.rank || a.r - b.r);
