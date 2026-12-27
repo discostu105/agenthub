@@ -26,7 +26,8 @@ export const STEPS = [
   'gemeinden',
   'kennzahlen',
 ];
-const STEP_MINUTES = 12;
+// Far above the usual few minutes: on a slow day data.gv.at alone needs 13 for the list of all datasets.
+const STEP_MINUTES = 30;
 
 function runScript(name) {
   const { status, signal, error } = spawnSync(process.execPath, [join(ROOT, 'scripts', `${name}.mjs`)], {

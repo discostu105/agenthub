@@ -20,7 +20,7 @@ concurrency:
 jobs:
   build:
     runs-on: ubuntu-latest
-    timeout-minutes: 45
+    timeout-minutes: 90
     outputs:
       target: ${{ steps.target.outputs.target }}
       failed: ${{ steps.update.outputs.failed }}

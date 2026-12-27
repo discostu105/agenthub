@@ -23,7 +23,7 @@ Quellen ──► Agent-Pipeline ──► Git-Repo ──► Build ──► We
 ```
 
 Der Workflow `.github/workflows/pipeline.yml` läuft täglich und bei jedem Push. Der tägliche Lauf führt mit `scripts/update.mjs` einen Schritt nach dem anderen aus.
-Fällt einer aus oder braucht er länger als 12 Minuten, bekommt der Katalog den Stand vor diesem Schritt zurück und der nächste ist dran. Die Website erscheint trotzdem, der Lauf endet danach rot und nennt den Schritt.
+Fällt einer aus oder braucht er länger als 30 Minuten, bekommt der Katalog den Stand vor diesem Schritt zurück und der nächste ist dran. Die Website erscheint trotzdem, der Lauf endet danach rot und nennt den Schritt.
 
 | Schritt | Skript | Ergebnis |
 | --- | --- | --- |
