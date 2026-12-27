@@ -6,11 +6,12 @@ import electricity from './live/electricity.mjs';
 import fuel from './live/fuel.mjs';
 import geosphere from './live/geosphere.mjs';
 import ris from './live/ris.mjs';
+import statistik from './live/statistik.mjs';
 import wienerLinien from './live/wiener-linien.mjs';
 
 // The order is the one agents see in the list of tools.
 /** @type {{ entry: string, tools: { name: string, description: string, inputSchema: object, run: (args: any, ctx: any) => Promise<any> }[] }[]} */
-const SERVICES = [wienerLinien, geosphere, ris, electricity, fuel, companies];
+const SERVICES = [wienerLinien, geosphere, ris, statistik, electricity, fuel, companies];
 const TOOLS = SERVICES.flatMap((service) => service.tools);
 
 export const LIVE_TOOLS = TOOLS.map(({ name, description, inputSchema }) => ({ name, description, inputSchema }));
@@ -20,7 +21,7 @@ export const LIVE_FOR = Object.fromEntries(SERVICES.map((service) => [service.en
 
 export const isLiveTool = (name) => TOOLS.some((tool) => tool.name === name);
 
-/** @param {string} name @param {any} args @param {{ fetchImpl?: typeof fetch, today?: string }} [options] */
-export function callLive(name, args, { fetchImpl = fetch, today } = {}) {
-  return TOOLS.find((tool) => tool.name === name).run(args ?? {}, { fetchImpl, today });
+/** @param {string} name @param {any} args @param {{ fetchImpl?: typeof fetch, today?: string, fileOf?: (id: string) => Promise<string | undefined> }} [options] */
+export function callLive(name, args, { fetchImpl = fetch, today, fileOf } = {}) {
+  return TOOLS.find((tool) => tool.name === name).run(args ?? {}, { fetchImpl, today, fileOf });
 }

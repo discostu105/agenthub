@@ -6,6 +6,7 @@ provider:
   name: Open-Meteo
   level: unternehmen
 commercial: false
+international: true
 urls:
   home: https://open-meteo.com/
   docs: https://open-meteo.com/en/docs

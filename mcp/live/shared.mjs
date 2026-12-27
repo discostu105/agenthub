@@ -7,7 +7,30 @@ export const MINUTE = 60 * 1000;
 export const cache = new Map();
 export const clearLiveCache = () => cache.clear();
 
-export async function load(url, { ttl, as = 'json', fetchImpl, what, timeout = TIMEOUT_MS }) {
+// The text of an answer, given up as soon as it is too large: a worker has little memory.
+async function readText(res, what, max) {
+  const tooLarge = () => Object.assign(new Error(`${what} answered with more data than this server passes on.`), { tooLarge: true });
+  if (Number(res.headers?.get?.('content-length')) > max) {
+    await res.body?.cancel();
+    throw tooLarge();
+  }
+  if (!res.body?.getReader) return res.text();
+  const reader = res.body.getReader();
+  const decoder = new TextDecoder();
+  let text = '';
+  for (let size = 0; ;) {
+    const { done, value } = await reader.read();
+    if (done) return text + decoder.decode();
+    size += value.byteLength;
+    if (size > max) {
+      await reader.cancel();
+      throw tooLarge();
+    }
+    text += decoder.decode(value, { stream: true });
+  }
+}
+
+export async function load(url, { ttl, as = 'json', fetchImpl, what, timeout = TIMEOUT_MS, store = true, max = MAX_BYTES }) {
   const hit = cache.get(url);
   if (hit && Date.now() - hit.at < ttl) return hit.value;
   let res;
@@ -30,17 +53,16 @@ export async function load(url, { ttl, as = 'json', fetchImpl, what, timeout = T
     const detail = raw.startsWith('{') ? raw.replace(/\s+/g, ' ').slice(0, 200) : '';
     throw Object.assign(new Error(`${what} answered HTTP ${res.status}${detail ? `: ${detail}` : ''}`), { status: res.status });
   }
-  const text = await res.text();
-  if (text.length > MAX_BYTES) throw new Error(`${what} answered with more data than this server passes on.`);
+  const text = await readText(res, what, max);
   let value = text;
   if (as === 'json') {
     try {
       value = JSON.parse(text);
     } catch {
-      throw new Error(`${what} did not answer with JSON.`);
+      throw Object.assign(new Error(`${what} did not answer with JSON.`), { empty: !text.trim() });
     }
   }
-  return keep(url, value);
+  return store ? keep(url, value) : value;
 }
 
 export function keep(key, value) {

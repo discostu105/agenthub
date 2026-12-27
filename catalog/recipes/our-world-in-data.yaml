@@ -1,0 +1,30 @@
+calls:
+  - name: Diagramme zu einem Thema finden
+    url: https://ourworldindata.org/api/search?q={thema}&countries=Austria
+    params:
+      thema: { hint: Thema auf Englisch., example: life expectancy }
+    returns:
+      results: "Diagramme mit title, subtitle, source und slug, dem Namen für die anderen Abfragen"
+    expect: [results]
+  - name: Zeitreihe für Österreich
+    url: https://ourworldindata.org/grapher/{diagramm}.csv?csvType=filtered&country=~AUT&useColumnShortNames=true
+    params:
+      diagramm: { hint: slug des Diagramms., example: life-expectancy }
+    returns:
+      entity: Land
+      code: Ländercode, für Österreich AUT
+      year: Jahr
+    expect_text: Austria,AUT
+  - name: Quelle und Stand der Daten
+    url: https://ourworldindata.org/grapher/{diagramm}.metadata.json
+    params:
+      diagramm: { hint: slug des Diagramms., example: life-expectancy }
+    returns:
+      chart: Titel, Beschreibung und Zitat
+      columns: "je Spalte Einheit, Quelle, lastUpdated und nextUpdate"
+    expect: [chart, columns]
+pitfalls:
+  - Nur die eigenen Daten stehen unter CC BY. Die meisten stammen von Dritten wie WHO, UNO oder Weltbank, für sie gelten deren Bedingungen.
+  - "Der Filter country=~AUT wirkt nicht bei jedem Diagramm. Manche liefern alle Länder, deshalb immer nach code = AUT filtern."
+  - Die Werte sind aufbereitet und zum Teil geschätzt oder aus mehreren Quellen zusammengesetzt, vor allem in alten Jahren.
+  - Für aktuelle österreichische Zahlen sind Statistik Austria und Eurostat näher an der Quelle.

@@ -18,7 +18,7 @@ export function llmsTxt(items, full, snapshots) {
   const ask = MCP_URL
     ? `
 - MCP server (best way, no key): ${MCP_URL}
-  Search, details of every entry, and live answers: Vienna departures, weather, Austrian law, electricity and fuel prices, companies.
+  Search, details of every entry, and live answers: Vienna departures, weather, Austrian law, figures from Statistik Austria, electricity and fuel prices, companies.
 - Without MCP: GET ${new URL('/api/v1/search', MCP_URL)}?q=weather+forecast+vienna
   Whole questions in German or English. Optional: type (api, data-service, project), auth (none, api-key, registration), limit.
   "match": "weak" means nothing fits well, "missing" lists the words that were not found. "matching_datasets" are single datasets at data.gv.at with link and licence; the MCP tool search_resources finds more of them.`

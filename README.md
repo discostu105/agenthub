@@ -108,7 +108,7 @@ Die Suche (`mcp/search.mjs`) versteht ganze Fragen auf Deutsch und Englisch. Der
 
 - Fehlt ein Wort, sinkt der Rang, der Treffer bleibt. Seltene Wörter zählen mehr.
 - Übersetzungen und Synonyme stehen in `mcp/words.mjs`, Suchwörter je Eintrag im Feld `keywords`. Zusammengesetzte Wörter werden zerlegt.
-- Europäische und weltweite Quellen kommen in den Katalog, wenn sie nachweislich Werte für Österreich haben, die es national nicht gleich gut gibt, oder ein Projekt im Katalog darauf aufbaut. Zugang und Lizenz müssen geprüft sein. Quellen der EU stehen in der Suche hinter gleich guten nationalen.
+- Europäische und weltweite Quellen kommen in den Katalog, wenn sie nachweislich Werte für Österreich haben, die es national nicht gleich gut gibt, oder ein Projekt im Katalog darauf aufbaut. Zugang und Lizenz müssen geprüft sein. Quellen der EU und weltweite (`international: true`) stehen in der Suche hinter gleich guten nationalen.
 - Orte verschieben den Rang: Österreichweite Quellen bleiben, Einträge anderer Länder fallen zurück.
 - Jeder Treffer trägt, wie viel der Frage er abdeckt. Liegt der beste unter 0,6, meldet die Antwort `match: "weak"`, nennt die Wörter, die nirgends vorkommen, und zeigt höchstens drei Treffer.
 - `test/fixtures/questions.json` enthält Fragen, wie Agenten sie stellen. Bei jeder muss die richtige Quelle unter den ersten drei stehen. Findet die Suche etwas nicht, gehört die Frage dort hinein.
@@ -134,14 +134,21 @@ Ohne MCP geht dieselbe Suche mit `GET /api/v1/search?q=…` (`type`, `auth`, `li
 | `geosphere_forecast` | GeoSphere Austria | stündliche Vorhersage für einen Punkt, bis 60 Stunden |
 | `ris_search` | RIS | Bundesrecht, Landesrecht und Judikatur (Justiz, VfGH, VwGH) durchsuchen |
 | `ris_document` | RIS | Text eines Paragraphen oder einer Entscheidung lesen |
+| `statistics_query` | Statistik Austria | Zahlen aus einem Datensatz: gefiltert, aufgegliedert und mit Namen statt Codes |
 | `electricity_prices` | Energy-Charts, ersatzweise aWATTar | Börsenstrompreis je Stunde für heute, morgen oder einen vergangenen Tag, dazu die günstigsten Stunden am Stück |
 | `fuel_prices` | E-Control | Spritpreise rund um einen Punkt, günstigste zuerst |
 | `company_lookup` | GLEIF | Firma nach Name oder Firmenbuchnummer, nur Unternehmen mit LEI |
 
+`statistics_query` (`mcp/live/statistik.mjs`) liest jeden Datensatz der Statistik Austria bis 2 MB, das sind gut vier von fünf. Bei größeren nennt es Spalten, Adresse und eine Abfrage für DuckDB.
+
+- Ohne Filter beschreibt es Merkmale, Ausprägungen, Kennzahlen und Zeitraum.
+- Ein weggelassenes Merkmal steht auf seiner Summe („insgesamt“), falls es eine gibt; `fixed` in der Antwort sagt das. Sonst kommen alle Werte und ein Hinweis.
+- Addiert wird nur auf Wunsch (`sum_over`), nie über Summe und Teile zugleich und nicht bei Quoten, Mittelwerten und Indizes. Die Antwort sagt, dass die Summe hier gerechnet wurde.
+
 Regeln für Live-Tools:
 
 - Die Zieladressen stehen fest im Code. Kein Tool ruft eine Adresse auf, die der Aufrufer vorgibt; `ris_document` nimmt nur Adressen unter `https://ogd.ris.bka.gv.at/Dokumente/`.
-- Antworten werden kurz zwischengespeichert (Abfahrten 20 Sekunden, Störungen 1 Minute, Messwerte 5 Minuten, Vorhersage 30 Minuten, RIS 10 bis 60 Minuten, Strompreise eines vollständigen Tages bis zu einem Tag, Spritpreise 10 Minuten, Firmen 1 Stunde), damit viele gleiche Fragen die Dienste nicht belasten.
+- Antworten werden kurz zwischengespeichert (Abfahrten 20 Sekunden, Störungen 1 Minute, Messwerte 5 Minuten, Vorhersage 30 Minuten, RIS 10 bis 60 Minuten, Beschreibungen und Codelisten der Statistik Austria 1 Stunde, Strompreise eines vollständigen Tages bis zu einem Tag, Spritpreise 10 Minuten, Firmen 1 Stunde), damit viele gleiche Fragen die Dienste nicht belasten.
 - Jede Antwort nennt Quelle und Lizenz. Fast alle verlangen, dass die Quelle genannt wird, wenn jemand die Inhalte weitergibt. Die E-Control gibt keine Lizenz an.
 - Fehler der Dienste kommen als Tool-Fehler zurück, nicht als leere Ergebnisse.
 - Ein weiterer Dienst ist eine Datei in `mcp/live/`, eine Zeile in `mcp/live.mjs` und ein Test mit einer echten, gekürzten Antwort in `test/live.test.mjs`.

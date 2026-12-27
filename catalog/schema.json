@@ -71,6 +71,10 @@
       "type": "boolean",
       "description": "true: kostenpflichtiges Angebot oder Werbung für eines. false: von Hand oder anhand der Quelle als nicht kommerziell erkannt. Fehlt das Feld, ist es nicht bekannt."
     },
+    "international": {
+      "type": "boolean",
+      "description": "true: weltweite Quelle, die auch Werte für Österreich hat. In der Suche steht sie hinter gleich guten nationalen."
+    },
     "ai": {
       "type": "boolean"
     },

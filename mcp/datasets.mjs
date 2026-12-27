@@ -163,6 +163,9 @@ function lookup(wordText, postText, fields) {
   };
 }
 
+// These files can be queried by a tool of this server, see live/statistik.mjs.
+const STATISTIK = /^https:\/\/data\.statistik\.gv\.at\/data\/OGD_/;
+
 export function createDatasets({ index, lines }, places) {
   const outer = lookup(index.words, index.posts, WEIGHTS.length);
   const inner = lookup(index.inner_words ?? '', index.inner_posts ?? '', INNER.length);
@@ -187,6 +190,14 @@ export function createDatasets({ index, lines }, places) {
     }
     return lines.slice(starts[n], n + 1 < starts.length ? starts[n + 1] - 1 : undefined);
   }
+  // The data file of a dataset by its id at data.gv.at.
+  function fileOf(id) {
+    const at = lines.indexOf(`{"id":${JSON.stringify(id)}`);
+    if (at < 0) return undefined;
+    const end = lines.indexOf('\n', at);
+    return JSON.parse(lines.slice(at, end < 0 ? undefined : end)).links[0]?.[1];
+  }
+
   let waysOf; // the words of the last question, the same for all its rows
   // What an answer shows of one row. `files` are the links worth calling, the one with the data first.
   // `query` adds where in the columns its words stand.
@@ -200,6 +211,7 @@ export function createDatasets({ index, lines }, places) {
       ...rest,
       files: links.map(([format, url]) => ({ format: format || undefined, url })),
       all_files: files,
+      ...(links.some(([, url]) => STATISTIK.test(url)) ? { live_tools: ['statistics_query'] } : {}),
       page: datasetPage(id),
       ...(query && columns ? { matched_in: matchedIn(columns, query) } : {}),
     };
@@ -268,5 +280,5 @@ export function createDatasets({ index, lines }, places) {
       }));
   }
 
-  return { search, row, covers: (r) => covered.has(r) };
+  return { search, row, fileOf, covers: (r) => covered.has(r) };
 }

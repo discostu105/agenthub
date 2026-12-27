@@ -1,0 +1,46 @@
+id: our-world-in-data
+name: "Our World in Data: lange Zeitreihen im Ländervergleich"
+type: api
+summary: Aufbereitete Zeitreihen für fast alle Länder, auch Österreich, etwa Lebenserwartung ab 1870 und CO₂-Ausstoß ab 1807. Themen sind Gesundheit, Energie, Klima, Bevölkerung und Armut. Als CSV ohne Anmeldung.
+provider:
+  name: Our World in Data
+  level: forschung
+commercial: false
+international: true
+urls:
+  home: https://ourworldindata.org/
+  docs: https://docs.owid.io/projects/etl/api/
+api:
+  endpoint: https://ourworldindata.org/grapher/{Diagramm}.csv?csvType=filtered&country=~AUT
+  test: https://ourworldindata.org/grapher/life-expectancy.csv?csvType=filtered&country=~AUT&useColumnShortNames=true
+  note: Jedes Diagramm gibt es als CSV, die Beschreibung mit Quelle und Stand unter derselben Adresse mit .metadata.json. Österreich hat den Code AUT.
+  evidence:
+    kind: official
+    url: https://docs.owid.io/projects/etl/api/
+access:
+  auth: none
+  license: eigene Daten CC BY 4.0, sonst je nach Quelle
+  formats:
+    - CSV
+    - JSON
+region: AT
+tags:
+  - statistik
+  - gesundheit
+  - energie
+  - klima
+  - bevölkerung
+keywords:
+  - owid
+  - ländervergleich
+  - international comparison
+  - life expectancy
+  - co2 emissions
+  - zeitreihen
+  - weltweit
+  - global health
+  - poverty
+provenance:
+  source: seed
+  generated: llm
+  added: 2026-12-28
