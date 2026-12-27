@@ -22,7 +22,8 @@ Quellen ──► Agent-Pipeline ──► Git-Repo ──► Build ──► We
  Issues)      hart prüfen)       je Eintrag)   Reihung)
 ```
 
-Der Workflow `.github/workflows/pipeline.yml` läuft täglich und bei jedem Push:
+Der Workflow `.github/workflows/pipeline.yml` läuft täglich und bei jedem Push. Der tägliche Lauf führt mit `scripts/update.mjs` einen Schritt nach dem anderen aus.
+Fällt einer aus oder braucht er länger als 12 Minuten, bekommt der Katalog den Stand vor diesem Schritt zurück und der nächste ist dran. Die Website erscheint trotzdem, der Lauf endet danach rot und nennt den Schritt.
 
 | Schritt | Skript | Ergebnis |
 | --- | --- | --- |
@@ -31,10 +32,12 @@ Der Workflow `.github/workflows/pipeline.yml` läuft täglich und bei jedem Push
 | Bausteine | `scripts/bausteine.mjs` | `catalog/bausteine.json`: wie sich ein Projekt mit offener Lizenz einbinden lässt. Einen Paketbefehl gibt es nur, wenn PyPI oder npm nachweist, dass das Paket aus diesem Repository gebaut wurde |
 | Finden | `scripts/discover.mjs` | `catalog/candidates.json`: neue Kandidaten aus der GitHub-Suche, höchstens 20 je Lauf und reihum aus allen Suchanfragen. Projekte ohne Sterne brauchen eine Beschreibung. Ab 50 offenen Kandidaten pausiert die Suche, damit Einreichungen Platz haben |
 | Lesen | `scripts/describe.mjs` | `catalog/details/`: Endpunkte, Ebenen und Datensätze der Quellen, wöchentlich. Was dazukommt oder wegfällt, landet in `catalog/changes.json` |
+| Übernehmen | `scripts/import-apps.mjs` | neue Dateien in `catalog/entries/` für Anwendungen, die auf data.gv.at gemeldet sind, ohne Sprachmodell. `catalog/imported.json` merkt sich, was schon geprüft ist |
 | Beschreiben | `scripts/enrich.mjs` | neue Dateien in `catalog/entries/`, Ablehnungen in `catalog/rejected.json` |
 | Abrufen | `scripts/samples.mjs` | `catalog/samples.json`: der Anfang einer echten Antwort je API, wöchentlich |
 | Links prüfen | `scripts/links.mjs` | `catalog/links.json`: welche Datensätze auf data.gv.at auf Server zeigen, die es nicht gibt, dazu eine Stichprobe von Links je Server, wöchentlich. Aus demselben Durchgang entsteht der Index aller Datensätze |
 | Bauen | `scripts/build.mjs` | `dist/` mit Website und API, Atom-Feeds der Änderungen, Abzeichen für Quellen und den Auswertungen „Was aus den Apps wurde“ und „Tote Links auf data.gv.at“ |
+| Kontrollieren | `scripts/check-dist.mjs` | prüft die fertige Website: Jeder interne Link muss ans Ziel führen, sonst wird nicht veröffentlicht |
 
 ### Index aller Datensätze
 
@@ -56,7 +59,7 @@ Ein Sprachmodell entwirft den Eintrag, entscheidet aber nicht über die Aufnahme
 - Links auf Doku und Spezifikation müssen zur selben Website oder zum selben Repository gehören, sonst entfallen sie.
 - `builds_on` zählt nur, wenn die Quelle den anderen Eintrag tatsächlich nennt.
 - Eine API braucht eine Doku oder einen Aufruf, der im Test Daten liefert. Sonst wird sie nicht aufgenommen.
-- Die Beschreibung enthält keine Links und kein Markup.
+- Die Beschreibung enthält keine Links und kein Markup, der Name auch keine Klammern, die HTML oder Markdown ergeben.
 - Der Eintrag entspricht `catalog/schema.json`.
 
 Alles, was die Pipeline von fremden Seiten liest, gilt als Daten und nie als Anweisung.
@@ -64,7 +67,7 @@ Alles, was die Pipeline von fremden Seiten liest, gilt als Daten und nie als Anw
 ### Reihung
 
 Die Bewertung (0 bis 100) setzt sich zusammen aus Verfügbarkeit, der Zahl der Einträge, die darauf aufbauen, und bei
-Projekten mit Repository aus GitHub-Sternen und Aktivität. Details in `score()` in `scripts/build.mjs`.
+Projekten mit Repository aus GitHub-Sternen und Aktivität. Details in `score()` in `scripts/katalog.mjs`.
 
 ### OpenStreetMap
 
@@ -93,7 +96,7 @@ Die Suche im Katalog läuft vollständig im Browser. `site/search.js` enthält d
      in `site.config.json` `url` setzen und die Variable `SITE_URL` löschen. Die Adresse des MCP-Servers ist dann `<url>/mcp`.
    - Ohne Cloudflare-Secret veröffentlicht die Pipeline wie bisher auf GitHub Pages (Settings > Pages > Source: „GitHub Actions“).
 2. **Sprachmodell:** Unter Settings > Secrets and variables > Actions das Secret `ANTHROPIC_API_KEY` oder `OPENROUTER_API_KEY` anlegen. Sind beide da, gilt das erste. Ohne Schlüssel läuft alles außer der Aufnahme neuer Einträge. Über die Variable `ENRICH_MAX` lässt sich begrenzen, wie viele Kandidaten pro Lauf verarbeitet werden (Standard 5).
-3. **Impressum und Datenschutz:** Name, Adresse und E-Mail stehen in `site.config.json` unter `owner`, die Texte in `scripts/rechtliches.mjs`. Wer den Katalog selbst betreibt, trägt dort die eigenen Angaben ein.
+3. **Impressum und Datenschutz:** Name, Adresse und E-Mail stehen in `site.config.json` unter `owner`, die Texte in `scripts/seiten/rechtliches.mjs`. Wer den Katalog selbst betreibt, trägt dort die eigenen Angaben ein.
 
 ## MCP-Server
 
@@ -118,7 +121,7 @@ Die Suche (`mcp/search.mjs`) versteht ganze Fragen auf Deutsch und Englisch. Der
 
 Ohne MCP geht dieselbe Suche mit `GET /api/v1/search?q=…` (`type`, `auth`, `limit`).
 
-**Live-Abfragen** (`mcp/live.mjs`): Der Server fragt einige katalogisierte Dienste selbst ab und gibt gekürzte, einheitliche Antworten zurück.
+**Live-Abfragen** (`mcp/live.mjs`, je Dienst eine Datei in `mcp/live/`): Der Server fragt einige katalogisierte Dienste selbst ab und gibt gekürzte, einheitliche Antworten zurück.
 
 | Tool | Dienst | Ergebnis |
 | --- | --- | --- |
@@ -139,7 +142,7 @@ Regeln für Live-Tools:
 - Antworten werden kurz zwischengespeichert (Abfahrten 20 Sekunden, Störungen 1 Minute, Messwerte 5 Minuten, Vorhersage 30 Minuten, RIS 10 bis 60 Minuten, Strompreise eines vollständigen Tages bis zu einem Tag, Spritpreise 10 Minuten, Firmen 1 Stunde), damit viele gleiche Fragen die Dienste nicht belasten.
 - Jede Antwort nennt Quelle und Lizenz. Fast alle verlangen, dass die Quelle genannt wird, wenn jemand die Inhalte weitergibt. Die E-Control gibt keine Lizenz an.
 - Fehler der Dienste kommen als Tool-Fehler zurück, nicht als leere Ergebnisse.
-- Ein weiterer Dienst ist ein Eintrag in `LIVE_TOOLS` und `HANDLERS` plus ein Test mit einer echten, gekürzten Antwort in `test/live.test.mjs`.
+- Ein weiterer Dienst ist eine Datei in `mcp/live/`, eine Zeile in `mcp/live.mjs` und ein Test mit einer echten, gekürzten Antwort in `test/live.test.mjs`.
 
 Der Zwischenspeicher lebt nur im Speicher einer Worker-Instanz. Ausnahme sind die Strompreise: Energy-Charts erlaubt nur wenige Anfragen hintereinander, deshalb liegen sie zusätzlich im Cache von Cloudflare. Live-Abfragen sind je Adresse auf 120 pro Minute begrenzt (`LIVE_LIMIT` in `wrangler.toml`).
 
@@ -158,11 +161,11 @@ Der Zwischenspeicher lebt nur im Speicher einer Worker-Instanz. Ausnahme sind di
 - Die ganze Liste gibt es als `api/v1/orte.json` und für Tabellenprogramme als `api/v1/orte.csv`.
 - Postleitzahlen und Ortsteile fehlen absichtlich: Sie passen nicht eindeutig zu Gemeinden.
 
-**Beispiele** (`beispiele/`): Programme, die mehrere Quellen verbinden. `npm run beispiele` läuft täglich, führt fällige Programme aus und schreibt das Ergebnis nach `catalog/beispiele.json`. Schlägt eines fehl, bleibt das letzte Ergebnis stehen. Die Website zeigt die Beispiele unter `/beispiele/`, gebaut in `scripts/beispielseiten.mjs`. Die Gebühren im Beispiel `verordnungen` sind von Hand aus den Verordnungen übernommen und geprüft, sie erneuern sich nicht von selbst.
+**Beispiele** (`beispiele/`): Programme, die mehrere Quellen verbinden. `npm run beispiele` läuft täglich, führt fällige Programme aus und schreibt das Ergebnis nach `catalog/beispiele.json`. Schlägt eines fehl, bleibt das letzte Ergebnis stehen. Die Website zeigt die Beispiele unter `/beispiele/`, gebaut in `scripts/seiten/beispiele.mjs`. Die Gebühren im Beispiel `verordnungen` sind von Hand aus den Verordnungen übernommen und geprüft, sie erneuern sich nicht von selbst.
 
-**Einstieg** (`/einstieg/`, `scripts/einstieg.mjs`): erklärt KI-Agenten für Menschen ohne Vorwissen. Tarife und Verfügbarkeit der Anbieter in `TOOLS` sind von Hand geprüft und erneuern sich nicht von selbst. Wer sie nachprüft, setzt `checked` neu. Nach 180 Tagen weist die Seite selbst auf ihr Alter hin.
+**Einstieg** (`/einstieg/`, `scripts/seiten/einstieg.mjs`): erklärt KI-Agenten für Menschen ohne Vorwissen. Tarife und Verfügbarkeit der Anbieter in `TOOLS` sind von Hand geprüft und erneuern sich nicht von selbst. Wer sie nachprüft, setzt `checked` neu. Nach 180 Tagen weist die Seite selbst auf ihr Alter hin.
 
-**Vorschaubilder** (`scripts/vorschau.mjs`): Beim Bauen entstehen unter `/vorschau/` die Bilder, die X, WhatsApp und andere beim Teilen eines Links zeigen: eines für jedes Beispiel, eines für den Einstieg und ein allgemeines für alle übrigen Seiten.
+**Vorschaubilder** (`scripts/seiten/vorschau.mjs`): Beim Bauen entstehen unter `/vorschau/` die Bilder, die X, WhatsApp und andere beim Teilen eines Links zeigen: eines für jedes Beispiel, eines für den Einstieg und ein allgemeines für alle übrigen Seiten.
 
 **Gemeindeseiten** (`/ort/<name>/`, `api/v1/orte/<kennziffer>.json`): zeigen je Gemeinde und Wiener Bezirk, welche Daten es gibt, was fehlt und welche Fragen man damit beantworten kann.
 
@@ -170,7 +173,7 @@ Der Zwischenspeicher lebt nur im Speicher einer Worker-Instanz. Ausnahme sind di
 - `npm run gemeinden` schreibt `catalog/gemeinde-daten.json`: wöchentlich die Datensätze der Gemeinden auf data.gv.at, alle 30 Tage, welche Gemeinden in den Dateien wirklich vorkommen, und ob die Abrufe noch antworten. Eine Quelle ohne Daten zur Gemeinde erscheint dort nicht.
 - Jahresreihen werden zu einer Zeile zusammengefasst. Ist unklar, zu welcher von zwei gleichnamigen Gemeinden ein Datensatz gehört, wird nicht geraten.
 - `npm run kennzahlen` schreibt `catalog/kennzahlen.json`: Anteile, Schulden und Einwohner seit 1869 aus drei Dateien der Statistik Austria. Werte für Bezirk und Land werden daraus beim Bauen berechnet, gewichtet nach den Menschen, auf die sich ein Anteil bezieht.
-- `scripts/ortsseiten.mjs` baut daraus die Seiten.
+- `scripts/seiten/orte.mjs` baut daraus die Seiten.
 
 **Rückmeldungen** (`mcp/feedback.mjs`): `report_problem` und `suggest_entry` schreiben in einen kleinen Speicher (Durable Object), den die tägliche Pipeline über `GET /api/v1/feedback` liest (`scripts/feedback.mjs`).
 
@@ -184,11 +187,17 @@ Der Zwischenspeicher lebt nur im Speicher einer Worker-Instanz. Ausnahme sind di
 
 ```sh
 npm ci
-npm test          # Schema, Prüfregeln, Reihung, MCP-Server
-npm run build     # schreibt dist/
+npm test            # Schema, Prüfregeln, Reihung, MCP-Server
+npm run lint        # ESLint und Prettier, `npm run format` formatiert
+npm run typecheck   # Typen aus dem Code und aus JSDoc
+npm run build       # schreibt dist/
+npm run check-dist  # interne Links in dist/
+npm run update      # der ganze tägliche Lauf, ändert catalog/
 npx serve dist
-npx wrangler dev  # Website und MCP-Server zusammen unter http://localhost:8787
+npx wrangler dev    # Website und MCP-Server zusammen unter http://localhost:8787
 ```
+
+Wo was liegt, steht in [CLAUDE.md](CLAUDE.md).
 
 ## Datenmodell
 
