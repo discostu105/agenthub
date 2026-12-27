@@ -266,7 +266,7 @@ export function gate(draft, source, candidate, existing) {
   const summary = String(draft.summary ?? '')
     .replace(/\s+/g, ' ')
     .trim();
-  if (/https?:|www\.|[<>]/i.test(summary)) return { reject: 'Beschreibung enthält Links oder Markup' };
+  if (/https?:|www\.|[<>[\]]/i.test(summary)) return { reject: 'Beschreibung enthält Links oder Markup' };
 
   const id = [slugify(String(draft.name ?? '')), slugify(`${draft.name ?? ''}-${source.owner ?? ''}`)].find(
     (candidateId) => candidateId && !existing.has(candidateId),

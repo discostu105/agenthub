@@ -6,8 +6,10 @@ import { num } from './text.mjs';
 
 // llms.txt stays short enough to read in one go: how to ask, then the sources. llms-full.txt adds the projects.
 export function llmsTxt(items, full, snapshots) {
+  // Some summaries come from strangers. Without brackets they cannot add links of their own.
+  const plain = (text) => text.replace(/[[\]]/g, '');
   const line = (e) =>
-    `- [${e.name}](${SITE_URL}/api/v1/entries/${e.id}.json): ${TYPE_LABEL[shelfOf(e)]}, ${e.provider.name}, ${AUTH_LABEL[e.access.auth]}. ${e.summary}`;
+    `- [${e.name}](${SITE_URL}/api/v1/entries/${e.id}.json): ${TYPE_LABEL[shelfOf(e)]}, ${e.provider.name}, ${AUTH_LABEL[e.access.auth]}. ${plain(e.summary)}`;
   const sources = items.filter((e) => e.type === 'api' || e.type === 'data-service');
   const projects = items.filter((e) => !sources.includes(e) && !e.reuse);
   const blocks = items.filter((e) => e.reuse);

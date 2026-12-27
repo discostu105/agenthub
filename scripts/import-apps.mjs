@@ -151,7 +151,7 @@ export function facts(app) {
 
 // Turns one registered application into a catalog entry, or says why not. `taken` holds ids and addresses already in use.
 export function toEntry(app, taken) {
-  const title = clean(pickLanguage(app.title), 80);
+  const title = plainName(clean(pickLanguage(app.title), 80));
   const home = endpointOf(app);
   const appId = clean(app.id, 80);
   if (!title || title.length < 2) return { skip: 'kein Titel' };
@@ -189,7 +189,7 @@ export function toEntry(app, taken) {
 
   const entry = {
     id,
-    name: plainName(title),
+    name: title,
     type: 'project',
     summary,
     provider: { name: PLATFORMS.has(host) ? 'auf data.gv.at gemeldet' : host.slice(0, 100), level: 'community' },
