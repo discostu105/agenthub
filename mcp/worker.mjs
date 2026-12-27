@@ -23,7 +23,7 @@ const TOOLS = [
   {
     name: 'search_catalog',
     description:
-      'Find Austrian public APIs, open-data services and projects for a task. Takes whole questions in German or English, e.g. "electricity price tomorrow" or "Wettervorhersage Graz". Best match first; a hit may name live_tools of this server that answer directly, tested_calls that get_entry describes, and matching_resources (datasets, map layers, endpoints) inside the source. matching_datasets are single datasets of data.gv.at on the topic; search_resources finds more of them. If no entry fits, they are the answer and come with files and license; matched_in names the column or value that fits. If match is "weak", nothing covers the question: missing names the words that were not found.',
+      'Find Austrian public APIs, open-data services and projects for a task. Takes whole questions in German or English, e.g. "electricity price tomorrow" or "Wettervorhersage Graz". Best match first; a hit may name live_tools of this server that answer directly, tested_calls that get_entry describes, and matching_resources (datasets, map layers, endpoints) inside the source. matching_datasets are single datasets of data.gv.at on the topic; search_resources finds more of them. If no entry fits, they are the answer and come with files and license; matched_in names the column or value that fits, outdated and pitfalls warn about the data. If match is "weak", nothing covers the question: missing names the words that were not found.',
     inputSchema: {
       type: 'object',
       properties: {
@@ -51,7 +51,7 @@ const TOOLS = [
   {
     name: 'search_resources',
     description:
-      'Search single datasets, map layers and API endpoints, in German or English, e.g. "Flächenwidmung Linz", "drinking fountains", "Hochwasser HQ100". Covers the catalogued sources and every dataset of the national portal data.gv.at that leads to data. Datasets come with files (download or service addresses), license, date of the last change and publisher. For Statistik Austria the names and values of the columns are searched too, and matched_in names the ones that fit, and statistics_query gets the figures. Of yearly editions you get the newest, unless the query names a year. If match is "weak", nothing covers the query: missing names the words that were not found.',
+      'Search single datasets, map layers and API endpoints, in German or English, e.g. "Flächenwidmung Linz", "drinking fountains", "Hochwasser HQ100". Covers the catalogued sources and every dataset of the national portal data.gv.at that leads to data. Datasets come with files (download or service addresses), license, date of the last change and publisher. For Statistik Austria the names and values of the columns are searched too, and matched_in names the ones that fit, and statistics_query gets the figures. outdated marks a dataset that has probably been discontinued or is old, pitfalls names what is easily misread; pass both on. Of yearly editions you get the newest, unless the query names a year. If match is "weak", nothing covers the query: missing names the words that were not found.',
     inputSchema: {
       type: 'object',
       properties: {
@@ -124,8 +124,11 @@ export function searchCatalog(index, resources, args = {}, datasets = null) {
           .search(query, { limit: good ? FEW : max })
           .filter((h) => h.cover >= GOOD)
           .map(({ n }) => {
-            const { name, title, publisher, updated, page, entry_id, license, files, matched_in } = datasets.row(n, query);
-            return { name, title, publisher, updated, page, entry_id, ...(good ? {} : { license, files }), matched_in };
+            const { name, title, publisher, updated, page, entry_id, license, files, matched_in, outdated, pitfalls } = datasets.row(
+              n,
+              query,
+            );
+            return { name, title, publisher, updated, page, entry_id, ...(good ? {} : { license, files }), matched_in, outdated, pitfalls };
           })
       : [];
   // Datasets that fit are a better answer than sources that do not.

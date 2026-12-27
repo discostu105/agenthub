@@ -1,5 +1,6 @@
 // Columns and their values for the datasets of Statistik Austria, so that the search finds what stands inside a dataset:
 // "Teilzeit" is a value in the survey of earnings, not a word in its title.
+// Also how often each dataset is due to change, which data.gv.at does not know for them.
 // Writes catalog/merkmale.json once a week, keyed by the id at data.gv.at. What cannot be read keeps its previous state.
 import { join } from 'node:path';
 import { writeFileSync } from 'node:fs';
@@ -40,7 +41,7 @@ export function parseValues(csv) {
   return [...new Set(rows.map((r) => clean(r.split(';')[at]?.replace(/^"|"$/g, ''), 80)).filter(Boolean))];
 }
 
-// [[label, value, value, ...], ...] of one dataset. `load` gets the path and the format of a file.
+// { columns: [[label, value, value, ...], ...], rhythm } of one dataset. `load` gets the path and the format of a file.
 export async function readColumns(id, load) {
   const meta = await load(`ogd/json?dataset=${encodeURIComponent(id)}`, 'json');
   const lists = new Set((meta.resources ?? []).map((r) => r.name));
@@ -49,11 +50,11 @@ export async function readColumns(id, load) {
     const list = `${id}_${code}`;
     columns.push([label, ...(lists.has(list) ? parseValues(await load(`data/${encodeURIComponent(list)}.csv`, 'text')) : [])]);
   }
-  return columns;
+  return { columns, rhythm: clean(meta.extras?.update_frequency, 40) || undefined };
 }
 
 // The new state, or null if too much failed.
-/** @param {any[]} rows @param {Record<string, any>} before @param {(path: string, as: string) => Promise<any>} load */
+/** @param {any[]} rows @param {{ datasets?: Record<string, any>, rhythm?: Record<string, string> }} before @param {(path: string, as: string) => Promise<any>} load */
 export async function collect(rows, before, load) {
   const wanted = rows.map((row) => [row.id, datasetId(row)]).filter(([, id]) => id);
   let failed = 0;
@@ -63,30 +64,37 @@ export async function collect(rows, before, load) {
     } catch (e) {
       failed++;
       console.warn(`Merkmale: ${id}: ${e.message}`);
-      return [key, before[key] ?? []];
+      return [key, { columns: before.datasets?.[key] ?? [], rhythm: before.rhythm?.[key] }];
     }
   });
   if (!wanted.length || failed > wanted.length * MAX_FAILED) return null;
-  return Object.fromEntries(read.filter(([, columns]) => columns.length).sort(([a], [b]) => (a < b ? -1 : 1)));
+  read.sort(([a], [b]) => (a < b ? -1 : 1));
+  return {
+    datasets: Object.fromEntries(read.flatMap(([key, { columns }]) => (columns.length ? [[key, columns]] : []))),
+    rhythm: Object.fromEntries(read.flatMap(([key, { rhythm }]) => (rhythm ? [[key, rhythm]] : []))),
+  };
 }
 
-export const loadColumns = () => readJson(FILE, { date: null, datasets: {} });
+export const loadColumns = () => ({ rhythm: {}, ...readJson(FILE, { date: null, datasets: {} }) });
+
+const perLine = (map) => Object.entries(map).map(([id, value]) => `${JSON.stringify(id)}:${JSON.stringify(value)}`);
 
 if (isMain(import.meta.url)) {
   const old = loadColumns();
   if (old.date && Date.now() - Date.parse(old.date) < MAX_AGE_DAYS * DAY && !process.argv.includes('--force')) {
     console.log(`Merkmale: Stand ${old.date}, noch aktuell.`);
   } else {
-    const datasets = await collect(loadSearchList().datasets, old.datasets, (path, as) =>
-      fetchBody(BASE + path, /** @type {any} */ (as), TIMEOUT_MS),
-    );
-    if (!datasets) {
+    const found = await collect(loadSearchList().datasets, old, (path, as) => fetchBody(BASE + path, /** @type {any} */ (as), TIMEOUT_MS));
+    if (!found) {
       console.error('Merkmale: Zu viele Datensätze nicht lesbar, der alte Stand bleibt.');
       process.exitCode = 1;
     } else {
       // One line per dataset, so that Git stores only what has changed.
-      const lines = Object.entries(datasets).map(([id, columns]) => `${JSON.stringify(id)}:${JSON.stringify(columns)}`);
-      writeFileSync(FILE, `{"date":${JSON.stringify(today())},"datasets":{\n${lines.join(',\n')}\n}}\n`);
+      const lines = perLine(found.datasets);
+      writeFileSync(
+        FILE,
+        `{"date":${JSON.stringify(today())},"datasets":{\n${lines.join(',\n')}\n},"rhythm":{\n${perLine(found.rhythm).join(',\n')}\n}}\n`,
+      );
       console.log(`Merkmale: ${lines.length} Datensätze.`);
     }
   }

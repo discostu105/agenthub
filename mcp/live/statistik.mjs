@@ -1,5 +1,6 @@
 // Figures from the open data of Statistik Austria: filtered, broken down and with names instead of codes.
 // Every dataset there has the same form: one CSV file with codes (C-...) and measures (F-...), one list of names per code column.
+import { outdated } from '../alter.mjs';
 import { MINUTE, clampInt, list, load } from './shared.mjs';
 
 const BASE = 'https://data.statistik.gv.at/';
@@ -204,6 +205,7 @@ async function open(id, ctx) {
     update_frequency: tidy(meta.extras?.update_frequency, 60) || undefined,
     file,
   };
+  about.outdated = outdated({ updated: about.updated, rhythm: about.update_frequency });
   let table = recent?.id === id && Date.now() - recent.at < 10 * MINUTE ? recent.table : null;
   if (!table) {
     try {

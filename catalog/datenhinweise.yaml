@@ -1,0 +1,47 @@
+# Fallen in einzelnen Datensätzen von data.gv.at, von Hand geprüft. Die Suche zeigt sie als "pitfalls" beim Treffer.
+# Nur aufnehmen, was die Quelle belegt. ids sind die Kennungen auf data.gv.at, checked ist der Tag der Prüfung.
+- ids:
+    - unselbstaendig-beschaeftigte
+  hint: "Enthält kein Beschäftigungsausmaß: Voll- und Teilzeit sind nicht unterscheidbar. Dafür eignen sich die Verdienststrukturerhebung oder die Teilzeitquote der Statistik Austria."
+  source: https://opendata.sozialversicherung.at/dvsv_statistik_beschaeftigte.html
+  checked: 2026-12-28
+- ids:
+    - unselbstaendig-beschaeftigte
+  hint: "Gezählt werden Beschäftigungsverhältnisse, nicht Personen, auch geringfügige sowie Kinderbetreuungsgeld und Präsenzdienst bei aufrechtem Dienstverhältnis. Die Spalte Versicherungskategorie trennt sie."
+  source: https://www.data.gv.at/datasets/unselbstaendig-beschaeftigte
+  checked: 2026-12-28
+- ids:
+    - unselbstaendig-beschaeftigte
+  hint: "Das Änderungsdatum auf data.gv.at ist veraltet. Der Link führt zu einer Liste mit einer Datei je Monat, die neueste steht oben."
+  source: https://opendata.sozialversicherung.at/dvsv_statistik_beschaeftigte.html
+  checked: 2026-12-28
+- ids:
+    - beitragsgrundlagenstatistik
+  hint: "Enthält kein Beschäftigungsausmaß: Niedrige Beträge können auch von Teilzeit kommen."
+  source: https://opendata.sozialversicherung.at/dvsv_statistik_beitragsgrundlagen.html
+  checked: 2026-12-28
+- ids:
+    - d8d0f02d-8022-344b-9de7-b7af6ebdce01
+    - ce800e8a-e7b8-3dcf-b2be-8f6cdf707c0d
+  hint: "Enthält nur die Zahl der Personen je Zeitraum, ohne Geschlecht, Alter oder Arbeitszeit. Quoten und Gliederungen haben die Datensätze Erwerbstätigenquote und Arbeitslosenquote der Statistik Austria."
+  source: https://data.statistik.gv.at/ogd/json?dataset=OGD_ake001j_AKEJ_1
+  checked: 2026-12-28
+- ids:
+    - 01644834-dc87-3e4c-913b-ff5db4cb8fb6
+    - 1470ee03-7682-31f4-87e5-d19273f9bb7b
+    - d8a1d42a-2600-3fa4-bb03-4cd576bdcecd
+    - e8eb7976-baf7-3cc6-a289-b2649c17f45d
+    - ef58c2a7-cf27-3086-ae4f-fe32898208c2
+  hint: "Umfasst nur Unternehmen ab zehn Beschäftigten in den ÖNACE-Abschnitten B–N und P–S. Kleinbetriebe, Landwirtschaft und öffentliche Verwaltung fehlen. Die Erhebung gibt es alle vier Jahre."
+  source: https://www.statistik.at/statistiken/bevoelkerung-und-soziales/einkommen-und-soziale-lage/verdienststruktur
+  checked: 2026-12-28
+- ids:
+    - cfe2ff7e9ad53c1ee053c630070ab105
+  hint: "Das ist die Registerarbeitslosenquote: beim AMS Vorgemerkte, bezogen auf Vorgemerkte und unselbständig Beschäftigte. Sie liegt über der internationalen Quote (ILO) von Statistik Austria und Eurostat und ist damit nicht vergleichbar."
+  source: https://www.ams.at/arbeitsmarktdaten-und-medien/arbeitsmarkt-daten-und-arbeitsmarkt-forschung/fachbegriffe
+  checked: 2026-12-28
+- ids:
+    - dee97c5a-d9ad-3c1c-97a5-4d4035cd78d3
+  hint: "Das ist die internationale Quote (ILO) aus der Arbeitskräfteerhebung. Sie liegt unter der Registerarbeitslosenquote des AMS und ist damit nicht vergleichbar."
+  source: https://www.ams.at/arbeitsmarktdaten-und-medien/arbeitsmarkt-daten-und-arbeitsmarkt-forschung/fachbegriffe
+  checked: 2026-12-28

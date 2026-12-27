@@ -2,6 +2,7 @@
 // the weekly run writes. The build makes two files of it: the index with all words, and one line per dataset with the rest.
 // Both are read as text and only the needed lines are parsed: a worker has a few milliseconds per request.
 import { fold } from '../site/search.js';
+import { outdated } from './alter.mjs';
 import { STATES } from './orte.mjs';
 import { createReader, missing, placeFactor, rank, stems, waysToSay, wordList } from './search.mjs';
 
@@ -65,8 +66,15 @@ function placeInTitle(row, places) {
 
 // `resources` are the contents of all entries. Some entries list their datasets themselves: those rows point back to the entry,
 // and `covered` names the resources that need not be found a second time.
+// `rhythm` says how often a dataset is due to change, `pitfalls` what is easily misread in it (datenhinweise.yaml).
 // `columns` has the names and values of the columns for some datasets: { id: [[label, value, ...], ...] } (merkmale.mjs).
-export function buildDatasets({ date = null, datasets: listed }, resources = [], places = {}, columns = {}) {
+export function buildDatasets(
+  { date = null, datasets: listed },
+  resources = [],
+  places = {},
+  columns = {},
+  { rhythm = {}, pitfalls = {} } = {},
+) {
   const datasets = listed.map((row) => placeInTitle(row, places));
   const ids = new Set(datasets.map((row) => row.id));
   const covered = resources.flatMap(([, kind, name], r) => (kind === 'dataset' && ids.has(name) ? [r] : []));
@@ -130,7 +138,9 @@ export function buildDatasets({ date = null, datasets: listed }, resources = [],
     inner_words: innerWords.join(' '),
     inner_posts: packed(innerWords, inner, INNER.length),
   };
-  const lines = rows.map(({ keywords, land, place, ...row }) => JSON.stringify({ ...row, place: place ?? land, columns: columns[row.id] }));
+  const lines = rows.map(({ keywords, land, place, ...row }) =>
+    JSON.stringify({ ...row, place: place ?? land, rhythm: rhythm[row.id], pitfalls: pitfalls[row.id], columns: columns[row.id] }),
+  );
   return { index, lines: lines.join('\n') };
 }
 
@@ -203,12 +213,15 @@ export function createDatasets({ index, lines }, places) {
   // `query` adds where in the columns its words stand.
   /** @param {number} n @param {string} [query] */
   function row(n, query) {
-    const { id, links, files, columns, ...rest } = JSON.parse(line(n));
+    const { id, links, files, columns, rhythm, pitfalls, ...rest } = JSON.parse(line(n));
+    const old = outdated({ updated: rest.updated, rhythm });
     return {
       entry_id: index.owners[index.owner[n] - 1] ?? 'data-gv-at',
       kind: 'dataset',
       name: id,
       ...rest,
+      ...(old ? { outdated: old } : {}),
+      ...(pitfalls ? { pitfalls } : {}),
       files: links.map(([format, url]) => ({ format: format || undefined, url })),
       all_files: files,
       ...(links.some(([, url]) => STATISTIK.test(url)) ? { live_tools: ['statistics_query'] } : {}),

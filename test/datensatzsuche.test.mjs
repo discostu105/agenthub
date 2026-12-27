@@ -295,11 +295,14 @@ test('Merkmale: Spalten und Codelisten lesen, bei zu vielen Fehlern bleibt der a
   const rows = [{ id: 'x', links: [['CSV', 'https://data.statistik.gv.at/data/OGD_x_1.csv']] }];
   const load = async (path) =>
     path.startsWith('ogd/')
-      ? { resources: [{ name: 'OGD_x_1_C-A-0' }], extras: { attribute_description: 'C-A-0:Arbeitszeit;F-B:Zahl' } }
+      ? {
+          resources: [{ name: 'OGD_x_1_C-A-0' }],
+          extras: { update_frequency: 'monatlich', attribute_description: 'C-A-0:Arbeitszeit;F-B:Zahl' },
+        }
       : 'code;name\nA;Teilzeit';
-  assert.deepEqual(await collect(rows, {}, load), { x: [['Arbeitszeit', 'Teilzeit'], ['Zahl']] });
+  assert.deepEqual(await collect(rows, {}, load), { datasets: { x: [['Arbeitszeit', 'Teilzeit'], ['Zahl']] }, rhythm: { x: 'monatlich' } });
   const broken = async () => Promise.reject(new Error('weg'));
-  assert.equal(await collect(rows, { x: [['alt']] }, broken), null);
+  assert.equal(await collect(rows, { datasets: { x: [['alt']] } }, broken), null);
 });
 
 test('Datensatzsuche: Teilzeit in allen Wortformen findet die Verdienststrukturerhebung, nicht den Wortkatalog', () => {
