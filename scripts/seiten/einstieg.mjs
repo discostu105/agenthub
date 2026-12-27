@@ -30,7 +30,7 @@ export const TASKS = [
 ];
 
 // The page is rebuilt every day, so it can say by itself that its facts have grown old.
-export const isStale = (checked, now = new Date()) => now - new Date(checked) > 180 * DAY;
+export const isStale = (checked, now = new Date()) => now.getTime() - Date.parse(checked) > 180 * DAY;
 
 const host = (url) => new URL(url).hostname.replace(/^www\./, '');
 

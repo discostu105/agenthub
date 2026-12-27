@@ -62,6 +62,7 @@ const TOOLS = [
   ...FEEDBACK_TOOLS,
 ].map((tool) => ({ ...tool, annotations: { readOnlyHint: !isFeedbackTool(tool.name), destructiveHint: false } }));
 
+/** @param {Record<string, any>} hit */
 const result = ({ ai, land, place, ...doc }) => ({ ...doc, live_tools: LIVE_FOR[doc.id] });
 
 // The engine lives as long as the index it was made from.
@@ -110,6 +111,7 @@ export function searchCatalog(index, resources, args = {}, datasets = null) {
 // Datasets of an entry are named by their id at data.gv.at.
 const plain = ([entry_id, kind, name, title]) => ({ entry_id, kind, name, title, page: kind === 'dataset' && /^[0-9a-f]{8}-/.test(name) ? datasetPage(name) : undefined });
 
+/** @param {any} index @param {any[]} resources @param {{ query?: string, entry_id?: string, limit?: number }} [args] @param {any} [datasets] */
 export function searchResources(index, resources, { query = '', entry_id, limit } = {}, datasets = null) {
   if (!String(query).trim()) throw new Error('query must not be empty');
   const engine = engineFor(index);
@@ -148,6 +150,7 @@ function logged(found, args, feedback) {
   return { ...found, hint: `${found.hint} The single words of this search were counted, unpublished and without any data about you, to find out what is missing.` };
 }
 
+/** @param {string} name @param {any} args @param {any} sources */
 async function callTool(name, args, { entries: getEntries, resources, index, datasets = async () => null, places, live = {}, feedback }) {
   // Live tools do not need the catalog, so they keep working when it cannot be loaded.
   if (isLiveTool(name)) {

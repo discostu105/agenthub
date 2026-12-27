@@ -9,6 +9,7 @@ import ris from './live/ris.mjs';
 import wienerLinien from './live/wiener-linien.mjs';
 
 // The order is the one agents see in the list of tools.
+/** @type {{ entry: string, tools: { name: string, description: string, inputSchema: object, run: (args: any, ctx: any) => Promise<any> }[] }[]} */
 const SERVICES = [wienerLinien, geosphere, ris, electricity, fuel, companies];
 const TOOLS = SERVICES.flatMap((service) => service.tools);
 
@@ -19,6 +20,7 @@ export const LIVE_FOR = Object.fromEntries(SERVICES.map((service) => [service.en
 
 export const isLiveTool = (name) => TOOLS.some((tool) => tool.name === name);
 
+/** @param {string} name @param {any} args @param {{ fetchImpl?: typeof fetch, today?: string }} [options] */
 export function callLive(name, args, { fetchImpl = fetch, today } = {}) {
   return TOOLS.find((tool) => tool.name === name).run(args ?? {}, { fetchImpl, today });
 }

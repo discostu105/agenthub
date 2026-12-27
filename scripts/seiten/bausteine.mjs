@@ -4,6 +4,7 @@ import { LINKS, codeBox, page, section, sub } from './layout.mjs';
 import { dateDe, esc } from './text.mjs';
 
 // What a licence asks for, in one sentence. Only the families that occur; anything else is left to the licence text.
+/** @type {[RegExp, string][]} */
 const ASKS = [
   [/^(MIT(?!-0)|Apache-2\.0|BSD-|ISC|Zlib|BSL-1\.0)/, 'Du darfst den Code auch in kommerziellen und geschlossenen Projekten verwenden, der Lizenztext muss dabeibleiben.'],
   [/^(0BSD|MIT-0|Unlicense|CC0|WTFPL)/, 'Du darfst den Code ohne Auflagen verwenden.'],
@@ -14,6 +15,7 @@ const ASKS = [
 export const licenceHint = (id) => ASKS.find(([re]) => re.test(id))?.[1] ?? '';
 
 const isMcp = (e) => e.tags.includes('mcp') || /\bmcp\b/i.test(e.name);
+/** @type {[string, string, string, (e: any) => boolean][]} */
 const GROUPS = [
   ['mcp', 'Für KI-Agenten', 'MCP-Server, die einem Assistenten österreichische Daten zugänglich machen.', isMcp],
   ['pakete', 'Pakete für deinen Code', 'Mit einem Befehl eingebunden.', (e) => e.reuse.kind === 'package'],

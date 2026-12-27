@@ -1,10 +1,11 @@
 // The frame every page shares, and the small parts pages are put together from.
-import { readFileSync, readdirSync, writeFileSync } from 'node:fs';
+import { readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { SITE_URL, config } from '../config.mjs';
 import { viewOf } from '../karte.mjs';
 import { STATUS_LABEL, themeColor, themeLabel } from '../katalog.mjs';
 import { asset } from './assets.mjs';
+import { filesBelow } from '../lib.mjs';
 import { esc } from './text.mjs';
 import { SIZE } from './vorschau.mjs';
 
@@ -75,7 +76,7 @@ export function canonical(html, address) {
 }
 
 export function addCanonical(dir, site) {
-  for (const file of readdirSync(dir, { recursive: true })) {
+  for (const file of filesBelow(dir)) {
     if (!/(^|\/)index\.html$/.test(file)) continue;
     const path = join(dir, file);
     writeFileSync(path, canonical(readFileSync(path, 'utf8'), `${site}/${file.replace(/index\.html$/, '')}`));

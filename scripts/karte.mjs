@@ -33,6 +33,7 @@ export function nightSvg({ width, height, lands, lights }) {
 // Which part of the map a header band shows: the place or state an entry belongs to, otherwise the whole country.
 const spot = (name) => { const [x, y] = project([PLACES[name].lon, PLACES[name].lat]); return { x: x / MAP.width, y: y / MAP.height }; };
 
+/** @param {{ land?: string, place?: string }} where */
 export function viewOf({ land, place }) {
   if (place && PLACES[place]) return { ...spot(place), zoom: 3, label: place };
   if (land && land !== 'AT' && PLACES[CAPITALS[land]]) return { ...spot(CAPITALS[land]), zoom: 2.2, label: land };

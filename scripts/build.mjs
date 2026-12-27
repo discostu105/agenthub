@@ -13,7 +13,7 @@ import { loadPlaceData, placeFinder } from './gemeinden.mjs';
 import { PLACES, lightsData } from './karte.mjs';
 import { assemble, projectsUsing, watchedFor } from './katalog.mjs';
 import { loadFigures } from './kennzahlen.mjs';
-import { CATALOG, ROOT, catalogErrors, isMain, loadEntries, readJson } from './lib.mjs';
+import { CATALOG, ROOT, catalogErrors, filesBelow, isMain, loadEntries, readJson } from './lib.mjs';
 import { loadOsm, osmOf } from './osm.mjs';
 import { guideMarkdown, loadRecipes, publishedCalls } from './recipes.mjs';
 import { atomFeed, changesPage } from './seiten/aenderungen.mjs';
@@ -106,10 +106,9 @@ function writeAssets() {
 function writePreviews(examples, count) {
   const previews = renderPreviews(previewSvgs({ examples, count, map: assetText('nacht.svg') }));
   for (const [id, p] of Object.entries(previews)) {
-    p.version = hash(p.png);
     put(`vorschau/${id}.png`, p.png);
   }
-  usePreviews(previews);
+  usePreviews(Object.fromEntries(Object.entries(previews).map(([id, { png, alt }]) => [id, { alt, version: hash(png) }])));
 }
 
 function writeEntries({ items, byId }, { orte, slugs }, changeLog) {
@@ -209,7 +208,7 @@ function writeSnapshots(snapshots) {
 // Runs last: it goes through all pages that exist by then.
 function writeForSearchEngines() {
   addCanonical(DIST, SITE_URL);
-  put('sitemap.xml', sitemap(SITE_URL, readdirSync(DIST, { recursive: true }).filter((f) => f === 'index.html' || f.endsWith('/index.html')).sort()));
+  put('sitemap.xml', sitemap(SITE_URL, filesBelow(DIST).filter((f) => f === 'index.html' || f.endsWith('/index.html')).sort()));
   put('robots.txt', `User-agent: *\nAllow: /\n\nSitemap: ${SITE_URL}/sitemap.xml\n`);
 }
 

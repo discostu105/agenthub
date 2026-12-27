@@ -35,6 +35,7 @@ export function woffToTtf(woff) {
 }
 
 // The bold cut carries its own family name.
+/** @param {number} x @param {number} y @param {number} size @param {any} value @param {{ fill?: string, bold?: boolean, anchor?: string }} [style] */
 const text = (x, y, size, value, { fill = C.ink, bold, anchor = 'start' } = {}) => `<text x="${x}" y="${y}" font-size="${size}" fill="${fill}" ${bold ? 'font-family="IBM Plex Sans SemiBold" font-weight="600" ' : ''}text-anchor="${anchor}">${esc(value)}</text>`;
 const frame = (body) => `<svg xmlns="http://www.w3.org/2000/svg" width="${SIZE.width}" height="${SIZE.height}" viewBox="0 0 ${SIZE.width} ${SIZE.height}" font-family="IBM Plex Sans"><rect width="100%" height="100%" fill="${C.night}"/>${body}
 <g><rect x="64" y="52" width="36" height="36" rx="6" fill="#c8102e"/><rect x="64" y="64" width="36" height="12" fill="#fff"/>${text(116, 80, 28, 'Agent Hub Austria', { bold: true })}${text(1136, 80, 26, 'agenthub.at', { fill: C.muted, anchor: 'end' })}</g></svg>`;

@@ -79,6 +79,7 @@ export function describePlace(p, data, docs = []) {
   };
 }
 
+/** @param {any} data @param {{ query?: string, limit?: number | string }} [args] @param {any[]} [docs] */
 export function resolvePlace(data, { query, limit } = {}, docs = []) {
   const text = String(query ?? '').trim().slice(0, 100);
   if (!text) throw new Error('query must not be empty');

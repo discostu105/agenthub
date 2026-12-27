@@ -274,7 +274,7 @@ if (isMain(import.meta.url)) {
   const previous = readJson(LINKS_FILE, null);
   const now = new Date();
   const date = now.toISOString().slice(0, 10);
-  const due = process.argv.includes('--force') || !previous || now - Date.parse(previous.checked) >= MAX_AGE_DAYS * DAY;
+  const due = process.argv.includes('--force') || !previous || now.getTime() - Date.parse(previous.checked) >= MAX_AGE_DAYS * DAY;
   const indexDue = snapshotDue(loadSnapshots(), now);
   if (!due && !indexDue) {
     console.log(`Links zuletzt am ${previous.checked} geprüft, nächste Prüfung nach ${MAX_AGE_DAYS} Tagen.`);

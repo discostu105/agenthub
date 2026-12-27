@@ -252,6 +252,7 @@ export function createSearch({ docs, places, vocab }) {
   const read = createReader(places, list);
   const byId = new Map(docs.map((d) => [d.id, d]));
 
+  /** @param {{ query?: string, type?: string, ai_only?: boolean, auth?: string, limit?: number }} [args] */
   function entries({ query = '', type, ai_only, auth, limit = 10 } = {}) {
     const { terms, place, placeTerms, wantsSoftware } = read(query);
     const allowed = (doc) => (!type || (type === 'building-block' ? doc.reuse : doc.type === type)) && (!ai_only || doc.ai) && (!auth || doc.auth === auth);
@@ -274,6 +275,7 @@ export function createSearch({ docs, places, vocab }) {
   }
 
   // Endpoints, layers, datasets and publishers inside the entries. `items` has them as [entry id, kind, name, title].
+  /** @param {string} query @param {any[]} items @param {{ entry_id?: string, limit?: number }} [options] */
   function resources(query, items, { entry_id, limit = 20 } = {}) {
     const { terms, place, placeTerms } = read(query);
     const used = terms.length ? terms : placeTerms;

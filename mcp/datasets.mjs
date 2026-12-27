@@ -100,6 +100,7 @@ export function createDatasets({ index, lines }, places) {
   }
 
   // [{ n, rank, cover, missing, editions }], one per dataset. A year in the question picks the edition.
+  /** @param {string} query @param {{ entry_id?: string, limit?: number }} [options] */
   function search(query, { entry_id, limit = 20 } = {}) {
     const { terms, place, placeTerms } = read(query);
     const used = terms.length ? terms : placeTerms;

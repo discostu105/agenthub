@@ -1,8 +1,8 @@
 // Checks the finished website in dist/: does every internal link lead somewhere, are the pages there that everything
 // else points to, did a missing value end up in the HTML? The unit tests see single functions, this sees the result.
-import { existsSync, readdirSync, readFileSync, statSync } from 'node:fs';
+import { existsSync, readFileSync, statSync } from 'node:fs';
 import { join, posix } from 'node:path';
-import { ROOT, isMain, readJson } from './lib.mjs';
+import { ROOT, filesBelow, isMain, readJson } from './lib.mjs';
 
 const PAGES = ['index.html', '404.html', 'atlas/index.html', 'aenderungen/index.html', 'bausteine/index.html', 'beispiele/index.html', 'einstieg/index.html', 'entwickler/index.html', 'lebensdauer/index.html', 'ort/index.html', 'tote-links/index.html', 'ueber/index.html'];
 const FILES = ['aenderungen.xml', 'llms.txt', 'llms-full.txt', 'robots.txt', 'sitemap.xml', ...['atlas', 'catalog', 'changes', 'datensatzsuche', 'orte', 'resources', 'schema', 'search-index', 'tote-links'].map((n) => `api/v1/${n}.json`)];
@@ -54,7 +54,7 @@ export function checkPages(pages, { read, has, site }) {
 if (isMain(import.meta.url)) {
   const DIST = join(ROOT, 'dist');
   const site = (process.env.SITE_URL ?? readJson(join(ROOT, 'site.config.json')).url).replace(/\/$/, '');
-  const pages = readdirSync(DIST, { recursive: true }).filter((f) => f.endsWith('.html')).map((f) => f.split('\\').join('/')).sort();
+  const pages = filesBelow(DIST).filter((f) => f.endsWith('.html')).map((f) => f.split('\\').join('/')).sort();
   const redirects = existsSync(join(DIST, '_redirects')) ? readFileSync(join(DIST, '_redirects'), 'utf8').split('\n').map((l) => l.split(' ')[0].slice(1)).filter(Boolean) : [];
   // The worker answers these itself, see wrangler.toml.
   const served = new Set([...redirects, 'mcp', 'api/v1/search', 'api/v1/ort', 'api/v1/feedback']);

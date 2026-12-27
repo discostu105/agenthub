@@ -29,6 +29,7 @@
     "build": "node scripts/build.mjs",
     "check-dist": "node scripts/check-dist.mjs",
     "lint": "eslint .",
+    "typecheck": "tsc -p .",
     "test": "node --test"
   },
   "dependencies": {

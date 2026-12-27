@@ -318,7 +318,7 @@ export function createEngine(docs) {
       name: (a, b) => a.doc.name.localeCompare(b.doc.name, 'de'),
       neu: (a, b) => (b.doc.year ?? 0) - (a.doc.year ?? 0) || b.doc.score - a.doc.score,
       nutzung: (a, b) => b.doc.used - a.doc.used || b.doc.score - a.doc.score,
-    }[state.sort] ?? (searching ? (a, b) => b.rank - a.rank || (a.doc.type === 'project') - (b.doc.type === 'project') || b.doc.score - a.doc.score : null);
+    }[state.sort] ?? (searching ? (a, b) => b.rank - a.rank || Number(a.doc.type === 'project') - Number(b.doc.type === 'project') || b.doc.score - a.doc.score : null);
     if (order) hits.sort(order);
     return { hits, counts, years, terms: text.terms, corrections: text.corrections };
   }

@@ -49,7 +49,8 @@ async function dayPrices(date, ctx) {
   const key = `https://agenthub.at/cache/electricity/${date}`;
   const hit = cache.get(key);
   if (hit) return hit.value;
-  const shared = globalThis.caches?.default;
+  // Only Cloudflare has a default cache; under Node this is undefined.
+  const shared = /** @type {any} */ (globalThis).caches?.default;
   const stored = await shared?.match(key).then((r) => r?.json()).catch(() => undefined);
   if (stored) return keep(key, stored);
   let found;

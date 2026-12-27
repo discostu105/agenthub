@@ -71,7 +71,7 @@ if (isMain(import.meta.url)) {
   await mapLimit(withTest, 6, async ({ id, api }) => {
     const old = previous[id]?.url === api.test ? previous[id] : null;
     const reported = reports[id] && Date.parse(reports[id].last) + DAY > Date.parse(old?.fetched);
-    if (old && !reported && now - Date.parse(old.fetched) < MAX_AGE_DAYS * DAY) { samples[id] = old; return; }
+    if (old && !reported && now.getTime() - Date.parse(old.fetched) < MAX_AGE_DAYS * DAY) { samples[id] = old; return; }
     const sample = await loadSample(api.test);
     if (sample) { samples[id] = { url: api.test, fetched: now.toISOString(), ...sample }; fetched++; }
     else {

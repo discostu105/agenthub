@@ -101,7 +101,7 @@ if (isMain(import.meta.url)) {
     try { data.places = await readPlaces(year); data.as_of = `${year}-01-01`; changed = true; } catch (err) { console.log(`Gemeinden ${year} noch nicht gelesen: ${err.message}`); }
   }
   await Promise.all(Object.entries(KINDS).map(async ([kind, how]) => {
-    if (now - Date.parse(data[`${kind}_as_of`]) < 30 * DAY) return;
+    if (now.getTime() - Date.parse(data[`${kind}_as_of`]) < 30 * DAY) return;
     try { data[kind] = await readStations(how); data[`${kind}_as_of`] = now.toISOString().slice(0, 10); changed = true; } catch (err) { console.log(`Stationen (${kind}) nicht erneuert: ${err.message}`); }
   }));
   if (changed) save(data);

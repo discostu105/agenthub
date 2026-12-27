@@ -231,9 +231,10 @@ export function toParquet(rows, date) {
 
 // All snapshots that are online, newest first.
 export const loadSnapshots = () => readJson(join(CATALOG, 'datensaetze.json'), []);
-export const snapshotDue = (list, now = new Date()) => !list.length || now - Date.parse(list[0].date) >= MAX_AGE_DAYS * DAY;
+export const snapshotDue = (list, now = new Date()) => !list.length || now.getTime() - Date.parse(list[0].date) >= MAX_AGE_DAYS * DAY;
 
 // Writes the file and the list as it looks once the file is online.
+/** @param {any[]} raws @param {any} gone @param {string} date @param {{ out?: string, known?: any[], search?: any }} [options] */
 export function writeSnapshot(raws, gone, date, { out = OUT, known = loadSnapshots(), search } = {}) {
   const { places } = readJson(join(CATALOG, 'orte.json'));
   const rows = raws.map(rowMaker(places, gone));

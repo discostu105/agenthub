@@ -41,6 +41,7 @@ const wlCheck = (body) => {
   return body?.data ?? {};
 };
 
+/** @param {any} data @param {{ line?: string, perLine?: number }} [options] */
 export function shapeDepartures(data, { line, perLine = 3 } = {}) {
   const want = line ? fold(line) : null;
   const out = [];

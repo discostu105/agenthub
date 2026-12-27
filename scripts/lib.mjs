@@ -2,7 +2,7 @@ import { readFileSync, readdirSync, writeFileSync, existsSync, mkdirSync } from 
 import { join, dirname } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import YAML from 'yaml';
-import Ajv from 'ajv/dist/2020.js';
+import { Ajv2020 } from 'ajv/dist/2020.js';
 import addFormats from 'ajv-formats';
 
 export const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
@@ -22,6 +22,9 @@ export const isMain = (url) => Boolean(process.argv[1]) && url === pathToFileURL
 export function readJson(path, fallback) {
   return existsSync(path) ? JSON.parse(readFileSync(path, 'utf8')) : fallback;
 }
+
+// All files in a folder and its subfolders, relative to it.
+export const filesBelow = (dir) => readdirSync(dir, { recursive: true, encoding: 'utf8' });
 
 export function writeJson(path, data) {
   mkdirSync(dirname(path), { recursive: true });
@@ -72,8 +75,8 @@ export function writeEntry(entry) {
   writeFileSync(join(ENTRIES_DIR, `${entry.id}.yaml`), YAML.stringify(entry, { lineWidth: 0 }));
 }
 
-const ajv = new Ajv({ allErrors: true });
-addFormats(ajv);
+const ajv = new Ajv2020({ allErrors: true });
+addFormats.default(ajv);
 const validateSchema = ajv.compile(readJson(join(CATALOG, 'schema.json')));
 
 // Hosts that must never be probed or linked: loopback, private ranges, bare IPs.

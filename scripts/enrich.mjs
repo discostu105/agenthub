@@ -224,6 +224,7 @@ export function gate(draft, source, candidate, existing) {
   const keywords = [...new Set((Array.isArray(draft.keywords) ? draft.keywords : []).map((k) => String(k).toLowerCase().trim()))]
     .filter((k) => /^[a-zäöüß0-9][a-zäöüß0-9 .-]{1,39}$/.test(k)).slice(0, 10);
 
+  /** @type {Record<string, any>} */
   const entry = {
     id,
     name: String(draft.name ?? '').trim(),

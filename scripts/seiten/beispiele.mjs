@@ -7,6 +7,7 @@ const mean = (list) => list.reduce((n, v) => n + v, 0) / list.length;
 
 // Fees of Navis and its neighbours in size, copied from the ordinances and compared with their text by hand on 22 December 2026.
 const ris = (id) => `https://ogd.ris.bka.gv.at/Dokument.wxe?Abfrage=GemeinderechtAuth&Dokumentnummer=GEMREA_TI_${id}`;
+/** @type {{ checked: string, changes: any[], towns: { name: string, slug: string, water: [number, string], sewage: [number, string] }[] }} */
 export const FEES = {
   checked: '2026-12-22',
   changes: [

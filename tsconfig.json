@@ -1,0 +1,16 @@
+{
+  // Checks the JavaScript as it is, nothing is compiled. Types come from the code itself and from JSDoc comments.
+  "compilerOptions": {
+    "allowJs": true,
+    "checkJs": true,
+    "noEmit": true,
+    "strict": false,
+    "target": "es2024",
+    "module": "nodenext",
+    "moduleResolution": "nodenext",
+    "lib": ["es2024", "dom", "dom.iterable"],
+    "types": ["node"],
+    "skipLibCheck": true
+  },
+  "include": ["scripts/**/*.mjs", "mcp/**/*.mjs", "site/search.js"]
+}

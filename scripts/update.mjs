@@ -13,7 +13,7 @@ const STEP_MINUTES = 12;
 
 function runScript(name) {
   const { status, signal, error } = spawnSync(process.execPath, [join(ROOT, 'scripts', `${name}.mjs`)], { stdio: 'inherit', timeout: STEP_MINUTES * 60000, killSignal: 'SIGKILL' });
-  if (error?.code === 'ETIMEDOUT') return `nach ${STEP_MINUTES} Minuten abgebrochen`;
+  if (/** @type {any} */ (error)?.code === 'ETIMEDOUT') return `nach ${STEP_MINUTES} Minuten abgebrochen`;
   if (error) return error.message;
   return status === 0 ? null : `beendet mit ${signal ?? `Code ${status}`}`;
 }
