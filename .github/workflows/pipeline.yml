@@ -67,23 +67,6 @@ jobs:
           gh release upload "$release" "index/$file" --clobber
           cp index/datensaetze.json catalog/datensaetze.json
 
-      - name: Änderungen committen
-        if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
-        run: |
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add catalog
-          if git diff --cached --quiet; then
-            echo "Keine Änderungen."
-          else
-            git commit -m "Katalog automatisch aktualisiert"
-            for attempt in 1 2 3 4 5; do
-              git pull --rebase && git push && exit 0
-              sleep $((attempt * 5))
-            done
-            exit 1
-          fi
-
       # Cloudflare as soon as the secret CLOUDFLARE_API_TOKEN exists, otherwise GitHub Pages if active.
       - name: Ziel der Veröffentlichung bestimmen
         id: target
@@ -114,6 +97,31 @@ jobs:
             export MCP_URL="${base%/}/mcp"
           fi
           npm run build
+
+      # The tests read the real catalog too. New data that breaks them or the website is neither stored nor published:
+      # the site stays as it was the day before, and the red run says so.
+      - name: Fertige Website prüfen
+        run: npm run check-dist
+      - name: Tests mit den neuen Daten
+        if: steps.update.outcome == 'success'
+        run: npm test
+
+      - name: Änderungen committen
+        if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add catalog
+          if git diff --cached --quiet; then
+            echo "Keine Änderungen."
+          else
+            git commit -m "Katalog automatisch aktualisiert"
+            for attempt in 1 2 3 4 5; do
+              git pull --rebase && git push && exit 0
+              sleep $((attempt * 5))
+            done
+            exit 1
+          fi
 
       - name: Auf Cloudflare veröffentlichen
         if: steps.target.outputs.target == 'cloudflare'

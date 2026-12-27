@@ -27,6 +27,7 @@
     "import-apps": "node scripts/import-apps.mjs",
     "osm": "node scripts/osm.mjs",
     "build": "node scripts/build.mjs",
+    "check-dist": "node scripts/check-dist.mjs",
     "test": "node --test"
   },
   "dependencies": {
