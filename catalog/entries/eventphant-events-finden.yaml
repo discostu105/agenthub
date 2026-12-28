@@ -1,0 +1,23 @@
+id: eventphant-events-finden
+name: Eventphant - Events finden
+type: project
+summary: Eventphant verbindet Menschen mit Events und Events mit Menschen! Eventphant ist eine Suchmaschine für Events. Eventphant zeigt alle Events in der Umgebung an, inklusive Vorschlägen von Freunden, und zwar so einfach wie möglich.
+provider:
+  name: eventphant.com
+  level: community
+urls:
+  home: https://www.eventphant.com
+  docs: https://www.data.gv.at/applications/c8677233-a19b-471f-99a7-a51f19ddbd21
+access:
+  auth: unknown
+region: Wien
+tags:
+  - freizeit
+  - mobile-app
+builds_on:
+  - wien-ogd
+since: 2012
+provenance:
+  source: datagvat
+  generated: human
+  added: 2026-12-28

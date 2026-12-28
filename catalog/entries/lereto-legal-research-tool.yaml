@@ -1,0 +1,23 @@
+id: lereto-legal-research-tool
+name: LeReTo | Legal Research Tool
+type: project
+summary: LeReTo durchsucht Urteile, Schriftsätze, Gutachten oder Memos - nahezu jedes File mit juristischen Texten - auf darin zitierte Quellen und fragt diese vollautomatisch im RIS ab. Man spart bis zu 90% der Recherche-Arbeitszeit ein!
+provider:
+  name: lereto.at
+  level: community
+urls:
+  home: https://www.lereto.at
+  docs: https://www.data.gv.at/applications/953f9204-2f44-4094-904c-58911b25bd8d
+access:
+  auth: unknown
+region: AT
+tags:
+  - web-app
+  - datenaufbereitungstools
+builds_on:
+  - data-gv-at
+since: 2016
+provenance:
+  source: datagvat
+  generated: human
+  added: 2026-12-28

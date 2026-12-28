@@ -1,0 +1,26 @@
+id: covidlux
+name: CovidLux
+type: project
+summary: CovidLux ist eine Web-Applikation für Smartphones, Tablets und PC mit Informationen zum Coronavirus. Basierend auf dem von der österreichischen Regierung verwendeten Ampelsystem wurde eine Plattform entwickelt, mit der man sich schnell und einfach informieren kann.
+provider:
+  name: fhstp.ac.at
+  level: community
+urls:
+  home: https://www.fhstp.ac.at/de/studium-weiterbildung/medien-digitale-technologien/medientechnik/projekte/covidlux
+  docs: https://www.data.gv.at/applications/e16f6e6c-cf91-4279-a51c-0eaadb8858c4
+access:
+  auth: unknown
+region: AT
+tags:
+  - gesundheit
+  - visualisierung
+  - datenaufbereitungstools
+  - web-app
+  - mobile-app
+builds_on:
+  - data-gv-at
+since: 2021
+provenance:
+  source: datagvat
+  generated: human
+  added: 2026-12-28

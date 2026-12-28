@@ -1,0 +1,37 @@
+id: wikidaheim
+name: WikiDaheim
+type: project
+summary: Frontend der WikiDaheim-Karte, die österreichische Gemeinden mit Daten aus Wikidata und Wikipedia auf einer Mapbox-Karte zeigt. Man kann Kategorien wie Denkmäler, Schulen oder Sportstätten erkunden und Listen als GPX-Datei exportieren.
+provider:
+  name: Wikimedia Austria
+  level: community
+commercial: false
+ai: false
+urls:
+  home: https://wikidaheim.at
+  repo: https://github.com/Wikimedia-Austria/WikiDaheim
+access:
+  auth: unknown
+  formats:
+    - gpx
+    - json
+region: AT
+tags:
+  - karte
+  - gemeinden
+  - wikidata
+  - wikipedia
+  - wikimedia
+keywords:
+  - map
+  - austrian municipalities
+  - wikidata
+  - gpx export
+  - react frontend
+  - wikipedia
+  - heritage sites
+  - mapbox
+provenance:
+  source: github
+  generated: llm
+  added: 2026-12-28

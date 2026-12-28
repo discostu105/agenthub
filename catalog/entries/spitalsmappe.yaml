@@ -1,0 +1,29 @@
+id: spitalsmappe
+name: Spitalsmappe
+type: project
+summary: Spitalsmappe hat es sich zur Aufgabe gemacht, Sanitäterinnen, Sanitätern sowie anderem präklinischen Personal die Navigation von A nach B zu erleichtern und stellt dafür Daten zu wichtigen Einrichtungen im Gesundheitswesen aufbereitet zur Verfügung.
+provider:
+  name: spitalsmappe.lima-city.de
+  level: community
+urls:
+  home: https://spitalsmappe.lima-city.de/
+  docs: https://www.data.gv.at/applications/872ed73b-9081-4095-9d09-6e3b22e2d90a
+access:
+  auth: unknown
+region: Graz
+tags:
+  - verwaltung
+  - umwelt
+  - mobilität
+  - gesellschaft
+  - freizeit
+  - gesundheit
+builds_on:
+  - graz-open-data
+  - wien-ogd
+  - land-salzburg-open-data
+since: 2021
+provenance:
+  source: datagvat
+  generated: human
+  added: 2026-12-28

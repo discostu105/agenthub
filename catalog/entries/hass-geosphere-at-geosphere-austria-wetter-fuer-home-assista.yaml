@@ -1,0 +1,34 @@
+id: hass-geosphere-at-geosphere-austria-wetter-fuer-home-assista
+name: "hass-geosphere-at: GeoSphere Austria Wetter für Home Assistant"
+type: project
+summary: Inoffizielle Home-Assistant-Integration (über HACS installierbar), die Wetterdaten von GeoSphere Austria anzeigt. Damit lassen sich Wettersensoren, Tages- und Stundenvorhersagen sowie Nowcast-Werte für Dashboards und Automatisierungen nutzen.
+provider:
+  name: Juri-w
+  level: community
+commercial: false
+ai: false
+urls:
+  home: https://github.com/Juri-w/hass-geosphere-at
+  repo: https://github.com/Juri-w/hass-geosphere-at
+access:
+  auth: unknown
+  license: MIT
+region: AT
+tags:
+  - home-assistant
+  - wetter
+  - geosphere
+  - hacs
+keywords:
+  - weather forecast
+  - austria
+  - home assistant
+  - nowcast
+  - weather sensor
+  - hacs integration
+  - wind speed
+  - temperature
+provenance:
+  source: github
+  generated: llm
+  added: 2026-12-28

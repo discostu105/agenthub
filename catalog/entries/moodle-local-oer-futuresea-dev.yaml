@@ -1,0 +1,36 @@
+id: moodle-local-oer-futuresea-dev
+name: moodle-local_oer
+type: project
+summary: Moodle-Plugin, mit dem Dateien aus Kursen als Open Educational Resources zur öffentlichen Nutzung freigegeben werden können. Die Metadaten freigegebener Materialien lassen sich über einen JSON-Pull-Service abrufen und in eigene Repositorien übernehmen.
+provider:
+  name: futuresea-dev
+  level: community
+commercial: false
+ai: false
+urls:
+  home: https://github.com/futuresea-dev/Open-Educational-Resources-Moodle
+  repo: https://github.com/futuresea-dev/Open-Educational-Resources-Moodle
+access:
+  auth: none
+  license: GPL-3.0
+  formats:
+    - json
+region: AT
+tags:
+  - moodle
+  - oer
+  - bildung
+  - php
+keywords:
+  - open educational resources
+  - moodle plugin
+  - learning materials
+  - metadata
+  - lms
+  - creative commons
+  - file release
+  - education
+provenance:
+  source: github
+  generated: llm
+  added: 2026-12-28

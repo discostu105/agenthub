@@ -1,0 +1,38 @@
+id: gridfees-aut
+name: Gridfees AUT
+type: project
+summary: Home-Assistant-Integration für österreichische Netzentgelte, Abgaben und Steuern in EUR/kWh für alle 14 Netzgebiete, inklusive EEG-Profilen. Damit lassen sich Preissensoren und eine rollierende Sieben-Tage-Vorschau für Dashboards und Automatisierungen aufbauen.
+provider:
+  name: hafuenc
+  level: community
+commercial: false
+ai: false
+urls:
+  home: https://github.com/hafuenc/ha-gridfees-aut
+  repo: https://github.com/hafuenc/ha-gridfees-aut
+access:
+  auth: none
+  license: MIT
+  formats:
+    - json
+    - yaml
+region: AT
+tags:
+  - home-assistant
+  - netzentgelte
+  - strom
+  - energie
+  - hacs
+keywords:
+  - grid fees
+  - electricity grid tariffs
+  - austria electricity
+  - home assistant
+  - energy prices
+  - eeg
+  - electricity levy
+  - smart home
+provenance:
+  source: github
+  generated: llm
+  added: 2026-12-28

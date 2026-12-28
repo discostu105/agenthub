@@ -1,0 +1,34 @@
+id: rennweg-oeffis-live-display
+name: Rennweg Öffis Live-Display
+type: project
+summary: Wand-Display für die Abfahrten der Tram O und 71 an der Haltestelle Rennweg in Wien, das im Vollbild auf einem iPhone läuft. Die Daten stammen aus dem Wiener Linien OGD Monitor und werden alle 15 Sekunden aktualisiert.
+provider:
+  name: julianbeck9
+  level: community
+commercial: false
+ai: false
+urls:
+  home: https://github.com/julianbeck9/rennweg-display
+  repo: https://github.com/julianbeck9/rennweg-display
+access:
+  auth: none
+region: Wien
+tags:
+  - wiener-linien
+  - echtzeit
+  - öffis
+  - display
+  - tram
+keywords:
+  - vienna public transport
+  - real-time departures
+  - wiener linien
+  - tram o
+  - departure board
+  - wall display
+  - ogd monitor
+  - home screen web app
+provenance:
+  source: github
+  generated: llm
+  added: 2026-12-28

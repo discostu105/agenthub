@@ -1,0 +1,24 @@
+id: wanderwege-wien
+name: Wanderwege Wien
+type: project
+summary: Diese App ist dein Begleiter auf den Wiener Stadtwanderwegen. Hier bekommst du den genauen Wegverlauf von 11 Stadtwanderwegen im Wiener Grüngürtel. Alle vom Forstamt und Landwirtschaftsbetrieb der Stadt Wien (MA 49) angebotenen Wanderwege sind gut beschildert und mit öffentlichen Verkehrsmitteln erreichbar.
+provider:
+  name: auf data.gv.at gemeldet
+  level: community
+urls:
+  home: https://play.google.com/store/apps/details?id=at.apptour.www
+  docs: https://www.data.gv.at/applications/7b3f2f27-6888-4cef-8d7d-655546f61a0e
+access:
+  auth: unknown
+region: Wien
+tags:
+  - freizeit
+  - landwirtschaft
+  - mobile-app
+builds_on:
+  - wien-ogd
+since: 2014
+provenance:
+  source: datagvat
+  generated: human
+  added: 2026-12-28

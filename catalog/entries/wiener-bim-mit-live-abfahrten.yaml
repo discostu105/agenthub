@@ -1,0 +1,35 @@
+id: wiener-bim-mit-live-abfahrten
+name: Wiener Bim mit Live-Abfahrten
+type: project
+summary: Eine 3D-gedruckte Wiener Straßenbahn mit LilyGO-T-Display-S3, die die nächsten Abfahrten einer gewählten Wiener-Linien-Haltestelle live anzeigt. Die Software läuft direkt auf dem ESP32-Board und wird über eine Handy-App eingerichtet.
+provider:
+  name: OguzGenc95
+  level: community
+commercial: false
+ai: false
+urls:
+  home: https://github.com/OguzGenc95/wiener-bim-display
+  repo: https://github.com/OguzGenc95/wiener-bim-display
+access:
+  auth: none
+  license: CC BY-NC-SA 4.0
+region: AT
+tags:
+  - wiener-linien
+  - esp32
+  - public-transport
+  - vienna
+  - 3d-printing
+keywords:
+  - vienna tram display
+  - live departures
+  - wiener linien departure monitor
+  - esp32 display
+  - lilygo t-display-s3
+  - public transport vienna
+  - departure board
+  - 3d printed tram
+provenance:
+  source: github
+  generated: llm
+  added: 2026-12-28

@@ -1,0 +1,34 @@
+id: firmenbuch-hvd-lukhers-dev
+name: firmenbuch-HVD
+type: project
+summary: Öffentliche Web-Oberfläche zum Durchsuchen und Visualisieren der hochwertigen Datensätze (HVD) des österreichischen Firmenbuchs. Die Daten stammen vom Bundesministerium für Justiz und werden täglich aktualisiert.
+provider:
+  name: Lukhers-dev
+  level: community
+commercial: false
+ai: false
+urls:
+  home: https://github.com/Lukhers-dev/firmenbuch-HVD
+  repo: https://github.com/Lukhers-dev/firmenbuch-HVD
+access:
+  auth: api-key
+  license: MIT
+region: AT
+tags:
+  - firmenbuch
+  - open-data
+  - hvd
+  - unternehmensdaten
+keywords:
+  - company register
+  - business register
+  - austria
+  - open data
+  - company data
+  - high value datasets
+  - web ui
+  - company search
+provenance:
+  source: github
+  generated: llm
+  added: 2026-12-28

@@ -1,0 +1,36 @@
+id: 3dcore-aswo
+name: 3DCORE-ASWO
+type: project
+summary: 3DCORE-ASWO ist die am Austrian Space Weather Office bei GeoSphere Austria eingesetzte, angepasste Version des 3DCORE-Modells, basierend auf py3DCORE. Damit lassen sich Weltraumwetter-Analysen mit Raumsonden-Daten (u. a. STEREO, Wind, SOLO) in Python durchführen.
+provider:
+  name: GeoSphere Austria (hruedisser)
+  level: forschung
+commercial: false
+ai: false
+urls:
+  home: https://github.com/hruedisser/3DCORE-ASWO
+  repo: https://github.com/hruedisser/3DCORE-ASWO
+access:
+  auth: none
+  license: MIT
+  formats:
+    - json
+region: AT
+tags:
+  - weltraumwetter
+  - heliophysik
+  - python
+  - forschung
+keywords:
+  - space weather
+  - solar wind
+  - heliophysics
+  - spacecraft data
+  - sonnenwind
+  - python model
+  - geosphere austria
+  - 3dcore
+provenance:
+  source: github
+  generated: llm
+  added: 2026-12-28

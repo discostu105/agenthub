@@ -1,0 +1,35 @@
+id: energiedaten-at-for-home-assistant
+name: energiedaten.at for Home Assistant
+type: project
+summary: Home-Assistant-Integration, die Verbrauchs- und Einspeisedaten österreichischer Smart Meter von energiedaten.at stündlich im Energie-Dashboard importiert. Damit lassen sich Energieflüsse, Energiegemeinschafts-Anteile und Preise im eigenen Smart Home auswerten.
+provider:
+  name: energiedaten.at
+  level: unternehmen
+commercial: true
+ai: false
+urls:
+  home: https://energiedaten.at/
+  repo: https://github.com/energiedaten-at/ha-energiedaten
+  docs: https://energiedaten.at/docs/api
+access:
+  auth: api-key
+  license: MIT
+region: AT
+tags:
+  - smart-meter
+  - home-assistant
+  - energie
+  - energiegemeinschaft
+keywords:
+  - smart meter
+  - energy dashboard
+  - home assistant
+  - electricity consumption
+  - feed-in
+  - energy community
+  - hacs
+  - photovoltaik
+provenance:
+  source: github
+  generated: llm
+  added: 2026-12-28

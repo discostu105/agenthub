@@ -1,0 +1,33 @@
+id: gersthof-oeffis-live-display
+name: Gersthof Öffis Live-Display
+type: project
+summary: Retro-Display für die Straßenbahnlinien 40 und 41 an der Haltestelle Gersthof in Wien, als Single-File-HTML-Seite für ein altes iPhone an der Wand. Die Abfahrten kommen aus dem Wiener Linien OGD Echtzeit-Monitor und werden alle 15 Sekunden aktualisiert.
+provider:
+  name: julianbeck9
+  level: community
+commercial: false
+ai: false
+urls:
+  home: https://github.com/julianbeck9/gersthof-display
+  repo: https://github.com/julianbeck9/gersthof-display
+access:
+  auth: unknown
+region: Wien
+tags:
+  - wiener-linien
+  - echtzeit
+  - abfahrten
+  - wien
+keywords:
+  - vienna transit
+  - tram departures
+  - live departure board
+  - wiener linien
+  - gersthof
+  - iphone display
+  - wall display
+  - ogd realtime
+provenance:
+  source: github
+  generated: llm
+  added: 2026-12-28

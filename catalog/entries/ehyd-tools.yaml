@@ -1,0 +1,40 @@
+id: ehyd-tools
+name: ehyd_tools
+type: project
+summary: Python-Werkzeug zum Exportieren und Analysieren von über zehn Jahre langen Niederschlagszeitreihen der Stationen auf der Plattform ehyd.gv.at. Damit lassen sich Zeitreihen als CSV oder Parquet speichern, Monatssummen plotten, Statistiken berechnen und Bemessungsregen erstellen.
+provider:
+  name: Markus Pichler, Institut für Stadtwasserwirtschaft und Landschaftswasserbau, TU Graz
+  level: forschung
+commercial: false
+ai: false
+urls:
+  home: https://github.com/MarkusPic/ehyd_tools
+  repo: https://github.com/MarkusPic/ehyd_tools
+access:
+  auth: unknown
+  license: MIT
+  formats:
+    - csv
+    - parquet
+    - txt
+    - png
+region: AT
+tags:
+  - hydrologie
+  - niederschlag
+  - ehyd
+  - python
+  - wasser
+keywords:
+  - precipitation data
+  - rainfall time series
+  - hydrology
+  - water data
+  - csv export
+  - design rainfall
+  - weather data
+  - python library
+provenance:
+  source: github
+  generated: llm
+  added: 2026-12-28

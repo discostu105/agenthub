@@ -1,0 +1,22 @@
+id: digitales-gelaendemodell-wien-5m-raster
+name: Digitales Geländemodell Wien 5m-Raster
+type: project
+summary: Rasterversion des Wiener Geländemodels basierend auf dem WFS-Punktraster des digitalen Geländemodells der Stadt Wien in 5 Meter Auflösung.
+provider:
+  name: anitagraser.com
+  level: community
+urls:
+  home: https://anitagraser.com/2013/12/23/vienna-elevation-model/
+  docs: https://www.data.gv.at/applications/c846b5d6-333c-4659-9bda-7dab12c10a68
+access:
+  auth: unknown
+region: AT
+tags:
+  - visualisierung
+builds_on:
+  - data-gv-at
+since: 2013
+provenance:
+  source: datagvat
+  generated: human
+  added: 2026-12-28

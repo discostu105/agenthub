@@ -1,0 +1,34 @@
+id: geosphere-austria-prediction
+name: geosphere-austria-prediction
+type: project
+summary: Custom Component für Home Assistant, das lokale Wettervorhersagen von GeoSphere Austria auf Basis des numerischen Wettervorhersagemodells (NWP) bereitstellt. Damit lässt sich eine Wetter-Entität in Home Assistant einrichten, die Prognosedaten und keine Stationsmessungen verwendet.
+provider:
+  name: michl221
+  level: community
+commercial: false
+ai: false
+urls:
+  home: https://github.com/michl221/home-assistant-geosphere-austria
+  repo: https://github.com/michl221/home-assistant-geosphere-austria
+access:
+  auth: unknown
+  license: MIT
+region: AT
+tags:
+  - home-assistant
+  - wetter
+  - geosphere
+  - prognose
+keywords:
+  - weather forecast
+  - home assistant
+  - austria weather
+  - numerical weather prediction
+  - hacs
+  - weather entity
+  - smart home
+  - geosphere
+provenance:
+  source: github
+  generated: llm
+  added: 2026-12-28

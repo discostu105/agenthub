@@ -1,0 +1,27 @@
+id: wegfinder
+name: wegfinder
+type: project
+summary: Nutze die gesamte Mobilität in Österreich. Einfach und schnell all deine Möglichkeiten vergleichen, kombinieren und buchen.
+provider:
+  name: auf data.gv.at gemeldet
+  level: community
+urls:
+  home: https://play.google.com/store/apps/details?id=ch.swift.willi&hl=de_AT
+  docs: https://www.data.gv.at/applications/11a86699-2f7f-49dd-8a85-8ac485cd2852
+access:
+  auth: unknown
+region: Wien
+tags:
+  - stadt
+  - mobilität
+  - freizeit
+  - mobile-app
+  - web-app
+builds_on:
+  - wien-ogd
+  - bev-stichtagsdaten
+since: 2019
+provenance:
+  source: datagvat
+  generated: human
+  added: 2026-12-28

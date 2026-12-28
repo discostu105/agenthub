@@ -1,0 +1,34 @@
+id: abfahrtsmonitor-wien
+name: Abfahrtsmonitor Wien
+type: project
+summary: Alexa-Skill für den Echo Show, die Echtzeit-Abfahrten von U-Bahn, Bim und Bus der Wiener Linien gesprochen und als Tafel mit Filterknöpfen anzeigt. Der Code läuft auf AWS Lambda und lässt sich für eigene Alexa-Skills einrichten.
+provider:
+  name: dietrichliko
+  level: community
+commercial: false
+ai: false
+urls:
+  home: https://github.com/dietrichliko/abfahrtsmonitor-wien
+  repo: https://github.com/dietrichliko/abfahrtsmonitor-wien
+access:
+  auth: unknown
+  license: GPL-3.0
+region: AT
+tags:
+  - alexa
+  - echo-show
+  - wiener-linien
+  - abfahrten
+keywords:
+  - vienna departures
+  - vienna public transport
+  - alexa skill
+  - echo show
+  - real-time departures
+  - departure board
+  - aws lambda
+  - wiener linien
+provenance:
+  source: github
+  generated: llm
+  added: 2026-12-28

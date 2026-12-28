@@ -1,0 +1,24 @@
+id: nationalpark-hohe-tauern
+name: Nationalpark Hohe Tauern
+type: project
+summary: Online-Kartendienst (Desktop- und Mobil-Version)
+provider:
+  name: hohetauern.at
+  level: community
+urls:
+  home: https://www.hohetauern.at/de/online-service/kartendienst.html
+  docs: https://www.data.gv.at/applications/42d10e87-e7c8-40cf-94ca-c26c42e7efd8
+access:
+  auth: unknown
+region: AT
+tags:
+  - stadt
+  - mobile-app
+  - web-app
+builds_on:
+  - basemap-at
+since: 2015
+provenance:
+  source: datagvat
+  generated: human
+  added: 2026-12-28

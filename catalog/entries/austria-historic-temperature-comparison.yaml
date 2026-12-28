@@ -1,0 +1,38 @@
+id: austria-historic-temperature-comparison
+name: Austria Historic Temperature Comparison
+type: project
+summary: Statische Single-Page-App ohne Backend, die tägliche Mittel-, Min- und Maximaltemperaturen zweier Jahre für eine österreichische Wetterstation vergleicht. Sie nutzt den GeoSphere-Datensatz klima-v2-1d und zeigt Diagramme sowie eine Tabelle zu Hitzetagen.
+provider:
+  name: Sardre
+  level: community
+commercial: false
+ai: false
+urls:
+  home: https://github.com/Sardre/geosphere-temp-viewer
+  repo: https://github.com/Sardre/geosphere-temp-viewer
+access:
+  auth: none
+  license: MIT
+  formats:
+    - CSV
+region: AT
+tags:
+  - wetter
+  - klima
+  - geosphere
+  - temperatur
+keywords:
+  - temperature history
+  - climate data
+  - weather station
+  - heat days
+  - historical weather
+  - austria climate
+  - temperature comparison
+  - geosphere
+builds_on:
+  - geosphere-data-hub
+provenance:
+  source: github
+  generated: llm
+  added: 2026-12-28

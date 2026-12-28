@@ -1,0 +1,33 @@
+id: wl-monitor
+name: wl-monitor
+type: project
+summary: Ein Projekt, mit dem sich eine Bushaltestelle der Wiener Linien von zu Hause aus überwachen lässt. Es eignet sich als Grundlage für einen eigenen Abfahrtsmonitor im Alltag.
+provider:
+  name: borr3go
+  level: community
+commercial: false
+ai: false
+urls:
+  home: https://github.com/borr3go/wl-monitor
+  repo: https://github.com/borr3go/wl-monitor
+access:
+  auth: unknown
+region: Wien
+tags:
+  - wiener-linien
+  - öffis
+  - abfahrtsmonitor
+  - wien
+keywords:
+  - vienna public transport
+  - bus stop monitor
+  - departure monitor
+  - real-time departures
+  - home dashboard
+  - wiener linien
+  - transit
+  - vienna
+provenance:
+  source: github
+  generated: llm
+  added: 2026-12-28

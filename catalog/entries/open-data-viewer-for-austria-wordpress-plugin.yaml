@@ -1,0 +1,22 @@
+id: open-data-viewer-for-austria-wordpress-plugin
+name: Open Data Viewer for Austria - Wordpress Plugin
+type: project
+summary: Mit dem Wordpress-Plugin „Open Data Viewer for Austria“ können alle österreichischen Open Data Daten im Format CSV und JSON in jedem Wordpress-System dargestellt werden – als Tabelle, Bild oder Karte. Mit dem Wordpress-Plugin wird Open Data ein schöner Live-Bestandteil jeder Wordpress-Website.
+provider:
+  name: wordpress.org
+  level: community
+urls:
+  home: https://wordpress.org/extend/plugins/open-data-viewer-for-austria/
+  docs: https://www.data.gv.at/applications/9ec22d51-8c9d-478c-bd6c-d00df3388776
+access:
+  auth: unknown
+region: AT
+tags:
+  - web-app
+builds_on:
+  - data-gv-at
+since: 2013
+provenance:
+  source: datagvat
+  generated: human
+  added: 2026-12-28

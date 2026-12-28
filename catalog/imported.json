@@ -17,13 +17,15 @@
   "00450802-2136-4b9e-aad1-b29cdef8f58e": {
     "status": "übersprungen",
     "reason": "Adresse antwortet nicht",
-    "date": "2026-12-21",
+    "attempts": 2,
+    "date": "2026-12-28",
     "year": 2014
   },
   "005e0aff-dbfb-4f9b-acbf-1e1bd2a718a5": {
     "status": "übersprungen",
     "reason": "Adresse antwortet nicht",
-    "date": "2026-12-21",
+    "attempts": 2,
+    "date": "2026-12-28",
     "year": 2015,
     "sources": [
       "land-noe-open-data",
@@ -35,7 +37,8 @@
   "00873259-7bf0-4909-bd26-17090d26a8bb": {
     "status": "übersprungen",
     "reason": "Adresse antwortet nicht",
-    "date": "2026-12-21",
+    "attempts": 2,
+    "date": "2026-12-28",
     "year": 2014
   },
   "009c5216-e203-480d-9e5b-a1a7a17456b7": {
@@ -89,7 +92,8 @@
   "01d40bae-d4d2-48d5-b753-cf73a6430bb8": {
     "status": "übersprungen",
     "reason": "Adresse antwortet nicht",
-    "date": "2026-12-21",
+    "attempts": 2,
+    "date": "2026-12-28",
     "year": 2016
   },
   "020b688a-9393-4c81-8c92-c96e5bf2762b": {
@@ -122,7 +126,8 @@
   "02b13cbf-faf5-43be-a4f4-61eb3e758d12": {
     "status": "übersprungen",
     "reason": "Adresse antwortet nicht",
-    "date": "2026-12-21",
+    "attempts": 2,
+    "date": "2026-12-28",
     "year": 2015,
     "sources": [
       "wien-ogd"
@@ -140,7 +145,8 @@
   "02ffc60f-260d-4ade-9be9-676a1a0fcfa7": {
     "status": "übersprungen",
     "reason": "Adresse antwortet nicht",
-    "date": "2026-12-21",
+    "attempts": 2,
+    "date": "2026-12-28",
     "year": 2016
   },
   "0378ddff-be95-4e34-a74f-1963ba6e85a1": {
@@ -174,7 +180,8 @@
   "04d10d6a-feda-4bb7-a9fd-21cc2d61a923": {
     "status": "übersprungen",
     "reason": "Adresse antwortet nicht",
-    "date": "2026-12-21",
+    "attempts": 2,
+    "date": "2026-12-28",
     "year": 2013
   },
   "0508dfa7-64e6-4fdb-a36b-cc17a86417ae": {
@@ -186,7 +193,8 @@
   "055df4ba-6fa6-40f0-b681-49b26d9af313": {
     "status": "übersprungen",
     "reason": "Adresse antwortet nicht",
-    "date": "2026-12-21",
+    "attempts": 2,
+    "date": "2026-12-28",
     "year": 2012,
     "sources": [
       "wien-ogd"
@@ -228,7 +236,8 @@
   "06e95450-d251-4240-9654-9feeba1d7f52": {
     "status": "übersprungen",
     "reason": "Adresse antwortet nicht",
-    "date": "2026-12-21",
+    "attempts": 2,
+    "date": "2026-12-28",
     "year": 2016
   },
   "072240da-7374-4f93-ac7a-c1e74c3febd8": {
@@ -273,7 +282,8 @@
   "08da3f3b-9cb5-4993-a265-43e486ec8583": {
     "status": "übersprungen",
     "reason": "Adresse antwortet nicht",
-    "date": "2026-12-21",
+    "attempts": 2,
+    "date": "2026-12-28",
     "year": 2021,
     "sources": [
       "wien-ogd"
@@ -291,7 +301,8 @@
   "098dbc00-6353-49d5-8a45-346cc4f04b4c": {
     "status": "übersprungen",
     "reason": "Adresse antwortet nicht",
-    "date": "2026-12-21",
+    "attempts": 2,
+    "date": "2026-12-28",
     "year": 2021,
     "sources": [
       "wien-ogd",
@@ -358,7 +369,8 @@
   "0c80a2e5-1721-49db-8620-71ea18f3ee21": {
     "status": "übersprungen",
     "reason": "Adresse antwortet nicht",
-    "date": "2026-12-21",
+    "attempts": 2,
+    "date": "2026-12-28",
     "year": 2013,
     "sources": [
       "linz-open-data"
@@ -376,16 +388,17 @@
   "0dd50d81-c7fb-4b3e-8228-98c7cff26578": {
     "status": "übersprungen",
     "reason": "Adresse antwortet nicht",
-    "date": "2026-12-21",
+    "attempts": 2,
+    "date": "2026-12-28",
     "year": 2013,
     "sources": [
       "wien-ogd"
     ]
   },
   "0e103855-3a31-458b-bfdd-f3e2e6d2b265": {
-    "status": "übersprungen",
-    "reason": "Adresse antwortet nicht",
-    "date": "2026-12-21",
+    "status": "aufgenommen",
+    "entry": "gigabit-internet-fuer-betriebe-in-niederoesterreich-verfuegb",
+    "date": "2026-12-28",
     "year": 2026,
     "sources": [
       "land-noe-open-data"
@@ -430,7 +443,8 @@
   "0f5c53a3-5a36-4c3b-b048-7febc3dc423f": {
     "status": "übersprungen",
     "reason": "Adresse antwortet nicht",
-    "date": "2026-12-21",
+    "attempts": 2,
+    "date": "2026-12-28",
     "year": 2015,
     "sources": [
       "basemap-at"
@@ -448,7 +462,8 @@
   "0fef78d9-78b7-4aa6-a6e9-7d4106eadce7": {
     "status": "übersprungen",
     "reason": "Adresse antwortet nicht",
-    "date": "2026-12-21",
+    "attempts": 2,
+    "date": "2026-12-28",
     "year": 2014,
     "sources": [
       "wien-ogd"
@@ -457,7 +472,8 @@
   "100c8af7-a46d-4f7d-ac08-d498c1ef8009": {
     "status": "übersprungen",
     "reason": "Adresse antwortet nicht",
-    "date": "2026-12-21",
+    "attempts": 2,
+    "date": "2026-12-28",
     "year": 2014,
     "sources": [
       "wien-ogd"
@@ -466,7 +482,8 @@
   "101c1f33-344e-4458-82c9-f8a00a83ae0a": {
     "status": "übersprungen",
     "reason": "Adresse antwortet nicht",
-    "date": "2026-12-21",
+    "attempts": 2,
+    "date": "2026-12-28",
     "year": 2012,
     "sources": [
       "graz-open-data"
@@ -485,13 +502,15 @@
   "105414f2-481e-43ab-80d1-d7e4ce8de9ce": {
     "status": "übersprungen",
     "reason": "Adresse antwortet nicht",
-    "date": "2026-12-21",
+    "attempts": 2,
+    "date": "2026-12-28",
     "year": 2013
   },
   "106d405b-3e41-4f96-bcdc-f8c3220341a6": {
     "status": "übersprungen",
     "reason": "Adresse antwortet nicht",
-    "date": "2026-12-21",
+    "attempts": 2,
+    "date": "2026-12-28",
     "year": 2012,
     "sources": [
       "wien-ogd"
@@ -500,7 +519,8 @@
   "10ca6601-fb78-49ab-8a2f-0fbaa9cbb0a1": {
     "status": "übersprungen",
     "reason": "Adresse antwortet nicht",
-    "date": "2026-12-21",
+    "attempts": 2,
+    "date": "2026-12-28",
     "year": 2012,
     "sources": [
       "wien-ogd"
@@ -509,7 +529,8 @@
   "11361b19-cda5-45e1-9d25-ec3f2f8b36eb": {
     "status": "übersprungen",
     "reason": "Adresse antwortet nicht",
-    "date": "2026-12-21",
+    "attempts": 2,
+    "date": "2026-12-28",
     "year": 2012,
     "sources": [
       "wien-ogd"
@@ -534,9 +555,9 @@
     ]
   },
   "11a86699-2f7f-49dd-8a85-8ac485cd2852": {
-    "status": "übersprungen",
-    "reason": "Adresse antwortet nicht",
-    "date": "2026-12-21",
+    "status": "aufgenommen",
+    "entry": "wegfinder",
+    "date": "2026-12-28",
     "year": 2019,
     "sources": [
       "wien-ogd",
@@ -546,7 +567,8 @@
   "11cf2dd6-d01c-4ca8-893a-4c1a1a9d542f": {
     "status": "übersprungen",
     "reason": "Adresse antwortet nicht",
-    "date": "2026-12-21",
+    "attempts": 2,
+    "date": "2026-12-28",
     "year": 2020
   },
   "1264176f-7c79-4352-85e0-e4b19c91aef4": {
@@ -592,16 +614,17 @@
   "13d674e9-09af-46e2-94cf-7112783baba1": {
     "status": "übersprungen",
     "reason": "Adresse antwortet nicht",
-    "date": "2026-12-21",
+    "attempts": 2,
+    "date": "2026-12-28",
     "year": 2015,
     "sources": [
       "land-vorarlberg-open-data"
     ]
   },
   "140ab80e-bb35-44e4-91f4-4dca5d4b8b80": {
-    "status": "übersprungen",
-    "reason": "Adresse antwortet nicht",
-    "date": "2026-12-21",
+    "status": "aufgenommen",
+    "entry": "da-stehe-ich-nun",
+    "date": "2026-12-28",
     "year": 2025,
     "sources": [
       "wien-ogd"
@@ -610,7 +633,8 @@
   "146ee6f5-d7d4-44ee-8d40-6145c8c1bf59": {
     "status": "übersprungen",
     "reason": "Adresse antwortet nicht",
-    "date": "2026-12-21",
+    "attempts": 2,
+    "date": "2026-12-28",
     "year": 2013,
     "sources": [
       "wien-ogd"
@@ -619,13 +643,15 @@
   "14edeba1-1b0b-48f1-adad-d90aa62d4b57": {
     "status": "übersprungen",
     "reason": "Adresse antwortet nicht",
-    "date": "2026-12-21",
+    "attempts": 2,
+    "date": "2026-12-28",
     "year": 2021
   },
   "153865b8-867c-4c2d-b7b9-2a24e4d144dd": {
     "status": "übersprungen",
     "reason": "Adresse antwortet nicht",
-    "date": "2026-12-21",
+    "attempts": 2,
+    "date": "2026-12-28",
     "year": 2013,
     "sources": [
       "wien-ogd"
@@ -640,7 +666,8 @@
   "16ddb2dc-45eb-48ab-a7ea-2b8708571596": {
     "status": "übersprungen",
     "reason": "Adresse antwortet nicht",
-    "date": "2026-12-21",
+    "attempts": 2,
+    "date": "2026-12-28",
     "year": 2020,
     "sources": [
       "wien-ogd"
@@ -658,7 +685,8 @@
   "17a1abd4-416d-4111-9dc3-15fa44a4608b": {
     "status": "übersprungen",
     "reason": "Adresse antwortet nicht",
-    "date": "2026-12-21",
+    "attempts": 2,
+    "date": "2026-12-28",
     "year": 2021,
     "sources": [
       "statistik-austria-ogd"
@@ -667,7 +695,8 @@
   "17e2f683-9146-49b5-9996-56c3f2b850c3": {
     "status": "übersprungen",
     "reason": "Adresse antwortet nicht",
-    "date": "2026-12-21",
+    "attempts": 2,
+    "date": "2026-12-28",
     "year": 2012,
     "sources": [
       "wien-ogd"
@@ -710,7 +739,8 @@
   "19e40c31-6491-439d-93e4-d2c62295e84e": {
     "status": "übersprungen",
     "reason": "Adresse antwortet nicht",
-    "date": "2026-12-21",
+    "attempts": 2,
+    "date": "2026-12-28",
     "year": 2013,
     "sources": [
       "wien-ogd"
@@ -728,7 +758,8 @@
   "1a76e4df-b7d2-41f7-bf7a-64e89c9081c8": {
     "status": "übersprungen",
     "reason": "Adresse antwortet nicht",
-    "date": "2026-12-21",
+    "attempts": 2,
+    "date": "2026-12-28",
     "year": 2012,
     "sources": [
       "linz-open-data"
@@ -797,7 +828,8 @@
   "1c4de155-4d97-4207-8a18-b254d011f9dd": {
     "status": "übersprungen",
     "reason": "Adresse antwortet nicht",
-    "date": "2026-12-21",
+    "attempts": 2,
+    "date": "2026-12-28",
     "year": 2015,
     "sources": [
       "wien-ogd"
@@ -825,7 +857,8 @@
   "1cac07ce-35f7-4a91-8c77-8c431ea09c05": {
     "status": "übersprungen",
     "reason": "Adresse antwortet nicht",
-    "date": "2026-12-21",
+    "attempts": 2,
+    "date": "2026-12-28",
     "year": 2013,
     "sources": [
       "wien-ogd"
@@ -840,7 +873,8 @@
   "1d56ac76-23d5-4a9a-ac7a-82fc91dade9d": {
     "status": "übersprungen",
     "reason": "Adresse antwortet nicht",
-    "date": "2026-12-21",
+    "attempts": 2,
+    "date": "2026-12-28",
     "year": 2016,
     "sources": [
       "wien-ogd"
@@ -858,7 +892,8 @@
   "1d7fa9f8-0a66-4b07-a995-33d5084484c3": {
     "status": "übersprungen",
     "reason": "Adresse antwortet nicht",
-    "date": "2026-12-21",
+    "attempts": 2,
+    "date": "2026-12-28",
     "year": 2013,
     "sources": [
       "wien-ogd"
@@ -867,7 +902,8 @@
   "1dc705f0-a497-4cfb-b389-30de581a242f": {
     "status": "übersprungen",
     "reason": "Adresse antwortet nicht",
-    "date": "2026-12-21",
+    "attempts": 2,
+    "date": "2026-12-28",
     "year": 2014,
     "sources": [
       "geosphere-data-hub"
@@ -882,7 +918,8 @@
   "1e11deff-2574-4b1c-9d5a-62f85967b3e5": {
     "status": "übersprungen",
     "reason": "Adresse antwortet nicht",
-    "date": "2026-12-21",
+    "attempts": 2,
+    "date": "2026-12-28",
     "year": 2013,
     "sources": [
       "engerwitzdorf-open-data"
@@ -891,7 +928,8 @@
   "1e1a83f6-0b9d-4a02-9dc0-c0b97f2f393e": {
     "status": "übersprungen",
     "reason": "Adresse antwortet nicht",
-    "date": "2026-12-21",
+    "attempts": 2,
+    "date": "2026-12-28",
     "year": 2021,
     "sources": [
       "basemap-at",
@@ -910,7 +948,8 @@
   "1f1fcba4-5592-42da-8f3d-8212e0e02cad": {
     "status": "übersprungen",
     "reason": "Adresse antwortet nicht",
-    "date": "2026-12-21",
+    "attempts": 2,
+    "date": "2026-12-28",
     "year": 2014
   },
   "1f5b50c8-7bbe-4ab8-896d-05d8c91e28e1": {
@@ -964,7 +1003,8 @@
   "20aeaca8-4033-4ad7-983d-67657209916c": {
     "status": "übersprungen",
     "reason": "Adresse antwortet nicht",
-    "date": "2026-12-21",
+    "attempts": 2,
+    "date": "2026-12-28",
     "year": 2022,
     "sources": [
       "basemap-at"
@@ -973,7 +1013,8 @@
   "21092a31-8880-4a99-9710-2c5d246106c1": {
     "status": "übersprungen",
     "reason": "Adresse antwortet nicht",
-    "date": "2026-12-21",
+    "attempts": 2,
+    "date": "2026-12-28",
     "year": 2017,
     "sources": [
       "basemap-at"
@@ -982,13 +1023,15 @@
   "2183e7ee-7596-4e82-a658-b9fcdb8746a9": {
     "status": "übersprungen",
     "reason": "Adresse antwortet nicht",
-    "date": "2026-12-21",
+    "attempts": 2,
+    "date": "2026-12-28",
     "year": 2014
   },
   "2257dfb0-d8a6-46b2-a752-41cb3dc882d7": {
     "status": "übersprungen",
     "reason": "Adresse antwortet nicht",
-    "date": "2026-12-21",
+    "attempts": 2,
+    "date": "2026-12-28",
     "year": 2017,
     "sources": [
       "wien-ogd",
@@ -1016,7 +1059,8 @@
   "2349e71f-f55b-4fbb-91a1-e66819e12731": {
     "status": "übersprungen",
     "reason": "Adresse antwortet nicht",
-    "date": "2026-12-21",
+    "attempts": 2,
+    "date": "2026-12-28",
     "year": 2020
   },
   "23e6a4ef-5edd-462e-9a29-161e245432ac": {
@@ -1029,9 +1073,9 @@
     ]
   },
   "23f09f86-70db-4435-9455-64463364877c": {
-    "status": "übersprungen",
-    "reason": "Adresse antwortet nicht",
-    "date": "2026-12-21",
+    "status": "aufgenommen",
+    "entry": "wo-ist-mein-punsch",
+    "date": "2026-12-28",
     "year": 2016,
     "sources": [
       "wien-ogd"
@@ -1040,13 +1084,15 @@
   "241fa56f-df13-4f09-ab84-f664858d142a": {
     "status": "übersprungen",
     "reason": "Adresse antwortet nicht",
-    "date": "2026-12-21",
+    "attempts": 2,
+    "date": "2026-12-28",
     "year": 2020
   },
   "24497c5e-c6c1-40ba-8d57-31327085bbfc": {
     "status": "übersprungen",
     "reason": "Adresse antwortet nicht",
-    "date": "2026-12-21",
+    "attempts": 2,
+    "date": "2026-12-28",
     "year": 2013,
     "sources": [
       "basemap-at"
@@ -1073,7 +1119,8 @@
   "24d2e0f6-b8fe-4622-99ef-266c499763a2": {
     "status": "übersprungen",
     "reason": "Adresse antwortet nicht",
-    "date": "2026-12-21",
+    "attempts": 2,
+    "date": "2026-12-28",
     "year": 2024,
     "sources": [
       "land-ooe-open-data"
@@ -1115,7 +1162,8 @@
   "25bfcf8a-9e8a-4744-ab08-4dc1ed5e4823": {
     "status": "übersprungen",
     "reason": "Adresse antwortet nicht",
-    "date": "2026-12-21",
+    "attempts": 2,
+    "date": "2026-12-28",
     "year": 2014,
     "sources": [
       "wien-ogd"
@@ -1124,7 +1172,8 @@
   "25d96fad-8f12-4500-a889-9b964cc8edbb": {
     "status": "übersprungen",
     "reason": "Adresse antwortet nicht",
-    "date": "2026-12-21",
+    "attempts": 2,
+    "date": "2026-12-28",
     "year": 2026
   },
   "25e7398e-1b04-4fc3-b5aa-78c9a5e90fcc": {
@@ -1145,7 +1194,8 @@
   "26470068-0eb3-4fe2-b007-b235e336ea7d": {
     "status": "übersprungen",
     "reason": "Adresse antwortet nicht",
-    "date": "2026-12-21",
+    "attempts": 2,
+    "date": "2026-12-28",
     "year": 2015,
     "sources": [
       "wien-ogd"
@@ -1172,7 +1222,8 @@
   "2762ab43-6f88-40b6-b81e-46ed1afb2cf3": {
     "status": "übersprungen",
     "reason": "Adresse antwortet nicht",
-    "date": "2026-12-21",
+    "attempts": 2,
+    "date": "2026-12-28",
     "year": 2026,
     "sources": [
       "land-kaernten-open-data"
@@ -1190,7 +1241,8 @@
   "28288013-60b7-4e81-aa41-e99a3a1f7138": {
     "status": "übersprungen",
     "reason": "Adresse antwortet nicht",
-    "date": "2026-12-21",
+    "attempts": 2,
+    "date": "2026-12-28",
     "year": 2015,
     "sources": [
       "wien-ogd"
@@ -1199,7 +1251,8 @@
   "28337e42-afe8-4ecc-92c3-2a955f1a4f4d": {
     "status": "übersprungen",
     "reason": "Adresse antwortet nicht",
-    "date": "2026-12-21",
+    "attempts": 2,
+    "date": "2026-12-28",
     "year": 2021,
     "sources": [
       "wien-ogd"
@@ -1208,7 +1261,8 @@
   "2835d637-b50e-42cf-abc5-b682f8f0173a": {
     "status": "übersprungen",
     "reason": "Adresse antwortet nicht",
-    "date": "2026-12-21",
+    "attempts": 2,
+    "date": "2026-12-28",
     "year": 2021
   },
   "293ba310-b55c-47dd-b8b2-992ef7593a37": {
@@ -1227,9 +1281,9 @@
     "year": 2024
   },
   "29bdce80-4466-4d65-bd48-1d56d4ceb09a": {
-    "status": "übersprungen",
-    "reason": "Adresse antwortet nicht",
-    "date": "2026-12-21",
+    "status": "aufgenommen",
+    "entry": "altkleiderkarte-altkleidercontainer-mistplaetze-und-carla-sh",
+    "date": "2026-12-28",
     "year": 2026,
     "sources": [
       "wien-ogd"
@@ -1247,7 +1301,8 @@
   "2acdfaec-f710-4f52-a73f-afbedfa45893": {
     "status": "übersprungen",
     "reason": "Adresse antwortet nicht",
-    "date": "2026-12-21",
+    "attempts": 2,
+    "date": "2026-12-28",
     "year": 2012,
     "sources": [
       "wien-ogd"
@@ -1299,7 +1354,8 @@
   "2c8a170a-3070-4f99-9251-15316e9db3a5": {
     "status": "übersprungen",
     "reason": "Adresse antwortet nicht",
-    "date": "2026-12-21",
+    "attempts": 2,
+    "date": "2026-12-28",
     "year": 2020
   },
   "2c902c78-74a5-450d-a51c-4077630bdbe8": {
@@ -1350,7 +1406,8 @@
   "2f563680-8691-452e-9e12-0adbc285f5bc": {
     "status": "übersprungen",
     "reason": "Adresse antwortet nicht",
-    "date": "2026-12-21",
+    "attempts": 2,
+    "date": "2026-12-28",
     "year": 2013,
     "sources": [
       "wien-ogd"
@@ -1370,7 +1427,8 @@
   "2f7a66e8-7417-4366-bd0b-ac7fafcdfdb6": {
     "status": "übersprungen",
     "reason": "Adresse antwortet nicht",
-    "date": "2026-12-21",
+    "attempts": 2,
+    "date": "2026-12-28",
     "year": 2015,
     "sources": [
       "wien-ogd"
@@ -1379,7 +1437,8 @@
   "317b41ff-dd78-42ac-beeb-af3643a8c1ba": {
     "status": "übersprungen",
     "reason": "Adresse antwortet nicht",
-    "date": "2026-12-21",
+    "attempts": 2,
+    "date": "2026-12-28",
     "year": 2026,
     "sources": [
       "statistik-austria-ogd",
@@ -1393,7 +1452,8 @@
   "3191356b-d258-46b8-b12d-32e37dd77d96": {
     "status": "übersprungen",
     "reason": "Adresse antwortet nicht",
-    "date": "2026-12-21",
+    "attempts": 2,
+    "date": "2026-12-28",
     "year": 2013,
     "sources": [
       "wien-ogd"
@@ -1402,13 +1462,15 @@
   "31a886a1-b60a-47b6-8833-a3172685c71d": {
     "status": "übersprungen",
     "reason": "Adresse antwortet nicht",
-    "date": "2026-12-21",
+    "attempts": 2,
+    "date": "2026-12-28",
     "year": 2021
   },
   "327dcf83-a737-44dd-a0b6-f3dc2b449d07": {
     "status": "übersprungen",
     "reason": "Adresse antwortet nicht",
-    "date": "2026-12-21",
+    "attempts": 2,
+    "date": "2026-12-28",
     "year": 2015,
     "sources": [
       "basemap-at"
@@ -1447,16 +1509,17 @@
   "33991140-4b8a-4ac9-801b-b37a76bb851e": {
     "status": "übersprungen",
     "reason": "Adresse antwortet nicht",
-    "date": "2026-12-21",
+    "attempts": 2,
+    "date": "2026-12-28",
     "year": 2017,
     "sources": [
       "wien-ogd"
     ]
   },
   "339e1764-ca58-46de-9810-f4d36fce9a0f": {
-    "status": "übersprungen",
-    "reason": "Adresse antwortet nicht",
-    "date": "2026-12-21",
+    "status": "aufgenommen",
+    "entry": "linzlinien-monitor",
+    "date": "2026-12-28",
     "year": 2026,
     "sources": [
       "linz-open-data"
@@ -1474,7 +1537,8 @@
   "34e31917-f5bf-44f5-abe0-eb0cbacae9fa": {
     "status": "übersprungen",
     "reason": "Adresse antwortet nicht",
-    "date": "2026-12-21",
+    "attempts": 2,
+    "date": "2026-12-28",
     "year": 2015,
     "sources": [
       "wien-ogd"
@@ -1492,13 +1556,15 @@
   "354f8b78-d563-4344-a4f2-d2857fddf382": {
     "status": "übersprungen",
     "reason": "Adresse antwortet nicht",
-    "date": "2026-12-21",
+    "attempts": 2,
+    "date": "2026-12-28",
     "year": 2014
   },
   "3591613c-8582-49c7-96f6-b55d3889b6b2": {
     "status": "übersprungen",
     "reason": "Adresse antwortet nicht",
-    "date": "2026-12-21",
+    "attempts": 2,
+    "date": "2026-12-28",
     "year": 2021
   },
   "35e63cac-f4aa-40b2-bdb7-cf5252b2030d": {
@@ -1531,7 +1597,8 @@
   "3703fb08-ef3b-4936-94cb-b6d8b712713a": {
     "status": "übersprungen",
     "reason": "Adresse antwortet nicht",
-    "date": "2026-12-21",
+    "attempts": 2,
+    "date": "2026-12-28",
     "year": 2014,
     "sources": [
       "wien-ogd"
@@ -1558,7 +1625,8 @@
   "37d3bcf1-0be5-4a16-b09c-a4183b18341e": {
     "status": "übersprungen",
     "reason": "Adresse antwortet nicht",
-    "date": "2026-12-21",
+    "attempts": 2,
+    "date": "2026-12-28",
     "year": 2013,
     "sources": [
       "wien-ogd"
@@ -1681,7 +1749,8 @@
   "39b4c5a7-caf2-49d2-b66d-4e78385ed364": {
     "status": "übersprungen",
     "reason": "Adresse antwortet nicht",
-    "date": "2026-12-21",
+    "attempts": 2,
+    "date": "2026-12-28",
     "year": 2014,
     "sources": [
       "wien-ogd"
@@ -1690,7 +1759,8 @@
   "39c588a1-7cbc-41fa-a5a7-8780e35f28cf": {
     "status": "übersprungen",
     "reason": "Adresse antwortet nicht",
-    "date": "2026-12-21",
+    "attempts": 2,
+    "date": "2026-12-28",
     "year": 2014,
     "sources": [
       "wien-ogd"
@@ -1767,7 +1837,8 @@
   "3bdf76de-1eba-48ba-ad6f-9077cc350ad0": {
     "status": "übersprungen",
     "reason": "Adresse antwortet nicht",
-    "date": "2026-12-21",
+    "attempts": 2,
+    "date": "2026-12-28",
     "year": 2020,
     "sources": [
       "statistik-austria-ogd"
@@ -1806,7 +1877,8 @@
   "3dff9c58-9a62-4ae4-a6cb-f0878e5605c2": {
     "status": "übersprungen",
     "reason": "Adresse antwortet nicht",
-    "date": "2026-12-21",
+    "attempts": 2,
+    "date": "2026-12-28",
     "year": 2021
   },
   "3eaf6811-dc6e-439f-a9dc-20f96e9fa5d4": {
@@ -1827,7 +1899,8 @@
   "3eef9b37-8c96-4f45-866a-4e5005c2b7ff": {
     "status": "übersprungen",
     "reason": "Adresse antwortet nicht",
-    "date": "2026-12-21",
+    "attempts": 2,
+    "date": "2026-12-28",
     "year": 2020,
     "sources": [
       "bev-stichtagsdaten"
@@ -1881,7 +1954,8 @@
   "404acacd-d09b-4c66-ac31-8479d9dd4fc4": {
     "status": "übersprungen",
     "reason": "Adresse antwortet nicht",
-    "date": "2026-12-21",
+    "attempts": 2,
+    "date": "2026-12-28",
     "year": 2015,
     "sources": [
       "basemap-at"
@@ -1890,7 +1964,8 @@
   "4059535b-52a5-4660-b4fd-e4f72a35df0b": {
     "status": "übersprungen",
     "reason": "Adresse antwortet nicht",
-    "date": "2026-12-21",
+    "attempts": 2,
+    "date": "2026-12-28",
     "year": 2012,
     "sources": [
       "graz-open-data"
@@ -1899,7 +1974,8 @@
   "4068e7ab-00c7-4b3f-9356-6c270ed4eedd": {
     "status": "übersprungen",
     "reason": "Adresse antwortet nicht",
-    "date": "2026-12-21",
+    "attempts": 2,
+    "date": "2026-12-28",
     "year": 2014,
     "sources": [
       "wien-ogd"
@@ -1917,13 +1993,15 @@
   "40f06d3e-a143-48f4-b386-a98891a0554a": {
     "status": "übersprungen",
     "reason": "Adresse antwortet nicht",
-    "date": "2026-12-21",
+    "attempts": 2,
+    "date": "2026-12-28",
     "year": 2021
   },
   "410b3c8e-bae6-40b4-9372-65b22a28338d": {
     "status": "übersprungen",
     "reason": "Adresse antwortet nicht",
-    "date": "2026-12-21",
+    "attempts": 2,
+    "date": "2026-12-28",
     "year": 2012,
     "sources": [
       "linz-open-data"
@@ -1941,7 +2019,8 @@
   "412e1c7c-e35b-4cbb-b1c7-0347a68ed6b8": {
     "status": "übersprungen",
     "reason": "Adresse antwortet nicht",
-    "date": "2026-12-21",
+    "attempts": 2,
+    "date": "2026-12-28",
     "year": 2019,
     "sources": [
       "wien-ogd"
@@ -1959,7 +2038,8 @@
   "41aaa755-ae0a-41c7-85f4-6a6a8db85bcd": {
     "status": "übersprungen",
     "reason": "Adresse antwortet nicht",
-    "date": "2026-12-21",
+    "attempts": 2,
+    "date": "2026-12-28",
     "year": 2017,
     "sources": [
       "basemap-at"
@@ -1968,7 +2048,8 @@
   "41ba5234-ef75-4592-8bc4-5e2857a64fdf": {
     "status": "übersprungen",
     "reason": "Adresse antwortet nicht",
-    "date": "2026-12-21",
+    "attempts": 2,
+    "date": "2026-12-28",
     "year": 2017,
     "sources": [
       "wien-ogd"
@@ -1977,7 +2058,8 @@
   "4243273b-59d3-4b5c-abd3-887ca5580d16": {
     "status": "übersprungen",
     "reason": "Adresse antwortet nicht",
-    "date": "2026-12-21",
+    "attempts": 2,
+    "date": "2026-12-28",
     "year": 2014,
     "sources": [
       "wien-ogd"
@@ -1995,13 +2077,14 @@
   "42921357-f1a6-445f-917a-a280a064f82e": {
     "status": "übersprungen",
     "reason": "Adresse antwortet nicht",
-    "date": "2026-12-21",
+    "attempts": 2,
+    "date": "2026-12-28",
     "year": 2021
   },
   "42d10e87-e7c8-40cf-94ca-c26c42e7efd8": {
-    "status": "übersprungen",
-    "reason": "Adresse antwortet nicht",
-    "date": "2026-12-21",
+    "status": "aufgenommen",
+    "entry": "nationalpark-hohe-tauern",
+    "date": "2026-12-28",
     "year": 2015,
     "sources": [
       "basemap-at"
@@ -2010,7 +2093,8 @@
   "42f2327e-5bf3-4b9c-bcac-9aee18638037": {
     "status": "übersprungen",
     "reason": "Adresse antwortet nicht",
-    "date": "2026-12-21",
+    "attempts": 2,
+    "date": "2026-12-28",
     "year": 2012,
     "sources": [
       "wien-ogd"
@@ -2093,7 +2177,8 @@
   "4648259d-d2e2-4a6b-8a63-084b32eeb473": {
     "status": "übersprungen",
     "reason": "Adresse antwortet nicht",
-    "date": "2026-12-21",
+    "attempts": 2,
+    "date": "2026-12-28",
     "year": 2015,
     "sources": [
       "basemap-at"
@@ -2132,7 +2217,8 @@
   "47d83ad5-d506-4bb6-a6e9-e527024889bf": {
     "status": "übersprungen",
     "reason": "Adresse antwortet nicht",
-    "date": "2026-12-21",
+    "attempts": 2,
+    "date": "2026-12-28",
     "year": 2014,
     "sources": [
       "wien-ogd"
@@ -2159,7 +2245,8 @@
   "48224762-30c0-4d3d-8201-026e236d4415": {
     "status": "übersprungen",
     "reason": "Adresse antwortet nicht",
-    "date": "2026-12-21",
+    "attempts": 2,
+    "date": "2026-12-28",
     "year": 2014,
     "sources": [
       "wien-ogd"
@@ -2195,7 +2282,8 @@
   "48b53554-3fa8-4e9a-84e3-4276a11fe894": {
     "status": "übersprungen",
     "reason": "Adresse antwortet nicht",
-    "date": "2026-12-21",
+    "attempts": 2,
+    "date": "2026-12-28",
     "year": 2022,
     "sources": [
       "wien-ogd"
@@ -2213,7 +2301,8 @@
   "4979e539-bfea-42b0-8f59-224fe4869ca0": {
     "status": "übersprungen",
     "reason": "Adresse antwortet nicht",
-    "date": "2026-12-21",
+    "attempts": 2,
+    "date": "2026-12-28",
     "year": 2024,
     "sources": [
       "basemap-at"
@@ -2252,7 +2341,8 @@
   "4a468e1d-c31a-4d49-ab09-ebef53d85bd2": {
     "status": "übersprungen",
     "reason": "Adresse antwortet nicht",
-    "date": "2026-12-21",
+    "attempts": 2,
+    "date": "2026-12-28",
     "year": 2013,
     "sources": [
       "wien-ogd"
@@ -2288,7 +2378,8 @@
   "4bbb1ed7-df30-4034-9a15-eb8305dac179": {
     "status": "übersprungen",
     "reason": "Adresse antwortet nicht",
-    "date": "2026-12-21",
+    "attempts": 2,
+    "date": "2026-12-28",
     "year": 2018,
     "sources": [
       "wien-ogd",
@@ -2298,7 +2389,8 @@
   "4bc9fbcf-6431-4d33-97c4-6072c8fcf911": {
     "status": "übersprungen",
     "reason": "Adresse antwortet nicht",
-    "date": "2026-12-21",
+    "attempts": 2,
+    "date": "2026-12-28",
     "year": 2015,
     "sources": [
       "wien-ogd"
@@ -2307,7 +2399,8 @@
   "4c19ba91-bc3b-4c18-8d68-7d554e34f4a2": {
     "status": "übersprungen",
     "reason": "Adresse antwortet nicht",
-    "date": "2026-12-21",
+    "attempts": 2,
+    "date": "2026-12-28",
     "year": 2016,
     "sources": [
       "wien-ogd"
@@ -2316,7 +2409,8 @@
   "4c39f816-dc04-43f7-b99a-9523e76ea7b0": {
     "status": "übersprungen",
     "reason": "Adresse antwortet nicht",
-    "date": "2026-12-21",
+    "attempts": 2,
+    "date": "2026-12-28",
     "year": 2020
   },
   "4c64b08f-d015-47da-8df9-af76dff149cd": {
@@ -2328,7 +2422,8 @@
   "4cf68e3e-da9b-49a5-ac82-6688655c135b": {
     "status": "übersprungen",
     "reason": "Adresse antwortet nicht",
-    "date": "2026-12-21",
+    "attempts": 2,
+    "date": "2026-12-28",
     "year": 2018,
     "sources": [
       "basemap-at"
@@ -2337,7 +2432,8 @@
   "4d1f94d7-863a-445e-8eb5-8a1d31ded0ca": {
     "status": "übersprungen",
     "reason": "Adresse antwortet nicht",
-    "date": "2026-12-21",
+    "attempts": 2,
+    "date": "2026-12-28",
     "year": 2013,
     "sources": [
       "land-tirol-open-data",
@@ -2362,7 +2458,8 @@
   "4da00315-74a4-43dc-b9f0-9428051264b3": {
     "status": "übersprungen",
     "reason": "Adresse antwortet nicht",
-    "date": "2026-12-21",
+    "attempts": 2,
+    "date": "2026-12-28",
     "year": 2020
   },
   "4dd43ad0-f64f-48c2-bca8-8d5a4b4e0b1f": {
@@ -2386,7 +2483,8 @@
   "4e72d9a5-5c4f-46df-81e4-26d7a86297d5": {
     "status": "übersprungen",
     "reason": "Adresse antwortet nicht",
-    "date": "2026-12-21",
+    "attempts": 2,
+    "date": "2026-12-28",
     "year": 2015,
     "sources": [
       "wien-ogd"
@@ -2395,7 +2493,8 @@
   "4f12d484-5075-44b6-8280-697121ab9488": {
     "status": "übersprungen",
     "reason": "Adresse antwortet nicht",
-    "date": "2026-12-21",
+    "attempts": 2,
+    "date": "2026-12-28",
     "year": 2017,
     "sources": [
       "wien-ogd"
@@ -2432,9 +2531,9 @@
     "year": 2023
   },
   "5090db44-e1c4-49b8-9805-29828b821239": {
-    "status": "übersprungen",
-    "reason": "Adresse antwortet nicht",
-    "date": "2026-12-21",
+    "status": "aufgenommen",
+    "entry": "haus-und-hof-hausgeschichte-digital",
+    "date": "2026-12-28",
     "year": 2023,
     "sources": [
       "basemap-at"
@@ -2452,7 +2551,8 @@
   "51203662-719a-4120-9b64-c589efb38cb9": {
     "status": "übersprungen",
     "reason": "Adresse antwortet nicht",
-    "date": "2026-12-21",
+    "attempts": 2,
+    "date": "2026-12-28",
     "year": 2016,
     "sources": [
       "wien-ogd"
@@ -2491,7 +2591,8 @@
   "52b512bf-187c-4847-b561-2268db9562bf": {
     "status": "übersprungen",
     "reason": "Adresse antwortet nicht",
-    "date": "2026-12-21",
+    "attempts": 2,
+    "date": "2026-12-28",
     "year": 2015,
     "sources": [
       "land-tirol-open-data"
@@ -2500,34 +2601,38 @@
   "52d00717-4d35-46ba-9f55-6d24c61bce3f": {
     "status": "übersprungen",
     "reason": "Adresse antwortet nicht",
-    "date": "2026-12-21",
+    "attempts": 2,
+    "date": "2026-12-28",
     "year": 2014,
     "sources": [
       "wien-ogd"
     ]
   },
   "53a67085-0330-48e7-95bf-f65ac221633d": {
-    "status": "übersprungen",
-    "reason": "Adresse antwortet nicht",
-    "date": "2026-12-21",
+    "status": "aufgenommen",
+    "entry": "webarchiv-api-tutorials",
+    "date": "2026-12-28",
     "year": 2023
   },
   "53f456e7-6ee1-4792-9b34-1ea0ae6a4af5": {
     "status": "übersprungen",
     "reason": "Adresse antwortet nicht",
-    "date": "2026-12-21",
+    "attempts": 2,
+    "date": "2026-12-28",
     "year": 2019
   },
   "54546738-b211-452c-a3d7-7f85534df9ff": {
     "status": "übersprungen",
     "reason": "Adresse antwortet nicht",
-    "date": "2026-12-21",
+    "attempts": 2,
+    "date": "2026-12-28",
     "year": 2012
   },
   "5475cd07-baa7-40d3-a762-8c6ead32ab36": {
     "status": "übersprungen",
     "reason": "Adresse antwortet nicht",
-    "date": "2026-12-21",
+    "attempts": 2,
+    "date": "2026-12-28",
     "year": 2013,
     "sources": [
       "wien-ogd"
@@ -2536,7 +2641,8 @@
   "54a4a2e0-4382-478f-b424-0d07ff18e62e": {
     "status": "übersprungen",
     "reason": "Adresse antwortet nicht",
-    "date": "2026-12-21",
+    "attempts": 2,
+    "date": "2026-12-28",
     "year": 2013
   },
   "54ac427d-fb9e-43c7-a358-097165c50867": {
@@ -2612,16 +2718,17 @@
   "56b7b254-a0aa-47ea-b6e4-d1509c5accae": {
     "status": "übersprungen",
     "reason": "Adresse antwortet nicht",
-    "date": "2026-12-21",
+    "attempts": 2,
+    "date": "2026-12-28",
     "year": 2014,
     "sources": [
       "wien-ogd"
     ]
   },
   "56cadc3c-4ddf-46ba-b1b4-ea9f8e2760a9": {
-    "status": "übersprungen",
-    "reason": "Adresse antwortet nicht",
-    "date": "2026-12-21",
+    "status": "aufgenommen",
+    "entry": "corona-ampel-org-dashboard-und-lokaler-newsletter",
+    "date": "2026-12-28",
     "year": 2021
   },
   "56d7dc51-8ea7-402b-afd4-62e63e698d8e": {
@@ -2633,7 +2740,8 @@
   "57b5ecfd-4f61-4a39-94d0-261a02d29404": {
     "status": "übersprungen",
     "reason": "Adresse antwortet nicht",
-    "date": "2026-12-21",
+    "attempts": 2,
+    "date": "2026-12-28",
     "year": 2014
   },
   "584ec4b8-8bd6-4b9d-92f2-fffb0aff01eb": {
@@ -2658,13 +2766,15 @@
   "58c3df93-07aa-436c-b0f8-f59e45fb80d8": {
     "status": "übersprungen",
     "reason": "Adresse antwortet nicht",
-    "date": "2026-12-21",
+    "attempts": 2,
+    "date": "2026-12-28",
     "year": 2014
   },
   "58d0080e-68ce-4cf4-9db3-f4397500f3a8": {
     "status": "übersprungen",
     "reason": "Adresse antwortet nicht",
-    "date": "2026-12-21",
+    "attempts": 2,
+    "date": "2026-12-28",
     "year": 2026,
     "sources": [
       "land-kaernten-open-data"
@@ -2682,7 +2792,8 @@
   "5946eb79-b6c2-4cf8-b0d1-4695e5e88cdc": {
     "status": "übersprungen",
     "reason": "Adresse antwortet nicht",
-    "date": "2026-12-21",
+    "attempts": 2,
+    "date": "2026-12-28",
     "year": 2020,
     "sources": [
       "wien-ogd"
@@ -2691,7 +2802,8 @@
   "59e722b4-ef95-4887-9c08-42742082d147": {
     "status": "übersprungen",
     "reason": "Adresse antwortet nicht",
-    "date": "2026-12-21",
+    "attempts": 2,
+    "date": "2026-12-28",
     "year": 2013,
     "sources": [
       "wien-ogd"
@@ -2700,7 +2812,8 @@
   "5a473b37-90ff-46ff-ad78-8cefac12b884": {
     "status": "übersprungen",
     "reason": "Adresse antwortet nicht",
-    "date": "2026-12-21",
+    "attempts": 2,
+    "date": "2026-12-28",
     "year": 2021
   },
   "5a7f6929-6be2-4eb4-b678-4221b7da0be2": {
@@ -2726,7 +2839,8 @@
   "5ad4393f-88a8-4d7c-ab25-5242f5153793": {
     "status": "übersprungen",
     "reason": "Adresse antwortet nicht",
-    "date": "2026-12-21",
+    "attempts": 2,
+    "date": "2026-12-28",
     "year": 2012,
     "sources": [
       "wien-ogd"
@@ -2735,7 +2849,8 @@
   "5af8f177-9e6f-4450-825e-fbe3bd1e55c8": {
     "status": "übersprungen",
     "reason": "Adresse antwortet nicht",
-    "date": "2026-12-21",
+    "attempts": 2,
+    "date": "2026-12-28",
     "year": 2020
   },
   "5b541eea-fc3e-4eb2-a301-9ce31cdc8ee6": {
@@ -2809,7 +2924,8 @@
   "5d258ca4-0965-4f2c-ab8e-690fb7913660": {
     "status": "übersprungen",
     "reason": "Adresse antwortet nicht",
-    "date": "2026-12-21",
+    "attempts": 2,
+    "date": "2026-12-28",
     "year": 2015,
     "sources": [
       "stadt-salzburg-open-data"
@@ -2839,7 +2955,8 @@
   "5e805068-244a-49c8-813b-908bf346a040": {
     "status": "übersprungen",
     "reason": "Adresse antwortet nicht",
-    "date": "2026-12-21",
+    "attempts": 2,
+    "date": "2026-12-28",
     "year": 2020
   },
   "5e99e583-d0d8-4701-b552-1a0d0b1b1439": {
@@ -2878,7 +2995,8 @@
   "5f42e7e0-3baa-4718-90d1-bb39186d6822": {
     "status": "übersprungen",
     "reason": "Adresse antwortet nicht",
-    "date": "2026-12-21",
+    "attempts": 2,
+    "date": "2026-12-28",
     "year": 2021,
     "sources": [
       "wien-ogd"
@@ -2893,7 +3011,8 @@
   "601fc386-41dc-4ced-9345-ad6254aa5bd7": {
     "status": "übersprungen",
     "reason": "Adresse antwortet nicht",
-    "date": "2026-12-21",
+    "attempts": 2,
+    "date": "2026-12-28",
     "year": 2013,
     "sources": [
       "land-noe-open-data"
@@ -2935,7 +3054,8 @@
   "60ef4ee0-ff11-4833-9ac3-788d96bc6668": {
     "status": "übersprungen",
     "reason": "Adresse antwortet nicht",
-    "date": "2026-12-21",
+    "attempts": 2,
+    "date": "2026-12-28",
     "year": 2021
   },
   "6118504d-37a6-4eaa-bc8a-d048f814511a": {
@@ -2999,9 +3119,9 @@
     ]
   },
   "64154eac-8685-4399-9f04-89db1751bfd7": {
-    "status": "übersprungen",
-    "reason": "Adresse antwortet nicht",
-    "date": "2026-12-21",
+    "status": "aufgenommen",
+    "entry": "bauwerksbuch-fristencheck-wien",
+    "date": "2026-12-28",
     "year": 2026,
     "sources": [
       "wien-ogd"
@@ -3028,7 +3148,8 @@
   "647b7f93-281e-4fc5-a6aa-91b38d4afb62": {
     "status": "übersprungen",
     "reason": "Adresse antwortet nicht",
-    "date": "2026-12-21",
+    "attempts": 2,
+    "date": "2026-12-28",
     "year": 2020,
     "sources": [
       "basemap-at",
@@ -3056,13 +3177,15 @@
   "65a4c926-9807-4d0b-9940-f732aee2af52": {
     "status": "übersprungen",
     "reason": "Adresse antwortet nicht",
-    "date": "2026-12-21",
+    "attempts": 2,
+    "date": "2026-12-28",
     "year": 2013
   },
   "65bb123b-1373-4d63-b582-c7b79f0f39fa": {
     "status": "übersprungen",
     "reason": "Adresse antwortet nicht",
-    "date": "2026-12-21",
+    "attempts": 2,
+    "date": "2026-12-28",
     "year": 2013,
     "sources": [
       "wien-ogd"
@@ -3098,7 +3221,8 @@
   "6692c60f-b5cc-4b09-967e-4a4a1bc0174d": {
     "status": "übersprungen",
     "reason": "Adresse antwortet nicht",
-    "date": "2026-12-21",
+    "attempts": 2,
+    "date": "2026-12-28",
     "year": 2015,
     "sources": [
       "basemap-at",
@@ -3108,7 +3232,8 @@
   "670d5a69-6f25-465c-8b68-15cda50efbc4": {
     "status": "übersprungen",
     "reason": "Adresse antwortet nicht",
-    "date": "2026-12-21",
+    "attempts": 2,
+    "date": "2026-12-28",
     "year": 2013,
     "sources": [
       "wien-ogd"
@@ -3123,7 +3248,8 @@
   "6736384c-9a83-45a3-bd6f-8d8b6fc240d5": {
     "status": "übersprungen",
     "reason": "Adresse antwortet nicht",
-    "date": "2026-12-21",
+    "attempts": 2,
+    "date": "2026-12-28",
     "year": 2012
   },
   "673ab238-d1e6-4f4e-844d-2f3d88af48c4": {
@@ -3138,7 +3264,8 @@
   "6764e3a0-7b54-4c99-96d5-b77a7e1f9d20": {
     "status": "übersprungen",
     "reason": "Adresse antwortet nicht",
-    "date": "2026-12-21",
+    "attempts": 2,
+    "date": "2026-12-28",
     "year": 2014
   },
   "67b5f5a5-ec53-442e-be0f-79f6200c91a3": {
@@ -3204,7 +3331,8 @@
   "6a64f064-da1e-43aa-adce-767147d4c8d4": {
     "status": "übersprungen",
     "reason": "Adresse antwortet nicht",
-    "date": "2026-12-21",
+    "attempts": 2,
+    "date": "2026-12-28",
     "year": 2017,
     "sources": [
       "geosphere-data-hub"
@@ -3213,7 +3341,8 @@
   "6a981ac9-ac2b-43d1-abf9-8b2d4c23ff60": {
     "status": "übersprungen",
     "reason": "Adresse antwortet nicht",
-    "date": "2026-12-21",
+    "attempts": 2,
+    "date": "2026-12-28",
     "year": 2026,
     "sources": [
       "wien-ogd"
@@ -3222,13 +3351,15 @@
   "6adce52a-da27-4f16-afd8-8481b39e238d": {
     "status": "übersprungen",
     "reason": "Adresse antwortet nicht",
-    "date": "2026-12-21",
+    "attempts": 2,
+    "date": "2026-12-28",
     "year": 2020
   },
   "6b28419c-7348-4697-9118-29e88c15add8": {
     "status": "übersprungen",
     "reason": "Adresse antwortet nicht",
-    "date": "2026-12-21",
+    "attempts": 2,
+    "date": "2026-12-28",
     "year": 2017,
     "sources": [
       "wien-ogd"
@@ -3246,7 +3377,8 @@
   "6b462882-aded-4400-b7c5-e22de7598d68": {
     "status": "übersprungen",
     "reason": "Adresse antwortet nicht",
-    "date": "2026-12-21",
+    "attempts": 2,
+    "date": "2026-12-28",
     "year": 2012
   },
   "6bda7663-12a4-48d1-adba-c94b2f2187b4": {
@@ -3289,7 +3421,8 @@
   "6caefb81-f23c-4b40-8329-384f10693758": {
     "status": "übersprungen",
     "reason": "Adresse antwortet nicht",
-    "date": "2026-12-21",
+    "attempts": 2,
+    "date": "2026-12-28",
     "year": 2012,
     "sources": [
       "linz-open-data"
@@ -3298,7 +3431,8 @@
   "6cdac73b-cfab-4ca8-8ea1-c868f3540df2": {
     "status": "übersprungen",
     "reason": "Adresse antwortet nicht",
-    "date": "2026-12-21",
+    "attempts": 2,
+    "date": "2026-12-28",
     "year": 2013,
     "sources": [
       "wien-ogd"
@@ -3313,7 +3447,8 @@
   "6d5d2077-0110-47a9-a8b8-d7b0667f6c32": {
     "status": "übersprungen",
     "reason": "Adresse antwortet nicht",
-    "date": "2026-12-21",
+    "attempts": 2,
+    "date": "2026-12-28",
     "year": 2020,
     "sources": [
       "wien-ogd"
@@ -3328,7 +3463,8 @@
   "6dd62cb2-a715-4ce6-853f-57879543d968": {
     "status": "übersprungen",
     "reason": "Adresse antwortet nicht",
-    "date": "2026-12-21",
+    "attempts": 2,
+    "date": "2026-12-28",
     "year": 2014,
     "sources": [
       "wien-ogd"
@@ -3343,7 +3479,8 @@
   "6f0c7a0e-ba6c-4eb7-b0c1-2b499d03c1ac": {
     "status": "übersprungen",
     "reason": "Adresse antwortet nicht",
-    "date": "2026-12-21",
+    "attempts": 2,
+    "date": "2026-12-28",
     "year": 2015,
     "sources": [
       "basemap-at"
@@ -3376,7 +3513,8 @@
   "6f812da1-eb65-4c04-b0d7-dd89ce86aae5": {
     "status": "übersprungen",
     "reason": "Adresse antwortet nicht",
-    "date": "2026-12-21",
+    "attempts": 2,
+    "date": "2026-12-28",
     "year": 2016,
     "sources": [
       "stadt-salzburg-open-data",
@@ -3387,7 +3525,8 @@
   "6f93a16c-081d-4442-a765-04a03744464f": {
     "status": "übersprungen",
     "reason": "Adresse antwortet nicht",
-    "date": "2026-12-21",
+    "attempts": 2,
+    "date": "2026-12-28",
     "year": 2012,
     "sources": [
       "linz-open-data"
@@ -3396,7 +3535,8 @@
   "6f9950a7-7c0e-4c71-b01f-bc0b8687b65b": {
     "status": "übersprungen",
     "reason": "Adresse antwortet nicht",
-    "date": "2026-12-21",
+    "attempts": 2,
+    "date": "2026-12-28",
     "year": 2022,
     "sources": [
       "wien-ogd"
@@ -3423,7 +3563,8 @@
   "705a21fd-e60c-4b01-a1bf-4a07caafc28e": {
     "status": "übersprungen",
     "reason": "Adresse antwortet nicht",
-    "date": "2026-12-21",
+    "attempts": 2,
+    "date": "2026-12-28",
     "year": 2014,
     "sources": [
       "wien-ogd"
@@ -3478,13 +3619,15 @@
   "7123974b-fe71-4c9d-8393-304c15aca9e8": {
     "status": "übersprungen",
     "reason": "Adresse antwortet nicht",
-    "date": "2026-12-21",
+    "attempts": 2,
+    "date": "2026-12-28",
     "year": 2020
   },
   "7131ae60-5485-4d19-bd99-6c60608228ee": {
     "status": "übersprungen",
     "reason": "Adresse antwortet nicht",
-    "date": "2026-12-21",
+    "attempts": 2,
+    "date": "2026-12-28",
     "year": 2013
   },
   "7170e71b-da13-45b4-838e-7274f964006e": {
@@ -3499,7 +3642,8 @@
   "71e95324-8923-4588-9788-290a7fe459a7": {
     "status": "übersprungen",
     "reason": "Adresse antwortet nicht",
-    "date": "2026-12-21",
+    "attempts": 2,
+    "date": "2026-12-28",
     "year": 2015,
     "sources": [
       "land-tirol-open-data",
@@ -3518,13 +3662,15 @@
   "725eb125-47b2-41ba-93bb-5bebc7c5084d": {
     "status": "übersprungen",
     "reason": "Adresse antwortet nicht",
-    "date": "2026-12-21",
+    "attempts": 2,
+    "date": "2026-12-28",
     "year": 2020
   },
   "7266c75a-dcdc-4d95-9800-bd0faab020ec": {
     "status": "übersprungen",
     "reason": "Adresse antwortet nicht",
-    "date": "2026-12-21",
+    "attempts": 2,
+    "date": "2026-12-28",
     "year": 2015,
     "sources": [
       "basemap-at"
@@ -3548,7 +3694,8 @@
   "72c33b56-45c7-406b-8ae8-6d56e37a8088": {
     "status": "übersprungen",
     "reason": "Adresse antwortet nicht",
-    "date": "2026-12-21",
+    "attempts": 2,
+    "date": "2026-12-28",
     "year": 2014,
     "sources": [
       "basemap-at"
@@ -3566,7 +3713,8 @@
   "72d1ef14-b4dd-49d3-a579-3609778a4b0c": {
     "status": "übersprungen",
     "reason": "Adresse antwortet nicht",
-    "date": "2026-12-21",
+    "attempts": 2,
+    "date": "2026-12-28",
     "year": 2019,
     "sources": [
       "wien-ogd"
@@ -3575,7 +3723,8 @@
   "733859cc-b771-4f04-9d83-a7bce4e78262": {
     "status": "übersprungen",
     "reason": "Adresse antwortet nicht",
-    "date": "2026-12-21",
+    "attempts": 2,
+    "date": "2026-12-28",
     "year": 2020,
     "sources": [
       "wien-ogd"
@@ -3605,7 +3754,8 @@
   "74497781-aca7-4507-b46b-b19b6d2fb0d9": {
     "status": "übersprungen",
     "reason": "Adresse antwortet nicht",
-    "date": "2026-12-21",
+    "attempts": 2,
+    "date": "2026-12-28",
     "year": 2021
   },
   "74a3351b-1298-449f-821f-5f5298fbabdc": {
@@ -3629,7 +3779,8 @@
   "759852cf-4979-43da-8d5a-629227c6de0a": {
     "status": "übersprungen",
     "reason": "Adresse antwortet nicht",
-    "date": "2026-12-21",
+    "attempts": 2,
+    "date": "2026-12-28",
     "year": 2014,
     "sources": [
       "wien-ogd"
@@ -3647,7 +3798,8 @@
   "75d3e73e-8050-4243-9657-c9da471a6a3c": {
     "status": "übersprungen",
     "reason": "Adresse antwortet nicht",
-    "date": "2026-12-21",
+    "attempts": 2,
+    "date": "2026-12-28",
     "year": 2015,
     "sources": [
       "basemap-at"
@@ -3656,7 +3808,8 @@
   "75d94d26-a5a1-4761-8a6a-e71e6dd297ad": {
     "status": "übersprungen",
     "reason": "Adresse antwortet nicht",
-    "date": "2026-12-21",
+    "attempts": 2,
+    "date": "2026-12-28",
     "year": 2020,
     "sources": [
       "wien-ogd"
@@ -3716,7 +3869,8 @@
   "775ffc4d-0bf2-4be8-8055-10bba0cd1a8a": {
     "status": "übersprungen",
     "reason": "Adresse antwortet nicht",
-    "date": "2026-12-21",
+    "attempts": 2,
+    "date": "2026-12-28",
     "year": 2012
   },
   "780fa21e-38cf-4e53-a449-9fae3a2d1f36": {
@@ -3731,7 +3885,8 @@
   "78305f41-7d5f-456a-857e-205a9d2a882d": {
     "status": "übersprungen",
     "reason": "Adresse antwortet nicht",
-    "date": "2026-12-21",
+    "attempts": 2,
+    "date": "2026-12-28",
     "year": 2014,
     "sources": [
       "wien-ogd"
@@ -3740,7 +3895,8 @@
   "783269e6-dc69-4c6a-8299-38f5a0324181": {
     "status": "übersprungen",
     "reason": "Adresse antwortet nicht",
-    "date": "2026-12-21",
+    "attempts": 2,
+    "date": "2026-12-28",
     "year": 2018,
     "sources": [
       "wien-ogd"
@@ -3749,7 +3905,8 @@
   "787bab96-dc54-416b-8b4a-802758cb477e": {
     "status": "übersprungen",
     "reason": "Adresse antwortet nicht",
-    "date": "2026-12-21",
+    "attempts": 2,
+    "date": "2026-12-28",
     "year": 2012,
     "sources": [
       "wien-ogd"
@@ -3764,7 +3921,8 @@
   "79410523-0481-450f-9713-5454c4a91bd0": {
     "status": "übersprungen",
     "reason": "Adresse antwortet nicht",
-    "date": "2026-12-21",
+    "attempts": 2,
+    "date": "2026-12-28",
     "year": 2023,
     "sources": [
       "basemap-at",
@@ -3782,8 +3940,8 @@
   },
   "796e8f37-0037-4f69-bdb2-81f3f6e3d598": {
     "status": "übersprungen",
-    "reason": "Adresse antwortet nicht",
-    "date": "2026-12-21",
+    "reason": "nur Archivkopie oder Social-Media-Konto",
+    "date": "2026-12-28",
     "year": 2012,
     "sources": [
       "linz-open-data"
@@ -3798,13 +3956,15 @@
   "7a010447-1fca-4374-8b5c-2cebb093a238": {
     "status": "übersprungen",
     "reason": "Adresse antwortet nicht",
-    "date": "2026-12-21",
+    "attempts": 2,
+    "date": "2026-12-28",
     "year": 2013
   },
   "7a2ba3e6-6bdb-4a06-a673-dc5f597ea2f5": {
     "status": "übersprungen",
     "reason": "Adresse antwortet nicht",
-    "date": "2026-12-21",
+    "attempts": 2,
+    "date": "2026-12-28",
     "year": 2015,
     "sources": [
       "graz-open-data",
@@ -3817,7 +3977,8 @@
   "7a34ef9d-6576-452d-b56e-ded9d81ea6f2": {
     "status": "übersprungen",
     "reason": "Adresse antwortet nicht",
-    "date": "2026-12-21",
+    "attempts": 2,
+    "date": "2026-12-28",
     "year": 2013,
     "sources": [
       "land-kaernten-open-data"
@@ -3851,16 +4012,17 @@
   "7b193453-168d-4780-919f-a0f5abee5e40": {
     "status": "übersprungen",
     "reason": "Adresse antwortet nicht",
-    "date": "2026-12-21",
+    "attempts": 2,
+    "date": "2026-12-28",
     "year": 2024,
     "sources": [
       "basemap-at"
     ]
   },
   "7b3f2f27-6888-4cef-8d7d-655546f61a0e": {
-    "status": "übersprungen",
-    "reason": "Adresse antwortet nicht",
-    "date": "2026-12-21",
+    "status": "aufgenommen",
+    "entry": "wanderwege-wien",
+    "date": "2026-12-28",
     "year": 2014,
     "sources": [
       "wien-ogd"
@@ -3887,7 +4049,8 @@
   "7bd03b2e-8891-4430-a371-1403a5b4a5eb": {
     "status": "übersprungen",
     "reason": "Adresse antwortet nicht",
-    "date": "2026-12-21",
+    "attempts": 2,
+    "date": "2026-12-28",
     "year": 2020,
     "sources": [
       "wien-ogd"
@@ -3896,7 +4059,8 @@
   "7c3d1682-6182-431e-bfb1-a1eaf980fbcd": {
     "status": "übersprungen",
     "reason": "Adresse antwortet nicht",
-    "date": "2026-12-21",
+    "attempts": 2,
+    "date": "2026-12-28",
     "year": 2016,
     "sources": [
       "wien-ogd"
@@ -3921,13 +4085,15 @@
   "7cfc6649-6318-4651-ab3b-701ceb973177": {
     "status": "übersprungen",
     "reason": "Adresse antwortet nicht",
-    "date": "2026-12-21",
+    "attempts": 2,
+    "date": "2026-12-28",
     "year": 2021
   },
   "7d2f1886-0059-4204-be29-6dc774799f23": {
     "status": "übersprungen",
     "reason": "Adresse antwortet nicht",
-    "date": "2026-12-21",
+    "attempts": 2,
+    "date": "2026-12-28",
     "year": 2023,
     "sources": [
       "land-steiermark-open-data"
@@ -4002,7 +4168,8 @@
   "7ed5a498-4f14-4eee-af05-b91d458bf3b4": {
     "status": "übersprungen",
     "reason": "Adresse antwortet nicht",
-    "date": "2026-12-21",
+    "attempts": 2,
+    "date": "2026-12-28",
     "year": 2013,
     "sources": [
       "graz-open-data"
@@ -4021,7 +4188,8 @@
   "7f8e5d50-1815-4393-a1cb-c360e5536672": {
     "status": "übersprungen",
     "reason": "Adresse antwortet nicht",
-    "date": "2026-12-21",
+    "attempts": 2,
+    "date": "2026-12-28",
     "year": 2020,
     "sources": [
       "wien-ogd"
@@ -4030,13 +4198,15 @@
   "7fbcd429-4dbe-4fdf-8f31-4d233e07222a": {
     "status": "übersprungen",
     "reason": "Adresse antwortet nicht",
-    "date": "2026-12-21",
+    "attempts": 2,
+    "date": "2026-12-28",
     "year": 2014
   },
   "7fe41d3c-1154-490e-b878-2d41df39b9bf": {
     "status": "übersprungen",
     "reason": "Adresse antwortet nicht",
-    "date": "2026-12-21",
+    "attempts": 2,
+    "date": "2026-12-28",
     "year": 2015,
     "sources": [
       "land-salzburg-open-data",
@@ -4044,9 +4214,9 @@
     ]
   },
   "8005b838-cc56-4a72-b09f-4e4f826ba056": {
-    "status": "übersprungen",
-    "reason": "Adresse antwortet nicht",
-    "date": "2026-12-21",
+    "status": "aufgenommen",
+    "entry": "klimachronik",
+    "date": "2026-12-28",
     "year": 2026,
     "sources": [
       "geosphere-data-hub"
@@ -4055,7 +4225,8 @@
   "80541808-c818-4912-8cc4-38bac1936b8c": {
     "status": "übersprungen",
     "reason": "Adresse antwortet nicht",
-    "date": "2026-12-21",
+    "attempts": 2,
+    "date": "2026-12-28",
     "year": 2013,
     "sources": [
       "wien-ogd"
@@ -4073,13 +4244,15 @@
   "813b31b7-c492-4468-b0f1-f2569e8fd0b6": {
     "status": "übersprungen",
     "reason": "Adresse antwortet nicht",
-    "date": "2026-12-21",
+    "attempts": 2,
+    "date": "2026-12-28",
     "year": 2012
   },
   "81593ecd-9693-4cd4-8df9-bc7cb0d7cdf0": {
     "status": "übersprungen",
     "reason": "Adresse antwortet nicht",
-    "date": "2026-12-21",
+    "attempts": 2,
+    "date": "2026-12-28",
     "year": 2020
   },
   "823747bd-2dc1-4828-919b-b8a242fefd71": {
@@ -4094,7 +4267,8 @@
   "82e9b390-6da9-4540-b98b-07faf072a30e": {
     "status": "übersprungen",
     "reason": "Adresse antwortet nicht",
-    "date": "2026-12-21",
+    "attempts": 2,
+    "date": "2026-12-28",
     "year": 2012,
     "sources": [
       "wien-ogd"
@@ -4118,7 +4292,8 @@
   "847d3111-3a22-4f99-a73c-75d1516ae493": {
     "status": "übersprungen",
     "reason": "Adresse antwortet nicht",
-    "date": "2026-12-21",
+    "attempts": 2,
+    "date": "2026-12-28",
     "year": 2022
   },
   "84904d5e-0171-4084-b5cd-33dc6899c596": {
@@ -4133,7 +4308,8 @@
   "84caf1fc-0046-4047-a43c-97c5532bb21b": {
     "status": "übersprungen",
     "reason": "Adresse antwortet nicht",
-    "date": "2026-12-21",
+    "attempts": 2,
+    "date": "2026-12-28",
     "year": 2012,
     "sources": [
       "wien-ogd"
@@ -4163,7 +4339,8 @@
   "8562bfb0-009c-4617-8f3f-b988039e97dd": {
     "status": "übersprungen",
     "reason": "Adresse antwortet nicht",
-    "date": "2026-12-21",
+    "attempts": 2,
+    "date": "2026-12-28",
     "year": 2016,
     "sources": [
       "wien-ogd"
@@ -4172,7 +4349,8 @@
   "860b9e0e-c55b-4ffc-b48e-e1bef231f5cc": {
     "status": "übersprungen",
     "reason": "Adresse antwortet nicht",
-    "date": "2026-12-21",
+    "attempts": 2,
+    "date": "2026-12-28",
     "year": 2012,
     "sources": [
       "wien-ogd"
@@ -4181,13 +4359,15 @@
   "869ba96d-b884-4113-a4b7-08893a6187f1": {
     "status": "übersprungen",
     "reason": "Adresse antwortet nicht",
-    "date": "2026-12-21",
+    "attempts": 2,
+    "date": "2026-12-28",
     "year": 2014
   },
   "86a1bf01-0241-49cc-8d02-774eacdfc414": {
     "status": "übersprungen",
     "reason": "Adresse antwortet nicht",
-    "date": "2026-12-21",
+    "attempts": 2,
+    "date": "2026-12-28",
     "year": 2014,
     "sources": [
       "wien-ogd"
@@ -4203,9 +4383,9 @@
     ]
   },
   "872ed73b-9081-4095-9d09-6e3b22e2d90a": {
-    "status": "übersprungen",
-    "reason": "Adresse antwortet nicht",
-    "date": "2026-12-21",
+    "status": "aufgenommen",
+    "entry": "spitalsmappe",
+    "date": "2026-12-28",
     "year": 2021,
     "sources": [
       "graz-open-data",
@@ -4234,7 +4414,8 @@
   "88597846-b410-423d-aa34-e74c6a9e9a9a": {
     "status": "übersprungen",
     "reason": "Adresse antwortet nicht",
-    "date": "2026-12-21",
+    "attempts": 2,
+    "date": "2026-12-28",
     "year": 2013,
     "sources": [
       "wien-ogd"
@@ -4252,7 +4433,8 @@
   "89811612-ccc3-4ad3-aaf7-5558d1ebf17c": {
     "status": "übersprungen",
     "reason": "Adresse antwortet nicht",
-    "date": "2026-12-21",
+    "attempts": 2,
+    "date": "2026-12-28",
     "year": 2017,
     "sources": [
       "wien-ogd"
@@ -4261,7 +4443,8 @@
   "8a220e95-6572-4484-9847-a60dacd7082b": {
     "status": "übersprungen",
     "reason": "Adresse antwortet nicht",
-    "date": "2026-12-21",
+    "attempts": 2,
+    "date": "2026-12-28",
     "year": 2014,
     "sources": [
       "wien-ogd"
@@ -4278,18 +4461,18 @@
     ]
   },
   "8a8e4cd7-60bc-45ef-b7fa-c1b922526c4c": {
-    "status": "übersprungen",
-    "reason": "Adresse antwortet nicht",
-    "date": "2026-12-21",
+    "status": "aufgenommen",
+    "entry": "solarpotenziale-tirol",
+    "date": "2026-12-28",
     "year": 2017,
     "sources": [
       "land-tirol-open-data"
     ]
   },
   "8ad7dacd-b977-4ead-b6c2-19c030ec5964": {
-    "status": "übersprungen",
-    "reason": "Adresse antwortet nicht",
-    "date": "2026-12-21",
+    "status": "aufgenommen",
+    "entry": "entdecke-dnaustria",
+    "date": "2026-12-28",
     "year": 2024,
     "sources": [
       "basemap-at"
@@ -4322,7 +4505,8 @@
   "8b933cd6-3590-4709-a8db-35a29c0774ab": {
     "status": "übersprungen",
     "reason": "Adresse antwortet nicht",
-    "date": "2026-12-21",
+    "attempts": 2,
+    "date": "2026-12-28",
     "year": 2012,
     "sources": [
       "wien-ogd"
@@ -4331,7 +4515,8 @@
   "8b97400b-d327-45fa-8d38-88636d8dccfd": {
     "status": "übersprungen",
     "reason": "Adresse antwortet nicht",
-    "date": "2026-12-21",
+    "attempts": 2,
+    "date": "2026-12-28",
     "year": 2012,
     "sources": [
       "wien-ogd"
@@ -4349,7 +4534,8 @@
   "8c61ac3f-b84f-4d63-8d3a-8e5af14ca17b": {
     "status": "übersprungen",
     "reason": "Adresse antwortet nicht",
-    "date": "2026-12-21",
+    "attempts": 2,
+    "date": "2026-12-28",
     "year": 2014
   },
   "8c7110bb-0954-450e-84d3-878a5f781184": {
@@ -4374,7 +4560,8 @@
   "8d72a0fe-8a20-45f0-9ab0-b014826f4565": {
     "status": "übersprungen",
     "reason": "Adresse antwortet nicht",
-    "date": "2026-12-21",
+    "attempts": 2,
+    "date": "2026-12-28",
     "year": 2015,
     "sources": [
       "wien-ogd"
@@ -4383,7 +4570,8 @@
   "8de77074-8024-4b5f-8b95-2e8b4912e7d5": {
     "status": "übersprungen",
     "reason": "Adresse antwortet nicht",
-    "date": "2026-12-21",
+    "attempts": 2,
+    "date": "2026-12-28",
     "year": 2015,
     "sources": [
       "wien-ogd"
@@ -4402,7 +4590,8 @@
   "8ecb9533-5f83-47a3-8cab-ed5005cd5b7b": {
     "status": "übersprungen",
     "reason": "Adresse antwortet nicht",
-    "date": "2026-12-21",
+    "attempts": 2,
+    "date": "2026-12-28",
     "year": 2016,
     "sources": [
       "wien-ogd"
@@ -4421,7 +4610,8 @@
   "8f47d706-6610-4857-aae8-64889e0ce2b8": {
     "status": "übersprungen",
     "reason": "Adresse antwortet nicht",
-    "date": "2026-12-21",
+    "attempts": 2,
+    "date": "2026-12-28",
     "year": 2013,
     "sources": [
       "wien-ogd",
@@ -4464,7 +4654,8 @@
   "9163929f-cbb7-4ab8-a395-12f6604aa926": {
     "status": "übersprungen",
     "reason": "Adresse antwortet nicht",
-    "date": "2026-12-21",
+    "attempts": 2,
+    "date": "2026-12-28",
     "year": 2012,
     "sources": [
       "wien-ogd"
@@ -4526,13 +4717,15 @@
   "92a42a74-048e-476c-bbca-d640ad6a455d": {
     "status": "übersprungen",
     "reason": "Adresse antwortet nicht",
-    "date": "2026-12-21",
+    "attempts": 2,
+    "date": "2026-12-28",
     "year": 2017
   },
   "93a35853-a12e-4b7a-b65c-c0369d005f8d": {
     "status": "übersprungen",
     "reason": "Adresse antwortet nicht",
-    "date": "2026-12-21",
+    "attempts": 2,
+    "date": "2026-12-28",
     "year": 2012,
     "sources": [
       "wien-ogd"
@@ -4598,7 +4791,8 @@
   "948e296b-abfa-49bb-90f6-bef4c94471f6": {
     "status": "übersprungen",
     "reason": "Adresse antwortet nicht",
-    "date": "2026-12-21",
+    "attempts": 2,
+    "date": "2026-12-28",
     "year": 2013,
     "sources": [
       "wien-ogd"
@@ -4622,13 +4816,14 @@
   "94f6cd61-3ab6-45e1-a47a-8b0e2dc4694c": {
     "status": "übersprungen",
     "reason": "Adresse antwortet nicht",
-    "date": "2026-12-21",
+    "attempts": 2,
+    "date": "2026-12-28",
     "year": 2017
   },
   "953f9204-2f44-4094-904c-58911b25bd8d": {
-    "status": "übersprungen",
-    "reason": "Adresse antwortet nicht",
-    "date": "2026-12-21",
+    "status": "aufgenommen",
+    "entry": "lereto-legal-research-tool",
+    "date": "2026-12-28",
     "year": 2016
   },
   "9545a69e-b450-4c44-b4cf-9022cb6cf7b9": {
@@ -4643,7 +4838,8 @@
   "95986c1a-8263-4cd3-b7aa-a38266b33a02": {
     "status": "übersprungen",
     "reason": "Adresse antwortet nicht",
-    "date": "2026-12-21",
+    "attempts": 2,
+    "date": "2026-12-28",
     "year": 2013,
     "sources": [
       "wien-ogd"
@@ -4652,7 +4848,8 @@
   "960d02b7-05c7-4a71-bc65-6d16eb83591a": {
     "status": "übersprungen",
     "reason": "Adresse antwortet nicht",
-    "date": "2026-12-21",
+    "attempts": 2,
+    "date": "2026-12-28",
     "year": 2014,
     "sources": [
       "wien-ogd"
@@ -4695,13 +4892,15 @@
   "96ac85b2-39ad-4802-be5e-a36a442a109c": {
     "status": "übersprungen",
     "reason": "Adresse antwortet nicht",
-    "date": "2026-12-21",
+    "attempts": 2,
+    "date": "2026-12-28",
     "year": 2014
   },
   "96be2a46-70c7-4721-8b7e-4a07003495d6": {
     "status": "übersprungen",
     "reason": "Adresse antwortet nicht",
-    "date": "2026-12-21",
+    "attempts": 2,
+    "date": "2026-12-28",
     "year": 2014,
     "sources": [
       "linz-open-data",
@@ -4711,7 +4910,8 @@
   "96fa228b-2fe7-4aef-9f65-4d0b4c69b0c2": {
     "status": "übersprungen",
     "reason": "Adresse antwortet nicht",
-    "date": "2026-12-21",
+    "attempts": 2,
+    "date": "2026-12-28",
     "year": 2016,
     "sources": [
       "basemap-at"
@@ -4815,7 +5015,8 @@
   "997fe719-6d22-45a2-9c9e-06ac43201e17": {
     "status": "übersprungen",
     "reason": "Adresse antwortet nicht",
-    "date": "2026-12-21",
+    "attempts": 2,
+    "date": "2026-12-28",
     "year": 2015,
     "sources": [
       "basemap-at"
@@ -4834,13 +5035,15 @@
   "99ed543e-0d14-4abc-aa20-7877868d9653": {
     "status": "übersprungen",
     "reason": "Adresse antwortet nicht",
-    "date": "2026-12-21",
+    "attempts": 2,
+    "date": "2026-12-28",
     "year": 2014
   },
   "9a16e3d0-28b8-4a92-adad-61e5afa5b930": {
     "status": "übersprungen",
     "reason": "Adresse antwortet nicht",
-    "date": "2026-12-21",
+    "attempts": 2,
+    "date": "2026-12-28",
     "year": 2016,
     "sources": [
       "wien-ogd"
@@ -4861,7 +5064,8 @@
   "9b178017-425b-40f5-8809-389b4b821cf1": {
     "status": "übersprungen",
     "reason": "Adresse antwortet nicht",
-    "date": "2026-12-21",
+    "attempts": 2,
+    "date": "2026-12-28",
     "year": 2012,
     "sources": [
       "linz-open-data"
@@ -4888,7 +5092,8 @@
   "9bec6aa3-3cd7-43b9-823c-440c573bca80": {
     "status": "übersprungen",
     "reason": "Adresse antwortet nicht",
-    "date": "2026-12-21",
+    "attempts": 2,
+    "date": "2026-12-28",
     "year": 2013,
     "sources": [
       "wien-ogd"
@@ -4903,7 +5108,8 @@
   "9cb0ee3e-fca0-4fb8-993a-cb974e1b341c": {
     "status": "übersprungen",
     "reason": "Adresse antwortet nicht",
-    "date": "2026-12-21",
+    "attempts": 2,
+    "date": "2026-12-28",
     "year": 2012,
     "sources": [
       "linz-open-data"
@@ -4919,18 +5125,18 @@
     ]
   },
   "9d830f59-3fa9-40f4-9047-f3867a359a4f": {
-    "status": "übersprungen",
-    "reason": "Adresse antwortet nicht",
-    "date": "2026-12-21",
+    "status": "aufgenommen",
+    "entry": "global-2000-bienen-check",
+    "date": "2026-12-28",
     "year": 2015,
     "sources": [
       "basemap-at"
     ]
   },
   "9d8c3fd3-e1fa-4656-87b2-598b21365fef": {
-    "status": "übersprungen",
-    "reason": "Adresse antwortet nicht",
-    "date": "2026-12-21",
+    "status": "aufgenommen",
+    "entry": "mapline",
+    "date": "2026-12-28",
     "year": 2019,
     "sources": [
       "wien-ogd"
@@ -4948,7 +5154,8 @@
   "9e646788-b9e3-4992-80b0-49ac3ce172c8": {
     "status": "übersprungen",
     "reason": "Adresse antwortet nicht",
-    "date": "2026-12-21",
+    "attempts": 2,
+    "date": "2026-12-28",
     "year": 2014,
     "sources": [
       "wien-ogd"
@@ -4957,19 +5164,21 @@
   "9e800b28-fcc9-4cd9-b0dc-d6ec8e0d0667": {
     "status": "übersprungen",
     "reason": "Adresse antwortet nicht",
-    "date": "2026-12-21",
+    "attempts": 2,
+    "date": "2026-12-28",
     "year": 2021
   },
   "9ec22d51-8c9d-478c-bd6c-d00df3388776": {
-    "status": "übersprungen",
-    "reason": "Adresse antwortet nicht",
-    "date": "2026-12-21",
+    "status": "aufgenommen",
+    "entry": "open-data-viewer-for-austria-wordpress-plugin",
+    "date": "2026-12-28",
     "year": 2013
   },
   "9ecf5959-2009-479c-90d8-c86457f6bb9b": {
     "status": "übersprungen",
     "reason": "Adresse antwortet nicht",
-    "date": "2026-12-21",
+    "attempts": 2,
+    "date": "2026-12-28",
     "year": 2017,
     "sources": [
       "wien-ogd"
@@ -4978,7 +5187,8 @@
   "9f902cd0-50a1-4cc8-bb66-d7542e732b7f": {
     "status": "übersprungen",
     "reason": "Adresse antwortet nicht",
-    "date": "2026-12-21",
+    "attempts": 2,
+    "date": "2026-12-28",
     "year": 2013,
     "sources": [
       "linz-open-data"
@@ -4987,7 +5197,8 @@
   "9fa12d47-980a-4d05-a6e4-9c41ce7a33c0": {
     "status": "übersprungen",
     "reason": "Adresse antwortet nicht",
-    "date": "2026-12-21",
+    "attempts": 2,
+    "date": "2026-12-28",
     "year": 2015,
     "sources": [
       "wien-ogd"
@@ -4996,7 +5207,8 @@
   "a0099817-6f29-4768-8653-58c9218b2c8e": {
     "status": "übersprungen",
     "reason": "Adresse antwortet nicht",
-    "date": "2026-12-21",
+    "attempts": 2,
+    "date": "2026-12-28",
     "year": 2021
   },
   "a03255e4-bc1c-4756-8c07-8b5ccdce14bf": {
@@ -5037,13 +5249,15 @@
   "a1496119-1a7c-4189-9cf2-5e135591dcc1": {
     "status": "übersprungen",
     "reason": "Adresse antwortet nicht",
-    "date": "2026-12-21",
+    "attempts": 2,
+    "date": "2026-12-28",
     "year": 2016
   },
   "a171d028-f809-4045-9352-45bb985cb132": {
     "status": "übersprungen",
     "reason": "Adresse antwortet nicht",
-    "date": "2026-12-21",
+    "attempts": 2,
+    "date": "2026-12-28",
     "year": 2017,
     "sources": [
       "wien-ogd"
@@ -5067,7 +5281,8 @@
   "a2c9937d-5717-42d2-b460-8084254cf485": {
     "status": "übersprungen",
     "reason": "Adresse antwortet nicht",
-    "date": "2026-12-21",
+    "attempts": 2,
+    "date": "2026-12-28",
     "year": 2012,
     "sources": [
       "wien-ogd"
@@ -5119,7 +5334,8 @@
   "a4c4c8a8-bbfd-4768-b1d4-a3a7ee6a57e3": {
     "status": "übersprungen",
     "reason": "Adresse antwortet nicht",
-    "date": "2026-12-21",
+    "attempts": 2,
+    "date": "2026-12-28",
     "year": 2013,
     "sources": [
       "wien-ogd"
@@ -5128,7 +5344,8 @@
   "a573d1be-6dfd-43f7-985c-9eac838ba960": {
     "status": "übersprungen",
     "reason": "Adresse antwortet nicht",
-    "date": "2026-12-21",
+    "attempts": 2,
+    "date": "2026-12-28",
     "year": 2016,
     "sources": [
       "basemap-at",
@@ -5160,7 +5377,8 @@
   "a6989a41-fee5-421b-aa79-51793de1ffbd": {
     "status": "übersprungen",
     "reason": "Adresse antwortet nicht",
-    "date": "2026-12-21",
+    "attempts": 2,
+    "date": "2026-12-28",
     "year": 2012,
     "sources": [
       "wien-ogd"
@@ -5197,7 +5415,8 @@
   "a75c772d-97b7-4e59-9e42-7727f3204322": {
     "status": "übersprungen",
     "reason": "Adresse antwortet nicht",
-    "date": "2026-12-21",
+    "attempts": 2,
+    "date": "2026-12-28",
     "year": 2014,
     "sources": [
       "wien-ogd"
@@ -5224,7 +5443,8 @@
   "a8217501-daca-4edf-8318-b53eba3888d1": {
     "status": "übersprungen",
     "reason": "Adresse antwortet nicht",
-    "date": "2026-12-21",
+    "attempts": 2,
+    "date": "2026-12-28",
     "year": 2020
   },
   "a8332615-ad0a-45bf-8475-4465d5a213fd": {
@@ -5239,7 +5459,8 @@
   "a93208c4-3619-4438-85fe-ccaa0c0e3e6b": {
     "status": "übersprungen",
     "reason": "Adresse antwortet nicht",
-    "date": "2026-12-21",
+    "attempts": 2,
+    "date": "2026-12-28",
     "year": 2014
   },
   "a9b7b3ee-a21e-4e16-95bd-048b3d70f627": {
@@ -5251,7 +5472,8 @@
   "a9d8a419-eb44-4d95-b0ce-cc76c6c10727": {
     "status": "übersprungen",
     "reason": "Adresse antwortet nicht",
-    "date": "2026-12-21",
+    "attempts": 2,
+    "date": "2026-12-28",
     "year": 2020,
     "sources": [
       "innsbruck-open-data",
@@ -5271,7 +5493,8 @@
   "ab00c59a-e789-48f8-95d4-87432aac83e9": {
     "status": "übersprungen",
     "reason": "Adresse antwortet nicht",
-    "date": "2026-12-21",
+    "attempts": 2,
+    "date": "2026-12-28",
     "year": 2026,
     "sources": [
       "land-kaernten-open-data"
@@ -5285,7 +5508,8 @@
   "ab667a21-2380-4188-9f05-170f2e4fe62b": {
     "status": "übersprungen",
     "reason": "Adresse antwortet nicht",
-    "date": "2026-12-21",
+    "attempts": 2,
+    "date": "2026-12-28",
     "year": 2014,
     "sources": [
       "wien-ogd"
@@ -5352,16 +5576,17 @@
   "ad4c0ab5-73cb-4203-b78c-519a6a90ce46": {
     "status": "übersprungen",
     "reason": "Adresse antwortet nicht",
-    "date": "2026-12-21",
+    "attempts": 2,
+    "date": "2026-12-28",
     "year": 2014,
     "sources": [
       "basemap-at"
     ]
   },
   "ad7d4c49-0b23-41b4-9210-6f2e1374059a": {
-    "status": "übersprungen",
-    "reason": "Adresse antwortet nicht",
-    "date": "2026-12-21",
+    "status": "aufgenommen",
+    "entry": "kurzparkzonen-wien-ad7d4c",
+    "date": "2026-12-28",
     "year": 2019,
     "sources": [
       "wien-ogd"
@@ -5394,7 +5619,8 @@
   "ae8cf9cd-84be-425a-9715-c0f2de16f2bc": {
     "status": "übersprungen",
     "reason": "Adresse antwortet nicht",
-    "date": "2026-12-21",
+    "attempts": 2,
+    "date": "2026-12-28",
     "year": 2015,
     "sources": [
       "land-kaernten-open-data"
@@ -5428,7 +5654,8 @@
   "af4cb827-d868-4a68-a62f-eb378c18f053": {
     "status": "übersprungen",
     "reason": "Adresse antwortet nicht",
-    "date": "2026-12-21",
+    "attempts": 2,
+    "date": "2026-12-28",
     "year": 2013
   },
   "af59bcfd-b020-49d1-9632-35aba28b8e5e": {
@@ -5464,7 +5691,8 @@
   "b0ccff09-45e0-46a0-ac52-5f9fe49cd594": {
     "status": "übersprungen",
     "reason": "Adresse antwortet nicht",
-    "date": "2026-12-21",
+    "attempts": 2,
+    "date": "2026-12-28",
     "year": 2020,
     "sources": [
       "wien-ogd"
@@ -5479,7 +5707,8 @@
   "b117feae-5d25-4b2a-96d1-c522960db97b": {
     "status": "übersprungen",
     "reason": "Adresse antwortet nicht",
-    "date": "2026-12-21",
+    "attempts": 2,
+    "date": "2026-12-28",
     "year": 2020
   },
   "b1c1353d-4c8a-4a45-8cd2-c54b504d90f1": {
@@ -5494,7 +5723,8 @@
   "b2469863-36cd-487d-b240-374a36f6431f": {
     "status": "übersprungen",
     "reason": "Adresse antwortet nicht",
-    "date": "2026-12-21",
+    "attempts": 2,
+    "date": "2026-12-28",
     "year": 2017,
     "sources": [
       "land-steiermark-open-data"
@@ -5519,7 +5749,8 @@
   "b2cbe12e-d9c7-4867-abe2-188aef9a9939": {
     "status": "übersprungen",
     "reason": "Adresse antwortet nicht",
-    "date": "2026-12-21",
+    "attempts": 2,
+    "date": "2026-12-28",
     "year": 2013,
     "sources": [
       "wien-ogd"
@@ -5553,9 +5784,9 @@
     ]
   },
   "b3dafb01-bb51-46c3-9714-5ad41dc7ee3f": {
-    "status": "übersprungen",
-    "reason": "Adresse antwortet nicht",
-    "date": "2026-12-21",
+    "status": "aufgenommen",
+    "entry": "12meat-social-dining",
+    "date": "2026-12-28",
     "year": 2026,
     "sources": [
       "basemap-at"
@@ -5564,7 +5795,8 @@
   "b404f963-b931-4baa-b373-4aa0f28ab714": {
     "status": "übersprungen",
     "reason": "Adresse antwortet nicht",
-    "date": "2026-12-21",
+    "attempts": 2,
+    "date": "2026-12-28",
     "year": 2017,
     "sources": [
       "wien-ogd"
@@ -5588,7 +5820,8 @@
   "b45b0c18-e988-4c19-aa4e-29138dd3a24c": {
     "status": "übersprungen",
     "reason": "Adresse antwortet nicht",
-    "date": "2026-12-21",
+    "attempts": 2,
+    "date": "2026-12-28",
     "year": 2014
   },
   "b508c879-805b-4976-901b-4002cb406e00": {
@@ -5603,7 +5836,8 @@
   "b53e6f6d-94dd-4101-a480-8d3bc012b18b": {
     "status": "übersprungen",
     "reason": "Adresse antwortet nicht",
-    "date": "2026-12-21",
+    "attempts": 2,
+    "date": "2026-12-28",
     "year": 2014,
     "sources": [
       "wien-ogd"
@@ -5618,7 +5852,8 @@
   "b616f40b-958e-49b9-937e-0fccf5f63064": {
     "status": "übersprungen",
     "reason": "Adresse antwortet nicht",
-    "date": "2026-12-21",
+    "attempts": 2,
+    "date": "2026-12-28",
     "year": 2017,
     "sources": [
       "wien-ogd"
@@ -5627,7 +5862,8 @@
   "b622f0b3-9a3f-496e-9e39-359f5b2f827f": {
     "status": "übersprungen",
     "reason": "Adresse antwortet nicht",
-    "date": "2026-12-21",
+    "attempts": 2,
+    "date": "2026-12-28",
     "year": 2014,
     "sources": [
       "graz-open-data"
@@ -5636,7 +5872,8 @@
   "b6791c32-da5f-45d9-b13b-8c2506b814ee": {
     "status": "übersprungen",
     "reason": "Adresse antwortet nicht",
-    "date": "2026-12-21",
+    "attempts": 2,
+    "date": "2026-12-28",
     "year": 2017,
     "sources": [
       "basemap-at",
@@ -5646,7 +5883,8 @@
   "b6ff0aaa-adcf-4cef-898f-9403dac49713": {
     "status": "übersprungen",
     "reason": "Adresse antwortet nicht",
-    "date": "2026-12-21",
+    "attempts": 2,
+    "date": "2026-12-28",
     "year": 2019,
     "sources": [
       "wien-ogd",
@@ -5654,9 +5892,9 @@
     ]
   },
   "b73863d2-9c52-4dfd-b938-96bf0f9e3be2": {
-    "status": "übersprungen",
-    "reason": "Adresse antwortet nicht",
-    "date": "2026-12-21",
+    "status": "aufgenommen",
+    "entry": "parteispenden-at",
+    "date": "2026-12-28",
     "year": 2017,
     "sources": [
       "stadt-salzburg-open-data"
@@ -5665,7 +5903,8 @@
   "b759a178-143b-481c-abec-fefc5ad45ba7": {
     "status": "übersprungen",
     "reason": "Adresse antwortet nicht",
-    "date": "2026-12-21",
+    "attempts": 2,
+    "date": "2026-12-28",
     "year": 2014,
     "sources": [
       "land-tirol-open-data"
@@ -5698,7 +5937,8 @@
   "b82e6ef3-ff25-475a-a71d-11f6448f9c8a": {
     "status": "übersprungen",
     "reason": "Adresse antwortet nicht",
-    "date": "2026-12-21",
+    "attempts": 2,
+    "date": "2026-12-28",
     "year": 2012,
     "sources": [
       "linz-open-data"
@@ -5725,22 +5965,24 @@
   "b8d34fe1-b7d2-4008-8129-06cc5faf4a40": {
     "status": "übersprungen",
     "reason": "Adresse antwortet nicht",
-    "date": "2026-12-21",
+    "attempts": 2,
+    "date": "2026-12-28",
     "year": 2012
   },
   "b8eef34a-6b88-4e6a-a233-fe070fa3799a": {
     "status": "übersprungen",
     "reason": "Adresse antwortet nicht",
-    "date": "2026-12-21",
+    "attempts": 2,
+    "date": "2026-12-28",
     "year": 2013,
     "sources": [
       "engerwitzdorf-open-data"
     ]
   },
   "b8f8b52f-3216-4ba4-b07f-21edd85760a8": {
-    "status": "übersprungen",
-    "reason": "Adresse antwortet nicht",
-    "date": "2026-12-21",
+    "status": "aufgenommen",
+    "entry": "wann-today",
+    "date": "2026-12-28",
     "year": 2014,
     "sources": [
       "wien-ogd",
@@ -5750,7 +5992,8 @@
   "b9013384-84f1-4a78-94e0-8daac0eb9d93": {
     "status": "übersprungen",
     "reason": "Adresse antwortet nicht",
-    "date": "2026-12-21",
+    "attempts": 2,
+    "date": "2026-12-28",
     "year": 2012,
     "sources": [
       "wien-ogd"
@@ -5766,15 +6009,16 @@
     ]
   },
   "b984047a-3e8d-4ae5-969c-969c51cdd380": {
-    "status": "übersprungen",
-    "reason": "Adresse antwortet nicht",
-    "date": "2026-12-21",
+    "status": "aufgenommen",
+    "entry": "covid-19-dashboard-oesterreich",
+    "date": "2026-12-28",
     "year": 2022
   },
   "b9992669-4a51-44fc-bfb6-4f9b4e6399d1": {
     "status": "übersprungen",
     "reason": "Adresse antwortet nicht",
-    "date": "2026-12-21",
+    "attempts": 2,
+    "date": "2026-12-28",
     "year": 2022,
     "sources": [
       "wien-ogd",
@@ -5784,7 +6028,8 @@
   "b9cc46c2-7e73-4784-b2fe-c31ebed7eb60": {
     "status": "übersprungen",
     "reason": "Adresse antwortet nicht",
-    "date": "2026-12-21",
+    "attempts": 2,
+    "date": "2026-12-28",
     "year": 2020,
     "sources": [
       "basemap-at",
@@ -5794,13 +6039,15 @@
   "ba1cdcd0-c665-4b73-8138-43d9b5a3e594": {
     "status": "übersprungen",
     "reason": "Adresse antwortet nicht",
-    "date": "2026-12-21",
+    "attempts": 2,
+    "date": "2026-12-28",
     "year": 2020
   },
   "ba4d8f5c-2de2-41fd-85cf-8fd77e425cf0": {
     "status": "übersprungen",
     "reason": "Adresse antwortet nicht",
-    "date": "2026-12-21",
+    "attempts": 2,
+    "date": "2026-12-28",
     "year": 2013,
     "sources": [
       "wien-ogd"
@@ -5867,7 +6114,8 @@
   "bc401312-599c-48da-9f49-5f4f6b45f4c3": {
     "status": "übersprungen",
     "reason": "Adresse antwortet nicht",
-    "date": "2026-12-21",
+    "attempts": 2,
+    "date": "2026-12-28",
     "year": 2014,
     "sources": [
       "wien-ogd"
@@ -5886,13 +6134,15 @@
   "bc6cc24d-6d02-4d51-873b-62290b056a65": {
     "status": "übersprungen",
     "reason": "Adresse antwortet nicht",
-    "date": "2026-12-21",
+    "attempts": 2,
+    "date": "2026-12-28",
     "year": 2014
   },
   "bc751a5b-385a-4ef8-a0c6-5937c4139066": {
     "status": "übersprungen",
     "reason": "Adresse antwortet nicht",
-    "date": "2026-12-21",
+    "attempts": 2,
+    "date": "2026-12-28",
     "year": 2013,
     "sources": [
       "basemap-at"
@@ -5910,7 +6160,8 @@
   "bd1022f2-5fdc-4f8b-8594-1714492ba379": {
     "status": "übersprungen",
     "reason": "Adresse antwortet nicht",
-    "date": "2026-12-21",
+    "attempts": 2,
+    "date": "2026-12-28",
     "year": 2013,
     "sources": [
       "wien-ogd"
@@ -5949,7 +6200,8 @@
   "beac2864-e40f-4060-bae8-29f66e6a92fc": {
     "status": "übersprungen",
     "reason": "Adresse antwortet nicht",
-    "date": "2026-12-21",
+    "attempts": 2,
+    "date": "2026-12-28",
     "year": 2012,
     "sources": [
       "wien-ogd"
@@ -5964,7 +6216,8 @@
   "bf421446-9b60-4cd2-855a-532c666041d8": {
     "status": "übersprungen",
     "reason": "Adresse antwortet nicht",
-    "date": "2026-12-21",
+    "attempts": 2,
+    "date": "2026-12-28",
     "year": 2017,
     "sources": [
       "basemap-at",
@@ -6112,7 +6365,8 @@
   "c3df5a27-ec37-45ac-93f5-6d0b7bee198c": {
     "status": "übersprungen",
     "reason": "Adresse antwortet nicht",
-    "date": "2026-12-21",
+    "attempts": 2,
+    "date": "2026-12-28",
     "year": 2020
   },
   "c3e88249-0860-406a-9b17-17a5c23a5569": {
@@ -6174,9 +6428,9 @@
     ]
   },
   "c58a9f0c-004c-45ad-944c-7157c3055310": {
-    "status": "übersprungen",
-    "reason": "Adresse antwortet nicht",
-    "date": "2026-12-21",
+    "status": "aufgenommen",
+    "entry": "tauernhoehenwege-org",
+    "date": "2026-12-28",
     "year": 2021,
     "sources": [
       "basemap-at"
@@ -6222,34 +6476,37 @@
   "c730ccdd-279c-4a5a-8d48-90ad78f0a02f": {
     "status": "übersprungen",
     "reason": "Adresse antwortet nicht",
-    "date": "2026-12-21",
+    "attempts": 2,
+    "date": "2026-12-28",
     "year": 2020
   },
   "c76cd967-9b77-417b-8270-93741946fb98": {
     "status": "übersprungen",
     "reason": "Adresse antwortet nicht",
-    "date": "2026-12-21",
+    "attempts": 2,
+    "date": "2026-12-28",
     "year": 2014
   },
   "c7c36e95-1f2b-4547-8711-03e1e6c37adb": {
     "status": "übersprungen",
     "reason": "Adresse antwortet nicht",
-    "date": "2026-12-21",
+    "attempts": 2,
+    "date": "2026-12-28",
     "year": 2013,
     "sources": [
       "wien-ogd"
     ]
   },
   "c846b5d6-333c-4659-9bda-7dab12c10a68": {
-    "status": "übersprungen",
-    "reason": "Adresse antwortet nicht",
-    "date": "2026-12-21",
+    "status": "aufgenommen",
+    "entry": "digitales-gelaendemodell-wien-5m-raster",
+    "date": "2026-12-28",
     "year": 2013
   },
   "c8677233-a19b-471f-99a7-a51f19ddbd21": {
-    "status": "übersprungen",
-    "reason": "Adresse antwortet nicht",
-    "date": "2026-12-21",
+    "status": "aufgenommen",
+    "entry": "eventphant-events-finden",
+    "date": "2026-12-28",
     "year": 2012,
     "sources": [
       "wien-ogd"
@@ -6292,7 +6549,8 @@
   "ca1cf8f9-e887-4566-98f0-2d95562a5f81": {
     "status": "übersprungen",
     "reason": "Adresse antwortet nicht",
-    "date": "2026-12-21",
+    "attempts": 2,
+    "date": "2026-12-28",
     "year": 2017
   },
   "cadef8bb-9622-4194-857a-28fddee6b2a9": {
@@ -6352,7 +6610,8 @@
   "cc294614-94df-4978-a5fc-cce881a7bc27": {
     "status": "übersprungen",
     "reason": "Adresse antwortet nicht",
-    "date": "2026-12-21",
+    "attempts": 3,
+    "date": "2026-12-28",
     "year": 2014
   },
   "cc6e6c2e-a21a-445a-82c0-d30c80e81f94": {
@@ -6410,7 +6669,8 @@
   "cddc4437-c250-41a2-9d6d-07dbc292a54c": {
     "status": "übersprungen",
     "reason": "Adresse antwortet nicht",
-    "date": "2026-12-21",
+    "attempts": 3,
+    "date": "2026-12-28",
     "year": 2020
   },
   "ce34e303-e856-4606-8f23-a6562ee488bc": {
@@ -6449,7 +6709,8 @@
   "d02f2647-5a8c-47a8-a8b8-af1ea5f9716b": {
     "status": "übersprungen",
     "reason": "Adresse antwortet nicht",
-    "date": "2026-12-21",
+    "attempts": 3,
+    "date": "2026-12-28",
     "year": 2013,
     "sources": [
       "wien-ogd",
@@ -6468,7 +6729,8 @@
   "d0a2a264-e452-425f-9b90-9adc6a6f41d3": {
     "status": "übersprungen",
     "reason": "Adresse antwortet nicht",
-    "date": "2026-12-21",
+    "attempts": 3,
+    "date": "2026-12-28",
     "year": 2014,
     "sources": [
       "wien-ogd"
@@ -6540,7 +6802,8 @@
   "d3f4a808-61e5-49b7-a7b6-1abc06757c85": {
     "status": "übersprungen",
     "reason": "Adresse antwortet nicht",
-    "date": "2026-12-21",
+    "attempts": 2,
+    "date": "2026-12-28",
     "year": 2016,
     "sources": [
       "wien-ogd"
@@ -6558,7 +6821,8 @@
   "d4bca75d-1fa9-4f12-9538-9e4138aa400a": {
     "status": "übersprungen",
     "reason": "Adresse antwortet nicht",
-    "date": "2026-12-21",
+    "attempts": 2,
+    "date": "2026-12-28",
     "year": 2013,
     "sources": [
       "wien-ogd"
@@ -6573,7 +6837,8 @@
   "d594d8bd-ed6f-4926-93fd-3c7c77ef2aa3": {
     "status": "übersprungen",
     "reason": "Adresse antwortet nicht",
-    "date": "2026-12-21",
+    "attempts": 2,
+    "date": "2026-12-28",
     "year": 2014,
     "sources": [
       "wien-ogd"
@@ -6620,7 +6885,8 @@
   "d8f6d694-bf2f-4edd-b947-11f058b18670": {
     "status": "übersprungen",
     "reason": "Adresse antwortet nicht",
-    "date": "2026-12-21",
+    "attempts": 2,
+    "date": "2026-12-28",
     "year": 2015,
     "sources": [
       "wien-ogd"
@@ -6644,7 +6910,8 @@
   "d94e8bcb-7056-4363-bfa0-6a8f06a2aa0a": {
     "status": "übersprungen",
     "reason": "Adresse antwortet nicht",
-    "date": "2026-12-21",
+    "attempts": 2,
+    "date": "2026-12-28",
     "year": 2013,
     "sources": [
       "wien-ogd"
@@ -6653,7 +6920,8 @@
   "d97e67c1-438a-45b7-8875-c0b52ca2395e": {
     "status": "übersprungen",
     "reason": "Adresse antwortet nicht",
-    "date": "2026-12-21",
+    "attempts": 2,
+    "date": "2026-12-28",
     "year": 2018,
     "sources": [
       "wien-ogd"
@@ -6662,7 +6930,8 @@
   "d9a87c0f-7f1b-4251-bdcb-b44f692f2614": {
     "status": "übersprungen",
     "reason": "Adresse antwortet nicht",
-    "date": "2026-12-21",
+    "attempts": 2,
+    "date": "2026-12-28",
     "year": 2014,
     "sources": [
       "wien-ogd"
@@ -6671,7 +6940,8 @@
   "d9d44bd5-c1c9-4d70-b180-efee2255fcc5": {
     "status": "übersprungen",
     "reason": "Adresse antwortet nicht",
-    "date": "2026-12-21",
+    "attempts": 2,
+    "date": "2026-12-28",
     "year": 2012,
     "sources": [
       "wien-ogd"
@@ -6734,7 +7004,8 @@
   "dc314c08-2cab-485a-8624-0d499d04d2cd": {
     "status": "übersprungen",
     "reason": "Adresse antwortet nicht",
-    "date": "2026-12-21",
+    "attempts": 2,
+    "date": "2026-12-28",
     "year": 2015,
     "sources": [
       "basemap-at"
@@ -6743,7 +7014,8 @@
   "dc514bf5-6ec9-4950-a079-d73bf3b4aa84": {
     "status": "übersprungen",
     "reason": "Adresse antwortet nicht",
-    "date": "2026-12-21",
+    "attempts": 2,
+    "date": "2026-12-28",
     "year": 2012,
     "sources": [
       "wien-ogd"
@@ -6771,7 +7043,8 @@
   "dd64355b-0ffe-4252-b8c9-b39b022f5d8b": {
     "status": "übersprungen",
     "reason": "Adresse antwortet nicht",
-    "date": "2026-12-21",
+    "attempts": 2,
+    "date": "2026-12-28",
     "year": 2012,
     "sources": [
       "wien-ogd"
@@ -6789,13 +7062,15 @@
   "de1cffad-61a9-4942-a943-db52ffe2c212": {
     "status": "übersprungen",
     "reason": "Adresse antwortet nicht",
-    "date": "2026-12-21",
+    "attempts": 2,
+    "date": "2026-12-28",
     "year": 2021
   },
   "de7fd69e-643f-40ed-8289-69c80985a446": {
     "status": "übersprungen",
     "reason": "Adresse antwortet nicht",
-    "date": "2026-12-21",
+    "attempts": 2,
+    "date": "2026-12-28",
     "year": 2020,
     "sources": [
       "basemap-at"
@@ -6810,7 +7085,8 @@
   "de9b4120-ef6a-440a-ac62-d9605d890fed": {
     "status": "übersprungen",
     "reason": "Adresse antwortet nicht",
-    "date": "2026-12-21",
+    "attempts": 2,
+    "date": "2026-12-28",
     "year": 2014,
     "sources": [
       "wien-ogd"
@@ -6819,7 +7095,8 @@
   "dee3adef-9382-4109-a92c-2a4f8001c73d": {
     "status": "übersprungen",
     "reason": "Adresse antwortet nicht",
-    "date": "2026-12-21",
+    "attempts": 2,
+    "date": "2026-12-28",
     "year": 2012,
     "sources": [
       "wien-ogd"
@@ -6837,7 +7114,8 @@
   "dff45f2f-f1ec-4be7-8e6a-cc0501a673ec": {
     "status": "übersprungen",
     "reason": "Adresse antwortet nicht",
-    "date": "2026-12-21",
+    "attempts": 2,
+    "date": "2026-12-28",
     "year": 2026,
     "sources": [
       "parlament-open-data"
@@ -6846,7 +7124,8 @@
   "e01e8ee7-265f-4e22-85c0-f714056114ae": {
     "status": "übersprungen",
     "reason": "Adresse antwortet nicht",
-    "date": "2026-12-21",
+    "attempts": 2,
+    "date": "2026-12-28",
     "year": 2012
   },
   "e0a71876-9272-483c-85d8-4bfe6523551a": {
@@ -6870,7 +7149,8 @@
   "e11974b3-6c87-4f5c-b7c5-a5a97048f959": {
     "status": "übersprungen",
     "reason": "Adresse antwortet nicht",
-    "date": "2026-12-21",
+    "attempts": 2,
+    "date": "2026-12-28",
     "year": 2017,
     "sources": [
       "wien-ogd"
@@ -6889,7 +7169,8 @@
   "e1384d14-b8f5-4bf3-a0f3-e534f054652d": {
     "status": "übersprungen",
     "reason": "Adresse antwortet nicht",
-    "date": "2026-12-21",
+    "attempts": 2,
+    "date": "2026-12-28",
     "year": 2013,
     "sources": [
       "wien-ogd"
@@ -6906,9 +7187,9 @@
     ]
   },
   "e16f6e6c-cf91-4279-a51c-0eaadb8858c4": {
-    "status": "übersprungen",
-    "reason": "Adresse antwortet nicht",
-    "date": "2026-12-21",
+    "status": "aufgenommen",
+    "entry": "covidlux",
+    "date": "2026-12-28",
     "year": 2021
   },
   "e1aa98c6-ec8d-4f2d-9997-e803438cb6aa": {
@@ -6923,7 +7204,8 @@
   "e1f4bcc0-c646-40ce-9b3f-482b8288d301": {
     "status": "übersprungen",
     "reason": "Adresse antwortet nicht",
-    "date": "2026-12-21",
+    "attempts": 2,
+    "date": "2026-12-28",
     "year": 2021,
     "sources": [
       "statistik-austria-ogd"
@@ -6941,7 +7223,8 @@
   "e29b1a12-e68b-49be-8142-45b2f5134429": {
     "status": "übersprungen",
     "reason": "Adresse antwortet nicht",
-    "date": "2026-12-21",
+    "attempts": 2,
+    "date": "2026-12-28",
     "year": 2022,
     "sources": [
       "wien-ogd"
@@ -6998,7 +7281,8 @@
   "e4e05270-0605-4b1c-bbd6-a5ef225c507c": {
     "status": "übersprungen",
     "reason": "Adresse antwortet nicht",
-    "date": "2026-12-21",
+    "attempts": 2,
+    "date": "2026-12-28",
     "year": 2014
   },
   "e53a8765-a0d7-4c6f-a797-92837b415189": {
@@ -7034,7 +7318,8 @@
   "e632c87c-e766-468a-9572-00f30d2b79fc": {
     "status": "übersprungen",
     "reason": "Adresse antwortet nicht",
-    "date": "2026-12-21",
+    "attempts": 2,
+    "date": "2026-12-28",
     "year": 2014,
     "sources": [
       "linz-open-data"
@@ -7043,7 +7328,8 @@
   "e6415477-905e-4f45-956d-ff58a4c42d0c": {
     "status": "übersprungen",
     "reason": "Adresse antwortet nicht",
-    "date": "2026-12-21",
+    "attempts": 2,
+    "date": "2026-12-28",
     "year": 2012,
     "sources": [
       "wien-ogd"
@@ -7141,7 +7427,8 @@
   "e9360ff4-11eb-4f2a-b526-369ef522a6a0": {
     "status": "übersprungen",
     "reason": "Adresse antwortet nicht",
-    "date": "2026-12-21",
+    "attempts": 2,
+    "date": "2026-12-28",
     "year": 2014
   },
   "ea52760b-1cf5-4a53-9688-a0f704c285f3": {
@@ -7175,7 +7462,8 @@
   "eaacf22e-a6fa-4167-a8d8-a76c8589a5df": {
     "status": "übersprungen",
     "reason": "Adresse antwortet nicht",
-    "date": "2026-12-21",
+    "attempts": 2,
+    "date": "2026-12-28",
     "year": 2015,
     "sources": [
       "basemap-at"
@@ -7184,19 +7472,22 @@
   "eac2a8f0-846d-46f6-9135-919887b8f1c3": {
     "status": "übersprungen",
     "reason": "Adresse antwortet nicht",
-    "date": "2026-12-21",
+    "attempts": 2,
+    "date": "2026-12-28",
     "year": 2026
   },
   "eacb0cf4-3eeb-4847-854d-5c102015784d": {
     "status": "übersprungen",
     "reason": "Adresse antwortet nicht",
-    "date": "2026-12-21",
+    "attempts": 2,
+    "date": "2026-12-28",
     "year": 2020
   },
   "eadfc04c-bb4a-4801-a3ba-0563922382e7": {
     "status": "übersprungen",
     "reason": "Adresse antwortet nicht",
-    "date": "2026-12-21",
+    "attempts": 2,
+    "date": "2026-12-28",
     "year": 2015,
     "sources": [
       "land-tirol-open-data"
@@ -7205,7 +7496,8 @@
   "eb0683a1-68d0-420b-8533-16f008da1a2c": {
     "status": "übersprungen",
     "reason": "Adresse antwortet nicht",
-    "date": "2026-12-21",
+    "attempts": 2,
+    "date": "2026-12-28",
     "year": 2016
   },
   "eb1846d0-dce1-42f5-90ac-82a70ee408d7": {
@@ -7220,7 +7512,8 @@
   "eb2b0177-b69a-439b-9a2b-782cd2eb1a77": {
     "status": "übersprungen",
     "reason": "Adresse antwortet nicht",
-    "date": "2026-12-21",
+    "attempts": 2,
+    "date": "2026-12-28",
     "year": 2020
   },
   "eb33f409-b2a3-4a5e-a1aa-6ca3c8d976ba": {
@@ -7235,7 +7528,8 @@
   "eb63d7ca-773a-4a37-a2f0-24b5f076e60f": {
     "status": "übersprungen",
     "reason": "Adresse antwortet nicht",
-    "date": "2026-12-21",
+    "attempts": 2,
+    "date": "2026-12-28",
     "year": 2021,
     "sources": [
       "statistik-austria-ogd"
@@ -7253,7 +7547,8 @@
   "ec805295-3ce0-4057-9166-31bf2d3baddc": {
     "status": "übersprungen",
     "reason": "Adresse antwortet nicht",
-    "date": "2026-12-21",
+    "attempts": 2,
+    "date": "2026-12-28",
     "year": 2014,
     "sources": [
       "wien-ogd"
@@ -7262,19 +7557,21 @@
   "ec92d501-138d-436f-8036-3b38c5a4271f": {
     "status": "übersprungen",
     "reason": "Adresse antwortet nicht",
-    "date": "2026-12-21",
+    "attempts": 2,
+    "date": "2026-12-28",
     "year": 2020
   },
   "eca79b74-4672-4b62-b3c0-e0f937b44605": {
-    "status": "übersprungen",
-    "reason": "Adresse antwortet nicht",
-    "date": "2026-12-21",
+    "status": "aufgenommen",
+    "entry": "graetzlfarben",
+    "date": "2026-12-28",
     "year": 2024
   },
   "ed0a3982-5252-46ed-b074-c430526a55b7": {
     "status": "übersprungen",
     "reason": "Adresse antwortet nicht",
-    "date": "2026-12-21",
+    "attempts": 2,
+    "date": "2026-12-28",
     "year": 2015,
     "sources": [
       "wien-ogd"
@@ -7301,7 +7598,8 @@
   "ede03db1-b4bf-412b-8a97-a24911cea24e": {
     "status": "übersprungen",
     "reason": "Adresse antwortet nicht",
-    "date": "2026-12-21",
+    "attempts": 2,
+    "date": "2026-12-28",
     "year": 2019,
     "sources": [
       "bev-stichtagsdaten"
@@ -7310,7 +7608,8 @@
   "eed8baaa-0c9f-4fad-a232-ce9b968d484b": {
     "status": "übersprungen",
     "reason": "Adresse antwortet nicht",
-    "date": "2026-12-21",
+    "attempts": 2,
+    "date": "2026-12-28",
     "year": 2019,
     "sources": [
       "wien-ogd"
@@ -7319,13 +7618,15 @@
   "eee39515-6b7a-4e37-8f39-58cdf4d66c31": {
     "status": "übersprungen",
     "reason": "Adresse antwortet nicht",
-    "date": "2026-12-21",
+    "attempts": 2,
+    "date": "2026-12-28",
     "year": 2015
   },
   "ef1e0220-d4dc-4654-8c12-a036805fdd47": {
     "status": "übersprungen",
     "reason": "Adresse antwortet nicht",
-    "date": "2026-12-21",
+    "attempts": 2,
+    "date": "2026-12-28",
     "year": 2015,
     "sources": [
       "basemap-at"
@@ -7369,9 +7670,9 @@
     ]
   },
   "eff9c60a-e543-48b7-a6d4-eb196b7bcf5e": {
-    "status": "übersprungen",
-    "reason": "Adresse antwortet nicht",
-    "date": "2026-12-21",
+    "status": "aufgenommen",
+    "entry": "autohaus-websites-in-niederoesterreich-haendlernetz-und-lade",
+    "date": "2026-12-28",
     "year": 2026,
     "sources": [
       "land-noe-open-data"
@@ -7389,7 +7690,8 @@
   "f0aae978-016e-4ccd-9087-5dfa85947f5a": {
     "status": "übersprungen",
     "reason": "Adresse antwortet nicht",
-    "date": "2026-12-21",
+    "attempts": 2,
+    "date": "2026-12-28",
     "year": 2014,
     "sources": [
       "wien-ogd"
@@ -7404,7 +7706,8 @@
   "f14e16bd-a7b8-47a9-ba21-5e8afd726216": {
     "status": "übersprungen",
     "reason": "Adresse antwortet nicht",
-    "date": "2026-12-21",
+    "attempts": 2,
+    "date": "2026-12-28",
     "year": 2014,
     "sources": [
       "wien-ogd"
@@ -7449,7 +7752,8 @@
   "f28be22c-9226-406b-9a82-f8dd32626715": {
     "status": "übersprungen",
     "reason": "Adresse antwortet nicht",
-    "date": "2026-12-21",
+    "attempts": 2,
+    "date": "2026-12-28",
     "year": 2018,
     "sources": [
       "basemap-at"
@@ -7464,13 +7768,15 @@
   "f2be2e94-fa70-4983-9dcf-6ce397a6f395": {
     "status": "übersprungen",
     "reason": "Adresse antwortet nicht",
-    "date": "2026-12-21",
+    "attempts": 2,
+    "date": "2026-12-28",
     "year": 2012
   },
   "f356db8a-3310-4283-922c-5751492de4c8": {
     "status": "übersprungen",
     "reason": "Adresse antwortet nicht",
-    "date": "2026-12-21",
+    "attempts": 2,
+    "date": "2026-12-28",
     "year": 2012
   },
   "f3855f68-a14a-4d42-b093-c04da9223f64": {
@@ -7500,7 +7806,8 @@
   "f5503566-7395-495f-91ff-543a1c0efb39": {
     "status": "übersprungen",
     "reason": "Adresse antwortet nicht",
-    "date": "2026-12-21",
+    "attempts": 2,
+    "date": "2026-12-28",
     "year": 2019,
     "sources": [
       "land-steiermark-open-data"
@@ -7527,13 +7834,15 @@
   "f58c105d-991e-4ab6-9d96-61d0e8a7db4f": {
     "status": "übersprungen",
     "reason": "Adresse antwortet nicht",
-    "date": "2026-12-21",
+    "attempts": 2,
+    "date": "2026-12-28",
     "year": 2014
   },
   "f5d6a448-7df5-4a3f-a5eb-bc11f16aeb32": {
     "status": "übersprungen",
     "reason": "Adresse antwortet nicht",
-    "date": "2026-12-21",
+    "attempts": 2,
+    "date": "2026-12-28",
     "year": 2014
   },
   "f65bb18c-ceeb-44aa-ab78-0efd7ee58303": {
@@ -7554,7 +7863,8 @@
   "f6fb1896-f1cc-4ec8-9131-b127d7022b44": {
     "status": "übersprungen",
     "reason": "Adresse antwortet nicht",
-    "date": "2026-12-21",
+    "attempts": 2,
+    "date": "2026-12-28",
     "year": 2017,
     "sources": [
       "wien-ogd"
@@ -7590,7 +7900,8 @@
   "f7b4651c-0d1d-4be8-ac45-e72b2565611e": {
     "status": "übersprungen",
     "reason": "Adresse antwortet nicht",
-    "date": "2026-12-21",
+    "attempts": 2,
+    "date": "2026-12-28",
     "year": 2013,
     "sources": [
       "wien-ogd"
@@ -7629,7 +7940,8 @@
   "f8efb941-7259-4bea-81a0-150e187f6182": {
     "status": "übersprungen",
     "reason": "Adresse antwortet nicht",
-    "date": "2026-12-21",
+    "attempts": 2,
+    "date": "2026-12-28",
     "year": 2018
   },
   "f913c08d-c073-4163-8fe1-e3141380c3fe": {
@@ -7735,7 +8047,8 @@
   "fb7b90f7-6908-48f3-aec2-e6fa430e28a5": {
     "status": "übersprungen",
     "reason": "Adresse antwortet nicht",
-    "date": "2026-12-21",
+    "attempts": 2,
+    "date": "2026-12-28",
     "year": 2015,
     "sources": [
       "graz-open-data"
@@ -7802,7 +8115,8 @@
   "fe5528be-c1b5-41d4-8935-53a8172dc0da": {
     "status": "übersprungen",
     "reason": "Adresse antwortet nicht",
-    "date": "2026-12-21",
+    "attempts": 2,
+    "date": "2026-12-28",
     "year": 2019,
     "sources": [
       "wien-ogd"
@@ -7818,9 +8132,9 @@
     ]
   },
   "fe8539c9-3cfc-49c2-89b0-d181047e16ed": {
-    "status": "übersprungen",
-    "reason": "Adresse antwortet nicht",
-    "date": "2026-12-21",
+    "status": "aufgenommen",
+    "entry": "gemeinde-montafon-biz-amtliche-veroeffentlichungen-urteile-u",
+    "date": "2026-12-28",
     "year": 2026
   },
   "ff0728cb-e83f-4b89-989a-81653f54c347": {

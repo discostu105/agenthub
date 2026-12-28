@@ -1,0 +1,24 @@
+id: kurzparkzonen-wien-ad7d4c
+name: Kurzparkzonen Wien
+type: project
+summary: Eine Open Source Web-App, die die Open Data Parkinformationen der Stadt Wien visualisiert. Kurzparkzeiten werden in einem gleich strukturiertem Format dargestellt und derzeit aktive Kurzparkzonen werden hervorgehoben. Es gibt auch eine simple Android-App, welche die Webseite auch offline anbietet.
+provider:
+  name: kurzparkzonen-wien.lw1.at
+  level: community
+urls:
+  home: https://kurzparkzonen-wien.lw1.at
+  docs: https://www.data.gv.at/applications/ad7d4c49-0b23-41b4-9210-6f2e1374059a
+access:
+  auth: unknown
+region: Wien
+tags:
+  - mobilität
+  - web-app
+  - mobile-app
+builds_on:
+  - wien-ogd
+since: 2019
+provenance:
+  source: datagvat
+  generated: human
+  added: 2026-12-28

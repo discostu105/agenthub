@@ -394,6 +394,12 @@
     "kind": "source",
     "command": "git clone https://github.com/citronalco/FM4-Download.git"
   },
+  "foehn-wetter-fuer-oesterreich": {
+    "repo": "fordpepper/foehn",
+    "checked": "2026-12-28",
+    "kind": "source",
+    "command": "git clone https://github.com/fordpepper/foehn.git"
+  },
   "fon-api": {
     "repo": "FlorianRauscha/fon-api",
     "checked": "2026-12-23",
@@ -405,6 +411,12 @@
     "checked": "2026-12-26",
     "kind": "source",
     "command": "git clone https://github.com/jonaskroedel/food-scraper.git"
+  },
+  "forecast-check-austria": {
+    "repo": "filutas/forecast-check-austria",
+    "checked": "2026-12-28",
+    "kind": "source",
+    "command": "git clone https://github.com/filutas/forecast-check-austria.git"
   },
   "fronius-energiegemeinschaft-ha": {
     "repo": "lethyro85/fronius-energiegemeinde-homeassistant",
@@ -457,6 +469,13 @@
     "registry": "HACS",
     "page": "https://my.home-assistant.io/redirect/hacs_repository/?owner=coding-pagro&repository=GeoSphere-Austria-Plus&category=integration"
   },
+  "geosphere-austria-weather-fuer-home-assistant": {
+    "repo": "haladam/ha-geosphere-austria",
+    "checked": "2026-12-28",
+    "kind": "home-assistant",
+    "registry": "HACS",
+    "page": "https://my.home-assistant.io/redirect/hacs_repository/?owner=haladam&repository=ha-geosphere-austria&category=integration"
+  },
   "geosphere-austria-wetter-fuer-gladys-assistant": {
     "repo": "guim31/gladys-geosphere",
     "checked": "2026-12-26",
@@ -476,11 +495,23 @@
     "registry": "HACS",
     "page": "https://my.home-assistant.io/redirect/hacs_repository/?owner=slettmayer&repository=ha-geosphere-next&category=integration"
   },
+  "geosphereapi-fuer-fhem-weather": {
+    "repo": "50watt/fhem-geosphere",
+    "checked": "2026-12-28",
+    "kind": "source",
+    "command": "git clone https://github.com/50watt/fhem-geosphere.git"
+  },
   "german-legal-mcp": {
     "repo": "metaneutrons/german-legal-mcp",
     "checked": "2026-12-25",
     "kind": "source",
     "command": "git clone https://github.com/metaneutrons/german-legal-mcp.git"
+  },
+  "gesetzgebungsmonitor": {
+    "repo": "viewyourstate-org/gesetzgebungsmonitor",
+    "checked": "2026-12-28",
+    "kind": "source",
+    "command": "git clone https://github.com/viewyourstate-org/gesetzgebungsmonitor.git"
   },
   "git-einsatz-ooe": {
     "repo": "CHH/git-einsatz-ooe",
@@ -660,7 +691,7 @@
   },
   "iobroker-awattar": {
     "repo": "sirjojo69/ioBroker.awattar",
-    "checked": "2026-12-27",
+    "checked": "2026-12-28",
     "kind": "package",
     "command": "npm install iobroker.awattar",
     "registry": "npm",
@@ -749,7 +780,7 @@
   },
   "marktguru-cli-mcp": {
     "repo": "udondan/marktguru",
-    "checked": "2026-12-27",
+    "checked": "2026-12-28",
     "kind": "package",
     "command": "npx @udondan/marktguru",
     "registry": "npm",
@@ -772,7 +803,7 @@
   },
   "matricula-mcp": {
     "repo": "ianderso/matricula-mcp",
-    "checked": "2026-12-27",
+    "checked": "2026-12-28",
     "kind": "package",
     "command": "pip install matricula-mcp",
     "registry": "PyPI",
@@ -826,6 +857,18 @@
     "checked": "2026-12-24",
     "kind": "source",
     "command": "git clone https://github.com/bastianferch/MMM-ViennaTransit.git"
+  },
+  "momentum-coalition-compass": {
+    "repo": "madebyarthouse/momentum-coalition-compass",
+    "checked": "2026-12-28",
+    "kind": "source",
+    "command": "git clone https://github.com/madebyarthouse/momentum-coalition-compass.git"
+  },
+  "moodle-local-oer": {
+    "repo": "llttugraz/moodle-local_oer",
+    "checked": "2026-12-28",
+    "kind": "source",
+    "command": "git clone https://github.com/llttugraz/moodle-local_oer.git"
   },
   "mopidy-orfradio": {
     "repo": "mopidy/mopidy-orfradio",
@@ -893,7 +936,7 @@
   },
   "oebb-mcp-server": {
     "repo": "slettmayer/oebb-mcp-server",
-    "checked": "2026-12-27",
+    "checked": "2026-12-28",
     "kind": "package",
     "command": "pip install oebb-mcp-server",
     "registry": "PyPI",
@@ -941,6 +984,12 @@
     "checked": "2026-12-27",
     "kind": "source",
     "command": "git clone https://github.com/Forum-Informationsfreiheit/OffeneVergaben.git"
+  },
+  "offenevergaben-scraper": {
+    "repo": "Forum-Informationsfreiheit/OffeneVergaben-Scraper",
+    "checked": "2026-12-28",
+    "kind": "source",
+    "command": "git clone https://github.com/Forum-Informationsfreiheit/OffeneVergaben-Scraper.git"
   },
   "open-einsatzmonitor": {
     "repo": "maxibvh/open-einsatzmonitor",
@@ -1101,6 +1150,12 @@
     "checked": "2026-12-23",
     "kind": "source",
     "command": "git clone https://github.com/RaederDev/iot-display.git"
+  },
+  "raxs-vergaberecht": {
+    "repo": "devskale/RAXS",
+    "checked": "2026-12-28",
+    "kind": "source",
+    "command": "git clone https://github.com/devskale/RAXS.git"
   },
   "relay-esign-bundle": {
     "repo": "digital-blueprint/relay-esign-bundle",
@@ -1458,6 +1513,12 @@
     "checked": "2026-12-26",
     "kind": "source",
     "command": "git clone https://github.com/octdobre/westirol.git"
+  },
+  "wetter-ooe-live-weather-for-upper-austria": {
+    "repo": "muhammedfidann06/wetter-ooe",
+    "checked": "2026-12-28",
+    "kind": "source",
+    "command": "git clone https://github.com/muhammedfidann06/wetter-ooe.git"
   },
   "wien-infoscreen": {
     "repo": "funkekaiser/wien-infoscreen",

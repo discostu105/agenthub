@@ -48,6 +48,13 @@
     "text": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<rss xmlns:dc=\"http://purl.org/dc/elements/1.1/\" version=\"2.0\">\n<channel>\n<title>CERT.at - Warnungen</title>\n<link>https://www.cert.at</link>\n<description>Dieser Feed beinhaltet alle Warnungen von www.CERT.at</description>\n<item>\n<title>Weitere kritische Sicherheitslücke in Microsoft Internet Information Services (IIS) - aktiv ausgenutzt - Updates verfügbar</title>\n<link>https://www.cert.at/de/warnungen/2026/12/weitere-kritische-sicherheitslucke-in-microsoft-internet-information-services-iis-aktiv-ausgenutzt-updates-verfu…\n<description>&lt;p class=&quot;block&quot;&gt;11. Dezember 2026&lt;/p&gt;&#13;\n&lt;h2 class=&quot;block&quot;&gt;Beschreibung&lt;/h2&gt;&#13;\n&lt;p class=&quot;block&quot;&gt;Microsoft hat au&amp;szlig;erhalb des regul&amp;auml;ren Patch-Zyklus Sicherheitsupdates f&amp;uuml;r eine Schwachstelle in de…\n&lt;p class=&quot;block&quot;&gt;CVE-Nummer(n):&amp;nbsp;CVE-2026-105519&lt;/p&gt;&#13;\n&lt;p class=&quot;block&quot;&gt;CVSS Base Score: 8.1&lt;/p&gt;&#13;\n&lt;h2 class=&quot;block&quot;&gt;Auswirkungen&lt;/h2&gt;&#13;",
     "cut": true
   },
+  "copernicus-data-space": {
+    "url": "https://stac.dataspace.copernicus.eu/v1/search?collections=sentinel-2-l2a&bbox=16.2,48.1,16.5,48.3&limit=1",
+    "fetched": "2026-12-28T11:48:59.080Z",
+    "format": "JSON",
+    "text": "{\n  \"type\": \"FeatureCollection\",\n  \"links\": [\n    {\n      \"rel\": \"next\",\n      \"type\": \"application/geo+json\",\n      \"method\": \"GET\",\n      \"href\": \"https://stac.dataspace.copernicus.eu/v1/search?collections=sentinel-2-l2a&bbox=16.2,48.1,16.5,48.3&limit=1&token=next:sentinel-2-l2a:S2C_MSIL2A_…\n    },\n    {\n      \"rel\": \"root\",\n      \"type\": \"application/json\",\n      \"href\": \"https://stac.dataspace.copernicus.eu/v1/\"\n    },\n    {\n      \"rel\": \"self\",\n      \"type\": \"application/json\",\n      \"href\": \"https://stac.dataspace.copernicus.eu/v1/search?collections=sentinel-2-l2a&bbox=16.2,48.1,16.5,48.3&limit=1\"\n    }\n  ],\n  \"features\": [\n    {\n      \"id\": \"S2C_MSIL2A_20261227T095421_N0513_R079_T33UXP_20261227T114944\",\n      \"bbox\": [",
+    "cut": true
+  },
   "data-gv-at": {
     "url": "https://www.data.gv.at/api/hub/search/search?q=wien&filter=dataset&limit=1",
     "fetched": "2026-12-21T20:50:46.384Z",
@@ -69,6 +76,13 @@
     "text": "[\n  {\n    \"code\": 1,\n    \"type\": \"BL\",\n    \"name\": \"Burgenland\",\n    \"subRegions\": [\n      {\n        \"code\": 101,\n        \"type\": \"PB\",\n        \"name\": \"Eisenstadt(Stadt)\",\n        \"subRegions\": [],\n        \"postalCodes\": [\n          \"7000\"\n        ]\n      },\n      {\n        \"code\": 102,\n        \"type\": \"PB\",\n        \"name\": \"Rust(Stadt)\",\n        \"subRegions\": [],\n        \"postalCodes\": [\n          \"7071\"\n        ]\n      },",
     "cut": true
   },
+  "earth-search": {
+    "url": "https://earth-search.aws.element84.com/v1/search?collections=sentinel-2-l2a&bbox=16.2,48.1,16.5,48.3&limit=1",
+    "fetched": "2026-12-28T11:48:59.080Z",
+    "format": "JSON",
+    "text": "{\n  \"type\": \"FeatureCollection\",\n  \"stac_version\": \"1.0.0\",\n  \"stac_extensions\": [],\n  \"context\": {\n    \"limit\": 1,\n    \"matched\": 3794,\n    \"returned\": 1\n  },\n  \"numberMatched\": 3794,\n  \"numberReturned\": 1,\n  \"features\": [\n    {\n      \"type\": \"Feature\",\n      \"stac_version\": \"1.0.0\",\n      \"stac_extensions\": [\n        \"https://stac-extensions.github.io/eo/v1.1.0/schema.json\",\n        \"https://stac-extensions.github.io/view/v1.0.0/schema.json\",\n        \"https://stac-extensions.github.io/mgrs/v1.0.0/schema.json\",\n        \"https://stac-extensions.github.io/sentinel-2/v1.0.0/schema.json\",\n        \"https://stac-extensions.github.io/projection/v1.1.0/schema.json\",\n        \"https://stac-extensions.github.io/processing/v1.1.0/schema.json\",\n        \"https://stac-extensions.github.io/grid/v1.1.0/schema.json\",\n        \"https://stac-extensions.github.io/raster/v1.1.0/schema.json\"",
+    "cut": true
+  },
   "elga-terminologieserver": {
     "url": "https://tergi.elga.gv.at/fhir-server/api/v4/CodeSystem?title=ICD&_count=3&_elements=name,title,url,version",
     "fetched": "2026-12-23T17:17:55.216Z",
@@ -81,6 +95,27 @@
     "fetched": "2026-12-21T21:53:26.026Z",
     "format": "JSON",
     "text": "{\n  \"license_info\": \"CC BY 4.0 (creativecommons.org/licenses/by/4.0) from Bundesnetzagentur | SMARD.de\",\n  \"unix_seconds\": [\n    1797807600,\n    1797808500,\n    1797809400,\n    1797810300,\n    1797811200,\n    1797812100,\n    1797813000,\n    1797813900,\n    1797814800,\n    1797815700,\n    1797816600,\n    1797817500,\n    1797818400,\n    1797819300,\n    1797820200,\n    1797821100,\n    1797822000,\n    1797822900,\n    1797823800,\n    1797824700,\n    1797825600,",
+    "cut": true
+  },
+  "eur-lex-cellar": {
+    "url": "https://publications.europa.eu/webapi/rdf/sparql?format=application%2Fsparql-results%2Bjson&query=SELECT%20%3Fp%20%3Fo%20WHERE%20%7B%20%3Chttp%3A%2F%2Fpublications.europa.eu%2Fresource%2Fauthority%2Fcountry%2FAUT%3E%20%3Fp%20%3Fo%20%7D%20LIMIT%203",
+    "fetched": "2026-12-28T11:48:59.080Z",
+    "format": "JSON",
+    "text": "{\n  \"head\": {\n    \"link\": [],\n    \"vars\": [\n      \"p\",\n      \"o\"\n    ]\n  },\n  \"results\": {\n    \"distinct\": false,\n    \"ordered\": true,\n    \"bindings\": [\n      {\n        \"p\": {\n          \"type\": \"uri\",\n          \"value\": \"http://www.w3.org/1999/02/22-rdf-syntax-ns#type\"\n        },\n        \"o\": {\n          \"type\": \"uri\",\n          \"value\": \"http://publications.europa.eu/ontology/cdm#country\"\n        }\n      },\n      {\n        \"p\": {",
+    "cut": true
+  },
+  "eurostat-oesterreich": {
+    "url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/tps00159?geo=AT&lang=DE&lastTimePeriod=2",
+    "fetched": "2026-12-28T11:48:59.080Z",
+    "format": "JSON",
+    "text": "{\n  \"version\": \"2.0\",\n  \"class\": \"dataset\",\n  \"label\": \"Teilzeitbeschäftigte Personen - Insgesamt - jährliche Daten\",\n  \"source\": \"ESTAT\",\n  \"updated\": \"2026-12-10T23:00:00+0100\",\n  \"value\": {\n    \"0\": 30.5,\n    \"1\": 30.1,\n    \"2\": 30.7,\n    \"3\": 30.2\n  },\n  \"id\": [\n    \"freq\",\n    \"age\",\n    \"wstatus\",\n    \"unit\",\n    \"sex\",\n    \"geo\",\n    \"time\"\n  ],\n  \"size\": [\n    1,\n    2,",
+    "cut": true
+  },
+  "ezb-datenportal": {
+    "url": "https://data-api.ecb.europa.eu/service/data/EXR/D.USD.EUR.SP00.A?lastNObservations=2&format=csvdata",
+    "fetched": "2026-12-28T11:48:59.080Z",
+    "format": "Text",
+    "text": "KEY,FREQ,CURRENCY,CURRENCY_DENOM,EXR_TYPE,EXR_SUFFIX,TIME_PERIOD,OBS_VALUE,OBS_STATUS,OBS_CONF,OBS_PRE_BREAK,OBS_COM,TIME_FORMAT,BREAKS,COLLECTION,COMPILING_OR…\nEXR.D.USD.EUR.SP00.A,D,USD,EUR,SP00,A,2026-12-23,1.0678,A,F,,,P1D,,A,,,,,,,99Q1=100,,,4,,4F0,,US dollar/Euro ECB reference exchange rate,\"ECB reference exchang…\nEXR.D.USD.EUR.SP00.A,D,USD,EUR,SP00,A,2026-12-24,1.0695,A,F,,,P1D,,A,,,,,,,99Q1=100,,,4,,4F0,,US dollar/Euro ECB reference exchange rate,\"ECB reference exchang…",
     "cut": true
   },
   "gbif-austria": {
@@ -244,6 +279,13 @@
     "text": "{\n  \"webext2\": true,\n  \"version\": \"1.3.1\",\n  \"title\": \"laufend\",\n  \"pubDate\": \"Mon, 21 Dec 2026 21:49:01 +0100\",\n  \"cnt_einsaetze\": 0,\n  \"cnt_feuerwehren\": 0\n}",
     "cut": false
   },
+  "open-meteo": {
+    "url": "https://api.open-meteo.com/v1/forecast?latitude=48.21&longitude=16.37&daily=temperature_2m_max,precipitation_sum&timezone=Europe%2FVienna&forecast_days=2",
+    "fetched": "2026-12-28T11:48:59.080Z",
+    "format": "JSON",
+    "text": "{\n  \"latitude\": 48.205967,\n  \"longitude\": 16.351799,\n  \"generationtime_ms\": 0.10406970977783203,\n  \"utc_offset_seconds\": 3600,\n  \"timezone\": \"Europe/Vienna\",\n  \"timezone_abbreviation\": \"GMT+1\",\n  \"elevation\": 194,\n  \"daily_units\": {\n    \"time\": \"iso8601\",\n    \"temperature_2m_max\": \"°C\",\n    \"precipitation_sum\": \"mm\"\n  },\n  \"daily\": {\n    \"time\": [\n      \"2026-12-28\",\n      \"2026-12-29\"\n    ],\n    \"temperature_2m_max\": [\n      9.1,\n      10.1\n    ],\n    \"precipitation_sum\": [\n      1.8,",
+    "cut": true
+  },
   "openholidays-api": {
     "url": "https://openholidaysapi.org/PublicHolidays?countryIsoCode=AT&languageIsoCode=DE&validFrom=2027-01-01&validTo=2027-12-31",
     "fetched": "2026-12-23T17:17:55.216Z",
@@ -263,6 +305,13 @@
     "fetched": "2026-12-21T20:50:46.384Z",
     "format": "JSON",
     "text": "{\n  \"content\": [\n    {\n      \"uuid\": \"b2f41492-c49d-4898-b652-efc01670cf56\",\n      \"nameId\": null,\n      \"name\": \"FF Altenberg bei Linz\",\n      \"atFireDepartmentId\": \"412302\",\n      \"isVolunteer\": true,\n      \"address\": {\n        \"street\": \"\",\n        \"zipCode\": \"\",\n        \"city\": \"\",\n        \"federalState\": \"Upper Austria\",\n        \"country\": null\n      },\n      \"links\": [],\n      \"logo\": \"https://api.operation-point.jpromi.com/static/images/korpsabzeichen.svg\",\n      \"banner\": \"https://api.operation-point.jpromi.com/static/images/banner-default.jpg\"\n    }\n  ],\n  \"empty\": false,\n  \"first\": true,\n  \"last\": false,\n  \"number\": 0,",
+    "cut": true
+  },
+  "our-world-in-data": {
+    "url": "https://ourworldindata.org/grapher/life-expectancy.csv?csvType=filtered&country=~AUT&useColumnShortNames=true",
+    "fetched": "2026-12-28T11:48:59.080Z",
+    "format": "Text",
+    "text": "entity,code,year,life_expectancy_0\nAustria,AUT,1870,34.4\nAustria,AUT,1881,35\nAustria,AUT,1891,37.3\nAustria,AUT,1901,42\nAustria,AUT,1903,40.1\nAustria,AUT,1911,45.1\nAustria,AUT,1931,56.452\nAustria,AUT,1947,61.54\nAustria,AUT,1948,63.21\nAustria,AUT,1949,63.47\nAustria,AUT,1950,64.8131\nAustria,AUT,1951,65.2225\nAustria,AUT,1952,66.7483\nAustria,AUT,1953,67.2543\nAustria,AUT,1954,67.2867\nAustria,AUT,1955,67.5509\nAustria,AUT,1956,67.681\nAustria,AUT,1957,67.4448\nAustria,AUT,1958,68.4551\nAustria,AUT,1959,68.3921\nAustria,AUT,1960,68.7468\nAustria,AUT,1961,69.7129\nAustria,AUT,1962,69.4991",
     "cut": true
   },
   "repeater-db": {
@@ -333,6 +382,13 @@
     "fetched": "2026-12-21T20:50:46.384Z",
     "format": "XML",
     "text": "<?xml version=\"1.0\" encoding=\"UTF-8\" standalone=\"yes\"?>\n<tuvienna xmlns=\"https://tiss.tuwien.ac.at/api/schemas/course/v10\" xmlns:ns2=\"https://tiss.tuwien.ac.at/api/schemas/i18n/v10\" xmlns:ns3=\"https://tiss.tuwien.ac…\n<course>\n<courseNumber>185A91</courseNumber>\n<semesterCode>2026W</semesterCode>\n<courseType>VU</courseType>\n<title>\n<ns2:de>Einführung in die Programmierung 1</ns2:de>\n<ns2:en>Introduction to Programming 1</ns2:en>\n</title>\n<objective>\n<ns2:de>&lt;p&gt;Nach positiver Absolvierung der Lehrveranstaltung sind Studierende in der Lage&lt;/p&gt;&#13;\n&lt;ul&gt;&#13;\n&lt;li&gt;wichtige Konzepte einer aktuellen alltagstauglichen Programmiersprache zu beschreiben&lt;/li&gt;&#13;\n&lt;li&gt;Inhalte natürlichsprachiger Programmieraufgaben in ausführbare kleine Programme umzusetzen&lt;/li&gt;&#13;\n&lt;li&gt;Vorgehensweisen und Werkzeuge beim Programmieren anzuwenden&lt;/li&gt;&#13;\n&lt;li&gt;ausgewählte Algorithmen zu implementieren und zu analysieren&lt;/li&gt;&#13;\n&lt;/ul&gt;</ns2:de>\n<ns2:en>&lt;p&gt;After successful completion of the course, students are able to&lt;/p&gt;&#13;\n&lt;ul&gt;&#13;",
+    "cut": true
+  },
+  "transitous": {
+    "url": "https://api.transitous.org/api/v1/geocode?text=Linz",
+    "fetched": "2026-12-28T11:48:59.080Z",
+    "format": "JSON",
+    "text": "[\n  {\n    \"type\": \"STOP\",\n    \"tokens\": [\n      [\n        0,\n        4\n      ]\n    ],\n    \"name\": \"Linz Hbf\",\n    \"id\": \"at-Railway-Current-Reference-Data-2026_Pat:44:41164\",\n    \"lat\": 48.290676000000005,\n    \"lon\": 14.291171999999998,\n    \"level\": -2,\n    \"country\": \"AT\",\n    \"zip\": \"4020\",\n    \"tz\": \"Europe/Vienna\",\n    \"areas\": [\n      {\n        \"name\": \"Österreich\",\n        \"adminLevel\": 2,\n        \"matched\": false,\n        \"unique\": false,\n        \"default\": false",
     "cut": true
   },
   "umgebungslaerm-oesterreich": {

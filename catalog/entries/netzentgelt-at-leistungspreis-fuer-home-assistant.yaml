@@ -1,0 +1,38 @@
+id: netzentgelt-at-leistungspreis-fuer-home-assistant
+name: Netzentgelt AT (Leistungspreis) für Home Assistant
+type: project
+summary: "Home-Assistant-Integration für den Leistungspreis im österreichischen Netznutzungsentgelt ab 2027: Sie misst die 15-Minuten-Spitze, führt die Monatsspitze und zeigt Prognose und Spielraum. Damit lässt sich Peak-Shaving umsetzen, etwa das Drosseln einer Wallbox."
+provider:
+  name: neuhubereco
+  level: community
+commercial: false
+ai: false
+urls:
+  home: https://github.com/neuhubereco/ha-netzentgelt
+  repo: https://github.com/neuhubereco/ha-netzentgelt
+access:
+  auth: none
+  license: MIT
+  formats:
+    - CSV
+    - YAML
+region: AT
+tags:
+  - home-assistant
+  - netzentgelt
+  - peak-shaving
+  - smart-meter
+  - energie
+keywords:
+  - grid fees
+  - austria
+  - peak demand
+  - capacity charge
+  - smart meter
+  - wallbox
+  - energy monitoring
+  - home automation
+provenance:
+  source: github
+  generated: llm
+  added: 2026-12-28

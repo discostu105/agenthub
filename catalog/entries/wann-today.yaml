@@ -1,0 +1,24 @@
+id: wann-today
+name: Wann Today
+type: project
+summary: Deine Abfahrten. Sofort. In Wien, Genf und Linz! Du startest Wann Today und erfährst augenblicklich, wann und wo dein nächster Bus, deine nächste Bim oder deine nächste Bahn fährt. Direkt als Widget ohne dass du das App starten musst.
+provider:
+  name: subzero.eu
+  level: community
+urls:
+  home: https://subzero.eu/wann/2014/12/wann-today-im-app-store/
+  docs: https://www.data.gv.at/applications/b8f8b52f-3216-4ba4-b07f-21edd85760a8
+access:
+  auth: unknown
+region: Wien
+tags:
+  - mobilität
+  - mobile-app
+builds_on:
+  - wien-ogd
+  - linz-open-data
+since: 2014
+provenance:
+  source: datagvat
+  generated: human
+  added: 2026-12-28

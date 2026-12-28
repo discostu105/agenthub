@@ -1,0 +1,23 @@
+id: global-2000-bienen-check
+name: GLOBAL 2000 Bienen-Check
+type: project
+summary: Der GLOBAL 2000 Bienen-Check ist Österreichs Initiative zum Schutz der Wildbienen. Großteil der 700 Wildbienenarten in Österreich ist bereits bedroht, einige Populationen umfassen sogar nur noch 80 Tiere. Helfen Sie mit Österreichs Wildbienen zu dokumentieren, denn jede Biene zählt!
+provider:
+  name: global2000.at
+  level: community
+urls:
+  home: https://www.global2000.at/global-2000-bienen-check
+  docs: https://www.data.gv.at/applications/9d830f59-3fa9-40f4-9047-f3867a359a4f
+access:
+  auth: unknown
+region: AT
+tags:
+  - stadt
+  - mobile-app
+builds_on:
+  - basemap-at
+since: 2015
+provenance:
+  source: datagvat
+  generated: human
+  added: 2026-12-28
