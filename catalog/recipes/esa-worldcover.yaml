@@ -1,0 +1,14 @@
+calls:
+  - name: Beschreibung einer Kachel
+    url: https://esa-worldcover.s3.eu-central-1.amazonaws.com/?list-type=2&prefix=v200/2021/map/ESA_WorldCover_10m_2021_v200_{kachel}
+    params:
+      kachel: { hint: "Südwestecke in Grad, durch 3 teilbar. Österreich liegt in N45E009, N45E012, N45E015, N48E012 und N48E015.", example: N48E015 }
+    returns:
+      Contents.Key: "Pfad der Datei hinter https://esa-worldcover.s3.eu-central-1.amazonaws.com/"
+      Contents.Size: Größe in Byte
+    expect_text: _Map.tif
+pitfalls:
+  - "Eine Kachel umfasst 3 mal 3 Grad. Die Dateien erlauben Range-Anfragen: GDAL, QGIS und rasterio lesen über /vsicurl/ nur den nötigen Ausschnitt."
+  - "Die Werte sind Codes: 10 Bäume, 20 Sträucher, 30 Grünland, 40 Acker, 50 bebaut, 60 kahl, 70 Schnee und Eis, 80 Wasser, 90 Feuchtgebiet, 95 Mangroven, 100 Moos und Flechten."
+  - "Die Jahre 2020 und 2021 stammen aus verschiedenen Rechenverfahren (v100 und v200). Ein Unterschied zwischen ihnen ist darum nicht unbedingt eine Veränderung."
+  - "Koordinaten sind Grad (EPSG:4326). Für Flächen in Quadratmetern zuerst in EPSG:3035 umrechnen."

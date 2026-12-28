@@ -12,6 +12,9 @@ const PAGES = [
   'bausteine/index.html',
   'beispiele/index.html',
   'einstieg/index.html',
+  'gebaut/index.html',
+  'karte-bauen/index.html',
+  'laender/index.html',
   'entwickler/index.html',
   'lebensdauer/index.html',
   'ort/index.html',
@@ -24,7 +27,7 @@ const FILES = [
   'llms-full.txt',
   'robots.txt',
   'sitemap.xml',
-  ...['atlas', 'catalog', 'changes', 'datensatzsuche', 'orte', 'resources', 'schema', 'search-index', 'tote-links'].map(
+  ...['atlas', 'catalog', 'changes', 'datensatzsuche', 'laenderthemen', 'orte', 'resources', 'schema', 'search-index', 'tote-links'].map(
     (n) => `api/v1/${n}.json`,
   ),
 ];

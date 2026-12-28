@@ -6,11 +6,12 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { CATALOG, ROOT, loadEntries, readJson } from '../scripts/lib.mjs';
 import { assemble } from '../scripts/katalog.mjs';
-import { bestLinks, filesOf, formatName, kindOf, loadSearchList, searchRow, writeSearchList } from '../scripts/datensaetze.mjs';
+import { aboutText, bestLinks, filesOf, formatName, kindOf, loadSearchList, searchRow, writeSearchList } from '../scripts/datensaetze.mjs';
 import { buildDatasets, createDatasets } from '../mcp/datasets.mjs';
 import { buildIndex, stem } from '../mcp/search.mjs';
 import { collect, loadColumns, parseColumns, parseValues } from '../scripts/merkmale.mjs';
 import { searchCatalog, searchResources } from '../mcp/worker.mjs';
+import { loadTopics } from '../scripts/laenderthemen.mjs';
 
 const PLACES = readJson(join(ROOT, 'geo', 'places.json'));
 const engineOf = (list, resources = [], columns = {}) =>
@@ -57,6 +58,7 @@ test('Datensatzsuche: Daten und Kartendienste kommen hinein, Budgets, Kundmachun
     keywords: [],
     links: [['CSV', 'https://x.at/a.csv']],
     files: undefined,
+    about: undefined,
   });
   assert.ok(searchRow(row({ art: 'dokument', links: ['https://x.at/karte?service=WMS'], formate: [null] })));
   for (const no of [
@@ -331,7 +333,8 @@ test('Datensatzsuche: Eurostat und Themenseiten ergänzen die österreichischen 
   for (const query of ['Teilzeit', 'Teilzeitbeschäftigte', 'Teilzeitbeschäftigung']) {
     const { results } = searchResources(index, inside, { query, limit: 10 }, engine);
     assert.ok(
-      results.slice(0, 3).some((r) => /^Verdienststrukturerhebung 2022/.test(r.title)),
+      // The atlas map with part-time work per municipality may stand in front of it.
+      results.slice(0, 4).some((r) => /^Verdienststrukturerhebung 2022/.test(r.title)),
       query,
     );
     // The page on the topic calls it "Teilzeitarbeit, Teilzeitquote", the tables of Eurostat "Teilzeitbeschäftigung".
@@ -346,8 +349,79 @@ test('Datensatzsuche: Eurostat und Themenseiten ergänzen die österreichischen 
   assert.equal(found('Wohnkredit Zinsen')[0], 'ezb-datenportal');
   assert.equal(found('Umsetzung EU-Richtlinie Österreich')[0], 'eur-lex-cellar');
   assert.equal(found('Satellitenbilder')[0], 'copernicus-data-space');
-  for (const query of questions.nothing) {
+  for (const query of questions.nothing.filter((q) => !questions.nothing_atlas.includes(q))) {
     const { match, results } = searchResources(index, inside, { query }, engine);
     assert.ok(match === 'weak' || !results.length, query);
   }
+  for (const query of questions.nothing_atlas)
+    assert.ok(
+      searchResources(index, inside, { query }, engine).results.some((r) => r.kind === 'map'),
+      query,
+    );
+
+  const topics = loadTopics();
+  const STATUS = { nothing: 'nothing found on data.gv.at', partly: 'only partly published', published: 'published' };
+  for (const { q, top, nationwide, by_state, others, next } of questions.failed_before) {
+    const answer = searchResources(index, inside, { query: q }, engine, topics);
+    if (top)
+      assert.ok(
+        answer.results.slice(0, 5).some((r) => new RegExp(top).test(r.title)),
+        `${q}: ${answer.results.map((r) => r.title)}`,
+      );
+    if (nationwide) assert.ok(['nationwide', 'weak'].includes(answer.match) && /^Nothing published by or for/.test(answer.hint), q);
+    if (by_state) assert.equal(answer.by_state.status, STATUS[by_state], q);
+    if (others) assert.ok(answer.other_states[others] > 0, q);
+    if (next) assert.equal(answer.next[0].tool, next, q);
+    assert.ok(!answer.results.some((r) => r.about !== undefined), 'descriptions are searched, not shown');
+  }
+  // Every dataset of the topics is the one its title says.
+  const listed = new Map(loadSearchList().datasets.map((d) => [d.id, d]));
+  for (const t of topics)
+    for (const [land, { sources = [] }] of Object.entries(t.states))
+      for (const s of sources) {
+        const d = listed.get(s.dataset);
+        if (d) assert.deepEqual([d.land, d.title.startsWith(s.title)], [land, true], `${land}: ${s.title} / ${d.title}`);
+      }
+});
+
+test('Datensatzsuche: ein anderes Land ist keine Antwort, wird aber gezählt', () => {
+  const at = (id, titel, land, more = {}) => searchRow(row({ id, titel, land, ...more }));
+  const list = {
+    date: '2026-12-28',
+    datasets: [
+      at('a', 'Kindergärten', 'Tirol'),
+      at('b', 'Kindergärten', 'Wien', { herausgeber: 'Wien' }),
+      at('c', 'Kindergärten und Horte', 'Wien'),
+    ],
+  };
+  const places = { Innsbruck: { land: 'Tirol' } };
+  const engine = createDatasets(buildDatasets(list, [], places), places);
+  const { hits, elsewhere } = engine.ask('Kindergärten Tirol');
+  assert.deepEqual(
+    hits.map((h) => engine.row(h.n).name),
+    ['a'],
+  );
+  assert.deepEqual([...elsewhere], [['Wien', 2]]);
+  assert.equal(engine.ask('Kindergärten').hits.length, 3);
+});
+
+test('Datensatzsuche: die Beschreibung hilft beim Finden, ist aber allein keine Antwort', () => {
+  const list = {
+    date: '2026-12-28',
+    datasets: [searchRow(row({ id: 'a', titel: 'Einrichtungen', beschreibung: 'Standorte der Krabbelstuben im ganzen Land.' }))],
+  };
+  const engine = createDatasets(buildDatasets(list, [], {}), {});
+  const [hit] = engine.ask('Krabbelstuben').hits;
+  assert.ok(hit && hit.cover < 0.6);
+  assert.equal(engine.row(hit.n).about, undefined);
+  assert.ok(aboutText('x'.repeat(100) + ' ' + 'y'.repeat(300), '').length <= 280);
+});
+
+test('Datensatzsuche: ohne Datei nur, was ein Datenportal eines Landes meldet, mit Hinweis', () => {
+  const none = { art: 'ohne_link', links: [], formate: [], daten_url: null, land: 'Niederösterreich' };
+  assert.equal(searchRow(row(none)), null);
+  assert.equal(searchRow(row({ ...none, katalog: 'harvest-noe', titel: 'Studie zur Pflege' })), null);
+  const listed = searchRow(row({ ...none, katalog: 'harvest-noe', titel: 'Landeskindergärten' }));
+  const engine = createDatasets(buildDatasets({ date: '2026-12-28', datasets: [listed] }, [], {}), {});
+  assert.ok(engine.row(0).note);
 });

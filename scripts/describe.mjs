@@ -7,6 +7,7 @@ import { ROOT, CATALOG, DAY, isMain, isPublicHttpsUrl, loadEntries, readJson, wr
 import { fetchWithTimeout, mapLimit, sleep } from './net.mjs';
 import { STATES } from '../mcp/orte.mjs';
 import { tablePage } from '../mcp/search.mjs';
+import { readAtlas } from './statatlas.mjs';
 import { diffDetails, recordChange, readChanges, writeChanges } from './changes.mjs';
 
 export const DETAILS_DIR = join(CATALOG, 'details');
@@ -352,6 +353,8 @@ async function readSource(source, known) {
     case 'statistik-seiten':
     case 'statistik-publikationen':
       return (await readPages(source.kind, source.url, known, (url) => fetchText(url, 'text/html,application/xml'))).slice(0, limit);
+    case 'statatlas':
+      return (await readAtlas(source.url, (url) => fetchText(url, 'application/json'))).slice(0, limit);
     case 'datagvat-publishers':
       return publisherResources(await loadPublishers(source.url), source).slice(0, limit);
     default:

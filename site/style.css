@@ -2319,6 +2319,10 @@ code {
 }
 
 /* Text pages */
+/* A table with more columns than a phone has room for moves on its own, not with the page. */
+.sideways {
+  overflow-x: auto;
+}
 .tbl {
   width: 100%;
   margin: 0 0 1rem;

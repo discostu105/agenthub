@@ -1,0 +1,653 @@
+{
+  "fetched": "2026-12-28T00:31:46.436Z",
+  "sources": [
+    {
+      "kind": "statatlas",
+      "url": "https://www.statistik.at/gs-atlas/ATLAS_IMAP_WFS/ows?service=WFS&version=1.0.0&request=GetFeature&outputFormat=application%2Fjson&typeName=",
+      "ok": true,
+      "count": 80
+    }
+  ],
+  "resources": [
+    {
+      "kind": "map",
+      "name": "them_bevoelkerung_erwerb",
+      "title": "Erwerbsstatus und Erwerbstätige je Gemeinde und Bezirk: Erwerbsquote, Erwerbstätigenquote, Sektor, Arbeitslosenquote, Allgemeine Erwerbsquote, Erwerbsquote der 15–64 Jährigen",
+      "description": "Erwerbstätigenquote der 15–64 Jährigen in %; Allgemeine Erwerbsquote in %; Erwerbsquote der 15–64 Jährigen in %; Anteil der Erwerbstätigen (15–64 Jahre) in Sektor I (Land- und Forstwirtschaft) in %; Anteil der Erwerbstätigen (15–64 Jahre) in Sektor II (Industrie und Gewerbe) in %; Anteil der Erwerbstätigen (15–64 Jahre) in Sektor III (Dienstleistungen) in %",
+      "url": "https://www.statistik.at/atlas/?mapid=them_bevoelkerung_erwerb",
+      "updated": "2024-10-31"
+    },
+    {
+      "kind": "map",
+      "name": "them_bevoelkerung_erwerb_bildung",
+      "title": "Erwerbstätige nach Bildungsstand je Gemeinde und Bezirk: Erwerbsquote, Erwerbstätigenquote, Matura, Hochschule, Erwerbstätigenquote der 15–64 Jährigen",
+      "description": "Erwerbstätigenquote der 15–64 Jährigen ohne Matura in %; Erwerbstätigenquote der 15–64 Jährigen mit Matura in %; Erwerbstätigenquote der 15–64 Jährigen mit Hochschulabschluss in %; Erwerbstätigenquote der 15–64 Jährigen in %",
+      "url": "https://www.statistik.at/atlas/?mapid=them_bevoelkerung_erwerb_bildung",
+      "updated": "2024-10-31"
+    },
+    {
+      "kind": "map",
+      "name": "them_bevoelkerung_erwerb_geschlecht",
+      "title": "Erwerbstätige nach Geschlecht je Gemeinde und Bezirk: Erwerbsquote, Erwerbstätigenquote, Männer, Frauen, Erwerbstätigenquote der 15–64 Jährigen, Erwerbstätigenquote der 15–64 Jährigen Frauen",
+      "description": "Erwerbstätigenquote der 15–64 Jährigen Frauen in %; Erwerbstätigenquote der 15–64 Jährigen Männer in %; Erwerbstätigenquote der 15–64 Jährigen in %",
+      "url": "https://www.statistik.at/atlas/?mapid=them_bevoelkerung_erwerb_geschlecht",
+      "updated": "2024-10-31"
+    },
+    {
+      "kind": "map",
+      "name": "them_bevoelkerung_teilzeit",
+      "title": "Unselbständig Erwerbstätige in Teilzeit je Gemeinde und Bezirk: Erwerbsquote, Erwerbstätigenquote, Sektor, Arbeitslosenquote, Unselbständig Erwerbstätige (15–64Jahre) in Teilzeit",
+      "description": "Unselbständig Erwerbstätige (15–64Jahre) in Teilzeit in %; Unselbständig erwerbstätige Frauen (15–64 Jahre) in Teilzeit in %; Unselbständig erwerbstätige Männer (15–64 Jahre) in Teilzeit in %; Unselbständig erwerbstätige Frauen (15–29 Jahre) in Teilzeit in %; Unselbständig erwerbstätige Frauen (30–49 Jahre) in Teilzeit in %; Unselbständig erwerbstätige Frauen (50–64 Jahre) in Teilzeit in %",
+      "url": "https://www.statistik.at/atlas/?mapid=them_bevoelkerung_teilzeit",
+      "updated": "2024-10-31"
+    },
+    {
+      "kind": "map",
+      "name": "them_bevoelkerung_erwerb_arbeitsort",
+      "title": "Erwerbstätige am Arbeitsort je Gemeinde und Bezirk: Pendlersaldo, Auspendler, Einpendler, Sektor, Anteil der Erwerbstätigen am Arbeitsort in Sektor I",
+      "description": "Anteil der Erwerbstätigen am Arbeitsort in Sektor I in %; Anteil der Erwerbstätigen am Arbeitsort in Sektor II in %; Anteil der Erwerbstätigen am Arbeitsort in Sektor III in %",
+      "url": "https://www.statistik.at/atlas/?mapid=them_bevoelkerung_erwerb_arbeitsort",
+      "updated": "2024-10-31"
+    },
+    {
+      "kind": "map",
+      "name": "them_bevoelkerung_pendler",
+      "title": "Erwerbspendler:innen je Gemeinde und Bezirk: Pendlersaldo, Auspendler, Einpendler, Index des Pendlersaldos, Anzahl der Auspendler:innen absolut, Anzahl der Einpendler:innen absolut",
+      "description": "Index des Pendlersaldos; Anzahl der Auspendler:innen absolut; Anzahl der Einpendler:innen absolut",
+      "url": "https://www.statistik.at/atlas/?mapid=them_bevoelkerung_pendler",
+      "updated": "2024-10-31"
+    },
+    {
+      "kind": "map",
+      "name": "them_bevoelkerung_bevoelkerungsstand",
+      "title": "Bevölkerungsstand je Gemeinde und Bezirk: Einwohner, Bevölkerungszahl absolut",
+      "description": "Bevölkerungszahl absolut",
+      "url": "https://www.statistik.at/atlas/?mapid=them_bevoelkerung_bevoelkerungsstand",
+      "updated": "2026-01-01"
+    },
+    {
+      "kind": "map",
+      "name": "them_bevoelkerung_alter",
+      "title": "Bevölkerung nach Alter je Gemeinde und Bezirk: Durchschnittsalter, Durchschnittsalter (in Jahren), Anteil der Personen im Alter 65 und mehr Jahren an der Gesamtbevölkerung",
+      "description": "Durchschnittsalter (in Jahren); Anteil der Personen im Alter von unter 20 Jahren an der Gesamtbevölkerung in %; Anteil der Personen im Alter von 20 bis 64 Jahren an der Gesamtbevölkerung in %; Anteil der Personen im Alter 65 und mehr Jahren an der Gesamtbevölkerung in %; Anteil der Personen im Alter von unter 15 Jahren an der Gesamtbevölkerung in %; Anteil der Personen im Alter von 15 bis 29 Jahre",
+      "url": "https://www.statistik.at/atlas/?mapid=them_bevoelkerung_alter",
+      "updated": "2026-01-01"
+    },
+    {
+      "kind": "map",
+      "name": "them_bevoelkerung_bevoelkerungsdichte",
+      "title": "Bevölkerungsdichte je Gemeinde und Bezirk: Einwohner, Bevölkerungsdichte auf Katasterfläche – Einwohner pro km², Bevölkerungsdichte – Dauersiedlungsraum – Einwohner pro km²",
+      "description": "Bevölkerungsdichte auf Katasterfläche – Einwohner pro km²; Bevölkerungsdichte – Dauersiedlungsraum – Einwohner pro km²",
+      "url": "https://www.statistik.at/atlas/?mapid=them_bevoelkerung_bevoelkerungsdichte",
+      "updated": "2026-01-01"
+    },
+    {
+      "kind": "map",
+      "name": "them_bevoelkerung_staatsangehoerigkeit",
+      "title": "Bevölkerung nach Staatsangehörigkeitsgruppen je Gemeinde und Bezirk: Staatsbürgerschaft, Afghanistan, ausländische, Bosnien und Herzegowina, Bulgarien, Deutschland, Drittstaaten, Irak, Iran",
+      "description": "Anteil ausländische Staatsangehörige in %; Anteil Staatsangehörige aus EU- und EFTA-Staaten in %; Anteil Staatsangehörige aus Deutschland in %; Anteil Staatsangehörige aus Kroatien in %; Anteil Staatsangehörige aus Rumänien in %; Anteil Staatsangehörige aus Polen in %",
+      "url": "https://www.statistik.at/atlas/?mapid=them_bevoelkerung_staatsangehoerigkeit",
+      "updated": "2026-01-01"
+    },
+    {
+      "kind": "map",
+      "name": "them_bevoelkerung_bevoelkerungsstand_fag",
+      "title": "Bevölkerungsstand gemäß Finanzausgleichsgesetz je Gemeinde",
+      "description": "Bevölkerungsstand gemäß Finanzausgleichsgesetz",
+      "url": "https://www.statistik.at/atlas/?mapid=them_bevoelkerung_bevoelkerungsstand_fag",
+      "updated": "2025-10-31"
+    },
+    {
+      "kind": "map",
+      "name": "them_bevoelkerung_haushalte",
+      "title": "Privathaushalte je Gemeinde und Bezirk: Familie, Kinder, Größe der Privathaushalte, Anteil der Einfamilienhaushalte, Anteil der Privathaushalte mit 1 Person",
+      "description": "Durchschnittliche Größe der Privathaushalte; Anteil der Privathaushalte mit 1 Person in %; Anteil der Privathaushalte mit 2 Personen in %; Anteil der Privathaushalte mit 3 bis 5 Personen in %; Anteil der Privathaushalte mit 6 und mehr Personen in %; Anteil der Einfamilienhaushalte in %",
+      "url": "https://www.statistik.at/atlas/?mapid=them_bevoelkerung_haushalte",
+      "updated": "2024-10-31"
+    },
+    {
+      "kind": "map",
+      "name": "them_bevoelkerung_familien_kinderanzahl",
+      "title": "Familien nach Anzahl der Kinder je Gemeinde und Bezirk: Haushalte, Anteil der Familien ohne Kind, Anteil der Familien mit 1 Kind, Anteil der Familien mit 2 Kindern",
+      "description": "Durchschnittliche Anzahl der Kinder pro Familie mit Kindern; Anteil der Familien ohne Kind in %; Anteil der Familien mit 1 Kind in %; Anteil der Familien mit 2 Kindern in %; Anteil der Familien mit 3 Kindern in %; Anteil der Familien mit 4 und mehr Kindern in %",
+      "url": "https://www.statistik.at/atlas/?mapid=them_bevoelkerung_familien_kinderanzahl",
+      "updated": "2024-10-31"
+    },
+    {
+      "kind": "map",
+      "name": "them_bevoelkerung_familien_typ",
+      "title": "Familien nach Typ je Gemeinde und Bezirk: Ehepaare, Lebensgemeinschaften, Ein Eltern Familien, 18-jährigen Kindern, Anteil der Ehepaare, Anteil der Ein Eltern Familien",
+      "description": "Anteil der Ehepaare in %; Anteil der Lebensgemeinschaften in %; Anteil der Ein Eltern Familien in %; Anteil der Familien mit unter 18-jährigen Kindern an allen Familien mit Kindern in %",
+      "url": "https://www.statistik.at/atlas/?mapid=them_bevoelkerung_familien_typ",
+      "updated": "2024-10-31"
+    },
+    {
+      "kind": "map",
+      "name": "them_bildung_in_ausbildung",
+      "title": "Personen in Ausbildung je Gemeinde und Bezirk: Allgemeinbildende höhere Schule (AHS), Berufsbildende höhere Schule (BHS), Berufsbildende mittlere Schule (BMS), Hochschule und Akademie, Lehre",
+      "description": "Anteil der 15 bis 64-jährigen Personen in Ausbildung in %; Anteil der 15 bis 19-jährigen Personen in Ausbildung in %; Anteil der 20 bis 24-jährigen Personen in Ausbildung in %",
+      "url": "https://www.statistik.at/atlas/?mapid=them_bildung_in_ausbildung",
+      "updated": "2024-10-31"
+    },
+    {
+      "kind": "map",
+      "name": "them_bildung_bildungsstand",
+      "title": "Höchste abgeschlossene Bildung je Gemeinde und Bezirk: Allgemeinbildende höhere Schule (AHS), Berufsbildende höhere Schule (BHS), Berufsbildende mittlere Schule (BMS), Hochschule, Lehre",
+      "description": "Anteil der Bevölkerung mit höchstens Pflichtschulausbildung an der Bevölkerung im Alter von 25-64 Jahren in %; Anteil der Bevölkerung mit Lehrabschluss an der Bevölkerung im Alter von 25-64 Jahren in %; Anteil der Bevölkerung mit BMS-Abschluss an der Bevölkerung im Alter von 25-64 Jahren in %; Anteil der Bevölkerung mit AHS-Abschluss an der Bevölkerung im Alter von 25-64 Jahren in %; Anteil der Be",
+      "url": "https://www.statistik.at/atlas/?mapid=them_bildung_bildungsstand",
+      "updated": "2024-10-31"
+    },
+    {
+      "kind": "map",
+      "name": "them_bevoelkerung_kth_bq",
+      "title": "Kindertagesheime – Besuchsquoten je Bezirk und Bundesland: Kindergarten, Krippe, KIGA, Besuchsquote der 1-jährigen Kinder, Besuchsquote der 2-jährigen Kinder",
+      "description": "Besuchsquote der bis 2-jährigen Kinder in %; Besuchsquote der 3- bis 5-jährigen Kinder in %; Besuchsquote der unter 1-jährigen Kinder in %; Besuchsquote der 1-jährigen Kinder in %; Besuchsquote der 2-jährigen Kinder in %; Besuchsquote der 3-jährigen Kinder in %",
+      "url": "https://www.statistik.at/atlas/?mapid=them_bevoelkerung_kth_bq",
+      "updated": "2025-10-15"
+    },
+    {
+      "kind": "map",
+      "name": "them_bevoelkerung_kth_vif",
+      "title": "Kindertagesheime – Kinder in VIF-konformen Einrichtungen je Bezirk und Bundesland: Kindergarten, Krippe, KIGA, Anteil der 1-jährigen Kinder in VIF-konformen Einrichtungen",
+      "description": "Anteil der bis 2-jährigen Kinder in VIF-konformen Einrichtungen in %; Anteil der 3- bis 5-jährigen Kinder in VIF-konformen Einrichtungen in %; Anteil der unter 1-jährigen Kinder in VIF-konformen Einrichtungen in %; Anteil der 1-jährigen Kinder in VIF-konformen Einrichtungen in %; Anteil der 2-jährigen Kinder in VIF-konformen Einrichtungen in %; Anteil der 3-jährigen Kinder in VIF-konformen Einrich",
+      "url": "https://www.statistik.at/atlas/?mapid=them_bevoelkerung_kth_vif",
+      "updated": "2025-10-15"
+    },
+    {
+      "kind": "map",
+      "name": "them_bevoelkerung_kth_ebq",
+      "title": "Kindertagesheime – Erweiterte Besuchsquoten inkl. Tageseltern je Bezirk und Bundesland: Kindergarten, Krippe, KIGA, Erweiterte Besuchsquote der 1-jährigen Kinder",
+      "description": "Erweiterte Besuchsquote der bis 2-jährigen Kinder in %; Erweiterte Besuchsquote der 3- bis 5-jährigen Kinder in %; Erweiterte Besuchsquote der unter 1-jährigen Kinder in %; Erweiterte Besuchsquote der 1-jährigen Kinder in %; Erweiterte Besuchsquote der 2-jährigen Kinder in %; Erweiterte Besuchsquote der 3-jährigen Kinder in %",
+      "url": "https://www.statistik.at/atlas/?mapid=them_bevoelkerung_kth_ebq",
+      "updated": "2025-10-15"
+    },
+    {
+      "kind": "map",
+      "name": "them_bevoelkerung_bildung_hochschule_abschluss",
+      "title": "Ordentliche Studienabschlüsse je Gemeinde: Bevölkerung, Universität, Anzahl der Abschlüsse pro Gemeinde, Anzahl der Abschlüsse pro Studienart, Anzahl der Abschlüsse nach Geschlecht",
+      "description": "Anzahl der Abschlüsse pro Gemeinde 2024/25; Anzahl der Abschlüsse pro Gemeinde 2023/24; Anzahl der Abschlüsse pro Gemeinde 2014/15; Anzahl der Abschlüsse pro Gemeinde 2013/14; Anzahl der Abschlüsse pro Gemeinde 2012/13; Anzahl der Abschlüsse pro Gemeinde 2011/12",
+      "url": "https://www.statistik.at/atlas/?mapid=them_bevoelkerung_bildung_hochschule_abschluss",
+      "updated": "2025-01-01"
+    },
+    {
+      "kind": "map",
+      "name": "them_bevoelkerung_bildung_hochschule_belegte_studien",
+      "title": "Belegte ordentliche Studien je Gemeinde: Bevölkerung, Universität, Anzahl der belegten ordentlichen Studien pro Gemeinde, Anzahl der belegten ordentlichen Studien nach Geschlecht",
+      "description": "Anzahl der belegten ordentlichen Studien pro Gemeinde 2025/26; Anzahl der belegten ordentlichen Studien pro Gemeinde 2024/25; Anzahl der belegten ordentlichen Studien pro Gemeinde 2015/16; Anzahl der belegten ordentlichen Studien pro Gemeinde 2014/15; Anzahl der belegten ordentlichen Studien pro Gemeinde 2013/14; Anzahl der belegten ordentlichen Studien pro Gemeinde 2012/13",
+      "url": "https://www.statistik.at/atlas/?mapid=them_bevoelkerung_bildung_hochschule_belegte_studien",
+      "updated": "2026-01-01"
+    },
+    {
+      "kind": "map",
+      "name": "them_bevoelkerung_bildung_hochschule_belegte_studien_sem1",
+      "title": "Belegte ordentliche Studien im ersten Semester je Gemeinde: Bevölkerung, Universität, Anzahl der belegten ordentlichen Studien im ersten Semester pro Gemeinde",
+      "description": "Anzahl der belegten ordentlichen Studien im ersten Semester pro Gemeinde 2024/25; Anzahl der belegten ordentlichen Studien im ersten Semester pro Gemeinde 2023/24; Anzahl der belegten ordentlichen Studien im ersten Semester pro Gemeinde 2014/15; Anzahl der belegten ordentlichen Studien im ersten Semester pro Gemeinde 2013/14; Anzahl der belegten ordentlichen Studien im ersten Semester pro Gemeinde",
+      "url": "https://www.statistik.at/atlas/?mapid=them_bevoelkerung_bildung_hochschule_belegte_studien_sem1",
+      "updated": "2025-01-01"
+    },
+    {
+      "kind": "map",
+      "name": "them_bevoelkerung_covid_status_alter",
+      "title": "COVID-19 „Geimpft/Genesen“-Status nach Altersgruppen je Bezirk: Bevölkerung, Anteil der geimpften und/oder genesenen Personen, Anteil der nur geimpften Personen an der Bevölkerung",
+      "description": "Anteil der nur geimpften Personen an der Bevölkerung; Anteil der sowohl geimpften oder genesen Personen an der Bevölkerung; Anteil der nur genesenen Personen an der Bevölkerung; Anteil der weder geimpft noch genesenen Personen an der Bevölkerung; Anteil der geimpften und/oder genesenen Personen; Anteil der nur geimpften Personen an der Bevölkerung im Alter von 0-19 Jahren",
+      "url": "https://www.statistik.at/atlas/?mapid=them_bevoelkerung_covid_status_alter",
+      "updated": "2022-06-30"
+    },
+    {
+      "kind": "map",
+      "name": "them_gesundheit_vreg",
+      "title": "Spitalsaufenthalte in den Versorgungsregionen nach Wohngemeinde der Patient:innen je Gemeinde: Bevölkerung, Anzahl der Spitalsaufenthalte in der Versorgungsregion Graz nach Wohngemeinde",
+      "description": "Anzahl der Spitalsaufenthalte in der Versorgungsregion Burgenland-Nord nach Wohngemeinde; Anzahl der Spitalsaufenthalte in der Versorgungsregion Burgenland-Süd nach Wohngemeinde; Anzahl der Spitalsaufenthalte in der Versorgungsregion Kärnten-Ost nach Wohngemeinde; Anzahl der Spitalsaufenthalte in der Versorgungsregion Kärnten-West nach Wohngemeinde; Anzahl der Spitalsaufenthalte in der Versorgungs",
+      "url": "https://www.statistik.at/atlas/?mapid=them_gesundheit_vreg",
+      "updated": "2025-01-01"
+    },
+    {
+      "kind": "map",
+      "name": "them_bevoelkerung_covid_status_erw",
+      "title": "COVID-19 „Geimpft/Genesen“-Status nach Erwerbstätigkeit je Gemeinde: Bevölkerung, Anteil der nur genesenen Personen an der 15-64 jährigenBevölkerung",
+      "description": "Anteil der nur geimpften Personen an der 15-64 jährigen Bevölkerung; Anteil der sowohl geimpften als auch genesenen Personen an der 15-64 jährigenBevölkerung; Anteil der nur genesenen Personen an der 15-64 jährigenBevölkerung; Anteil der weder geimpften noch genesenen Personen an der 15-64 jährigenBevölkerung; Anteil der nur der geimpften und/oder genesenen Personen an der 15-64 jährigenBevölkerun",
+      "url": "https://www.statistik.at/atlas/?mapid=them_bevoelkerung_covid_status_erw",
+      "updated": "2022-06-30"
+    },
+    {
+      "kind": "map",
+      "name": "them_bevoelkerung_covid_status_bildung",
+      "title": "COVID-19 „Geimpft/Genesen“-Status nach höchster abgeschlossener Ausbildung je Bezirk: Bevölkerung, Anteil der nur geimpften Personen an der Bevölkerung ab 20 Jahre mit Lehr-/BMS-Abschluss",
+      "description": "Anteil der nur geimpften Personen an der Bevölkerung ab 20 Jahre mit Pflichtschulabschluss; Anteil der nur geimpften Personen an der Bevölkerung ab 20 Jahre mit Lehr-/BMS-Abschluss; Anteil der nur geimpften Personen an der Bevölkerung ab 20 Jahre mit BHS-/AHS-/Kolleg-Abschluss; Anteil der nur geimpften Personen an der Bevölkerung ab 20 Jahre mit Akademie-/Universitätsabschluss; Anteil der sowohl g",
+      "url": "https://www.statistik.at/atlas/?mapid=them_bevoelkerung_covid_status_bildung",
+      "updated": "2022-06-30"
+    },
+    {
+      "kind": "map",
+      "name": "them_wohnen_gwz_geb_bauperiode",
+      "title": "Gebäude nach Bauperiode je Gemeinde und Bezirk: Wohnungen, Anteil der Gebäude mit Bauperiode ab, Anteil der Gebäude mit Bauperiode vor, Anteil der Gebäude mit Bauperiode bis",
+      "description": "Anteil der Gebäude mit Bauperiode vor 1919 in %; Anteil der Gebäude mit Bauperiode 1919 bis 1944 in %; Anteil der Gebäude mit Bauperiode 1945 bis 1960 in %; Anteil der Gebäude mit Bauperiode 1961 bis 1970 in %; Anteil der Gebäude mit Bauperiode 1971 bis 1980 in %; Anteil der Gebäude mit Bauperiode 1981 bis 1990 in %",
+      "url": "https://www.statistik.at/atlas/?mapid=them_wohnen_gwz_geb_bauperiode",
+      "updated": "2024-10-31"
+    },
+    {
+      "kind": "map",
+      "name": "them_wohnen_gwz_geb_gebeigenschaft",
+      "title": "Gebäude nach Gebäudeeigenschaft je Gemeinde und Bezirk: Wohnungen, Anteil der Nichtwohngebäude, Anteil der Gebäude für Gemeinschaften, Anteil der Wohngebäude mit einer Wohnung",
+      "description": "Anteil der Wohngebäude mit einer Wohnung in %; Anteil der Wohngebäude mit zwei Wohnungen in %; Anteil der Wohngebäude mit drei und mehr Wohnungen in %; Anteil der Gebäude für Gemeinschaften in %; Anteil der Nichtwohngebäude in %",
+      "url": "https://www.statistik.at/atlas/?mapid=them_wohnen_gwz_geb_gebeigenschaft",
+      "updated": "2024-10-31"
+    },
+    {
+      "kind": "map",
+      "name": "them_wohnen_gwz_geb_eigentum",
+      "title": "Gebäude nach Eigentumsverhältnis je Gemeinde und Bezirk: Wohnungen, Anteil der Gebäude mit Eigentumsverhältnis Privatperson(en)",
+      "description": "Anteil der Gebäude mit Eigentumsverhältnis Privatperson(en) in %; Anteil der Gebäude mit Eigentumsverhältnis keine Privatperson(en) in %",
+      "url": "https://www.statistik.at/atlas/?mapid=them_wohnen_gwz_geb_eigentum",
+      "updated": "2024-10-31"
+    },
+    {
+      "kind": "map",
+      "name": "them_wohnen_gwz_geb_geschosse",
+      "title": "Gebäude nach Anzahl der oberirdischen Geschosse je Gemeinde und Bezirk: Wohnungen, Anteil der Gebäude mit 1 Geschoss, Anteil der Gebäude mit 2 Geschossen",
+      "description": "Anteil der Gebäude mit 1 Geschoss in %; Anteil der Gebäude mit 2 Geschossen in %; Anteil der Gebäude mit 3-5 Geschossen in %; Anteil der Gebäude mit 6-10 Geschossen in %; Anteil der Gebäude mit 11 Geschossen und mehr in %",
+      "url": "https://www.statistik.at/atlas/?mapid=them_wohnen_gwz_geb_geschosse",
+      "updated": "2024-10-31"
+    },
+    {
+      "kind": "map",
+      "name": "them_wohnen_gwz_whg_wohnsitz",
+      "title": "Wohnungen nach Wohnsitzangabe je Gemeinde und Bezirk: Gebäude, Anteil der Wohnungen mit Hauptwohnsitz, Anteil der Wohnungen mit keinem Hauptwohnsitz",
+      "description": "Anteil der Wohnungen mit Hauptwohnsitz in %; Anteil der Wohnungen mit keinem Hauptwohnsitz in %",
+      "url": "https://www.statistik.at/atlas/?mapid=them_wohnen_gwz_whg_wohnsitz",
+      "updated": "2024-10-31"
+    },
+    {
+      "kind": "map",
+      "name": "them_wohnen_gwz_whg_raum",
+      "title": "Wohnungen nach Anzahl der Räume je Gemeinde und Bezirk: Gebäude, Anteil der Wohnungen mit 1 Raum, Anteil der Wohnungen mit 2 Räumen, Anteil der Wohnungen mit 3 bis 5 Räumen",
+      "description": "Anteil der Wohnungen mit 1 Raum in %; Anteil der Wohnungen mit 2 Räumen in %; Anteil der Wohnungen mit 3 bis 5 Räumen in %; Anteil der Wohnungen mit 6 und mehr Räumen in %",
+      "url": "https://www.statistik.at/atlas/?mapid=them_wohnen_gwz_whg_raum",
+      "updated": "2024-10-31"
+    },
+    {
+      "kind": "map",
+      "name": "them_wohnen_gwz_whg_nutzfl",
+      "title": "Wohnungen nach Nutzfläche je Gemeinde und Bezirk: Gebäude, Anteil der Wohnungen mit Nutzfläche bis 45m², Anteil der Wohnungen mit Nutzfläche 130m² und mehr",
+      "description": "Anteil der Wohnungen mit Nutzfläche bis 45m² in %; Anteil der Wohnungen mit Nutzfläche 45 bis unter 60 m² in %; Anteil der Wohnungen mit Nutzfläche 60 bis unter 90m² in %; Anteil der Wohnungen mit Nutzfläche 90 bis unter 130m² in %; Anteil der Wohnungen mit Nutzfläche 130m² und mehr in %",
+      "url": "https://www.statistik.at/atlas/?mapid=them_wohnen_gwz_whg_nutzfl",
+      "updated": "2024-10-31"
+    },
+    {
+      "kind": "map",
+      "name": "them_wohnen_gwz_whg_recht",
+      "title": "Hauptwohnsitzwohnungen nach Rechtsverhältnis je Gemeinde und Bezirk: Gebäude, Anteil der Hauptwohnsitzwohnungen mit Hauptmiete, Anteil der Hauptwohnsitzwohnungen mit Wohnungseigentum",
+      "description": "Anteil der Hauptwohnsitzwohnungen mit Eigenbenützung durch Gebäudeeigentümer:in in %; Anteil der Hauptwohnsitzwohnungen mit Wohnungseigentum in %; Anteil der Hauptwohnsitzwohnungen mit Hauptmiete in %; Anteil der Hauptwohnsitzwohnungen mit sonstigem Rechtsverhältnis in %",
+      "url": "https://www.statistik.at/atlas/?mapid=them_wohnen_gwz_whg_recht",
+      "updated": "2024-10-31"
+    },
+    {
+      "kind": "map",
+      "name": "them_wohnen_bvm_anzahl",
+      "title": "Anzahl der Baumaßnahmen je Gemeinde und Bezirk: Gebäude, Wohnungen, Gebäudeeigenschaft, Bewilligung, Fertigstellung",
+      "description": "Anzahl der bewilligten Neuerrichtungen von Wohnungen pro 1 000 Einwohner:innen – Bewilligungsjahr 2024; Anzahl der bewilligten Neuerrichtungen von Wohnungen pro 1 000 Einwohner:innen – Bewilligungsjahr 2023; Anzahl der bewilligten Neuerrichtungen von Wohnungen pro 1 000 Einwohner:innen – Bewilligungsjahr 2014; Anzahl der bewilligten Neuerrichtungen von Wohnungen pro 1 000 Einwohner:innen – Bewilli",
+      "url": "https://www.statistik.at/atlas/?mapid=them_wohnen_bvm_anzahl",
+      "updated": "2026-01-01"
+    },
+    {
+      "kind": "map",
+      "name": "them_wohnen_bvm_gebaudeeigenschaft",
+      "title": "Bewilligte und fertiggestellte Gebäude nach der Gebäudeeigenschaft je Gemeinde und Bezirk: Wohnungen, Bewilligung, Fertigstellung",
+      "description": "Anteil der bewilligten Wohngebäude mit einer Wohnung an allen bewilligten Gebäuden in % – Bewilligungsjahr 2024; Anteil der bewilligten Wohngebäude mit einer Wohnung an allen bewilligten Gebäuden in % – Bewilligungsjahr 2023; Anteil der bewilligten Wohngebäude mit einer Wohnung an allen bewilligten Gebäuden in % – Bewilligungsjahr 2014; Anteil der bewilligten Wohngebäude mit einer Wohnung an allen",
+      "url": "https://www.statistik.at/atlas/?mapid=them_wohnen_bvm_gebaudeeigenschaft",
+      "updated": "2026-01-01"
+    },
+    {
+      "kind": "map",
+      "name": "them_wohnen_bvm_wohnflaeche",
+      "title": "Bewilligte und fertiggestellte Wohnungen nach der Wohnfläche je Gemeinde und Bezirk: Gebäude, Gebäudeeigenschaft, Bewilligung, Fertigstellung",
+      "description": "Anteil der bewilligten Wohnungen mit einer Wohnfläche <45m² an allen bewilligten Wohnungen in % – Bewilligungsjahr 2024; Anteil der bewilligten Wohnungen mit einer Wohnfläche <45m² an allen bewilligten Wohnungen in % – Bewilligungsjahr 2023; Anteil der bewilligten Wohnungen mit einer Wohnfläche <45m² an allen bewilligten Wohnungen in % – Bewilligungsjahr 2014; Anteil der bewilligten Wohnungen mit ",
+      "url": "https://www.statistik.at/atlas/?mapid=them_wohnen_bvm_wohnflaeche",
+      "updated": "2026-01-01"
+    },
+    {
+      "kind": "map",
+      "name": "them_energie_klimafonds",
+      "title": "Photovoltaikanlagen in Österreich je Gemeinde: Solar, Anzahl der Photovoltaikanlagen auf Einwohner, Leistung der Photovoltaikanlagen (kWpeak) auf Einwohner",
+      "description": "Anzahl der Photovoltaikanlagen auf 1000 Einwohner; Leistung der Photovoltaikanlagen (kWpeak) auf 1000 Einwohner",
+      "url": "https://www.statistik.at/atlas/?mapid=them_energie_klimafonds",
+      "updated": "2026-08-31"
+    },
+    {
+      "kind": "map",
+      "name": "them_umwelt_qualitaet",
+      "title": "Umweltsituation je NUTS-3-Region: Sehr starke oder starke/eher starke Belastung durch Lärm am Tag und/oder in der Nacht",
+      "description": "Sehr starke oder starke/eher starke Belastung durch Lärm am Tag und/oder in der Nacht in %; Sehr starke oder starke/eher starke Belastung durch Hitze tagsüber und/oder nachts während einer Hitzeperiode/-welle in %",
+      "url": "https://www.statistik.at/atlas/?mapid=them_umwelt_qualitaet",
+      "updated": "2023-08-01"
+    },
+    {
+      "kind": "map",
+      "name": "them_unternehmen_arbeitsstaetten",
+      "title": "Arbeitsstätten und Unternehmen je Gemeinde und Bezirk: Beschäftigen, Veränderungsrate, Anzahl der Beschäftigen, Anzahl der Arbeitsstätten, Anzahl der Beschäftigen je Arbeitsstätte",
+      "description": "Durchschnittliche Anzahl der Beschäftigen je Arbeitsstätte; Anzahl der Beschäftigen; Anzahl der Arbeitsstätten; Veränderungsrate der Arbeitsstätten der letzten 5 Jahre; Veränderungsrate der Beschäftigten der letzten 5 Jahre; Anteil der Unternehmen in Sektor I (Land- und Forstwirtschaft) in %",
+      "url": "https://www.statistik.at/atlas/?mapid=them_unternehmen_arbeitsstaetten",
+      "updated": "2024-10-31"
+    },
+    {
+      "kind": "map",
+      "name": "them_unternehmen_az2011_arbeitsstaetten",
+      "title": "Arbeitsstätten nach Sektoren – 2011/2021 je Gemeinde und Bezirk: Anzahl der Beschäftigen je Arbeitsstätte, Anteil der Beschäftigten in Sektor III (Dienstleistungen)",
+      "description": "Durchschnittliche Anzahl der Beschäftigen je Arbeitsstätte; Anteil der Arbeitsstätten in Sektor I (Land- und Forstwirtschaft) in %; Anteil der Arbeitsstätten in Sektor II (Industrie und Gewerbe) in %; Anteil der Arbeitsstätten in Sektor III (Dienstleistungen) in %; Anteil der Beschäftigten in Sektor I (Land- und Forstwirtschaft) in %; Anteil der Beschäftigten in Sektor II (Industrie und Gewerbe) i",
+      "url": "https://www.statistik.at/atlas/?mapid=them_unternehmen_az2011_arbeitsstaetten",
+      "updated": "2021-10-31"
+    },
+    {
+      "kind": "map",
+      "name": "them_unternehmen_az2011_unternehmen",
+      "title": "Unternehmen nach Sektoren – 2011/2021 je Gemeinde und Bezirk: Anzahl der Beschäftigen je Unternehmen, Anteil der Unternehmen in Sektor III (Dienstleistungen)",
+      "description": "Durchschnittliche Anzahl der Beschäftigen je Unternehmen; Anteil der Unternehmen in Sektor I (Land- und Forstwirtschaft) in %; Anteil der Unternehmen in Sektor II (Industrie und Gewerbe) in %; Anteil der Unternehmen in Sektor III (Dienstleistungen) in %; Anteil der Beschäftigten in Sektor I (Land- und Forstwirtschaft) in %; Anteil der Beschäftigten in Sektor II (Industrie und Gewerbe) in %",
+      "url": "https://www.statistik.at/atlas/?mapid=them_unternehmen_az2011_unternehmen",
+      "updated": "2021-10-31"
+    },
+    {
+      "kind": "map",
+      "name": "them_unternehmen_lse_bruttoinvestitionen",
+      "title": "Bruttoinvestitionen in Sachanlagen je NUTS-3-Region: Arbeitsstätte, Bruttoinvestitionen in Sachanlagen pro Arbeitsstätte",
+      "description": "Bruttoinvestitionen in Sachanlagen pro Arbeitsstätte in €",
+      "url": "https://www.statistik.at/atlas/?mapid=them_unternehmen_lse_bruttoinvestitionen",
+      "updated": "2016-01-01"
+    },
+    {
+      "kind": "map",
+      "name": "them_unternehmen_lse_bruttoloehne",
+      "title": "Bruttolöhne und -gehälter je NUTS-3-Region: Arbeitsstätte, Bruttolöhne und -gehälter pro Beschäftigten",
+      "description": "Bruttolöhne und -gehälter pro Beschäftigten in €",
+      "url": "https://www.statistik.at/atlas/?mapid=them_unternehmen_lse_bruttoloehne",
+      "updated": "2016-01-01"
+    },
+    {
+      "kind": "map",
+      "name": "them_reg_unternehmensdemographie",
+      "title": "Unternehmensdemografie je Bundesland und NUTS-3-Region: Neugründungsrate, Schließungssrate, Überlebensrate, Schließungsrate, 1-jährige Überlebensrate von im Jahr neu gegründeten Unternehmen",
+      "description": "Neugründungsrate in %; Schließungsrate in %; 1-jährige Überlebensrate von im Jahr 2019 neu gegründeten Unternehmen in %; 2-jährige Überlebensrate von im Jahr 2019 neu gegründeten Unternehmen in %; 3-jährige Überlebensrate von im Jahr 2019 neu gegründeten Unternehmen in %; 4-jährige Überlebensrate von im Jahr 2019 neu gegründeten Unternehmen in %",
+      "url": "https://www.statistik.at/atlas/?mapid=them_reg_unternehmensdemographie",
+      "updated": "2026-06-30"
+    },
+    {
+      "kind": "map",
+      "name": "them_lw_lfbis_oenace",
+      "title": "Betriebe nach ÖNACE (LFBIS) je Bezirk: Pferden und anderen Einhufern (Esel,  Muli etc.), Großvieheinheiten (GVE) pro ha, Hühnerbestand, Rinderbestand, Schafbestand, Schweinebestand",
+      "description": "Anteil der Betriebe mit Anbau einjähriger Pflanzen an allen Betrieben; Betriebe mit Anbau einjähriger Pflanzen; Anteil der Betriebe mit Anbau mehrjähriger Pflanzen an allen Betrieben; Betriebe mit Anbau mehrjähriger Pflanzen; Anteil der Betriebe mit Baumschulen an allen Betrieben; Betriebe mit Baumschulen",
+      "url": "https://www.statistik.at/atlas/?mapid=them_lw_lfbis_oenace",
+      "updated": "2019-12-01"
+    },
+    {
+      "kind": "map",
+      "name": "them_lw_as2020_betriebsstruktur",
+      "title": "Agrarstrukturerhebung 2020 – Struktur der Betriebe je Gemeinde und Bezirk: Haupterwerbsbetriebe, Nebenerwerbsbetriebe, biologisch, Gesamtfläche, Gesamtfläche in ha pro Betrieb",
+      "description": "Gesamtfläche in ha pro Betrieb; Anteil der Betriebe größer 30 ha in %; Anteil der Betriebe kleiner 10 ha in %; Anteil der biologisch bewirtschafteten Betriebe in %; Anteil der Haupterwerbsbetriebe in %; Anteil der Nebenerwerbsbetriebe in %",
+      "url": "https://www.statistik.at/atlas/?mapid=them_lw_as2020_betriebsstruktur",
+      "updated": "2020-10-31"
+    },
+    {
+      "kind": "map",
+      "name": "them_lw_lfbis_landnutzung",
+      "title": "Betriebe nach Landnutzung (LFBIS) je Bezirk und NUTS-3-Region: Pferden und anderen Einhufern (Esel,  Muli etc.), Großvieheinheiten (GVE) pro ha, Hühnerbestand, Rinderbestand, Schafbestand",
+      "description": "Landnutzung – Fläche in ha pro Betrieb; Landnutzung – Fläche in ha; Acker ohne geschützten Anbau – Fläche in ha pro Betrieb; Acker ohne geschützten Anbau – Fläche in ha; Acker – Fläche in ha pro Betrieb; Acker – Fläche in ha",
+      "url": "https://www.statistik.at/atlas/?mapid=them_lw_lfbis_landnutzung",
+      "updated": "2019-12-01"
+    },
+    {
+      "kind": "map",
+      "name": "them_lw_feldgemuese",
+      "title": "Feldgemüseanbau je Gemeinde und Bezirk: Anbaufläche von Zwiebel in ha –, Anbaufläche von Feldgemüse in ha –, Anbaufläche von Grünerbsen in ha –, Anbaufläche von Radieschen in ha –",
+      "description": "Anbaufläche von Feldgemüse in ha – 2020; Anbaufläche von Zwiebel in ha – 2020; Anbaufläche von Grünerbsen in ha – 2020; Anbaufläche von Einlegegurken (inkl. Schälgurken) in ha – 2020; Anbaufläche von Käferbohnen (Speisebohnen) in ha – 2020; Anbaufläche von Radieschen in ha – 2020",
+      "url": "https://www.statistik.at/atlas/?mapid=them_lw_feldgemuese",
+      "updated": "2020-01-01"
+    },
+    {
+      "kind": "map",
+      "name": "them_lw_weingartengrunderhebung",
+      "title": "Weingartengrunderhebung 2020 je Gemeinde: Weinbaufläche, Weißweinfläche, Rotweinfläche, Grüner Veltliner, Welschriesling, Weißer Riesling, Zweigelt, Blaufränkisch, Blauer Portugieser",
+      "description": "Anteil der Weißweinfläche an der bepflanzten Weinbaufläche in %; Anteil der Rotweinfläche an der bepflanzten Weinbaufläche; Anteil Fläche Grüner Veltliner an der bepflanzten Weinbaufläche in %; Anteil Fläche Welschriesling an der bepflanzten Weinbaufläche in %; Anteil Fläche Riesling an der bepflanzten Weinbaufläche in %; Anteil Fläche Zweigelt an der bepflanzten Weinbaufläche in %",
+      "url": "https://www.statistik.at/atlas/?mapid=them_lw_weingartengrunderhebung",
+      "updated": "2020-07-31"
+    },
+    {
+      "kind": "map",
+      "name": "them_lw_lfbis_viehbetriebe",
+      "title": "Betriebe nach Viehhaltung (LFBIS) je Bezirk und NUTS-3-Region: Pferden und anderen Einhufern (Esel,  Muli etc.), Großvieheinheiten (GVE) pro ha, Hühnerbestand, Rinderbestand, Schafbestand",
+      "description": "Durchschnittliche Zahl der Rinder pro Betrieb; Zahl der Rinder; Durchschnittliche Zahl der Schweine pro Betrieb; Zahl der Schweine; Durchschnittliche Zahl der Schafe pro Betrieb; Zahl der Schafe",
+      "url": "https://www.statistik.at/atlas/?mapid=them_lw_lfbis_viehbetriebe",
+      "updated": "2019-12-01"
+    },
+    {
+      "kind": "map",
+      "name": "them_lw_as2020_haltungsverfahren_rinder",
+      "title": "Agrarstrukturerhebung 2020 – Haltungsverfahren Rinder je Bezirk: Anbindehaltung, Laufstallhaltung, Anteil sonstiger Plätze an allen Haltungsplätzen",
+      "description": "Anteil der Anbindehaltungen an allen Haltungsplätzen in %; Anteil der Laufstallhaltung und sonstiger Haltung an allen Haltungsplätzen in %; Anteil sonstiger Plätze an allen Haltungsplätzen in %",
+      "url": "https://www.statistik.at/atlas/?mapid=them_lw_as2020_haltungsverfahren_rinder",
+      "updated": "2020-10-31"
+    },
+    {
+      "kind": "map",
+      "name": "them_lw_as2020_haltungsverfahren_schweine",
+      "title": "Agrarstrukturerhebung 2020 – Haltungsverfahren Schweine je Bezirk: Festmist Jauchesystem, Stroh, Teilspaltenboden, Vollspaltenboden",
+      "description": "Anteil der Teilspaltenbodenhaltung an allen Haltungsplätzen in %; Anteil der Vollspaltenbodenhaltung an allen Haltungsplätzen in %; Anteil sonstiger Plätze (Herkömmliches Festmist – Jauchesystem) an allen Haltungsplätzen in %",
+      "url": "https://www.statistik.at/atlas/?mapid=them_lw_as2020_haltungsverfahren_schweine",
+      "updated": "2020-10-31"
+    },
+    {
+      "kind": "map",
+      "name": "them_lw_as2020_viehbetriebe",
+      "title": "Agrarstrukturerhebung 2020 – Viehbetriebe je Gemeinde und Bezirk: Pferden und anderen Einhufern (Esel,  Muli etc.), Großvieheinheiten (GVE) pro ha, Hühnerbestand, Rinderbestand, Schafbestand",
+      "description": "Durchschnittliche Zahl der Rinder pro Halter; Durchschnittliche Zahl der Schweine pro Halter; Durchschnittliche Zahl der Schafe pro Halter; Durchschnittliche Zahl der Ziegen pro Halter; Durchschnittliche Zahl der Pferde und anderer Einhufer pro Halter; Durchschnittliche Zahl der Hühner pro Halter",
+      "url": "https://www.statistik.at/atlas/?mapid=them_lw_as2020_viehbetriebe",
+      "updated": "2020-01-01"
+    },
+    {
+      "kind": "map",
+      "name": "them_tourismus_winter_betriebe",
+      "title": "Übernachtungsindikatoren – 2024/25 je Gemeinde: Urlaub, Reisen, Übernachtungen, Bettenauslastung der Hotelbetriebe, Sterne, Übernachtungen pro Einwohner, Anteil der 4/5 Sterne Übernachtungen",
+      "description": "Übernachtungen pro Einwohner; Bettenauslastung der Hotelbetriebe in %; Anteil der 4/5 Sterne Übernachtungen in %",
+      "url": "https://www.statistik.at/atlas/?mapid=them_tourismus_winter_betriebe",
+      "updated": "2026-01-20"
+    },
+    {
+      "kind": "map",
+      "name": "them_tourismus_winter_uebernachtungen",
+      "title": "Übernachtungen – 2024/25 je Gemeinde: Urlaub, Reisen, Übernachtungen aus Polen, Übernachtungen insgesamt, Übernachtungen aus Ungarn, Übernachtungen aus Belgien, Übernachtungen aus Dänemark",
+      "description": "Übernachtungen aus Deutschland; Übernachtungen aus Österreich; Übernachtungen aus den Niederlanden; Übernachtungen aus dem Vereinigten Königreich; Übernachtungen aus der Schweiz und Liechtenstein; Übernachtungen aus Belgien",
+      "url": "https://www.statistik.at/atlas/?mapid=them_tourismus_winter_uebernachtungen",
+      "updated": "2026-01-20"
+    },
+    {
+      "kind": "map",
+      "name": "them_tourismus_winter_ankuenfte",
+      "title": "Ankünfte – 2024/25 je Gemeinde: Urlaub, Reisen, Ankünfte aus Polen, Ankünfte insgesamt, Ankünfte aus Ungarn, Ankünfte aus Belgien, Ankünfte aus Dänemark, Ankünfte aus Österreich",
+      "description": "Ankünfte aus Deutschland; Ankünfte aus Österreich; Ankünfte aus den Niederlanden; Ankünfte aus dem Vereinigten Königreich; Ankünfte aus der Schweiz und Liechtenstein; Ankünfte aus Belgien",
+      "url": "https://www.statistik.at/atlas/?mapid=them_tourismus_winter_ankuenfte",
+      "updated": "2026-01-20"
+    },
+    {
+      "kind": "map",
+      "name": "them_tourismus_winter_aufenthaltsdauer",
+      "title": "Aufenthaltsdauer – 2024/25 je Gemeinde: Urlaub, Reisen, Aufenthaltsdauer – Polen, Aufenthaltsdauer – Ungarn, Aufenthaltsdauer – Belgien, Aufenthaltsdauer – Dänemark",
+      "description": "Durchschnittliche Aufenthaltsdauer – Insgesamt; Durchschnittliche Aufenthaltsdauer – Deutschland; Durchschnittliche Aufenthaltsdauer – Österreich; Durchschnittliche Aufenthaltsdauer – Niederlande; Durchschnittliche Aufenthaltsdauer – Vereinigte Königreich; Durchschnittliche Aufenthaltsdauer – Schweiz und Liechtenstein",
+      "url": "https://www.statistik.at/atlas/?mapid=them_tourismus_winter_aufenthaltsdauer",
+      "updated": "2026-01-20"
+    },
+    {
+      "kind": "map",
+      "name": "them_tourismus_winter_marktanteil",
+      "title": "Absoluter Marktanteil – 2024/25 je Gemeinde: Urlaub, Reisen, Marktanteil – Polen, Marktanteil – Ungarn, Marktanteil – Belgien, Marktanteil – Dänemark, Marktanteil – Österreich",
+      "description": "Marktanteil – Deutschland; Marktanteil – Österreich; Marktanteil – Niederlande; Marktanteil – Vereinigte Königreich; Marktanteil – der Schweiz und Liechtenstein; Marktanteil – Belgien",
+      "url": "https://www.statistik.at/atlas/?mapid=them_tourismus_winter_marktanteil",
+      "updated": "2026-01-20"
+    },
+    {
+      "kind": "map",
+      "name": "them_tourismus_winter_wachstum5jahre",
+      "title": "Übernachtungswachstum der letzten 5 Jahre – 2024/25 je Gemeinde: Urlaub, Reisen, jährliches Übernachtungswachstum der letzten 5 Jahre – Insgesamt",
+      "description": "Durchschnittliches jährliches Übernachtungswachstum der letzten 5 Jahre – Insgesamt",
+      "url": "https://www.statistik.at/atlas/?mapid=them_tourismus_winter_wachstum5jahre",
+      "updated": "2026-01-20"
+    },
+    {
+      "kind": "map",
+      "name": "them_tourismus_sommer_betriebe",
+      "title": "Übernachtungsindikatoren – 2025 je Gemeinde: Urlaub, Reisen, Übernachtungen, Bettenauslastung der Hotelbetriebe, Sterne, Übernachtungen pro Einwohner, Anteil der 4/5 Sterne Übernachtungen",
+      "description": "Übernachtungen pro Einwohner; Bettenauslastung der Hotelbetriebe in %; Anteil der 4/5 Sterne Übernachtungen in %",
+      "url": "https://www.statistik.at/atlas/?mapid=them_tourismus_sommer_betriebe",
+      "updated": "2026-01-20"
+    },
+    {
+      "kind": "map",
+      "name": "them_tourismus_sommer_uebernachtungen",
+      "title": "Übernachtungen – 2025 je Gemeinde: Urlaub, Reisen, Übernachtungen aus Polen, Übernachtungen insgesamt, Übernachtungen aus Ungarn, Übernachtungen aus Belgien, Übernachtungen aus Dänemark",
+      "description": "Übernachtungen aus Deutschland; Übernachtungen aus Österreich; Übernachtungen aus den Niederlanden; Übernachtungen aus dem Vereinigten Königreich; Übernachtungen aus der Schweiz und Liechtenstein; Übernachtungen aus Belgien",
+      "url": "https://www.statistik.at/atlas/?mapid=them_tourismus_sommer_uebernachtungen",
+      "updated": "2026-01-20"
+    },
+    {
+      "kind": "map",
+      "name": "them_tourismus_sommer_ankuenfte",
+      "title": "Ankünfte – 2025 je Gemeinde: Urlaub, Reisen, Ankünfte aus Polen, Ankünfte insgesamt, Ankünfte aus Ungarn, Ankünfte aus Belgien, Ankünfte aus Dänemark, Ankünfte aus Österreich",
+      "description": "Ankünfte aus Deutschland; Ankünfte aus Österreich; Ankünfte aus den Niederlanden; Ankünfte aus dem Vereinigten Königreich; Ankünfte aus der Schweiz und Liechtenstein; Ankünfte aus Belgien",
+      "url": "https://www.statistik.at/atlas/?mapid=them_tourismus_sommer_ankuenfte",
+      "updated": "2026-01-20"
+    },
+    {
+      "kind": "map",
+      "name": "them_tourismus_sommer_aufenthaltsdauer",
+      "title": "Aufenthaltsdauer – 2025 je Gemeinde: Urlaub, Reisen, Aufenthaltsdauer – Polen, Aufenthaltsdauer – Ungarn, Aufenthaltsdauer – Belgien, Aufenthaltsdauer – Dänemark",
+      "description": "Durchschnittliche Aufenthaltsdauer – Insgesamt; Durchschnittliche Aufenthaltsdauer – Deutschland; Durchschnittliche Aufenthaltsdauer – Österreich; Durchschnittliche Aufenthaltsdauer – Niederlande; Durchschnittliche Aufenthaltsdauer – Vereinigte Königreich; Durchschnittliche Aufenthaltsdauer – Schweiz und Liechtenstein",
+      "url": "https://www.statistik.at/atlas/?mapid=them_tourismus_sommer_aufenthaltsdauer",
+      "updated": "2026-01-20"
+    },
+    {
+      "kind": "map",
+      "name": "them_tourismus_sommer_marktanteil",
+      "title": "Absoluter Marktanteil – 2025 je Gemeinde: Urlaub, Reisen, Marktanteil – Polen, Marktanteil – Ungarn, Marktanteil – Belgien, Marktanteil – Dänemark, Marktanteil – Österreich",
+      "description": "Marktanteil – Deutschland; Marktanteil – Österreich; Marktanteil – Niederlande; Marktanteil – Vereinigte Königreich; Marktanteil – der Schweiz und Liechtenstein; Marktanteil – Belgien",
+      "url": "https://www.statistik.at/atlas/?mapid=them_tourismus_sommer_marktanteil",
+      "updated": "2026-01-20"
+    },
+    {
+      "kind": "map",
+      "name": "them_tourismus_sommer_wachstum5jahre",
+      "title": "Übernachtungswachstum der letzten 5 Jahre – 2025 je Gemeinde: Urlaub, Reisen, jährliches Übernachtungswachstum der letzten 5 Jahre – Insgesamt",
+      "description": "Durchschnittliches jährliches Übernachtungswachstum der letzten 5 Jahre – Insgesamt",
+      "url": "https://www.statistik.at/atlas/?mapid=them_tourismus_sommer_wachstum5jahre",
+      "updated": "2026-01-20"
+    },
+    {
+      "kind": "map",
+      "name": "them_tourismus_akzeptanz",
+      "title": "Geschätzter Tourismusakzeptanzsaldo pro Gemeinde je Gemeinde: Urlaub, Reisen, Tourismusakzeptanzsaldo in Prozentpunkten (%P)",
+      "description": "Tourismusakzeptanzsaldo in Prozentpunkten (%P)",
+      "url": "https://www.statistik.at/atlas/?mapid=them_tourismus_akzeptanz",
+      "updated": "2025-01-01"
+    },
+    {
+      "kind": "map",
+      "name": "them_verkehrsunfall",
+      "title": "Verkehrsunfälle mit Personenschaden je Gemeinde und Bezirk: Straße, Anzahl der Unfälle, Anzahl der Getöteten, Anzahl der Verletzten, Getötete pro 10 000 Einwohner:innen",
+      "description": "Unfälle mit Personenschaden pro 10 000 Einwohner:innen; Verletzte pro 10 000 Einwohner:innen; Getötete pro 10 000 Einwohner:innen; Anzahl der Unfälle; Anzahl der Verletzten; Anzahl der Getöteten",
+      "url": "https://www.statistik.at/atlas/?mapid=them_verkehrsunfall",
+      "updated": "2025-01-01"
+    },
+    {
+      "kind": "map",
+      "name": "them_verkehr_fs",
+      "title": "Kfz-Lenkberechtigungen je Bezirk und Bundesland: Verkehr, Straße, Unfälle, Anteil der 17-Jährigen pro Bezirk, die die B-Klasse (L17) erwarben",
+      "description": "Anteil der 17-Jährigen pro Bezirk, die 2025 die B-Klasse (L17) erwarben; Anteil der 17-Jährigen pro Bezirk, die 2024 die B-Klasse (L17) erwarben; Anteil der 17-Jährigen pro Bezirk, die 2023 die B-Klasse (L17) erwarben; Anteil der 17-Jährigen pro Bezirk, die 2022 die B-Klasse (L17) erwarben; Anteil der 17-Jährigen pro Bezirk, die 2021 die B-Klasse (L17) erwarben; Anteil der 17-Jährigen pro Bundesla",
+      "url": "https://www.statistik.at/atlas/?mapid=them_verkehr_fs",
+      "updated": "2025-01-01"
+    },
+    {
+      "kind": "map",
+      "name": "them_kfz_bestand",
+      "title": "Kfz Bestand je Bezirk: Verkehr, Straße, Anzahl Kfz, Anzahl Pkw, Anzahl Lkw, Anzahl Motorräder, Anzahl Kfz pro 1 000 Einwohner:innen, Anzahl Pkw pro 1 000 Einwohner:innen",
+      "description": "Anzahl Kfz pro 1 000 Einwohner:innen; Anzahl Pkw pro 1 000 Einwohner:innen; Anzahl Motorräder pro 1 000 Einwohner:innen; Anzahl Lkw pro 1 000 Einwohner:innen; Anteil der Kfz an allen Kfz in Österreich; Anteil der Pkw an allen Pkws in Österreich",
+      "url": "https://www.statistik.at/atlas/?mapid=them_kfz_bestand",
+      "updated": "2024-12-31"
+    },
+    {
+      "kind": "map",
+      "name": "topo_regionale_gliederung_oesterreich",
+      "title": "Regionale Gliederungen Österreich je Gemeinde und Bezirk: Politische Bezirke, NUTS, Dauersiedlungsraum, Gemeinden, Gerichtsbezirke, Zählsprengel, Regionalwahlkreise, Arbeitsmarktbezirke",
+      "description": "Politische Bezirke 2026; Politische Bezirke 2025; Politische Bezirke 2016; Politische Bezirke 2015; Politische Bezirke 2014; Politische Bezirke 2013",
+      "url": "https://www.statistik.at/atlas/?mapid=topo_regionale_gliederung_oesterreich",
+      "updated": "2026-01-01"
+    },
+    {
+      "kind": "map",
+      "name": "topo_stadt_land",
+      "title": "Gliederungen nach städtischen und ländlichen Gebieten je Gemeinde und NUTS-3-Region: Urban-Rural-Typologie, Grad der Urbanisierung, Europäischen Kommission, OECD",
+      "description": "Urban-Rural-Typologie von Statistik Austria; Grad der Urbanisierung der Europäischen Kommission; Stadt-Land Typologie der Europäischen Kommission (Urban-Rural Typology)",
+      "url": "https://www.statistik.at/atlas/?mapid=topo_stadt_land",
+      "updated": "2026-01-01"
+    },
+    {
+      "kind": "map",
+      "name": "topo_urt_oev",
+      "title": "Regionale Staffelung des Klimabonus je Gemeinde: Bevölkerung, Urban-Rural-Typologie, Grad der Urbanisierung, Gemeinden klassifiziert nach ÖV-Güteklassen",
+      "description": "Regionale Staffelung des Klimabonus (Kombinierte Darstellung Urban-Rural-Typologie und ÖV-Anbindung); Gemeinden klassifiziert nach ÖV-Güteklassen; Urban-Rural-Typologie von Statistik Austria",
+      "url": "https://www.statistik.at/atlas/?mapid=topo_urt_oev",
+      "updated": "2023-04-01"
+    },
+    {
+      "kind": "map",
+      "name": "topo_eo_landcover",
+      "title": "STAT-Landbedeckung je Gemeinde und Bezirk: Politische Bezirke, NUTS, Dauersiedlungsraum, Gemeinden, Gerichtsbezirke, Zählsprengel, Regionalwahlkreise, Arbeitsmarktbezirke, Finanzamtsbereiche",
+      "description": "Anteil an Ackerland in % (Lageprinzip); Anteil an Grünland in % (Lageprinzip); Anteil an Heideland und Gebüsch in % (Lageprinzip); Anteil an Wald in % (Lageprinzip); Anteil an spärlicher Vegetation in % (Lageprinzip); Anteil an Feuchtgebieten in % (Lageprinzip)",
+      "url": "https://www.statistik.at/atlas/?mapid=topo_eo_landcover",
+      "updated": "2019-01-01"
+    },
+    {
+      "kind": "map",
+      "name": "them_oeffentliche_finanzen_abgabeneinnahmen",
+      "title": "Gemeindefinanzen – Abgabeneinnahmen je Gemeinde: Steuern, Abgabeneinnahmen absolut je Gemeinde, Abgabeneinnahmen pro Kopf je Gemeinde",
+      "description": "Abgabeneinnahmen pro Kopf je Gemeinde; Abgabeneinnahmen absolut je Gemeinde",
+      "url": "https://www.statistik.at/atlas/?mapid=them_oeffentliche_finanzen_abgabeneinnahmen",
+      "updated": "2025-01-01"
+    },
+    {
+      "kind": "map",
+      "name": "them_oeffentliche_finanzen_verschuldung",
+      "title": "Gemeindefinanzen – Verschuldung je Gemeinde: Steuern, Verschuldung absolut je Gemeinde, Verschuldung pro Kopf je Gemeinde",
+      "description": "Verschuldung pro Kopf je Gemeinde; Verschuldung absolut je Gemeinde",
+      "url": "https://www.statistik.at/atlas/?mapid=them_oeffentliche_finanzen_verschuldung",
+      "updated": "2025-01-01"
+    },
+    {
+      "kind": "map",
+      "name": "them_oeffentliche_finanzen_steuer",
+      "title": "Lohnsteuerstatistik – Jahresbruttobezug je Gemeinde: Steuern, Jahresbruttobezug von Pensionist:innen mit ganzjährigen Bezügen",
+      "description": "Durchschnittlicher Jahresbruttobezug von ganzjährig beschäftigten Arbeitnehmer:innen; Durchschnittlicher Jahresbruttobezug von Pensionist:innen mit ganzjährigen Bezügen",
+      "url": "https://www.statistik.at/atlas/?mapid=them_oeffentliche_finanzen_steuer",
+      "updated": "2025-01-01"
+    },
+    {
+      "kind": "map",
+      "name": "them_v_immopreise",
+      "title": "Immobilien-Durchschnittspreise je Gemeinde und Bezirk: Häuserpreis, Wohnungspreis, Baugrundstückpreis",
+      "description": "Durchschnittlicher Baugrundstückpreis 2021 – 2025 in €/m²; Durchschnittliche Häuserpreis 2025 in €/m²; Durchschnittlicher Wohnungspreis 2025 in €/m²",
+      "url": "https://www.statistik.at/atlas/?mapid=them_v_immopreise",
+      "updated": "2026-05-28"
+    },
+    {
+      "kind": "map",
+      "name": "them_reggesrechnung_brp",
+      "title": "Bruttoregionalprodukt je Einwohner:in je Bundesland und NUTS-3-Region: Volkswirtschaftlichen Gesamtrechnungen, Regionale Gesamtrechnungen, BIP",
+      "description": "Bruttoregionalprodukt 2024 je Einwohner:in in €; Bruttoregionalprodukt 2023 je Einwohner:in in €; Bruttoregionalprodukt 2014 je Einwohner:in in €; Bruttoregionalprodukt 2013 je Einwohner:in in €; Bruttoregionalprodukt 2012 je Einwohner:in in €; Bruttoregionalprodukt 2011 je Einwohner:in in €",
+      "url": "https://www.statistik.at/atlas/?mapid=them_reggesrechnung_brp",
+      "updated": "2026-12-15"
+    },
+    {
+      "kind": "map",
+      "name": "them_reggesrechnung_einkommen",
+      "title": "Verfügbares Einkommen der privaten Haushalte je Bundesland: Volkswirtschaftlichen Gesamtrechnungen, NUTS, Regionale Gesamtrechnungen, BIP",
+      "description": "Verfügbares Einkommen der privaten Haushalte 2025 je Einwohner:in; Verfügbares Einkommen der privaten Haushalte 2024 je Einwohner:in; Verfügbares Einkommen der privaten Haushalte 2015 je Einwohner:in; Verfügbares Einkommen der privaten Haushalte 2014 je Einwohner:in; Verfügbares Einkommen der privaten Haushalte 2013 je Einwohner:in; Verfügbares Einkommen der privaten Haushalte 2012 je Einwohner:in",
+      "url": "https://www.statistik.at/atlas/?mapid=them_reggesrechnung_einkommen",
+      "updated": "2026-12-15"
+    }
+  ]
+}

@@ -138,6 +138,7 @@ ${row('api/v1/orte.csv', 'Alle Gemeinden und Wiener Bezirke mit Kennziffer, Einw
 ${row('api/v1/orte.json', 'Dasselbe als JSON, dazu Ausschnitte und die Listen der Stationen')}
 ${row('api/v1/orte/41605.json', 'Alles zu einer Gemeinde: fertige Abrufe, Fragen, eigene Datensätze. Die Zahl ist die Kennziffer')}
 ${row('api/v1/atlas.json', 'Die Daten hinter der Karte: Einträge, Themen, Gemeinden mit Koordinaten und Datensatzzahl')}
+${row('api/v1/laenderthemen.json', 'Welches Bundesland Kindergärten, Überflutungsflächen, Verkehrszählungen und Ärztelisten veröffentlicht, mit Adresse, Format und Stand')}
 ${row('api/v1/schema.json', 'JSON Schema eines Eintrags')}
 ${row('api/v1/changes.json', 'Was die beobachteten Quellen neu anbieten oder nicht mehr anbieten, neueste zuerst')}
 ${row('api/v1/lebensdauer.json', 'Wie viele der auf data.gv.at gemeldeten Anwendungen noch antworten, nach Meldejahr und Quelle')}

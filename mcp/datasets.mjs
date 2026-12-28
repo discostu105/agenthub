@@ -4,7 +4,7 @@
 import { fold } from '../site/search.js';
 import { outdated } from './alter.mjs';
 import { STATES } from './orte.mjs';
-import { createReader, missing, placeFactor, rank, stems, waysToSay, wordList } from './search.mjs';
+import { answers, createReader, missing, placeFactor, rank, stems, waysToSay, wordList } from './search.mjs';
 
 // Where a word stands: in the title, in the keywords, or in the name of the publisher.
 const WEIGHTS = [1, 0.7, 0.35];
@@ -13,6 +13,9 @@ const INNER = [
   [0.55, 0.95],
   [0.45, 0.85],
 ];
+// And for words of the description: it explains and compares, so a word there says least about the topic. [weight, fit]
+// The fit is low enough that a description alone never passes for an answer (GOOD in worker.mjs).
+const ABOUT = [[0.3, 0.45]];
 const MAX_MATCHED = 3;
 const quickFold = (text) =>
   text
@@ -111,7 +114,16 @@ export function buildDatasets(
       }
     });
   });
+  // Words that stand only in the description, for the same reason in a third list.
+  const about = new Map(); // stem -> Map(row -> 0)
+  rows.forEach((row, n) => {
+    for (const word of stems(row.about ?? '')) {
+      if (word.length < 4 || vocab.get(word)?.has(n) || inner.get(word)?.has(n)) continue;
+      (about.get(word) ?? about.set(word, new Map()).get(word)).set(n, 0);
+    }
+  });
   const words = [...vocab.keys()].sort();
+  const aboutWords = [...about.keys()].sort();
   const innerWords = [...inner.keys()].sort();
   let last;
   let group = -1;
@@ -137,8 +149,11 @@ export function buildDatasets(
     // The same for words in columns and values, times two plus the field.
     inner_words: innerWords.join(' '),
     inner_posts: packed(innerWords, inner, INNER.length),
+    // And for words in the description, only the distance.
+    about_words: aboutWords.join(' '),
+    about_posts: packed(aboutWords, about, ABOUT.length),
   };
-  const lines = rows.map(({ keywords, land, place, ...row }) =>
+  const lines = rows.map(({ keywords, land, place, about: _about, ...row }) =>
     JSON.stringify({ ...row, place: place ?? land, rhythm: rhythm[row.id], pitfalls: pitfalls[row.id], columns: columns[row.id] }),
   );
   return { index, lines: lines.join('\n') };
@@ -147,7 +162,7 @@ export function buildDatasets(
 // One word list with the rows of each word. The lists are sorted, so a word is found by halving.
 function lookup(wordText, postText, fields) {
   const words = wordText ? wordText.split(' ') : [];
-  const posts = postText.split(' ');
+  let posts; // Not every question needs every list, and cutting them up is most of the work of a fresh start.
   const numberOf = (word) => {
     let [low, high] = [0, words.length - 1];
     while (low < high) {
@@ -163,6 +178,7 @@ function lookup(wordText, postText, fields) {
     each(word, hit) {
       const at = numberOf(word);
       if (at < 0) return;
+      posts ??= postText.split(' ');
       let n = 0;
       for (const step of posts[at].split(',')) {
         const v = parseInt(step, 36);
@@ -173,18 +189,24 @@ function lookup(wordText, postText, fields) {
   };
 }
 
+const NO_FILE = 'data.gv.at lists this dataset without any address of a file. Look at the data portal of the publisher or ask there.';
+
 // These files can be queried by a tool of this server, see live/statistik.mjs.
 const STATISTIK = /^https:\/\/data\.statistik\.gv\.at\/data\/OGD_/;
 
 export function createDatasets({ index, lines }, places) {
   const outer = lookup(index.words, index.posts, WEIGHTS.length);
   const inner = lookup(index.inner_words ?? '', index.inner_posts ?? '', INNER.length);
-  const list = wordList([...outer.words, ...onlyIn(inner.words, outer.words)], (word) => outer.has(word) || inner.has(word));
+  const about = lookup(index.about_words ?? '', index.about_posts ?? '', ABOUT.length);
+  const lists = [outer, inner, about];
+  const more = [onlyIn(inner.words, outer.words), onlyIn(onlyIn(about.words, outer.words), inner.words)];
+  const list = wordList([...outer.words, ...more.flat()], (word) => lists.some((l) => l.has(word)));
   const source = {
     find: list.find,
     each(word, hit) {
       outer.each(word, (n, field) => hit(n, WEIGHTS[field]));
       inner.each(word, (n, field) => hit(n, ...INNER[field]));
+      about.each(word, (n, field) => hit(n, ...ABOUT[field]));
     },
   };
   const read = createReader(places, list);
@@ -224,6 +246,7 @@ export function createDatasets({ index, lines }, places) {
       ...(pitfalls ? { pitfalls } : {}),
       files: links.map(([format, url]) => ({ format: format || undefined, url })),
       all_files: files,
+      ...(links.length ? {} : { note: NO_FILE }),
       ...(links.some(([, url]) => STATISTIK.test(url)) ? { live_tools: ['statistics_query'] } : {}),
       page: datasetPage(id),
       ...(query && columns ? { matched_in: matchedIn(columns, query) } : {}),
@@ -258,17 +281,28 @@ export function createDatasets({ index, lines }, places) {
     return out.size ? [...out].slice(0, MAX_MATCHED) : undefined;
   }
 
-  // [{ n, rank, cover, missing, editions }], one per dataset. A year in the question picks the edition.
+  // hits: [{ n, rank, cover, missing, editions, land }], one per dataset. A year in the question picks the edition.
+  // A dataset of Vienna is no answer to a question about Burgenland, so it is not among them. `elsewhere` counts what other
+  // states have instead: Map(land -> datasets that cover the question).
   /** @param {string} query @param {{ entry_id?: string, limit?: number }} [options] */
-  function search(query, { entry_id, limit = 20 } = {}) {
+  function ask(query, { entry_id, limit = 20 } = {}) {
     const { terms, place, placeTerms } = read(query);
     const used = terms.length ? terms : placeTerms;
-    if (!used.length) return [];
+    const elsewhere = new Map();
+    if (!used.length) return { hits: [], elsewhere };
+    const others = new Set();
     const nationwide = !place && /\b(?:osterreich|austria|bundesweit|nationwide)/.test(fold(query));
     const best = new Map();
     for (const [n, hit] of rank(used, source, 5000)) {
       if (entry_id && entry_id !== 'data-gv-at' && index.owners[index.owner[n] - 1] !== entry_id) continue;
       const from = where(n);
+      if (place && from.land !== 'AT' && from.land !== place.land) {
+        if (terms.length && answers(hit) && !others.has(index.group[n])) {
+          others.add(index.group[n]);
+          elsewhere.set(from.land, (elsewhere.get(from.land) ?? 0) + 1);
+        }
+        continue;
+      }
       const value =
         hit.sum *
         hit.share *
@@ -279,7 +313,7 @@ export function createDatasets({ index, lines }, places) {
     }
     const ranked = [...best.values()].sort((a, b) => b.rank - a.rank || a.n - b.n);
     const top = ranked[0]?.rank ?? 0;
-    return ranked
+    const hits = ranked
       .filter((r) => r.rank >= top * 0.35)
       .slice(0, limit)
       .map(({ n, rank: value, hit }) => ({
@@ -290,8 +324,11 @@ export function createDatasets({ index, lines }, places) {
         telling: hit.telling,
         missing: missing(used, hit),
         editions: index.group.lastIndexOf(index.group[n]) - index.group.indexOf(index.group[n]),
+        ...where(n),
       }));
+    return { hits, elsewhere };
   }
+  const search = (query, options) => ask(query, options).hits;
 
-  return { search, row, fileOf, covers: (r) => covered.has(r) };
+  return { ask, search, row, fileOf, covers: (r) => covered.has(r) };
 }

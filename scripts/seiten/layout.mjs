@@ -77,6 +77,9 @@ const NAV = [
 export const VIEWS = [
   ['bausteine', 'Bausteine', 'bausteine/'],
   ['karte', 'Karte', 'atlas/'],
+  ['laender', 'Daten je Bundesland', 'laender/'],
+  ['karte-bauen', 'Eine Karte bauen', 'karte-bauen/'],
+  ['gebaut', 'Gebaut mit offenen Daten', 'gebaut/'],
 ];
 
 // Side pages about the data itself. They are linked from the foot of every page and explained on "Über", not in the menu.

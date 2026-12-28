@@ -6,12 +6,13 @@ import electricity from './live/electricity.mjs';
 import fuel from './live/fuel.mjs';
 import geosphere from './live/geosphere.mjs';
 import ris from './live/ris.mjs';
+import statatlas from './live/statatlas.mjs';
 import statistik from './live/statistik.mjs';
 import wienerLinien from './live/wiener-linien.mjs';
 
 // The order is the one agents see in the list of tools.
 /** @type {{ entry: string, tools: { name: string, description: string, inputSchema: object, run: (args: any, ctx: any) => Promise<any> }[] }[]} */
-const SERVICES = [wienerLinien, geosphere, ris, statistik, electricity, fuel, companies];
+const SERVICES = [wienerLinien, geosphere, ris, statistik, statatlas, electricity, fuel, companies];
 const TOOLS = SERVICES.flatMap((service) => service.tools);
 
 export const LIVE_TOOLS = TOOLS.map(({ name, description, inputSchema }) => ({ name, description, inputSchema }));

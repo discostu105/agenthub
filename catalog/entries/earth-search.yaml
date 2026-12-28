@@ -1,0 +1,46 @@
+id: earth-search
+name: "Earth Search: Satellitenbilder ohne Anmeldung"
+type: api
+summary: "Suche nach Aufnahmen von Sentinel-2, Sentinel-1 und Landsat für jeden Ort in Österreich, nach Tag und Bewölkung. Die Bilder von Sentinel-2 lassen sich ohne Konto laden, auch nur ein kleiner Ausschnitt."
+provider:
+  name: Element 84
+  level: unternehmen
+commercial: false
+international: true
+urls:
+  home: https://element84.com/earth-search/
+  docs: https://earth-search.aws.element84.com/v1
+api:
+  endpoint: https://earth-search.aws.element84.com/v1/search
+  test: https://earth-search.aws.element84.com/v1/search?collections=sentinel-2-l2a&bbox=16.2,48.1,16.5,48.3&limit=1
+  note: "bbox ist West, Süd, Ost, Nord. Ohne Schlüssel."
+  evidence:
+    kind: official
+    url: https://element84.com/earth-search/
+access:
+  auth: none
+  license: "Bilder frei nutzbar, siehe Sentinel Legal Notice"
+  formats:
+    - JSON
+    - GeoTIFF
+region: AT
+tags:
+  - satellitenbilder
+  - geodaten
+  - umwelt
+keywords:
+  - satellitenbild
+  - satellite imagery
+  - sentinel-2
+  - landsat
+  - luftbild
+  - fernerkundung
+  - remote sensing
+  - stac
+  - ndvi
+  - oberflächentemperatur
+  - hitze
+provenance:
+  source: seed
+  generated: llm
+  added: 2026-12-28

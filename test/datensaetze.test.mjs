@@ -8,6 +8,7 @@ import { parquetReadObjects } from 'hyparquet';
 import {
   COLUMNS,
   day,
+  downloadUrl,
   filesOf,
   formatName,
   kindOf,
@@ -83,9 +84,23 @@ test('Index: die Datei mit den Daten ist keine Codeliste und kein Beiwerk, und g
   assert.equal(pick(['a.pdf', 'PDF'], ['karte', 'WMS'], ['a.geojson', 'GEOJSON']), 'a.geojson');
   assert.equal(pick(['a.shx', 'SHX'], ['a.shp', 'SHP']), 'a.shp');
   assert.equal(pick(['a.pdf', 'PDF'], ['bild.png', 'PNG']), 'a.pdf', 'ein Dokument ist besser als nichts');
-  assert.equal(pick(['2024.csv', 'CSV'], ['2025.csv', 'CSV']), null, 'zwei gleichwertige Dateien: keine Antwort');
+  assert.equal(pick(['nord.csv', 'CSV'], ['sued.csv', 'CSV']), null, 'zwei gleichwertige Dateien: keine Antwort');
+  assert.equal(pick(['x-2024.csv', 'CSV'], ['x-2025.csv', 'CSV']), 'x-2025.csv', 'sonst gleich: das neueste Jahr');
+  const wfs = (more) => `https://x.at/ows?service=WFS&request=GetFeature&typeName=a${more}`;
+  assert.equal(pick(['https://x.at/ows?request=GetMap&format=kml', 'KML'], [wfs('&outputFormat=json'), 'JSON']), wfs('&outputFormat=json'));
+  assert.equal(pick([wfs('&srsName=EPSG:31256'), 'JSON'], [wfs('&srsName=EPSG:4326'), 'JSON']), wfs('&srsName=EPSG:4326'));
   assert.equal(pick(['nord.zip', 'ZIP'], ['sued.zip', 'ZIP'], ['alles.csv', 'CSV']), 'alles.csv');
   assert.equal(pick(), null);
+});
+
+test('Index: Links liefern die ganze Datei und nicht ihre Seite oder Vorschau', () => {
+  const share = 'https://docs.umweltbundesamt.at/s/ZdGiSED8GGiqz73';
+  assert.equal(downloadUrl(share), `${share}/download`);
+  assert.equal(downloadUrl(`${share}/download`), `${share}/download`);
+  const vienna = 'https://data.wien.gv.at/daten/geo?request=GetFeature&typeName=ogdwien:X';
+  assert.equal(downloadUrl(`${vienna}&maxFeatures=5&outputFormat=json`), `${vienna}&outputFormat=json`);
+  assert.equal(downloadUrl(`${vienna}&maxFeatures=5`), vienna);
+  assert.equal(downloadUrl(`${vienna}&maxFeatures=1000000`), `${vienna}&maxFeatures=1000000`);
 });
 
 test('Index: jede Zeile sagt, wohin sie führt', () => {

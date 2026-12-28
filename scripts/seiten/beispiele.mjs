@@ -296,7 +296,8 @@ export function exampleIndex(pages) {
       body: section(
         'alle',
         'Fragen und Antworten',
-        `<ul class="examples">${pages.map((p) => `<li><a href="${p.id}/"><b>${p.title}</b><span>${p.short}</span></a></li>`).join('')}</ul>`,
+        `<ul class="examples">${pages.map((p) => `<li><a href="${p.id}/"><b>${p.title}</b><span>${p.short}</span></a></li>`).join('')}</ul>
+<p>Du willst selbst etwas bauen? Unter <a href="../karte-bauen/">Eine Karte von Österreich bauen</a> gibt es Programme zum Mitnehmen, unter <a href="../gebaut/">Gebaut mit offenen Daten</a> Anwendungen als Vorbild.</p>`,
       ),
     }),
   });

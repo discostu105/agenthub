@@ -84,12 +84,53 @@ const DESCRIBES = (f) => /^https?:\/\/[^/]+\.gemeindecloud\.at\//i.test(f.url) &
 const PACKED = (f) => /^https?:\/\/ifg\.datenservices\.gv\.at\//i.test(f.url) && f.format === 'ZIP';
 const isData = (f) => Boolean(f.format) && !READING.has(f.format) && !PACKED(f);
 const ownFiles = (files) => files.filter((f) => !CODE_LIST.test(f.url) && !PARTS.has(f.format) && !DESCRIBES(f));
-// Several files of one format are several parts or years. Picking one of them would be a guess, so there is no answer then.
-export function mainFile(files) {
-  const own = ownFiles(files);
-  const choice = own.some(isData) ? own.filter(isData) : own;
-  return choice.find((f) => choice.filter((g) => g.format === f.format).length === 1)?.url ?? null;
+// Addresses that answer with a picture of a map or with a description of the service. The portal lists them as KML, XML or
+// JSON, but whoever opens one of them as data gets no data.
+const ONLY_SHOWS =
+  /[?&]request=(?:GetMap|GetCapabilities|GetLegendGraphic|GetFeatureInfo|DescribeFeatureType)\b|\/wms\/(?:kml|reflect)\b|\/atom\/describe\b/i;
+const showsOnly = (f) => ONLY_SHOWS.test(f.url);
+// The coordinates every program understands. Some publishers offer one file per coordinate system.
+const WGS84 = /EPSG(?::|%3A|_)*4326(?!\d)|CRS84/i;
+const PROJECTION = /EPSG(?::|%3A|_)*\d+/gi;
+// The same data packed in several formats. The first one is the easiest to open.
+const PACKED_AS = /[._](gpkg|geojson|csv|shp|shapefile|gml|fgeodb)(?=\.zip$)/i;
+const EASIEST = ['gpkg', 'geojson', 'csv', 'shp', 'shapefile', 'gml', 'fgeodb'];
+const YEAR = /(?<!\d)(?:19|20)\d\d(?!\d)/g;
+
+// One file out of several of the same format, if they differ in nothing but the coordinate system, the format inside the
+// ZIP file or the year.
+function oneOf(files) {
+  if (files.length === 1) return files[0];
+  const alike = (pattern) => new Set(files.map((f) => f.url.replace(pattern, '#'))).size === 1;
+  if (alike(PROJECTION)) return files.find((f) => WGS84.test(f.url)) ?? null;
+  if (alike(PACKED_AS)) {
+    const ease = (f) => EASIEST.indexOf(PACKED_AS.exec(f.url)[1].toLowerCase());
+    return files.toSorted((a, b) => ease(a) - ease(b))[0];
+  }
+  if (!alike(YEAR)) return null;
+  const newest = (f) => Math.max(...f.url.match(YEAR).map(Number));
+  const [first, second] = files.toSorted((a, b) => newest(b) - newest(a));
+  return newest(first) > newest(second) ? first : null;
 }
+
+// Several files of one format are several parts or years. Where neither the year nor the coordinates tell them apart,
+// picking one of them would be a guess, so there is no answer then.
+export function mainFile(files) {
+  const own = ownFiles([...new Map(files.map((f) => [downloadUrl(f.url), { ...f, url: downloadUrl(f.url) }])).values()]);
+  const choice = own.some(isData) ? own.filter((f) => isData(f) && !showsOnly(f)) : own;
+  for (const { format } of choice) {
+    const file = oneOf(choice.filter((f) => f.format === format));
+    if (file) return file.url;
+  }
+  return null;
+}
+
+// A shared file in a Nextcloud opens as a web page. With /download at the end the same address delivers the file.
+const SHARED_FILE = /^https?:\/\/(?:[\w.-]*cloud\.[\w.-]+|docs\.umweltbundesamt\.at)(?:\/[\w.-]+)*\/s\/[A-Za-z0-9]{15}$/;
+// Vienna's links stop after five features without saying so. That is a preview, and the address without the limit has all of
+// them. High limits stay: they are there because the server would otherwise deliver fewer.
+const PREVIEW_LIMIT = /&maxFeatures=\d(?=&|$)/i;
+export const downloadUrl = (url) => (SHARED_FILE.test(url) ? `${url}/download` : url.replace(PREVIEW_LIMIT, ''));
 
 // What a row leads to. Most rows are budgets, and many others have a document but no data.
 const BUDGET = /^(?:Rechnungsabschluss|Voranschlag) /;
@@ -133,7 +174,7 @@ export const COLUMNS = [
   ['veroeffentlicht', 'date', 'Veröffentlicht am, oft leer'],
   ['geaendert', 'date', 'Zuletzt geändert am'],
   ['lizenz', 'text', 'Adresse der Lizenz, bei Creative Commons vereinheitlicht'],
-  ['daten_url', 'text', 'Die Datei mit den eigentlichen Daten. Leer, wenn mehrere infrage kommen'],
+  ['daten_url', 'text', 'Die Datei mit den eigentlichen Daten, keine Kartenbilder. Leer, wenn mehrere infrage kommen'],
   ['links', 'list', 'Alle Adressen'],
   ['formate', 'list', 'Format zu jeder Adresse, in derselben Reihenfolge'],
   ['links_tot', 'bool', 'Wahr, wenn alle Adressen auf Server zeigen, die es nicht gibt'],
@@ -191,17 +232,40 @@ const NOTICES = /^Preiskundmachung|^Kundmachung des|^Metadatensatz zur Kerndaten
 export function bestLinks(files, main = mainFile(files)) {
   const own = ownFiles(files);
   const useful = own.filter((f) => isData(f) || isService(f));
+  // What delivers data comes before what only shows or describes it.
+  const deliver = useful.filter((f) => !showsOnly(f));
   const seen = new Set();
-  return [...useful.filter((f) => f.url === main), ...useful.filter((f) => f.format), ...useful, ...own]
+  return [...useful.filter((f) => downloadUrl(f.url) === main), ...deliver.filter((f) => f.format), ...useful, ...own]
     .filter((f) => !seen.has(f.format) && seen.add(f.format))
-    .slice(0, MAX_LINKS);
+    .slice(0, MAX_LINKS)
+    .map((f) => ({ ...f, url: downloadUrl(f.url) }));
+}
+
+// Some datasets are listed without any address. They are worth knowing, because the publisher has the file, but most rows
+// without one are contracts, minutes and reports. What the states and Vienna bring in from their own data portals is data.
+const DATA_PORTALS = /^(?:harvest-|l\d+$)/;
+const PAPERS = /Studie|Befragung|Möglichkeiten|Kundmachung|Piktogramme|^Umsetzung und Vollzug/;
+const lacksFile = (row) => row.art === 'ohne_link' && row.land && DATA_PORTALS.test(row.katalog ?? '') && !PAPERS.test(row.titel);
+
+// The beginning of the description, for the search and as a hint what the dataset holds. It ends with a whole word and
+// carries no addresses. What only repeats the title is left out.
+const MAX_ABOUT = 280;
+export function aboutText(text, title) {
+  const plain = clean(text, 2000)
+    .replace(/!?\[([^\]]*)\]\([^)]*\)/g, '$1')
+    .replace(/https?:\/\/\S+/g, '')
+    .replace(/[*_#`]+/g, '')
+    .replace(/\s+/g, ' ')
+    .trim();
+  const short = plain.length > MAX_ABOUT ? `${plain.slice(0, MAX_ABOUT).replace(/\s+\S*$/, '')} …` : plain;
+  return short.length < 15 || String(title).startsWith(short) ? undefined : short;
 }
 
 // One row of the index in the short form the search needs, or null if it leads to no data.
 export function searchRow(row) {
   const files = row.links.map((url, i) => ({ url, format: row.formate[i] ?? null }));
-  if (!row.titel || row.links_tot || row.art === 'budget' || NOTICES.test(row.titel) || !(row.art === 'daten' || files.some(isService)))
-    return null;
+  if (!row.titel || row.links_tot || row.art === 'budget' || NOTICES.test(row.titel)) return null;
+  if (!(row.art === 'daten' || files.some(isService) || lacksFile(row))) return null;
   const links = bestLinks(files, row.daten_url);
   return {
     id: row.id,
@@ -214,6 +278,7 @@ export function searchRow(row) {
     keywords: row.schlagwoerter.filter((k) => k.length <= 40 && !EMPTY_KEYWORDS.test(k)).slice(0, 12),
     links: links.map((f) => [f.format ?? '', f.url]),
     files: files.length > links.length ? files.length : undefined,
+    about: aboutText(row.beschreibung, row.titel),
   };
 }
 

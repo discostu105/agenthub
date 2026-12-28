@@ -1,0 +1,40 @@
+id: statistik-austria-gemeindetabellen
+name: "Statistik Austria: Tabellen je Gemeinde und Bezirk"
+type: data-service
+summary: "Vier ODS-Tabellen, die es nicht als offene Daten gibt: Baugrundstückspreise je Gemeinde, Geburten- und Wanderungsbilanz je Gemeinde, Erwerbstätige und Pendler je Gemeinde, Einkommen aus der Lohnsteuer je Bezirk."
+provider:
+  name: Statistik Austria
+  level: bund
+commercial: false
+urls:
+  home: https://www.statistik.at/statistiken
+access:
+  auth: none
+  license: Nutzung mit Quellenangabe, siehe Impressum
+  formats:
+    - ODS
+region: AT
+tags:
+  - statistik
+  - gemeinden
+  - bevölkerung
+  - arbeitsmarkt
+  - wohnen
+keywords:
+  - baugrundstückspreise
+  - grundstückspreise
+  - geburtenbilanz
+  - wanderungsbilanz
+  - zuzug
+  - abgestimmte erwerbsstatistik
+  - erwerbstätige
+  - pendler
+  - einkommen
+  - lohnsteuerstatistik
+  - land prices
+  - migration balance
+  - commuters
+provenance:
+  source: seed
+  generated: llm
+  added: 2026-12-28
