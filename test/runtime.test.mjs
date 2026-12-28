@@ -296,7 +296,8 @@ test('Workers runtime: the budget for road distances counts over all visitors', 
   // The same way again costs nothing.
   assert.deepEqual([await call(47), await call(47)], [1.5, 1.5]);
   assert.equal(asked, 1);
-  const more = await Promise.all([47.1, 47.2, 47.3, 47.4, 47.5, 47.6].map(call));
-  assert.equal(more.filter((km) => km === 1.5).length, 4);
-  assert.equal(asked, 5);
+  const more = await Promise.all([47.1, 47.2, 47.3].map(call));
+  // One waits for its turn, the others get the straight line.
+  assert.equal(more.filter((km) => km === 1.5).length, 1);
+  assert.equal(asked, 2);
 });

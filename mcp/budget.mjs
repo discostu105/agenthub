@@ -9,7 +9,8 @@ const DAY_MS = 24 * 60 * MINUTE_MS;
 // Nobody can say which of the two an assistant is, so both count here, at half of what is allowed.
 // The share per sender keeps one of them from using up the day for all. It is not smaller because the users of a hosted
 // assistant come from few addresses.
-export const ROUTING = { perMinute: 5, perDay: 500, gap: 1000, senderPerMinute: 3, senderPerDay: 100 };
+// The gap is half the time limit of a request (live/strecke.mjs), so no more than the two allowed connections are open.
+export const ROUTING = { perMinute: 5, perDay: 500, gap: 5000, senderPerMinute: 3, senderPerDay: 100 };
 
 export class Budget {
   constructor(ctx) {
@@ -39,6 +40,8 @@ export class Budget {
     const own = this.sql.exec(`${counts} WHERE who = ?`, now - MINUTE_MS, who).one();
     if (own.day >= senderPerDay || own.minute >= senderPerMinute) return null;
     const at = Math.max(now, (all.last ?? 0) + gap);
+    // One request may wait, a queue may not: nobody should wait longer than for the straight line and a later try.
+    if (at - now > gap) return null;
     this.sql.exec('INSERT INTO asked VALUES (?, ?)', at, who);
     return at - now;
   }

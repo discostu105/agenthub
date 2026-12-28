@@ -5,6 +5,8 @@ import { MINUTE, cache, keep, load, round } from './shared.mjs';
 
 const TABLE = 'https://routing.openstreetmap.de/routed-car/table/v1/driving/';
 const DAY = 24 * 60 * MINUTE;
+// Usually it answers at once, but at times it took 8.5 seconds for the same question (29 December 2026).
+const PATIENCE = 10000;
 const HEADERS = { 'user-agent': 'agenthub.at/1.0 (+https://agenthub.at/impressum/)', referer: 'https://agenthub.at/' };
 
 export const ROAD_CREDIT = {
@@ -45,7 +47,15 @@ async function table(url, size, ctx) {
   const wait = await ctx.routing?.();
   if (typeof wait !== 'number') throw new Error('No request to the routing service is left right now.');
   if (wait) await new Promise((resolve) => setTimeout(resolve, wait));
-  const body = await load(url, { ...ctx, ttl: 0, store: false, retry: false, headers: HEADERS, timeout: 4000, what: 'FOSSGIS routing' });
+  const body = await load(url, {
+    ...ctx,
+    ttl: 0,
+    store: false,
+    retry: false,
+    headers: HEADERS,
+    timeout: PATIENCE,
+    what: 'FOSSGIS routing',
+  });
   const [distances, durations] = [body?.distances?.[0], body?.durations?.[0]];
   // The first value is the way from the start to itself.
   if (body?.code !== 'Ok' || distances?.length !== size + 1 || durations?.length !== size + 1)

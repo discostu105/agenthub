@@ -14,12 +14,13 @@ function store() {
   };
 }
 
-test('budget: one per second, a limit per minute and one per day', () => {
+test('budget: a gap between two, a limit per minute and one per day', () => {
   const budget = new Budget({ storage: { sql: store() } });
   const limits = { perMinute: 3, perDay: 5, gap: 1000, senderPerMinute: 9, senderPerDay: 9 };
   const start = Date.parse('2026-12-29T10:00:00Z');
   const take = (seconds) => budget.take(start + seconds * 1000, 'a', limits);
-  assert.deepEqual([take(0), take(0), take(0), take(0)], [0, 1000, 2000, null]);
+  // One may wait for its turn, the next is sent away.
+  assert.deepEqual([take(0), take(0), take(0), take(2), take(3)], [0, 1000, null, 0, null]);
   assert.equal(take(59), null);
   assert.deepEqual([take(70), take(80), take(300)], [0, 0, null]);
   // A day later the first ones no longer count.
