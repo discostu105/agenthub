@@ -142,12 +142,14 @@ Ohne MCP geht dieselbe Suche mit `GET /api/v1/search?q=…` (`type`, `auth`, `li
 | `statistics_query` | Statistik Austria | Zahlen aus einem Datensatz: gefiltert, aufgegliedert und mit Namen statt Codes |
 | `atlas_query` | Statistik Austria | Zahlen je Gemeinde, Bezirk oder Land aus den Karten des STATatlas, etwa Einkommen, Pendler und Grundstückspreise |
 | `electricity_prices` | Energy-Charts, ersatzweise aWATTar | Börsenstrompreis je Stunde für heute, morgen oder einen vergangenen Tag, dazu die günstigsten Stunden am Stück |
-| `fuel_prices` | E-Control | Spritpreise rund um einen Punkt, günstigste zuerst |
+| `fuel_prices` | E-Control | Spritpreise rund um einen Punkt, günstigste zuerst, mit nächster Öffnungszeit; auf Wunsch, ob sich ein Umweg auszahlt |
 | `company_lookup` | GLEIF | Firma nach Name oder Firmenbuchnummer, nur Unternehmen mit LEI |
 
 `statistics_query` (`mcp/live/statistik.mjs`) liest jeden Datensatz der Statistik Austria bis 2 MB, das sind gut vier von fünf. Bei größeren nennt es Spalten, Adresse und eine Abfrage für DuckDB.
 
 `atlas_query` (`mcp/live/statatlas.mjs`) nutzt die Schnittstelle, mit der der Atlas selbst seine Karten zeichnet. Sie ist nicht dokumentiert und kann sich ändern, deshalb wird jede Antwort geprüft. Die Liste der Karten für die Suche holt `scripts/statatlas.mjs`.
+
+`fuel_prices` kennt nur die Luftlinie, die E-Control mitliefert. Mit Tankmenge und Verbrauch rechnet es deshalb Grenzwerte aus: was die Fahrt mindestens kostet, was höchstens übrig bleibt und wie viele zusätzliche Straßenkilometer sich noch auszahlen. Öffnungszeiten gelten auch an Feiertagen (`mcp/feiertage.mjs`). Fehlen sie oder widersprechen sie der Angabe „offen“, nennt es keine Zeit.
 
 Für `statistics_query` gilt:
 

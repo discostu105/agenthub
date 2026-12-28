@@ -4,6 +4,7 @@ import { handleRpc } from '../mcp/worker.mjs';
 import { LIVE_TOOLS } from '../mcp/live.mjs';
 import { registerNumbers } from '../mcp/live/companies.mjs';
 import { shapePrices } from '../mcp/live/electricity.mjs';
+import { nextChange } from '../mcp/live/fuel.mjs';
 import { nearestStation, shapeForecast } from '../mcp/live/geosphere.mjs';
 import { shapeRisHit, htmlToText } from '../mcp/live/ris.mjs';
 import { clearLiveCache } from '../mcp/live/shared.mjs';
@@ -495,6 +496,79 @@ test('fuel_prices: cheapest first, stations without price last', async () => {
   assert.equal(body.stations[0].address, 'Weg 1, 8020 Graz');
   assert.match((await ask('fuel_prices', { lat: 47, lon: 15, fuel: 'kerosin' }, () => assert.fail())).error, /fuel must be one of/);
   assert.match((await ask('fuel_prices', { lat: 52.5, lon: 13.4 }, () => assert.fail())).error, /outside Austria/);
+});
+
+const hours = (weekday, saturday, sunday, holiday) =>
+  Object.entries({ MO: weekday, DI: weekday, MI: weekday, DO: weekday, FR: weekday, SA: saturday, SO: sunday, FE: holiday })
+    .filter(([, span]) => span)
+    .map(([day, span]) => ({ day, from: span.split('-')[0], to: span.split('-')[1] }));
+
+test('fuel_prices: next opening and closing time, holidays included', () => {
+  const shop = hours('06:00-22:00', '07:00-20:00', '08:00-18:00', '09:00-12:00');
+  const at = (time) => new Date(time);
+  // Monday 21 December 2026, 13:00 in Vienna.
+  assert.deepEqual(nextChange(shop, true, at('2026-12-21T12:00:00Z')), { closes: '2026-12-21 22:00' });
+  assert.deepEqual(nextChange(shop, false, at('2026-12-21T22:30:00Z')), { opens: '2026-12-22 06:00' });
+  // The 25th is a Friday and a holiday, Easter Monday 2027 is 29 March.
+  assert.deepEqual(nextChange(shop, false, at('2026-12-24T22:00:00Z')), { opens: '2026-12-25 09:00' });
+  assert.deepEqual(nextChange(shop, false, at('2027-03-28T19:00:00Z')), { opens: '2027-03-29 09:00' });
+  // Summer time starts on 28 March 2027: wall-clock times stay right.
+  assert.deepEqual(nextChange(shop, false, at('2027-03-27T21:00:00Z')), { opens: '2027-03-28 08:00' });
+  // 00:00 to 00:00 means closed all day.
+  const closedWeekend = hours('07:00-19:00', '00:00-00:00', '00:00-00:00', '00:00-00:00');
+  assert.deepEqual(nextChange(closedWeekend, false, at('2026-12-24T20:00:00Z')), { opens: '2026-12-28 07:00' });
+  // Without holiday hours nothing is claimed about the time after a holiday.
+  const noHoliday = hours('06:00-22:00', '07:00-22:00', '08:00-22:00');
+  assert.deepEqual(nextChange(noHoliday, false, at('2026-12-24T22:00:00Z')), {});
+  assert.deepEqual(nextChange(noHoliday, true, at('2026-12-24T12:00:00Z')), { closes: '2026-12-24 22:00' });
+  // Hours that touch at midnight are one stretch, also when they end at 23:59.
+  assert.deepEqual(nextChange(hours('00:00-24:00', '00:00-22:00', '08:00-20:00', '00:00-24:00'), true, at('2026-12-21T12:00:00Z')), {
+    closes: '2026-12-27 00:00',
+  });
+  assert.deepEqual(nextChange(hours('00:00-23:59', '00:00-23:59', '00:00-23:59', '00:00-23:59'), true, at('2026-12-21T12:00:00Z')), {
+    always_open: true,
+  });
+  // Hours past midnight belong to the day before.
+  const late = hours('18:00-02:00', '18:00-02:00', '18:00-02:00', '18:00-02:00');
+  assert.deepEqual(nextChange(late, true, at('2026-12-22T00:30:00Z')), { closes: '2026-12-22 02:00' });
+  // Contradicting or missing hours say nothing.
+  assert.deepEqual(nextChange(shop, false, at('2026-12-21T12:00:00Z')), {});
+  assert.deepEqual(nextChange(undefined, false, at('2026-12-21T12:00:00Z')), {});
+});
+
+test('fuel_prices: does the detour pay off', async () => {
+  const station = (name, amount, distance, open = true) => ({
+    name,
+    open,
+    distance,
+    location: { address: 'Weg 1', postalCode: '8020', city: 'Graz' },
+    openingHours: hours('06:00-22:00', '06:00-22:00', '06:00-22:00', '06:00-22:00'),
+    prices: amount ? [{ fuelType: 'DIE', amount }] : [],
+  });
+  const answer = () =>
+    Response.json([station('nah', 1.7, 1), station('fern', 1.6, 10), station('zu', 1.5, 0.5, false), station('ohne', 0, 0.2)]);
+  const where = { lat: 47, lon: 15 };
+  const { body } = await ask('fuel_prices', { ...where, fill_amount: 50, consumption_per_100km: 5 }, answer);
+  const cost = Object.fromEntries(body.stations.map((s) => [s.name, s.cost]));
+  assert.deepEqual(cost.nah, { fill: 85, saved_on_fill: 0, drive_at_least: 0.17 });
+  assert.deepEqual(cost.fern, {
+    fill: 80,
+    saved_on_fill: 5,
+    drive_at_least: 1.6,
+    left_after_drive_at_most: 3.4,
+    pays_off_below_extra_km: 62.5,
+  });
+  assert.equal(cost.ohne, undefined);
+  assert.match(body.cost_note, /compared with nah, Weg 1, 8020 Graz, the nearest open station/);
+  assert.equal(body.stations.find((s) => s.name === 'nah').closes, '2026-12-21 22:00');
+  assert.match(body.hours_note, /Vienna/);
+
+  const fillOnly = await ask('fuel_prices', { ...where, fill_amount: 50 }, answer);
+  assert.deepEqual(fillOnly.body.stations.find((s) => s.name === 'fern').cost, { fill: 80, saved_on_fill: 5 });
+  const plain = await ask('fuel_prices', where, answer);
+  assert.ok(!plain.body.cost_note && plain.body.stations.every((s) => !s.cost));
+  assert.match((await ask('fuel_prices', { ...where, consumption_per_100km: 5 }, () => assert.fail())).error, /needs fill_amount/);
+  assert.match((await ask('fuel_prices', { ...where, fill_amount: -1 }, () => assert.fail())).error, /fill_amount must be/);
 });
 
 test('company_lookup: register numbers, names, no hit', async () => {
