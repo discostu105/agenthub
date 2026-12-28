@@ -302,7 +302,13 @@ test('MCP worker serves the site from assets and reads the catalog from them', a
   assert.deepEqual(asked.slice(0, 3), ['/', '/api/v1/search-index.json', '/api/v1/resources.json']);
   assert.deepEqual(
     asked.slice(3),
-    ['/api/v1/datensatzsuche.json', '/api/v1/datensatzsuche.ndjson', '/api/v1/laenderthemen.json'],
+    [
+      '/api/v1/datensatzsuche.json',
+      '/api/v1/datensatzsuche.ndjson',
+      '/api/v1/laenderthemen.json',
+      '/api/v1/wegweiser.json',
+      '/api/v1/osm/index.json',
+    ],
     'missing dataset files do not break the search',
   );
   const plain = await (await worker.fetch(new Request('https://x/api/v1/search?q=rain&auth=none'), { ASSETS })).json();

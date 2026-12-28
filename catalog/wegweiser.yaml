@@ -1,0 +1,32 @@
+# Seiten von uns, die eine Frage besser beantworten als eine Liste von Quellen. Die Suche nennt sie im Feld guides.
+# search: Gruppen von Wortanfängen, klein und ohne Umlaute. Aus jeder Gruppe muss ein Wort in der Frage stehen.
+- title: Eine Karte von Österreich bauen
+  url: https://agenthub.at/karte-bauen/
+  gives: "Starter kit for a map of Austria: five small programs that load municipal boundaries, population, buildings with height, terrain and the timetable, and a page that shows them in 3D. Lists the known pitfalls."
+  files: [grenzen.py, einwohner.py, gebaeude.py, gelaende.py, fahrplan.py, karte.html]
+  search:
+    - [karte, landkarte, osterreichkarte, webkarte, map, webmap, "3d", maplibre, leaflet, three, choropleth]
+    - [osterreich, austria, bau, build, erstell, create, make, mach, zeichn, programmier, starter, vorlage, template, gemeindegrenz, gelande, terrain, relief, visuali, choropleth]
+- title: Trinkbrunnen je Einwohner in Wien
+  url: https://agenthub.at/beispiele/trinkbrunnen/
+  gives: "Worked example: joins a map layer of Vienna with the population per district, with program and pitfalls."
+  search:
+    - [trinkbrunn, drinking]
+- title: Hitzetage in Linz seit 1931
+  url: https://agenthub.at/beispiele/hitzetage/
+  gives: "Worked example: loads a long series of daily temperatures from GeoSphere Austria with one call and counts hot days."
+  search:
+    - [hitzetag, tropentag, klimareih, messreih, zeitreih, hot, heat, historisch, historical, seit, since, trend]
+    - [hitz, hitzetag, temperatur, temperature, klima, climate, wetter, weather, hot, frost]
+- title: Wie viele Kinder in die Schule kommen
+  url: https://agenthub.at/beispiele/erste-klasse/
+  gives: "Worked example: joins two datasets of Statistik Austria by municipality code to look five years ahead."
+  search:
+    - [schulkind, schulanfang, schulerzahl, erstklass, schule, kinder, pupils, children, school]
+    - [prognos, voraus, erwart, forecast, projection, gemeinde, municipal]
+- title: Verordnungen einer Gemeinde vergleichen
+  url: https://agenthub.at/beispiele/verordnungen/
+  gives: "Worked example: finds the ordinances of a municipality in RIS and compares old and new fees."
+  search:
+    - [verordnung, gebuhr, abgabe, tarif, ordinance, fee, fees]
+    - [gemeinde, municipal, kanal, wasser, mull, sewage, water, waste]

@@ -1,0 +1,141 @@
+# Arten von Orten, die `npm run osm-orte` einmal pro Woche für ganz Österreich aus OpenStreetMap holt. Von Hand gepflegt.
+# filter: Bedingungen der Overpass-API, jede Zeile eine Möglichkeit. tags: Merkmale, die zusätzlich zu Name und Adresse bleiben.
+# search: Wortanfänge, klein und ohne Umlaute. public: true lässt weg, was als privat eingetragen ist.
+# note: was man über diese Art wissen muss, auf Englisch, weil es in der Antwort des Tools steht.
+- id: apotheken
+  title: Apotheken
+  filter: ['["amenity"="pharmacy"]']
+  search: [apothek, pharmac, chemist]
+- id: aerzte
+  title: Ärztinnen und Ärzte
+  filter: ['["amenity"="doctors"]']
+  tags: ["healthcare:speciality"]
+  search: [arzt, hausarzt, kinderarzt, facharzt, ordination, doctor, physician]
+  note: "Many practices are missing in OpenStreetMap. The lists of the medical chambers are the complete source."
+- id: zahnaerzte
+  title: Zahnärztinnen und Zahnärzte
+  filter: ['["amenity"="dentist"]']
+  search: [zahnarzt, dentist]
+  note: "Many practices are missing in OpenStreetMap."
+- id: spitaeler
+  title: Krankenhäuser
+  filter: ['["amenity"="hospital"]']
+  tags: [emergency, beds]
+  search: [spital, spitaler, krankenhaus, krankenhauser, klinik, hospital]
+  note: "Some outpatient clinics are entered as hospitals."
+- id: schulen
+  title: Schulen
+  filter: ['["amenity"="school"]']
+  tags: ["isced:level", school]
+  search: [schule, volksschule, mittelschule, gymnasium, gymnasien, school]
+  note: "Several schools in one building may be one entry, or the other way round."
+- id: kindergaerten
+  title: Kindergärten und Krippen
+  filter: ['["amenity"="kindergarten"]', '["amenity"="childcare"]']
+  search: [kindergart, kinderkripp, kinderbetreuung, krabbelstub, childcare, nurser]
+- id: hochschulen
+  title: Universitäten und Hochschulen
+  filter: ['["amenity"="university"]', '["amenity"="college"]']
+  search: [universitat, hochschul, fachhochschul, universit, college]
+  note: "A university with several sites has one entry per site."
+- id: bibliotheken
+  title: Bibliotheken
+  filter: ['["amenity"="library"]']
+  search: [bibliothek, bucherei, librar]
+- id: museen
+  title: Museen
+  filter: ['["tourism"="museum"]']
+  search: [museum, museen]
+- id: burgen
+  title: Burgen, Schlösser und Ruinen
+  filter: ['["historic"="castle"]']
+  tags: [castle_type, ruins]
+  search: [burgen, burgruine, schloss, schlosser, castle]
+- id: windraeder
+  title: Windräder
+  filter: ['["power"="generator"]["generator:source"="wind"]']
+  tags: ["generator:output:electricity", "height:hub", "rotor:diameter", manufacturer, model, start_date]
+  search: [windrad, windkraft, windpark, windenergieanlage, wind turbine, wind farm]
+  note: "Includes small turbines on private plots. generator:output:electricity is the rated power."
+- id: lifte
+  title: Seilbahnen und Skilifte
+  filter: ['["aerialway"~"^(cable_car|gondola|mixed_lift|chair_lift|drag_lift|t-bar|j-bar|platter|rope_tow|magic_carpet)$"]']
+  tags: [aerialway, "aerialway:capacity", "aerialway:occupancy", "aerialway:duration"]
+  search: [seilbahn, skilift, schilift, lift, sessellift, gondel, bergbahn, skigebiet, schigebiet, ski lift, cable car, ski resort]
+  note: "The coordinates are the middle of the line. A lift drawn in several sections has several entries."
+- id: huetten
+  title: Berghütten und Biwaks
+  filter: ['["tourism"="alpine_hut"]', '["tourism"="wilderness_hut"]']
+  tags: [ele, capacity, tourism]
+  search: [berghutt, schutzhutt, almhutt, alpenvereinshutt, biwak, alpine hut, mountain hut]
+- id: gipfel
+  title: Gipfel mit Namen
+  filter: ['["natural"="peak"]["name"]']
+  tags: [ele, prominence, "summit:cross"]
+  search: [gipfel, berggipfel, summit, mountain peak]
+- id: campingplaetze
+  title: Campingplätze
+  filter: ['["tourism"="camp_site"]']
+  tags: [capacity]
+  public: true
+  search: [camping, campsite]
+- id: bahnhoefe
+  title: Bahnhöfe und Haltestellen der Bahn
+  filter: ['["railway"~"^(station|halt)$"]["station"!="subway"]']
+  tags: [railway, uic_ref, "railway:ref"]
+  search: [bahnhof, bahnhofe, bahnstation, train station, railway station]
+  note: "Includes tourist and closed-season railways."
+- id: ladestellen
+  title: Ladestellen für Elektroautos
+  filter: ['["amenity"="charging_station"]']
+  tags: [capacity, "charging_station:output", network]
+  search: [ladestell, ladesaul, ladestation, e-tankstell, charging station, ev charg]
+  note: "The official register is the one of E-Control, see the catalog entry e-control-ladestellen."
+- id: tankstellen
+  title: Tankstellen
+  filter: ['["amenity"="fuel"]']
+  tags: [brand]
+  search: [tankstell, petrol station, gas station, fuel station]
+  note: "Prices come from the tool fuel_prices."
+- id: supermaerkte
+  title: Supermärkte
+  filter: ['["shop"="supermarket"]']
+  tags: [brand]
+  search: [supermarkt, supermarkte, supermarket, lebensmittelhand]
+- id: trinkbrunnen
+  title: Trinkbrunnen
+  filter: ['["amenity"="drinking_water"]']
+  public: true
+  search: [trinkbrunn, trinkwasserbrunn, drinking fountain, drinking water]
+- id: toiletten
+  title: Öffentliche Toiletten
+  filter: ['["amenity"="toilets"]']
+  tags: [fee]
+  public: true
+  search: [toilett, offentliche wc, public toilet, restroom]
+- id: spielplaetze
+  title: Spielplätze
+  filter: ['["leisure"="playground"]']
+  public: true
+  search: [spielplatz, spielplatze, playground]
+- id: baeder
+  title: Freibäder, Badeplätze und Erlebnisbäder
+  filter: ['["leisure"="water_park"]', '["leisure"="bathing_place"]', '["leisure"="sports_centre"]["sport"="swimming"]', '["leisure"="swimming_area"]']
+  tags: [leisure, fee]
+  public: true
+  search: [freibad, freibader, hallenbad, hallenbader, schwimmbad, schwimmbader, badeplatz, badeplatze, swimming pool, public pool]
+- id: feuerwehren
+  title: Feuerwehren
+  filter: ['["amenity"="fire_station"]']
+  search: [feuerwehr, fire station, fire brigade]
+- id: kirchen
+  title: Kirchen und andere Gebetsorte
+  filter: ['["amenity"="place_of_worship"]']
+  tags: [religion, denomination]
+  search: [kirche, kapelle, moschee, synagog, church, mosque]
+- id: recycling
+  title: Altstoffsammlung
+  filter: ['["amenity"="recycling"]']
+  tags: [recycling_type]
+  public: true
+  search: [altstoffsamm, recyclinghof, sammelstell, wertstoff, recycling cent, recycling cont]

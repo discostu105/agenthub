@@ -66,6 +66,21 @@ function viennaDistrict(query) {
   return n >= 1 && n <= 23 ? `9${String(n).padStart(2, '0')}01` : null;
 }
 
+// The number of a state by its name, German or English. Salzburg and Vienna are cities too: the caller decides.
+export function stateNumber(text) {
+  const own = words(text).filter((w) => !['land', 'bundesland', 'state', 'of'].includes(w));
+  if (own.length === 2 && ['ober', 'nieder', 'upper', 'lower'].includes(own[0]) && ['osterreich', 'austria'].includes(own[1]))
+    return ['ober', 'upper'].includes(own[0]) ? 4 : 3;
+  return own.length === 1 ? STATE_CODES[NAMES[own[0]] ?? own[0]] : undefined;
+}
+// "Bezirk Gmunden", "Linz-Land" -> the first three digits of the codes in this district.
+export function districtCode(data, text) {
+  const own = words(text)
+    .filter((w) => !['bezirk', 'politischer', 'district'].includes(w))
+    .join(' ');
+  return data.places.find((p) => p.code[0] !== '9' && words(p.district).join(' ') === own)?.code.slice(0, 3);
+}
+
 // Every word must be found: in the name (as a beginning), or as the state or district that tells namesakes apart.
 function rank(place, asked) {
   const own = words(place.name);

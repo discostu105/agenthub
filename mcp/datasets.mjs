@@ -67,16 +67,20 @@ function placeInTitle(row, places) {
   return town ? { ...row, land: places[town].land, place: town } : land ? { ...row, land } : row;
 }
 
+/** @type {(urls: string[]) => string | undefined} */
+const noVerdict = () => undefined;
+
 // `resources` are the contents of all entries. Some entries list their datasets themselves: those rows point back to the entry,
 // and `covered` names the resources that need not be found a second time.
 // `rhythm` says how often a dataset is due to change, `pitfalls` what is easily misread in it (datenhinweise.yaml).
+// `unreliable` says for the links of a dataset whether their server often fails (dienste.mjs).
 // `columns` has the names and values of the columns for some datasets: { id: [[label, value, ...], ...] } (merkmale.mjs).
 export function buildDatasets(
   { date = null, datasets: listed },
   resources = [],
   places = {},
   columns = {},
-  { rhythm = {}, pitfalls = {} } = {},
+  { rhythm = {}, pitfalls = {}, unreliable = noVerdict } = {},
 ) {
   const datasets = listed.map((row) => placeInTitle(row, places));
   const ids = new Set(datasets.map((row) => row.id));
@@ -154,7 +158,14 @@ export function buildDatasets(
     about_posts: packed(aboutWords, about, ABOUT.length),
   };
   const lines = rows.map(({ keywords, land, place, about: _about, ...row }) =>
-    JSON.stringify({ ...row, place: place ?? land, rhythm: rhythm[row.id], pitfalls: pitfalls[row.id], columns: columns[row.id] }),
+    JSON.stringify({
+      ...row,
+      place: place ?? land,
+      rhythm: rhythm[row.id],
+      pitfalls: pitfalls[row.id],
+      unreliable: unreliable((row.links ?? []).map(([, url]) => url)),
+      columns: columns[row.id],
+    }),
   );
   return { index, lines: lines.join('\n') };
 }

@@ -27,9 +27,20 @@ const FILES = [
   'llms-full.txt',
   'robots.txt',
   'sitemap.xml',
-  ...['atlas', 'catalog', 'changes', 'datensatzsuche', 'laenderthemen', 'orte', 'resources', 'schema', 'search-index', 'tote-links'].map(
-    (n) => `api/v1/${n}.json`,
-  ),
+  ...[
+    'atlas',
+    'catalog',
+    'changes',
+    'datensatzsuche',
+    'laenderthemen',
+    'orte',
+    'osm/index',
+    'resources',
+    'schema',
+    'search-index',
+    'tote-links',
+    'wegweiser',
+  ].map((n) => `api/v1/${n}.json`),
 ];
 // A missing value printed as an attribute, as a piece of an address or as the whole content of an element. The word alone
 // may be part of a title somebody else wrote.

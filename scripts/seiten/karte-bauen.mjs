@@ -1,7 +1,7 @@
 // /karte-bauen/: a starting point for maps of Austria, with programs that run as they are (beispiele/karte/).
 import { config } from '../config.mjs';
 import { LINKS, codeBox, page, section, sub } from './layout.mjs';
-import { esc } from './text.mjs';
+import { esc, num } from './text.mjs';
 
 export const KIT = [
   {
@@ -81,7 +81,8 @@ const PITFALLS = [
   ],
 ];
 
-export function mapKitPage(items, code) {
+/** @param {any[]} items @param {(file: string) => string} code @param {any[]} [places] kinds of places from OpenStreetMap */
+export function mapKitPage(items, code, places = []) {
   const names = new Map(items.map((e) => [e.id, e.name]));
   const link = (id) => `<a href="../e/${id}/">${esc(names.get(id) ?? id)}</a>`;
   const more = [
@@ -123,6 +124,16 @@ ${section(
       `<h3>${esc(k.title)}</h3><p>${k.text} Quelle: ${k.sources.map(link).join(', ')}.</p><details><summary>${k.file}</summary>${codeBox(k.file, code(k.file))}</details>`,
   ).join('\n'),
 )}
+${
+  places.length
+    ? section(
+        'orte',
+        'Orte zum Herunterladen',
+        `<p>Diese Orte gibt es fertig als GeoJSON für ganz Österreich, jeder mit Gemeindekennziffer. Sie stammen aus OpenStreetMap und werden einmal pro Woche erneuert. Freiwillige haben sie eingetragen: Was hier fehlt, kann es trotzdem geben. Die Karte muss „© OpenStreetMap-Mitwirkende“ nennen, die Lizenz ist die ODbL.</p>
+<ul>${places.map((k) => `<li><a href="../api/v1/osm/${k.id}.geojson">${esc(k.title)}</a>, ${num(k.count)}</li>`).join('')}</ul>`,
+      )
+    : ''
+}
 ${section('fallen', 'Worauf man achten muss', `<ul>${PITFALLS.map(([title, text]) => `<li><strong>${title}.</strong> ${text}</li>`).join('\n')}</ul>`)}
 ${section(
   'weiter',

@@ -13,7 +13,7 @@ const source = (
   s,
 ) => `<p><a href="${esc(s.url)}" rel="noopener">${esc(s.title)}</a>, <a href="${esc(datasetPage(s.dataset))}" rel="noopener">Seite am Portal</a></p>
 <p>${[esc(s.format), `Stand der Daten: ${asOf(s.data_as_of)}`, `Lizenz: ${s.licence ? esc(s.licence) : 'am Portal nicht angegeben'}`, s.coordinates && `Koordinaten: ${esc(s.coordinates)}`].filter(Boolean).join(' · ')}</p>
-${s.note ? `<p>${esc(s.note)}</p>` : ''}`;
+${s.note ? `<p>${esc(s.note)}</p>` : ''}${s.unreliable ? '<p>Der Server fällt derzeit oft aus. Bei einem Fehler nach ein paar Sekunden noch einmal versuchen.</p>' : ''}`;
 
 export const topicPage = (t) =>
   page({

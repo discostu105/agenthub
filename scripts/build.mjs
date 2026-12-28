@@ -15,9 +15,12 @@ import { assemble, projectsUsing, watchedFor } from './katalog.mjs';
 import { loadFigures } from './kennzahlen.mjs';
 import { loadColumns } from './merkmale.mjs';
 import { loadPitfalls } from './datenhinweise.mjs';
+import { reliability } from './dienste.mjs';
 import { loadTopics } from './laenderthemen.mjs';
 import { CATALOG, ROOT, catalogErrors, filesBelow, isMain, loadEntries, readJson } from './lib.mjs';
 import { loadOsm, osmOf } from './osm.mjs';
+import { loadKindStatus, loadKinds, readRows, toGeoJson } from './osm-orte.mjs';
+import { loadGuides } from './wegweiser.mjs';
 import { guideMarkdown, loadRecipes, publishedCalls } from './recipes.mjs';
 import { atomFeed, changesPage } from './seiten/aenderungen.mjs';
 import { assetText, hash } from './seiten/assets.mjs';
@@ -148,11 +151,16 @@ function writeCatalogApi(items, resources, searchList, topics) {
   putApi('search-index.json', { generated, index: buildIndex(items, resources, PLACES) });
   // The same for the datasets of data.gv.at, plus one line per dataset with title, licence and links.
   const { datasets: columns, rhythm } = loadColumns();
-  const datasets = buildDatasets(searchList, resources, PLACES, columns, { rhythm, pitfalls: loadPitfalls() });
+  const datasets = buildDatasets(searchList, resources, PLACES, columns, {
+    rhythm,
+    pitfalls: loadPitfalls(),
+    unreliable: reliability(),
+  });
   putApi('datensatzsuche.json', datasets.index);
   put('api/v1/datensatzsuche.ndjson', datasets.lines);
   // Who publishes what: checked by hand, part of the search answers.
   putApiPretty('laenderthemen.json', { generated, topics });
+  putApiPretty('wegweiser.json', { generated, guides: loadGuides() });
   putApiPretty(
     'bausteine.json',
     items.filter((e) => e.reuse).map((e) => ({ id: e.id, name: e.name, summary: e.summary, builds_on: e.builds_on, ...e.reuse })),
@@ -160,6 +168,26 @@ function writeCatalogApi(items, resources, searchList, topics) {
   putApi('atlas.json', atlasData(items));
   putApi('lights.json', lightsData());
   cpSync(join(CATALOG, 'schema.json'), join(DIST, 'api', 'v1', 'schema.json'));
+}
+
+// The kinds of places from OpenStreetMap that have been read: lines for the worker, GeoJSON for maps and programs.
+function writeOsmPlaces() {
+  const status = loadKindStatus();
+  const kinds = loadKinds()
+    .filter(({ id }) => status[id])
+    .map(({ id, title, search, note }) => {
+      const { as_of, count, by_state } = status[id];
+      return { id, title, search, note, as_of, count, by_state };
+    });
+  for (const kind of kinds) {
+    const rows = readRows(kind.id);
+    put(`api/v1/osm/${kind.id}.ndjson`, rows.map((r) => JSON.stringify(r)).join('\n'));
+    putApi(`osm/${kind.id}.geojson`, toGeoJson(kind, rows, kind.as_of));
+  }
+  // A map on another website loads these files in the browser, which asks for permission first.
+  put('_headers', '/api/v1/osm/*\n  Access-Control-Allow-Origin: *\n');
+  putApiPretty('osm/index.json', { license: 'ODbL 1.0', attribution: '© OpenStreetMap contributors', kinds });
+  return kinds;
 }
 
 function writePlaces({ orte, slugs, definitions, dataOf }, items) {
@@ -283,7 +311,11 @@ export function build() {
   const changeLog = readChanges();
   const searchList = loadSearchList();
   const snapshots = loadSnapshots();
+  // What the servers of the states are worth is measured daily, the rest of the topics is checked by hand.
+  const unreliable = reliability();
   const topics = loadTopics();
+  for (const t of topics)
+    for (const { sources = [] } of Object.values(t.states)) for (const s of sources) s.unreliable = unreliable([s.url]);
   // Compact list of every endpoint, layer and dataset: [entry id, kind, name, title, count].
   const resources = items.flatMap((e) => e.resources.map((r) => [e.id, r.kind, r.name ?? '', r.title ?? '', r.count ?? 0]));
 
@@ -308,7 +340,7 @@ export function build() {
   putPage('laender', topicIndex(topics));
   for (const t of topics) putPage(`laender/${t.id}`, topicPage(t));
   const kit = (file) => readFileSync(join(ROOT, 'beispiele', 'karte', file), 'utf8');
-  putPage('karte-bauen', mapKitPage(items, kit));
+  putPage('karte-bauen', mapKitPage(items, kit, writeOsmPlaces()));
   for (const { file } of KIT) put(`karte-bauen/${file}`, kit(file));
   putPage('gebaut', builtPage(items));
   putPage('entwickler', developersPage(items, resources.length, snapshots, searchList.datasets.length));
