@@ -1,0 +1,51 @@
+id: transitous
+name: "Transitous: Verbindungen mit Bahn und Bus"
+type: api
+summary: "Verbindungssuche, Abfahrten und Haltestellen für öffentliche Verkehrsmittel in ganz Österreich und vielen anderen Ländern, aus offenen Fahrplänen. Ohne Schlüssel, betrieben von Freiwilligen. Nur für quelloffene, nichtkommerzielle Projekte."
+provider:
+  name: Transitous
+  level: community
+commercial: false
+international: true
+urls:
+  home: https://transitous.org/
+  docs: https://transitous.org/api/
+  repo: https://github.com/public-transport/transitous
+api:
+  endpoint: https://api.transitous.org/api/v5/plan
+  test: https://api.transitous.org/api/v1/geocode?text=Linz
+  note: "Jede Anfrage braucht einen User-Agent mit Namen, Version und Kontaktadresse des Projekts. Ab rund 720 Verbindungssuchen am Tag vorher mit den Betreibenden absprechen."
+  evidence:
+    kind: official
+    url: https://transitous.org/api/
+access:
+  auth: none
+  license: je Fahrplan verschieden, Quellen verlinken
+  formats:
+    - JSON
+    - GTFS
+region: AT
+tags:
+  - mobilität
+  - öpnv
+  - fahrplan
+  - routing
+keywords:
+  - public transport
+  - verbindungssuche
+  - fahrplanauskunft
+  - routenplaner
+  - journey planner
+  - abfahrten
+  - departures
+  - haltestellen
+  - reisezeit
+  - fahrzeit
+  - gtfs
+  - motis
+  - bahn
+  - bus
+provenance:
+  source: seed
+  generated: llm
+  added: 2026-12-28

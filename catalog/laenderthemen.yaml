@@ -1,0 +1,345 @@
+# Themen, die jedes Bundesland selbst veröffentlicht oder eben nicht. Von Hand geprüft: Jede Adresse wurde am Tag unter
+# "checked" abgerufen, "data_as_of" ist der Stand der Daten und nicht das Änderungsdatum am Portal.
+# status: data = liegt für das ganze Land vor, partial = nur ein Teil oder nur auf Umwegen, none = nichts gefunden.
+# search sind Wortanfänge. Beginnt ein Wort der Frage damit, zeigt die Suche diese Tabelle.
+- id: kindergaerten
+  title: Kindergärten und Kinderbetreuung
+  checked: 2026-12-28
+  search: [kindergart, kinderbetreu, kinderkrippe, kindertagesheim, krabbelstub, tagesbetreu, childcare, daycare, nurser]
+  intro: Standorte mit Adresse gibt es für acht Länder, jedes in einem eigenen Format. Für das Burgenland fehlt eine Liste.
+  nationwide:
+    - title: STATatlas, Besuchsquoten je Bezirk und Bundesland
+      url: https://www.statistik.at/atlas/?mapid=them_bevoelkerung_kth_bq
+      note: Quoten, keine Standorte. Abrufbar mit atlas_query.
+    - title: OpenStreetMap, amenity=kindergarten
+      url: https://download.geofabrik.de/europe/austria.html
+      note: Von Freiwilligen eingetragen und nicht vollständig, dafür in ganz Österreich gleich aufgebaut. Lizenz ODbL.
+  states:
+    Burgenland:
+      status: none
+      note: Auf data.gv.at gibt es nur Berichte und eine Liste der Tagesbetreuung für Senioren.
+    Kärnten:
+      status: data
+      sources:
+        - dataset: 9542138d-4759-4fe6-b3e7-53f4f8a66171
+          title: Kinderbetreuungseinrichtungen Kärnten
+          url: https://gis.ktn.gv.at/OGD/Bildung_Forschung/kibe_ktn.zip
+          format: SHP
+          data_as_of: 2023-12-19
+          licence: CC BY 4.0
+          coordinates: EPSG:31255
+          note: 538 Standorte mit Zahl der Gruppen.
+    Niederösterreich:
+      status: partial
+      sources:
+        - dataset: 692e6b08-f8c3-4d1b-98b0-819a65549f07
+          title: Landeskindergärten Niederösterreich
+          url: https://open-data.noe.gv.at/ogd-data/K4-5/Noe%20Landeskindergaerten%202022.csv
+          format: CSV
+          data_as_of: "2022"
+          licence: CC BY 4.0
+          note: Nur Adressen, keine Koordinaten. Zeichensatz Latin-1. data.gv.at nennt für diesen Datensatz keine Datei, die Adresse stammt vom Landesserver. Private und andere Einrichtungen fehlen.
+    Oberösterreich:
+      status: data
+      sources:
+        - dataset: ed228cc6-3e4a-44f8-991d-afe08cba3a94
+          title: Kinderbildungs- und -betreuungseinrichtungen
+          url: https://e-gov.ooe.gv.at/at.gv.ooe.ogd2-citi/api/file/5SSCXOfEqnPQdCXETNAcKw/Kinderbetreuungseinrichtungen.csv
+          format: CSV
+          data_as_of: "2026"
+          licence: CC BY 4.0
+          note: Rund 1.400 Adressen ohne Koordinaten, mit Gemeindekennziffer. Jede Zeile steht als Ganzes in Anführungszeichen, muss also zweimal als CSV gelesen werden. Zeichensatz Windows-1252.
+    Salzburg:
+      status: data
+      sources:
+        - dataset: 7d7c5ad5-6ff4-47c0-86aa-d425f015ce22
+          title: Kinderbetreuungseinrichtungen Land Salzburg
+          url: https://www.salzburg.gv.at/ogd/7d7c5ad5-6ff4-47c0-86aa-d425f015ce22/Kinderbetreuungseinrichtungen.json
+          format: Esri JSON
+          data_as_of: 2026-12-21
+          coordinates: EPSG:31258
+          note: Kein GeoJSON, sondern das Format von ArcGIS. Einzelne Koordinaten liegen außerhalb des Landes. Am Portal fehlt die Lizenz.
+    Steiermark:
+      status: data
+      sources:
+        - dataset: a3638192-494b-440a-957c-dd3bf9c2c0c4~~1
+          title: Kindergärten - Steiermark
+          url: https://service.stmk.gv.at/ogd/OGD_Data_ABT17/geoinformation/kindergaerten_stmk.zip
+          format: SHP
+          data_as_of: 2026-12-26
+          licence: CC BY 4.0
+          coordinates: ETRS89 in Grad
+          note: 1.164 Einträge mit Gemeindekennziffer, Gruppen und höchster Kinderzahl. Das Feld STILLGELEG nennt aufgelassene Standorte.
+    Tirol:
+      status: data
+      sources:
+        - dataset: 945a3f8f-90e5-4761-9c6e-92f7391cc93a
+          title: Daseinsvorsorge-, Grundversorgung Tirol
+          url: https://services3.arcgis.com/hG7UfxX49PQ8XkXh/ArcGIS/rest/services/Daseinsvorsorge/FeatureServer/0/query?where=OBJEKT%3D%27DKINDB%27&outFields=*&outSR=4326&f=geojson
+          format: GeoJSON
+          data_as_of: 2024-01-01
+          licence: CC BY 4.0
+          coordinates: EPSG:4326
+          note: 940 Standorte, im Datensatz neben Geschäften und Ärzten unter OBJEKT = DKINDB. Höchstens 1.000 je Seite. Die Erhebung gibt es alle drei Jahre.
+    Vorarlberg:
+      status: data
+      sources:
+        - dataset: ca34f67a-0345-45d1-a3fd-bcd4d9b10b9b
+          title: Kindertagesheimstatistik Vorarlberg
+          url: https://data.vorarlberg.gv.at/katalog/bildung/bilkul_vbg_kth_einrichtungen_adressen.xml
+          format: XML
+          data_as_of: 2026-04-29
+          licence: CC BY 4.0
+          note: 686 Adressen mit Gemeindekennziffer, ohne Koordinaten.
+    Wien:
+      status: data
+      sources:
+        - dataset: 87f121a7-eef0-4be9-9372-a5efe5b4d375
+          title: Kindergärten Standorte Wien
+          url: https://data.wien.gv.at/daten/geo?service=WFS&request=GetFeature&version=1.1.0&srsName=EPSG:4326&outputFormat=json&typeName=ogdwien:KINDERGARTENOGD
+          format: GeoJSON
+          licence: CC BY 4.0
+          coordinates: EPSG:4326
+          note: Der Stand der Daten steht nicht dabei.
+
+- id: hochwasser
+  title: Überflutungsflächen bei Hochwasser
+  checked: 2026-12-28
+  search: [hochwasser, uberflut, uberschwemm, abflussuntersuch, flood, hq30, hq100, hq300, hw30, hw100, hw300]
+  intro: Der Bund veröffentlicht die Flächen für ganz Österreich. Die Daten der Länder sind oft feiner oder neuer und decken auch kleinere Gewässer ab, aber nicht überall.
+  nationwide:
+    - title: Überflutungsflächen HQ100, HWRL (Bund, Ausgabe 2026)
+      url: https://docs.umweltbundesamt.at/s/ZdGiSED8GGiqz73/download
+      note: GeoPackage gepackt, 871 MB. HQ30 und HQ300 sind eigene Datensätze. Zusammengeführt aus Untersuchungen von Bund und Ländern, neu nur alle sechs Jahre.
+  states:
+    Burgenland:
+      status: partial
+      sources:
+        - dataset: 5a98d6d6-04e1-4d9f-924f-a2dccb460a37
+          title: HQ-Zonen Burgenland
+          url: https://geodaten.bgld.gv.at/de/downloads/geodaten.html?dhash=QZ8qIoXTYNKG2WeFAh3mbaJgVzlDL6xdRBkjC0p9fOSEniv1H75Usw4MtyurcP
+          format: Webseite
+          licence: CC BY 4.0
+          note: Der Link führt auf eine Downloadseite, die nur im Browser funktioniert. Eine feste Adresse der Datei gibt es nicht.
+    Kärnten:
+      status: data
+      sources:
+        - dataset: 54676704-23ad-4478-ac42-450a019dd216
+          title: Überflutungsflächen und Gefahrenzonen Kärnten
+          url: https://gis.ktn.gv.at/ogd/Geographie_Planung/gzp_ktn_gpkg_ogd.zip
+          format: GPKG
+          data_as_of: 2026-12-26
+          licence: CC BY 4.0
+          note: 252 MB. Die Überflutungsflächen stehen in der Ebene UFHQN.
+    Niederösterreich:
+      status: data
+      sources:
+        - dataset: ee4a41a5-80ba-4bc8-9166-d1f8af785036
+          title: Hochwasserabflussbereiche (HW100) Niederösterreich
+          url: https://sdi.noe.gv.at/at.gv.noe.geoserver/OGD/wfs?service=WFS&version=1.1.0&request=GetFeature&typeName=OGD:HYD_HW100&outputFormat=application/json
+          format: GeoJSON
+          data_as_of: "2025"
+          licence: CC BY 4.0
+          coordinates: EPSG:31259
+          note: Das Land schreibt HW statt HQ. Die anderen Ebenen heißen HYD_HW30 und HYD_HW300ETC.
+    Oberösterreich:
+      status: data
+      sources:
+        - dataset: d9f34d7e-eea4-4844-84e6-ca655404a5a5
+          title: Hochwasserüberflutungsflächen Oberösterreich
+          url: https://e-gov.ooe.gv.at/at.gv.ooe.dorisdaten/DORIS_U/HQ_FLAECHEN.zip
+          format: SHP
+          data_as_of: 2026-12-27
+          licence: CC BY 4.0
+          note: 156 MB, mehrere Jährlichkeiten in einer Datei. Laut Beschreibung gelten nur Zeilen mit „aktuell“ in der Spalte Aktuell.
+    Salzburg:
+      status: data
+      sources:
+        - dataset: ade8d505-1619-4137-b296-2b27af0f45a4
+          title: Gefahrenzonen und Überflutungsflächen Bundeswasserbauverwaltung Land Salzburg
+          url: https://www.salzburg.gv.at/ogd/ade8d505-1619-4137-b296-2b27af0f45a4/GZP_BWV_Ueberflutungsflaechen_Shapefile.zip
+          format: SHP
+          data_as_of: 2026-11-30
+          note: 51 MB. Am Portal fehlt die Lizenz.
+    Steiermark:
+      status: data
+      sources:
+        - dataset: 86423271-9d2f-4039-b84b-33215fad12e7~~1
+          title: Abflussuntersuchungen - Hochwasser-Überflutungsflächen bei HQ 100
+          url: https://service.stmk.gv.at/ogd/OGD_Data_ABT17/geoinformation/abu_hq100_stmk.zip
+          format: SHP
+          data_as_of: 2026-03-02
+          licence: CC BY 4.0
+          note: Für die anderen Jährlichkeiten hq100 in der Adresse durch hq30 oder hq300 ersetzen.
+    Tirol:
+      status: partial
+      sources:
+        - dataset: 16130cf1-727a-49ff-98ec-d7298b90f485
+          title: Überflutungsflächen BWV in Tirol
+          url: https://services3.arcgis.com/hG7UfxX49PQ8XkXh/ArcGIS/rest/services/Ueberflutungsflaechen_HQ100/FeatureServer/0/query?where=1%3D1&outFields=*&outSR=4326&f=geojson&resultRecordCount=50&orderByFields=OBJECTID
+          format: GeoJSON
+          licence: CC BY 4.0
+          coordinates: EPSG:4326
+          note: 795 Flächen für HQ100, nicht für alle Gewässer. Die Flächen sind groß, darum in Seiten zu 50 abrufen und resultOffset erhöhen.
+    Vorarlberg:
+      status: partial
+      sources:
+        - dataset: 63f00850-e5a2-424a-a063-8c38be319f29
+          title: Überflutungsflächen Vorarlberg in Bearbeitung (HQ100)
+          url: https://vogis.cnv.at/geoserver/ows?service=WFS&version=1.1.0&request=GetFeature&srsName=EPSG:4326&typeName=vogis:hq100_gesamt&outputFormat=application/json
+          format: GeoJSON
+          licence: CC BY 4.0
+          coordinates: EPSG:4326
+          note: Laut Titel in Bearbeitung, also nicht fertig. Die anderen Ebenen heißen hq30_gesamt und hq300_gesamt.
+    Wien:
+      status: data
+      sources:
+        - dataset: 98efb700-353d-49fb-bdca-0f7081b36140
+          title: Hochwasser-Überflutungsflächen Wien
+          url: https://data.wien.gv.at/daten/geo?service=WFS&request=GetFeature&version=1.1.0&srsName=EPSG:4326&outputFormat=json&typeName=ogdwien:HWASSERFLUTOGD
+          format: GeoJSON
+          licence: CC BY 4.0
+          coordinates: EPSG:4326
+          note: HQ30, HQ100 und HQ300 in einer Ebene. Die Links am Portal enden mit maxFeatures=5 und liefern nur fünf Flächen, diese Adresse liefert alle.
+
+- id: verkehrszaehlung
+  title: Verkehrszählung auf Straßen
+  checked: 2026-12-28
+  search: [verkehrszahl, zahlstell, dauerzahl, verkehrsstark, verkehrsmeng, verkehrsaufkomm, jdtv, dtv, traffic count, traffic volume]
+  intro: Gezählter Verkehr ist nur für vier Länder offen, Vorarlberg nennt bloß die Standorte. Für Kärnten, Salzburg, Steiermark und Tirol haben wir nichts gefunden.
+  nationwide:
+    - title: Umgebungslärm Österreich 2025, Hauptverkehrsstraßen
+      url: https://inspire.lfrz.gv.at/000804/ds/MajorRoadSource.gpkg
+      note: Nur Straßen mit mehr als drei Millionen Fahrzeugen im Jahr, mit Fahrzeugzahl je Abschnitt. GeoPackage, 5 MB.
+  states:
+    Burgenland:
+      status: data
+      sources:
+        - dataset: 3869e9c2-70f0-4a17-96ad-c8552cafef14
+          title: Verkehrszählung – Dauerzählstellen Burgenland
+          url: https://intranet.burgenland.at//fileadmin-ogd/user_upload/Eigenbetrieb_Bau_Betrieb/Dauerzaehlstellen_OGD_Liste_2008-2023.CSV
+          format: CSV
+          data_as_of: "2023"
+          licence: CC BY 4.0
+          note: Jahre 2008 bis 2023. Der Ort steht nur als Straße und Kilometer da, Koordinaten fehlen.
+    Kärnten:
+      status: none
+    Niederösterreich:
+      status: data
+      sources:
+        - dataset: 25be09e4-ed4d-4c26-bcab-8ce0dc97385b
+          title: Ergebnisse der Straßenverkehrszählung im Straßennetz, Dauerzählstellen (JDTV) Niederösterreich
+          url: https://open-data.noe.gv.at/ogd-data/BD1/Inspire_JDTV2019_Dauerzaehlstellen.csv
+          format: CSV
+          data_as_of: "2019"
+          licence: CC BY 4.0
+          note: Der Ort steht nur als Straße und Kilometer da. Mit dem Datensatz „Straßen (B und L) Hektometerpunkte Niederösterreich“ wird daraus eine Koordinate.
+    Oberösterreich:
+      status: data
+      sources:
+        - dataset: 0c9b0365-dba6-44cb-ac33-5d7720ea42fa
+          title: Punktuelle Verkehrszählungsdaten
+          url: https://e-gov.ooe.gv.at/at.gv.ooe.dorisdaten/DORIS_V/VERKEHRSZAEHLUNGEN_GEO.zip
+          format: SHP
+          data_as_of: 2026-12-19
+          licence: CC BY 4.0
+          coordinates: MGI / Austria GK Central
+          note: Rund 27.600 Zählungen, mehrere Jahre und Zählarten. Vor dem Vergleichen nach Zeitraum und Zählart filtern.
+    Salzburg:
+      status: none
+    Steiermark:
+      status: none
+    Tirol:
+      status: none
+    Vorarlberg:
+      status: partial
+      sources:
+        - dataset: 61f63083-7f9f-40c4-9c9f-74723a45a505
+          title: Verkehrszählstellen auf Landesstraßen und Landesradrouten Vorarlberg
+          url: https://vogis.cnv.at/geoserver/ows?service=WFS&version=1.1.0&request=GetFeature&srsName=EPSG:4326&typeName=vogis:verkehrszaehlstellen&outputFormat=application/json
+          format: GeoJSON
+          licence: CC BY 4.0
+          coordinates: EPSG:4326
+          note: Nur die Standorte, keine Zählwerte. Die Links am Portal nennen die Ebene zaehlstellen, die es nicht mehr gibt. Die Zählstellen für Fahrräder heißen radzaehlstellen.
+    Wien:
+      status: data
+      sources:
+        - dataset: 4707e82a-154f-48b2-864c-89fffc6334e1
+          title: Verkehrszählstellen Zählwerte Wien
+          url: https://www.wien.gv.at/gogv/l9ogddauerzaehlstellen
+          format: CSV
+          data_as_of: "2025"
+          licence: CC BY 4.0
+          note: Durchschnitt je Monat, Richtung und Wochentag. Zeichensatz Latin-1. Die Lage steht im eigenen Datensatz „Verkehrszählstellen Standorte Wien“, verbunden über ZNR.
+
+- id: aerzte
+  title: Ärztinnen und Ärzte
+  checked: 2026-12-28
+  search: [arzt, zahnarzt, hausarzt, ordination, primarversorg, doctor, physician]
+  intro: Vollständige Listen der niedergelassenen Ärztinnen und Ärzte gibt es offen für Wien, Salzburg, die Steiermark und mit Stand 2024 für Tirol.
+  nationwide:
+    - title: OpenStreetMap, amenity=doctors
+      url: https://download.geofabrik.de/europe/austria.html
+      note: Von Freiwilligen eingetragen und nicht vollständig. Lizenz ODbL.
+  states:
+    Burgenland:
+      status: none
+      note: Auf data.gv.at stehen nur Sachverständige für Führerscheinuntersuchungen.
+    Kärnten:
+      status: none
+    Niederösterreich:
+      status: none
+    Oberösterreich:
+      status: partial
+      sources:
+        - dataset: ae713281-871e-4653-84e6-133f726c05cf
+          title: Primärversorgungseinrichtungen OÖ
+          url: https://e-gov.ooe.gv.at/at.gv.ooe.dorisdaten/DORIS_SG/PRIMAERVERSORGUNGSEINRICHTUNGEN.zip
+          format: SHP
+          data_as_of: 2026-12-26
+          licence: CC BY 4.0
+          coordinates: MGI / Austria GK Central
+          note: Nur 22 Zentren für Primärversorgung. Für Linz gibt es eine Liste der Stadt mit Stand 2022.
+    Salzburg:
+      status: data
+      sources:
+        - dataset: 8bd69af0-d42a-4777-beb6-1e8e87145a23
+          title: Ärzte Land Salzburg
+          url: https://www.salzburg.gv.at/ogd/8bd69af0-d42a-4777-beb6-1e8e87145a23/Aerzte.json
+          format: Esri JSON
+          data_as_of: 2026-06-12
+          note: Mit Fachgebiet. Kein GeoJSON, sondern das Format von ArcGIS. Zahnärzte sind ein eigener Datensatz. Am Portal fehlt die Lizenz.
+    Steiermark:
+      status: data
+      sources:
+        - dataset: b0a8ca10-3968-11e2-81c1-0800200c9a66~~1
+          title: Niedergelassene Ärzte Steiermark
+          url: https://service.stmk.gv.at/ogd/OGD_Data_ABT17/geoinformation/Niedergelassene_Aerzte.zip
+          format: SHP
+          data_as_of: 2026-12-26
+          licence: CC BY 4.0
+          coordinates: ETRS89 in Grad
+          note: 4.119 Einträge mit Fachgebiet. Wer mehrere Ordinationen hat, kann mehrmals vorkommen.
+    Tirol:
+      status: data
+      sources:
+        - dataset: 945a3f8f-90e5-4761-9c6e-92f7391cc93a
+          title: Daseinsvorsorge-, Grundversorgung Tirol
+          url: https://services3.arcgis.com/hG7UfxX49PQ8XkXh/ArcGIS/rest/services/Daseinsvorsorge/FeatureServer/0/query?where=OBJEKT%20LIKE%20%27DAZT%25%27&outFields=*&outSR=4326&f=geojson&orderByFields=OBJECTID
+          format: GeoJSON
+          data_as_of: 2024-01-01
+          licence: CC BY 4.0
+          coordinates: EPSG:4326
+          note: 2.354 Einträge samt Zahnärzten, das Fach steht in OBJEKTBEZEICHNUNG. Höchstens 1.000 je Seite, darum resultOffset erhöhen. Die Erhebung gibt es alle drei Jahre.
+    Vorarlberg:
+      status: none
+    Wien:
+      status: data
+      sources:
+        - dataset: fdcaabe5-0efd-4701-8fd9-49935c0d9cff
+          title: Ärzte Standorte Wien
+          url: https://data.wien.gv.at/daten/geo?service=WFS&request=GetFeature&version=1.1.0&srsName=EPSG:4326&outputFormat=json&typeName=ogdwien:ARZTOGD
+          format: GeoJSON
+          licence: CC BY 4.0
+          coordinates: EPSG:4326
+          note: Der Stand der Daten steht nicht dabei. Einrichtungen der Primärversorgung sind ein eigener Datensatz.

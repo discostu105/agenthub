@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="de">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Karte von Österreich</title>
+<link rel="stylesheet" href="https://unpkg.com/maplibre-gl@5.6.0/dist/maplibre-gl.css">
+<script src="https://unpkg.com/maplibre-gl@5.6.0/dist/maplibre-gl.js"></script>
+<style>
+  html, body, #karte { height: 100%; margin: 0; font: 15px/1.4 system-ui, sans-serif; }
+  fieldset { position: absolute; top: 10px; left: 10px; background: #fff; border: 1px solid #bbb; border-radius: 6px; }
+  label { display: block; padding: 2px 0; }
+</style>
+<div id="karte"></div>
+<fieldset><legend>Ebenen</legend></fieldset>
+<script>
+  // Zeigt, was die Programme nach daten/ geschrieben haben. Im Ordner starten: python3 -m http.server
+  // Dann http://localhost:8000/karte.html öffnen. Als Datei geöffnet, sperrt der Browser die Daten.
+  const karte = new maplibregl.Map({
+    container: 'karte',
+    bounds: [[9.5, 46.3], [17.2, 49.1]],
+    maxPitch: 75,
+    style: {
+      version: 8,
+      sources: {
+        grund: {
+          type: 'raster',
+          tiles: ['https://mapsneu.wien.gv.at/basemap/bmapgrau/normal/google3857/{z}/{y}/{x}.png'],
+          tileSize: 256,
+          maxzoom: 19,
+          bounds: [8.78, 46.35, 17.5, 49.04],
+          attribution: 'Grundkarte: basemap.at, CC BY 4.0',
+        },
+        hoehe: {
+          type: 'raster-dem',
+          encoding: 'terrarium',
+          tiles: ['https://s3.amazonaws.com/elevation-tiles-prod/terrarium/{z}/{x}/{y}.png'],
+          tileSize: 256,
+          maxzoom: 14,
+          attribution: 'Höhen: Terrain Tiles, Mapzen und andere',
+        },
+      },
+      layers: [{ id: 'grund', type: 'raster', source: 'grund' }],
+      terrain: { source: 'hoehe', exaggeration: 1 },
+    },
+  });
+  karte.addControl(new maplibregl.NavigationControl());
+
+  const QUELLE = 'Statistik Austria';
+  const EBENEN = [
+    { id: 'gemeinden', name: 'Gemeinden', quelle: QUELLE, type: 'line', paint: { 'line-color': '#8a1538', 'line-width': 0.7 } },
+    {
+      id: 'einwohner',
+      name: 'Einwohner je km²',
+      quelle: QUELLE,
+      type: 'fill',
+      paint: {
+        'fill-color': ['step', ['get', 'einwohner'], '#fde5c8', 50, '#f9b97c', 250, '#ee7f4b', 1000, '#c8412f', 5000, '#7a1022'],
+        'fill-opacity': 0.75,
+      },
+    },
+    {
+      id: 'bahnhoefe',
+      name: 'Bahnhöfe nach Abfahrten',
+      quelle: 'ÖBB und Mobilitätsverbünde Österreich',
+      type: 'circle',
+      paint: {
+        'circle-radius': ['interpolate', ['linear'], ['sqrt', ['get', 'abfahrten']], 0, 1.5, 27, 14],
+        'circle-color': '#1d5fa8',
+        'circle-opacity': 0.75,
+      },
+    },
+    {
+      id: 'gebaeude',
+      name: 'Gebäude in 3D',
+      quelle: '© OpenStreetMap-Mitwirkende',
+      type: 'fill-extrusion',
+      paint: { 'fill-extrusion-color': '#b9a58c', 'fill-extrusion-height': ['get', 'hoehe'], 'fill-extrusion-opacity': 0.9 },
+    },
+  ];
+
+  karte.on('load', async () => {
+    for (const { id, name, quelle, type, paint } of EBENEN) {
+      const antwort = await fetch(`daten/${id}.geojson`);
+      if (!antwort.ok) continue; // Dieses Programm ist noch nicht gelaufen.
+      const daten = await antwort.json();
+      karte.addSource(id, { type: 'geojson', data: daten, attribution: quelle });
+      karte.addLayer({ id, type, source: id, paint, layout: { visibility: id === 'einwohner' ? 'none' : 'visible' } });
+      const label = document.createElement('label');
+      const box = Object.assign(document.createElement('input'), { type: 'checkbox', checked: id !== 'einwohner' });
+      box.onchange = () => karte.setLayoutProperty(id, 'visibility', box.checked ? 'visible' : 'none');
+      label.append(box, ` ${name}`);
+      if (id === 'gebaeude') {
+        const hin = Object.assign(document.createElement('button'), { type: 'button', textContent: 'hinfliegen' });
+        hin.onclick = () => karte.flyTo({ center: daten.features[0].geometry.coordinates[0][0], zoom: 15, pitch: 65 });
+        label.append(' ', hin);
+      }
+      document.querySelector('fieldset').append(label);
+    }
+  });
+</script>
+</html>

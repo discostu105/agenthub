@@ -1,0 +1,20 @@
+calls:
+  - name: Ebenen und Jahre einer Karte
+    url: https://www.statistik.at/gs-atlas/ATLAS_IMAP_WFS/ows?service=WFS&version=1.0.0&request=GetFeature&outputFormat=application%2Fjson&typeName=ATLAS_IMAP_WFS:GET_ATLAS_MAP_PG&viewparams=map_id:{karte}
+    params:
+      karte: { hint: "map_id aus der Liste aller Karten. Sie steht auch in der Adresse des Atlas hinter mapid=.", example: them_bevoelkerung_kth_bq }
+    returns:
+      features[].properties: "je Ebene und Jahr eine Zeile, mit wfs_layername und den Werten für viewparams"
+    expect: [features.0.properties]
+  - name: Liste der Karten
+    url: https://www.statistik.at/gs-atlas/ATLAS_IMAP_WFS/ows?service=WFS&version=1.0.0&request=GetFeature&outputFormat=application%2Fjson&typeName=ATLAS_IMAP_WFS:ATLAS_IMAP_ALL_MAPS_PG&maxFeatures={anzahl}
+    params:
+      anzahl: { hint: "Zahl der Karten, 1000 genügt für alle.", example: 5 }
+    returns:
+      features[].properties.map_id: Kennung der Karte
+    expect: [features.0.properties.map_id]
+pitfalls:
+  - "Diese Schnittstelle steckt hinter dem Atlas, ist aber nicht dokumentiert. Sie kann sich ohne Ankündigung ändern."
+  - "Das Werkzeug atlas_query des MCP-Servers übernimmt die drei Schritte Karte, Ebene und Werte."
+  - "Texte sind zweisprachig als Deutsch#English in einem Feld. Fehlende Werte sind -9999."
+  - "Eine Lizenz ist beim Atlas nicht angegeben. Quelle nennen: © Statistik Austria."

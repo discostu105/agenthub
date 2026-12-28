@@ -5,7 +5,7 @@ Was das Projekt tut und warum, steht im [README](README.md). Hier steht, was man
 
 ## Aufbau
 
-- `catalog/`: Daten. `entries/`, `recipes/`, `osm.json`, `ortsdaten.yaml`, `datenhinweise.yaml` und `reviewed`-Felder sind von Hand gepflegt oder geprüft, fast alles andere schreibt täglich die Pipeline.
+- `catalog/`: Daten. `entries/`, `recipes/`, `osm.json`, `ortsdaten.yaml`, `laenderthemen.yaml`, `datenhinweise.yaml` und `reviewed`-Felder sind von Hand gepflegt oder geprüft, fast alles andere schreibt täglich die Pipeline.
 - `scripts/`: Pipeline und Build.
   - `update.mjs` führt die täglichen Schritte aus. Jeder Schritt ist ein eigenes Skript und läuft auch allein.
   - `build.mjs` sagt nur, was wohin nach `dist/` geschrieben wird. `seiten/` hat eine Datei je Seite, `katalog.mjs` Bewertung und Zuordnung, `karte.mjs` die Nachtkarte.

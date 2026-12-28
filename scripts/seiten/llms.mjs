@@ -18,10 +18,10 @@ export function llmsTxt(items, full, snapshots) {
   const ask = MCP_URL
     ? `
 - MCP server (best way, no key): ${MCP_URL}
-  Search, details of every entry, and live answers: Vienna departures, weather, Austrian law, figures from Statistik Austria, electricity and fuel prices, companies.
+  Search, details of every entry, and live answers: Vienna departures, weather, Austrian law, figures and maps from Statistik Austria, electricity and fuel prices, companies.
 - Without MCP: GET ${new URL('/api/v1/search', MCP_URL)}?q=weather+forecast+vienna
   Whole questions in German or English. Optional: type (api, data-service, project), auth (none, api-key, registration), limit.
-  "match": "weak" means nothing fits well, "missing" lists the words that were not found. "matching_datasets" are single datasets at data.gv.at with link and licence; the MCP tool search_resources finds more of them.`
+  "match": "weak" means nothing fits well, "missing" lists the words that were not found. "matching_datasets" are single datasets at data.gv.at with link and licence; the MCP tool search_resources finds more of them. "by_state" is the checked answer for topics each state publishes on its own.`
     : '';
   return `# ${config.title}
 
@@ -32,6 +32,8 @@ export function llmsTxt(items, full, snapshots) {
 ${ask}
 - Municipalities and Vienna districts with official code, coordinates, population: ${SITE_URL}/api/v1/orte.csv${MCP_URL ? ` or one place: GET ${new URL('/api/v1/ort', MCP_URL)}?q=Graz` : ''}
 - What data exists about one municipality, with ready-made calls and questions: ${SITE_URL}/api/v1/orte/{code}.json, for people ${SITE_URL}/ort/{name}/
+- Which of the nine states publishes kindergartens, flood zones, traffic counts and doctors, checked by hand with address, format, date and gaps: ${SITE_URL}/api/v1/laenderthemen.json
+- Starter kit for maps of Austria (boundaries, population grid, buildings, terrain, timetable) with programs that run as they are: ${SITE_URL}/karte-bauen/
 - One entry with address pattern, access, licence, contents and, for many APIs, tested calls with pitfalls: ${SITE_URL}/api/v1/entries/{id}.json
 - Short guide in Markdown (tested calls, parameters, pitfalls, licence): ${SITE_URL}/e/{id}/anleitung.md, for ${items
     .filter((e) => e.calls)

@@ -1,0 +1,27 @@
+calls:
+  - name: Baugrundstückspreise je Gemeinde
+    url: https://www.statistik.at/fileadmin/pages/222/Baugrundstueckspreise2025.ods
+    returns:
+      Tabellen: "eine je Bundesland, mit Nummer und Name des Bezirks und der Gemeinde und Euro je m²"
+    expect_type: application/vnd.oasis.opendocument
+  - name: Geburten, Sterbefälle und Wanderung je Gemeinde
+    url: https://www.statistik.at/fileadmin/pages/408/BevVeraend_Komp_Gebietseinh_2025.ods
+    returns:
+      Spalten: "Bevölkerung am Anfang und Ende, Geburtenbilanz, Wanderungsbilanz, Zuzüge und Wegzüge, absolut und je 1.000"
+    expect_type: application/vnd.oasis.opendocument
+  - name: Erwerbstätige und Pendler je Gemeinde
+    url: https://www.statistik.at/fileadmin/pages/54/AEST_Gemeindeergebnisse_2024.ods
+    returns:
+      Tabellen: "Indikatoren der Länder und alle Gemeinden nach Gebietsstand 2024 und 2026"
+    expect_type: application/vnd.oasis.opendocument
+  - name: Einkommen aus der Lohnsteuer je Bezirk
+    url: https://www.statistik.at/fileadmin/pages/243/9._Erhebungsmerkmale_nach_Bezugsdauer__Bezugsart__Geschlecht_und_Politischen_Bezirken.ods
+    returns:
+      Tabellen: "nach Geschlecht und nach Arbeitnehmern und Pensionisten"
+    expect_type: application/vnd.oasis.opendocument
+pitfalls:
+  - "Das Jahr steht im Dateinamen. Mit der nächsten Ausgabe ändert sich die Adresse, die neue steht auf der Themenseite."
+  - "Eine ODS-Datei ist ein ZIP mit content.xml. In Python liest pandas sie mit read_excel(datei, engine=\"odf\"), dafür braucht es das Paket odfpy."
+  - "Über den Zahlen stehen mehrere Zeilen Überschrift, teils mit getrennten Wörtern. Spalten nach ihrer Nummer lesen, nicht nach dem Namen."
+  - "Der Gebietsstand unterscheidet sich je Tabelle. Vor dem Verbinden mit Grenzen prüfen, welche Kennziffern sich geändert haben."
+  - "Einzelne Werte je Gemeinde ohne Datei liefert der Eintrag STATatlas."

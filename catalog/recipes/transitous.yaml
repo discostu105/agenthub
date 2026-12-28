@@ -1,0 +1,26 @@
+calls:
+  - name: Verbindung von Punkt zu Punkt
+    url: https://api.transitous.org/api/v5/plan?fromPlace={von}&toPlace={nach}&numItineraries={anzahl}
+    params:
+      von: { hint: "Breite,Länge oder die id einer Haltestelle.", example: "48.29033,14.29119" }
+      nach: { hint: "Breite,Länge oder die id einer Haltestelle.", example: "48.18519,16.37605" }
+      anzahl: { hint: Zahl der Verbindungen., example: 1 }
+    returns:
+      itineraries[].duration: Dauer in Sekunden
+      itineraries[].legs[]: "Abschnitte mit mode, startTime, endTime, from und to"
+      direct: Wege ganz ohne öffentliche Verkehrsmittel
+    expect: [itineraries]
+  - name: Haltestelle oder Ort nach Namen
+    url: https://api.transitous.org/api/v1/geocode?text={text}
+    params:
+      text: { hint: "Name der Haltestelle oder des Ortes.", example: Linz }
+    returns:
+      "[].id": Kennung für die anderen Aufrufe
+      "[].lat": Breite
+      "[].lon": Länge
+    expect: [0.id, 0.lat]
+pitfalls:
+  - "Erlaubt sind nur Projekte, die quelloffen und nichtkommerziell sind und wenig Last machen. Ein Link auf https://transitous.org/sources/ muss sichtbar sein."
+  - "Der Dienst läuft ohne Zusage für die Verfügbarkeit. Wer viele Reisezeiten braucht, rechnet sie besser selbst mit MOTIS oder R5 aus den Fahrplänen."
+  - "Zeiten sind in UTC. Ohne time gilt der Zeitpunkt der Anfrage. Ein anderer Zeitpunkt geht mit time=2027-01-04T07:00:00Z."
+  - "Kennungen von Haltestellen enthalten den Namen des Fahrplans und das Jahr. Sie ändern sich mit dem Fahrplanwechsel, also nicht fest einbauen."

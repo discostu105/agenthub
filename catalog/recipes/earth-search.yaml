@@ -1,0 +1,19 @@
+calls:
+  - name: Bilder mit wenig Wolken für einen Ausschnitt
+    url: https://earth-search.aws.element84.com/v1/search?collections={sammlung}&bbox={ausschnitt}&datetime={zeitraum}&limit={anzahl}&query=%7B%22eo:cloud_cover%22:%7B%22lt%22:{wolken}%7D%7D
+    params:
+      sammlung: { hint: "sentinel-2-l2a (10 m) oder landsat-c2-l2 (30 m, mit Oberflächentemperatur).", example: sentinel-2-l2a }
+      ausschnitt: { hint: "West,Süd,Ost,Nord in Grad.", example: "16.2,48.1,16.5,48.3" }
+      zeitraum: { hint: Anfang/Ende in UTC., example: "2026-07-01T00:00:00Z/2026-08-31T00:00:00Z" }
+      wolken: { hint: Höchster Anteil der Wolken in Prozent., example: 20 }
+      anzahl: { hint: Zahl der Bilder., example: 1 }
+    returns:
+      features[].properties.datetime: Zeitpunkt der Aufnahme
+      features[].properties.eo:cloud_cover: Bewölkung in Prozent
+      features[].assets.red.href: "Datei eines Farbkanals, ebenso green, blue und nir"
+    expect: [features.0.assets, features.0.properties.datetime]
+pitfalls:
+  - "Die Dateien von Sentinel-2 sind Cloud Optimized GeoTIFF: GDAL und rasterio lesen über /vsicurl/ nur den nötigen Ausschnitt."
+  - "Bei Landsat zeigen die Links auf s3://usgs-landsat. Dieser Speicher verrechnet den Abruf an ein eigenes AWS-Konto, ohne Konto geht nur die Suche."
+  - "Die Bewölkung gilt für das ganze Bild von rund 100 mal 100 km, nicht für den Ausschnitt."
+  - "Die Bilder liegen in der UTM-Zone der Kachel, in Österreich EPSG:32632 oder EPSG:32633."

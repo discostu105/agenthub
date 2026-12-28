@@ -1,23 +1,45 @@
 id: statatlas-interaktiver-online-atlas-von-statistik-austria
 name: STATatlas - interaktiver online Atlas von Statistik Austria
-type: project
-summary: Der STATatlas ist die zentrale Sammlung für online-Kartenprodukte von Statistik Austria und bietet eine breite Übersicht über verschiedenste statistische Produkte. Unterschiedlichste Themenbereiche können hier an einer Stelle umfassend erkundet werden.
+type: data-service
+summary: >-
+  Karten der Statistik Austria mit Werten je Gemeinde, Bezirk und Bundesland, darunter Einkommen, Pendler, Teilzeit, Bildung,
+  Haushalte, Gebäude und Immobilienpreise. Die Werte lassen sich als JSON abrufen, die Schnittstelle ist aber nicht dokumentiert.
 provider:
-  name: statistik.at
-  level: community
+  name: Statistik Austria
+  level: bund
 urls:
   home: https://www.statistik.at/atlas/
   docs: https://www.data.gv.at/applications/8f2913c8-5856-4b30-a52d-c2928f8bd7aa
+  probe: https://www.statistik.at/atlas/
 access:
-  auth: unknown
+  auth: none
+  formats:
+    - JSON
+    - WFS
 region: AT
 tags:
-  - stadt
-  - web-app
-  - visualisierung
+  - statistik
+  - gemeinden
+  - geodaten
+keywords:
+  - atlas
+  - einkommen
+  - pendler
+  - teilzeit
+  - erwerbstätige
+  - bildungsstand
+  - haushalte
+  - immobilienpreise
+  - grundstückspreise
+  - nächtigungen
+  - kleinräumig
+  - choropleth
 builds_on:
   - basemap-at
   - statistik-austria-ogd
+describe:
+  - kind: statatlas
+    url: https://www.statistik.at/gs-atlas/ATLAS_IMAP_WFS/ows?service=WFS&version=1.0.0&request=GetFeature&outputFormat=application%2Fjson&typeName=
 since: 2019
 provenance:
   source: datagvat

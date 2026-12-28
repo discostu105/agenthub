@@ -2,7 +2,7 @@
 // The build turns the catalog into an index (buildIndex); the worker only looks words up (createSearch).
 //  - A missing word lowers the rank, it does not remove the hit. Rare words count more than common ones.
 //  - German and English words for the same thing find each other (words.mjs), long German words are taken apart.
-//  - A place shifts the rank: nationwide sources stay in, entries for another state drop out.
+//  - A place is a filter: nationwide sources stay in, everything for another state drops out.
 //  - APIs and data services come before projects, unless the question asks for software.
 //  - Every hit says how much of the question it covers, so that the answer can admit when nothing really fits.
 // The datasets of data.gv.at have an index of their own (datasets.mjs) and use the same reader and ranking.
@@ -14,7 +14,7 @@ const wordsOf = (text) => fold(text).match(/[\p{L}\p{N}]+/gu) ?? [];
 // Cuts common endings, the same way for the index and for the question. "Beschäftigung" and "Beschäftigte" end up as one
 // word, "Förderung" and "fördern" too. Short words keep their -ung, and so do compounds of those that mean something else
 // without it: a "Tageszeitung" has nothing to do with the "Tageszeit", nor "Steuerung" with "Steuer".
-const OTHER_WORD = /(?:zeit|steuer|gewinn|strom|schul|grund|richt|schatz|leist|stell|regel)ung$/;
+const OTHER_WORD = /(?:zeit|wander|steuer|gewinn|strom|schul|grund|richt|schatz|leist|stell|regel)ung$/;
 export function stem(word) {
   const base = ending(word);
   if (/\d/.test(base)) return base;
@@ -50,7 +50,13 @@ const INSIDE_FIT = 0.55;
 // The pages of single contents that have only a code or a path as their name.
 export const tablePage = (code) => `https://ec.europa.eu/eurostat/databrowser/view/${code}/default/table?lang=de`;
 export const contentPage = (kind, name) =>
-  kind === 'table' ? tablePage(name) : kind === 'page' || kind === 'publication' ? `https://www.statistik.at${name}` : undefined;
+  kind === 'table'
+    ? tablePage(name)
+    : kind === 'map'
+      ? `https://www.statistik.at/atlas/?mapid=${name}`
+      : kind === 'page' || kind === 'publication'
+        ? `https://www.statistik.at${name}`
+        : undefined;
 
 // What a search result shows of an entry.
 export const brief = (e) => ({
@@ -66,6 +72,7 @@ export const brief = (e) => ({
   license: e.access.license,
   status: e.status.state,
   score: e.score,
+  pitfalls: e.pitfalls?.length ? e.pitfalls : undefined,
   tested_calls: e.calls?.filter((c) => c.works !== false).map((c) => c.name),
   reuse: e.reuse && { kind: e.reuse.kind, command: e.reuse.command, license: e.reuse.license, language: e.reuse.language },
 });
@@ -256,7 +263,7 @@ export function createReader(places, list) {
 // How well something from one place answers a question about another.
 export function placeFactor(doc, place) {
   if (!place || doc.land === 'AT') return 1;
-  if (doc.land !== place.land) return 0.12;
+  if (doc.land !== place.land) return 0;
   if (!place.name) return doc.place ? 0.8 : 1.25;
   // Vienna is a city and a state.
   return doc.place === place.name || (!doc.place && place.land === place.name) ? 1.35 : doc.place ? 0.4 : 1.2;
@@ -357,6 +364,11 @@ export function rank(terms, source, total) {
   return result;
 }
 
+// Below this much coverage a hit does not really answer the question. The rarest word has to be in it, too: whoever asks for
+// "Baulandpreise je Gemeinde" is not helped by something else per municipality.
+export const GOOD = 0.6;
+export const answers = (hit) => hit.cover >= GOOD && hit.telling;
+
 // If nothing covers the question, only hits with its most telling word are worth showing. Anything else is chance.
 export const worthShowing = (hits) => hits.filter((h) => h.telling);
 
@@ -423,7 +435,7 @@ export function createSearch({ docs, places, vocab }) {
       }));
       if (place) ranked = ranked.filter(({ doc }) => doc.land === place.land);
     }
-    ranked = ranked.filter(({ doc }) => allowed(doc)).sort((a, b) => b.rank - a.rank);
+    ranked = ranked.filter((r) => r.rank > 0 && allowed(r.doc)).sort((a, b) => b.rank - a.rank);
     const best = ranked[0]?.rank ?? 0;
     return ranked.filter((r) => r.rank >= best * 0.2).slice(0, limit);
   }
@@ -444,12 +456,15 @@ export function createSearch({ docs, places, vocab }) {
         cover: items[r][1] === 'table' && missing(used, hit).length ? hit.cover * TABLE_FACTOR : hit.cover,
         telling: hit.telling,
         missing: missing(used, hit),
+        land: byId.get(items[r][0])?.land,
+        place: byId.get(items[r][0])?.place,
         rank:
           hit.sum *
           hit.share *
           (items[r][1] === 'publisher' ? PUBLISHER_FACTOR : items[r][1] === 'table' ? TABLE_FACTOR : 1) *
           (terms.length ? Math.max(placeFactor(byId.get(items[r][0]), place), named.has(r) ? 1.4 : 0) : 1),
       }))
+      .filter((x) => x.rank > 0)
       .sort((a, b) => b.rank - a.rank || a.r - b.r);
     const best = ranked[0]?.rank ?? 0;
     return ranked.filter((x) => x.rank >= best * 0.35).slice(0, limit);

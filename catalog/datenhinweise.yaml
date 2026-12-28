@@ -45,3 +45,13 @@
   hint: "Das ist die internationale Quote (ILO) aus der Arbeitskräfteerhebung. Sie liegt unter der Registerarbeitslosenquote des AMS und ist damit nicht vergleichbar."
   source: https://www.ams.at/arbeitsmarktdaten-und-medien/arbeitsmarkt-daten-und-arbeitsmarkt-forschung/fachbegriffe
   checked: 2026-12-28
+- ids:
+    - 61f63083-7f9f-40c4-9c9f-74723a45a505
+  hint: "Enthält nur die Standorte, keine Zählwerte. Die Links nennen die Ebene vogis:zaehlstellen, die der Server nicht mehr kennt. Sie heißt jetzt vogis:verkehrszaehlstellen, für Fahrräder vogis:radzaehlstellen."
+  source: https://vogis.cnv.at/geoserver/ows?service=WFS&version=1.1.0&request=GetCapabilities
+  checked: 2026-12-28
+- ids:
+    - 945a3f8f-90e5-4761-9c6e-92f7391cc93a
+  hint: "Alle Einrichtungen stehen in einer Ebene. Die Art steht in OBJEKT und OBJEKTBEZEICHNUNG, etwa DKINDB für Kinderbetreuung. Je Abfrage kommen höchstens 1.000 Zeilen, weitere mit resultOffset. Stand 1. Jänner 2024."
+  source: https://services3.arcgis.com/hG7UfxX49PQ8XkXh/ArcGIS/rest/services/Daseinsvorsorge/FeatureServer/0
+  checked: 2026-12-28

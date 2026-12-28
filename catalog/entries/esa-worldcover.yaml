@@ -1,0 +1,40 @@
+id: esa-worldcover
+name: "ESA WorldCover: Landbedeckung mit 10 m Auflösung"
+type: data-service
+summary: "Karte der Landbedeckung aus Satellitenbildern für die Jahre 2020 und 2021, auch für ganz Österreich: Wald, Grünland, Acker, bebaute Fläche, Wasser, Schnee. Raster mit rund 10 m Auflösung, aus dem sich auch kleine Ausschnitte lesen lassen."
+provider:
+  name: Europäische Weltraumorganisation (ESA)
+  level: eu
+commercial: false
+international: true
+urls:
+  home: https://esa-worldcover.org/
+  docs: https://esa-worldcover.org/en/data-access
+access:
+  auth: none
+  license: CC BY 4.0
+  formats:
+    - GeoTIFF
+    - GeoJSON
+region: AT
+tags:
+  - geodaten
+  - landbedeckung
+  - satellitenbilder
+  - umwelt
+keywords:
+  - land cover
+  - landnutzung
+  - bodenbedeckung
+  - wald
+  - grünland
+  - acker
+  - bebaute fläche
+  - satellitenbild
+  - sentinel-2
+  - raster
+  - worldcover
+provenance:
+  source: seed
+  generated: llm
+  added: 2026-12-28

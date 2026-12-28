@@ -118,6 +118,9 @@ Die Suche (`mcp/search.mjs`) versteht ganze Fragen auf Deutsch und Englisch. Der
 - `npm run links` schreibt einmal pro Woche `catalog/datensatzsuche.json`: nur Zeilen mit Daten zum Auswerten, ohne Gemeindebudgets, Dokumente und Kundmachungen. Ist die neue Liste nicht einmal halb so lang wie die alte, bleibt die alte.
 - `npm run merkmale` schreibt einmal pro Woche `catalog/merkmale.json`: Spalten, Ausprägungen und Rhythmus der Datensätze der Statistik Austria, bei Listen bis 60 Werte. So findet die Suche „Teilzeit“ auch dort, wo es nur in den Daten steht. `matched_in` nennt die Stelle.
 - `outdated` am Treffer sagt, dass ein Datensatz wohl eingestellt oder alt ist (`mcp/alter.mjs`). Bei Statistik Austria zählt der angekündigte Rhythmus. Bei allen anderen gilt erst, was fünf Jahre unverändert ist, denn das Datum auf data.gv.at stimmt nicht immer.
+- Orte filtern: Nennt die Frage ein Land oder eine Gemeinde, zählen Datensätze anderer Länder nicht als Antwort. `other_states` sagt, wie viele es dort gibt. Passt nur Österreichweites, steht `match: "nationwide"` und ein Hinweis dabei.
+- `by_state` beantwortet Themen, die jedes Land für sich veröffentlicht (siehe Länderthemen). `next` nennt fertige Aufrufe für den nächsten Schritt.
+- Beschreibungen werden mit durchsucht, zählen aber wenig und stehen nicht in der Antwort. Auch die Karten des STATatlas sind Treffer (`kind: "map"`), ihre Werte liefert `atlas_query`.
 - `pitfalls` nennt Fallen, etwa dass die Beschäftigtendaten der Sozialversicherung kein Beschäftigungsausmaß enthalten. Sie stehen mit Beleg in `catalog/datenhinweise.yaml` und sind von Hand geprüft.
 - Der Build macht daraus zwei Dateien: `api/v1/datensatzsuche.json` ist das Wortverzeichnis, `api/v1/datensatzsuche.ndjson` hat eine Zeile je Datensatz. Der Worker liest nur die Zeilen der Treffer, sonst reicht die Rechenzeit des Free-Plans nicht.
 - Jahrgänge desselben Datensatzes ergeben einen Treffer. Steht ein Jahr in der Frage, führt der Link auf diesen Jahrgang.
@@ -137,11 +140,16 @@ Ohne MCP geht dieselbe Suche mit `GET /api/v1/search?q=…` (`type`, `auth`, `li
 | `ris_search` | RIS | Bundesrecht, Landesrecht und Judikatur (Justiz, VfGH, VwGH) durchsuchen |
 | `ris_document` | RIS | Text eines Paragraphen oder einer Entscheidung lesen |
 | `statistics_query` | Statistik Austria | Zahlen aus einem Datensatz: gefiltert, aufgegliedert und mit Namen statt Codes |
+| `atlas_query` | Statistik Austria | Zahlen je Gemeinde, Bezirk oder Land aus den Karten des STATatlas, etwa Einkommen, Pendler und Grundstückspreise |
 | `electricity_prices` | Energy-Charts, ersatzweise aWATTar | Börsenstrompreis je Stunde für heute, morgen oder einen vergangenen Tag, dazu die günstigsten Stunden am Stück |
 | `fuel_prices` | E-Control | Spritpreise rund um einen Punkt, günstigste zuerst |
 | `company_lookup` | GLEIF | Firma nach Name oder Firmenbuchnummer, nur Unternehmen mit LEI |
 
 `statistics_query` (`mcp/live/statistik.mjs`) liest jeden Datensatz der Statistik Austria bis 2 MB, das sind gut vier von fünf. Bei größeren nennt es Spalten, Adresse und eine Abfrage für DuckDB.
+
+`atlas_query` (`mcp/live/statatlas.mjs`) nutzt die Schnittstelle, mit der der Atlas selbst seine Karten zeichnet. Sie ist nicht dokumentiert und kann sich ändern, deshalb wird jede Antwort geprüft. Die Liste der Karten für die Suche holt `scripts/statatlas.mjs`.
+
+Für `statistics_query` gilt:
 
 - Ohne Filter beschreibt es Merkmale, Ausprägungen, Kennzahlen und Zeitraum.
 - Ein weggelassenes Merkmal steht auf seiner Summe („insgesamt“), falls es eine gibt; `fixed` in der Antwort sagt das. Sonst kommen alle Werte und ein Hinweis.
@@ -173,6 +181,15 @@ Der Zwischenspeicher lebt nur im Speicher einer Worker-Instanz. Ausnahme sind di
 - Postleitzahlen und Ortsteile fehlen absichtlich: Sie passen nicht eindeutig zu Gemeinden.
 
 **Beispiele** (`beispiele/`): Programme, die mehrere Quellen verbinden. `npm run beispiele` läuft täglich, führt fällige Programme aus und schreibt das Ergebnis nach `catalog/beispiele.json`. Schlägt eines fehl, bleibt das letzte Ergebnis stehen. Die Website zeigt die Beispiele unter `/beispiele/`, gebaut in `scripts/seiten/beispiele.mjs`. Die Gebühren im Beispiel `verordnungen` sind von Hand aus den Verordnungen übernommen und geprüft, sie erneuern sich nicht von selbst.
+
+**Länderthemen** (`catalog/laenderthemen.yaml`): Was jedes der neun Länder zu einem Thema veröffentlicht, mit Adresse, Stand und Eigenheiten, und wo nichts zu finden war. Daraus entstehen `/laender/`, `api/v1/laenderthemen.json` und das Feld `by_state` der Suche (`mcp/laender.mjs`).
+
+- Die Angaben sind von Hand geprüft und erneuern sich nicht von selbst. Wer sie nachprüft, setzt `checked` neu. `npm run validate` prüft, dass jedes Land vorkommt.
+- Die Suchwörter in `search` stehen in Kleinbuchstaben und ohne Umlaute.
+
+**Karte bauen** (`beispiele/karte/`, `/karte-bauen/`): kleine Programme, die Grenzen, Einwohner, Gebäude, Gelände und Fahrplan holen, und eine Seite, die sie zeigt. Die Pipeline führt sie nicht aus. Nach einer Änderung einmal von Hand laufen lassen.
+
+**Gebaut mit** (`/gebaut/`): Anwendungen aus dem Katalog, geordnet nach der Quelle, die sie verwenden (`builds_on`).
 
 **Einstieg** (`/einstieg/`, `scripts/seiten/einstieg.mjs`): erklärt KI-Agenten für Menschen ohne Vorwissen. Tarife und Verfügbarkeit der Anbieter in `TOOLS` sind von Hand geprüft und erneuern sich nicht von selbst. Wer sie nachprüft, setzt `checked` neu. Nach 180 Tagen weist die Seite selbst auf ihr Alter hin.
 

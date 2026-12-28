@@ -15,6 +15,7 @@ import { assemble, projectsUsing, watchedFor } from './katalog.mjs';
 import { loadFigures } from './kennzahlen.mjs';
 import { loadColumns } from './merkmale.mjs';
 import { loadPitfalls } from './datenhinweise.mjs';
+import { loadTopics } from './laenderthemen.mjs';
 import { CATALOG, ROOT, catalogErrors, filesBelow, isMain, loadEntries, readJson } from './lib.mjs';
 import { loadOsm, osmOf } from './osm.mjs';
 import { guideMarkdown, loadRecipes, publishedCalls } from './recipes.mjs';
@@ -32,6 +33,9 @@ import { lifespanPage, survival } from './seiten/lebensdauer.mjs';
 import { llmsTxt } from './seiten/llms.mjs';
 import { notFoundPage } from './seiten/nicht-gefunden.mjs';
 import { placeData, placeIndex, placeOf, placePage, placeSlugs } from './seiten/orte.mjs';
+import { builtPage } from './seiten/gebaut.mjs';
+import { KIT, mapKitPage } from './seiten/karte-bauen.mjs';
+import { topicIndex, topicPage } from './seiten/laender.mjs';
 import { legalPages, sitemap } from './seiten/rechtliches.mjs';
 import { indexPage } from './seiten/startseite.mjs';
 import { deadLinksPage } from './seiten/tote-links.mjs';
@@ -136,7 +140,7 @@ function writeEntries({ items, byId }, { orte, slugs }, changeLog) {
 }
 
 // The catalog as files, and the search indexes the Worker reads.
-function writeCatalogApi(items, resources, searchList) {
+function writeCatalogApi(items, resources, searchList, topics) {
   const generated = new Date().toISOString();
   putApiPretty('catalog.json', { generated, count: items.length, entries: items.map(({ resources: _r, sample: _s, ...rest }) => rest) });
   putApi('resources.json', { generated, count: resources.length, fields: ['entry', 'kind', 'name', 'title', 'count'], resources });
@@ -147,6 +151,8 @@ function writeCatalogApi(items, resources, searchList) {
   const datasets = buildDatasets(searchList, resources, PLACES, columns, { rhythm, pitfalls: loadPitfalls() });
   putApi('datensatzsuche.json', datasets.index);
   put('api/v1/datensatzsuche.ndjson', datasets.lines);
+  // Who publishes what: checked by hand, part of the search answers.
+  putApiPretty('laenderthemen.json', { generated, topics });
   putApiPretty(
     'bausteine.json',
     items.filter((e) => e.reuse).map((e) => ({ id: e.id, name: e.name, summary: e.summary, builds_on: e.builds_on, ...e.reuse })),
@@ -277,6 +283,7 @@ export function build() {
   const changeLog = readChanges();
   const searchList = loadSearchList();
   const snapshots = loadSnapshots();
+  const topics = loadTopics();
   // Compact list of every endpoint, layer and dataset: [entry id, kind, name, title, count].
   const resources = items.flatMap((e) => e.resources.map((r) => [e.id, r.kind, r.name ?? '', r.title ?? '', r.count ?? 0]));
 
@@ -286,7 +293,7 @@ export function build() {
   writePreviews(examples, items.length);
 
   writeEntries(catalog, places, changeLog);
-  writeCatalogApi(items, resources, searchList);
+  writeCatalogApi(items, resources, searchList, topics);
   writePlaces(places, items);
   writeExamples(examples, places);
   writeChanges(catalog, changeLog);
@@ -298,6 +305,12 @@ export function build() {
   put('404.html', notFoundPage());
   putPage('atlas', atlasPage(items, resources.length));
   putPage('bausteine', blocksPage(items, byId));
+  putPage('laender', topicIndex(topics));
+  for (const t of topics) putPage(`laender/${t.id}`, topicPage(t));
+  const kit = (file) => readFileSync(join(ROOT, 'beispiele', 'karte', file), 'utf8');
+  putPage('karte-bauen', mapKitPage(items, kit));
+  for (const { file } of KIT) put(`karte-bauen/${file}`, kit(file));
+  putPage('gebaut', builtPage(items));
   putPage('entwickler', developersPage(items, resources.length, snapshots, searchList.datasets.length));
   putPage('ueber', aboutPage(items));
   putPage('einstieg', introPage({ items, mcpUrl: MCP_URL }));

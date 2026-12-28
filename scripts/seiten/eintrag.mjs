@@ -209,6 +209,7 @@ const KIND_LABEL = {
   table: ['Tabelle', 'Tabellen'],
   page: ['Themenseite', 'Themenseiten'],
   publication: ['Publikation', 'Publikationen'],
+  map: ['Karte', 'Karten'],
   publisher: ['Herausgeber', 'Herausgeber'],
 };
 
