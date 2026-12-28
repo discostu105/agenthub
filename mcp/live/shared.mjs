@@ -31,13 +31,16 @@ async function readText(res, what, max) {
   }
 }
 
-export async function load(url, { ttl, as = 'json', fetchImpl, what, timeout = TIMEOUT_MS, store = true, max = MAX_BYTES }) {
+export async function load(
+  url,
+  { ttl, as = 'json', fetchImpl, what, timeout = TIMEOUT_MS, store = true, max = MAX_BYTES, retry = true, headers = {} },
+) {
   const hit = cache.get(url);
   if (hit && Date.now() - hit.at < ttl) return hit.value;
   const ask = () =>
     // Workers know no redirect: 'error'. With 'manual' a redirect arrives as a 3xx answer and fails the check below.
     fetchImpl(url, {
-      headers: { accept: as === 'json' ? 'application/json' : '*/*' },
+      headers: { accept: as === 'json' ? 'application/json' : '*/*', ...headers },
       signal: AbortSignal.timeout(timeout),
       redirect: 'manual',
     });
@@ -45,10 +48,10 @@ export async function load(url, { ttl, as = 'json', fetchImpl, what, timeout = T
   try {
     // Many public services fail now and then and answer the next moment. A timeout is not tried again: it took long enough.
     res = await ask().catch((err) => {
-      if (err.name === 'TimeoutError') throw err;
+      if (!retry || err.name === 'TimeoutError') throw err;
       return null;
     });
-    if (!res || [500, 502, 503, 504].includes(res.status)) {
+    if (!res || (retry && [500, 502, 503, 504].includes(res.status))) {
       await res?.body?.cancel();
       await new Promise((resolve) => setTimeout(resolve, RETRY_AFTER));
       res = await ask();

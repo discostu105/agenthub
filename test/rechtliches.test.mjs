@@ -11,6 +11,7 @@ test('imprint and privacy page carry name, address and mail', () => {
   for (const { html } of pages)
     for (const part of ['A &lt;B&gt;', 'Weg 1', '1010 Wien', 'mailto:a@x.at']) assert.ok(html.includes(part), part);
   assert.match(pages[1].html, /Cloudflare Web Analytics/);
+  assert.match(pages[1].html, /FOSSGIS/);
   assert.doesNotMatch(pages[1].html, /zählt keine Besuche/);
 });
 

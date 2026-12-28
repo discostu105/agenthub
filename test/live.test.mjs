@@ -373,16 +373,16 @@ const quarters = (from, prices) => ({
   price: prices.flatMap((p) => [p - 10, p, p, p + 10]),
   unit: 'EUR / MWh',
 });
-const ask = async (name, args, answer, today = new Date('2026-12-21T12:00:00Z')) => {
+const ask = async (name, args, answer, today = new Date('2026-12-21T12:00:00Z'), routing = undefined) => {
   clearLiveCache();
   const urls = [];
-  const fetchImpl = async (url) => {
+  const fetchImpl = async (url, options) => {
     urls.push(new URL(url));
-    return answer(new URL(url));
+    return answer(new URL(url), options);
   };
   const res = await handleRpc(
     { jsonrpc: '2.0', id: 1, method: 'tools/call', params: { name, arguments: args } },
-    { live: { fetchImpl, today } },
+    { live: { fetchImpl, today, routing } },
   );
   const text = res.result.content[0].text;
   return { urls, error: res.result.isError ? text : undefined, body: res.result.isError ? undefined : JSON.parse(text) };
@@ -569,6 +569,63 @@ test('fuel_prices: does the detour pay off', async () => {
   assert.ok(!plain.body.cost_note && plain.body.stations.every((s) => !s.cost));
   assert.match((await ask('fuel_prices', { ...where, consumption_per_100km: 5 }, () => assert.fail())).error, /needs fill_amount/);
   assert.match((await ask('fuel_prices', { ...where, fill_amount: -1 }, () => assert.fail())).error, /fill_amount must be/);
+});
+
+test('fuel_prices: road distances on request, straight line when there are none', async () => {
+  const station = (name, amount, distance, longitude) => ({
+    name,
+    open: true,
+    distance,
+    location: { latitude: 47.1, longitude },
+    prices: [{ fuelType: 'DIE', amount }],
+  });
+  // By air "nah" is nearer, by road it is the other one.
+  const stations = [station('fern', 1.6, 3, 15.2), station('nah', 1.7, 1, 15.1), station('insel', 1.8, 2, 15.3)];
+  const args = { lat: 47.12345, lon: 15.98765, by_road: true, fill_amount: 50, consumption_per_100km: 5 };
+  const answers = (road) => (url, options) => (url.hostname === 'api.e-control.at' ? Response.json(stations) : road(url, options));
+  const table = { code: 'Ok', distances: [[0, 8000, 4000, null]], durations: [[0, 600, 290, null]] };
+  let headers;
+  const ok = answers((_, options) => {
+    headers = options.headers;
+    return Response.json(table);
+  });
+  const { body, urls } = await ask('fuel_prices', args, ok, undefined, async () => 0);
+  assert.equal(
+    urls[1].href,
+    'https://routing.openstreetmap.de/routed-car/table/v1/driving/15.988,47.123;15.10000,47.10000;15.20000,47.10000;15.30000,47.10000?sources=0&annotations=distance,duration',
+  );
+  assert.match(headers['user-agent'], /^agenthub\.at/);
+  const [fern, nah, insel] = body.stations;
+  assert.deepEqual([fern.road_km, fern.drive_minutes, nah.road_km, nah.drive_minutes, insel.road_km], [4, 5, 8, 10, undefined]);
+  assert.deepEqual(fern.cost, { fill: 80, saved_on_fill: 0, drive: 0.64 });
+  assert.deepEqual(nah.cost, { fill: 85, saved_on_fill: -5, drive: 1.36, left_after_drive: -6.36 });
+  assert.equal(insel.cost.drive_at_least, 0.36);
+  assert.match(body.road.source, /FOSSGIS.*OpenStreetMap/);
+
+  // Nothing left, no counter, a failing or a strange service: the prices still come, and the service is not asked twice.
+  const refuse = answers(() => assert.fail('must not ask'));
+  const down = answers(() => new Response('busy', { status: 503 }));
+  const strange = answers(() => Response.json({ code: 'Ok', distances: [[0]] }));
+  for (const [answer, routing, requests] of [
+    [refuse, async () => null, 1],
+    [refuse, undefined, 1],
+    [
+      refuse,
+      async () => {
+        throw new Error('counter down');
+      },
+      1,
+    ],
+    [down, async () => 0, 2],
+    [strange, async () => 0, 2],
+  ]) {
+    const without = await ask('fuel_prices', args, answer, undefined, routing);
+    assert.equal(without.urls.length, requests);
+    assert.match(without.body.road.note, /not available/);
+    assert.equal(without.body.stations[1].cost.drive_at_least, 0.17);
+  }
+  const plain = await ask('fuel_prices', { ...args, by_road: undefined }, refuse, undefined, async () => 0);
+  assert.equal(plain.body.road, undefined);
 });
 
 test('company_lookup: register numbers, names, no hit', async () => {

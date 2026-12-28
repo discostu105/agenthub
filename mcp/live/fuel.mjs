@@ -1,6 +1,7 @@
 // Fuel prices from E-Control.
 import { isHoliday } from '../feiertage.mjs';
 import { MINUTE, coords, list, load, round } from './shared.mjs';
+import { ROAD_CREDIT, roadDistances } from './strecke.mjs';
 
 const CREDIT = { source: 'E-Control, Spritpreisrechner', license: 'not stated by E-Control' };
 const FUEL = 'https://api.e-control.at/sprit/1.0/search/gas-stations/by-address';
@@ -64,19 +65,54 @@ function positive(args, name, max) {
   return value;
 }
 
+// By road where that is known, otherwise in a straight line.
+const kmOf = (station) => station.road_km ?? station.distance_km;
+
 // What filling up costs, and what a lower price leaves after driving there and back.
 function costOf(station, reference, amount, consumption) {
   const saved = (reference.price - station.price) * amount;
   const cost = { fill: round(station.price * amount, 2), saved_on_fill: round(saved, 2) };
-  if (consumption === undefined || typeof station.distance_km !== 'number') return cost;
+  const km = kmOf(station);
+  if (consumption === undefined || typeof km !== 'number') return cost;
   const perKm = (consumption / 100) * station.price;
-  const drive = 2 * station.distance_km * perKm;
+  const drive = 2 * km * perKm;
+  // A straight line only gives limits, and the names of the fields say so.
+  const [driveField, leftField] =
+    station.road_km === undefined ? ['drive_at_least', 'left_after_drive_at_most'] : ['drive', 'left_after_drive'];
   return {
     ...cost,
-    drive_at_least: round(drive, 2),
-    ...(station !== reference && { left_after_drive_at_most: round(saved - drive, 2) }),
+    [driveField]: round(drive, 2),
+    ...(station !== reference && { [leftField]: round(saved - drive, 2) }),
     ...(saved > 0 && { pays_off_below_extra_km: round(saved / perKm) }),
   };
+}
+
+// Adds the way by road. Without an answer the stations stay as they are, and the note says so.
+async function withRoads(from, stations, ctx) {
+  const placed = stations.filter((s) => typeof s.lat === 'number' && typeof s.lon === 'number').slice(0, 25);
+  if (!placed.length) return { stations };
+  try {
+    const legs = await roadDistances(from, placed, ctx);
+    const byStation = new Map(placed.map((s, i) => [s, legs[i]]));
+    return {
+      stations: stations.map((s) => {
+        const leg = byStation.get(s);
+        return leg ? { ...s, road_km: leg.km, drive_minutes: leg.minutes } : s;
+      }),
+      road: {
+        note: 'road_km and drive_minutes are one way by car, without traffic. The start is rounded to about 100 m.',
+        ...ROAD_CREDIT,
+      },
+    };
+  } catch (err) {
+    console.warn(`Road distances: ${err}`);
+    return {
+      stations,
+      road: {
+        note: 'Road distances are not available right now (the free service failed or its limit is reached). distance_km is a straight line.',
+      },
+    };
+  }
 }
 
 async function fuelPrices(args, ctx) {
@@ -95,7 +131,7 @@ async function fuelPrices(args, ctx) {
     includeClosed: String(args?.include_closed === true),
   });
   const found = list(await load(`${FUEL}?${params}`, { ...ctx, ttl: 10 * MINUTE, what: 'E-Control' }));
-  const stations = found
+  const listed = found
     .map((s) => ({
       name: s.name,
       price: s.prices?.find((p) => p.fuelType === FUELS[fuel])?.amount,
@@ -107,9 +143,12 @@ async function fuelPrices(args, ctx) {
       lon: s.location?.longitude,
     }))
     .sort((a, b) => (a.price ?? Infinity) - (b.price ?? Infinity) || (a.distance_km ?? 0) - (b.distance_km ?? 0));
-  const priced = stations.filter((s) => typeof s.price === 'number' && typeof s.distance_km === 'number');
-  const usable = priced.some((s) => s.open) ? priced.filter((s) => s.open) : priced;
-  const reference = amount === undefined ? undefined : usable.toSorted((a, b) => a.distance_km - b.distance_km)[0];
+  const { stations, road } = args?.by_road === true ? await withRoads({ lat, lon }, listed, ctx) : { stations: listed, road: undefined };
+  const priced = stations.filter((s) => typeof s.price === 'number' && typeof kmOf(s) === 'number');
+  // One without a way by road would look near by its straight line, so it is only compared with where no road is known.
+  const reachable = priced.some((s) => s.road_km !== undefined) ? priced.filter((s) => s.road_km !== undefined) : priced;
+  const usable = reachable.some((s) => s.open) ? reachable.filter((s) => s.open) : reachable;
+  const reference = amount === undefined ? undefined : usable.toSorted((a, b) => kmOf(a) - kmOf(b))[0];
   return {
     fuel,
     unit: fuel === 'cng' ? 'EUR/kg' : 'EUR/l',
@@ -128,8 +167,12 @@ async function fuelPrices(args, ctx) {
         `cost is in EUR for ${amount} ${fuel === 'cng' ? 'kg' : 'l'}, compared with ${[reference.name, reference.address].filter(Boolean).join(', ')}, the nearest ${reference.open ? 'open ' : ''}station with a price.` +
         (consumption === undefined
           ? ' Give consumption_per_100km to include the drive.'
-          : ' distance_km is a straight line and roads are longer: the drive there and back costs at least drive_at_least, so left_after_drive_at_most is an upper limit. It counts the nearest station as on the way. pays_off_below_extra_km does not depend on the straight line: the lower price pays off if the detour adds fewer road kilometres than that in total.'),
+          : (priced.every((s) => s.road_km !== undefined)
+              ? ' drive is the way there and back by road, left_after_drive is what the lower price leaves after it.'
+              : ' distance_km is a straight line and roads are longer: the drive there and back costs at least drive_at_least, so left_after_drive_at_most is an upper limit. by_road gives road distances.') +
+            ' The nearest station counts as on the way. The lower price pays off if the detour adds fewer road kilometres in total than pays_off_below_extra_km.'),
     }),
+    ...(road && { road }),
     ...CREDIT,
   };
 }
@@ -140,7 +183,7 @@ export default {
     {
       name: 'fuel_prices',
       description:
-        'Current fuel prices at the filling stations nearest to a point in Austria, cheapest first (E-Control). E-Control publishes prices only for the cheapest few stations nearby; the others come without a price. Says when a station closes or next opens, holidays included. With fill_amount and consumption_per_100km it also works out whether a detour pays off.',
+        'Current fuel prices at the filling stations nearest to a point in Austria, cheapest first (E-Control). E-Control publishes prices only for the cheapest few stations nearby; the others come without a price. Says when a station closes or next opens, holidays included. With fill_amount and consumption_per_100km it also works out whether a detour pays off. distance_km is a straight line; by_road adds road distance and driving time.',
       inputSchema: {
         type: 'object',
         properties: {
@@ -152,6 +195,12 @@ export default {
           consumption_per_100km: {
             type: 'number',
             description: 'Consumption of the car in litres (cng: kg) per 100 km, e.g. 6.5. Needs fill_amount. Adds the cost of the drive.',
+          },
+          by_road: {
+            type: 'boolean',
+            default: false,
+            description:
+              'Add road distance and driving time by car. Sends the point, rounded to about 100 m, to the routing server of FOSSGIS e.V. in Germany, which logs requests. A small shared service: use it only when the way matters to the user.',
           },
         },
         required: ['lat', 'lon'],

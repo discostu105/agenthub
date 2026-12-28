@@ -60,6 +60,7 @@ ${section(
 <li><strong>Suchen ohne Treffer:</strong> Ihre einzelnen Wörter werden mit dem Tag gezählt und nach höchstens 30 Tagen beim nächsten Zugriff gelöscht. Die ganze Frage und der Absender werden nicht gespeichert, die Wörter nicht veröffentlicht.</li>
 <li><strong>Meldungen und Vorschläge:</strong> Gespeichert werden der Eintrag oder die vorgeschlagene Adresse und der Tag, ohne Absender. Beides ist öffentlich.</li>
 <li><strong>Aktuelle Daten:</strong> Fragt ein Assistent etwa das Wetter ab, holt der Server es bei der Quelle. Sie bekommt die abgefragten Angaben, zum Beispiel den Ort, aber nicht deine IP-Adresse.</li>
+<li><strong>Fahrstrecken:</strong> Verlangt ein Assistent bei Spritpreisen die Strecke auf der Straße, schickt der Server den Ausgangspunkt, auf etwa 100 Meter gerundet, und die Tankstellen an den Routendienst des FOSSGIS e.V. (Deutschland). Der Verein speichert Anfragen in Protokollen, siehe seine <a href="https://www.fossgis.de/datenschutzerkl%C3%A4rung/" rel="noopener">Datenschutzerklärung</a>. Deine IP-Adresse bekommt er nicht. Das Ergebnis bleibt bis zu einem Tag bei Cloudflare zwischengespeichert, ohne Bezug zu dir.</li>
 </ul>
 <p>Grundlage ist auch hier das berechtigte Interesse, die Schnittstelle zu schützen und den Katalog zu verbessern.</p>`,
 )}

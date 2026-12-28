@@ -22,7 +22,7 @@ export const LIVE_FOR = Object.fromEntries(SERVICES.map((service) => [service.en
 
 export const isLiveTool = (name) => TOOLS.some((tool) => tool.name === name);
 
-/** @param {string} name @param {any} args @param {{ fetchImpl?: typeof fetch, today?: string, fileOf?: (id: string) => Promise<string | undefined> }} [options] */
-export function callLive(name, args, { fetchImpl = fetch, today, fileOf } = {}) {
-  return TOOLS.find((tool) => tool.name === name).run(args ?? {}, { fetchImpl, today, fileOf });
+/** @param {string} name @param {any} args @param {{ fetchImpl?: typeof fetch, today?: string, fileOf?: (id: string) => Promise<string | undefined>, routing?: () => Promise<number | null> }} [options] */
+export function callLive(name, args, { fetchImpl = fetch, today, fileOf, routing } = {}) {
+  return TOOLS.find((tool) => tool.name === name).run(args ?? {}, { fetchImpl, today, fileOf, routing });
 }

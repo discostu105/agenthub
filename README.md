@@ -142,14 +142,16 @@ Ohne MCP geht dieselbe Suche mit `GET /api/v1/search?q=…` (`type`, `auth`, `li
 | `statistics_query` | Statistik Austria | Zahlen aus einem Datensatz: gefiltert, aufgegliedert und mit Namen statt Codes |
 | `atlas_query` | Statistik Austria | Zahlen je Gemeinde, Bezirk oder Land aus den Karten des STATatlas, etwa Einkommen, Pendler und Grundstückspreise |
 | `electricity_prices` | Energy-Charts, ersatzweise aWATTar | Börsenstrompreis je Stunde für heute, morgen oder einen vergangenen Tag, dazu die günstigsten Stunden am Stück |
-| `fuel_prices` | E-Control | Spritpreise rund um einen Punkt, günstigste zuerst, mit nächster Öffnungszeit; auf Wunsch, ob sich ein Umweg auszahlt |
+| `fuel_prices` | E-Control | Spritpreise rund um einen Punkt, günstigste zuerst, mit nächster Öffnungszeit; auf Wunsch Fahrstrecke und ob sich ein Umweg auszahlt |
 | `company_lookup` | GLEIF | Firma nach Name oder Firmenbuchnummer, nur Unternehmen mit LEI |
 
 `statistics_query` (`mcp/live/statistik.mjs`) liest jeden Datensatz der Statistik Austria bis 2 MB, das sind gut vier von fünf. Bei größeren nennt es Spalten, Adresse und eine Abfrage für DuckDB.
 
 `atlas_query` (`mcp/live/statatlas.mjs`) nutzt die Schnittstelle, mit der der Atlas selbst seine Karten zeichnet. Sie ist nicht dokumentiert und kann sich ändern, deshalb wird jede Antwort geprüft. Die Liste der Karten für die Suche holt `scripts/statatlas.mjs`.
 
-`fuel_prices` kennt nur die Luftlinie, die E-Control mitliefert. Mit Tankmenge und Verbrauch rechnet es deshalb Grenzwerte aus: was die Fahrt mindestens kostet, was höchstens übrig bleibt und wie viele zusätzliche Straßenkilometer sich noch auszahlen. Öffnungszeiten gelten auch an Feiertagen (`mcp/feiertage.mjs`). Fehlen sie oder widersprechen sie der Angabe „offen“, nennt es keine Zeit.
+`fuel_prices` kennt ohne `by_road` nur die Luftlinie, die E-Control mitliefert. Mit Tankmenge und Verbrauch rechnet es deshalb Grenzwerte aus: was die Fahrt mindestens kostet, was höchstens übrig bleibt und wie viele zusätzliche Straßenkilometer sich noch auszahlen. Öffnungszeiten gelten auch an Feiertagen (`mcp/feiertage.mjs`). Fehlen sie oder widersprechen sie der Angabe „offen“, nennt es keine Zeit.
+
+Mit `by_road` kommen Straßenkilometer und Fahrzeit vom Routendienst des FOSSGIS e.V. dazu (`mcp/live/strecke.mjs`), mit einer Anfrage für alle Tankstellen. Der Verein lebt von Spenden und [erlaubt](https://www.fossgis.de/arbeitsgruppen/osm-server/nutzungsbedingungen/) im Schnitt 10 Anfragen pro Minute oder 1.000 pro Tag für die ganze Anwendung. Deshalb zählt `mcp/budget.mjs` über alle Nutzer mit und lässt höchstens die Hälfte zu. Ist nichts mehr frei oder antwortet der Dienst nicht, bleibt es bei der Luftlinie. Nicht als allgemeines Routen-Tool anbieten: Dafür ist der Dienst nicht da.
 
 Für `statistics_query` gilt:
 
@@ -160,12 +162,12 @@ Für `statistics_query` gilt:
 Regeln für Live-Tools:
 
 - Die Zieladressen stehen fest im Code. Kein Tool ruft eine Adresse auf, die der Aufrufer vorgibt; `ris_document` nimmt nur Adressen unter `https://ogd.ris.bka.gv.at/Dokumente/`.
-- Antworten werden kurz zwischengespeichert (Abfahrten 20 Sekunden, Störungen 1 Minute, Messwerte 5 Minuten, Vorhersage 30 Minuten, RIS 10 bis 60 Minuten, Beschreibungen und Codelisten der Statistik Austria 1 Stunde, Strompreise eines vollständigen Tages bis zu einem Tag, Spritpreise 10 Minuten, Firmen 1 Stunde), damit viele gleiche Fragen die Dienste nicht belasten.
+- Antworten werden kurz zwischengespeichert (Abfahrten 20 Sekunden, Störungen 1 Minute, Messwerte 5 Minuten, Vorhersage 30 Minuten, RIS 10 bis 60 Minuten, Beschreibungen und Codelisten der Statistik Austria 1 Stunde, Strompreise eines vollständigen Tages bis zu einem Tag, Spritpreise 10 Minuten, Fahrstrecken einen Tag, Firmen 1 Stunde), damit viele gleiche Fragen die Dienste nicht belasten.
 - Jede Antwort nennt Quelle und Lizenz. Fast alle verlangen, dass die Quelle genannt wird, wenn jemand die Inhalte weitergibt. Die E-Control gibt keine Lizenz an.
 - Fehler der Dienste kommen als Tool-Fehler zurück, nicht als leere Ergebnisse.
 - Ein weiterer Dienst ist eine Datei in `mcp/live/`, eine Zeile in `mcp/live.mjs` und ein Test mit einer echten, gekürzten Antwort in `test/live.test.mjs`.
 
-Der Zwischenspeicher lebt nur im Speicher einer Worker-Instanz. Ausnahme sind die Strompreise: Energy-Charts erlaubt nur wenige Anfragen hintereinander, deshalb liegen sie zusätzlich im Cache von Cloudflare. Live-Abfragen sind je Adresse auf 120 pro Minute begrenzt (`LIVE_LIMIT` in `wrangler.toml`).
+Der Zwischenspeicher lebt nur im Speicher einer Worker-Instanz. Ausnahme sind Strompreise und Fahrstrecken: Deren Dienste erlauben nur wenige Anfragen, deshalb liegen sie zusätzlich im Cache von Cloudflare. Live-Abfragen sind je Adresse auf 120 pro Minute begrenzt (`LIVE_LIMIT` in `wrangler.toml`).
 
 `test/runtime.test.mjs` führt den Server in der echten Workers-Laufzeit aus (Miniflare), mit nachgestellten Antworten der Dienste. Node allein verdeckt Unterschiede, etwa bei `fetch`.
 

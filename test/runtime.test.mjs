@@ -260,3 +260,43 @@ test('Workers runtime: one sender cannot use up the day for everyone', async (t)
   for (let i = 0; i < 25; i++) await post('/report', { sender: 'a', entry: 'x', problem: 'outdated' });
   assert.equal((await (await stub.fetch('https://feedback/')).json()).reports[0].count, 20);
 });
+
+test('Workers runtime: the budget for road distances counts over all visitors', async (t) => {
+  let asked = 0;
+  const mf = new Miniflare(
+    convertV4MiniflareOptions({
+      modulesRoot: '.',
+      modules: MODULES,
+      compatibilityDate: '2026-01-01',
+      outboundService: (request) => {
+        const url = new URL(request.url);
+        if (url.hostname === 'api.e-control.at')
+          return Response.json([{ name: 'x', open: true, distance: 1, location: { latitude: 47, longitude: 15 }, prices: [] }]);
+        assert.match(request.headers.get('user-agent'), /^agenthub\.at/);
+        asked++;
+        return Response.json({ code: 'Ok', distances: [[0, 1500]], durations: [[0, 120]] });
+      },
+      durableObjects: { BUDGET: { className: 'Budget', useSQLite: true } },
+    }),
+  );
+  t.after(() => mf.dispose());
+  const call = async (lat) => {
+    const res = await mf.dispatchFetch('https://x/mcp', {
+      method: 'POST',
+      headers: { 'cf-connecting-ip': `203.0.113.${Math.round(lat * 10) % 100}` },
+      body: JSON.stringify({
+        jsonrpc: '2.0',
+        id: 1,
+        method: 'tools/call',
+        params: { name: 'fuel_prices', arguments: { lat, lon: 15, by_road: true } },
+      }),
+    });
+    return JSON.parse((await res.json()).result.content[0].text).stations[0].road_km;
+  };
+  // The same way again costs nothing.
+  assert.deepEqual([await call(47), await call(47)], [1.5, 1.5]);
+  assert.equal(asked, 1);
+  const more = await Promise.all([47.1, 47.2, 47.3, 47.4, 47.5, 47.6].map(call));
+  assert.equal(more.filter((km) => km === 1.5).length, 4);
+  assert.equal(asked, 5);
+});
