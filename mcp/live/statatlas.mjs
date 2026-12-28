@@ -3,7 +3,7 @@
 // The interface is the one the atlas itself uses. It is not documented, so every answer is checked before it is passed on.
 import { fold } from '../../site/search.js';
 import { STATES } from '../orte.mjs';
-import { clampInt, list, load, round } from './shared.mjs';
+import { cache, clampInt, keep, list, load, round } from './shared.mjs';
 
 const SERVICE =
   'https://www.statistik.at/gs-atlas/ATLAS_IMAP_WFS/ows?service=WFS&version=1.0.0&request=GetFeature&outputFormat=application%2Fjson&typeName=';
@@ -14,6 +14,8 @@ const VALUES_TTL = 60 * 60 * 1000;
 const MAX_BYTES = 6 * 1024 * 1024;
 const MAX_ROWS = 200;
 const MAX_MAPS = 15;
+const MAX_PLACES = 50;
+const MAX_WORDS = 200; // letters of a question or a name
 const LEVELS = {
   gem: 'municipality',
   polbez: 'district',
@@ -41,8 +43,8 @@ const english = (text) => String(text ?? '').split('#')[1] ?? '';
 const words = (text) => fold(String(text)).match(/[\p{L}\p{N}]+/gu) ?? [];
 export const pageOf = (id) => `https://www.statistik.at/atlas/?mapid=${encodeURIComponent(id)}`;
 
-async function features(path, ctx, ttl) {
-  const body = await load(SERVICE + path, { ...ctx, ttl, what: WHAT, max: MAX_BYTES });
+async function features(path, ctx, ttl, store = true) {
+  const body = await load(SERVICE + path, { ...ctx, ttl, store, what: WHAT, max: MAX_BYTES });
   if (!Array.isArray(body?.features)) throw new Error(`${WHAT} answered in an unknown form.`);
   return body.features.map((f) => f.properties ?? {});
 }
@@ -80,8 +82,12 @@ function matching(all, query) {
 }
 
 // The layers of a map. Each one has a layer below it per year, and only one of those carries the name.
+// Only this short form is kept, the answer itself has megabytes.
 async function layersOf(id, ctx) {
-  const raw = await features(`ATLAS_IMAP_WFS:GET_ATLAS_MAP_PG&viewparams=map_id:${id}`, ctx, LISTS_TTL);
+  const key = `atlas:${id}`;
+  const hit = cache.get(key);
+  if (hit && Date.now() - hit.at < LISTS_TTL) return hit.value;
+  const raw = await features(`ATLAS_IMAP_WFS:GET_ATLAS_MAP_PG&viewparams=map_id:${id}`, ctx, 0, false);
   if (!raw.length) throw new Error(`${WHAT} has no map "${id}".`);
   const layers = [];
   for (const [layer, parts] of Map.groupBy(raw, (r) => r.layer_id)) {
@@ -111,7 +117,9 @@ async function layersOf(id, ctx) {
       periods,
     });
   }
-  return { info: raw[0], layers };
+  const { map_info_txt, map_quelle } = raw[0];
+  const value = { info: { map_info_txt, map_quelle }, layers };
+  return keep(key, value, JSON.stringify(value).length);
 }
 
 const describeLayer = ({ layer, title, group, absolute, unit, level, periods }) => ({
@@ -130,19 +138,24 @@ function placeFilter(places) {
     .map((p) => String(p).trim())
     .filter(Boolean);
   if (!wanted.length) return null;
+  if (wanted.length > MAX_PLACES || wanted.some((p) => p.length > MAX_WORDS))
+    throw new Error(`place takes at most ${MAX_PLACES} names or codes. Ask for a state or a district to get all rows inside it.`);
   const tests = wanted.map((text) => {
     if (/^\d{1,5}$/.test(text)) return (row) => row.code.startsWith(text);
     const name = fold(text);
     const state = STATES.findIndex((s) => fold(s) === name) + 1;
-    return (row) =>
-      fold(row.name) === name ||
+    return (row, own) =>
+      own === name ||
       // Codes of NUTS regions start with letters, only the official ones start with the number of the state.
       (state > 0 && /^\d/.test(row.code) && row.code.startsWith(String(state))) ||
       // Vienna is one municipality in some layers and 23 districts in others.
-      fold(row.name).startsWith(`${name} `) ||
-      fold(row.name).startsWith(`${name}(`);
+      own.startsWith(`${name} `) ||
+      own.startsWith(`${name}(`);
   });
-  return (row) => tests.some((t) => t(row));
+  return (row) => {
+    const own = fold(row.name);
+    return tests.some((t) => t(row, own));
+  };
 }
 
 const number = (v) => (typeof v !== 'number' || v === NOT_A_VALUE ? null : round(v, 3));
@@ -150,7 +163,7 @@ const number = (v) => (typeof v !== 'number' || v === NOT_A_VALUE ? null : round
 async function query(args, ctx) {
   const asked = String(args.map ?? '')
     .trim()
-    .slice(0, 200);
+    .slice(0, MAX_WORDS);
   if (!asked) throw new Error('map is required: the id of a map, or words such as "Pendler" to find one.');
   const all = await maps(ctx);
   const exact = all.find((m) => m.map_id === asked);
@@ -185,7 +198,7 @@ async function query(args, ctx) {
       `"${about.title}" has no figures${args.level ? ` per ${args.level}. Levels: ${[...new Set(layers.map((l) => l.level))].join(', ')}` : ''}.`,
     );
 
-  const terms = words(args.layer ?? '');
+  const terms = words(String(args.layer ?? '').slice(0, MAX_WORDS));
   const layer = args.layer
     ? (usable.find((l) => l.layer === args.layer) ??
       usable.find((l) => {
@@ -253,7 +266,7 @@ export default {
           layer: { type: 'string', description: 'Id of a layer from the description of the map, or words from its title.' },
           level: { type: 'string', enum: [...new Set(Object.values(LEVELS))], description: 'Only layers with figures at this level.' },
           place: {
-            anyOf: [{ type: 'string' }, { type: 'array', items: { type: 'string' }, maxItems: 50 }],
+            anyOf: [{ type: 'string' }, { type: 'array', items: { type: 'string' }, maxItems: MAX_PLACES }],
             description: 'Names or official codes. A state ("Tirol", "7") or a district code ("703") picks all rows inside it.',
           },
           year: { type: 'string', description: 'A year from the periods of the layer. Default: the newest.' },
