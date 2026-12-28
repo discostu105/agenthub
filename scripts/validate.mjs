@@ -3,6 +3,8 @@ import { loadSearchList } from './datensaetze.mjs';
 import { hintErrors, loadPitfalls, readHints } from './datenhinweise.mjs';
 import { datasetIds, loadTopics, topicErrors } from './laenderthemen.mjs';
 import { loadOsm, osmErrors } from './osm.mjs';
+import { kindErrors, loadKinds } from './osm-orte.mjs';
+import { guideErrors, loadGuides } from './wegweiser.mjs';
 import { loadRecipes, recipeErrors } from './recipes.mjs';
 
 const loaded = loadEntries();
@@ -13,6 +15,8 @@ const problems = [
   ...recipeErrors(recipes, new Set(loaded.map((l) => l.entry?.id))),
   ...hintErrors(readHints()),
   ...topicErrors(loadTopics()),
+  ...kindErrors(loadKinds()),
+  ...guideErrors(loadGuides()),
 ];
 // The portal may drop a dataset any day. That must not stop the daily run, but somebody should look at it.
 const listed = new Set(loadSearchList().datasets.map((d) => d.id));

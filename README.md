@@ -189,6 +189,17 @@ Der Zwischenspeicher lebt nur im Speicher einer Worker-Instanz. Ausnahme sind di
 - Die Angaben sind von Hand geprüft und erneuern sich nicht von selbst. Wer sie nachprüft, setzt `checked` neu. `npm run validate` prüft, dass jedes Land vorkommt.
 - Die Suchwörter in `search` stehen in Kleinbuchstaben und ohne Umlaute.
 
+**Orte aus OpenStreetMap** (`catalog/osm-arten.yaml`, `mcp/osm.mjs`): `osm_places` listet Apotheken, Schulen, Windräder und andere Orte in einem Land, Bezirk, einer Gemeinde oder um einen Punkt.
+
+- `npm run osm-orte` holt jede Art einmal pro Woche mit einer einzigen Abfrage und höchstens acht Arten am Tag, damit nicht jede Frage den Gemeinschaftsserver der Overpass API trifft. Fällt er aus oder fehlt plötzlich fast ein Drittel, bleibt der alte Stand der Art.
+- Eine neue Art ist ein Eintrag in `catalog/osm-arten.yaml`. Angeboten wird sie, sobald sie einmal gelesen wurde.
+- Der Build schreibt je Art `api/v1/osm/<art>.geojson` und für den Worker eine Datei mit einer Zeile je Ort, sortiert nach Gemeindekennziffer.
+- Die Lizenz ist die ODbL. Die Dateien bleiben deshalb getrennt von den amtlichen Daten. Telefonnummern und E-Mail-Adressen werden nicht übernommen.
+
+**Zuverlässigkeit der Server** (`scripts/dienste.mjs`): `npm run dienste` fragt täglich jeden Server, auf den mindestens 20 Datensätze führen, dreimal nach verschiedenen Datensätzen und merkt sich zwei Wochen. Scheitert an den letzten fünf Tagen mindestens ein Viertel, trägt jeder Datensatz dort in der Suche das Feld `unreliable` mit einem Rat. Live-Tools versuchen es nach einem Serverfehler einmal neu.
+
+**Wegweiser** (`catalog/wegweiser.yaml`): Seiten von uns, die eine Frage besser beantworten als eine Quelle, etwa „Karte bauen“ und die Beispiele. Die Suche nennt sie im Feld `guides`.
+
 **Karte bauen** (`beispiele/karte/`, `/karte-bauen/`): kleine Programme, die Grenzen, Einwohner, Gebäude, Gelände und Fahrplan holen, und eine Seite, die sie zeigt. Die Pipeline führt sie nicht aus. Nach einer Änderung einmal von Hand laufen lassen.
 
 **Gebaut mit** (`/gebaut/`): Anwendungen aus dem Katalog, geordnet nach der Quelle, die sie verwenden (`builds_on`).

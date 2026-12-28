@@ -2,6 +2,7 @@
 // This folder is bundled for Cloudflare: no Node modules here.
 
 const TIMEOUT_MS = 12000;
+const RETRY_AFTER = 400;
 const MAX_BYTES = 3 * 1024 * 1024;
 export const MINUTE = 60 * 1000;
 export const cache = new Map();
@@ -33,14 +34,25 @@ async function readText(res, what, max) {
 export async function load(url, { ttl, as = 'json', fetchImpl, what, timeout = TIMEOUT_MS, store = true, max = MAX_BYTES }) {
   const hit = cache.get(url);
   if (hit && Date.now() - hit.at < ttl) return hit.value;
-  let res;
-  try {
+  const ask = () =>
     // Workers know no redirect: 'error'. With 'manual' a redirect arrives as a 3xx answer and fails the check below.
-    res = await fetchImpl(url, {
+    fetchImpl(url, {
       headers: { accept: as === 'json' ? 'application/json' : '*/*' },
       signal: AbortSignal.timeout(timeout),
       redirect: 'manual',
     });
+  let res;
+  try {
+    // Many public services fail now and then and answer the next moment. A timeout is not tried again: it took long enough.
+    res = await ask().catch((err) => {
+      if (err.name === 'TimeoutError') throw err;
+      return null;
+    });
+    if (!res || [500, 502, 503, 504].includes(res.status)) {
+      await res?.body?.cancel();
+      await new Promise((resolve) => setTimeout(resolve, RETRY_AFTER));
+      res = await ask();
+    }
   } catch (err) {
     console.warn(`${what}: ${err}`);
     throw new Error(`${what} did not answer (${err.name === 'TimeoutError' ? 'timeout' : 'network error'}). Try again later.`, {
