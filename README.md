@@ -151,7 +151,7 @@ Ohne MCP geht dieselbe Suche mit `GET /api/v1/search?q=…` (`type`, `auth`, `li
 
 `fuel_prices` kennt ohne `by_road` nur die Luftlinie, die E-Control mitliefert. Mit Tankmenge und Verbrauch rechnet es deshalb Grenzwerte aus: was die Fahrt mindestens kostet, was höchstens übrig bleibt und wie viele zusätzliche Straßenkilometer sich noch auszahlen. Öffnungszeiten gelten auch an Feiertagen (`mcp/feiertage.mjs`). Fehlen sie oder widersprechen sie der Angabe „offen“, nennt es keine Zeit.
 
-Mit `by_road` kommen Straßenkilometer und Fahrzeit vom Routendienst des FOSSGIS e.V. dazu (`mcp/live/strecke.mjs`), mit einer Anfrage für alle Tankstellen. Der Verein lebt von Spenden und [erlaubt](https://www.fossgis.de/arbeitsgruppen/osm-server/nutzungsbedingungen/) im Schnitt 10 Anfragen pro Minute oder 1.000 pro Tag für die ganze Anwendung. Deshalb zählt `mcp/budget.mjs` über alle Nutzer mit und lässt höchstens die Hälfte zu. Ist nichts mehr frei oder antwortet der Dienst nicht, bleibt es bei der Luftlinie. Nicht als allgemeines Routen-Tool anbieten: Dafür ist der Dienst nicht da.
+Mit `by_road` kommen Straßenkilometer und Fahrzeit vom Routendienst des FOSSGIS e.V. dazu (`mcp/live/strecke.mjs`), mit einer Anfrage für alle Tankstellen. Der Verein lebt von Spenden und [erlaubt](https://www.fossgis.de/arbeitsgruppen/osm-server/nutzungsbedingungen/) im Schnitt 10 Anfragen pro Minute oder 1.000 pro Tag für die ganze Anwendung. Deshalb zählt `mcp/budget.mjs` über alle Nutzer mit und lässt höchstens die Hälfte zu, je Absender 3 pro Minute und 100 pro Tag. Ist nichts mehr frei oder antwortet der Dienst nicht, bleibt es bei der Luftlinie. Nicht als allgemeines Routen-Tool anbieten: Dafür ist der Dienst nicht da.
 
 Für `statistics_query` gilt:
 

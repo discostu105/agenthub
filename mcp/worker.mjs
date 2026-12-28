@@ -532,7 +532,7 @@ async function answer(request, env, ctx) {
     extras: () => loadExtras(env),
     osmFile: (id) => loadOsmFile(env, id),
     places: () => loadPlaces(env),
-    live: { allow: limiter(request, env?.LIVE_LIMIT), routing: routingBudget(env) },
+    live: { allow: limiter(request, env?.LIVE_LIMIT), routing: routingBudget(env, senderOf(request.headers.get('cf-connecting-ip'))) },
     feedback: feedbackFor(request, env, ctx),
   };
   if (Array.isArray(body)) {
