@@ -62,12 +62,24 @@ export async function load(url, { ttl, as = 'json', fetchImpl, what, timeout = T
       throw Object.assign(new Error(`${what} did not answer with JSON.`), { empty: !text.trim() });
     }
   }
-  return store ? keep(url, value) : value;
+  return store ? keep(url, value, text.length) : value;
 }
 
-export function keep(key, value) {
-  if (cache.size >= 300) cache.delete(cache.keys().next().value);
-  cache.set(key, { at: Date.now(), value });
+// A worker has 128 MB for everything. Parsed answers take several times the space of their text.
+const MAX_KEPT = 12 * 1024 * 1024;
+
+// `size` is about how long the value is as text. The oldest answers go first.
+export function keep(key, value, size = 1000) {
+  cache.delete(key);
+  if (size > MAX_KEPT) return value;
+  let total = size;
+  for (const kept of cache.values()) total += kept.size;
+  for (const [old, kept] of cache) {
+    if (cache.size < 300 && total <= MAX_KEPT) break;
+    cache.delete(old);
+    total -= kept.size;
+  }
+  cache.set(key, { at: Date.now(), value, size });
   return value;
 }
 

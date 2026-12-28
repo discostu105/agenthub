@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { callLive } from '../mcp/live.mjs';
-import { clearLiveCache } from '../mcp/live/shared.mjs';
+import { cache, clearLiveCache, keep } from '../mcp/live/shared.mjs';
 import { atlasMap, readAtlas } from '../scripts/statatlas.mjs';
 
 // Shortened copies of what the service behind the atlas answers.
@@ -77,6 +77,25 @@ test('STATatlas: Fehler sagen, was es stattdessen gibt', async () => {
   await assert.rejects(ask({ map: 'them_pendler', year: '1999' }), /No figures for 1999.*2024/);
   clearLiveCache();
   await assert.rejects(callLive('atlas_query', { map: 'x' }, { fetchImpl: async () => new Response('{"error":1}') }), /unknown form/);
+});
+
+test('STATatlas: Grenzen gelten auch ohne das Schema, und behalten wird nur die Kurzform', async () => {
+  await assert.rejects(ask({ map: 'them_pendler', place: Array(51).fill('Linz') }), /at most 50/);
+  await assert.rejects(ask({ map: 'them_pendler', place: 'x'.repeat(5000) }), /at most 50/);
+  assert.ok(![...cache.keys()].some((key) => key.includes('GET_ATLAS_MAP')));
+  asked.length = 0;
+  await ask({ map: 'them_pendler' });
+  assert.deepEqual(asked, [], 'the second question needs no request');
+});
+
+test('Zwischenspeicher: Die ältesten Antworten weichen, wenn es zu viel wird', () => {
+  const MB = 1024 * 1024;
+  for (const key of ['a', 'b', 'c']) keep(key, key, 5 * MB);
+  assert.deepEqual([...cache.keys()], ['b', 'c']);
+  assert.equal(keep('d', 'd', 50 * MB), 'd');
+  assert.ok(!cache.has('d') && cache.has('c'));
+  for (let i = 0; i < 400; i++) keep(`k${i}`, i);
+  assert.ok(cache.size <= 300 && cache.has('k399'));
 });
 
 test('STATatlas im Katalog: eine Karte mit Themen und Ebenen, ohne Zahlen keine', async () => {
