@@ -1,0 +1,49 @@
+id: bev-landschaftsmodell
+name: Digitales Landschaftsmodell (BEV)
+type: data-service
+summary: "Österreich als Vektordaten: alle Bauwerke mit Höhen (2,5D, LoD-1), Straßen, Bahnen und Lifte, Gewässer, Gebietsnutzung, Bodenbedeckung und geografische Namen. Als GeoPackage zum Herunterladen und als WMS."
+provider:
+  name: Bundesamt für Eich- und Vermessungswesen
+  level: bund
+commercial: false
+urls:
+  home: https://www.bev.gv.at/Services/Produkte/Digitales-Landschaftsmodell/Bauwerke.html
+  docs: https://data.bev.gv.at/geonetwork/srv/atom/describe/service?uuid=cacd2015-dd56-482d-a5b4-c2045ab56584
+api:
+  endpoint: https://data.bev.gv.at/geoserver/BEVdataDLM/wms
+  note: Kartenbilder als WMS. Die Daten selbst gibt es je Thema als Datei, den aktuellen Stand nennt der ATOM-Feed.
+  evidence:
+    kind: official
+    url: https://data.bev.gv.at/geonetwork/srv/atom/describe/service?uuid=cacd2015-dd56-482d-a5b4-c2045ab56584
+access:
+  auth: none
+  license: CC BY 4.0
+  formats:
+    - GeoPackage
+    - Shapefile
+    - WMS
+region: AT
+tags:
+  - geodaten
+  - gebäude
+  - verkehr
+  - gewässer
+keywords:
+  - dlm
+  - landschaftsmodell
+  - gebäude 3d
+  - gebäudemodell
+  - bauwerke
+  - gebäudehöhen
+  - lod1
+  - straßennetz
+  - flüsse und seen
+  - bodenbedeckung
+  - ortsnamen
+  - 3d buildings
+  - digital landscape model
+  - topographic vector data
+provenance:
+  source: seed
+  generated: llm
+  added: 2026-12-30

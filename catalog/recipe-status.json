@@ -606,5 +606,15 @@
       "ok": true,
       "checked": "2026-12-28T11:49:08.348Z"
     }
+  },
+  "bev-landschaftsmodell": {
+    "Themen des aktuellen Stichtags": {
+      "ok": true,
+      "checked": "2026-12-29T23:39:53.297Z"
+    },
+    "Dateien eines Themas": {
+      "ok": true,
+      "checked": "2026-12-29T23:39:53.297Z"
+    }
   }
 }

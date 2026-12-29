@@ -81,7 +81,7 @@
     ["öffentliche Toiletten in einer Gemeinde", ["openstreetmap-oesterreich"]],
     ["Straßennetz herunterladen OSM", ["openstreetmap-oesterreich"]],
     ["Höhenmodell 1 m", ["bev-hoehenmodell"]],
-    ["Gebäudehöhen", ["bev-hoehenmodell"]],
+    ["Gebäudehöhen", ["bev-hoehenmodell", "bev-landschaftsmodell"]],
     ["digital elevation model", ["bev-hoehenmodell"]],
     ["Gefahrenzonenplan Wildbach", ["lfrz-inspire-geodienste"]],
     ["Bodenkarte Österreich", ["lfrz-inspire-geodienste"]],
@@ -89,7 +89,10 @@
     ["Radonkarte", ["lfrz-inspire-geodienste"]],
     ["Internetgeschwindigkeit pro Rasterzelle", ["breitband-verfuegbarkeit"]],
     ["Unfallstellen Radfahrer", ["statistik-austria-unfallatlas"]],
-    ["Adressen mit Koordinaten herunterladen", ["bev-stichtagsdaten"]]
+    ["Adressen mit Koordinaten herunterladen", ["bev-stichtagsdaten"]],
+    ["Digitales Landschaftsmodell DLM", ["bev-landschaftsmodell"]],
+    ["Gebäude in 3D für ganz Österreich, digitales Landschaftsmodell", ["bev-landschaftsmodell"]],
+    ["3D buildings Austria", ["bev-landschaftsmodell"]]
   ],
   "holdout": [
     ["Regnet es morgen in Innsbruck?", ["geosphere-data-hub"]],

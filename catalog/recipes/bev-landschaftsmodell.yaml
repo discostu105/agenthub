@@ -1,0 +1,21 @@
+calls:
+  - name: Themen des aktuellen Stichtags
+    url: https://data.bev.gv.at/geonetwork/srv/atom/describe/service?uuid=cacd2015-dd56-482d-a5b4-c2045ab56584
+    params: {}
+    returns:
+      entry.title: Thema mit Stichtag
+      entry.link: "Feed des Themas (rel: alternate), darin stehen die Adressen der Dateien"
+    expect_text: Digitales Landschaftsmodell - Bauwerke Stichtag
+  - name: Dateien eines Themas
+    url: https://data.bev.gv.at/geonetwork/srv/atom/describe/dataset?spatial_dataset_identifier_code=https://doi.org/10.48677/{kennung}&language=de
+    params:
+      kennung: { hint: Letzter Teil der DOI des Themas aus dem Verzeichnis., example: b7f4843a-83d1-419a-bc87-bc2aaa83976d }
+    returns:
+      entry.link: Adresse der Datei
+    expect_text: https://data.bev.gv.at/download/DLM/
+pitfalls:
+  - "data.gv.at führt das Modell nur bis zum Stichtag 25.01.2023. Den neuesten nennt der Katalog des BEV, zuletzt 23.03.2026: https://data.bev.gv.at/download/DLM/DLM_20260323/DLM_8000_BAUWERK_20260323.gpkg"
+  - "Bauwerke (8000) sind die Gebäude mit Höhen und haben rund 2,6 GB, Verkehr 1,3 GB. Bauten (2000, 80 MB) sind etwas anderes: Punkte und Linien wie Schulen, Burgen oder Stromleitungen."
+  - "Koordinaten in EPSG:31255 (MGI Austria GK Central), für Webkarten umrechnen."
+  - "HOEHE_OBJEKT_MEDIAN und HOEHE_OBJEKT_MAX sind Höhen über Grund in Metern, HOEHE_BODEN_MIN ist die Seehöhe des Geländes. AGWR_OBJEKTNUMMER verbindet mit dem Adressregister, wo die Zuordnung eindeutig ist."
+  - "Der Stichtag ist der Tag der Erstellung, nicht der Aufnahme. Das Jahr der Befliegung steht je Bauwerk in BEFLIEGUNGSJAHR."
