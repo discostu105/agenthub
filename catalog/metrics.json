@@ -74,7 +74,7 @@
   "agent-hub-austria": {
     "stars": 4,
     "created": "2026-12-21T11:22:13Z",
-    "pushed": "2026-12-30T00:30:35Z",
+    "pushed": "2026-12-30T01:04:33Z",
     "archived": false,
     "license": "Apache-2.0",
     "language": "JavaScript"
@@ -90,7 +90,7 @@
   "aktionen-app": {
     "stars": 0,
     "created": "2026-12-13T15:01:59Z",
-    "pushed": "2026-12-29T06:25:06Z",
+    "pushed": "2026-12-30T05:51:46Z",
     "archived": false,
     "license": null,
     "language": "Kotlin"
@@ -98,7 +98,7 @@
   "aktionenfitness": {
     "stars": 0,
     "created": "2026-11-20T07:52:56Z",
-    "pushed": "2026-12-29T18:08:49Z",
+    "pushed": "2026-12-30T04:32:00Z",
     "archived": false,
     "license": null,
     "language": "Python"
@@ -154,7 +154,7 @@
   "at-economy-dashboard": {
     "stars": 0,
     "created": "2026-12-22T09:46:38Z",
-    "pushed": "2026-12-29T08:39:25Z",
+    "pushed": "2026-12-30T08:14:11Z",
     "archived": false,
     "license": null,
     "language": "HTML"
@@ -322,7 +322,7 @@
   "austrian-law-lean": {
     "stars": 10,
     "created": "2026-12-03T15:58:18Z",
-    "pushed": "2026-12-30T00:22:23Z",
+    "pushed": "2026-12-30T10:33:00Z",
     "archived": false,
     "license": "Apache-2.0",
     "language": "Lean"
@@ -386,7 +386,7 @@
   "austriawebcamwatch": {
     "stars": 0,
     "created": "2025-02-09T08:47:50Z",
-    "pushed": "2026-12-27T19:04:33Z",
+    "pushed": "2026-12-30T09:55:33Z",
     "archived": false,
     "license": "MIT",
     "language": "Vue"
@@ -538,7 +538,7 @@
   "bierpreislive": {
     "stars": 0,
     "created": "2026-12-18T12:37:12Z",
-    "pushed": "2026-12-29T18:57:11Z",
+    "pushed": "2026-12-30T07:10:45Z",
     "archived": false,
     "license": null,
     "language": "JavaScript"
@@ -594,7 +594,7 @@
   "chronos-data-gv-at-ueber-die-zeit": {
     "stars": 1,
     "created": "2026-08-14T08:00:57Z",
-    "pushed": "2026-12-29T15:42:29Z",
+    "pushed": "2026-12-30T10:45:14Z",
     "archived": false,
     "license": null,
     "language": "Python"
@@ -658,7 +658,7 @@
   "derstandard-feeds": {
     "stars": 0,
     "created": "2026-11-28T21:47:10Z",
-    "pushed": "2026-12-29T22:41:40Z",
+    "pushed": "2026-12-30T03:27:06Z",
     "archived": false,
     "license": "MIT",
     "language": "Python"
@@ -946,7 +946,7 @@
   "evis-posrednik": {
     "stars": 0,
     "created": "2026-11-20T20:28:29Z",
-    "pushed": "2026-12-30T00:30:36Z",
+    "pushed": "2026-12-30T10:50:27Z",
     "archived": false,
     "license": null,
     "language": "JavaScript"
@@ -1207,10 +1207,18 @@
     "license": null,
     "language": "Python"
   },
+  "geosphere-austria-integration-fuer-home-assistant": {
+    "stars": 0,
+    "created": "2026-08-05T13:02:44Z",
+    "pushed": "2026-08-05T14:23:15Z",
+    "archived": false,
+    "license": "MIT",
+    "language": "Python"
+  },
   "geosphere-austria-plus": {
     "stars": 3,
     "created": "2026-03-19T11:36:55Z",
-    "pushed": "2026-12-29T20:38:43Z",
+    "pushed": "2026-12-30T08:22:24Z",
     "archived": false,
     "license": "MIT",
     "language": "Python"
@@ -1270,6 +1278,14 @@
     "archived": false,
     "license": "GPL-3.0",
     "language": "Python"
+  },
+  "geosphere-weather-for-omarchy": {
+    "stars": 0,
+    "created": "2026-08-21T11:24:06Z",
+    "pushed": "2026-08-24T09:56:29Z",
+    "archived": false,
+    "license": "MIT",
+    "language": "TypeScript"
   },
   "geosphereapi-fuer-fhem-weather": {
     "stars": 0,
@@ -1338,7 +1354,7 @@
   "gridfees-aut": {
     "stars": 2,
     "created": "2026-10-14T12:16:07Z",
-    "pushed": "2026-10-15T08:52:54Z",
+    "pushed": "2026-12-30T06:54:42Z",
     "archived": false,
     "license": "MIT",
     "language": "Python"
@@ -1346,7 +1362,7 @@
   "gspart-vorarlberg": {
     "stars": 0,
     "created": "2026-10-16T06:25:50Z",
-    "pushed": "2026-12-29T23:29:23Z",
+    "pushed": "2026-12-30T10:37:06Z",
     "archived": false,
     "license": "GPL-3.0",
     "language": "TypeScript"
@@ -1479,6 +1495,14 @@
     "license": "MIT",
     "language": null
   },
+  "hargassner-control-home-assistant-integration": {
+    "stars": 5,
+    "created": "2026-03-01T17:34:36Z",
+    "pushed": "2026-09-09T16:30:03Z",
+    "archived": false,
+    "license": null,
+    "language": "Python"
+  },
   "hass-geosphere-at-geosphere-austria-wetter-fuer-home-assista": {
     "stars": 1,
     "created": "2026-08-03T19:10:26Z",
@@ -1520,7 +1544,7 @@
     "language": "JavaScript"
   },
   "heisse-preise": {
-    "stars": 1041,
+    "stars": 1042,
     "created": "2023-05-08T14:51:42Z",
     "pushed": "2026-02-17T16:03:43Z",
     "archived": false,
@@ -1530,7 +1554,7 @@
   "heisse-preise-data": {
     "stars": 3,
     "created": "2025-01-07T13:19:43Z",
-    "pushed": "2026-12-29T06:17:14Z",
+    "pushed": "2026-12-30T05:23:20Z",
     "archived": false,
     "license": "MIT",
     "language": "Python"
@@ -1550,6 +1574,14 @@
     "archived": false,
     "license": "MIT",
     "language": "Jupyter Notebook"
+  },
+  "hohe-warte-epaper-panel": {
+    "stars": 0,
+    "created": "2026-08-05T21:24:59Z",
+    "pushed": "2026-08-05T22:35:59Z",
+    "archived": false,
+    "license": null,
+    "language": "Python"
   },
   "home-display-wiener-linien-openhab": {
     "stars": 0,
@@ -1615,10 +1647,18 @@
     "license": "MIT",
     "language": "R"
   },
+  "inca-weather-animations": {
+    "stars": 0,
+    "created": "2026-08-30T16:39:57Z",
+    "pushed": "2026-08-30T16:40:07Z",
+    "archived": false,
+    "license": null,
+    "language": "Python"
+  },
   "iobroker-apg-info": {
     "stars": 4,
     "created": "2023-03-24T09:25:52Z",
-    "pushed": "2026-12-28T18:23:25Z",
+    "pushed": "2026-12-30T05:09:38Z",
     "archived": false,
     "license": "MIT",
     "language": "JavaScript"
@@ -1626,7 +1666,7 @@
   "iobroker-awattar": {
     "stars": 8,
     "created": "2020-10-18T20:44:10Z",
-    "pushed": "2026-12-26T11:22:41Z",
+    "pushed": "2026-12-30T09:11:25Z",
     "archived": false,
     "license": "MIT",
     "language": "JavaScript"
@@ -1662,6 +1702,14 @@
     "archived": false,
     "license": null,
     "language": "HTML"
+  },
+  "josm-austria-address-helper": {
+    "stars": 8,
+    "created": "2016-11-09T18:34:54Z",
+    "pushed": "2026-08-12T06:06:32Z",
+    "archived": false,
+    "license": null,
+    "language": "Java"
   },
   "kaifa-ma309-docker": {
     "stars": 3,
@@ -1718,6 +1766,14 @@
     "archived": false,
     "license": "NOASSERTION",
     "language": "Kotlin"
+  },
+  "kontomanager-client": {
+    "stars": 3,
+    "created": "2021-04-05T09:18:03Z",
+    "pushed": "2026-08-28T21:30:31Z",
+    "archived": false,
+    "license": "MIT",
+    "language": "C#"
   },
   "kraken-tram-display": {
     "stars": 1,
@@ -1802,7 +1858,7 @@
   "lottodata-archiv-der-lottoziehungen-at-de-eu": {
     "stars": 7,
     "created": "2026-04-15T17:36:29Z",
-    "pushed": "2026-12-27T23:33:23Z",
+    "pushed": "2026-12-30T02:29:01Z",
     "archived": false,
     "license": "MIT",
     "language": "Python"
@@ -1858,7 +1914,7 @@
   "marktguru-cli-mcp": {
     "stars": 1,
     "created": "2026-05-30T08:08:25Z",
-    "pushed": "2026-12-29T06:14:32Z",
+    "pushed": "2026-12-30T03:40:14Z",
     "archived": false,
     "license": "MIT",
     "language": "TypeScript"
@@ -1970,7 +2026,7 @@
   "mila-mitgliederplattform": {
     "stars": 4,
     "created": "2024-02-13T13:54:25Z",
-    "pushed": "2026-12-29T23:55:16Z",
+    "pushed": "2026-12-30T08:56:13Z",
     "archived": false,
     "license": "MIT",
     "language": "TypeScript"
@@ -2175,6 +2231,14 @@
     "license": "NOASSERTION",
     "language": "Python"
   },
+  "oebb-departures": {
+    "stars": 2,
+    "created": "2026-08-09T14:51:05Z",
+    "pushed": "2026-08-09T16:22:25Z",
+    "archived": false,
+    "license": "MIT",
+    "language": "Python"
+  },
   "oebb-hafas": {
     "stars": 25,
     "created": "2018-01-07T17:33:27Z",
@@ -2202,7 +2266,7 @@
   "oeffi-display": {
     "stars": 0,
     "created": "2025-06-09T11:42:04Z",
-    "pushed": "2026-12-29T16:30:47Z",
+    "pushed": "2026-12-30T10:49:38Z",
     "archived": false,
     "license": null,
     "language": "C++"
@@ -2242,7 +2306,7 @@
   "oeffi-spotti": {
     "stars": 0,
     "created": "2026-12-12T21:01:51Z",
-    "pushed": "2026-12-29T22:59:11Z",
+    "pushed": "2026-12-30T03:26:56Z",
     "archived": false,
     "license": null,
     "language": "Kotlin"
@@ -2370,7 +2434,7 @@
   "openwebmap": {
     "stars": 11,
     "created": "2026-11-19T13:38:33Z",
-    "pushed": "2026-12-29T23:05:34Z",
+    "pushed": "2026-12-30T10:56:29Z",
     "archived": false,
     "license": "AGPL-3.0",
     "language": "TypeScript"
@@ -2458,7 +2522,7 @@
   "pay-check-lohnrechner": {
     "stars": 0,
     "created": "2026-10-07T19:39:06Z",
-    "pushed": "2026-12-29T21:59:59Z",
+    "pushed": "2026-12-30T10:14:29Z",
     "archived": false,
     "license": "NOASSERTION",
     "language": "HTML"
@@ -2520,9 +2584,9 @@
     "language": "PHP"
   },
   "pi": {
-    "stars": 130514,
+    "stars": 130616,
     "created": "2025-08-09T14:03:50Z",
-    "pushed": "2026-12-29T20:00:02Z",
+    "pushed": "2026-12-30T01:00:41Z",
     "archived": false,
     "license": "MIT",
     "language": "TypeScript"
@@ -2594,7 +2658,7 @@
   "pricewatch-spar": {
     "stars": 0,
     "created": "2026-12-17T19:43:07Z",
-    "pushed": "2026-12-29T07:47:08Z",
+    "pushed": "2026-12-30T08:45:10Z",
     "archived": false,
     "license": null,
     "language": null
@@ -2730,7 +2794,7 @@
   "raxs-vergaberecht": {
     "stars": 0,
     "created": "2026-12-18T10:50:22Z",
-    "pushed": "2026-12-29T23:33:14Z",
+    "pushed": "2026-12-30T10:37:17Z",
     "archived": false,
     "license": "Apache-2.0",
     "language": "Python"
@@ -2770,7 +2834,7 @@
   "remote-sensing-crop-forecast": {
     "stars": 11,
     "created": "2026-11-30T18:11:20Z",
-    "pushed": "2026-12-01T05:35:05Z",
+    "pushed": "2026-12-30T09:33:28Z",
     "archived": false,
     "license": "MIT",
     "language": "Python"
@@ -2818,7 +2882,7 @@
   "ris-austria-mcp-server": {
     "stars": 3,
     "created": "2026-07-04T18:38:48Z",
-    "pushed": "2026-12-29T20:13:37Z",
+    "pushed": "2026-12-30T02:45:57Z",
     "archived": false,
     "license": "Apache-2.0",
     "language": "TypeScript"
@@ -3040,7 +3104,7 @@
     "language": "Python"
   },
   "steuer-skill": {
-    "stars": 35,
+    "stars": 36,
     "created": "2026-10-28T10:32:03Z",
     "pushed": "2026-10-28T13:23:39Z",
     "archived": false,
@@ -3146,7 +3210,7 @@
   "tankstellen-austria-fuer-home-assistant": {
     "stars": 18,
     "created": "2026-03-31T21:38:07Z",
-    "pushed": "2026-12-29T01:15:40Z",
+    "pushed": "2026-12-30T01:45:00Z",
     "archived": false,
     "license": "MIT",
     "language": "TypeScript"
@@ -3166,6 +3230,14 @@
     "archived": false,
     "license": "GPL-3.0",
     "language": "Berry"
+  },
+  "themis-legal-ai-plugin-for-claude-code": {
+    "stars": 2,
+    "created": "2026-06-02T11:34:07Z",
+    "pushed": "2026-08-05T10:39:50Z",
+    "archived": false,
+    "license": "MIT",
+    "language": null
   },
   "time-space-maps": {
     "stars": 1,
@@ -3226,7 +3298,7 @@
   "transitous": {
     "stars": 794,
     "created": "2024-02-04T11:42:17Z",
-    "pushed": "2026-12-30T00:32:28Z",
+    "pushed": "2026-12-30T00:39:33Z",
     "archived": false,
     "license": null,
     "language": "Lua"
@@ -3466,7 +3538,7 @@
   "virenradar": {
     "stars": 0,
     "created": "2026-01-13T18:20:44Z",
-    "pushed": "2026-12-29T09:24:23Z",
+    "pushed": "2026-12-30T06:31:04Z",
     "archived": false,
     "license": null,
     "language": "Python"
@@ -3543,6 +3615,22 @@
     "license": null,
     "language": "JavaScript"
   },
+  "weather-monitor": {
+    "stars": 0,
+    "created": "2026-06-22T09:54:46Z",
+    "pushed": "2026-07-31T17:29:24Z",
+    "archived": false,
+    "license": null,
+    "language": "Swift"
+  },
+  "weather-study": {
+    "stars": 0,
+    "created": "2026-03-01T20:18:40Z",
+    "pushed": "2026-05-14T18:01:48Z",
+    "archived": false,
+    "license": null,
+    "language": "Jupyter Notebook"
+  },
   "weckplan": {
     "stars": 0,
     "created": "2026-12-16T21:06:40Z",
@@ -3602,7 +3690,7 @@
   "wien-oepnv-feed": {
     "stars": 1,
     "created": "2025-09-13T20:38:53Z",
-    "pushed": "2026-12-30T00:32:51Z",
+    "pushed": "2026-12-30T10:54:39Z",
     "archived": false,
     "license": "MIT",
     "language": "Python"
@@ -3671,6 +3759,14 @@
     "license": null,
     "language": "HTML"
   },
+  "wiener-linien-app": {
+    "stars": 0,
+    "created": "2026-04-23T15:26:13Z",
+    "pushed": "2026-04-23T15:34:00Z",
+    "archived": false,
+    "license": null,
+    "language": "TypeScript"
+  },
   "wiener-linien-countdown-7-segment": {
     "stars": 0,
     "created": "2025-09-29T08:59:05Z",
@@ -3686,6 +3782,14 @@
     "archived": false,
     "license": null,
     "language": "TypeScript"
+  },
+  "wiener-linien-delays": {
+    "stars": 0,
+    "created": "2026-03-15T00:26:19Z",
+    "pushed": "2026-03-17T10:59:53Z",
+    "archived": false,
+    "license": null,
+    "language": "Ruby"
   },
   "wiener-linien-display-kiosk": {
     "stars": 1,
@@ -3714,7 +3818,7 @@
   "wiener-linien-fuer-home-assistant": {
     "stars": 28,
     "created": "2026-04-20T12:23:41Z",
-    "pushed": "2026-12-29T01:15:44Z",
+    "pushed": "2026-12-30T02:53:39Z",
     "archived": false,
     "license": "MIT",
     "language": "Python"
@@ -3959,6 +4063,14 @@
     "license": "MIT",
     "language": "PHP"
   },
+  "wienmobilapi": {
+    "stars": 0,
+    "created": "2025-10-20T07:37:18Z",
+    "pushed": "2025-11-10T12:14:28Z",
+    "archived": false,
+    "license": null,
+    "language": "Python"
+  },
   "wikidaheim": {
     "stars": 8,
     "created": "2017-07-10T13:49:12Z",
@@ -4063,6 +4175,14 @@
     "license": "GPL-3.0",
     "language": "Rust"
   },
+  "wl-ts": {
+    "stars": 0,
+    "created": "2026-02-02T12:28:36Z",
+    "pushed": "2026-02-02T13:04:07Z",
+    "archived": false,
+    "license": "MIT",
+    "language": "TypeScript"
+  },
   "wlcli": {
     "stars": 0,
     "created": "2026-10-07T13:36:07Z",
@@ -4135,10 +4255,18 @@
     "license": "Apache-2.0",
     "language": "Python"
   },
+  "zistern-o-graph": {
+    "stars": 0,
+    "created": "2025-08-29T17:42:48Z",
+    "pushed": "2025-08-29T18:34:27Z",
+    "archived": false,
+    "license": null,
+    "language": "HTML"
+  },
   "zuugle": {
     "stars": 6,
     "created": "2022-11-10T09:33:59Z",
-    "pushed": "2026-12-29T20:23:45Z",
+    "pushed": "2026-12-30T00:51:18Z",
     "archived": false,
     "license": "AGPL-3.0",
     "language": "TypeScript"

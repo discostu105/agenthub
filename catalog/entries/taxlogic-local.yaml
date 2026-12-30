@@ -1,0 +1,39 @@
+id: taxlogic-local
+name: TaxLogic.local
+type: project
+summary: "Privacy-first Desktop-App für die österreichische Arbeitnehmerveranlagung: Ein KI-Interview führt durch die Steuerdaten, OCR erfasst Belege und lokale LLMs laufen über Ollama. Erzeugt werden L1-, L1ab- und L1k-Formulare samt FinanzOnline-Anleitung."
+provider:
+  name: LEEI1337
+  level: community
+commercial: false
+ai: true
+urls:
+  home: https://github.com/LEEI1337/taxlogic-local
+  repo: https://github.com/LEEI1337/taxlogic-local
+access:
+  auth: none
+  license: MIT
+  formats:
+    - PDF
+    - Markdown
+    - SQLite
+region: AT
+tags:
+  - steuer
+  - arbeitnehmerveranlagung
+  - privacy
+  - ollama
+  - electron
+keywords:
+  - tax return
+  - austria tax filing
+  - income tax
+  - local llm
+  - finanzonline
+  - privacy
+  - receipt ocr
+  - tax forms
+provenance:
+  source: github
+  generated: llm
+  added: 2026-12-30

@@ -1,0 +1,33 @@
+id: wl-monitor-0paul89
+name: wl_monitor
+type: project
+summary: Home-Assistant-Sensor, der Echtzeitdaten der Wiener Linien über deren ODG-Realtime-API abruft. Er lässt sich allein oder zusammen mit der Integration vienna-transport-card nutzen.
+provider:
+  name: 0Paul89
+  level: community
+commercial: false
+ai: false
+urls:
+  home: https://github.com/0Paul89/wl_monitor
+  repo: https://github.com/0Paul89/wl_monitor
+access:
+  auth: unknown
+region: Wien
+tags:
+  - home-assistant
+  - wiener-linien
+  - echtzeit
+  - oeffentlicher-verkehr
+keywords:
+  - vienna public transport
+  - realtime departures
+  - home assistant sensor
+  - wiener linien api
+  - hacs integration
+  - transit monitor
+  - vienna
+  - departure board
+provenance:
+  source: github
+  generated: llm
+  added: 2026-12-30

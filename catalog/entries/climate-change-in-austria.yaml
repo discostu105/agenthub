@@ -1,0 +1,38 @@
+id: climate-change-in-austria
+name: Climate Change in Austria
+type: project
+summary: Webapp zur Visualisierung von Temperaturtrends in österreichischen Orten, die Zeiträume vor 1970 und nach 2000 vergleicht. Die Daten stammen von der GeoSphere-Austria-API und werden über FastAPI, DuckDB und eine Leaflet-Karte bereitgestellt.
+provider:
+  name: Vinzenz Halhammer
+  level: community
+commercial: false
+ai: false
+urls:
+  home: https://github.com/vhalvz/climate_change_austria
+  repo: https://github.com/vhalvz/climate_change_austria
+access:
+  auth: unknown
+  license: MIT
+  formats:
+    - json
+    - duckdb
+region: AT
+tags:
+  - klima
+  - temperatur
+  - geosphere
+  - visualisierung
+  - fastapi
+keywords:
+  - climate change
+  - temperature trends
+  - austria climate
+  - weather data
+  - temperature map
+  - historical climate
+  - climate dashboard
+  - geosphere austria
+provenance:
+  source: github
+  generated: llm
+  added: 2026-12-30

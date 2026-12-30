@@ -1,0 +1,37 @@
+id: home-assistant-oebb-widget
+name: home-assistant-oebb-widget
+type: project
+summary: Custom-Card für Home Assistant, die das ÖBB-Scotty-Widget einbindet und Bahnhofs-Abfahrten oder eine Verbindungsauskunft auf dem Dashboard zeigt. Das Widget wird im offiziellen ÖBB-Widget-Generator konfiguriert und per HACS installiert.
+provider:
+  name: IchordeDionysos
+  level: community
+commercial: false
+ai: false
+urls:
+  home: https://github.com/IchordeDionysos/home-assistant-oebb-widget
+  repo: https://github.com/IchordeDionysos/home-assistant-oebb-widget
+access:
+  auth: none
+  formats:
+    - yaml
+    - html
+region: AT
+tags:
+  - home-assistant
+  - oebb
+  - abfahrtstafel
+  - bahn
+  - lovelace
+keywords:
+  - train departures
+  - departure board
+  - trip planner
+  - railway
+  - austria trains
+  - dashboard card
+  - hacs
+  - timetable
+provenance:
+  source: github
+  generated: llm
+  added: 2026-12-30

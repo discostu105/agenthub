@@ -1,0 +1,36 @@
+id: wiener-linien-monitor-home-assistant-add-on
+name: Wiener Linien Monitor - Home Assistant Add-on
+type: project
+summary: Ein Home-Assistant-Add-on, das Echtzeitdaten der Wiener Linien für konfigurierte Haltestellen (RBL-Nummern) und Linien anzeigt. Die Anzeige lässt sich über die Web-UI oder eine iFrame-Karte in ein Home-Assistant-Dashboard einbinden.
+provider:
+  name: walterknizak-debug
+  level: community
+commercial: false
+ai: false
+urls:
+  home: https://github.com/walterknizak-debug/homeassistant-wiener-linien-addon
+  repo: https://github.com/walterknizak-debug/homeassistant-wiener-linien-addon
+access:
+  auth: unknown
+  license: MIT
+  formats:
+    - CSV
+region: Wien
+tags:
+  - wiener-linien
+  - home-assistant
+  - echtzeit
+  - öffentlicher-verkehr
+keywords:
+  - vienna public transport
+  - real-time departures
+  - departure monitor
+  - home assistant add-on
+  - tram
+  - rbl numbers
+  - wiener linien dashboard
+  - iframe dashboard
+provenance:
+  source: github
+  generated: llm
+  added: 2026-12-30

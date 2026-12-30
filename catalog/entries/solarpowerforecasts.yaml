@@ -1,0 +1,32 @@
+id: solarpowerforecasts
+name: SolarPowerForecasts
+type: project
+summary: Ein Projekt, das Daten von Geosphere Austria nutzt, um die Leistung einer Solaranlage vorherzusagen. Damit lassen sich Ertragsprognosen für Photovoltaik-Anlagen auf Basis von Wetterdaten erstellen.
+provider:
+  name: ElWampe
+  level: community
+commercial: false
+ai: false
+urls:
+  home: https://github.com/ElWampe/SolarPowerForecasts
+  repo: https://github.com/ElWampe/SolarPowerForecasts
+access:
+  auth: unknown
+region: AT
+tags:
+  - photovoltaik
+  - solarprognose
+  - geosphere
+  - energie
+keywords:
+  - solar power forecast
+  - photovoltaic output
+  - solar yield prediction
+  - weather data
+  - geosphere austria
+  - energy prediction
+  - solar plant
+provenance:
+  source: github
+  generated: llm
+  added: 2026-12-30

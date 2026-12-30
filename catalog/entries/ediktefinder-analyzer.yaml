@@ -1,0 +1,38 @@
+id: ediktefinder-analyzer
+name: EdikteFinder Analyzer
+type: project
+summary: Lokale Python/PyQt6-Desktop-App zum Suchen und Analysieren österreichischer Gerichtsversteigerungen aus dem Edikte-Portal. Gutachten-PDFs werden geladen und per KI (OpenAI, Anthropic, Gemini, Grok, Ollama) bewertet.
+provider:
+  name: JakOb-dotcom
+  level: community
+commercial: false
+ai: true
+urls:
+  home: https://github.com/JakOb-dotcom/EdikteFinder-Analyzer
+  repo: https://github.com/JakOb-dotcom/EdikteFinder-Analyzer
+access:
+  auth: none
+  license: MIT
+  formats:
+    - JSON
+    - PDF
+region: AT
+tags:
+  - immobilien
+  - zwangsversteigerung
+  - ki
+  - python
+  - desktop
+keywords:
+  - foreclosure auctions austria
+  - judicial auction
+  - real estate investment
+  - zwangsversteigerung
+  - edikte
+  - property analysis
+  - ai analysis
+  - web scraping
+provenance:
+  source: github
+  generated: llm
+  added: 2026-12-30

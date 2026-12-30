@@ -246,5 +246,45 @@
   "https://github.com/Dan103/Wiener-Linien-Data-Analysis": {
     "reason": "Modell: Persönliches Daten-Analyseprojekt (SQL und Tableau-Dashboard) ohne erkennbare wiederverwendbare Software, API oder Datenservice; eher Portfolio-Arbeit als Katalogeintrag",
     "date": "2026-12-30"
+  },
+  "https://github.com/Arijitdutta19910601/Atmol4Cast-CNR": {
+    "reason": "Modell: Source is too thin to describe truthfully: it only says the repository contains tasks done with Geosphere Austria, with no detail on functionality, code, or data use, and it appears to be coursework-s",
+    "date": "2026-12-30"
+  },
+  "https://github.com/fatemeh-studio/austria-energy-analysis": {
+    "reason": "Modell: Personal portfolio data-analysis repository, closer to a homework or tutorial project than to a reusable software tool, API or data service",
+    "date": "2026-12-30"
+  },
+  "https://github.com/richdolm/dach-managed-units": {
+    "reason": "Modell: Marktanalyse als Dokument (DACH-Schätzung verwalteter Wohnungen), keine Software, API oder Datenservice",
+    "date": "2026-12-30"
+  },
+  "https://github.com/Geosphere-Austria/3d-viewer": {
+    "reason": "Modell: Only the default Next.js starter README is provided; it does not describe what the 3D viewer does, and the Austria link rests solely on the repository name.",
+    "date": "2026-12-30"
+  },
+  "https://github.com/Luisvs27/Klimadaten-Explorer_Luis_Vazquez": {
+    "reason": "Modell: Persönliches Studien-/Übungsprojekt (User Stories, GitHub-Flow), kein eigenständig nutzbares Software-Projekt oder Datendienst",
+    "date": "2026-12-30"
+  },
+  "https://github.com/rsssf/clubs": {
+    "reason": "Modell: Austria is only one of many countries in a worldwide football database, so there is no clear Austria focus, and the source is too thin to describe the Austrian data.",
+    "date": "2026-12-30"
+  },
+  "https://github.com/Raptor8604/geosphere_weather_warnings": {
+    "reason": "Modell: Source is too thin: only the repository name, a one-line title and an MIT licence, with no README content describing what the software does or how it works.",
+    "date": "2026-12-30"
+  },
+  "https://github.com/jirn073-76/wiener_linien_analyse": {
+    "reason": "Modell: Studentisches Kursprojekt (Big Data Engineering) mit Analyse-Notebook, ohne eigenständiges Software-Angebot, API oder Datendienst",
+    "date": "2026-12-30"
+  },
+  "https://github.com/ZugBahnHof/obsidian-plugin-wiener-linien": {
+    "reason": "Modell: Source is the unmodified Obsidian sample plugin README; the only Austria link is a one-line description, so the source is too thin to describe the project truthfully",
+    "date": "2026-12-30"
+  },
+  "https://github.com/Grimnog/falter-map-extension": {
+    "reason": "Adresse antwortet nicht",
+    "date": "2026-12-30"
   }
 }

@@ -1,0 +1,34 @@
+id: mcp-wiener-linien-realtime-api
+name: MCP Wiener Linien Realtime API
+type: project
+summary: Ein Model-Context-Protocol-Server, der Echtzeitdaten der Wiener Linien für LLM-Clients bereitstellt. Damit können KI-Anwendungen Echtzeit-Informationen zum öffentlichen Verkehr in Wien abrufen.
+provider:
+  name: Ex-Automata
+  level: community
+commercial: false
+ai: true
+urls:
+  home: https://github.com/Ex-Automata/mcp-wl
+  repo: https://github.com/Ex-Automata/mcp-wl
+access:
+  auth: unknown
+  license: MIT
+region: Wien
+tags:
+  - mcp
+  - wiener-linien
+  - echtzeit
+  - öffentlicher-verkehr
+keywords:
+  - vienna transit
+  - realtime departures
+  - model context protocol
+  - llm tools
+  - mcp server
+  - public transport
+  - wiener linien
+  - python
+provenance:
+  source: github
+  generated: llm
+  added: 2026-12-30

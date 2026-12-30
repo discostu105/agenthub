@@ -496,6 +496,13 @@
     "registry": "HACS",
     "page": "https://my.home-assistant.io/redirect/hacs_repository/?owner=Ziykuna&repository=ha-geosphere-austria-forecast&category=integration"
   },
+  "geosphere-austria-integration-fuer-home-assistant": {
+    "repo": "lamardo/ha-geosphere-austria",
+    "checked": "2026-12-30",
+    "kind": "home-assistant",
+    "registry": "HACS",
+    "page": "https://my.home-assistant.io/redirect/hacs_repository/?owner=lamardo&repository=ha-geosphere-austria&category=integration"
+  },
   "geosphere-austria-plus": {
     "repo": "coding-pagro/GeoSphere-Austria-Plus",
     "checked": "2026-12-23",
@@ -541,6 +548,12 @@
     "checked": "2026-12-30",
     "kind": "source",
     "command": "git clone https://github.com/MarkusKerbl/geosphere-weather-analyzer.git"
+  },
+  "geosphere-weather-for-omarchy": {
+    "repo": "ralfvb/omarchy-geosphere-weather",
+    "checked": "2026-12-30",
+    "kind": "source",
+    "command": "git clone https://github.com/ralfvb/omarchy-geosphere-weather.git"
   },
   "geosphereapi-fuer-fhem-weather": {
     "repo": "50watt/fhem-geosphere",
@@ -791,6 +804,12 @@
     "registry": "GitHub",
     "page": "https://github.com/EGZX/Tax-Calculator-Austria"
   },
+  "kontomanager-client": {
+    "repo": "winterleitner/kontomanager-client",
+    "checked": "2026-12-30",
+    "kind": "source",
+    "command": "git clone https://github.com/winterleitner/kontomanager-client.git"
+  },
   "kraken-tram-display": {
     "repo": "sorrovvs/kraken-tram-display",
     "checked": "2026-12-24",
@@ -995,6 +1014,13 @@
     "checked": "2026-12-26",
     "kind": "source",
     "command": "git clone https://github.com/Alex0176/odoo-partner-firmenbuch-at.git"
+  },
+  "oebb-departures": {
+    "repo": "agentcny/ha-oebb",
+    "checked": "2026-12-30",
+    "kind": "home-assistant",
+    "registry": "HACS",
+    "page": "https://my.home-assistant.io/redirect/hacs_repository/?owner=agentcny&repository=ha-oebb&category=integration"
   },
   "oebb-hafas": {
     "repo": "derhuerst/oebb-hafas",
@@ -1440,6 +1466,12 @@
     "kind": "source",
     "command": "git clone https://github.com/Charly-2/Tasmota-TD3511-MBus.git"
   },
+  "themis-legal-ai-plugin-for-claude-code": {
+    "repo": "schenkei-code/themis",
+    "checked": "2026-12-30",
+    "kind": "source",
+    "command": "git clone https://github.com/schenkei-code/themis.git"
+  },
   "time-space-maps": {
     "repo": "martinvolk91/time-space-maps",
     "checked": "2026-12-24",
@@ -1708,6 +1740,12 @@
     "checked": "2026-12-26",
     "kind": "source",
     "command": "git clone https://github.com/karatemuffin/willmap.git"
+  },
+  "wl-ts": {
+    "repo": "HumanDuck23/wl-ts",
+    "checked": "2026-12-30",
+    "kind": "source",
+    "command": "git clone https://github.com/HumanDuck23/wl-ts.git"
   },
   "wlcli": {
     "repo": "Oqaan/wlcli",

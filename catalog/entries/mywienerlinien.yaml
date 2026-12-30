@@ -1,0 +1,34 @@
+id: mywienerlinien
+name: MyWienerLinien
+type: project
+summary: Eine kleine interaktive Webseite, die ausgewählte Haltestellen der Wiener Linien mit den nächsten Ankunftszeiten anzeigt. Sie ist mit Angular gebaut und eignet sich als Vorlage oder Ausgangspunkt für eigene Abfahrtsmonitore.
+provider:
+  name: Smonman
+  level: community
+commercial: false
+ai: false
+urls:
+  home: https://github.com/Smonman/my-wiener-linien
+  repo: https://github.com/Smonman/my-wiener-linien
+access:
+  auth: unknown
+  license: MIT
+region: Wien
+tags:
+  - wiener-linien
+  - öffis
+  - abfahrtsmonitor
+  - angular
+keywords:
+  - vienna public transport
+  - departure monitor
+  - next arrivals
+  - transit stops
+  - wiener linien departures
+  - angular web app
+  - real-time transit
+  - vienna
+provenance:
+  source: github
+  generated: llm
+  added: 2026-12-30

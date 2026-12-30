@@ -1,0 +1,35 @@
+id: wiener-linien-abfahrtsmonitor-walterknizak-debug
+name: Wiener Linien Abfahrtsmonitor
+type: project
+summary: Ein Abfahrtsmonitor für die Wiener Linien, der Echtzeit-Abfahrtszeiten aus den Open Government Data der Wiener Linien anzeigt und alle 30 Sekunden aktualisiert. Umsetzbar als lokale Node.js-Anwendung, PHP-Webspace-Version oder Dashboard-Karte für Home Assistant.
+provider:
+  name: walterknizak-debug
+  level: community
+commercial: false
+ai: false
+urls:
+  home: https://github.com/walterknizak-debug/wiener-linien-monitor
+  repo: https://github.com/walterknizak-debug/wiener-linien-monitor
+access:
+  auth: unknown
+  license: MIT
+region: Wien
+tags:
+  - öffis
+  - wiener-linien
+  - abfahrtsmonitor
+  - echtzeit
+  - home-assistant
+keywords:
+  - public transport
+  - departure monitor
+  - vienna
+  - real-time departures
+  - wiener linien
+  - home assistant
+  - dashboard
+  - open data
+provenance:
+  source: github
+  generated: llm
+  added: 2026-12-30
