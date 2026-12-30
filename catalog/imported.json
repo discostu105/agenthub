@@ -3082,6 +3082,16 @@
       "wien-ogd"
     ]
   },
+  "6173563c-f871-4061-a6db-2cd9e9427c75": {
+    "status": "übersprungen",
+    "reason": "Adresse antwortet nicht",
+    "attempts": 1,
+    "date": "2026-12-30",
+    "year": 2026,
+    "sources": [
+      "land-steiermark-open-data"
+    ]
+  },
   "62380dd0-1d2b-4bf4-9bf7-47ba0125d84f": {
     "status": "aufgenommen",
     "entry": "arbeitsmarktdaten-oesterreich",
@@ -6068,16 +6078,16 @@
     "date": "2026-12-21",
     "year": 2026,
     "sources": [
-      "wien-ogd",
-      "bev-stichtagsdaten",
-      "basemap-at",
+      "land-noe-open-data",
       "land-vorarlberg-open-data",
-      "statistik-austria-ogd",
-      "land-salzburg-open-data",
       "land-tirol-open-data",
-      "land-kaernten-open-data",
+      "basemap-at",
+      "bev-stichtagsdaten",
+      "wien-ogd",
       "land-ooe-open-data",
-      "land-noe-open-data"
+      "land-salzburg-open-data",
+      "statistik-austria-ogd",
+      "land-kaernten-open-data"
     ]
   },
   "baee6416-544a-4bfd-9aa3-8b417b39c1b7": {
@@ -6101,8 +6111,8 @@
     "date": "2026-12-21",
     "year": 2026,
     "sources": [
-      "bev-stichtagsdaten",
-      "wien-ogd"
+      "wien-ogd",
+      "bev-stichtagsdaten"
     ]
   },
   "bc1d9caa-ed84-4c19-be85-9f0de937d734": {
@@ -6347,7 +6357,8 @@
   "c36ccb34-0056-465d-9c56-c70bd08b3be8": {
     "status": "übersprungen",
     "reason": "Adresse antwortet nicht",
-    "date": "2026-12-21",
+    "attempts": 3,
+    "date": "2026-12-30",
     "year": 2023,
     "sources": [
       "wien-ogd"
@@ -6383,7 +6394,8 @@
   "c409058d-01a3-4d32-a286-59b690c5d5e0": {
     "status": "übersprungen",
     "reason": "Adresse antwortet nicht",
-    "date": "2026-12-21",
+    "attempts": 3,
+    "date": "2026-12-30",
     "year": 2020
   },
   "c4516e05-9f78-4a0a-8379-0a4ccd686cdb": {
@@ -6408,8 +6420,8 @@
     "year": 2026,
     "sources": [
       "bev-stichtagsdaten",
-      "land-salzburg-open-data",
-      "basemap-at"
+      "basemap-at",
+      "land-salzburg-open-data"
     ]
   },
   "c54d08f9-28b7-4079-92c6-940599b96e5f": {
@@ -7272,7 +7284,8 @@
   "e47b9988-63b9-43f8-8890-7e210f007a34": {
     "status": "übersprungen",
     "reason": "Adresse antwortet nicht",
-    "date": "2026-12-21",
+    "attempts": 3,
+    "date": "2026-12-30",
     "year": 2018,
     "sources": [
       "land-salzburg-open-data"
@@ -7368,7 +7381,8 @@
   "e73d8f37-89fb-4a19-a6e9-55f612a441ca": {
     "status": "übersprungen",
     "reason": "Adresse antwortet nicht",
-    "date": "2026-12-21",
+    "attempts": 3,
+    "date": "2026-12-30",
     "year": 2020,
     "sources": [
       "wien-ogd"

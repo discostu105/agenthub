@@ -1,4 +1,10 @@
 {
+  "3dcore-aswo": {
+    "repo": "hruedisser/3DCORE-ASWO",
+    "checked": "2026-12-30",
+    "kind": "source",
+    "command": "git clone https://github.com/hruedisser/3DCORE-ASWO.git"
+  },
   "a-trust-rksv": {
     "repo": "A-Trust/RKSV",
     "checked": "2026-12-26",
@@ -10,6 +16,12 @@
     "checked": "2026-12-24",
     "kind": "source",
     "command": "git clone https://github.com/JonasLaux/abfahrt.git"
+  },
+  "abfahrtsmonitor-wien": {
+    "repo": "dietrichliko/abfahrtsmonitor-wien",
+    "checked": "2026-12-30",
+    "kind": "source",
+    "command": "git clone https://github.com/dietrichliko/abfahrtsmonitor-wien.git"
   },
   "abfahrtsmonitor-wiener-oeffis-tv": {
     "repo": "oeffifan/monitor",
@@ -74,6 +86,12 @@
     "checked": "2026-12-26",
     "kind": "source",
     "command": "git clone https://github.com/kreiseck-at/austria-gov-connect.git"
+  },
+  "austria-historic-temperature-comparison": {
+    "repo": "Sardre/geosphere-temp-viewer",
+    "checked": "2026-12-30",
+    "kind": "source",
+    "command": "git clone https://github.com/Sardre/geosphere-temp-viewer.git"
   },
   "austria-map-card-oesterreichkarte-fuer-home-assistant": {
     "repo": "rolandzeiner/austria-map-card",
@@ -316,6 +334,15 @@
     "registry": "HACS",
     "page": "https://my.home-assistant.io/redirect/hacs_repository/?owner=Bleialf&repository=EGOptimizer&category=integration"
   },
+  "ehyd-tools": {
+    "repo": "MarkusPic/ehyd_tools",
+    "checked": "2026-12-30",
+    "kind": "package",
+    "command": "pip install ehyd-tools",
+    "registry": "PyPI",
+    "page": "https://pypi.org/project/ehyd-tools/",
+    "version": "0.1.8"
+  },
   "eink-frame": {
     "repo": "internetztube/frame",
     "checked": "2026-12-24",
@@ -327,6 +354,13 @@
     "checked": "2026-12-26",
     "kind": "source",
     "command": "git clone https://github.com/Stoicera/einvoice_at.git"
+  },
+  "energiedaten-at-for-home-assistant": {
+    "repo": "energiedaten-at/ha-energiedaten",
+    "checked": "2026-12-30",
+    "kind": "home-assistant",
+    "registry": "HACS",
+    "page": "https://my.home-assistant.io/redirect/hacs_repository/?owner=energiedaten-at&repository=ha-energiedaten&category=integration"
   },
   "epp-at-go": {
     "repo": "ParadoxTR/epp-at-go",
@@ -469,6 +503,13 @@
     "registry": "HACS",
     "page": "https://my.home-assistant.io/redirect/hacs_repository/?owner=coding-pagro&repository=GeoSphere-Austria-Plus&category=integration"
   },
+  "geosphere-austria-prediction": {
+    "repo": "michl221/home-assistant-geosphere-austria",
+    "checked": "2026-12-30",
+    "kind": "home-assistant",
+    "registry": "HACS",
+    "page": "https://my.home-assistant.io/redirect/hacs_repository/?owner=michl221&repository=home-assistant-geosphere-austria&category=integration"
+  },
   "geosphere-austria-weather-fuer-home-assistant": {
     "repo": "haladam/ha-geosphere-austria",
     "checked": "2026-12-28",
@@ -494,6 +535,12 @@
     "kind": "home-assistant",
     "registry": "HACS",
     "page": "https://my.home-assistant.io/redirect/hacs_repository/?owner=slettmayer&repository=ha-geosphere-next&category=integration"
+  },
+  "geosphere-weather-analyzer": {
+    "repo": "MarkusKerbl/geosphere-weather-analyzer",
+    "checked": "2026-12-30",
+    "kind": "source",
+    "command": "git clone https://github.com/MarkusKerbl/geosphere-weather-analyzer.git"
   },
   "geosphereapi-fuer-fhem-weather": {
     "repo": "50watt/fhem-geosphere",
@@ -530,6 +577,13 @@
     "checked": "2026-12-24",
     "kind": "source",
     "command": "git clone https://github.com/emils1988/grad-no.git"
+  },
+  "gridfees-aut": {
+    "repo": "hafuenc/ha-gridfees-aut",
+    "checked": "2026-12-30",
+    "kind": "home-assistant",
+    "registry": "HACS",
+    "page": "https://my.home-assistant.io/redirect/hacs_repository/?owner=hafuenc&repository=ha-gridfees-aut&category=integration"
   },
   "gspart-vorarlberg": {
     "repo": "jessehaemmerle/price-tracker",
@@ -637,6 +691,13 @@
     "registry": "GitHub",
     "page": "https://github.com/somechris/hallo-eltern-cli"
   },
+  "hass-geosphere-at-geosphere-austria-wetter-fuer-home-assista": {
+    "repo": "Juri-w/hass-geosphere-at",
+    "checked": "2026-12-30",
+    "kind": "home-assistant",
+    "registry": "HACS",
+    "page": "https://my.home-assistant.io/redirect/hacs_repository/?owner=Juri-w&repository=hass-geosphere-at&category=integration"
+  },
   "hass-netznoe-smartmeter": {
     "repo": "TobiKr/hass-NetzNOESmartMeter",
     "checked": "2026-12-26",
@@ -691,7 +752,7 @@
   },
   "iobroker-awattar": {
     "repo": "sirjojo69/ioBroker.awattar",
-    "checked": "2026-12-28",
+    "checked": "2026-12-30",
     "kind": "package",
     "command": "npm install iobroker.awattar",
     "registry": "npm",
@@ -780,7 +841,7 @@
   },
   "marktguru-cli-mcp": {
     "repo": "udondan/marktguru",
-    "checked": "2026-12-28",
+    "checked": "2026-12-30",
     "kind": "package",
     "command": "npx @udondan/marktguru",
     "registry": "npm",
@@ -803,7 +864,7 @@
   },
   "matricula-mcp": {
     "repo": "ianderso/matricula-mcp",
-    "checked": "2026-12-28",
+    "checked": "2026-12-30",
     "kind": "package",
     "command": "pip install matricula-mcp",
     "registry": "PyPI",
@@ -902,6 +963,13 @@
     "registry": "HACS",
     "page": "https://my.home-assistant.io/redirect/hacs_repository/?owner=superbox-dev&repository=netzooe_eservice&category=integration"
   },
+  "netzentgelt-at-leistungspreis-fuer-home-assistant": {
+    "repo": "neuhubereco/ha-netzentgelt",
+    "checked": "2026-12-30",
+    "kind": "home-assistant",
+    "registry": "HACS",
+    "page": "https://my.home-assistant.io/redirect/hacs_repository/?owner=neuhubereco&repository=ha-netzentgelt&category=integration"
+  },
   "netznoe-smartmeterportal-api": {
     "repo": "schue30/NetzNoe-SmartmeterPortal-Api",
     "checked": "2026-12-26",
@@ -936,7 +1004,7 @@
   },
   "oebb-mcp-server": {
     "repo": "slettmayer/oebb-mcp-server",
-    "checked": "2026-12-28",
+    "checked": "2026-12-30",
     "kind": "package",
     "command": "pip install oebb-mcp-server",
     "registry": "PyPI",
@@ -1055,6 +1123,12 @@
     "checked": "2026-12-26",
     "kind": "source",
     "command": "git clone https://github.com/CSoellinger/php-fon-webservices.git"
+  },
+  "php-rksv": {
+    "repo": "buzanits/php-rksv",
+    "checked": "2026-12-30",
+    "kind": "source",
+    "command": "git clone https://github.com/buzanits/php-rksv.git"
   },
   "pi": {
     "repo": "earendil-works/pi",

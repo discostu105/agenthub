@@ -1,5 +1,5 @@
 {
-  "fetched": "2026-12-21T14:26:17.972Z",
+  "fetched": "2026-12-30T00:36:27.676Z",
   "sources": [
     {
       "kind": "datagvat-publishers",
@@ -15,17 +15,17 @@
       "kind": "publisher",
       "name": "Innsbruck",
       "title": "Innsbruck",
-      "description": "378 Datensätze auf data.gv.at",
+      "description": "268 Datensätze auf data.gv.at",
       "url": "https://www.data.gv.at/datasets?locale=de&query=Innsbruck",
-      "count": 378
+      "count": 268
     },
     {
       "kind": "publisher",
       "name": "Jenbach",
       "title": "Jenbach",
-      "description": "73 Datensätze auf data.gv.at",
+      "description": "72 Datensätze auf data.gv.at",
       "url": "https://www.data.gv.at/datasets?locale=de&query=Jenbach",
-      "count": 73
+      "count": 72
     },
     {
       "kind": "publisher",
@@ -55,25 +55,25 @@
       "kind": "publisher",
       "name": "Breitenwang",
       "title": "Breitenwang",
-      "description": "47 Datensätze auf data.gv.at",
+      "description": "48 Datensätze auf data.gv.at",
       "url": "https://www.data.gv.at/datasets?locale=de&query=Breitenwang",
-      "count": 47
+      "count": 48
     },
     {
       "kind": "publisher",
       "name": "St. Johann in Tirol",
       "title": "St. Johann in Tirol",
-      "description": "47 Datensätze auf data.gv.at",
+      "description": "48 Datensätze auf data.gv.at",
       "url": "https://www.data.gv.at/datasets?locale=de&query=St.%20Johann%20in%20Tirol",
-      "count": 47
+      "count": 48
     },
     {
       "kind": "publisher",
       "name": "Kirchbichl",
       "title": "Kirchbichl",
-      "description": "46 Datensätze auf data.gv.at",
+      "description": "47 Datensätze auf data.gv.at",
       "url": "https://www.data.gv.at/datasets?locale=de&query=Kirchbichl",
-      "count": 46
+      "count": 47
     },
     {
       "kind": "publisher",
@@ -95,9 +95,9 @@
       "kind": "publisher",
       "name": "Langkampfen",
       "title": "Langkampfen",
-      "description": "44 Datensätze auf data.gv.at",
+      "description": "45 Datensätze auf data.gv.at",
       "url": "https://www.data.gv.at/datasets?locale=de&query=Langkampfen",
-      "count": 44
+      "count": 45
     },
     {
       "kind": "publisher",
@@ -111,17 +111,25 @@
       "kind": "publisher",
       "name": "Kufstein",
       "title": "Kufstein",
-      "description": "42 Datensätze auf data.gv.at",
+      "description": "43 Datensätze auf data.gv.at",
       "url": "https://www.data.gv.at/datasets?locale=de&query=Kufstein",
-      "count": 42
+      "count": 43
     },
     {
       "kind": "publisher",
       "name": "Schwoich",
       "title": "Schwoich",
-      "description": "42 Datensätze auf data.gv.at",
+      "description": "43 Datensätze auf data.gv.at",
       "url": "https://www.data.gv.at/datasets?locale=de&query=Schwoich",
-      "count": 42
+      "count": 43
+    },
+    {
+      "kind": "publisher",
+      "name": "Telfs",
+      "title": "Telfs",
+      "description": "43 Datensätze auf data.gv.at",
+      "url": "https://www.data.gv.at/datasets?locale=de&query=Telfs",
+      "count": 43
     },
     {
       "kind": "publisher",
@@ -133,19 +141,19 @@
     },
     {
       "kind": "publisher",
-      "name": "Telfs",
-      "title": "Telfs",
-      "description": "42 Datensätze auf data.gv.at",
-      "url": "https://www.data.gv.at/datasets?locale=de&query=Telfs",
-      "count": 42
-    },
-    {
-      "kind": "publisher",
       "name": "Reith bei Kitzbühel",
       "title": "Reith bei Kitzbühel",
       "description": "40 Datensätze auf data.gv.at",
       "url": "https://www.data.gv.at/datasets?locale=de&query=Reith%20bei%20Kitzb%C3%BChel",
       "count": 40
+    },
+    {
+      "kind": "publisher",
+      "name": "Gries am Brenner",
+      "title": "Gries am Brenner",
+      "description": "39 Datensätze auf data.gv.at",
+      "url": "https://www.data.gv.at/datasets?locale=de&query=Gries%20am%20Brenner",
+      "count": 39
     },
     {
       "kind": "publisher",
@@ -165,26 +173,10 @@
     },
     {
       "kind": "publisher",
-      "name": "Sistrans",
-      "title": "Sistrans",
-      "description": "39 Datensätze auf data.gv.at",
-      "url": "https://www.data.gv.at/datasets?locale=de&query=Sistrans",
-      "count": 39
-    },
-    {
-      "kind": "publisher",
       "name": "Alpbach",
       "title": "Alpbach",
       "description": "38 Datensätze auf data.gv.at",
       "url": "https://www.data.gv.at/datasets?locale=de&query=Alpbach",
-      "count": 38
-    },
-    {
-      "kind": "publisher",
-      "name": "Gries am Brenner",
-      "title": "Gries am Brenner",
-      "description": "38 Datensätze auf data.gv.at",
-      "url": "https://www.data.gv.at/datasets?locale=de&query=Gries%20am%20Brenner",
       "count": 38
     },
     {
@@ -213,6 +205,14 @@
     },
     {
       "kind": "publisher",
+      "name": "Mieming",
+      "title": "Mieming",
+      "description": "38 Datensätze auf data.gv.at",
+      "url": "https://www.data.gv.at/datasets?locale=de&query=Mieming",
+      "count": 38
+    },
+    {
+      "kind": "publisher",
       "name": "Neustift im Stubaital",
       "title": "Neustift im Stubaital",
       "description": "38 Datensätze auf data.gv.at",
@@ -221,10 +221,26 @@
     },
     {
       "kind": "publisher",
+      "name": "Rum",
+      "title": "Rum",
+      "description": "38 Datensätze auf data.gv.at",
+      "url": "https://www.data.gv.at/datasets?locale=de&query=Rum",
+      "count": 38
+    },
+    {
+      "kind": "publisher",
       "name": "Schattwald",
       "title": "Schattwald",
       "description": "38 Datensätze auf data.gv.at",
       "url": "https://www.data.gv.at/datasets?locale=de&query=Schattwald",
+      "count": 38
+    },
+    {
+      "kind": "publisher",
+      "name": "Terfens",
+      "title": "Terfens",
+      "description": "38 Datensätze auf data.gv.at",
+      "url": "https://www.data.gv.at/datasets?locale=de&query=Terfens",
       "count": 38
     },
     {
@@ -245,6 +261,14 @@
     },
     {
       "kind": "publisher",
+      "name": "Wiesing",
+      "title": "Wiesing",
+      "description": "38 Datensätze auf data.gv.at",
+      "url": "https://www.data.gv.at/datasets?locale=de&query=Wiesing",
+      "count": 38
+    },
+    {
+      "kind": "publisher",
       "name": "Kolsass",
       "title": "Kolsass",
       "description": "37 Datensätze auf data.gv.at",
@@ -257,14 +281,6 @@
       "title": "Mieders",
       "description": "37 Datensätze auf data.gv.at",
       "url": "https://www.data.gv.at/datasets?locale=de&query=Mieders",
-      "count": 37
-    },
-    {
-      "kind": "publisher",
-      "name": "Mieming",
-      "title": "Mieming",
-      "description": "37 Datensätze auf data.gv.at",
-      "url": "https://www.data.gv.at/datasets?locale=de&query=Mieming",
       "count": 37
     },
     {
@@ -285,35 +301,19 @@
     },
     {
       "kind": "publisher",
-      "name": "Rum",
-      "title": "Rum",
-      "description": "37 Datensätze auf data.gv.at",
-      "url": "https://www.data.gv.at/datasets?locale=de&query=Rum",
-      "count": 37
-    },
-    {
-      "kind": "publisher",
-      "name": "Terfens",
-      "title": "Terfens",
-      "description": "37 Datensätze auf data.gv.at",
-      "url": "https://www.data.gv.at/datasets?locale=de&query=Terfens",
-      "count": 37
-    },
-    {
-      "kind": "publisher",
-      "name": "Wiesing",
-      "title": "Wiesing",
-      "description": "37 Datensätze auf data.gv.at",
-      "url": "https://www.data.gv.at/datasets?locale=de&query=Wiesing",
-      "count": 37
-    },
-    {
-      "kind": "publisher",
       "name": "Zöblen",
       "title": "Zöblen",
       "description": "37 Datensätze auf data.gv.at",
       "url": "https://www.data.gv.at/datasets?locale=de&query=Z%C3%B6blen",
       "count": 37
+    },
+    {
+      "kind": "publisher",
+      "name": "Eben am Achensee",
+      "title": "Eben am Achensee",
+      "description": "36 Datensätze auf data.gv.at",
+      "url": "https://www.data.gv.at/datasets?locale=de&query=Eben%20am%20Achensee",
+      "count": 36
     },
     {
       "kind": "publisher",
@@ -341,27 +341,19 @@
     },
     {
       "kind": "publisher",
+      "name": "Leutasch",
+      "title": "Leutasch",
+      "description": "36 Datensätze auf data.gv.at",
+      "url": "https://www.data.gv.at/datasets?locale=de&query=Leutasch",
+      "count": 36
+    },
+    {
+      "kind": "publisher",
       "name": "Völs",
       "title": "Völs",
       "description": "36 Datensätze auf data.gv.at",
       "url": "https://www.data.gv.at/datasets?locale=de&query=V%C3%B6ls",
       "count": 36
-    },
-    {
-      "kind": "publisher",
-      "name": "Eben am Achensee",
-      "title": "Eben am Achensee",
-      "description": "35 Datensätze auf data.gv.at",
-      "url": "https://www.data.gv.at/datasets?locale=de&query=Eben%20am%20Achensee",
-      "count": 35
-    },
-    {
-      "kind": "publisher",
-      "name": "Leutasch",
-      "title": "Leutasch",
-      "description": "35 Datensätze auf data.gv.at",
-      "url": "https://www.data.gv.at/datasets?locale=de&query=Leutasch",
-      "count": 35
     },
     {
       "kind": "publisher",
@@ -437,6 +429,22 @@
     },
     {
       "kind": "publisher",
+      "name": "Schwendt",
+      "title": "Schwendt",
+      "description": "34 Datensätze auf data.gv.at",
+      "url": "https://www.data.gv.at/datasets?locale=de&query=Schwendt",
+      "count": 34
+    },
+    {
+      "kind": "publisher",
+      "name": "Sistrans",
+      "title": "Sistrans",
+      "description": "34 Datensätze auf data.gv.at",
+      "url": "https://www.data.gv.at/datasets?locale=de&query=Sistrans",
+      "count": 34
+    },
+    {
+      "kind": "publisher",
       "name": "Kirchberg in Tirol",
       "title": "Kirchberg in Tirol",
       "description": "33 Datensätze auf data.gv.at",
@@ -445,18 +453,18 @@
     },
     {
       "kind": "publisher",
-      "name": "Schwendt",
-      "title": "Schwendt",
-      "description": "33 Datensätze auf data.gv.at",
-      "url": "https://www.data.gv.at/datasets?locale=de&query=Schwendt",
-      "count": 33
-    },
-    {
-      "kind": "publisher",
       "name": "Bruck am Ziller",
       "title": "Bruck am Ziller",
       "description": "32 Datensätze auf data.gv.at",
       "url": "https://www.data.gv.at/datasets?locale=de&query=Bruck%20am%20Ziller",
+      "count": 32
+    },
+    {
+      "kind": "publisher",
+      "name": "Reith im Alpbachtal",
+      "title": "Reith im Alpbachtal",
+      "description": "32 Datensätze auf data.gv.at",
+      "url": "https://www.data.gv.at/datasets?locale=de&query=Reith%20im%20Alpbachtal",
       "count": 32
     },
     {
@@ -481,14 +489,6 @@
       "title": "Mariastein",
       "description": "31 Datensätze auf data.gv.at",
       "url": "https://www.data.gv.at/datasets?locale=de&query=Mariastein",
-      "count": 31
-    },
-    {
-      "kind": "publisher",
-      "name": "Reith im Alpbachtal",
-      "title": "Reith im Alpbachtal",
-      "description": "31 Datensätze auf data.gv.at",
-      "url": "https://www.data.gv.at/datasets?locale=de&query=Reith%20im%20Alpbachtal",
       "count": 31
     },
     {
@@ -677,6 +677,14 @@
     },
     {
       "kind": "publisher",
+      "name": "Aldrans",
+      "title": "Aldrans",
+      "description": "25 Datensätze auf data.gv.at",
+      "url": "https://www.data.gv.at/datasets?locale=de&query=Aldrans",
+      "count": 25
+    },
+    {
+      "kind": "publisher",
       "name": "Tösens",
       "title": "Tösens",
       "description": "25 Datensätze auf data.gv.at",
@@ -685,18 +693,18 @@
     },
     {
       "kind": "publisher",
-      "name": "Aldrans",
-      "title": "Aldrans",
-      "description": "24 Datensätze auf data.gv.at",
-      "url": "https://www.data.gv.at/datasets?locale=de&query=Aldrans",
-      "count": 24
-    },
-    {
-      "kind": "publisher",
       "name": "Ried im Oberinntal",
       "title": "Ried im Oberinntal",
       "description": "24 Datensätze auf data.gv.at",
       "url": "https://www.data.gv.at/datasets?locale=de&query=Ried%20im%20Oberinntal",
+      "count": 24
+    },
+    {
+      "kind": "publisher",
+      "name": "Schönberg im Stubaital",
+      "title": "Schönberg im Stubaital",
+      "description": "24 Datensätze auf data.gv.at",
+      "url": "https://www.data.gv.at/datasets?locale=de&query=Sch%C3%B6nberg%20im%20Stubaital",
       "count": 24
     },
     {
@@ -713,14 +721,6 @@
       "title": "Scheffau am Wilden Kaiser",
       "description": "23 Datensätze auf data.gv.at",
       "url": "https://www.data.gv.at/datasets?locale=de&query=Scheffau%20am%20Wilden%20Kaiser",
-      "count": 23
-    },
-    {
-      "kind": "publisher",
-      "name": "Schönberg im Stubaital",
-      "title": "Schönberg im Stubaital",
-      "description": "23 Datensätze auf data.gv.at",
-      "url": "https://www.data.gv.at/datasets?locale=de&query=Sch%C3%B6nberg%20im%20Stubaital",
       "count": 23
     },
     {
@@ -757,6 +757,14 @@
     },
     {
       "kind": "publisher",
+      "name": "Mutters",
+      "title": "Mutters",
+      "description": "21 Datensätze auf data.gv.at",
+      "url": "https://www.data.gv.at/datasets?locale=de&query=Mutters",
+      "count": 21
+    },
+    {
+      "kind": "publisher",
       "name": "St. Jakob in Haus",
       "title": "St. Jakob in Haus",
       "description": "21 Datensätze auf data.gv.at",
@@ -777,14 +785,6 @@
       "title": "Forchach",
       "description": "20 Datensätze auf data.gv.at",
       "url": "https://www.data.gv.at/datasets?locale=de&query=Forchach",
-      "count": 20
-    },
-    {
-      "kind": "publisher",
-      "name": "Mutters",
-      "title": "Mutters",
-      "description": "20 Datensätze auf data.gv.at",
-      "url": "https://www.data.gv.at/datasets?locale=de&query=Mutters",
       "count": 20
     },
     {
@@ -829,6 +829,14 @@
     },
     {
       "kind": "publisher",
+      "name": "Faggen",
+      "title": "Faggen",
+      "description": "17 Datensätze auf data.gv.at",
+      "url": "https://www.data.gv.at/datasets?locale=de&query=Faggen",
+      "count": 17
+    },
+    {
+      "kind": "publisher",
       "name": "Natters",
       "title": "Natters",
       "description": "17 Datensätze auf data.gv.at",
@@ -845,10 +853,10 @@
     },
     {
       "kind": "publisher",
-      "name": "Faggen",
-      "title": "Faggen",
+      "name": "Kramsach",
+      "title": "Kramsach",
       "description": "16 Datensätze auf data.gv.at",
-      "url": "https://www.data.gv.at/datasets?locale=de&query=Faggen",
+      "url": "https://www.data.gv.at/datasets?locale=de&query=Kramsach",
       "count": 16
     },
     {
@@ -877,6 +885,22 @@
     },
     {
       "kind": "publisher",
+      "name": "Kaunertal",
+      "title": "Kaunertal",
+      "description": "15 Datensätze auf data.gv.at",
+      "url": "https://www.data.gv.at/datasets?locale=de&query=Kaunertal",
+      "count": 15
+    },
+    {
+      "kind": "publisher",
+      "name": "Sölden",
+      "title": "Sölden",
+      "description": "15 Datensätze auf data.gv.at",
+      "url": "https://www.data.gv.at/datasets?locale=de&query=S%C3%B6lden",
+      "count": 15
+    },
+    {
+      "kind": "publisher",
       "name": "Stanzach",
       "title": "Stanzach",
       "description": "15 Datensätze auf data.gv.at",
@@ -885,10 +909,26 @@
     },
     {
       "kind": "publisher",
+      "name": "Stumm",
+      "title": "Stumm",
+      "description": "15 Datensätze auf data.gv.at",
+      "url": "https://www.data.gv.at/datasets?locale=de&query=Stumm",
+      "count": 15
+    },
+    {
+      "kind": "publisher",
       "name": "Weerberg",
       "title": "Weerberg",
       "description": "15 Datensätze auf data.gv.at",
       "url": "https://www.data.gv.at/datasets?locale=de&query=Weerberg",
+      "count": 15
+    },
+    {
+      "kind": "publisher",
+      "name": "Westendorf",
+      "title": "Westendorf",
+      "description": "15 Datensätze auf data.gv.at",
+      "url": "https://www.data.gv.at/datasets?locale=de&query=Westendorf",
       "count": 15
     },
     {
@@ -917,14 +957,6 @@
     },
     {
       "kind": "publisher",
-      "name": "Kaunertal",
-      "title": "Kaunertal",
-      "description": "14 Datensätze auf data.gv.at",
-      "url": "https://www.data.gv.at/datasets?locale=de&query=Kaunertal",
-      "count": 14
-    },
-    {
-      "kind": "publisher",
       "name": "Namlos",
       "title": "Namlos",
       "description": "14 Datensätze auf data.gv.at",
@@ -933,34 +965,10 @@
     },
     {
       "kind": "publisher",
-      "name": "Sölden",
-      "title": "Sölden",
-      "description": "14 Datensätze auf data.gv.at",
-      "url": "https://www.data.gv.at/datasets?locale=de&query=S%C3%B6lden",
-      "count": 14
-    },
-    {
-      "kind": "publisher",
-      "name": "Stumm",
-      "title": "Stumm",
-      "description": "14 Datensätze auf data.gv.at",
-      "url": "https://www.data.gv.at/datasets?locale=de&query=Stumm",
-      "count": 14
-    },
-    {
-      "kind": "publisher",
       "name": "Wattenberg",
       "title": "Wattenberg",
       "description": "14 Datensätze auf data.gv.at",
       "url": "https://www.data.gv.at/datasets?locale=de&query=Wattenberg",
-      "count": 14
-    },
-    {
-      "kind": "publisher",
-      "name": "Westendorf",
-      "title": "Westendorf",
-      "description": "14 Datensätze auf data.gv.at",
-      "url": "https://www.data.gv.at/datasets?locale=de&query=Westendorf",
       "count": 14
     },
     {
@@ -1005,6 +1013,22 @@
     },
     {
       "kind": "publisher",
+      "name": "Holzgau",
+      "title": "Holzgau",
+      "description": "12 Datensätze auf data.gv.at",
+      "url": "https://www.data.gv.at/datasets?locale=de&query=Holzgau",
+      "count": 12
+    },
+    {
+      "kind": "publisher",
+      "name": "Kauns",
+      "title": "Kauns",
+      "description": "12 Datensätze auf data.gv.at",
+      "url": "https://www.data.gv.at/datasets?locale=de&query=Kauns",
+      "count": 12
+    },
+    {
+      "kind": "publisher",
       "name": "Lermoos",
       "title": "Lermoos",
       "description": "12 Datensätze auf data.gv.at",
@@ -1017,6 +1041,14 @@
       "title": "Mötz",
       "description": "12 Datensätze auf data.gv.at",
       "url": "https://www.data.gv.at/datasets?locale=de&query=M%C3%B6tz",
+      "count": 12
+    },
+    {
+      "kind": "publisher",
+      "name": "Rattenberg",
+      "title": "Rattenberg",
+      "description": "12 Datensätze auf data.gv.at",
+      "url": "https://www.data.gv.at/datasets?locale=de&query=Rattenberg",
       "count": 12
     },
     {
@@ -1037,10 +1069,34 @@
     },
     {
       "kind": "publisher",
-      "name": "Holzgau",
-      "title": "Holzgau",
+      "name": "Uderns",
+      "title": "Uderns",
+      "description": "12 Datensätze auf data.gv.at",
+      "url": "https://www.data.gv.at/datasets?locale=de&query=Uderns",
+      "count": 12
+    },
+    {
+      "kind": "publisher",
+      "name": "Walchsee",
+      "title": "Walchsee",
+      "description": "12 Datensätze auf data.gv.at",
+      "url": "https://www.data.gv.at/datasets?locale=de&query=Walchsee",
+      "count": 12
+    },
+    {
+      "kind": "publisher",
+      "name": "Wildschönau",
+      "title": "Wildschönau",
+      "description": "12 Datensätze auf data.gv.at",
+      "url": "https://www.data.gv.at/datasets?locale=de&query=Wildsch%C3%B6nau",
+      "count": 12
+    },
+    {
+      "kind": "publisher",
+      "name": "Ehrwald",
+      "title": "Ehrwald",
       "description": "11 Datensätze auf data.gv.at",
-      "url": "https://www.data.gv.at/datasets?locale=de&query=Holzgau",
+      "url": "https://www.data.gv.at/datasets?locale=de&query=Ehrwald",
       "count": 11
     },
     {
@@ -1069,10 +1125,10 @@
     },
     {
       "kind": "publisher",
-      "name": "Kauns",
-      "title": "Kauns",
+      "name": "Kössen",
+      "title": "Kössen",
       "description": "11 Datensätze auf data.gv.at",
-      "url": "https://www.data.gv.at/datasets?locale=de&query=Kauns",
+      "url": "https://www.data.gv.at/datasets?locale=de&query=K%C3%B6ssen",
       "count": 11
     },
     {
@@ -1085,6 +1141,14 @@
     },
     {
       "kind": "publisher",
+      "name": "Nesselwängle",
+      "title": "Nesselwängle",
+      "description": "11 Datensätze auf data.gv.at",
+      "url": "https://www.data.gv.at/datasets?locale=de&query=Nesselw%C3%A4ngle",
+      "count": 11
+    },
+    {
+      "kind": "publisher",
       "name": "Prägraten am Großvenediger",
       "title": "Prägraten am Großvenediger",
       "description": "11 Datensätze auf data.gv.at",
@@ -1093,42 +1157,10 @@
     },
     {
       "kind": "publisher",
-      "name": "Rattenberg",
-      "title": "Rattenberg",
-      "description": "11 Datensätze auf data.gv.at",
-      "url": "https://www.data.gv.at/datasets?locale=de&query=Rattenberg",
-      "count": 11
-    },
-    {
-      "kind": "publisher",
-      "name": "Uderns",
-      "title": "Uderns",
-      "description": "11 Datensätze auf data.gv.at",
-      "url": "https://www.data.gv.at/datasets?locale=de&query=Uderns",
-      "count": 11
-    },
-    {
-      "kind": "publisher",
       "name": "Vomp",
       "title": "Vomp",
       "description": "11 Datensätze auf data.gv.at",
       "url": "https://www.data.gv.at/datasets?locale=de&query=Vomp",
-      "count": 11
-    },
-    {
-      "kind": "publisher",
-      "name": "Walchsee",
-      "title": "Walchsee",
-      "description": "11 Datensätze auf data.gv.at",
-      "url": "https://www.data.gv.at/datasets?locale=de&query=Walchsee",
-      "count": 11
-    },
-    {
-      "kind": "publisher",
-      "name": "Wildschönau",
-      "title": "Wildschönau",
-      "description": "11 Datensätze auf data.gv.at",
-      "url": "https://www.data.gv.at/datasets?locale=de&query=Wildsch%C3%B6nau",
       "count": 11
     },
     {
@@ -1149,26 +1181,10 @@
     },
     {
       "kind": "publisher",
-      "name": "Ehrwald",
-      "title": "Ehrwald",
+      "name": "Birgitz",
+      "title": "Birgitz",
       "description": "10 Datensätze auf data.gv.at",
-      "url": "https://www.data.gv.at/datasets?locale=de&query=Ehrwald",
-      "count": 10
-    },
-    {
-      "kind": "publisher",
-      "name": "Kössen",
-      "title": "Kössen",
-      "description": "10 Datensätze auf data.gv.at",
-      "url": "https://www.data.gv.at/datasets?locale=de&query=K%C3%B6ssen",
-      "count": 10
-    },
-    {
-      "kind": "publisher",
-      "name": "Nesselwängle",
-      "title": "Nesselwängle",
-      "description": "10 Datensätze auf data.gv.at",
-      "url": "https://www.data.gv.at/datasets?locale=de&query=Nesselw%C3%A4ngle",
+      "url": "https://www.data.gv.at/datasets?locale=de&query=Birgitz",
       "count": 10
     },
     {
@@ -1202,14 +1218,6 @@
       "description": "10 Datensätze auf data.gv.at",
       "url": "https://www.data.gv.at/datasets?locale=de&query=Strassen",
       "count": 10
-    },
-    {
-      "kind": "publisher",
-      "name": "Birgitz",
-      "title": "Birgitz",
-      "description": "9 Datensätze auf data.gv.at",
-      "url": "https://www.data.gv.at/datasets?locale=de&query=Birgitz",
-      "count": 9
     },
     {
       "kind": "publisher",
@@ -1314,14 +1322,6 @@
       "description": "7 Datensätze auf data.gv.at",
       "url": "https://www.data.gv.at/datasets?locale=de&query=Wenns",
       "count": 7
-    },
-    {
-      "kind": "publisher",
-      "name": "Kramsach",
-      "title": "Kramsach",
-      "description": "5 Datensätze auf data.gv.at",
-      "url": "https://www.data.gv.at/datasets?locale=de&query=Kramsach",
-      "count": 5
     },
     {
       "kind": "publisher",

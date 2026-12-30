@@ -1,0 +1,38 @@
+id: wl-ts
+name: wl-ts
+type: project
+summary: TypeScript-Wrapper für den Open-Data-Datensatz und die Echtzeit-API der Wiener Linien, der die CSV-Dateien in JSON umwandelt. Damit lassen sich statische und Echtzeitdaten der Wiener Linien programmatisch in TypeScript-Anwendungen nutzen.
+provider:
+  name: HumanDuck23
+  level: community
+commercial: false
+ai: false
+urls:
+  home: https://github.com/HumanDuck23/wl-ts
+  repo: https://github.com/HumanDuck23/wl-ts
+access:
+  auth: unknown
+  license: MIT
+  formats:
+    - CSV
+    - JSON
+region: Wien
+tags:
+  - wiener-linien
+  - open-data
+  - typescript
+  - echtzeit
+  - öffentlicher-verkehr
+keywords:
+  - vienna public transport
+  - wiener linien api
+  - typescript wrapper
+  - realtime departures
+  - static transit data
+  - csv to json
+  - open government data
+  - vienna transit
+provenance:
+  source: github
+  generated: llm
+  added: 2026-12-30

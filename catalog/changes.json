@@ -1,4 +1,630 @@
 {
   "since": "2026-12-21",
-  "events": []
+  "events": [
+    {
+      "date": "2026-12-30",
+      "entry": "weitere-herausgeber-open-data",
+      "added_total": 1,
+      "removed_total": 88,
+      "added": [
+        {
+          "kind": "publisher",
+          "name": "Gemeindeverband der Musik- und Kunstschule Wechselland",
+          "url": "https://www.data.gv.at/datasets?locale=de&query=Gemeindeverband%20der%20Musik-%20und%20Kunstschule%20Wechselland"
+        }
+      ],
+      "removed": [
+        {
+          "kind": "publisher",
+          "name": "Institute for Information Business at Vienna University of Economics and Business",
+          "url": "https://www.data.gv.at/datasets?locale=de&query=Institute%20for%20Information%20Business%20at%20Vienna%20University%20of%20Economics%20and%20Business"
+        },
+        {
+          "kind": "publisher",
+          "name": "Oesterreichische Nationalbank",
+          "url": "https://www.data.gv.at/datasets?locale=de&query=Oesterreichische%20Nationalbank"
+        },
+        {
+          "kind": "publisher",
+          "name": "Rektorat der MedUni Wien",
+          "url": "https://www.data.gv.at/datasets?locale=de&query=Rektorat%20der%20MedUni%20Wien"
+        },
+        {
+          "kind": "publisher",
+          "name": "KommAustria",
+          "url": "https://www.data.gv.at/datasets?locale=de&query=KommAustria"
+        },
+        {
+          "kind": "publisher",
+          "name": "Österreichisches Patentamt",
+          "url": "https://www.data.gv.at/datasets?locale=de&query=%C3%96sterreichisches%20Patentamt"
+        },
+        {
+          "kind": "publisher",
+          "name": "APAB",
+          "url": "https://www.data.gv.at/datasets?locale=de&query=APAB"
+        },
+        {
+          "kind": "publisher",
+          "name": "www.absam.at",
+          "url": "https://www.data.gv.at/datasets?locale=de&query=www.absam.at"
+        },
+        {
+          "kind": "publisher",
+          "name": "KDZ - Zentrum für Verwaltungsforschung",
+          "url": "https://www.data.gv.at/datasets?locale=de&query=KDZ%20-%20Zentrum%20f%C3%BCr%20Verwaltungsforschung"
+        },
+        {
+          "kind": "publisher",
+          "name": "Klima- und Energiefonds",
+          "url": "https://www.data.gv.at/datasets?locale=de&query=Klima-%20und%20Energiefonds"
+        },
+        {
+          "kind": "publisher",
+          "name": "BASG",
+          "url": "https://www.data.gv.at/datasets?locale=de&query=BASG"
+        },
+        {
+          "kind": "publisher",
+          "name": "Finanzverwaltung",
+          "url": "https://www.data.gv.at/datasets?locale=de&query=Finanzverwaltung"
+        },
+        {
+          "kind": "publisher",
+          "name": "Computerwelt",
+          "url": "https://www.data.gv.at/datasets?locale=de&query=Computerwelt"
+        },
+        {
+          "kind": "publisher",
+          "name": "BAVG",
+          "url": "https://www.data.gv.at/datasets?locale=de&query=BAVG"
+        },
+        {
+          "kind": "publisher",
+          "name": "mumok | museum moderner kunst stiftung ludwig wien",
+          "url": "https://www.data.gv.at/datasets?locale=de&query=mumok%20%7C%20museum%20moderner%20kunst%20stiftung%20ludwig%20wien"
+        },
+        {
+          "kind": "publisher",
+          "name": "Landesverwaltungsgericht Steiermark",
+          "url": "https://www.data.gv.at/datasets?locale=de&query=Landesverwaltungsgericht%20Steiermark"
+        },
+        {
+          "kind": "publisher",
+          "name": "Sozialministeriumservice",
+          "url": "https://www.data.gv.at/datasets?locale=de&query=Sozialministeriumservice"
+        },
+        {
+          "kind": "publisher",
+          "name": "Bauamt",
+          "url": "https://www.data.gv.at/datasets?locale=de&query=Bauamt"
+        },
+        {
+          "kind": "publisher",
+          "name": "BRAU UNION ÖSTERREICH AG",
+          "url": "https://www.data.gv.at/datasets?locale=de&query=BRAU%20UNION%20%C3%96STERREICH%20AG"
+        },
+        {
+          "kind": "publisher",
+          "name": "Gemeindeverband für Abgabeneinhebung und Müllbeseitigung Bezirk Zwettl",
+          "url": "https://www.data.gv.at/datasets?locale=de&query=Gemeindeverband%20f%C3%BCr%20Abgabeneinhebung%20und%20M%C3%BCllbeseitigung%20Bezirk%20Zwettl"
+        },
+        {
+          "kind": "publisher",
+          "name": "Hewlett Packard Ges.m.b.H.",
+          "url": "https://www.data.gv.at/datasets?locale=de&query=Hewlett%20Packard%20Ges.m.b.H."
+        },
+        {
+          "kind": "publisher",
+          "name": "Österreichische Forschungsförderungsgesellschaft mbH",
+          "url": "https://www.data.gv.at/datasets?locale=de&query=%C3%96sterreichische%20Forschungsf%C3%B6rderungsgesellschaft%20mbH"
+        },
+        {
+          "kind": "publisher",
+          "name": "Telekom Control Kommission",
+          "url": "https://www.data.gv.at/datasets?locale=de&query=Telekom%20Control%20Kommission"
+        },
+        {
+          "kind": "publisher",
+          "name": "Abwasserverband Unterpaznaun",
+          "url": "https://www.data.gv.at/datasets?locale=de&query=Abwasserverband%20Unterpaznaun"
+        },
+        {
+          "kind": "publisher",
+          "name": "CCCA Data Centre",
+          "url": "https://www.data.gv.at/datasets?locale=de&query=CCCA%20Data%20Centre"
+        },
+        {
+          "kind": "publisher",
+          "name": "Landesverwaltungsgericht Burgenland",
+          "url": "https://www.data.gv.at/datasets?locale=de&query=Landesverwaltungsgericht%20Burgenland"
+        },
+        {
+          "kind": "publisher",
+          "name": "mobyome KG",
+          "url": "https://www.data.gv.at/datasets?locale=de&query=mobyome%20KG"
+        },
+        {
+          "kind": "publisher",
+          "name": "Post Control Kommission",
+          "url": "https://www.data.gv.at/datasets?locale=de&query=Post%20Control%20Kommission"
+        },
+        {
+          "kind": "publisher",
+          "name": "Wien-Ticket.AT",
+          "url": "https://www.data.gv.at/datasets?locale=de&query=Wien-Ticket.AT"
+        },
+        {
+          "kind": "publisher",
+          "name": "Abteilung 5 Personal",
+          "url": "https://www.data.gv.at/datasets?locale=de&query=Abteilung%205%20Personal"
+        },
+        {
+          "kind": "publisher",
+          "name": "Austrian Development Agency",
+          "url": "https://www.data.gv.at/datasets?locale=de&query=Austrian%20Development%20Agency"
+        },
+        {
+          "kind": "publisher",
+          "name": "buak",
+          "url": "https://www.data.gv.at/datasets?locale=de&query=buak"
+        },
+        {
+          "kind": "publisher",
+          "name": "BUAK",
+          "url": "https://www.data.gv.at/datasets?locale=de&query=BUAK"
+        },
+        {
+          "kind": "publisher",
+          "name": "Compass-Verlag GmbH",
+          "url": "https://www.data.gv.at/datasets?locale=de&query=Compass-Verlag%20GmbH"
+        },
+        {
+          "kind": "publisher",
+          "name": "Greenpeace in Zentral- und Osteuropa",
+          "url": "https://www.data.gv.at/datasets?locale=de&query=Greenpeace%20in%20Zentral-%20und%20Osteuropa"
+        },
+        {
+          "kind": "publisher",
+          "name": "IBM Österreich Internationale Büromaschinen Gesellschaft m.b.H.",
+          "url": "https://www.data.gv.at/datasets?locale=de&query=IBM%20%C3%96sterreich%20Internationale%20B%C3%BCromaschinen%20Gesellschaft%20m.b.H."
+        },
+        {
+          "kind": "publisher",
+          "name": "IKT Linz GmbH",
+          "url": "https://www.data.gv.at/datasets?locale=de&query=IKT%20Linz%20GmbH"
+        },
+        {
+          "kind": "publisher",
+          "name": "Johanniter Österreich",
+          "url": "https://www.data.gv.at/datasets?locale=de&query=Johanniter%20%C3%96sterreich"
+        },
+        {
+          "kind": "publisher",
+          "name": "open3.at",
+          "url": "https://www.data.gv.at/datasets?locale=de&query=open3.at"
+        },
+        {
+          "kind": "publisher",
+          "name": "Österreichische Mediathek / Technisches Museum Wien",
+          "url": "https://www.data.gv.at/datasets?locale=de&query=%C3%96sterreichische%20Mediathek%20%2F%20Technisches%20Museum%20Wien"
+        },
+        {
+          "kind": "publisher",
+          "name": "ÖVDAT",
+          "url": "https://www.data.gv.at/datasets?locale=de&query=%C3%96VDAT"
+        },
+        {
+          "kind": "publisher",
+          "name": "Piratenpartei Österreichs",
+          "url": "https://www.data.gv.at/datasets?locale=de&query=Piratenpartei%20%C3%96sterreichs"
+        },
+        {
+          "kind": "publisher",
+          "name": "Präsidentschaftskanzlei",
+          "url": "https://www.data.gv.at/datasets?locale=de&query=Pr%C3%A4sidentschaftskanzlei"
+        },
+        {
+          "kind": "publisher",
+          "name": "Purkersdorfer Jagdklub",
+          "url": "https://www.data.gv.at/datasets?locale=de&query=Purkersdorfer%20Jagdklub"
+        },
+        {
+          "kind": "publisher",
+          "name": "Studienbeihilfenbehörde",
+          "url": "https://www.data.gv.at/datasets?locale=de&query=Studienbeihilfenbeh%C3%B6rde"
+        },
+        {
+          "kind": "publisher",
+          "name": "Wirtschaftskammer Burgenland",
+          "url": "https://www.data.gv.at/datasets?locale=de&query=Wirtschaftskammer%20Burgenland"
+        },
+        {
+          "kind": "publisher",
+          "name": "Wirtschaftskammer Niederösterreich",
+          "url": "https://www.data.gv.at/datasets?locale=de&query=Wirtschaftskammer%20Nieder%C3%B6sterreich"
+        },
+        {
+          "kind": "publisher",
+          "name": "Wirtschaftskammer Salzburg",
+          "url": "https://www.data.gv.at/datasets?locale=de&query=Wirtschaftskammer%20Salzburg"
+        },
+        {
+          "kind": "publisher",
+          "name": "Wirtschaftskammer Tirol",
+          "url": "https://www.data.gv.at/datasets?locale=de&query=Wirtschaftskammer%20Tirol"
+        },
+        {
+          "kind": "publisher",
+          "name": "A-Trust",
+          "url": "https://www.data.gv.at/datasets?locale=de&query=A-Trust"
+        },
+        {
+          "kind": "publisher",
+          "name": "Abt. Öffentlichkeitsarbeit des Landes Tirol",
+          "url": "https://www.data.gv.at/datasets?locale=de&query=Abt.%20%C3%96ffentlichkeitsarbeit%20des%20Landes%20Tirol"
+        },
+        {
+          "kind": "publisher",
+          "name": "AEE INTEC",
+          "url": "https://www.data.gv.at/datasets?locale=de&query=AEE%20INTEC"
+        },
+        {
+          "kind": "publisher",
+          "name": "Arbeitsgemeinschaft für Datenverarbeitung (ADV)",
+          "url": "https://www.data.gv.at/datasets?locale=de&query=Arbeitsgemeinschaft%20f%C3%BCr%20Datenverarbeitung%20(ADV)"
+        },
+        {
+          "kind": "publisher",
+          "name": "AustriaTech GmbH",
+          "url": "https://www.data.gv.at/datasets?locale=de&query=AustriaTech%20GmbH"
+        },
+        {
+          "kind": "publisher",
+          "name": "Brau Union Österreich AG - Abteilung Kommunikation & PR",
+          "url": "https://www.data.gv.at/datasets?locale=de&query=Brau%20Union%20%C3%96sterreich%20AG%20-%20Abteilung%20Kommunikation%20%26%20PR"
+        },
+        {
+          "kind": "publisher",
+          "name": "Das Lastenrad",
+          "url": "https://www.data.gv.at/datasets?locale=de&query=Das%20Lastenrad"
+        },
+        {
+          "kind": "publisher",
+          "name": "Flooh Perlot",
+          "url": "https://www.data.gv.at/datasets?locale=de&query=Flooh%20Perlot"
+        },
+        {
+          "kind": "publisher",
+          "name": "Gemeindeverband Paznaun",
+          "url": "https://www.data.gv.at/datasets?locale=de&query=Gemeindeverband%20Paznaun"
+        },
+        {
+          "kind": "publisher",
+          "name": "Gesundheit Österreich GmbH",
+          "url": "https://www.data.gv.at/datasets?locale=de&query=Gesundheit%20%C3%96sterreich%20GmbH"
+        },
+        {
+          "kind": "publisher",
+          "name": "Güssing Energy Technologies",
+          "url": "https://www.data.gv.at/datasets?locale=de&query=G%C3%BCssing%20Energy%20Technologies"
+        },
+        {
+          "kind": "publisher",
+          "name": "HPC Dual",
+          "url": "https://www.data.gv.at/datasets?locale=de&query=HPC%20Dual"
+        },
+        {
+          "kind": "publisher",
+          "name": "IBM Österreich",
+          "url": "https://www.data.gv.at/datasets?locale=de&query=IBM%20%C3%96sterreich"
+        },
+        {
+          "kind": "publisher",
+          "name": "IEF-Service GmbH",
+          "url": "https://www.data.gv.at/datasets?locale=de&query=IEF-Service%20GmbH"
+        },
+        {
+          "kind": "publisher",
+          "name": "Landesamtsdirektion - Referat Kommunikation Land Steiermark",
+          "url": "https://www.data.gv.at/datasets?locale=de&query=Landesamtsdirektion%20-%20Referat%20Kommunikation%20Land%20Steiermark"
+        },
+        {
+          "kind": "publisher",
+          "name": "Landesrechnungshof Tirol",
+          "url": "https://www.data.gv.at/datasets?locale=de&query=Landesrechnungshof%20Tirol"
+        },
+        {
+          "kind": "publisher",
+          "name": "Landesverwaltungsgericht Tirol",
+          "url": "https://www.data.gv.at/datasets?locale=de&query=Landesverwaltungsgericht%20Tirol"
+        },
+        {
+          "kind": "publisher",
+          "name": "Landtagsdirektion Steiermark",
+          "url": "https://www.data.gv.at/datasets?locale=de&query=Landtagsdirektion%20Steiermark"
+        },
+        {
+          "kind": "publisher",
+          "name": "Mag. Günther Schönauer",
+          "url": "https://www.data.gv.at/datasets?locale=de&query=Mag.%20G%C3%BCnther%20Sch%C3%B6nauer"
+        },
+        {
+          "kind": "publisher",
+          "name": "Marktgemeindeamt Andorf",
+          "url": "https://www.data.gv.at/datasets?locale=de&query=Marktgemeindeamt%20Andorf"
+        },
+        {
+          "kind": "publisher",
+          "name": "OE Recht und Risikomanagement",
+          "url": "https://www.data.gv.at/datasets?locale=de&query=OE%20Recht%20und%20Risikomanagement"
+        },
+        {
+          "kind": "publisher",
+          "name": "Österreich Werbung",
+          "url": "https://www.data.gv.at/datasets?locale=de&query=%C3%96sterreich%20Werbung"
+        },
+        {
+          "kind": "publisher",
+          "name": "Österreichische Akademie der Wissenschaften (ÖAW)",
+          "url": "https://www.data.gv.at/datasets?locale=de&query=%C3%96sterreichische%20Akademie%20der%20Wissenschaften%20(%C3%96AW)"
+        },
+        {
+          "kind": "publisher",
+          "name": "Österreichische Akademie der Wissenschaften; Eveline Wandl-Vogt",
+          "url": "https://www.data.gv.at/datasets?locale=de&query=%C3%96sterreichische%20Akademie%20der%20Wissenschaften%3B%20Eveline%20Wandl-Vogt"
+        },
+        {
+          "kind": "publisher",
+          "name": "Österreichische Lotterien Ges.m.b.H.",
+          "url": "https://www.data.gv.at/datasets?locale=de&query=%C3%96sterreichische%20Lotterien%20Ges.m.b.H."
+        },
+        {
+          "kind": "publisher",
+          "name": "Österreichische Post Aktiengesellschaft",
+          "url": "https://www.data.gv.at/datasets?locale=de&query=%C3%96sterreichische%20Post%20Aktiengesellschaft"
+        },
+        {
+          "kind": "publisher",
+          "name": "realraum",
+          "url": "https://www.data.gv.at/datasets?locale=de&query=realraum"
+        },
+        {
+          "kind": "publisher",
+          "name": "regionalentwicklung.at",
+          "url": "https://www.data.gv.at/datasets?locale=de&query=regionalentwicklung.at"
+        },
+        {
+          "kind": "publisher",
+          "name": "Rektorat der Medizinischen Universität Wien",
+          "url": "https://www.data.gv.at/datasets?locale=de&query=Rektorat%20der%20Medizinischen%20Universit%C3%A4t%20Wien"
+        },
+        {
+          "kind": "publisher",
+          "name": "Rektorat MedUni Wien",
+          "url": "https://www.data.gv.at/datasets?locale=de&query=Rektorat%20MedUni%20Wien"
+        },
+        {
+          "kind": "publisher",
+          "name": "School of Data Austria",
+          "url": "https://www.data.gv.at/datasets?locale=de&query=School%20of%20Data%20Austria"
+        },
+        {
+          "kind": "publisher",
+          "name": "Semantic Web Company GmbH (SWC)",
+          "url": "https://www.data.gv.at/datasets?locale=de&query=Semantic%20Web%20Company%20GmbH%20(SWC)"
+        },
+        {
+          "kind": "publisher",
+          "name": "Stadtgmeinde Klosterneuburg",
+          "url": "https://www.data.gv.at/datasets?locale=de&query=Stadtgmeinde%20Klosterneuburg"
+        },
+        {
+          "kind": "publisher",
+          "name": "Tiroler Landtag",
+          "url": "https://www.data.gv.at/datasets?locale=de&query=Tiroler%20Landtag"
+        },
+        {
+          "kind": "publisher",
+          "name": "TIWAG",
+          "url": "https://www.data.gv.at/datasets?locale=de&query=TIWAG"
+        },
+        {
+          "kind": "publisher",
+          "name": "Verwaltung",
+          "url": "https://www.data.gv.at/datasets?locale=de&query=Verwaltung"
+        },
+        {
+          "kind": "publisher",
+          "name": "Verwaltungsgericht Wien",
+          "url": "https://www.data.gv.at/datasets?locale=de&query=Verwaltungsgericht%20Wien"
+        },
+        {
+          "kind": "publisher",
+          "name": "Vorarlberger Landtag",
+          "url": "https://www.data.gv.at/datasets?locale=de&query=Vorarlberger%20Landtag"
+        },
+        {
+          "kind": "publisher",
+          "name": "Wirtschaftsförderungsinstitut der Wirtschaftskammer Österreich",
+          "url": "https://www.data.gv.at/datasets?locale=de&query=Wirtschaftsf%C3%B6rderungsinstitut%20der%20Wirtschaftskammer%20%C3%96sterreich"
+        },
+        {
+          "kind": "publisher",
+          "name": "WU Wirtschaftsuniversität Wien",
+          "url": "https://www.data.gv.at/datasets?locale=de&query=WU%20Wirtschaftsuniversit%C3%A4t%20Wien"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-30",
+      "entry": "statistik-austria-ogd",
+      "added_total": 0,
+      "removed_total": 4,
+      "added": [],
+      "removed": [
+        {
+          "kind": "dataset",
+          "name": "863e8ffb-7326-3ec1-ac01-fb1a42651fb6",
+          "title": "BKI: Baukostenindex für den Straßenbau (2020=100)",
+          "url": "https://www.data.gv.at/datasets/863e8ffb-7326-3ec1-ac01-fb1a42651fb6"
+        },
+        {
+          "kind": "dataset",
+          "name": "9c594c94-8368-3dcd-8bd1-ace0e7e14719",
+          "title": "Konjunkturstatistik im Produzierenden Bereich ab 2025, monatliche Betriebsdaten (Grundgesamtheit)",
+          "url": "https://www.data.gv.at/datasets/9c594c94-8368-3dcd-8bd1-ace0e7e14719"
+        },
+        {
+          "kind": "dataset",
+          "name": "11e81ec9-f2ac-367e-8aee-071fa5755dee",
+          "title": "Bevölkerung zum Jahresanfang 1952 bis 2080",
+          "url": "https://www.data.gv.at/datasets/11e81ec9-f2ac-367e-8aee-071fa5755dee"
+        },
+        {
+          "kind": "dataset",
+          "name": "8301f517-9855-30e4-9f0a-add2645e1ef4",
+          "title": "Konjunkturmonitor",
+          "url": "https://www.data.gv.at/datasets/8301f517-9855-30e4-9f0a-add2645e1ef4"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-30",
+      "entry": "gemeinden-oberoesterreich",
+      "added_total": 1,
+      "removed_total": 0,
+      "added": [
+        {
+          "kind": "publisher",
+          "name": "Moosdorf",
+          "url": "https://www.data.gv.at/datasets?locale=de&query=Moosdorf"
+        }
+      ],
+      "removed": []
+    },
+    {
+      "date": "2026-12-30",
+      "entry": "gemeinden-niederoesterreich",
+      "added_total": 1,
+      "removed_total": 0,
+      "added": [
+        {
+          "kind": "publisher",
+          "name": "Arbesbach",
+          "url": "https://www.data.gv.at/datasets?locale=de&query=Arbesbach"
+        }
+      ],
+      "removed": []
+    },
+    {
+      "date": "2026-12-30",
+      "entry": "gemeinden-burgenland",
+      "added_total": 1,
+      "removed_total": 0,
+      "added": [
+        {
+          "kind": "publisher",
+          "name": "Lackenbach",
+          "url": "https://www.data.gv.at/datasets?locale=de&query=Lackenbach"
+        }
+      ],
+      "removed": []
+    },
+    {
+      "date": "2026-12-30",
+      "entry": "engerwitzdorf-open-data",
+      "added_total": 1,
+      "removed_total": 0,
+      "added": [
+        {
+          "kind": "dataset",
+          "name": "5577b7f4-74e0-4227-aa73-39cad98214ec",
+          "title": "GusenErlebnisWeg - Gemeindevereinbarung mit Gemeinde Engerwitzdorf",
+          "url": "https://www.data.gv.at/datasets/5577b7f4-74e0-4227-aa73-39cad98214ec"
+        }
+      ],
+      "removed": []
+    },
+    {
+      "date": "2026-12-30",
+      "entry": "bundesstellen-open-data",
+      "added_total": 2,
+      "removed_total": 12,
+      "added": [
+        {
+          "kind": "publisher",
+          "name": "AMS NOE Förderung",
+          "url": "https://www.data.gv.at/datasets?locale=de&query=AMS%20NOE%20F%C3%B6rderung"
+        },
+        {
+          "kind": "publisher",
+          "name": "AMS Oberösterreich",
+          "url": "https://www.data.gv.at/datasets?locale=de&query=AMS%20Ober%C3%B6sterreich"
+        }
+      ],
+      "removed": [
+        {
+          "kind": "publisher",
+          "name": "Bundesministerium für Landesverteidigung",
+          "url": "https://www.data.gv.at/datasets?locale=de&query=Bundesministerium%20f%C3%BCr%20Landesverteidigung"
+        },
+        {
+          "kind": "publisher",
+          "name": "Bundesagentur für Betreuungs- und Unterstützungsleistungen Gesellschaft mit beschränkter Haftung",
+          "url": "https://www.data.gv.at/datasets?locale=de&query=Bundesagentur%20f%C3%BCr%20Betreuungs-%20und%20Unterst%C3%BCtzungsleistungen%20Gesellschaft%20mit%20beschr%C3%A4nkter%20Haftung"
+        },
+        {
+          "kind": "publisher",
+          "name": "Bundesdenkmalamt",
+          "url": "https://www.data.gv.at/datasets?locale=de&query=Bundesdenkmalamt"
+        },
+        {
+          "kind": "publisher",
+          "name": "Verfassungsgerichtshof Österreich",
+          "url": "https://www.data.gv.at/datasets?locale=de&query=Verfassungsgerichtshof%20%C3%96sterreich"
+        },
+        {
+          "kind": "publisher",
+          "name": "Verwaltungsgerichtshof",
+          "url": "https://www.data.gv.at/datasets?locale=de&query=Verwaltungsgerichtshof"
+        },
+        {
+          "kind": "publisher",
+          "name": "BMEIA",
+          "url": "https://www.data.gv.at/datasets?locale=de&query=BMEIA"
+        },
+        {
+          "kind": "publisher",
+          "name": "Bundesamt für Ernährungssicherheit",
+          "url": "https://www.data.gv.at/datasets?locale=de&query=Bundesamt%20f%C3%BCr%20Ern%C3%A4hrungssicherheit"
+        },
+        {
+          "kind": "publisher",
+          "name": "Bundesfinanzgericht",
+          "url": "https://www.data.gv.at/datasets?locale=de&query=Bundesfinanzgericht"
+        },
+        {
+          "kind": "publisher",
+          "name": "Bundesamt für Eich- und Vermessungswesen",
+          "url": "https://www.data.gv.at/datasets?locale=de&query=Bundesamt%20f%C3%BCr%20Eich-%20und%20Vermessungswesen"
+        },
+        {
+          "kind": "publisher",
+          "name": "Bundesdenkmalamt - Abteilung Digitalisierung und Wissensmanagement",
+          "url": "https://www.data.gv.at/datasets?locale=de&query=Bundesdenkmalamt%20-%20Abteilung%20Digitalisierung%20und%20Wissensmanagement"
+        },
+        {
+          "kind": "publisher",
+          "name": "Bundeswettbewerbsbehörde",
+          "url": "https://www.data.gv.at/datasets?locale=de&query=Bundeswettbewerbsbeh%C3%B6rde"
+        },
+        {
+          "kind": "publisher",
+          "name": "Parlamentarisches Datenschutzkomitee",
+          "url": "https://www.data.gv.at/datasets?locale=de&query=Parlamentarisches%20Datenschutzkomitee"
+        }
+      ]
+    }
+  ]
 }

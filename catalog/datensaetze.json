@@ -1,5 +1,21 @@
 [
   {
+    "date": "2026-12-30",
+    "rows": 77598,
+    "bytes": 5579959,
+    "dead": 29824,
+    "art": {
+      "budget": 54630,
+      "dokument": 13979,
+      "unklar": 3555,
+      "daten": 5207,
+      "ohne_link": 227
+    },
+    "release": "datensaetze-2026",
+    "file": "datensaetze-2026-12-30.parquet",
+    "url": "https://github.com/discostu105/agenthub/releases/download/datensaetze-2026/datensaetze-2026-12-30.parquet"
+  },
+  {
     "date": "2026-12-23",
     "rows": 77482,
     "bytes": 5600020,

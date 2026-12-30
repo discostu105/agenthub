@@ -1,0 +1,39 @@
+id: hargassner-control-home-assistant-integration
+name: Hargassner Control – Home Assistant Integration
+type: project
+summary: Home-Assistant-Integration zur Steuerung von Hargassner-Pelletkesseln über die Hargassner-Connect-Cloud (Heizkreismodus, Warmwasser, Pelletvorrat). Damit lassen sich Automatisierungen bauen, etwa eine Warmwasserladung bei Solarüberschuss.
+provider:
+  name: Ronald Knirzinger
+  level: community
+commercial: false
+ai: false
+urls:
+  home: https://github.com/knirzinger/hargassner-ha
+  repo: https://github.com/knirzinger/hargassner-ha
+access:
+  auth: registration
+  license: MIT
+  formats:
+    - https
+    - oauth
+    - json
+region: AT
+tags:
+  - home-assistant
+  - hargassner
+  - pellets
+  - heizung
+  - hacs
+keywords:
+  - hargassner pellet boiler
+  - heating control
+  - smart home
+  - home assistant integration
+  - pellet stock
+  - hot water
+  - heat pump control
+  - cloud api
+provenance:
+  source: github
+  generated: llm
+  added: 2026-12-30

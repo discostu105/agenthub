@@ -1,0 +1,33 @@
+id: wiener-linien-delays
+name: wiener_linien_delays
+type: project
+summary: Ein Rails-Projekt zur Analyse von Verspätungen im Wiener öffentlichen Nahverkehr mit Live-Tracking und Störungserkennung. Es eignet sich für historische Verspätungsauswertungen der Wiener Linien.
+provider:
+  name: Haumer
+  level: community
+commercial: false
+ai: false
+urls:
+  home: https://github.com/Haumer/wiener_linien_delays
+  repo: https://github.com/Haumer/wiener_linien_delays
+access:
+  auth: unknown
+region: Wien
+tags:
+  - wiener-linien
+  - öffis
+  - verspätungen
+  - rails
+keywords:
+  - vienna transit
+  - delays
+  - public transport
+  - disruptions
+  - live tracking
+  - transit analytics
+  - rails app
+  - wiener linien
+provenance:
+  source: github
+  generated: llm
+  added: 2026-12-30

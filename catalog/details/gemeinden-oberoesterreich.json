@@ -1,5 +1,5 @@
 {
-  "fetched": "2026-12-21T14:26:17.972Z",
+  "fetched": "2026-12-30T00:36:27.676Z",
   "sources": [
     {
       "kind": "datagvat-publishers",
@@ -7,7 +7,7 @@
       "level": "gemeinde",
       "land": "Oberösterreich",
       "ok": true,
-      "count": 397
+      "count": 398
     }
   ],
   "resources": [
@@ -15,9 +15,9 @@
       "kind": "publisher",
       "name": "Linz",
       "title": "Linz",
-      "description": "910 Datensätze auf data.gv.at",
+      "description": "808 Datensätze auf data.gv.at",
       "url": "https://www.data.gv.at/datasets?locale=de&query=Linz",
-      "count": 910
+      "count": 808
     },
     {
       "kind": "publisher",
@@ -31,9 +31,9 @@
       "kind": "publisher",
       "name": "Wels",
       "title": "Wels",
-      "description": "140 Datensätze auf data.gv.at",
+      "description": "145 Datensätze auf data.gv.at",
       "url": "https://www.data.gv.at/datasets?locale=de&query=Wels",
-      "count": 140
+      "count": 145
     },
     {
       "kind": "publisher",
@@ -42,6 +42,14 @@
       "description": "114 Datensätze auf data.gv.at",
       "url": "https://www.data.gv.at/datasets?locale=de&query=Braunau%20am%20Inn",
       "count": 114
+    },
+    {
+      "kind": "publisher",
+      "name": "Gallneukirchen",
+      "title": "Gallneukirchen",
+      "description": "98 Datensätze auf data.gv.at",
+      "url": "https://www.data.gv.at/datasets?locale=de&query=Gallneukirchen",
+      "count": 98
     },
     {
       "kind": "publisher",
@@ -61,14 +69,6 @@
     },
     {
       "kind": "publisher",
-      "name": "Gallneukirchen",
-      "title": "Gallneukirchen",
-      "description": "66 Datensätze auf data.gv.at",
-      "url": "https://www.data.gv.at/datasets?locale=de&query=Gallneukirchen",
-      "count": 66
-    },
-    {
-      "kind": "publisher",
       "name": "Peuerbach",
       "title": "Peuerbach",
       "description": "60 Datensätze auf data.gv.at",
@@ -81,6 +81,14 @@
       "title": "Hallstatt",
       "description": "58 Datensätze auf data.gv.at",
       "url": "https://www.data.gv.at/datasets?locale=de&query=Hallstatt",
+      "count": 58
+    },
+    {
+      "kind": "publisher",
+      "name": "Leonding",
+      "title": "Leonding",
+      "description": "58 Datensätze auf data.gv.at",
+      "url": "https://www.data.gv.at/datasets?locale=de&query=Leonding",
       "count": 58
     },
     {
@@ -105,14 +113,6 @@
       "title": "Eferding",
       "description": "55 Datensätze auf data.gv.at",
       "url": "https://www.data.gv.at/datasets?locale=de&query=Eferding",
-      "count": 55
-    },
-    {
-      "kind": "publisher",
-      "name": "Leonding",
-      "title": "Leonding",
-      "description": "55 Datensätze auf data.gv.at",
-      "url": "https://www.data.gv.at/datasets?locale=de&query=Leonding",
       "count": 55
     },
     {
@@ -165,6 +165,14 @@
     },
     {
       "kind": "publisher",
+      "name": "Garsten",
+      "title": "Garsten",
+      "description": "49 Datensätze auf data.gv.at",
+      "url": "https://www.data.gv.at/datasets?locale=de&query=Garsten",
+      "count": 49
+    },
+    {
+      "kind": "publisher",
       "name": "Andorf",
       "title": "Andorf",
       "description": "48 Datensätze auf data.gv.at",
@@ -173,18 +181,18 @@
     },
     {
       "kind": "publisher",
-      "name": "Garsten",
-      "title": "Garsten",
-      "description": "48 Datensätze auf data.gv.at",
-      "url": "https://www.data.gv.at/datasets?locale=de&query=Garsten",
-      "count": 48
-    },
-    {
-      "kind": "publisher",
       "name": "Grünau im Almtal",
       "title": "Grünau im Almtal",
       "description": "48 Datensätze auf data.gv.at",
       "url": "https://www.data.gv.at/datasets?locale=de&query=Gr%C3%BCnau%20im%20Almtal",
+      "count": 48
+    },
+    {
+      "kind": "publisher",
+      "name": "Hargelsberg",
+      "title": "Hargelsberg",
+      "description": "48 Datensätze auf data.gv.at",
+      "url": "https://www.data.gv.at/datasets?locale=de&query=Hargelsberg",
       "count": 48
     },
     {
@@ -209,14 +217,6 @@
       "title": "Allerheiligen im Mühlkreis",
       "description": "47 Datensätze auf data.gv.at",
       "url": "https://www.data.gv.at/datasets?locale=de&query=Allerheiligen%20im%20M%C3%BChlkreis",
-      "count": 47
-    },
-    {
-      "kind": "publisher",
-      "name": "Hargelsberg",
-      "title": "Hargelsberg",
-      "description": "47 Datensätze auf data.gv.at",
-      "url": "https://www.data.gv.at/datasets?locale=de&query=Hargelsberg",
       "count": 47
     },
     {
@@ -301,10 +301,26 @@
     },
     {
       "kind": "publisher",
+      "name": "Pfarrkirchen im Mühlkreis",
+      "title": "Pfarrkirchen im Mühlkreis",
+      "description": "45 Datensätze auf data.gv.at",
+      "url": "https://www.data.gv.at/datasets?locale=de&query=Pfarrkirchen%20im%20M%C3%BChlkreis",
+      "count": 45
+    },
+    {
+      "kind": "publisher",
       "name": "Schönau im Mühlkreis",
       "title": "Schönau im Mühlkreis",
       "description": "45 Datensätze auf data.gv.at",
       "url": "https://www.data.gv.at/datasets?locale=de&query=Sch%C3%B6nau%20im%20M%C3%BChlkreis",
+      "count": 45
+    },
+    {
+      "kind": "publisher",
+      "name": "Schwarzenberg am Böhmerwald",
+      "title": "Schwarzenberg am Böhmerwald",
+      "description": "45 Datensätze auf data.gv.at",
+      "url": "https://www.data.gv.at/datasets?locale=de&query=Schwarzenberg%20am%20B%C3%B6hmerwald",
       "count": 45
     },
     {
@@ -349,6 +365,14 @@
     },
     {
       "kind": "publisher",
+      "name": "Gurten",
+      "title": "Gurten",
+      "description": "44 Datensätze auf data.gv.at",
+      "url": "https://www.data.gv.at/datasets?locale=de&query=Gurten",
+      "count": 44
+    },
+    {
+      "kind": "publisher",
       "name": "Lambrechten",
       "title": "Lambrechten",
       "description": "44 Datensätze auf data.gv.at",
@@ -381,26 +405,10 @@
     },
     {
       "kind": "publisher",
-      "name": "Pfarrkirchen im Mühlkreis",
-      "title": "Pfarrkirchen im Mühlkreis",
-      "description": "44 Datensätze auf data.gv.at",
-      "url": "https://www.data.gv.at/datasets?locale=de&query=Pfarrkirchen%20im%20M%C3%BChlkreis",
-      "count": 44
-    },
-    {
-      "kind": "publisher",
       "name": "Scharten",
       "title": "Scharten",
       "description": "44 Datensätze auf data.gv.at",
       "url": "https://www.data.gv.at/datasets?locale=de&query=Scharten",
-      "count": 44
-    },
-    {
-      "kind": "publisher",
-      "name": "Schwarzenberg am Böhmerwald",
-      "title": "Schwarzenberg am Böhmerwald",
-      "description": "44 Datensätze auf data.gv.at",
-      "url": "https://www.data.gv.at/datasets?locale=de&query=Schwarzenberg%20am%20B%C3%B6hmerwald",
       "count": 44
     },
     {
@@ -489,14 +497,6 @@
       "title": "Gmunden",
       "description": "43 Datensätze auf data.gv.at",
       "url": "https://www.data.gv.at/datasets?locale=de&query=Gmunden",
-      "count": 43
-    },
-    {
-      "kind": "publisher",
-      "name": "Gurten",
-      "title": "Gurten",
-      "description": "43 Datensätze auf data.gv.at",
-      "url": "https://www.data.gv.at/datasets?locale=de&query=Gurten",
       "count": 43
     },
     {
@@ -597,6 +597,14 @@
     },
     {
       "kind": "publisher",
+      "name": "Eberschwang",
+      "title": "Eberschwang",
+      "description": "42 Datensätze auf data.gv.at",
+      "url": "https://www.data.gv.at/datasets?locale=de&query=Eberschwang",
+      "count": 42
+    },
+    {
+      "kind": "publisher",
       "name": "Gaflenz",
       "title": "Gaflenz",
       "description": "42 Datensätze auf data.gv.at",
@@ -653,6 +661,14 @@
     },
     {
       "kind": "publisher",
+      "name": "Pfarrkirchen bei Bad Hall",
+      "title": "Pfarrkirchen bei Bad Hall",
+      "description": "42 Datensätze auf data.gv.at",
+      "url": "https://www.data.gv.at/datasets?locale=de&query=Pfarrkirchen%20bei%20Bad%20Hall",
+      "count": 42
+    },
+    {
+      "kind": "publisher",
       "name": "Reichenau im Mühlkreis",
       "title": "Reichenau im Mühlkreis",
       "description": "42 Datensätze auf data.gv.at",
@@ -677,11 +693,11 @@
     },
     {
       "kind": "publisher",
-      "name": "Stadl-Paura",
-      "title": "Stadl-Paura",
-      "description": "42 Datensätze auf data.gv.at",
-      "url": "https://www.data.gv.at/datasets?locale=de&query=Stadl-Paura",
-      "count": 42
+      "name": "Ansfelden",
+      "title": "Ansfelden",
+      "description": "41 Datensätze auf data.gv.at",
+      "url": "https://www.data.gv.at/datasets?locale=de&query=Ansfelden",
+      "count": 41
     },
     {
       "kind": "publisher",
@@ -689,14 +705,6 @@
       "title": "Dietach",
       "description": "41 Datensätze auf data.gv.at",
       "url": "https://www.data.gv.at/datasets?locale=de&query=Dietach",
-      "count": 41
-    },
-    {
-      "kind": "publisher",
-      "name": "Eberschwang",
-      "title": "Eberschwang",
-      "description": "41 Datensätze auf data.gv.at",
-      "url": "https://www.data.gv.at/datasets?locale=de&query=Eberschwang",
       "count": 41
     },
     {
@@ -737,6 +745,14 @@
       "title": "Kleinzell im Mühlkreis",
       "description": "41 Datensätze auf data.gv.at",
       "url": "https://www.data.gv.at/datasets?locale=de&query=Kleinzell%20im%20M%C3%BChlkreis",
+      "count": 41
+    },
+    {
+      "kind": "publisher",
+      "name": "Lambach",
+      "title": "Lambach",
+      "description": "41 Datensätze auf data.gv.at",
+      "url": "https://www.data.gv.at/datasets?locale=de&query=Lambach",
       "count": 41
     },
     {
@@ -785,14 +801,6 @@
       "title": "Pfaffing",
       "description": "41 Datensätze auf data.gv.at",
       "url": "https://www.data.gv.at/datasets?locale=de&query=Pfaffing",
-      "count": 41
-    },
-    {
-      "kind": "publisher",
-      "name": "Pfarrkirchen bei Bad Hall",
-      "title": "Pfarrkirchen bei Bad Hall",
-      "description": "41 Datensätze auf data.gv.at",
-      "url": "https://www.data.gv.at/datasets?locale=de&query=Pfarrkirchen%20bei%20Bad%20Hall",
       "count": 41
     },
     {
@@ -925,14 +933,6 @@
     },
     {
       "kind": "publisher",
-      "name": "Lambach",
-      "title": "Lambach",
-      "description": "40 Datensätze auf data.gv.at",
-      "url": "https://www.data.gv.at/datasets?locale=de&query=Lambach",
-      "count": 40
-    },
-    {
-      "kind": "publisher",
       "name": "Lochen am See",
       "title": "Lochen am See",
       "description": "40 Datensätze auf data.gv.at",
@@ -1053,22 +1053,6 @@
     },
     {
       "kind": "publisher",
-      "name": "Altmünster",
-      "title": "Altmünster",
-      "description": "39 Datensätze auf data.gv.at",
-      "url": "https://www.data.gv.at/datasets?locale=de&query=Altm%C3%BCnster",
-      "count": 39
-    },
-    {
-      "kind": "publisher",
-      "name": "Ansfelden",
-      "title": "Ansfelden",
-      "description": "39 Datensätze auf data.gv.at",
-      "url": "https://www.data.gv.at/datasets?locale=de&query=Ansfelden",
-      "count": 39
-    },
-    {
-      "kind": "publisher",
       "name": "Aurolzmünster",
       "title": "Aurolzmünster",
       "description": "39 Datensätze auf data.gv.at",
@@ -1089,6 +1073,14 @@
       "title": "Geiersberg",
       "description": "39 Datensätze auf data.gv.at",
       "url": "https://www.data.gv.at/datasets?locale=de&query=Geiersberg",
+      "count": 39
+    },
+    {
+      "kind": "publisher",
+      "name": "Geretsberg",
+      "title": "Geretsberg",
+      "description": "39 Datensätze auf data.gv.at",
+      "url": "https://www.data.gv.at/datasets?locale=de&query=Geretsberg",
       "count": 39
     },
     {
@@ -1165,18 +1157,18 @@
     },
     {
       "kind": "publisher",
-      "name": "Steyr",
-      "title": "Steyr",
-      "description": "39 Datensätze auf data.gv.at",
-      "url": "https://www.data.gv.at/datasets?locale=de&query=Steyr",
-      "count": 39
-    },
-    {
-      "kind": "publisher",
       "name": "Tumeltsham",
       "title": "Tumeltsham",
       "description": "39 Datensätze auf data.gv.at",
       "url": "https://www.data.gv.at/datasets?locale=de&query=Tumeltsham",
+      "count": 39
+    },
+    {
+      "kind": "publisher",
+      "name": "Ungenach",
+      "title": "Ungenach",
+      "description": "39 Datensätze auf data.gv.at",
+      "url": "https://www.data.gv.at/datasets?locale=de&query=Ungenach",
       "count": 39
     },
     {
@@ -1201,22 +1193,6 @@
       "title": "Dorf an der Pram",
       "description": "38 Datensätze auf data.gv.at",
       "url": "https://www.data.gv.at/datasets?locale=de&query=Dorf%20an%20der%20Pram",
-      "count": 38
-    },
-    {
-      "kind": "publisher",
-      "name": "Enns",
-      "title": "Enns",
-      "description": "38 Datensätze auf data.gv.at",
-      "url": "https://www.data.gv.at/datasets?locale=de&query=Enns",
-      "count": 38
-    },
-    {
-      "kind": "publisher",
-      "name": "Geretsberg",
-      "title": "Geretsberg",
-      "description": "38 Datensätze auf data.gv.at",
-      "url": "https://www.data.gv.at/datasets?locale=de&query=Geretsberg",
       "count": 38
     },
     {
@@ -1293,6 +1269,14 @@
     },
     {
       "kind": "publisher",
+      "name": "Neuhofen im Innkreis",
+      "title": "Neuhofen im Innkreis",
+      "description": "38 Datensätze auf data.gv.at",
+      "url": "https://www.data.gv.at/datasets?locale=de&query=Neuhofen%20im%20Innkreis",
+      "count": 38
+    },
+    {
+      "kind": "publisher",
       "name": "Perwang am Grabensee",
       "title": "Perwang am Grabensee",
       "description": "38 Datensätze auf data.gv.at",
@@ -1357,6 +1341,14 @@
     },
     {
       "kind": "publisher",
+      "name": "Schwanenstadt",
+      "title": "Schwanenstadt",
+      "description": "38 Datensätze auf data.gv.at",
+      "url": "https://www.data.gv.at/datasets?locale=de&query=Schwanenstadt",
+      "count": 38
+    },
+    {
+      "kind": "publisher",
       "name": "Steinbach am Attersee",
       "title": "Steinbach am Attersee",
       "description": "38 Datensätze auf data.gv.at",
@@ -1389,18 +1381,18 @@
     },
     {
       "kind": "publisher",
-      "name": "Ungenach",
-      "title": "Ungenach",
-      "description": "38 Datensätze auf data.gv.at",
-      "url": "https://www.data.gv.at/datasets?locale=de&query=Ungenach",
-      "count": 38
-    },
-    {
-      "kind": "publisher",
       "name": "Utzenaich",
       "title": "Utzenaich",
       "description": "38 Datensätze auf data.gv.at",
       "url": "https://www.data.gv.at/datasets?locale=de&query=Utzenaich",
+      "count": 38
+    },
+    {
+      "kind": "publisher",
+      "name": "Weyer",
+      "title": "Weyer",
+      "description": "38 Datensätze auf data.gv.at",
+      "url": "https://www.data.gv.at/datasets?locale=de&query=Weyer",
       "count": 38
     },
     {
@@ -1429,6 +1421,14 @@
     },
     {
       "kind": "publisher",
+      "name": "Bad Hall",
+      "title": "Bad Hall",
+      "description": "37 Datensätze auf data.gv.at",
+      "url": "https://www.data.gv.at/datasets?locale=de&query=Bad%20Hall",
+      "count": 37
+    },
+    {
+      "kind": "publisher",
       "name": "Bad Wimsbach-Neydharting",
       "title": "Bad Wimsbach-Neydharting",
       "description": "37 Datensätze auf data.gv.at",
@@ -1441,6 +1441,14 @@
       "title": "Eitzing",
       "description": "37 Datensätze auf data.gv.at",
       "url": "https://www.data.gv.at/datasets?locale=de&query=Eitzing",
+      "count": 37
+    },
+    {
+      "kind": "publisher",
+      "name": "Enns",
+      "title": "Enns",
+      "description": "37 Datensätze auf data.gv.at",
+      "url": "https://www.data.gv.at/datasets?locale=de&query=Enns",
       "count": 37
     },
     {
@@ -1461,6 +1469,14 @@
     },
     {
       "kind": "publisher",
+      "name": "Innerschwand am Mondsee",
+      "title": "Innerschwand am Mondsee",
+      "description": "37 Datensätze auf data.gv.at",
+      "url": "https://www.data.gv.at/datasets?locale=de&query=Innerschwand%20am%20Mondsee",
+      "count": 37
+    },
+    {
+      "kind": "publisher",
       "name": "Katsdorf",
       "title": "Katsdorf",
       "description": "37 Datensätze auf data.gv.at",
@@ -1473,14 +1489,6 @@
       "title": "Kirchberg-Thening",
       "description": "37 Datensätze auf data.gv.at",
       "url": "https://www.data.gv.at/datasets?locale=de&query=Kirchberg-Thening",
-      "count": 37
-    },
-    {
-      "kind": "publisher",
-      "name": "Neuhofen im Innkreis",
-      "title": "Neuhofen im Innkreis",
-      "description": "37 Datensätze auf data.gv.at",
-      "url": "https://www.data.gv.at/datasets?locale=de&query=Neuhofen%20im%20Innkreis",
       "count": 37
     },
     {
@@ -1541,14 +1549,6 @@
     },
     {
       "kind": "publisher",
-      "name": "Schwanenstadt",
-      "title": "Schwanenstadt",
-      "description": "37 Datensätze auf data.gv.at",
-      "url": "https://www.data.gv.at/datasets?locale=de&query=Schwanenstadt",
-      "count": 37
-    },
-    {
-      "kind": "publisher",
       "name": "Traun",
       "title": "Traun",
       "description": "37 Datensätze auf data.gv.at",
@@ -1605,18 +1605,10 @@
     },
     {
       "kind": "publisher",
-      "name": "Weyer",
-      "title": "Weyer",
-      "description": "37 Datensätze auf data.gv.at",
-      "url": "https://www.data.gv.at/datasets?locale=de&query=Weyer",
-      "count": 37
-    },
-    {
-      "kind": "publisher",
-      "name": "Bad Hall",
-      "title": "Bad Hall",
+      "name": "Altmünster",
+      "title": "Altmünster",
       "description": "36 Datensätze auf data.gv.at",
-      "url": "https://www.data.gv.at/datasets?locale=de&query=Bad%20Hall",
+      "url": "https://www.data.gv.at/datasets?locale=de&query=Altm%C3%BCnster",
       "count": 36
     },
     {
@@ -1657,14 +1649,6 @@
       "title": "Gosau",
       "description": "36 Datensätze auf data.gv.at",
       "url": "https://www.data.gv.at/datasets?locale=de&query=Gosau",
-      "count": 36
-    },
-    {
-      "kind": "publisher",
-      "name": "Innerschwand am Mondsee",
-      "title": "Innerschwand am Mondsee",
-      "description": "36 Datensätze auf data.gv.at",
-      "url": "https://www.data.gv.at/datasets?locale=de&query=Innerschwand%20am%20Mondsee",
       "count": 36
     },
     {
@@ -1741,6 +1725,14 @@
     },
     {
       "kind": "publisher",
+      "name": "St. Florian am Inn",
+      "title": "St. Florian am Inn",
+      "description": "36 Datensätze auf data.gv.at",
+      "url": "https://www.data.gv.at/datasets?locale=de&query=St.%20Florian%20am%20Inn",
+      "count": 36
+    },
+    {
+      "kind": "publisher",
       "name": "St. Georgen am Walde",
       "title": "St. Georgen am Walde",
       "description": "36 Datensätze auf data.gv.at",
@@ -1777,6 +1769,14 @@
       "title": "St. Ulrich im Mühlkreis",
       "description": "36 Datensätze auf data.gv.at",
       "url": "https://www.data.gv.at/datasets?locale=de&query=St.%20Ulrich%20im%20M%C3%BChlkreis",
+      "count": 36
+    },
+    {
+      "kind": "publisher",
+      "name": "Stadl-Paura",
+      "title": "Stadl-Paura",
+      "description": "36 Datensätze auf data.gv.at",
+      "url": "https://www.data.gv.at/datasets?locale=de&query=Stadl-Paura",
       "count": 36
     },
     {
@@ -1869,18 +1869,18 @@
     },
     {
       "kind": "publisher",
-      "name": "St. Florian am Inn",
-      "title": "St. Florian am Inn",
-      "description": "35 Datensätze auf data.gv.at",
-      "url": "https://www.data.gv.at/datasets?locale=de&query=St.%20Florian%20am%20Inn",
-      "count": 35
-    },
-    {
-      "kind": "publisher",
       "name": "St. Oswald bei Haslach",
       "title": "St. Oswald bei Haslach",
       "description": "35 Datensätze auf data.gv.at",
       "url": "https://www.data.gv.at/datasets?locale=de&query=St.%20Oswald%20bei%20Haslach",
+      "count": 35
+    },
+    {
+      "kind": "publisher",
+      "name": "Steyr",
+      "title": "Steyr",
+      "description": "35 Datensätze auf data.gv.at",
+      "url": "https://www.data.gv.at/datasets?locale=de&query=Steyr",
       "count": 35
     },
     {
@@ -1921,6 +1921,14 @@
       "title": "Bad Leonfelden",
       "description": "34 Datensätze auf data.gv.at",
       "url": "https://www.data.gv.at/datasets?locale=de&query=Bad%20Leonfelden",
+      "count": 34
+    },
+    {
+      "kind": "publisher",
+      "name": "Bad Schallerbach",
+      "title": "Bad Schallerbach",
+      "description": "34 Datensätze auf data.gv.at",
+      "url": "https://www.data.gv.at/datasets?locale=de&query=Bad%20Schallerbach",
       "count": 34
     },
     {
@@ -1969,14 +1977,6 @@
       "title": "Losenstein",
       "description": "34 Datensätze auf data.gv.at",
       "url": "https://www.data.gv.at/datasets?locale=de&query=Losenstein",
-      "count": 34
-    },
-    {
-      "kind": "publisher",
-      "name": "Marchtrenk",
-      "title": "Marchtrenk",
-      "description": "34 Datensätze auf data.gv.at",
-      "url": "https://www.data.gv.at/datasets?locale=de&query=Marchtrenk",
       "count": 34
     },
     {
@@ -2149,14 +2149,6 @@
     },
     {
       "kind": "publisher",
-      "name": "Bad Schallerbach",
-      "title": "Bad Schallerbach",
-      "description": "33 Datensätze auf data.gv.at",
-      "url": "https://www.data.gv.at/datasets?locale=de&query=Bad%20Schallerbach",
-      "count": 33
-    },
-    {
-      "kind": "publisher",
       "name": "Eberstalzell",
       "title": "Eberstalzell",
       "description": "33 Datensätze auf data.gv.at",
@@ -2185,6 +2177,14 @@
       "title": "Kirchschlag bei Linz",
       "description": "33 Datensätze auf data.gv.at",
       "url": "https://www.data.gv.at/datasets?locale=de&query=Kirchschlag%20bei%20Linz",
+      "count": 33
+    },
+    {
+      "kind": "publisher",
+      "name": "Mondsee",
+      "title": "Mondsee",
+      "description": "33 Datensätze auf data.gv.at",
+      "url": "https://www.data.gv.at/datasets?locale=de&query=Mondsee",
       "count": 33
     },
     {
@@ -2253,6 +2253,14 @@
     },
     {
       "kind": "publisher",
+      "name": "Arnreit",
+      "title": "Arnreit",
+      "description": "32 Datensätze auf data.gv.at",
+      "url": "https://www.data.gv.at/datasets?locale=de&query=Arnreit",
+      "count": 32
+    },
+    {
+      "kind": "publisher",
       "name": "Auerbach",
       "title": "Auerbach",
       "description": "32 Datensätze auf data.gv.at",
@@ -2281,14 +2289,6 @@
       "title": "Lasberg",
       "description": "32 Datensätze auf data.gv.at",
       "url": "https://www.data.gv.at/datasets?locale=de&query=Lasberg",
-      "count": 32
-    },
-    {
-      "kind": "publisher",
-      "name": "Mondsee",
-      "title": "Mondsee",
-      "description": "32 Datensätze auf data.gv.at",
-      "url": "https://www.data.gv.at/datasets?locale=de&query=Mondsee",
       "count": 32
     },
     {
@@ -2341,6 +2341,14 @@
     },
     {
       "kind": "publisher",
+      "name": "St. Konrad",
+      "title": "St. Konrad",
+      "description": "32 Datensätze auf data.gv.at",
+      "url": "https://www.data.gv.at/datasets?locale=de&query=St.%20Konrad",
+      "count": 32
+    },
+    {
+      "kind": "publisher",
       "name": "St. Thomas",
       "title": "St. Thomas",
       "description": "32 Datensätze auf data.gv.at",
@@ -2370,14 +2378,6 @@
       "description": "32 Datensätze auf data.gv.at",
       "url": "https://www.data.gv.at/datasets?locale=de&query=Windhaag%20bei%20Freistadt",
       "count": 32
-    },
-    {
-      "kind": "publisher",
-      "name": "Arnreit",
-      "title": "Arnreit",
-      "description": "31 Datensätze auf data.gv.at",
-      "url": "https://www.data.gv.at/datasets?locale=de&query=Arnreit",
-      "count": 31
     },
     {
       "kind": "publisher",
@@ -2461,26 +2461,10 @@
     },
     {
       "kind": "publisher",
-      "name": "St. Konrad",
-      "title": "St. Konrad",
-      "description": "31 Datensätze auf data.gv.at",
-      "url": "https://www.data.gv.at/datasets?locale=de&query=St.%20Konrad",
-      "count": 31
-    },
-    {
-      "kind": "publisher",
       "name": "St. Martin im Innkreis",
       "title": "St. Martin im Innkreis",
       "description": "31 Datensätze auf data.gv.at",
       "url": "https://www.data.gv.at/datasets?locale=de&query=St.%20Martin%20im%20Innkreis",
-      "count": 31
-    },
-    {
-      "kind": "publisher",
-      "name": "Thalheim bei Wels",
-      "title": "Thalheim bei Wels",
-      "description": "31 Datensätze auf data.gv.at",
-      "url": "https://www.data.gv.at/datasets?locale=de&query=Thalheim%20bei%20Wels",
       "count": 31
     },
     {
@@ -2649,6 +2633,14 @@
       "title": "St. Marien",
       "description": "29 Datensätze auf data.gv.at",
       "url": "https://www.data.gv.at/datasets?locale=de&query=St.%20Marien",
+      "count": 29
+    },
+    {
+      "kind": "publisher",
+      "name": "Thalheim bei Wels",
+      "title": "Thalheim bei Wels",
+      "description": "29 Datensätze auf data.gv.at",
+      "url": "https://www.data.gv.at/datasets?locale=de&query=Thalheim%20bei%20Wels",
       "count": 29
     },
     {
@@ -2909,6 +2901,14 @@
     },
     {
       "kind": "publisher",
+      "name": "Marchtrenk",
+      "title": "Marchtrenk",
+      "description": "24 Datensätze auf data.gv.at",
+      "url": "https://www.data.gv.at/datasets?locale=de&query=Marchtrenk",
+      "count": 24
+    },
+    {
+      "kind": "publisher",
       "name": "Niederthalheim",
       "title": "Niederthalheim",
       "description": "24 Datensätze auf data.gv.at",
@@ -3039,9 +3039,9 @@
       "kind": "publisher",
       "name": "Weißenkirchen im Attergau",
       "title": "Weißenkirchen im Attergau",
-      "description": "17 Datensätze auf data.gv.at",
+      "description": "18 Datensätze auf data.gv.at",
       "url": "https://www.data.gv.at/datasets?locale=de&query=Wei%C3%9Fenkirchen%20im%20Attergau",
-      "count": 17
+      "count": 18
     },
     {
       "kind": "publisher",
@@ -3077,11 +3077,11 @@
     },
     {
       "kind": "publisher",
-      "name": "Wilhering",
-      "title": "Wilhering",
-      "description": "14 Datensätze auf data.gv.at",
-      "url": "https://www.data.gv.at/datasets?locale=de&query=Wilhering",
-      "count": 14
+      "name": "Fischlham",
+      "title": "Fischlham",
+      "description": "13 Datensätze auf data.gv.at",
+      "url": "https://www.data.gv.at/datasets?locale=de&query=Fischlham",
+      "count": 13
     },
     {
       "kind": "publisher",
@@ -3093,18 +3093,18 @@
     },
     {
       "kind": "publisher",
+      "name": "Wilhering",
+      "title": "Wilhering",
+      "description": "13 Datensätze auf data.gv.at",
+      "url": "https://www.data.gv.at/datasets?locale=de&query=Wilhering",
+      "count": 13
+    },
+    {
+      "kind": "publisher",
       "name": "Altenfelden",
       "title": "Altenfelden",
       "description": "12 Datensätze auf data.gv.at",
       "url": "https://www.data.gv.at/datasets?locale=de&query=Altenfelden",
-      "count": 12
-    },
-    {
-      "kind": "publisher",
-      "name": "Fischlham",
-      "title": "Fischlham",
-      "description": "12 Datensätze auf data.gv.at",
-      "url": "https://www.data.gv.at/datasets?locale=de&query=Fischlham",
       "count": 12
     },
     {
@@ -3137,6 +3137,14 @@
       "title": "Kirchdorf an der Krems",
       "description": "10 Datensätze auf data.gv.at",
       "url": "https://www.data.gv.at/datasets?locale=de&query=Kirchdorf%20an%20der%20Krems",
+      "count": 10
+    },
+    {
+      "kind": "publisher",
+      "name": "Moosdorf",
+      "title": "Moosdorf",
+      "description": "10 Datensätze auf data.gv.at",
+      "url": "https://www.data.gv.at/datasets?locale=de&query=Moosdorf",
       "count": 10
     },
     {

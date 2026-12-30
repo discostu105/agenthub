@@ -1,0 +1,33 @@
+id: zistern-o-graph
+name: zistern-o-graph
+type: project
+summary: Ein Projekt, das Zisternen online simuliert, und zwar auf Grundlage von Datensätzen der Geosphere Austria. Man kann damit Zisternen mit echten Wetterdaten durchrechnen.
+provider:
+  name: MaxMakerMan
+  level: community
+commercial: false
+ai: false
+urls:
+  home: https://github.com/MaxMakerMan/zistern-o-graph
+  repo: https://github.com/MaxMakerMan/zistern-o-graph
+access:
+  auth: unknown
+region: AT
+tags:
+  - zisterne
+  - regenwasser
+  - simulation
+  - geosphere
+keywords:
+  - rainwater tank
+  - cistern simulation
+  - rainwater harvesting
+  - weather data
+  - geosphere austria
+  - water storage
+  - online tool
+  - austria
+provenance:
+  source: github
+  generated: llm
+  added: 2026-12-30

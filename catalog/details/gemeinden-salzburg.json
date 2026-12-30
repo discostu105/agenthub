@@ -1,5 +1,5 @@
 {
-  "fetched": "2026-12-21T14:26:17.972Z",
+  "fetched": "2026-12-30T00:36:27.676Z",
   "sources": [
     {
       "kind": "datagvat-publishers",
@@ -15,9 +15,9 @@
       "kind": "publisher",
       "name": "Salzburg",
       "title": "Salzburg",
-      "description": "639 Datensätze auf data.gv.at",
+      "description": "664 Datensätze auf data.gv.at",
       "url": "https://www.data.gv.at/datasets?locale=de&query=Salzburg",
-      "count": 639
+      "count": 664
     },
     {
       "kind": "publisher",
@@ -31,9 +31,9 @@
       "kind": "publisher",
       "name": "Saalfelden am Steinernen Meer",
       "title": "Saalfelden am Steinernen Meer",
-      "description": "109 Datensätze auf data.gv.at",
+      "description": "111 Datensätze auf data.gv.at",
       "url": "https://www.data.gv.at/datasets?locale=de&query=Saalfelden%20am%20Steinernen%20Meer",
-      "count": 109
+      "count": 111
     },
     {
       "kind": "publisher",
@@ -47,41 +47,33 @@
       "kind": "publisher",
       "name": "Zell am See",
       "title": "Zell am See",
-      "description": "69 Datensätze auf data.gv.at",
+      "description": "70 Datensätze auf data.gv.at",
       "url": "https://www.data.gv.at/datasets?locale=de&query=Zell%20am%20See",
-      "count": 69
+      "count": 70
     },
     {
       "kind": "publisher",
       "name": "Straßwalchen",
       "title": "Straßwalchen",
-      "description": "60 Datensätze auf data.gv.at",
+      "description": "62 Datensätze auf data.gv.at",
       "url": "https://www.data.gv.at/datasets?locale=de&query=Stra%C3%9Fwalchen",
-      "count": 60
+      "count": 62
     },
     {
       "kind": "publisher",
       "name": "Bergheim",
       "title": "Bergheim",
-      "description": "52 Datensätze auf data.gv.at",
+      "description": "54 Datensätze auf data.gv.at",
       "url": "https://www.data.gv.at/datasets?locale=de&query=Bergheim",
-      "count": 52
+      "count": 54
     },
     {
       "kind": "publisher",
       "name": "Seekirchen am Wallersee",
       "title": "Seekirchen am Wallersee",
-      "description": "50 Datensätze auf data.gv.at",
+      "description": "51 Datensätze auf data.gv.at",
       "url": "https://www.data.gv.at/datasets?locale=de&query=Seekirchen%20am%20Wallersee",
-      "count": 50
-    },
-    {
-      "kind": "publisher",
-      "name": "Mittersill",
-      "title": "Mittersill",
-      "description": "48 Datensätze auf data.gv.at",
-      "url": "https://www.data.gv.at/datasets?locale=de&query=Mittersill",
-      "count": 48
+      "count": 51
     },
     {
       "kind": "publisher",
@@ -109,11 +101,19 @@
     },
     {
       "kind": "publisher",
-      "name": "Wals-Siezenheim",
-      "title": "Wals-Siezenheim",
+      "name": "Mittersill",
+      "title": "Mittersill",
       "description": "47 Datensätze auf data.gv.at",
-      "url": "https://www.data.gv.at/datasets?locale=de&query=Wals-Siezenheim",
+      "url": "https://www.data.gv.at/datasets?locale=de&query=Mittersill",
       "count": 47
+    },
+    {
+      "kind": "publisher",
+      "name": "Bruck an der Großglocknerstraße",
+      "title": "Bruck an der Großglocknerstraße",
+      "description": "45 Datensätze auf data.gv.at",
+      "url": "https://www.data.gv.at/datasets?locale=de&query=Bruck%20an%20der%20Gro%C3%9Fglocknerstra%C3%9Fe",
+      "count": 45
     },
     {
       "kind": "publisher",
@@ -141,19 +141,19 @@
     },
     {
       "kind": "publisher",
+      "name": "Leogang",
+      "title": "Leogang",
+      "description": "45 Datensätze auf data.gv.at",
+      "url": "https://www.data.gv.at/datasets?locale=de&query=Leogang",
+      "count": 45
+    },
+    {
+      "kind": "publisher",
       "name": "Werfen",
       "title": "Werfen",
       "description": "45 Datensätze auf data.gv.at",
       "url": "https://www.data.gv.at/datasets?locale=de&query=Werfen",
       "count": 45
-    },
-    {
-      "kind": "publisher",
-      "name": "Bruck an der Großglocknerstraße",
-      "title": "Bruck an der Großglocknerstraße",
-      "description": "44 Datensätze auf data.gv.at",
-      "url": "https://www.data.gv.at/datasets?locale=de&query=Bruck%20an%20der%20Gro%C3%9Fglocknerstra%C3%9Fe",
-      "count": 44
     },
     {
       "kind": "publisher",
@@ -173,11 +173,11 @@
     },
     {
       "kind": "publisher",
-      "name": "Leogang",
-      "title": "Leogang",
-      "description": "44 Datensätze auf data.gv.at",
-      "url": "https://www.data.gv.at/datasets?locale=de&query=Leogang",
-      "count": 44
+      "name": "Sankt Georgen bei Salzburg",
+      "title": "Sankt Georgen bei Salzburg",
+      "description": "43 Datensätze auf data.gv.at",
+      "url": "https://www.data.gv.at/datasets?locale=de&query=Sankt%20Georgen%20bei%20Salzburg",
+      "count": 43
     },
     {
       "kind": "publisher",
@@ -189,10 +189,10 @@
     },
     {
       "kind": "publisher",
-      "name": "Sankt Georgen bei Salzburg",
-      "title": "Sankt Georgen bei Salzburg",
+      "name": "Mattsee",
+      "title": "Mattsee",
       "description": "42 Datensätze auf data.gv.at",
-      "url": "https://www.data.gv.at/datasets?locale=de&query=Sankt%20Georgen%20bei%20Salzburg",
+      "url": "https://www.data.gv.at/datasets?locale=de&query=Mattsee",
       "count": 42
     },
     {
@@ -205,6 +205,14 @@
     },
     {
       "kind": "publisher",
+      "name": "Wald im Pinzgau",
+      "title": "Wald im Pinzgau",
+      "description": "42 Datensätze auf data.gv.at",
+      "url": "https://www.data.gv.at/datasets?locale=de&query=Wald%20im%20Pinzgau",
+      "count": 42
+    },
+    {
+      "kind": "publisher",
       "name": "Elsbethen",
       "title": "Elsbethen",
       "description": "41 Datensätze auf data.gv.at",
@@ -213,18 +221,26 @@
     },
     {
       "kind": "publisher",
-      "name": "Mattsee",
-      "title": "Mattsee",
+      "name": "Kuchl",
+      "title": "Kuchl",
       "description": "41 Datensätze auf data.gv.at",
-      "url": "https://www.data.gv.at/datasets?locale=de&query=Mattsee",
+      "url": "https://www.data.gv.at/datasets?locale=de&query=Kuchl",
       "count": 41
     },
     {
       "kind": "publisher",
-      "name": "Wald im Pinzgau",
-      "title": "Wald im Pinzgau",
+      "name": "Oberalm",
+      "title": "Oberalm",
       "description": "41 Datensätze auf data.gv.at",
-      "url": "https://www.data.gv.at/datasets?locale=de&query=Wald%20im%20Pinzgau",
+      "url": "https://www.data.gv.at/datasets?locale=de&query=Oberalm",
+      "count": 41
+    },
+    {
+      "kind": "publisher",
+      "name": "Oberndorf bei Salzburg",
+      "title": "Oberndorf bei Salzburg",
+      "description": "41 Datensätze auf data.gv.at",
+      "url": "https://www.data.gv.at/datasets?locale=de&query=Oberndorf%20bei%20Salzburg",
       "count": 41
     },
     {
@@ -233,30 +249,6 @@
       "title": "Hof bei Salzburg",
       "description": "40 Datensätze auf data.gv.at",
       "url": "https://www.data.gv.at/datasets?locale=de&query=Hof%20bei%20Salzburg",
-      "count": 40
-    },
-    {
-      "kind": "publisher",
-      "name": "Kuchl",
-      "title": "Kuchl",
-      "description": "40 Datensätze auf data.gv.at",
-      "url": "https://www.data.gv.at/datasets?locale=de&query=Kuchl",
-      "count": 40
-    },
-    {
-      "kind": "publisher",
-      "name": "Oberalm",
-      "title": "Oberalm",
-      "description": "40 Datensätze auf data.gv.at",
-      "url": "https://www.data.gv.at/datasets?locale=de&query=Oberalm",
-      "count": 40
-    },
-    {
-      "kind": "publisher",
-      "name": "Oberndorf bei Salzburg",
-      "title": "Oberndorf bei Salzburg",
-      "description": "40 Datensätze auf data.gv.at",
-      "url": "https://www.data.gv.at/datasets?locale=de&query=Oberndorf%20bei%20Salzburg",
       "count": 40
     },
     {
@@ -293,6 +285,14 @@
     },
     {
       "kind": "publisher",
+      "name": "Maishofen",
+      "title": "Maishofen",
+      "description": "39 Datensätze auf data.gv.at",
+      "url": "https://www.data.gv.at/datasets?locale=de&query=Maishofen",
+      "count": 39
+    },
+    {
+      "kind": "publisher",
       "name": "Strobl",
       "title": "Strobl",
       "description": "39 Datensätze auf data.gv.at",
@@ -317,10 +317,18 @@
     },
     {
       "kind": "publisher",
-      "name": "Maishofen",
-      "title": "Maishofen",
+      "name": "Lofer",
+      "title": "Lofer",
       "description": "38 Datensätze auf data.gv.at",
-      "url": "https://www.data.gv.at/datasets?locale=de&query=Maishofen",
+      "url": "https://www.data.gv.at/datasets?locale=de&query=Lofer",
+      "count": 38
+    },
+    {
+      "kind": "publisher",
+      "name": "Piesendorf",
+      "title": "Piesendorf",
+      "description": "38 Datensätze auf data.gv.at",
+      "url": "https://www.data.gv.at/datasets?locale=de&query=Piesendorf",
       "count": 38
     },
     {
@@ -349,6 +357,14 @@
     },
     {
       "kind": "publisher",
+      "name": "Krimml",
+      "title": "Krimml",
+      "description": "37 Datensätze auf data.gv.at",
+      "url": "https://www.data.gv.at/datasets?locale=de&query=Krimml",
+      "count": 37
+    },
+    {
+      "kind": "publisher",
       "name": "Krispl",
       "title": "Krispl",
       "description": "37 Datensätze auf data.gv.at",
@@ -357,19 +373,11 @@
     },
     {
       "kind": "publisher",
-      "name": "Lofer",
-      "title": "Lofer",
-      "description": "37 Datensätze auf data.gv.at",
-      "url": "https://www.data.gv.at/datasets?locale=de&query=Lofer",
-      "count": 37
-    },
-    {
-      "kind": "publisher",
-      "name": "Piesendorf",
-      "title": "Piesendorf",
-      "description": "37 Datensätze auf data.gv.at",
-      "url": "https://www.data.gv.at/datasets?locale=de&query=Piesendorf",
-      "count": 37
+      "name": "Hallwang",
+      "title": "Hallwang",
+      "description": "36 Datensätze auf data.gv.at",
+      "url": "https://www.data.gv.at/datasets?locale=de&query=Hallwang",
+      "count": 36
     },
     {
       "kind": "publisher",
@@ -389,10 +397,26 @@
     },
     {
       "kind": "publisher",
+      "name": "Niedernsill",
+      "title": "Niedernsill",
+      "description": "36 Datensätze auf data.gv.at",
+      "url": "https://www.data.gv.at/datasets?locale=de&query=Niedernsill",
+      "count": 36
+    },
+    {
+      "kind": "publisher",
       "name": "Puch bei Hallein",
       "title": "Puch bei Hallein",
       "description": "36 Datensätze auf data.gv.at",
       "url": "https://www.data.gv.at/datasets?locale=de&query=Puch%20bei%20Hallein",
+      "count": 36
+    },
+    {
+      "kind": "publisher",
+      "name": "Stuhlfelden",
+      "title": "Stuhlfelden",
+      "description": "36 Datensätze auf data.gv.at",
+      "url": "https://www.data.gv.at/datasets?locale=de&query=Stuhlfelden",
       "count": 36
     },
     {
@@ -413,10 +437,10 @@
     },
     {
       "kind": "publisher",
-      "name": "Hallwang",
-      "title": "Hallwang",
+      "name": "Großarl",
+      "title": "Großarl",
       "description": "35 Datensätze auf data.gv.at",
-      "url": "https://www.data.gv.at/datasets?locale=de&query=Hallwang",
+      "url": "https://www.data.gv.at/datasets?locale=de&query=Gro%C3%9Farl",
       "count": 35
     },
     {
@@ -429,34 +453,10 @@
     },
     {
       "kind": "publisher",
-      "name": "Krimml",
-      "title": "Krimml",
-      "description": "35 Datensätze auf data.gv.at",
-      "url": "https://www.data.gv.at/datasets?locale=de&query=Krimml",
-      "count": 35
-    },
-    {
-      "kind": "publisher",
-      "name": "Niedernsill",
-      "title": "Niedernsill",
-      "description": "35 Datensätze auf data.gv.at",
-      "url": "https://www.data.gv.at/datasets?locale=de&query=Niedernsill",
-      "count": 35
-    },
-    {
-      "kind": "publisher",
       "name": "Seeham",
       "title": "Seeham",
       "description": "35 Datensätze auf data.gv.at",
       "url": "https://www.data.gv.at/datasets?locale=de&query=Seeham",
-      "count": 35
-    },
-    {
-      "kind": "publisher",
-      "name": "Stuhlfelden",
-      "title": "Stuhlfelden",
-      "description": "35 Datensätze auf data.gv.at",
-      "url": "https://www.data.gv.at/datasets?locale=de&query=Stuhlfelden",
       "count": 35
     },
     {
@@ -477,19 +477,19 @@
     },
     {
       "kind": "publisher",
-      "name": "Großarl",
-      "title": "Großarl",
-      "description": "34 Datensätze auf data.gv.at",
-      "url": "https://www.data.gv.at/datasets?locale=de&query=Gro%C3%9Farl",
-      "count": 34
-    },
-    {
-      "kind": "publisher",
       "name": "Großgmain",
       "title": "Großgmain",
       "description": "34 Datensätze auf data.gv.at",
       "url": "https://www.data.gv.at/datasets?locale=de&query=Gro%C3%9Fgmain",
       "count": 34
+    },
+    {
+      "kind": "publisher",
+      "name": "Bad Hofgastein",
+      "title": "Bad Hofgastein",
+      "description": "33 Datensätze auf data.gv.at",
+      "url": "https://www.data.gv.at/datasets?locale=de&query=Bad%20Hofgastein",
+      "count": 33
     },
     {
       "kind": "publisher",
@@ -525,6 +525,14 @@
     },
     {
       "kind": "publisher",
+      "name": "Untertauern",
+      "title": "Untertauern",
+      "description": "33 Datensätze auf data.gv.at",
+      "url": "https://www.data.gv.at/datasets?locale=de&query=Untertauern",
+      "count": 33
+    },
+    {
+      "kind": "publisher",
       "name": "Wagrain",
       "title": "Wagrain",
       "description": "33 Datensätze auf data.gv.at",
@@ -541,14 +549,6 @@
     },
     {
       "kind": "publisher",
-      "name": "Bad Hofgastein",
-      "title": "Bad Hofgastein",
-      "description": "32 Datensätze auf data.gv.at",
-      "url": "https://www.data.gv.at/datasets?locale=de&query=Bad%20Hofgastein",
-      "count": 32
-    },
-    {
-      "kind": "publisher",
       "name": "Bischofshofen",
       "title": "Bischofshofen",
       "description": "32 Datensätze auf data.gv.at",
@@ -561,14 +561,6 @@
       "title": "Hüttschlag",
       "description": "32 Datensätze auf data.gv.at",
       "url": "https://www.data.gv.at/datasets?locale=de&query=H%C3%BCttschlag",
-      "count": 32
-    },
-    {
-      "kind": "publisher",
-      "name": "Neumarkt am Wallersee",
-      "title": "Neumarkt am Wallersee",
-      "description": "32 Datensätze auf data.gv.at",
-      "url": "https://www.data.gv.at/datasets?locale=de&query=Neumarkt%20am%20Wallersee",
       "count": 32
     },
     {
@@ -597,11 +589,11 @@
     },
     {
       "kind": "publisher",
-      "name": "Untertauern",
-      "title": "Untertauern",
-      "description": "32 Datensätze auf data.gv.at",
-      "url": "https://www.data.gv.at/datasets?locale=de&query=Untertauern",
-      "count": 32
+      "name": "Neumarkt am Wallersee",
+      "title": "Neumarkt am Wallersee",
+      "description": "31 Datensätze auf data.gv.at",
+      "url": "https://www.data.gv.at/datasets?locale=de&query=Neumarkt%20am%20Wallersee",
+      "count": 31
     },
     {
       "kind": "publisher",
@@ -645,19 +637,27 @@
     },
     {
       "kind": "publisher",
-      "name": "Sankt Gilgen",
-      "title": "Sankt Gilgen",
-      "description": "28 Datensätze auf data.gv.at",
-      "url": "https://www.data.gv.at/datasets?locale=de&query=Sankt%20Gilgen",
-      "count": 28
+      "name": "Wals-Siezenheim",
+      "title": "Wals-Siezenheim",
+      "description": "29 Datensätze auf data.gv.at",
+      "url": "https://www.data.gv.at/datasets?locale=de&query=Wals-Siezenheim",
+      "count": 29
     },
     {
       "kind": "publisher",
       "name": "Adnet",
       "title": "Adnet",
-      "description": "27 Datensätze auf data.gv.at",
+      "description": "28 Datensätze auf data.gv.at",
       "url": "https://www.data.gv.at/datasets?locale=de&query=Adnet",
-      "count": 27
+      "count": 28
+    },
+    {
+      "kind": "publisher",
+      "name": "Sankt Gilgen",
+      "title": "Sankt Gilgen",
+      "description": "28 Datensätze auf data.gv.at",
+      "url": "https://www.data.gv.at/datasets?locale=de&query=Sankt%20Gilgen",
+      "count": 28
     },
     {
       "kind": "publisher",
@@ -837,6 +837,14 @@
     },
     {
       "kind": "publisher",
+      "name": "Forstau",
+      "title": "Forstau",
+      "description": "11 Datensätze auf data.gv.at",
+      "url": "https://www.data.gv.at/datasets?locale=de&query=Forstau",
+      "count": 11
+    },
+    {
+      "kind": "publisher",
       "name": "Göriach",
       "title": "Göriach",
       "description": "11 Datensätze auf data.gv.at",
@@ -849,6 +857,14 @@
       "title": "Hüttau",
       "description": "11 Datensätze auf data.gv.at",
       "url": "https://www.data.gv.at/datasets?locale=de&query=H%C3%BCttau",
+      "count": 11
+    },
+    {
+      "kind": "publisher",
+      "name": "Lend",
+      "title": "Lend",
+      "description": "11 Datensätze auf data.gv.at",
+      "url": "https://www.data.gv.at/datasets?locale=de&query=Lend",
       "count": 11
     },
     {
@@ -877,18 +893,10 @@
     },
     {
       "kind": "publisher",
-      "name": "Forstau",
-      "title": "Forstau",
+      "name": "Flachau",
+      "title": "Flachau",
       "description": "10 Datensätze auf data.gv.at",
-      "url": "https://www.data.gv.at/datasets?locale=de&query=Forstau",
-      "count": 10
-    },
-    {
-      "kind": "publisher",
-      "name": "Lend",
-      "title": "Lend",
-      "description": "10 Datensätze auf data.gv.at",
-      "url": "https://www.data.gv.at/datasets?locale=de&query=Lend",
+      "url": "https://www.data.gv.at/datasets?locale=de&query=Flachau",
       "count": 10
     },
     {
@@ -917,10 +925,10 @@
     },
     {
       "kind": "publisher",
-      "name": "Flachau",
-      "title": "Flachau",
+      "name": "Zederhaus",
+      "title": "Zederhaus",
       "description": "9 Datensätze auf data.gv.at",
-      "url": "https://www.data.gv.at/datasets?locale=de&query=Flachau",
+      "url": "https://www.data.gv.at/datasets?locale=de&query=Zederhaus",
       "count": 9
     },
     {
@@ -929,14 +937,6 @@
       "title": "Sankt Andrä im Lungau",
       "description": "8 Datensätze auf data.gv.at",
       "url": "https://www.data.gv.at/datasets?locale=de&query=Sankt%20Andr%C3%A4%20im%20Lungau",
-      "count": 8
-    },
-    {
-      "kind": "publisher",
-      "name": "Zederhaus",
-      "title": "Zederhaus",
-      "description": "8 Datensätze auf data.gv.at",
-      "url": "https://www.data.gv.at/datasets?locale=de&query=Zederhaus",
       "count": 8
     },
     {

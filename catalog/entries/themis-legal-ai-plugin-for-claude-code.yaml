@@ -1,0 +1,34 @@
+id: themis-legal-ai-plugin-for-claude-code
+name: THEMIS — Legal AI Plugin for Claude Code
+type: project
+summary: THEMIS ist ein KI-Rechtsassistent als Plugin für Claude Code, der österreichisches, deutsches, EU- und US-Recht abdeckt. Damit lassen sich Rechtsfragen klären, Schreiben wie Abmahnungen erstellen sowie Verträge und Finanzamt-Eingaben entwerfen.
+provider:
+  name: schenkei-code
+  level: community
+commercial: false
+ai: true
+urls:
+  home: https://github.com/schenkei-code/themis
+  repo: https://github.com/schenkei-code/themis
+access:
+  auth: unknown
+  license: MIT
+region: AT
+tags:
+  - legal-ai
+  - claude-code
+  - recht
+  - österreich
+keywords:
+  - legal ai
+  - claude code plugin
+  - austrian law
+  - contract generator
+  - tax appeal
+  - gdpr
+  - copyright
+  - legal letter generator
+provenance:
+  source: github
+  generated: llm
+  added: 2026-12-30

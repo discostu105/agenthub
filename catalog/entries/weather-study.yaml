@@ -1,0 +1,36 @@
+id: weather-study
+name: weather_study
+type: project
+summary: Kleine Python-Bibliothek für GeoSphere-Austria-Stationsdaten und AROME-Forecasts. Damit lassen sich Meteogramme und Föhndiagramme für Stationen wie Lienz oder Zell am See erzeugen.
+provider:
+  name: ulrichczopak88
+  level: community
+commercial: false
+ai: false
+urls:
+  home: https://github.com/ulrichczopak88/weather_study
+  repo: https://github.com/ulrichczopak88/weather_study
+access:
+  auth: unknown
+  formats:
+    - png
+region: AT
+tags:
+  - wetter
+  - geosphere
+  - python
+  - meteogramm
+  - foehn
+keywords:
+  - weather forecast
+  - weather station data
+  - austria weather
+  - python library
+  - meteogram
+  - foehn
+  - arome
+  - tawes
+provenance:
+  source: github
+  generated: llm
+  added: 2026-12-30

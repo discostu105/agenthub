@@ -1,0 +1,37 @@
+id: geosphere-weather-for-omarchy
+name: GeoSphere Weather for Omarchy
+type: project
+summary: Ein Bar-Widget für das Omarchy-Linux (Hyprland/Wayland), das Wetter für österreichische Orte von GeoSphere Austria anzeigt, mit 15-Minuten-Nowcast, Niederschlagsdiagramm und Mehrtagesvorhersage. Damit lassen sich eigene Desktop-Wetteranzeigen für Österreich bauen.
+provider:
+  name: ralfvb
+  level: community
+commercial: false
+ai: false
+urls:
+  home: https://github.com/ralfvb/omarchy-geosphere-weather
+  repo: https://github.com/ralfvb/omarchy-geosphere-weather
+access:
+  auth: none
+  license: MIT
+region: AT
+tags:
+  - wetter
+  - geosphere
+  - omarchy
+  - wayland
+  - bar-widget
+keywords:
+  - austria weather
+  - hyprland widget
+  - nowcast
+  - weather forecast
+  - quickshell plugin
+  - precipitation chart
+  - geosphere austria
+  - linux desktop weather
+builds_on:
+  - open-meteo
+provenance:
+  source: github
+  generated: llm
+  added: 2026-12-30

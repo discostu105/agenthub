@@ -1,12 +1,12 @@
 {
-  "fetched": "2026-12-21T14:26:17.972Z",
+  "fetched": "2026-12-30T00:36:27.676Z",
   "sources": [
     {
       "kind": "datagvat-publishers",
       "url": "https://www.data.gv.at/api/hub/search/search?filter=dataset",
       "level": "weitere",
       "ok": true,
-      "count": 481
+      "count": 394
     }
   ],
   "resources": [
@@ -14,17 +14,9 @@
       "kind": "publisher",
       "name": "Nationalparks Austria",
       "title": "Nationalparks Austria",
-      "description": "3756 Datensätze auf data.gv.at",
+      "description": "3757 Datensätze auf data.gv.at",
       "url": "https://www.data.gv.at/datasets?locale=de&query=Nationalparks%20Austria",
-      "count": 3756
-    },
-    {
-      "kind": "publisher",
-      "name": "Wirtschaftskammer Österreich",
-      "title": "Wirtschaftskammer Österreich",
-      "description": "144 Datensätze auf data.gv.at",
-      "url": "https://www.data.gv.at/datasets?locale=de&query=Wirtschaftskammer%20%C3%96sterreich",
-      "count": 144
+      "count": 3757
     },
     {
       "kind": "publisher",
@@ -36,43 +28,11 @@
     },
     {
       "kind": "publisher",
-      "name": "Institute for Information Business at Vienna University of Economics and Business",
-      "title": "Institute for Information Business at Vienna University of Economics and Business",
-      "description": "100 Datensätze auf data.gv.at",
-      "url": "https://www.data.gv.at/datasets?locale=de&query=Institute%20for%20Information%20Business%20at%20Vienna%20University%20of%20Economics%20and%20Business",
-      "count": 100
-    },
-    {
-      "kind": "publisher",
-      "name": "Oesterreichische Nationalbank",
-      "title": "Oesterreichische Nationalbank",
-      "description": "49 Datensätze auf data.gv.at",
-      "url": "https://www.data.gv.at/datasets?locale=de&query=Oesterreichische%20Nationalbank",
-      "count": 49
-    },
-    {
-      "kind": "publisher",
-      "name": "Rektorat der MedUni Wien",
-      "title": "Rektorat der MedUni Wien",
-      "description": "47 Datensätze auf data.gv.at",
-      "url": "https://www.data.gv.at/datasets?locale=de&query=Rektorat%20der%20MedUni%20Wien",
-      "count": 47
-    },
-    {
-      "kind": "publisher",
       "name": "Dachverband der Sozialversicherungsträger",
       "title": "Dachverband der Sozialversicherungsträger",
-      "description": "35 Datensätze auf data.gv.at",
+      "description": "31 Datensätze auf data.gv.at",
       "url": "https://www.data.gv.at/datasets?locale=de&query=Dachverband%20der%20Sozialversicherungstr%C3%A4ger",
-      "count": 35
-    },
-    {
-      "kind": "publisher",
-      "name": "KommAustria",
-      "title": "KommAustria",
-      "description": "35 Datensätze auf data.gv.at",
-      "url": "https://www.data.gv.at/datasets?locale=de&query=KommAustria",
-      "count": 35
+      "count": 31
     },
     {
       "kind": "publisher",
@@ -84,19 +44,19 @@
     },
     {
       "kind": "publisher",
+      "name": "Bildungsdirektion für Steiermark",
+      "title": "Bildungsdirektion für Steiermark",
+      "description": "27 Datensätze auf data.gv.at",
+      "url": "https://www.data.gv.at/datasets?locale=de&query=Bildungsdirektion%20f%C3%BCr%20Steiermark",
+      "count": 27
+    },
+    {
+      "kind": "publisher",
       "name": "Warth (Vbg.)",
       "title": "Warth (Vbg.)",
       "description": "27 Datensätze auf data.gv.at",
       "url": "https://www.data.gv.at/datasets?locale=de&query=Warth%20(Vbg.)",
       "count": 27
-    },
-    {
-      "kind": "publisher",
-      "name": "Bildungsdirektion für Steiermark",
-      "title": "Bildungsdirektion für Steiermark",
-      "description": "26 Datensätze auf data.gv.at",
-      "url": "https://www.data.gv.at/datasets?locale=de&query=Bildungsdirektion%20f%C3%BCr%20Steiermark",
-      "count": 26
     },
     {
       "kind": "publisher",
@@ -140,14 +100,6 @@
     },
     {
       "kind": "publisher",
-      "name": "Österreichisches Patentamt",
-      "title": "Österreichisches Patentamt",
-      "description": "19 Datensätze auf data.gv.at",
-      "url": "https://www.data.gv.at/datasets?locale=de&query=%C3%96sterreichisches%20Patentamt",
-      "count": 19
-    },
-    {
-      "kind": "publisher",
       "name": "Loipersdorf bei Fürstenfeld",
       "title": "Loipersdorf bei Fürstenfeld",
       "description": "18 Datensätze auf data.gv.at",
@@ -164,18 +116,18 @@
     },
     {
       "kind": "publisher",
+      "name": "80221 Krumbach",
+      "title": "80221 Krumbach",
+      "description": "16 Datensätze auf data.gv.at",
+      "url": "https://www.data.gv.at/datasets?locale=de&query=80221%20Krumbach",
+      "count": 16
+    },
+    {
+      "kind": "publisher",
       "name": "31330 Mühldorf",
       "title": "31330 Mühldorf",
       "description": "15 Datensätze auf data.gv.at",
       "url": "https://www.data.gv.at/datasets?locale=de&query=31330%20M%C3%BChldorf",
-      "count": 15
-    },
-    {
-      "kind": "publisher",
-      "name": "80221 Krumbach",
-      "title": "80221 Krumbach",
-      "description": "15 Datensätze auf data.gv.at",
-      "url": "https://www.data.gv.at/datasets?locale=de&query=80221%20Krumbach",
       "count": 15
     },
     {
@@ -196,14 +148,6 @@
     },
     {
       "kind": "publisher",
-      "name": "Geoland.at",
-      "title": "Geoland.at",
-      "description": "15 Datensätze auf data.gv.at",
-      "url": "https://www.data.gv.at/datasets?locale=de&query=Geoland.at",
-      "count": 15
-    },
-    {
-      "kind": "publisher",
       "name": "Schönegg",
       "title": "Schönegg",
       "description": "15 Datensätze auf data.gv.at",
@@ -220,10 +164,10 @@
     },
     {
       "kind": "publisher",
-      "name": "APAB",
-      "title": "APAB",
+      "name": "Landespolizeidirektion Wien",
+      "title": "Landespolizeidirektion Wien",
       "description": "14 Datensätze auf data.gv.at",
-      "url": "https://www.data.gv.at/datasets?locale=de&query=APAB",
+      "url": "https://www.data.gv.at/datasets?locale=de&query=Landespolizeidirektion%20Wien",
       "count": 14
     },
     {
@@ -244,43 +188,11 @@
     },
     {
       "kind": "publisher",
-      "name": "www.absam.at",
-      "title": "www.absam.at",
-      "description": "14 Datensätze auf data.gv.at",
-      "url": "https://www.data.gv.at/datasets?locale=de&query=www.absam.at",
-      "count": 14
-    },
-    {
-      "kind": "publisher",
-      "name": "Cooperation OGD Österreich",
-      "title": "Cooperation OGD Österreich",
-      "description": "13 Datensätze auf data.gv.at",
-      "url": "https://www.data.gv.at/datasets?locale=de&query=Cooperation%20OGD%20%C3%96sterreich",
-      "count": 13
-    },
-    {
-      "kind": "publisher",
-      "name": "KDZ - Zentrum für Verwaltungsforschung",
-      "title": "KDZ - Zentrum für Verwaltungsforschung",
-      "description": "13 Datensätze auf data.gv.at",
-      "url": "https://www.data.gv.at/datasets?locale=de&query=KDZ%20-%20Zentrum%20f%C3%BCr%20Verwaltungsforschung",
-      "count": 13
-    },
-    {
-      "kind": "publisher",
-      "name": "Landespolizeidirektion Wien",
-      "title": "Landespolizeidirektion Wien",
-      "description": "13 Datensätze auf data.gv.at",
-      "url": "https://www.data.gv.at/datasets?locale=de&query=Landespolizeidirektion%20Wien",
-      "count": 13
-    },
-    {
-      "kind": "publisher",
       "name": "R017M426N Gemeindeverband für Abfallwirtschaft im Raum Schwechat",
       "title": "R017M426N Gemeindeverband für Abfallwirtschaft im Raum Schwechat",
-      "description": "13 Datensätze auf data.gv.at",
+      "description": "14 Datensätze auf data.gv.at",
       "url": "https://www.data.gv.at/datasets?locale=de&query=R017M426N%20Gemeindeverband%20f%C3%BCr%20Abfallwirtschaft%20im%20Raum%20Schwechat",
-      "count": 13
+      "count": 14
     },
     {
       "kind": "publisher",
@@ -332,18 +244,18 @@
     },
     {
       "kind": "publisher",
-      "name": "Klima- und Energiefonds",
-      "title": "Klima- und Energiefonds",
-      "description": "11 Datensätze auf data.gv.at",
-      "url": "https://www.data.gv.at/datasets?locale=de&query=Klima-%20und%20Energiefonds",
-      "count": 11
-    },
-    {
-      "kind": "publisher",
       "name": "Land Niederösterreich Immobilienverwaltungsgesellschaft m.b.H",
       "title": "Land Niederösterreich Immobilienverwaltungsgesellschaft m.b.H",
       "description": "11 Datensätze auf data.gv.at",
       "url": "https://www.data.gv.at/datasets?locale=de&query=Land%20Nieder%C3%B6sterreich%20Immobilienverwaltungsgesellschaft%20m.b.H",
+      "count": 11
+    },
+    {
+      "kind": "publisher",
+      "name": "R017N245H Gemeindeverband Altenwohnheim Telfs",
+      "title": "R017N245H Gemeindeverband Altenwohnheim Telfs",
+      "description": "11 Datensätze auf data.gv.at",
+      "url": "https://www.data.gv.at/datasets?locale=de&query=R017N245H%20Gemeindeverband%20Altenwohnheim%20Telfs",
       "count": 11
     },
     {
@@ -372,14 +284,6 @@
     },
     {
       "kind": "publisher",
-      "name": "BASG",
-      "title": "BASG",
-      "description": "10 Datensätze auf data.gv.at",
-      "url": "https://www.data.gv.at/datasets?locale=de&query=BASG",
-      "count": 10
-    },
-    {
-      "kind": "publisher",
       "name": "BDA - Landeskonservatorat für Niederösterreich",
       "title": "BDA - Landeskonservatorat für Niederösterreich",
       "description": "10 Datensätze auf data.gv.at",
@@ -388,18 +292,10 @@
     },
     {
       "kind": "publisher",
-      "name": "Finanzverwaltung",
-      "title": "Finanzverwaltung",
+      "name": "Cooperation OGD Österreich",
+      "title": "Cooperation OGD Österreich",
       "description": "10 Datensätze auf data.gv.at",
-      "url": "https://www.data.gv.at/datasets?locale=de&query=Finanzverwaltung",
-      "count": 10
-    },
-    {
-      "kind": "publisher",
-      "name": "R017N245H Gemeindeverband Altenwohnheim Telfs",
-      "title": "R017N245H Gemeindeverband Altenwohnheim Telfs",
-      "description": "10 Datensätze auf data.gv.at",
-      "url": "https://www.data.gv.at/datasets?locale=de&query=R017N245H%20Gemeindeverband%20Altenwohnheim%20Telfs",
+      "url": "https://www.data.gv.at/datasets?locale=de&query=Cooperation%20OGD%20%C3%96sterreich",
       "count": 10
     },
     {
@@ -420,10 +316,10 @@
     },
     {
       "kind": "publisher",
-      "name": "Computerwelt",
-      "title": "Computerwelt",
+      "name": "Geoland.at",
+      "title": "Geoland.at",
       "description": "9 Datensätze auf data.gv.at",
-      "url": "https://www.data.gv.at/datasets?locale=de&query=Computerwelt",
+      "url": "https://www.data.gv.at/datasets?locale=de&query=Geoland.at",
       "count": 9
     },
     {
@@ -460,6 +356,14 @@
     },
     {
       "kind": "publisher",
+      "name": "R129Q496U Schulerhalterverband Polytechnische Schule Montafon",
+      "title": "R129Q496U Schulerhalterverband Polytechnische Schule Montafon",
+      "description": "9 Datensätze auf data.gv.at",
+      "url": "https://www.data.gv.at/datasets?locale=de&query=R129Q496U%20Schulerhalterverband%20Polytechnische%20Schule%20Montafon",
+      "count": 9
+    },
+    {
+      "kind": "publisher",
       "name": "R129U8167 Standesamts- und Staatsbürgerschaftsverband Satteins",
       "title": "R129U8167 Standesamts- und Staatsbürgerschaftsverband Satteins",
       "description": "9 Datensätze auf data.gv.at",
@@ -481,14 +385,6 @@
       "description": "9 Datensätze auf data.gv.at",
       "url": "https://www.data.gv.at/datasets?locale=de&query=Wildbach-%20und%20Lawinenverbauung%20(WLV%20%2F%20BMLUK)",
       "count": 9
-    },
-    {
-      "kind": "publisher",
-      "name": "Amtsleitung",
-      "title": "Amtsleitung",
-      "description": "8 Datensätze auf data.gv.at",
-      "url": "https://www.data.gv.at/datasets?locale=de&query=Amtsleitung",
-      "count": 8
     },
     {
       "kind": "publisher",
@@ -536,14 +432,6 @@
       "title": "R120K7980 Finanzverwaltung Leiblachtal",
       "description": "8 Datensätze auf data.gv.at",
       "url": "https://www.data.gv.at/datasets?locale=de&query=R120K7980%20Finanzverwaltung%20Leiblachtal",
-      "count": 8
-    },
-    {
-      "kind": "publisher",
-      "name": "R129Q496U Schulerhalterverband Polytechnische Schule Montafon",
-      "title": "R129Q496U Schulerhalterverband Polytechnische Schule Montafon",
-      "description": "8 Datensätze auf data.gv.at",
-      "url": "https://www.data.gv.at/datasets?locale=de&query=R129Q496U%20Schulerhalterverband%20Polytechnische%20Schule%20Montafon",
       "count": 8
     },
     {
@@ -620,6 +508,14 @@
     },
     {
       "kind": "publisher",
+      "name": "R025M008M Gemeindeverband Personennahverkehr Walgau",
+      "title": "R025M008M Gemeindeverband Personennahverkehr Walgau",
+      "description": "7 Datensätze auf data.gv.at",
+      "url": "https://www.data.gv.at/datasets?locale=de&query=R025M008M%20Gemeindeverband%20Personennahverkehr%20Walgau",
+      "count": 7
+    },
+    {
+      "kind": "publisher",
       "name": "R027R825I Wasserverband Gruppenwasserversorgung Vorderland",
       "title": "R027R825I Wasserverband Gruppenwasserversorgung Vorderland",
       "description": "7 Datensätze auf data.gv.at",
@@ -628,10 +524,26 @@
     },
     {
       "kind": "publisher",
+      "name": "R028E266I Gemeindeverband Öffentlicher Personennahverkehr Brandnertal",
+      "title": "R028E266I Gemeindeverband Öffentlicher Personennahverkehr Brandnertal",
+      "description": "7 Datensätze auf data.gv.at",
+      "url": "https://www.data.gv.at/datasets?locale=de&query=R028E266I%20Gemeindeverband%20%C3%96ffentlicher%20Personennahverkehr%20Brandnertal",
+      "count": 7
+    },
+    {
+      "kind": "publisher",
       "name": "R028K904Y Gemeindeverband Sozialzentrum Bezau-Mellau-Reuthe",
       "title": "R028K904Y Gemeindeverband Sozialzentrum Bezau-Mellau-Reuthe",
       "description": "7 Datensätze auf data.gv.at",
       "url": "https://www.data.gv.at/datasets?locale=de&query=R028K904Y%20Gemeindeverband%20Sozialzentrum%20Bezau-Mellau-Reuthe",
+      "count": 7
+    },
+    {
+      "kind": "publisher",
+      "name": "R029I588U Gemeindeverband Öffentlicher Personennahverkehr Klostertal",
+      "title": "R029I588U Gemeindeverband Öffentlicher Personennahverkehr Klostertal",
+      "description": "7 Datensätze auf data.gv.at",
+      "url": "https://www.data.gv.at/datasets?locale=de&query=R029I588U%20Gemeindeverband%20%C3%96ffentlicher%20Personennahverkehr%20Klostertal",
       "count": 7
     },
     {
@@ -676,30 +588,6 @@
     },
     {
       "kind": "publisher",
-      "name": "BAVG",
-      "title": "BAVG",
-      "description": "6 Datensätze auf data.gv.at",
-      "url": "https://www.data.gv.at/datasets?locale=de&query=BAVG",
-      "count": 6
-    },
-    {
-      "kind": "publisher",
-      "name": "mumok | museum moderner kunst stiftung ludwig wien",
-      "title": "mumok | museum moderner kunst stiftung ludwig wien",
-      "description": "6 Datensätze auf data.gv.at",
-      "url": "https://www.data.gv.at/datasets?locale=de&query=mumok%20%7C%20museum%20moderner%20kunst%20stiftung%20ludwig%20wien",
-      "count": 6
-    },
-    {
-      "kind": "publisher",
-      "name": "Pädagogische Hochschule Wien",
-      "title": "Pädagogische Hochschule Wien",
-      "description": "6 Datensätze auf data.gv.at",
-      "url": "https://www.data.gv.at/datasets?locale=de&query=P%C3%A4dagogische%20Hochschule%20Wien",
-      "count": 6
-    },
-    {
-      "kind": "publisher",
       "name": "R013V9912 Gemeindeabwasserverband Krems an der Donau",
       "title": "R013V9912 Gemeindeabwasserverband Krems an der Donau",
       "description": "6 Datensätze auf data.gv.at",
@@ -732,26 +620,10 @@
     },
     {
       "kind": "publisher",
-      "name": "R025M008M Gemeindeverband Personennahverkehr Walgau",
-      "title": "R025M008M Gemeindeverband Personennahverkehr Walgau",
+      "name": "R027P948S Wasserverband Untere Gusen",
+      "title": "R027P948S Wasserverband Untere Gusen",
       "description": "6 Datensätze auf data.gv.at",
-      "url": "https://www.data.gv.at/datasets?locale=de&query=R025M008M%20Gemeindeverband%20Personennahverkehr%20Walgau",
-      "count": 6
-    },
-    {
-      "kind": "publisher",
-      "name": "R028E266I Gemeindeverband Öffentlicher Personennahverkehr Brandnertal",
-      "title": "R028E266I Gemeindeverband Öffentlicher Personennahverkehr Brandnertal",
-      "description": "6 Datensätze auf data.gv.at",
-      "url": "https://www.data.gv.at/datasets?locale=de&query=R028E266I%20Gemeindeverband%20%C3%96ffentlicher%20Personennahverkehr%20Brandnertal",
-      "count": 6
-    },
-    {
-      "kind": "publisher",
-      "name": "R029I588U Gemeindeverband Öffentlicher Personennahverkehr Klostertal",
-      "title": "R029I588U Gemeindeverband Öffentlicher Personennahverkehr Klostertal",
-      "description": "6 Datensätze auf data.gv.at",
-      "url": "https://www.data.gv.at/datasets?locale=de&query=R029I588U%20Gemeindeverband%20%C3%96ffentlicher%20Personennahverkehr%20Klostertal",
+      "url": "https://www.data.gv.at/datasets?locale=de&query=R027P948S%20Wasserverband%20Untere%20Gusen",
       "count": 6
     },
     {
@@ -820,14 +692,6 @@
     },
     {
       "kind": "publisher",
-      "name": "Landesverwaltungsgericht Steiermark",
-      "title": "Landesverwaltungsgericht Steiermark",
-      "description": "5 Datensätze auf data.gv.at",
-      "url": "https://www.data.gv.at/datasets?locale=de&query=Landesverwaltungsgericht%20Steiermark",
-      "count": 5
-    },
-    {
-      "kind": "publisher",
       "name": "R016Y433Y Bezirksabfallverband Schärding",
       "title": "R016Y433Y Bezirksabfallverband Schärding",
       "description": "5 Datensätze auf data.gv.at",
@@ -852,6 +716,14 @@
     },
     {
       "kind": "publisher",
+      "name": "R020G298K Abwasserverband Walchsee Kössen",
+      "title": "R020G298K Abwasserverband Walchsee Kössen",
+      "description": "5 Datensätze auf data.gv.at",
+      "url": "https://www.data.gv.at/datasets?locale=de&query=R020G298K%20Abwasserverband%20Walchsee%20K%C3%B6ssen",
+      "count": 5
+    },
+    {
+      "kind": "publisher",
       "name": "R027O8975 Gemeindeverband Wasserversorgungsanlage Marbach - Klein-Pöchlarn",
       "title": "R027O8975 Gemeindeverband Wasserversorgungsanlage Marbach - Klein-Pöchlarn",
       "description": "5 Datensätze auf data.gv.at",
@@ -860,18 +732,26 @@
     },
     {
       "kind": "publisher",
-      "name": "R027P948S Wasserverband Untere Gusen",
-      "title": "R027P948S Wasserverband Untere Gusen",
-      "description": "5 Datensätze auf data.gv.at",
-      "url": "https://www.data.gv.at/datasets?locale=de&query=R027P948S%20Wasserverband%20Untere%20Gusen",
-      "count": 5
-    },
-    {
-      "kind": "publisher",
       "name": "R043W7587 Sonderschulgemeinde Poysdorf",
       "title": "R043W7587 Sonderschulgemeinde Poysdorf",
       "description": "5 Datensätze auf data.gv.at",
       "url": "https://www.data.gv.at/datasets?locale=de&query=R043W7587%20Sonderschulgemeinde%20Poysdorf",
+      "count": 5
+    },
+    {
+      "kind": "publisher",
+      "name": "R069U7787 Gemeindeverband Interkommunaler Wirtschaftspark A5 Mistelbach - Wilfersdorf",
+      "title": "R069U7787 Gemeindeverband Interkommunaler Wirtschaftspark A5 Mistelbach - Wilfersdorf",
+      "description": "5 Datensätze auf data.gv.at",
+      "url": "https://www.data.gv.at/datasets?locale=de&query=R069U7787%20Gemeindeverband%20Interkommunaler%20Wirtschaftspark%20A5%20Mistelbach%20-%20Wilfersdorf",
+      "count": 5
+    },
+    {
+      "kind": "publisher",
+      "name": "R088Z835U Gemeindeverband Natters Mutters Götzens",
+      "title": "R088Z835U Gemeindeverband Natters Mutters Götzens",
+      "description": "5 Datensätze auf data.gv.at",
+      "url": "https://www.data.gv.at/datasets?locale=de&query=R088Z835U%20Gemeindeverband%20Natters%20Mutters%20G%C3%B6tzens",
       "count": 5
     },
     {
@@ -916,14 +796,6 @@
     },
     {
       "kind": "publisher",
-      "name": "Sozialministeriumservice",
-      "title": "Sozialministeriumservice",
-      "description": "5 Datensätze auf data.gv.at",
-      "url": "https://www.data.gv.at/datasets?locale=de&query=Sozialministeriumservice",
-      "count": 5
-    },
-    {
-      "kind": "publisher",
       "name": "Abwasserverband Gölsental",
       "title": "Abwasserverband Gölsental",
       "description": "4 Datensätze auf data.gv.at",
@@ -932,10 +804,10 @@
     },
     {
       "kind": "publisher",
-      "name": "Bauamt",
-      "title": "Bauamt",
+      "name": "Amtsleitung",
+      "title": "Amtsleitung",
       "description": "4 Datensätze auf data.gv.at",
-      "url": "https://www.data.gv.at/datasets?locale=de&query=Bauamt",
+      "url": "https://www.data.gv.at/datasets?locale=de&query=Amtsleitung",
       "count": 4
     },
     {
@@ -948,18 +820,10 @@
     },
     {
       "kind": "publisher",
-      "name": "BRAU UNION ÖSTERREICH AG",
-      "title": "BRAU UNION ÖSTERREICH AG",
+      "name": "Gemeindeabwasserverband Aspang-Feistritz",
+      "title": "Gemeindeabwasserverband Aspang-Feistritz",
       "description": "4 Datensätze auf data.gv.at",
-      "url": "https://www.data.gv.at/datasets?locale=de&query=BRAU%20UNION%20%C3%96STERREICH%20AG",
-      "count": 4
-    },
-    {
-      "kind": "publisher",
-      "name": "Gemeindeverband für Abgabeneinhebung und Müllbeseitigung Bezirk Zwettl",
-      "title": "Gemeindeverband für Abgabeneinhebung und Müllbeseitigung Bezirk Zwettl",
-      "description": "4 Datensätze auf data.gv.at",
-      "url": "https://www.data.gv.at/datasets?locale=de&query=Gemeindeverband%20f%C3%BCr%20Abgabeneinhebung%20und%20M%C3%BCllbeseitigung%20Bezirk%20Zwettl",
+      "url": "https://www.data.gv.at/datasets?locale=de&query=Gemeindeabwasserverband%20Aspang-Feistritz",
       "count": 4
     },
     {
@@ -976,22 +840,6 @@
       "title": "GVA Baden",
       "description": "4 Datensätze auf data.gv.at",
       "url": "https://www.data.gv.at/datasets?locale=de&query=GVA%20Baden",
-      "count": 4
-    },
-    {
-      "kind": "publisher",
-      "name": "Hewlett Packard Ges.m.b.H.",
-      "title": "Hewlett Packard Ges.m.b.H.",
-      "description": "4 Datensätze auf data.gv.at",
-      "url": "https://www.data.gv.at/datasets?locale=de&query=Hewlett%20Packard%20Ges.m.b.H.",
-      "count": 4
-    },
-    {
-      "kind": "publisher",
-      "name": "Institut des Bundes für Qualitätssicherung im österreichischen Schulwesen",
-      "title": "Institut des Bundes für Qualitätssicherung im österreichischen Schulwesen",
-      "description": "4 Datensätze auf data.gv.at",
-      "url": "https://www.data.gv.at/datasets?locale=de&query=Institut%20des%20Bundes%20f%C3%BCr%20Qualit%C3%A4tssicherung%20im%20%C3%B6sterreichischen%20Schulwesen",
       "count": 4
     },
     {
@@ -1020,10 +868,10 @@
     },
     {
       "kind": "publisher",
-      "name": "Österreichische Forschungsförderungsgesellschaft mbH",
-      "title": "Österreichische Forschungsförderungsgesellschaft mbH",
+      "name": "Pädagogische Hochschule Wien",
+      "title": "Pädagogische Hochschule Wien",
       "description": "4 Datensätze auf data.gv.at",
-      "url": "https://www.data.gv.at/datasets?locale=de&query=%C3%96sterreichische%20Forschungsf%C3%B6rderungsgesellschaft%20mbH",
+      "url": "https://www.data.gv.at/datasets?locale=de&query=P%C3%A4dagogische%20Hochschule%20Wien",
       "count": 4
     },
     {
@@ -1032,14 +880,6 @@
       "title": "R019S052N Abwasserverband im Raume Gr.Kadolz",
       "description": "4 Datensätze auf data.gv.at",
       "url": "https://www.data.gv.at/datasets?locale=de&query=R019S052N%20Abwasserverband%20im%20Raume%20Gr.Kadolz",
-      "count": 4
-    },
-    {
-      "kind": "publisher",
-      "name": "R020G298K Abwasserverband Walchsee Kössen",
-      "title": "R020G298K Abwasserverband Walchsee Kössen",
-      "description": "4 Datensätze auf data.gv.at",
-      "url": "https://www.data.gv.at/datasets?locale=de&query=R020G298K%20Abwasserverband%20Walchsee%20K%C3%B6ssen",
       "count": 4
     },
     {
@@ -1068,14 +908,6 @@
     },
     {
       "kind": "publisher",
-      "name": "R069U7787 Gemeindeverband Interkommunaler Wirtschaftspark A5 Mistelbach - Wilfersdorf",
-      "title": "R069U7787 Gemeindeverband Interkommunaler Wirtschaftspark A5 Mistelbach - Wilfersdorf",
-      "description": "4 Datensätze auf data.gv.at",
-      "url": "https://www.data.gv.at/datasets?locale=de&query=R069U7787%20Gemeindeverband%20Interkommunaler%20Wirtschaftspark%20A5%20Mistelbach%20-%20Wilfersdorf",
-      "count": 4
-    },
-    {
-      "kind": "publisher",
       "name": "R083A4320 Standesamts- und Staatsbürgerschaftsverband Fulpmes",
       "title": "R083A4320 Standesamts- und Staatsbürgerschaftsverband Fulpmes",
       "description": "4 Datensätze auf data.gv.at",
@@ -1088,14 +920,6 @@
       "title": "R087X765O Gemeindeverband Neue Mittelschule Schwaz und Umgebung",
       "description": "4 Datensätze auf data.gv.at",
       "url": "https://www.data.gv.at/datasets?locale=de&query=R087X765O%20Gemeindeverband%20Neue%20Mittelschule%20Schwaz%20und%20Umgebung",
-      "count": 4
-    },
-    {
-      "kind": "publisher",
-      "name": "R088Z835U Gemeindeverband Natters Mutters Götzens",
-      "title": "R088Z835U Gemeindeverband Natters Mutters Götzens",
-      "description": "4 Datensätze auf data.gv.at",
-      "url": "https://www.data.gv.at/datasets?locale=de&query=R088Z835U%20Gemeindeverband%20Natters%20Mutters%20G%C3%B6tzens",
       "count": 4
     },
     {
@@ -1172,38 +996,6 @@
     },
     {
       "kind": "publisher",
-      "name": "Telekom Control Kommission",
-      "title": "Telekom Control Kommission",
-      "description": "4 Datensätze auf data.gv.at",
-      "url": "https://www.data.gv.at/datasets?locale=de&query=Telekom%20Control%20Kommission",
-      "count": 4
-    },
-    {
-      "kind": "publisher",
-      "name": "Universität Salzburg",
-      "title": "Universität Salzburg",
-      "description": "4 Datensätze auf data.gv.at",
-      "url": "https://www.data.gv.at/datasets?locale=de&query=Universit%C3%A4t%20Salzburg",
-      "count": 4
-    },
-    {
-      "kind": "publisher",
-      "name": "viadonau",
-      "title": "viadonau",
-      "description": "4 Datensätze auf data.gv.at",
-      "url": "https://www.data.gv.at/datasets?locale=de&query=viadonau",
-      "count": 4
-    },
-    {
-      "kind": "publisher",
-      "name": "Wirtschaftskammer Steiermark",
-      "title": "Wirtschaftskammer Steiermark",
-      "description": "4 Datensätze auf data.gv.at",
-      "url": "https://www.data.gv.at/datasets?locale=de&query=Wirtschaftskammer%20Steiermark",
-      "count": 4
-    },
-    {
-      "kind": "publisher",
       "name": "Abfallwirtschaftsverband Bezirk Reutte",
       "title": "Abfallwirtschaftsverband Bezirk Reutte",
       "description": "3 Datensätze auf data.gv.at",
@@ -1216,14 +1008,6 @@
       "title": "Abt. IKT-Grundsatzangelegenheiten und IKT-Management",
       "description": "3 Datensätze auf data.gv.at",
       "url": "https://www.data.gv.at/datasets?locale=de&query=Abt.%20IKT-Grundsatzangelegenheiten%20und%20IKT-Management",
-      "count": 3
-    },
-    {
-      "kind": "publisher",
-      "name": "Abwasserverband Unterpaznaun",
-      "title": "Abwasserverband Unterpaznaun",
-      "description": "3 Datensätze auf data.gv.at",
-      "url": "https://www.data.gv.at/datasets?locale=de&query=Abwasserverband%20Unterpaznaun",
       "count": 3
     },
     {
@@ -1276,14 +1060,6 @@
     },
     {
       "kind": "publisher",
-      "name": "CCCA Data Centre",
-      "title": "CCCA Data Centre",
-      "description": "3 Datensätze auf data.gv.at",
-      "url": "https://www.data.gv.at/datasets?locale=de&query=CCCA%20Data%20Centre",
-      "count": 3
-    },
-    {
-      "kind": "publisher",
       "name": "Datenschutzbehörde",
       "title": "Datenschutzbehörde",
       "description": "3 Datensätze auf data.gv.at",
@@ -1324,10 +1100,18 @@
     },
     {
       "kind": "publisher",
-      "name": "Landesverwaltungsgericht Burgenland",
-      "title": "Landesverwaltungsgericht Burgenland",
+      "name": "Geschäftsbereich G1 - Finanzen",
+      "title": "Geschäftsbereich G1 - Finanzen",
       "description": "3 Datensätze auf data.gv.at",
-      "url": "https://www.data.gv.at/datasets?locale=de&query=Landesverwaltungsgericht%20Burgenland",
+      "url": "https://www.data.gv.at/datasets?locale=de&query=Gesch%C3%A4ftsbereich%20G1%20-%20Finanzen",
+      "count": 3
+    },
+    {
+      "kind": "publisher",
+      "name": "Institut des Bundes für Qualitätssicherung im österreichischen Schulwesen",
+      "title": "Institut des Bundes für Qualitätssicherung im österreichischen Schulwesen",
+      "description": "3 Datensätze auf data.gv.at",
+      "url": "https://www.data.gv.at/datasets?locale=de&query=Institut%20des%20Bundes%20f%C3%BCr%20Qualit%C3%A4tssicherung%20im%20%C3%B6sterreichischen%20Schulwesen",
       "count": 3
     },
     {
@@ -1372,14 +1156,6 @@
     },
     {
       "kind": "publisher",
-      "name": "mobyome KG",
-      "title": "mobyome KG",
-      "description": "3 Datensätze auf data.gv.at",
-      "url": "https://www.data.gv.at/datasets?locale=de&query=mobyome%20KG",
-      "count": 3
-    },
-    {
-      "kind": "publisher",
       "name": "Nachwuchs-",
       "title": "Nachwuchs-",
       "description": "3 Datensätze auf data.gv.at",
@@ -1392,14 +1168,6 @@
       "title": "Öffentliches Recht und Informationsmanagement",
       "description": "3 Datensätze auf data.gv.at",
       "url": "https://www.data.gv.at/datasets?locale=de&query=%C3%96ffentliches%20Recht%20und%20Informationsmanagement",
-      "count": 3
-    },
-    {
-      "kind": "publisher",
-      "name": "Post Control Kommission",
-      "title": "Post Control Kommission",
-      "description": "3 Datensätze auf data.gv.at",
-      "url": "https://www.data.gv.at/datasets?locale=de&query=Post%20Control%20Kommission",
       "count": 3
     },
     {
@@ -1540,46 +1308,6 @@
     },
     {
       "kind": "publisher",
-      "name": "Wien-Ticket.AT",
-      "title": "Wien-Ticket.AT",
-      "description": "3 Datensätze auf data.gv.at",
-      "url": "https://www.data.gv.at/datasets?locale=de&query=Wien-Ticket.AT",
-      "count": 3
-    },
-    {
-      "kind": "publisher",
-      "name": "Wirtschaftskammer Kärnten",
-      "title": "Wirtschaftskammer Kärnten",
-      "description": "3 Datensätze auf data.gv.at",
-      "url": "https://www.data.gv.at/datasets?locale=de&query=Wirtschaftskammer%20K%C3%A4rnten",
-      "count": 3
-    },
-    {
-      "kind": "publisher",
-      "name": "Wirtschaftskammer Oberösterreich",
-      "title": "Wirtschaftskammer Oberösterreich",
-      "description": "3 Datensätze auf data.gv.at",
-      "url": "https://www.data.gv.at/datasets?locale=de&query=Wirtschaftskammer%20Ober%C3%B6sterreich",
-      "count": 3
-    },
-    {
-      "kind": "publisher",
-      "name": "Wirtschaftskammer Vorarlberg",
-      "title": "Wirtschaftskammer Vorarlberg",
-      "description": "3 Datensätze auf data.gv.at",
-      "url": "https://www.data.gv.at/datasets?locale=de&query=Wirtschaftskammer%20Vorarlberg",
-      "count": 3
-    },
-    {
-      "kind": "publisher",
-      "name": "Wirtschaftskammer Wien",
-      "title": "Wirtschaftskammer Wien",
-      "description": "3 Datensätze auf data.gv.at",
-      "url": "https://www.data.gv.at/datasets?locale=de&query=Wirtschaftskammer%20Wien",
-      "count": 3
-    },
-    {
-      "kind": "publisher",
       "name": "Abt. Chemiepolitik und Biozide",
       "title": "Abt. Chemiepolitik und Biozide",
       "description": "2 Datensätze auf data.gv.at",
@@ -1608,14 +1336,6 @@
       "title": "Abt. Personal",
       "description": "2 Datensätze auf data.gv.at",
       "url": "https://www.data.gv.at/datasets?locale=de&query=Abt.%20Personal",
-      "count": 2
-    },
-    {
-      "kind": "publisher",
-      "name": "Abteilung 5 Personal",
-      "title": "Abteilung 5 Personal",
-      "description": "2 Datensätze auf data.gv.at",
-      "url": "https://www.data.gv.at/datasets?locale=de&query=Abteilung%205%20Personal",
       "count": 2
     },
     {
@@ -1668,22 +1388,6 @@
     },
     {
       "kind": "publisher",
-      "name": "Austrian Development Agency",
-      "title": "Austrian Development Agency",
-      "description": "2 Datensätze auf data.gv.at",
-      "url": "https://www.data.gv.at/datasets?locale=de&query=Austrian%20Development%20Agency",
-      "count": 2
-    },
-    {
-      "kind": "publisher",
-      "name": "BDA",
-      "title": "BDA",
-      "description": "2 Datensätze auf data.gv.at",
-      "url": "https://www.data.gv.at/datasets?locale=de&query=BDA",
-      "count": 2
-    },
-    {
-      "kind": "publisher",
       "name": "BDA - Landeskonservatorat für Salzburg",
       "title": "BDA - Landeskonservatorat für Salzburg",
       "description": "2 Datensätze auf data.gv.at",
@@ -1724,22 +1428,6 @@
     },
     {
       "kind": "publisher",
-      "name": "buak",
-      "title": "buak",
-      "description": "2 Datensätze auf data.gv.at",
-      "url": "https://www.data.gv.at/datasets?locale=de&query=buak",
-      "count": 2
-    },
-    {
-      "kind": "publisher",
-      "name": "BUAK",
-      "title": "BUAK",
-      "description": "2 Datensätze auf data.gv.at",
-      "url": "https://www.data.gv.at/datasets?locale=de&query=BUAK",
-      "count": 2
-    },
-    {
-      "kind": "publisher",
       "name": "Bürgermeister der Marktgemeinde Maria Enzersdorf",
       "title": "Bürgermeister der Marktgemeinde Maria Enzersdorf",
       "description": "2 Datensätze auf data.gv.at",
@@ -1748,26 +1436,10 @@
     },
     {
       "kind": "publisher",
-      "name": "Compass-Verlag GmbH",
-      "title": "Compass-Verlag GmbH",
-      "description": "2 Datensätze auf data.gv.at",
-      "url": "https://www.data.gv.at/datasets?locale=de&query=Compass-Verlag%20GmbH",
-      "count": 2
-    },
-    {
-      "kind": "publisher",
       "name": "Freie Rechtsberufe",
       "title": "Freie Rechtsberufe",
       "description": "2 Datensätze auf data.gv.at",
       "url": "https://www.data.gv.at/datasets?locale=de&query=Freie%20Rechtsberufe",
-      "count": 2
-    },
-    {
-      "kind": "publisher",
-      "name": "Gemeindeabwasserverband Aspang-Feistritz",
-      "title": "Gemeindeabwasserverband Aspang-Feistritz",
-      "description": "2 Datensätze auf data.gv.at",
-      "url": "https://www.data.gv.at/datasets?locale=de&query=Gemeindeabwasserverband%20Aspang-Feistritz",
       "count": 2
     },
     {
@@ -1796,26 +1468,10 @@
     },
     {
       "kind": "publisher",
-      "name": "Greenpeace in Zentral- und Osteuropa",
-      "title": "Greenpeace in Zentral- und Osteuropa",
-      "description": "2 Datensätze auf data.gv.at",
-      "url": "https://www.data.gv.at/datasets?locale=de&query=Greenpeace%20in%20Zentral-%20und%20Osteuropa",
-      "count": 2
-    },
-    {
-      "kind": "publisher",
       "name": "GV",
       "title": "GV",
       "description": "2 Datensätze auf data.gv.at",
       "url": "https://www.data.gv.at/datasets?locale=de&query=GV",
-      "count": 2
-    },
-    {
-      "kind": "publisher",
-      "name": "IBM Österreich Internationale Büromaschinen Gesellschaft m.b.H.",
-      "title": "IBM Österreich Internationale Büromaschinen Gesellschaft m.b.H.",
-      "description": "2 Datensätze auf data.gv.at",
-      "url": "https://www.data.gv.at/datasets?locale=de&query=IBM%20%C3%96sterreich%20Internationale%20B%C3%BCromaschinen%20Gesellschaft%20m.b.H.",
       "count": 2
     },
     {
@@ -1828,26 +1484,10 @@
     },
     {
       "kind": "publisher",
-      "name": "IKT Linz GmbH",
-      "title": "IKT Linz GmbH",
-      "description": "2 Datensätze auf data.gv.at",
-      "url": "https://www.data.gv.at/datasets?locale=de&query=IKT%20Linz%20GmbH",
-      "count": 2
-    },
-    {
-      "kind": "publisher",
       "name": "Immobilienverwaltung Stadtgemeinde Wolfsberg KG",
       "title": "Immobilienverwaltung Stadtgemeinde Wolfsberg KG",
       "description": "2 Datensätze auf data.gv.at",
       "url": "https://www.data.gv.at/datasets?locale=de&query=Immobilienverwaltung%20Stadtgemeinde%20Wolfsberg%20KG",
-      "count": 2
-    },
-    {
-      "kind": "publisher",
-      "name": "Johanniter Österreich",
-      "title": "Johanniter Österreich",
-      "description": "2 Datensätze auf data.gv.at",
-      "url": "https://www.data.gv.at/datasets?locale=de&query=Johanniter%20%C3%96sterreich",
       "count": 2
     },
     {
@@ -1892,26 +1532,18 @@
     },
     {
       "kind": "publisher",
+      "name": "Mittelschulgemeinde Aspang",
+      "title": "Mittelschulgemeinde Aspang",
+      "description": "2 Datensätze auf data.gv.at",
+      "url": "https://www.data.gv.at/datasets?locale=de&query=Mittelschulgemeinde%20Aspang",
+      "count": 2
+    },
+    {
+      "kind": "publisher",
       "name": "Mittelschulgemeinde Lanzendorf",
       "title": "Mittelschulgemeinde Lanzendorf",
       "description": "2 Datensätze auf data.gv.at",
       "url": "https://www.data.gv.at/datasets?locale=de&query=Mittelschulgemeinde%20Lanzendorf",
-      "count": 2
-    },
-    {
-      "kind": "publisher",
-      "name": "open3.at",
-      "title": "open3.at",
-      "description": "2 Datensätze auf data.gv.at",
-      "url": "https://www.data.gv.at/datasets?locale=de&query=open3.at",
-      "count": 2
-    },
-    {
-      "kind": "publisher",
-      "name": "Österreichische Mediathek / Technisches Museum Wien",
-      "title": "Österreichische Mediathek / Technisches Museum Wien",
-      "description": "2 Datensätze auf data.gv.at",
-      "url": "https://www.data.gv.at/datasets?locale=de&query=%C3%96sterreichische%20Mediathek%20%2F%20Technisches%20Museum%20Wien",
       "count": 2
     },
     {
@@ -1924,34 +1556,10 @@
     },
     {
       "kind": "publisher",
-      "name": "ÖVDAT",
-      "title": "ÖVDAT",
+      "name": "Persönlichkeitsrechte",
+      "title": "Persönlichkeitsrechte",
       "description": "2 Datensätze auf data.gv.at",
-      "url": "https://www.data.gv.at/datasets?locale=de&query=%C3%96VDAT",
-      "count": 2
-    },
-    {
-      "kind": "publisher",
-      "name": "Piratenpartei Österreichs",
-      "title": "Piratenpartei Österreichs",
-      "description": "2 Datensätze auf data.gv.at",
-      "url": "https://www.data.gv.at/datasets?locale=de&query=Piratenpartei%20%C3%96sterreichs",
-      "count": 2
-    },
-    {
-      "kind": "publisher",
-      "name": "Präsidentschaftskanzlei",
-      "title": "Präsidentschaftskanzlei",
-      "description": "2 Datensätze auf data.gv.at",
-      "url": "https://www.data.gv.at/datasets?locale=de&query=Pr%C3%A4sidentschaftskanzlei",
-      "count": 2
-    },
-    {
-      "kind": "publisher",
-      "name": "Purkersdorfer Jagdklub",
-      "title": "Purkersdorfer Jagdklub",
-      "description": "2 Datensätze auf data.gv.at",
-      "url": "https://www.data.gv.at/datasets?locale=de&query=Purkersdorfer%20Jagdklub",
+      "url": "https://www.data.gv.at/datasets?locale=de&query=Pers%C3%B6nlichkeitsrechte",
       "count": 2
     },
     {
@@ -2000,6 +1608,14 @@
       "title": "R020S185T Hauptschulverband Stumm und Umgebung",
       "description": "2 Datensätze auf data.gv.at",
       "url": "https://www.data.gv.at/datasets?locale=de&query=R020S185T%20Hauptschulverband%20Stumm%20und%20Umgebung",
+      "count": 2
+    },
+    {
+      "kind": "publisher",
+      "name": "R025M937E Gemeindeverband Interkommunales Betriebsgebiet Kleines Erlauftal",
+      "title": "R025M937E Gemeindeverband Interkommunales Betriebsgebiet Kleines Erlauftal",
+      "description": "2 Datensätze auf data.gv.at",
+      "url": "https://www.data.gv.at/datasets?locale=de&query=R025M937E%20Gemeindeverband%20Interkommunales%20Betriebsgebiet%20Kleines%20Erlauftal",
       "count": 2
     },
     {
@@ -2076,14 +1692,6 @@
     },
     {
       "kind": "publisher",
-      "name": "Studienbeihilfenbehörde",
-      "title": "Studienbeihilfenbehörde",
-      "description": "2 Datensätze auf data.gv.at",
-      "url": "https://www.data.gv.at/datasets?locale=de&query=Studienbeihilfenbeh%C3%B6rde",
-      "count": 2
-    },
-    {
-      "kind": "publisher",
       "name": "SZL Linz",
       "title": "SZL Linz",
       "description": "2 Datensätze auf data.gv.at",
@@ -2108,6 +1716,30 @@
     },
     {
       "kind": "publisher",
+      "name": "Universität Salzburg",
+      "title": "Universität Salzburg",
+      "description": "2 Datensätze auf data.gv.at",
+      "url": "https://www.data.gv.at/datasets?locale=de&query=Universit%C3%A4t%20Salzburg",
+      "count": 2
+    },
+    {
+      "kind": "publisher",
+      "name": "viadonau",
+      "title": "viadonau",
+      "description": "2 Datensätze auf data.gv.at",
+      "url": "https://www.data.gv.at/datasets?locale=de&query=viadonau",
+      "count": 2
+    },
+    {
+      "kind": "publisher",
+      "name": "Volksschulgemeinde Aspang",
+      "title": "Volksschulgemeinde Aspang",
+      "description": "2 Datensätze auf data.gv.at",
+      "url": "https://www.data.gv.at/datasets?locale=de&query=Volksschulgemeinde%20Aspang",
+      "count": 2
+    },
+    {
+      "kind": "publisher",
       "name": "Volksschulgemeinde Lanzendorf",
       "title": "Volksschulgemeinde Lanzendorf",
       "description": "2 Datensätze auf data.gv.at",
@@ -2124,50 +1756,10 @@
     },
     {
       "kind": "publisher",
-      "name": "Wirtschaftskammer Burgenland",
-      "title": "Wirtschaftskammer Burgenland",
-      "description": "2 Datensätze auf data.gv.at",
-      "url": "https://www.data.gv.at/datasets?locale=de&query=Wirtschaftskammer%20Burgenland",
-      "count": 2
-    },
-    {
-      "kind": "publisher",
-      "name": "Wirtschaftskammer Niederösterreich",
-      "title": "Wirtschaftskammer Niederösterreich",
-      "description": "2 Datensätze auf data.gv.at",
-      "url": "https://www.data.gv.at/datasets?locale=de&query=Wirtschaftskammer%20Nieder%C3%B6sterreich",
-      "count": 2
-    },
-    {
-      "kind": "publisher",
-      "name": "Wirtschaftskammer Salzburg",
-      "title": "Wirtschaftskammer Salzburg",
-      "description": "2 Datensätze auf data.gv.at",
-      "url": "https://www.data.gv.at/datasets?locale=de&query=Wirtschaftskammer%20Salzburg",
-      "count": 2
-    },
-    {
-      "kind": "publisher",
-      "name": "Wirtschaftskammer Tirol",
-      "title": "Wirtschaftskammer Tirol",
-      "description": "2 Datensätze auf data.gv.at",
-      "url": "https://www.data.gv.at/datasets?locale=de&query=Wirtschaftskammer%20Tirol",
-      "count": 2
-    },
-    {
-      "kind": "publisher",
       "name": "(Green Metall) Grün Metall KG",
       "title": "(Green Metall) Grün Metall KG",
       "description": "1 Datensatz auf data.gv.at",
       "url": "https://www.data.gv.at/datasets?locale=de&query=(Green%20Metall)%20Gr%C3%BCn%20Metall%20KG",
-      "count": 1
-    },
-    {
-      "kind": "publisher",
-      "name": "A-Trust",
-      "title": "A-Trust",
-      "description": "1 Datensatz auf data.gv.at",
-      "url": "https://www.data.gv.at/datasets?locale=de&query=A-Trust",
       "count": 1
     },
     {
@@ -2332,14 +1924,6 @@
     },
     {
       "kind": "publisher",
-      "name": "Abt. Öffentlichkeitsarbeit des Landes Tirol",
-      "title": "Abt. Öffentlichkeitsarbeit des Landes Tirol",
-      "description": "1 Datensatz auf data.gv.at",
-      "url": "https://www.data.gv.at/datasets?locale=de&query=Abt.%20%C3%96ffentlichkeitsarbeit%20des%20Landes%20Tirol",
-      "count": 1
-    },
-    {
-      "kind": "publisher",
       "name": "Abt. Personal- und Organisationsentwicklung",
       "title": "Abt. Personal- und Organisationsentwicklung",
       "description": "1 Datensatz auf data.gv.at",
@@ -2404,14 +1988,6 @@
     },
     {
       "kind": "publisher",
-      "name": "AEE INTEC",
-      "title": "AEE INTEC",
-      "description": "1 Datensatz auf data.gv.at",
-      "url": "https://www.data.gv.at/datasets?locale=de&query=AEE%20INTEC",
-      "count": 1
-    },
-    {
-      "kind": "publisher",
       "name": "Alpinarium Galtür Dokumentation GmbH",
       "title": "Alpinarium Galtür Dokumentation GmbH",
       "description": "1 Datensatz auf data.gv.at",
@@ -2464,14 +2040,6 @@
       "title": "APAB - Abschlussprüferaufsichtsbehörde",
       "description": "1 Datensatz auf data.gv.at",
       "url": "https://www.data.gv.at/datasets?locale=de&query=APAB%20-%20Abschlusspr%C3%BCferaufsichtsbeh%C3%B6rde",
-      "count": 1
-    },
-    {
-      "kind": "publisher",
-      "name": "Arbeitsgemeinschaft für Datenverarbeitung (ADV)",
-      "title": "Arbeitsgemeinschaft für Datenverarbeitung (ADV)",
-      "description": "1 Datensatz auf data.gv.at",
-      "url": "https://www.data.gv.at/datasets?locale=de&query=Arbeitsgemeinschaft%20f%C3%BCr%20Datenverarbeitung%20(ADV)",
       "count": 1
     },
     {
@@ -2620,14 +2188,6 @@
     },
     {
       "kind": "publisher",
-      "name": "AustriaTech GmbH",
-      "title": "AustriaTech GmbH",
-      "description": "1 Datensatz auf data.gv.at",
-      "url": "https://www.data.gv.at/datasets?locale=de&query=AustriaTech%20GmbH",
-      "count": 1
-    },
-    {
-      "kind": "publisher",
       "name": "Bäderverband Salzburger Ennstal",
       "title": "Bäderverband Salzburger Ennstal",
       "description": "1 Datensatz auf data.gv.at",
@@ -2648,6 +2208,14 @@
       "title": "BBG-IFG",
       "description": "1 Datensatz auf data.gv.at",
       "url": "https://www.data.gv.at/datasets?locale=de&query=BBG-IFG",
+      "count": 1
+    },
+    {
+      "kind": "publisher",
+      "name": "BDA",
+      "title": "BDA",
+      "description": "1 Datensatz auf data.gv.at",
+      "url": "https://www.data.gv.at/datasets?locale=de&query=BDA",
       "count": 1
     },
     {
@@ -2700,14 +2268,6 @@
     },
     {
       "kind": "publisher",
-      "name": "Brau Union Österreich AG - Abteilung Kommunikation & PR",
-      "title": "Brau Union Österreich AG - Abteilung Kommunikation & PR",
-      "description": "1 Datensatz auf data.gv.at",
-      "url": "https://www.data.gv.at/datasets?locale=de&query=Brau%20Union%20%C3%96sterreich%20AG%20-%20Abteilung%20Kommunikation%20%26%20PR",
-      "count": 1
-    },
-    {
-      "kind": "publisher",
       "name": "BUAK Bauarbeiter-Urlaubs-und Abfertigungskasse",
       "title": "BUAK Bauarbeiter-Urlaubs-und Abfertigungskasse",
       "description": "1 Datensatz auf data.gv.at",
@@ -2736,14 +2296,6 @@
       "title": "Business Upper Austria - OÖ Wirtschaftsagentur GmbH",
       "description": "1 Datensatz auf data.gv.at",
       "url": "https://www.data.gv.at/datasets?locale=de&query=Business%20Upper%20Austria%20-%20O%C3%96%20Wirtschaftsagentur%20GmbH",
-      "count": 1
-    },
-    {
-      "kind": "publisher",
-      "name": "Das Lastenrad",
-      "title": "Das Lastenrad",
-      "description": "1 Datensatz auf data.gv.at",
-      "url": "https://www.data.gv.at/datasets?locale=de&query=Das%20Lastenrad",
       "count": 1
     },
     {
@@ -2796,14 +2348,6 @@
     },
     {
       "kind": "publisher",
-      "name": "Flooh Perlot",
-      "title": "Flooh Perlot",
-      "description": "1 Datensatz auf data.gv.at",
-      "url": "https://www.data.gv.at/datasets?locale=de&query=Flooh%20Perlot",
-      "count": 1
-    },
-    {
-      "kind": "publisher",
       "name": "G/9",
       "title": "G/9",
       "description": "1 Datensatz auf data.gv.at",
@@ -2824,6 +2368,14 @@
       "title": "Gemeinderat der Marktgemeinde Asten",
       "description": "1 Datensatz auf data.gv.at",
       "url": "https://www.data.gv.at/datasets?locale=de&query=Gemeinderat%20der%20Marktgemeinde%20Asten",
+      "count": 1
+    },
+    {
+      "kind": "publisher",
+      "name": "Gemeindeverband der Musik- und Kunstschule Wechselland",
+      "title": "Gemeindeverband der Musik- und Kunstschule Wechselland",
+      "description": "1 Datensatz auf data.gv.at",
+      "url": "https://www.data.gv.at/datasets?locale=de&query=Gemeindeverband%20der%20Musik-%20und%20Kunstschule%20Wechselland",
       "count": 1
     },
     {
@@ -2852,34 +2404,10 @@
     },
     {
       "kind": "publisher",
-      "name": "Gemeindeverband Paznaun",
-      "title": "Gemeindeverband Paznaun",
-      "description": "1 Datensatz auf data.gv.at",
-      "url": "https://www.data.gv.at/datasets?locale=de&query=Gemeindeverband%20Paznaun",
-      "count": 1
-    },
-    {
-      "kind": "publisher",
       "name": "Gemeindeverband Seniorenheim Altenmarkt",
       "title": "Gemeindeverband Seniorenheim Altenmarkt",
       "description": "1 Datensatz auf data.gv.at",
       "url": "https://www.data.gv.at/datasets?locale=de&query=Gemeindeverband%20Seniorenheim%20Altenmarkt",
-      "count": 1
-    },
-    {
-      "kind": "publisher",
-      "name": "Geschäftsbereich G1 - Finanzen",
-      "title": "Geschäftsbereich G1 - Finanzen",
-      "description": "1 Datensatz auf data.gv.at",
-      "url": "https://www.data.gv.at/datasets?locale=de&query=Gesch%C3%A4ftsbereich%20G1%20-%20Finanzen",
-      "count": 1
-    },
-    {
-      "kind": "publisher",
-      "name": "Gesundheit Österreich GmbH",
-      "title": "Gesundheit Österreich GmbH",
-      "description": "1 Datensatz auf data.gv.at",
-      "url": "https://www.data.gv.at/datasets?locale=de&query=Gesundheit%20%C3%96sterreich%20GmbH",
       "count": 1
     },
     {
@@ -2900,42 +2428,10 @@
     },
     {
       "kind": "publisher",
-      "name": "Güssing Energy Technologies",
-      "title": "Güssing Energy Technologies",
-      "description": "1 Datensatz auf data.gv.at",
-      "url": "https://www.data.gv.at/datasets?locale=de&query=G%C3%BCssing%20Energy%20Technologies",
-      "count": 1
-    },
-    {
-      "kind": "publisher",
-      "name": "HPC Dual",
-      "title": "HPC Dual",
-      "description": "1 Datensatz auf data.gv.at",
-      "url": "https://www.data.gv.at/datasets?locale=de&query=HPC%20Dual",
-      "count": 1
-    },
-    {
-      "kind": "publisher",
       "name": "https://it-kommunal.at",
       "title": "https://it-kommunal.at",
       "description": "1 Datensatz auf data.gv.at",
       "url": "https://www.data.gv.at/datasets?locale=de&query=https%3A%2F%2Fit-kommunal.at",
-      "count": 1
-    },
-    {
-      "kind": "publisher",
-      "name": "IBM Österreich",
-      "title": "IBM Österreich",
-      "description": "1 Datensatz auf data.gv.at",
-      "url": "https://www.data.gv.at/datasets?locale=de&query=IBM%20%C3%96sterreich",
-      "count": 1
-    },
-    {
-      "kind": "publisher",
-      "name": "IEF-Service GmbH",
-      "title": "IEF-Service GmbH",
-      "description": "1 Datensatz auf data.gv.at",
-      "url": "https://www.data.gv.at/datasets?locale=de&query=IEF-Service%20GmbH",
       "count": 1
     },
     {
@@ -3012,42 +2508,10 @@
     },
     {
       "kind": "publisher",
-      "name": "Landesamtsdirektion - Referat Kommunikation Land Steiermark",
-      "title": "Landesamtsdirektion - Referat Kommunikation Land Steiermark",
-      "description": "1 Datensatz auf data.gv.at",
-      "url": "https://www.data.gv.at/datasets?locale=de&query=Landesamtsdirektion%20-%20Referat%20Kommunikation%20Land%20Steiermark",
-      "count": 1
-    },
-    {
-      "kind": "publisher",
       "name": "Landespolizeidirektion Tirol",
       "title": "Landespolizeidirektion Tirol",
       "description": "1 Datensatz auf data.gv.at",
       "url": "https://www.data.gv.at/datasets?locale=de&query=Landespolizeidirektion%20Tirol",
-      "count": 1
-    },
-    {
-      "kind": "publisher",
-      "name": "Landesrechnungshof Tirol",
-      "title": "Landesrechnungshof Tirol",
-      "description": "1 Datensatz auf data.gv.at",
-      "url": "https://www.data.gv.at/datasets?locale=de&query=Landesrechnungshof%20Tirol",
-      "count": 1
-    },
-    {
-      "kind": "publisher",
-      "name": "Landesverwaltungsgericht Tirol",
-      "title": "Landesverwaltungsgericht Tirol",
-      "description": "1 Datensatz auf data.gv.at",
-      "url": "https://www.data.gv.at/datasets?locale=de&query=Landesverwaltungsgericht%20Tirol",
-      "count": 1
-    },
-    {
-      "kind": "publisher",
-      "name": "Landtagsdirektion Steiermark",
-      "title": "Landtagsdirektion Steiermark",
-      "description": "1 Datensatz auf data.gv.at",
-      "url": "https://www.data.gv.at/datasets?locale=de&query=Landtagsdirektion%20Steiermark",
       "count": 1
     },
     {
@@ -3084,14 +2548,6 @@
     },
     {
       "kind": "publisher",
-      "name": "Mag. Günther Schönauer",
-      "title": "Mag. Günther Schönauer",
-      "description": "1 Datensatz auf data.gv.at",
-      "url": "https://www.data.gv.at/datasets?locale=de&query=Mag.%20G%C3%BCnther%20Sch%C3%B6nauer",
-      "count": 1
-    },
-    {
-      "kind": "publisher",
       "name": "Magistrat St. Pölten / Geschäftsbereich G1 - Finanzen",
       "title": "Magistrat St. Pölten / Geschäftsbereich G1 - Finanzen",
       "description": "1 Datensatz auf data.gv.at",
@@ -3116,14 +2572,6 @@
     },
     {
       "kind": "publisher",
-      "name": "Marktgemeindeamt Andorf",
-      "title": "Marktgemeindeamt Andorf",
-      "description": "1 Datensatz auf data.gv.at",
-      "url": "https://www.data.gv.at/datasets?locale=de&query=Marktgemeindeamt%20Andorf",
-      "count": 1
-    },
-    {
-      "kind": "publisher",
       "name": "Marktgemeindeamt Timelkam",
       "title": "Marktgemeindeamt Timelkam",
       "description": "1 Datensatz auf data.gv.at",
@@ -3144,14 +2592,6 @@
       "title": "Mittelschule Stumm und Umgebung",
       "description": "1 Datensatz auf data.gv.at",
       "url": "https://www.data.gv.at/datasets?locale=de&query=Mittelschule%20Stumm%20und%20Umgebung",
-      "count": 1
-    },
-    {
-      "kind": "publisher",
-      "name": "Mittelschulgemeinde Aspang",
-      "title": "Mittelschulgemeinde Aspang",
-      "description": "1 Datensatz auf data.gv.at",
-      "url": "https://www.data.gv.at/datasets?locale=de&query=Mittelschulgemeinde%20Aspang",
       "count": 1
     },
     {
@@ -3220,26 +2660,10 @@
     },
     {
       "kind": "publisher",
-      "name": "OE Recht und Risikomanagement",
-      "title": "OE Recht und Risikomanagement",
-      "description": "1 Datensatz auf data.gv.at",
-      "url": "https://www.data.gv.at/datasets?locale=de&query=OE%20Recht%20und%20Risikomanagement",
-      "count": 1
-    },
-    {
-      "kind": "publisher",
       "name": "office@altheim.ooe.gv.at",
       "title": "office@altheim.ooe.gv.at",
       "description": "1 Datensatz auf data.gv.at",
       "url": "https://www.data.gv.at/datasets?locale=de&query=office%40altheim.ooe.gv.at",
-      "count": 1
-    },
-    {
-      "kind": "publisher",
-      "name": "Österreich Werbung",
-      "title": "Österreich Werbung",
-      "description": "1 Datensatz auf data.gv.at",
-      "url": "https://www.data.gv.at/datasets?locale=de&query=%C3%96sterreich%20Werbung",
       "count": 1
     },
     {
@@ -3252,42 +2676,10 @@
     },
     {
       "kind": "publisher",
-      "name": "Österreichische Akademie der Wissenschaften (ÖAW)",
-      "title": "Österreichische Akademie der Wissenschaften (ÖAW)",
-      "description": "1 Datensatz auf data.gv.at",
-      "url": "https://www.data.gv.at/datasets?locale=de&query=%C3%96sterreichische%20Akademie%20der%20Wissenschaften%20(%C3%96AW)",
-      "count": 1
-    },
-    {
-      "kind": "publisher",
-      "name": "Österreichische Akademie der Wissenschaften; Eveline Wandl-Vogt",
-      "title": "Österreichische Akademie der Wissenschaften; Eveline Wandl-Vogt",
-      "description": "1 Datensatz auf data.gv.at",
-      "url": "https://www.data.gv.at/datasets?locale=de&query=%C3%96sterreichische%20Akademie%20der%20Wissenschaften%3B%20Eveline%20Wandl-Vogt",
-      "count": 1
-    },
-    {
-      "kind": "publisher",
-      "name": "Österreichische Lotterien Ges.m.b.H.",
-      "title": "Österreichische Lotterien Ges.m.b.H.",
-      "description": "1 Datensatz auf data.gv.at",
-      "url": "https://www.data.gv.at/datasets?locale=de&query=%C3%96sterreichische%20Lotterien%20Ges.m.b.H.",
-      "count": 1
-    },
-    {
-      "kind": "publisher",
       "name": "Österreichische Post AG",
       "title": "Österreichische Post AG",
       "description": "1 Datensatz auf data.gv.at",
       "url": "https://www.data.gv.at/datasets?locale=de&query=%C3%96sterreichische%20Post%20AG",
-      "count": 1
-    },
-    {
-      "kind": "publisher",
-      "name": "Österreichische Post Aktiengesellschaft",
-      "title": "Österreichische Post Aktiengesellschaft",
-      "description": "1 Datensatz auf data.gv.at",
-      "url": "https://www.data.gv.at/datasets?locale=de&query=%C3%96sterreichische%20Post%20Aktiengesellschaft",
       "count": 1
     },
     {
@@ -3372,14 +2764,6 @@
     },
     {
       "kind": "publisher",
-      "name": "Persönlichkeitsrechte",
-      "title": "Persönlichkeitsrechte",
-      "description": "1 Datensatz auf data.gv.at",
-      "url": "https://www.data.gv.at/datasets?locale=de&query=Pers%C3%B6nlichkeitsrechte",
-      "count": 1
-    },
-    {
-      "kind": "publisher",
       "name": "post@ma48.wien.gv.at",
       "title": "post@ma48.wien.gv.at",
       "description": "1 Datensatz auf data.gv.at",
@@ -3452,14 +2836,6 @@
     },
     {
       "kind": "publisher",
-      "name": "R025M937E Gemeindeverband Interkommunales Betriebsgebiet Kleines Erlauftal",
-      "title": "R025M937E Gemeindeverband Interkommunales Betriebsgebiet Kleines Erlauftal",
-      "description": "1 Datensatz auf data.gv.at",
-      "url": "https://www.data.gv.at/datasets?locale=de&query=R025M937E%20Gemeindeverband%20Interkommunales%20Betriebsgebiet%20Kleines%20Erlauftal",
-      "count": 1
-    },
-    {
-      "kind": "publisher",
       "name": "R027K3896 GdAbwVbd Wolkersdorf-Pillichsdorf",
       "title": "R027K3896 GdAbwVbd Wolkersdorf-Pillichsdorf",
       "description": "1 Datensatz auf data.gv.at",
@@ -3500,14 +2876,6 @@
     },
     {
       "kind": "publisher",
-      "name": "realraum",
-      "title": "realraum",
-      "description": "1 Datensatz auf data.gv.at",
-      "url": "https://www.data.gv.at/datasets?locale=de&query=realraum",
-      "count": 1
-    },
-    {
-      "kind": "publisher",
       "name": "Recht - Telekom",
       "title": "Recht - Telekom",
       "description": "1 Datensatz auf data.gv.at",
@@ -3532,14 +2900,6 @@
     },
     {
       "kind": "publisher",
-      "name": "regionalentwicklung.at",
-      "title": "regionalentwicklung.at",
-      "description": "1 Datensatz auf data.gv.at",
-      "url": "https://www.data.gv.at/datasets?locale=de&query=regionalentwicklung.at",
-      "count": 1
-    },
-    {
-      "kind": "publisher",
       "name": "Regionalverband Salzburg Stadt und Umgebungsgemeinden",
       "title": "Regionalverband Salzburg Stadt und Umgebungsgemeinden",
       "description": "1 Datensatz auf data.gv.at",
@@ -3556,14 +2916,6 @@
     },
     {
       "kind": "publisher",
-      "name": "Rektorat der Medizinischen Universität Wien",
-      "title": "Rektorat der Medizinischen Universität Wien",
-      "description": "1 Datensatz auf data.gv.at",
-      "url": "https://www.data.gv.at/datasets?locale=de&query=Rektorat%20der%20Medizinischen%20Universit%C3%A4t%20Wien",
-      "count": 1
-    },
-    {
-      "kind": "publisher",
       "name": "Rektorat der Universität für Musik und darstellende Kunst Wien - mdw",
       "title": "Rektorat der Universität für Musik und darstellende Kunst Wien - mdw",
       "description": "1 Datensatz auf data.gv.at",
@@ -3572,34 +2924,10 @@
     },
     {
       "kind": "publisher",
-      "name": "Rektorat MedUni Wien",
-      "title": "Rektorat MedUni Wien",
-      "description": "1 Datensatz auf data.gv.at",
-      "url": "https://www.data.gv.at/datasets?locale=de&query=Rektorat%20MedUni%20Wien",
-      "count": 1
-    },
-    {
-      "kind": "publisher",
       "name": "RVS",
       "title": "RVS",
       "description": "1 Datensatz auf data.gv.at",
       "url": "https://www.data.gv.at/datasets?locale=de&query=RVS",
-      "count": 1
-    },
-    {
-      "kind": "publisher",
-      "name": "School of Data Austria",
-      "title": "School of Data Austria",
-      "description": "1 Datensatz auf data.gv.at",
-      "url": "https://www.data.gv.at/datasets?locale=de&query=School%20of%20Data%20Austria",
-      "count": 1
-    },
-    {
-      "kind": "publisher",
-      "name": "Semantic Web Company GmbH (SWC)",
-      "title": "Semantic Web Company GmbH (SWC)",
-      "description": "1 Datensatz auf data.gv.at",
-      "url": "https://www.data.gv.at/datasets?locale=de&query=Semantic%20Web%20Company%20GmbH%20(SWC)",
       "count": 1
     },
     {
@@ -3636,14 +2964,6 @@
     },
     {
       "kind": "publisher",
-      "name": "Stadtgmeinde Klosterneuburg",
-      "title": "Stadtgmeinde Klosterneuburg",
-      "description": "1 Datensatz auf data.gv.at",
-      "url": "https://www.data.gv.at/datasets?locale=de&query=Stadtgmeinde%20Klosterneuburg",
-      "count": 1
-    },
-    {
-      "kind": "publisher",
       "name": "SZL GmbH",
       "title": "SZL GmbH",
       "description": "1 Datensatz auf data.gv.at",
@@ -3660,26 +2980,10 @@
     },
     {
       "kind": "publisher",
-      "name": "Tiroler Landtag",
-      "title": "Tiroler Landtag",
-      "description": "1 Datensatz auf data.gv.at",
-      "url": "https://www.data.gv.at/datasets?locale=de&query=Tiroler%20Landtag",
-      "count": 1
-    },
-    {
-      "kind": "publisher",
       "name": "Tiroler Rechtsanwaltskammer",
       "title": "Tiroler Rechtsanwaltskammer",
       "description": "1 Datensatz auf data.gv.at",
       "url": "https://www.data.gv.at/datasets?locale=de&query=Tiroler%20Rechtsanwaltskammer",
-      "count": 1
-    },
-    {
-      "kind": "publisher",
-      "name": "TIWAG",
-      "title": "TIWAG",
-      "description": "1 Datensatz auf data.gv.at",
-      "url": "https://www.data.gv.at/datasets?locale=de&query=TIWAG",
       "count": 1
     },
     {
@@ -3740,42 +3044,10 @@
     },
     {
       "kind": "publisher",
-      "name": "Verwaltung",
-      "title": "Verwaltung",
-      "description": "1 Datensatz auf data.gv.at",
-      "url": "https://www.data.gv.at/datasets?locale=de&query=Verwaltung",
-      "count": 1
-    },
-    {
-      "kind": "publisher",
-      "name": "Verwaltungsgericht Wien",
-      "title": "Verwaltungsgericht Wien",
-      "description": "1 Datensatz auf data.gv.at",
-      "url": "https://www.data.gv.at/datasets?locale=de&query=Verwaltungsgericht%20Wien",
-      "count": 1
-    },
-    {
-      "kind": "publisher",
       "name": "VGV Testgruppe",
       "title": "VGV Testgruppe",
       "description": "1 Datensatz auf data.gv.at",
       "url": "https://www.data.gv.at/datasets?locale=de&query=VGV%20Testgruppe",
-      "count": 1
-    },
-    {
-      "kind": "publisher",
-      "name": "Volksschulgemeinde Aspang",
-      "title": "Volksschulgemeinde Aspang",
-      "description": "1 Datensatz auf data.gv.at",
-      "url": "https://www.data.gv.at/datasets?locale=de&query=Volksschulgemeinde%20Aspang",
-      "count": 1
-    },
-    {
-      "kind": "publisher",
-      "name": "Vorarlberger Landtag",
-      "title": "Vorarlberger Landtag",
-      "description": "1 Datensatz auf data.gv.at",
-      "url": "https://www.data.gv.at/datasets?locale=de&query=Vorarlberger%20Landtag",
       "count": 1
     },
     {
@@ -3820,14 +3092,6 @@
     },
     {
       "kind": "publisher",
-      "name": "Wirtschaftsförderungsinstitut der Wirtschaftskammer Österreich",
-      "title": "Wirtschaftsförderungsinstitut der Wirtschaftskammer Österreich",
-      "description": "1 Datensatz auf data.gv.at",
-      "url": "https://www.data.gv.at/datasets?locale=de&query=Wirtschaftsf%C3%B6rderungsinstitut%20der%20Wirtschaftskammer%20%C3%96sterreich",
-      "count": 1
-    },
-    {
-      "kind": "publisher",
       "name": "Wirtschaftskammer",
       "title": "Wirtschaftskammer",
       "description": "1 Datensatz auf data.gv.at",
@@ -3836,18 +3100,58 @@
     },
     {
       "kind": "publisher",
-      "name": "WKO Inhouse GmbH der Wirtschaftskammern Österreichs",
-      "title": "WKO Inhouse GmbH der Wirtschaftskammern Österreichs",
+      "name": "Wirtschaftskammer Kärnten",
+      "title": "Wirtschaftskammer Kärnten",
       "description": "1 Datensatz auf data.gv.at",
-      "url": "https://www.data.gv.at/datasets?locale=de&query=WKO%20Inhouse%20GmbH%20der%20Wirtschaftskammern%20%C3%96sterreichs",
+      "url": "https://www.data.gv.at/datasets?locale=de&query=Wirtschaftskammer%20K%C3%A4rnten",
       "count": 1
     },
     {
       "kind": "publisher",
-      "name": "WU Wirtschaftsuniversität Wien",
-      "title": "WU Wirtschaftsuniversität Wien",
+      "name": "Wirtschaftskammer Oberösterreich",
+      "title": "Wirtschaftskammer Oberösterreich",
       "description": "1 Datensatz auf data.gv.at",
-      "url": "https://www.data.gv.at/datasets?locale=de&query=WU%20Wirtschaftsuniversit%C3%A4t%20Wien",
+      "url": "https://www.data.gv.at/datasets?locale=de&query=Wirtschaftskammer%20Ober%C3%B6sterreich",
+      "count": 1
+    },
+    {
+      "kind": "publisher",
+      "name": "Wirtschaftskammer Österreich",
+      "title": "Wirtschaftskammer Österreich",
+      "description": "1 Datensatz auf data.gv.at",
+      "url": "https://www.data.gv.at/datasets?locale=de&query=Wirtschaftskammer%20%C3%96sterreich",
+      "count": 1
+    },
+    {
+      "kind": "publisher",
+      "name": "Wirtschaftskammer Steiermark",
+      "title": "Wirtschaftskammer Steiermark",
+      "description": "1 Datensatz auf data.gv.at",
+      "url": "https://www.data.gv.at/datasets?locale=de&query=Wirtschaftskammer%20Steiermark",
+      "count": 1
+    },
+    {
+      "kind": "publisher",
+      "name": "Wirtschaftskammer Vorarlberg",
+      "title": "Wirtschaftskammer Vorarlberg",
+      "description": "1 Datensatz auf data.gv.at",
+      "url": "https://www.data.gv.at/datasets?locale=de&query=Wirtschaftskammer%20Vorarlberg",
+      "count": 1
+    },
+    {
+      "kind": "publisher",
+      "name": "Wirtschaftskammer Wien",
+      "title": "Wirtschaftskammer Wien",
+      "description": "1 Datensatz auf data.gv.at",
+      "url": "https://www.data.gv.at/datasets?locale=de&query=Wirtschaftskammer%20Wien",
+      "count": 1
+    },
+    {
+      "kind": "publisher",
+      "name": "WKO Inhouse GmbH der Wirtschaftskammern Österreichs",
+      "title": "WKO Inhouse GmbH der Wirtschaftskammern Österreichs",
+      "description": "1 Datensatz auf data.gv.at",
+      "url": "https://www.data.gv.at/datasets?locale=de&query=WKO%20Inhouse%20GmbH%20der%20Wirtschaftskammern%20%C3%96sterreichs",
       "count": 1
     },
     {

@@ -1,5 +1,5 @@
 {
-  "fetched": "2026-12-21T14:26:17.972Z",
+  "fetched": "2026-12-30T00:36:27.676Z",
   "sources": [
     {
       "kind": "datagvat-publishers",
@@ -7,7 +7,7 @@
       "level": "gemeinde",
       "land": "Burgenland",
       "ok": true,
-      "count": 143
+      "count": 144
     }
   ],
   "resources": [
@@ -29,18 +29,18 @@
     },
     {
       "kind": "publisher",
+      "name": "Neusiedl am See",
+      "title": "Neusiedl am See",
+      "description": "44 Datensätze auf data.gv.at",
+      "url": "https://www.data.gv.at/datasets?locale=de&query=Neusiedl%20am%20See",
+      "count": 44
+    },
+    {
+      "kind": "publisher",
       "name": "Marz",
       "title": "Marz",
       "description": "43 Datensätze auf data.gv.at",
       "url": "https://www.data.gv.at/datasets?locale=de&query=Marz",
-      "count": 43
-    },
-    {
-      "kind": "publisher",
-      "name": "Neusiedl am See",
-      "title": "Neusiedl am See",
-      "description": "43 Datensätze auf data.gv.at",
-      "url": "https://www.data.gv.at/datasets?locale=de&query=Neusiedl%20am%20See",
       "count": 43
     },
     {
@@ -61,6 +61,22 @@
     },
     {
       "kind": "publisher",
+      "name": "Strem",
+      "title": "Strem",
+      "description": "42 Datensätze auf data.gv.at",
+      "url": "https://www.data.gv.at/datasets?locale=de&query=Strem",
+      "count": 42
+    },
+    {
+      "kind": "publisher",
+      "name": "Güssing",
+      "title": "Güssing",
+      "description": "41 Datensätze auf data.gv.at",
+      "url": "https://www.data.gv.at/datasets?locale=de&query=G%C3%BCssing",
+      "count": 41
+    },
+    {
+      "kind": "publisher",
       "name": "Kleinmürbisch",
       "title": "Kleinmürbisch",
       "description": "41 Datensätze auf data.gv.at",
@@ -77,18 +93,10 @@
     },
     {
       "kind": "publisher",
-      "name": "Strem",
-      "title": "Strem",
-      "description": "41 Datensätze auf data.gv.at",
-      "url": "https://www.data.gv.at/datasets?locale=de&query=Strem",
-      "count": 41
-    },
-    {
-      "kind": "publisher",
-      "name": "Güssing",
-      "title": "Güssing",
+      "name": "Großmürbisch",
+      "title": "Großmürbisch",
       "description": "40 Datensätze auf data.gv.at",
-      "url": "https://www.data.gv.at/datasets?locale=de&query=G%C3%BCssing",
+      "url": "https://www.data.gv.at/datasets?locale=de&query=Gro%C3%9Fm%C3%BCrbisch",
       "count": 40
     },
     {
@@ -117,18 +125,18 @@
     },
     {
       "kind": "publisher",
-      "name": "Großmürbisch",
-      "title": "Großmürbisch",
-      "description": "39 Datensätze auf data.gv.at",
-      "url": "https://www.data.gv.at/datasets?locale=de&query=Gro%C3%9Fm%C3%BCrbisch",
-      "count": 39
-    },
-    {
-      "kind": "publisher",
       "name": "Stadtschlaining",
       "title": "Stadtschlaining",
       "description": "39 Datensätze auf data.gv.at",
       "url": "https://www.data.gv.at/datasets?locale=de&query=Stadtschlaining",
+      "count": 39
+    },
+    {
+      "kind": "publisher",
+      "name": "Weiden bei Rechnitz",
+      "title": "Weiden bei Rechnitz",
+      "description": "39 Datensätze auf data.gv.at",
+      "url": "https://www.data.gv.at/datasets?locale=de&query=Weiden%20bei%20Rechnitz",
       "count": 39
     },
     {
@@ -165,18 +173,18 @@
     },
     {
       "kind": "publisher",
-      "name": "Weiden bei Rechnitz",
-      "title": "Weiden bei Rechnitz",
-      "description": "38 Datensätze auf data.gv.at",
-      "url": "https://www.data.gv.at/datasets?locale=de&query=Weiden%20bei%20Rechnitz",
-      "count": 38
-    },
-    {
-      "kind": "publisher",
       "name": "Draßmarkt",
       "title": "Draßmarkt",
       "description": "37 Datensätze auf data.gv.at",
       "url": "https://www.data.gv.at/datasets?locale=de&query=Dra%C3%9Fmarkt",
+      "count": 37
+    },
+    {
+      "kind": "publisher",
+      "name": "Großhöflein",
+      "title": "Großhöflein",
+      "description": "37 Datensätze auf data.gv.at",
+      "url": "https://www.data.gv.at/datasets?locale=de&query=Gro%C3%9Fh%C3%B6flein",
       "count": 37
     },
     {
@@ -237,14 +245,6 @@
     },
     {
       "kind": "publisher",
-      "name": "Großhöflein",
-      "title": "Großhöflein",
-      "description": "36 Datensätze auf data.gv.at",
-      "url": "https://www.data.gv.at/datasets?locale=de&query=Gro%C3%9Fh%C3%B6flein",
-      "count": 36
-    },
-    {
-      "kind": "publisher",
       "name": "Hornstein",
       "title": "Hornstein",
       "description": "36 Datensätze auf data.gv.at",
@@ -289,6 +289,14 @@
       "title": "Steinbrunn",
       "description": "36 Datensätze auf data.gv.at",
       "url": "https://www.data.gv.at/datasets?locale=de&query=Steinbrunn",
+      "count": 36
+    },
+    {
+      "kind": "publisher",
+      "name": "Weppersdorf",
+      "title": "Weppersdorf",
+      "description": "36 Datensätze auf data.gv.at",
+      "url": "https://www.data.gv.at/datasets?locale=de&query=Weppersdorf",
       "count": 36
     },
     {
@@ -345,14 +353,6 @@
       "title": "Stotzing",
       "description": "35 Datensätze auf data.gv.at",
       "url": "https://www.data.gv.at/datasets?locale=de&query=Stotzing",
-      "count": 35
-    },
-    {
-      "kind": "publisher",
-      "name": "Weppersdorf",
-      "title": "Weppersdorf",
-      "description": "35 Datensätze auf data.gv.at",
-      "url": "https://www.data.gv.at/datasets?locale=de&query=Weppersdorf",
       "count": 35
     },
     {
@@ -839,9 +839,9 @@
       "kind": "publisher",
       "name": "Müllendorf",
       "title": "Müllendorf",
-      "description": "17 Datensätze auf data.gv.at",
+      "description": "18 Datensätze auf data.gv.at",
       "url": "https://www.data.gv.at/datasets?locale=de&query=M%C3%BCllendorf",
-      "count": 17
+      "count": 18
     },
     {
       "kind": "publisher",
@@ -1097,6 +1097,14 @@
       "title": "Großpetersdorf",
       "description": "7 Datensätze auf data.gv.at",
       "url": "https://www.data.gv.at/datasets?locale=de&query=Gro%C3%9Fpetersdorf",
+      "count": 7
+    },
+    {
+      "kind": "publisher",
+      "name": "Lackenbach",
+      "title": "Lackenbach",
+      "description": "7 Datensätze auf data.gv.at",
+      "url": "https://www.data.gv.at/datasets?locale=de&query=Lackenbach",
       "count": 7
     },
     {

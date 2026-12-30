@@ -1,0 +1,33 @@
+id: wienmobilapi
+name: WienMobilAPI
+type: project
+summary: Ein Skript, das den Status der Stationen der Wiener Linien abruft und die Rohdaten bei Bedarf aufbereitet. Es speichert die Ergebnisse in einer einzigen Datei und läuft alle zwei Stunden.
+provider:
+  name: inselkette
+  level: community
+commercial: false
+ai: false
+urls:
+  home: https://github.com/inselkette/WienMobilAPI
+  repo: https://github.com/inselkette/WienMobilAPI
+access:
+  auth: unknown
+region: Wien
+tags:
+  - wiener-linien
+  - öffentlicher-verkehr
+  - stationsstatus
+  - wien
+keywords:
+  - vienna transit
+  - station status
+  - wiener linien status
+  - public transport vienna
+  - data collection script
+  - raw data processing
+  - cron job
+  - open data
+provenance:
+  source: github
+  generated: llm
+  added: 2026-12-30

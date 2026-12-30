@@ -1,0 +1,34 @@
+id: geosphere-austria-integration-fuer-home-assistant
+name: GeoSphere Austria Integration für Home Assistant
+type: project
+summary: Eine Home-Assistant-Integration für Wetterdaten von GeoSphere Austria. Laut Beschreibung befindet sie sich noch in Entwicklung, eine Installation über HACS ist für nach dem Release vorgesehen.
+provider:
+  name: lamardo
+  level: community
+commercial: false
+ai: false
+urls:
+  home: https://github.com/lamardo/ha-geosphere-austria
+  repo: https://github.com/lamardo/ha-geosphere-austria
+access:
+  auth: unknown
+  license: MIT
+region: AT
+tags:
+  - home-assistant
+  - wetter
+  - geosphere
+  - smart-home
+keywords:
+  - weather austria
+  - home assistant integration
+  - geosphere austria
+  - weather data
+  - smart home
+  - hacs
+  - austrian weather
+  - sensors
+provenance:
+  source: github
+  generated: llm
+  added: 2026-12-30

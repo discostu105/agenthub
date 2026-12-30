@@ -1,14 +1,12 @@
 {
-  "https://content.wko.at": [
+  "https://data.bev.gv.at": [
     {
       "day": "2026-12-28",
       "tests": 3,
       "failed": 0
-    }
-  ],
-  "https://data.bev.gv.at": [
+    },
     {
-      "day": "2026-12-28",
+      "day": "2026-12-30",
       "tests": 3,
       "failed": 0
     }
@@ -18,11 +16,21 @@
       "day": "2026-12-28",
       "tests": 3,
       "failed": 0
+    },
+    {
+      "day": "2026-12-30",
+      "tests": 3,
+      "failed": 0
     }
   ],
   "https://data.linz.gv.at": [
     {
       "day": "2026-12-28",
+      "tests": 3,
+      "failed": 0
+    },
+    {
+      "day": "2026-12-30",
       "tests": 3,
       "failed": 0
     }
@@ -32,6 +40,11 @@
       "day": "2026-12-28",
       "tests": 3,
       "failed": 0
+    },
+    {
+      "day": "2026-12-30",
+      "tests": 3,
+      "failed": 0
     }
   ],
   "https://data.stadt-salzburg.at/geodaten/wfs": [
@@ -39,11 +52,21 @@
       "day": "2026-12-28",
       "tests": 3,
       "failed": 0
+    },
+    {
+      "day": "2026-12-30",
+      "tests": 3,
+      "failed": 3
     }
   ],
   "https://data.statistik.gv.at": [
     {
       "day": "2026-12-28",
+      "tests": 3,
+      "failed": 0
+    },
+    {
+      "day": "2026-12-30",
       "tests": 3,
       "failed": 0
     }
@@ -53,11 +76,21 @@
       "day": "2026-12-28",
       "tests": 3,
       "failed": 0
+    },
+    {
+      "day": "2026-12-30",
+      "tests": 3,
+      "failed": 1
     }
   ],
   "https://data.wien.gv.at/daten/geo": [
     {
       "day": "2026-12-28",
+      "tests": 3,
+      "failed": 3
+    },
+    {
+      "day": "2026-12-30",
       "tests": 3,
       "failed": 3
     }
@@ -67,6 +100,11 @@
       "day": "2026-12-28",
       "tests": 3,
       "failed": 0
+    },
+    {
+      "day": "2026-12-30",
+      "tests": 3,
+      "failed": 0
     }
   ],
   "https://docs.umweltbundesamt.at": [
@@ -74,11 +112,9 @@
       "day": "2026-12-28",
       "tests": 3,
       "failed": 0
-    }
-  ],
-  "https://dservices3.arcgis.com": [
+    },
     {
-      "day": "2026-12-28",
+      "day": "2026-12-30",
       "tests": 3,
       "failed": 0
     }
@@ -88,11 +124,21 @@
       "day": "2026-12-28",
       "tests": 3,
       "failed": 0
+    },
+    {
+      "day": "2026-12-30",
+      "tests": 3,
+      "failed": 0
     }
   ],
   "https://findok.bmf.gv.at": [
     {
       "day": "2026-12-28",
+      "tests": 3,
+      "failed": 0
+    },
+    {
+      "day": "2026-12-30",
       "tests": 3,
       "failed": 0
     }
@@ -102,11 +148,21 @@
       "day": "2026-12-28",
       "tests": 3,
       "failed": 0
+    },
+    {
+      "day": "2026-12-30",
+      "tests": 3,
+      "failed": 0
     }
   ],
   "https://geodaten.graz.at": [
     {
       "day": "2026-12-28",
+      "tests": 3,
+      "failed": 0
+    },
+    {
+      "day": "2026-12-30",
       "tests": 3,
       "failed": 0
     }
@@ -116,11 +172,21 @@
       "day": "2026-12-28",
       "tests": 3,
       "failed": 0
+    },
+    {
+      "day": "2026-12-30",
+      "tests": 3,
+      "failed": 3
     }
   ],
   "https://gis.tirol.gv.at": [
     {
       "day": "2026-12-28",
+      "tests": 3,
+      "failed": 0
+    },
+    {
+      "day": "2026-12-30",
       "tests": 3,
       "failed": 0
     }
@@ -130,11 +196,21 @@
       "day": "2026-12-28",
       "tests": 3,
       "failed": 0
+    },
+    {
+      "day": "2026-12-30",
+      "tests": 3,
+      "failed": 3
     }
   ],
   "https://inspire.lfrz.gv.at": [
     {
       "day": "2026-12-28",
+      "tests": 3,
+      "failed": 0
+    },
+    {
+      "day": "2026-12-30",
       "tests": 3,
       "failed": 0
     }
@@ -144,6 +220,11 @@
       "day": "2026-12-28",
       "tests": 3,
       "failed": 0
+    },
+    {
+      "day": "2026-12-30",
+      "tests": 3,
+      "failed": 0
     }
   ],
   "https://mapsneu.wien.gv.at": [
@@ -151,6 +232,11 @@
       "day": "2026-12-28",
       "tests": 3,
       "failed": 0
+    },
+    {
+      "day": "2026-12-30",
+      "tests": 3,
+      "failed": 3
     }
   ],
   "https://open-data.noe.gv.at": [
@@ -158,11 +244,9 @@
       "day": "2026-12-28",
       "tests": 3,
       "failed": 0
-    }
-  ],
-  "https://opendataportal.at": [
+    },
     {
-      "day": "2026-12-28",
+      "day": "2026-12-30",
       "tests": 3,
       "failed": 0
     }
@@ -172,11 +256,21 @@
       "day": "2026-12-28",
       "tests": 3,
       "failed": 0
+    },
+    {
+      "day": "2026-12-30",
+      "tests": 3,
+      "failed": 0
     }
   ],
   "https://service.stmk.gv.at": [
     {
       "day": "2026-12-28",
+      "tests": 3,
+      "failed": 0
+    },
+    {
+      "day": "2026-12-30",
       "tests": 3,
       "failed": 0
     }
@@ -186,6 +280,11 @@
       "day": "2026-12-28",
       "tests": 3,
       "failed": 0
+    },
+    {
+      "day": "2026-12-30",
+      "tests": 3,
+      "failed": 1
     }
   ],
   "https://vogis.cnv.at/geoserver/ows": [
@@ -193,11 +292,21 @@
       "day": "2026-12-28",
       "tests": 3,
       "failed": 0
+    },
+    {
+      "day": "2026-12-30",
+      "tests": 3,
+      "failed": 1
     }
   ],
   "https://www.arbeitsmarktdatenbank.at": [
     {
       "day": "2026-12-28",
+      "tests": 3,
+      "failed": 0
+    },
+    {
+      "day": "2026-12-30",
       "tests": 3,
       "failed": 0
     }
@@ -207,11 +316,21 @@
       "day": "2026-12-28",
       "tests": 3,
       "failed": 0
+    },
+    {
+      "day": "2026-12-30",
+      "tests": 3,
+      "failed": 0
     }
   ],
   "https://www.oenb.at": [
     {
       "day": "2026-12-28",
+      "tests": 3,
+      "failed": 0
+    },
+    {
+      "day": "2026-12-30",
       "tests": 3,
       "failed": 0
     }
@@ -221,11 +340,21 @@
       "day": "2026-12-28",
       "tests": 3,
       "failed": 0
+    },
+    {
+      "day": "2026-12-30",
+      "tests": 3,
+      "failed": 0
     }
   ],
   "https://www.salzburg.gv.at": [
     {
       "day": "2026-12-28",
+      "tests": 3,
+      "failed": 0
+    },
+    {
+      "day": "2026-12-30",
       "tests": 3,
       "failed": 0
     }
@@ -235,6 +364,11 @@
       "day": "2026-12-28",
       "tests": 3,
       "failed": 0
+    },
+    {
+      "day": "2026-12-30",
+      "tests": 3,
+      "failed": 3
     }
   ]
 }

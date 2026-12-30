@@ -1,0 +1,33 @@
+id: josm-austria-address-helper
+name: JOSM Austria Address Helper
+type: project
+summary: JOSM-Plugin, das OpenStreetMap-Objekten in Österreich automatisch Adressen zuweist. Dafür nutzt es einen Reverse Geocoder auf Basis der Adressdaten des BEV.
+provider:
+  name: JOSM-Projekt (Plugin-Autor nicht im Quelltext genannt)
+  level: community
+commercial: false
+ai: false
+urls:
+  home: https://github.com/JOSM/austriaaddresshelper
+  repo: https://github.com/JOSM/austriaaddresshelper
+access:
+  auth: none
+region: AT
+tags:
+  - josm
+  - openstreetmap
+  - adressen
+  - plugin
+keywords:
+  - austria address
+  - openstreetmap editor
+  - reverse geocoding
+  - address data
+  - bev
+  - josm plugin
+  - address assignment
+  - geocoding
+provenance:
+  source: github
+  generated: llm
+  added: 2026-12-30

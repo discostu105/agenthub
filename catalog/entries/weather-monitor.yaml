@@ -1,0 +1,35 @@
+id: weather-monitor
+name: weather-monitor
+type: project
+summary: Eine macOS-App, die die aktuelle Außentemperatur im Dock und in der Menüleiste anzeigt, mit Daten der nächstgelegenen Geosphere-Austria-Station und Open-Meteo als Fallback. Sie zeigt Verlaufs- sowie Temperatur- und Niederschlagsprognosen als Diagramme.
+provider:
+  name: Werner Robitza (slhck)
+  level: community
+commercial: false
+ai: false
+urls:
+  home: https://github.com/slhck/weather-monitor
+  repo: https://github.com/slhck/weather-monitor
+access:
+  auth: none
+  license: MIT
+region: AT
+tags:
+  - wetter
+  - geosphere
+  - macos
+  - temperatur
+  - swift
+keywords:
+  - weather
+  - temperature
+  - macos menu bar
+  - weather station
+  - forecast
+  - precipitation
+  - swift app
+  - open-meteo
+provenance:
+  source: github
+  generated: llm
+  added: 2026-12-30

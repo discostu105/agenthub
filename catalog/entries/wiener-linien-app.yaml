@@ -1,0 +1,34 @@
+id: wiener-linien-app
+name: Wiener Linien App
+type: project
+summary: Mobile App mit React, Ionic und Capacitor, die Haltestellen der Wiener Linien als Liste und auf einer Leaflet-Karte anzeigt. Geladene Daten werden lokal gespeichert, damit die App auch beim erneuten Start schnell reagiert.
+provider:
+  name: tatjana-dev
+  level: community
+commercial: false
+ai: false
+urls:
+  home: https://github.com/tatjana-dev/wiener-linien-app
+  repo: https://github.com/tatjana-dev/wiener-linien-app
+access:
+  auth: unknown
+region: Wien
+tags:
+  - öffis
+  - wien
+  - haltestellen
+  - ionic
+  - capacitor
+keywords:
+  - vienna
+  - public transport
+  - bus stops
+  - map
+  - mobile app
+  - react
+  - leaflet
+  - offline cache
+provenance:
+  source: github
+  generated: llm
+  added: 2026-12-30

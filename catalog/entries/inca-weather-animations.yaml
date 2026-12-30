@@ -1,0 +1,41 @@
+id: inca-weather-animations
+name: inca-weather-animations
+type: project
+summary: Python-Werkzeug, das stündliche INCA-v1-Analysen (1 km) von GeoSphere Austria herunterlädt und ein rollierendes 24-Stunden-Archiv pflegt. Daraus entstehen Animationen für Temperatur, Niederschlag, Wind und Strahlung über Schattenrelief als GIF und MP4.
+provider:
+  name: Jakobwerkg
+  level: community
+commercial: false
+ai: false
+urls:
+  home: https://github.com/Jakobwerkg/inca-weather-animations
+  repo: https://github.com/Jakobwerkg/inca-weather-animations
+access:
+  auth: unknown
+  formats:
+    - NetCDF
+    - GIF
+    - MP4
+    - PNG
+region: AT
+tags:
+  - wetter
+  - geosphere
+  - inca
+  - animation
+  - python
+keywords:
+  - weather animation
+  - austria weather
+  - temperature map
+  - precipitation map
+  - wind map
+  - radiation
+  - netcdf
+  - geosphere austria
+builds_on:
+  - geosphere-data-hub
+provenance:
+  source: github
+  generated: llm
+  added: 2026-12-30

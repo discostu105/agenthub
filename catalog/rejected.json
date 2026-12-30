@@ -230,5 +230,21 @@
   "https://github.com/defgrn/Wiener-Linien-Abfahrtsmonitor": {
     "reason": "Modell: Schulprojekt (Fach Systemtechnik am TGM) und kein eigenständig nutzbares Software-Projekt; wirkt wie eine Hausübung.",
     "date": "2026-12-28"
+  },
+  "https://github.com/newtontriumphant/bart-analysis": {
+    "reason": "Modell: Schulprojekt (Hausaufgabe) zu BART, Wiener Linien und Münchner Verkehrsverbund; Österreich-Bezug nur am Rande, kein eigenständiges Austria-Projekt",
+    "date": "2026-12-30"
+  },
+  "https://github.com/zuhnj/wien-oeffi-tracker": {
+    "reason": "Modell: Source is only a create-next-app boilerplate README with a one-line description; too thin to describe the project's actual functionality truthfully",
+    "date": "2026-12-30"
+  },
+  "https://github.com/arch-nullnull/R-MUNI": {
+    "reason": "Modell: Primär eine Vorgehensweise/Methodik mit Vorlagen und internen Skripten, kein klar abgrenzbares Software-Projekt; Österreich-Bezug nur als Zielgruppe genannt",
+    "date": "2026-12-30"
+  },
+  "https://github.com/Dan103/Wiener-Linien-Data-Analysis": {
+    "reason": "Modell: Persönliches Daten-Analyseprojekt (SQL und Tableau-Dashboard) ohne erkennbare wiederverwendbare Software, API oder Datenservice; eher Portfolio-Arbeit als Katalogeintrag",
+    "date": "2026-12-30"
   }
 }

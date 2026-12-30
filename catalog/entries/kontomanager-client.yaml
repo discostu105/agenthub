@@ -1,0 +1,34 @@
+id: kontomanager-client
+name: kontomanager-client
+type: project
+summary: Eine .NET-Bibliothek, die die Web-Verwaltungsoberfläche kontomanager.at österreichischer Mobilfunkanbieter (u. a. XOXO, yesss, A1 Business) kapselt. Damit lassen sich Kontodaten wie Verbrauch, Guthaben und Paketinformationen per Code abrufen.
+provider:
+  name: winterleitner
+  level: community
+commercial: false
+ai: false
+urls:
+  home: https://github.com/winterleitner/kontomanager-client
+  repo: https://github.com/winterleitner/kontomanager-client
+access:
+  auth: registration
+  license: MIT
+region: AT
+tags:
+  - mobilfunk
+  - kontomanager
+  - dotnet
+  - telekom
+keywords:
+  - mobile carrier usage
+  - prepaid balance
+  - data volume
+  - yesss
+  - xoxo
+  - a1 business
+  - nuget library
+  - sms account
+provenance:
+  source: github
+  generated: llm
+  added: 2026-12-30

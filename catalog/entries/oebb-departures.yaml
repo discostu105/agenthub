@@ -1,0 +1,37 @@
+id: oebb-departures
+name: ÖBB Departures
+type: project
+summary: Home-Assistant-Integration, die Echtzeit-Abfahrten von ÖBB-Zügen und weiteren Verkehrsmitteln an österreichischen Bahnhöfen als Sensoren bereitstellt. Damit lassen sich Abfahrtstafeln und Dashboards für bestimmte Pendelstrecken bauen.
+provider:
+  name: agentcny
+  level: community
+commercial: false
+ai: false
+urls:
+  home: https://github.com/agentcny/ha-oebb
+  repo: https://github.com/agentcny/ha-oebb
+access:
+  auth: none
+  license: MIT
+  formats:
+    - HAFAS
+    - YAML
+region: AT
+tags:
+  - home-assistant
+  - öbb
+  - öffentlicher-verkehr
+  - hacs
+keywords:
+  - train departures
+  - austria rail
+  - train times
+  - home assistant sensor
+  - oebb timetable
+  - railway
+  - hafas
+  - transit display
+provenance:
+  source: github
+  generated: llm
+  added: 2026-12-30

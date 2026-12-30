@@ -1,0 +1,40 @@
+id: hohe-warte-epaper-panel
+name: Hohe Warte ePaper Panel
+type: project
+summary: Wetteranzeige für ein 7,5-Zoll-ePaper-Panel an der Wand mit aktuellen Werten der Station Wien Hohe Warte und Vorhersage aus GeoSphere Austria. GitHub Actions rendert alle 30 Minuten ein Bild, das ein ESP32 abruft und anzeigt.
+provider:
+  name: Euro-sevic
+  level: community
+commercial: false
+ai: false
+urls:
+  home: https://github.com/Euro-sevic/e-ink-home-display
+  repo: https://github.com/Euro-sevic/e-ink-home-display
+access:
+  auth: unknown
+  formats:
+    - png
+    - bmp
+    - yaml
+region: Wien
+tags:
+  - wetter
+  - e-ink
+  - esp32
+  - geosphere
+  - github-actions
+keywords:
+  - weather display
+  - e-ink panel
+  - weather forecast
+  - esp32
+  - esphome
+  - home display
+  - vienna weather
+  - hohe warte
+  - github pages
+  - weather dashboard
+provenance:
+  source: github
+  generated: llm
+  added: 2026-12-30
