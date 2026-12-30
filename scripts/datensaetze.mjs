@@ -14,7 +14,7 @@ const OUT = join(ROOT, 'index');
 const MAX_AGE_DAYS = 7;
 // What the search API has to deliver for one row.
 export const FIELDS =
-  'id,title,description,publisher.name,catalog.id,keywords.label,categories.id,issued,modified,distributions.access_url,distributions.download_url,distributions.format,distributions.license';
+  'id,title,description,publisher.name,catalog.id,catalog.title,keywords.label,categories.id,issued,modified,distributions.access_url,distributions.download_url,distributions.format,distributions.license';
 
 const first = (v) => (Array.isArray(v) ? v : [v]).filter((x) => typeof x === 'string' && x.trim());
 export const german = (t) => (typeof t === 'string' ? t : (t?.de ?? Object.values(t ?? {})[0] ?? ''));
@@ -180,6 +180,13 @@ export const COLUMNS = [
   ['links_tot', 'bool', 'Wahr, wenn alle Adressen auf Server zeigen, die es nicht gibt'],
 ];
 
+// data.gv.at names no publisher for some datasets of the states and cities. Their catalog still says whose they are.
+// Only a state or municipality counts, other catalogs are named after the software that feeds them.
+function catalogPublisher(catalog) {
+  const known = normalizePublisher(german(catalog?.title).replace(/ - Public Sector Information$/, ''));
+  return known?.level === 'land' || known?.level === 'gemeinde' ? known : null;
+}
+
 // places: catalog/orte.json, gone: host names without an address.
 export function rowMaker(places, gone = new Set()) {
   const find = placeFinder(places);
@@ -189,8 +196,8 @@ export function rowMaker(places, gone = new Set()) {
     const urls = files.map((f) => f.url);
     const titel = clean(german(raw.title), 500);
     const original = clean(raw.publisher?.name, 300);
-    const known = normalizePublisher(original);
-    const place = byCode.get(find(original, titel, urls));
+    const known = original ? normalizePublisher(original) : catalogPublisher(raw.catalog);
+    const place = byCode.get(find(original || (known?.name ?? ''), titel, urls));
     const licences = (raw.distributions ?? []).map((d) => licenceUrl(d.license)).filter(Boolean);
     return {
       id: String(raw.id),

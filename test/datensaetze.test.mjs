@@ -177,6 +177,19 @@ test('Index: eine Zeile nennt Gemeinde, Kennziffer und tote Links', () => {
     false,
     'eine Adresse geht noch',
   );
+  const nameless = (title) => make({ id: 'd', catalog: { id: 'x', title: { de: title } } });
+  assert.deepEqual(
+    ['Land Kärnten - Public Sector Information', 'Stadt Graz', 'BMLV Harvester'].map((t) => {
+      const r = nameless(t);
+      return [r.herausgeber, r.land, r.gkz, r.herausgeber_original];
+    }),
+    [
+      ['Land Kärnten', 'Kärnten', null, null],
+      ['Graz', 'Steiermark', 60101, null],
+      [null, null, null, null],
+    ],
+    'ohne Herausgeber sagt der Teilkatalog eines Landes oder einer Stadt, wem der Datensatz gehört',
+  );
   assert.equal(make({ id: 'b' }).links_tot, null, 'ohne Adresse gibt es nichts zu sagen');
   assert.equal(make({ id: 'c', publisher: { name: 'Gemeinde Mühldorf' } }).gkz, null, 'bei zwei gleichen Namen wird nicht geraten');
   assert.deepEqual(
