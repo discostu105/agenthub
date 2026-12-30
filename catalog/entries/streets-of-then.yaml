@@ -1,0 +1,39 @@
+id: streets-of-then
+name: Streets of Then
+type: project
+summary: "Historische Städte als begehbare 3D-Karten im Browser: Wien im Jahr 1448 und Salzburg um 1582. Zu beiden gibt es bebilderte Stadtgeschichten mit Quellen, die auch sagen, wo die Rekonstruktion unsicher ist. Auf Deutsch und Englisch."
+provider:
+  name: David Prasser
+  level: community
+urls:
+  home: https://streetsofthen.com/
+access:
+  auth: none
+region: AT
+tags:
+  - karten
+  - geschichte
+  - visualisierung
+  - 3d
+  - wien
+  - salzburg
+  - web-app
+keywords:
+  - streets of then
+  - vienna 1448
+  - salzburg 1582
+  - 3d map
+  - medieval
+  - mittelalter
+  - historische karte
+  - history
+  - rekonstruktion
+  - stadtgeschichte
+builds_on:
+  - wien-ogd
+  - land-salzburg-open-data
+  - openstreetmap-oesterreich
+provenance:
+  source: submission
+  generated: llm
+  added: 2026-12-30
