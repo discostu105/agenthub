@@ -1,0 +1,33 @@
+id: wiener-linien-monitor-onsebii
+name: wiener-linien-monitor (OnSebii)
+type: project
+summary: Ein einfacher, auf JavaScript basierender Monitor für die Wiener Linien. Die Abfrage erfolgt über Linie und Haltestelle, etwa für eigene Abfahrtsanzeigen im Browser.
+provider:
+  name: OnSebii
+  level: community
+commercial: false
+ai: false
+urls:
+  home: https://github.com/OnSebii/wiener-linien-monitor
+  repo: https://github.com/OnSebii/wiener-linien-monitor
+access:
+  auth: unknown
+region: Wien
+tags:
+  - wiener-linien
+  - abfahrten
+  - javascript
+  - monitor
+keywords:
+  - vienna transit
+  - departure monitor
+  - public transport
+  - real-time departures
+  - javascript
+  - wiener linien
+  - rbl
+  - display
+provenance:
+  source: github
+  generated: llm
+  added: 2026-12-31

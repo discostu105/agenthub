@@ -1,0 +1,33 @@
+id: lichtmessnetz-oberoesterreich
+name: Lichtmessnetz Oberösterreich
+type: data-service
+summary: Das oberösterreichische Lichtmessnetz erfasst laufend die Himmelshelligkeit an zehn Standorten mit TESS-W-Photometern und stellt Rohdaten sowie teils Dashboards bereit. Damit lassen sich Lichtverschmutzung und die Wirkung von Gegenmaßnahmen auswerten.
+provider:
+  name: Amt der Oö. Landesregierung, Land Oberösterreich
+  level: land
+commercial: false
+ai: false
+urls:
+  home: https://www.land-oberoesterreich.gv.at/159659.htm
+  docs: https://www.land-oberoesterreich.gv.at/159659.htm
+access:
+  auth: unknown
+region: Oberösterreich
+tags:
+  - lichtverschmutzung
+  - nachthimmel
+  - messnetz
+  - umwelt
+keywords:
+  - light pollution
+  - night sky brightness
+  - sky quality
+  - dark sky
+  - measurement network
+  - raw data
+  - astronomy
+  - environmental monitoring
+provenance:
+  source: submission
+  generated: llm
+  added: 2026-12-31

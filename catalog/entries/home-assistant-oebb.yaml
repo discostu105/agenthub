@@ -1,0 +1,34 @@
+id: home-assistant-oebb
+name: home-assistant-oebb
+type: project
+summary: Ein Sensor-Plugin für Home Assistant, das Abfahrten an einer angegebenen ÖBB-Haltestelle abruft. Damit lassen sich Abfahrtsanzeigen und Automatisierungen für den Bahnverkehr im Smart Home bauen.
+provider:
+  name: lollopod
+  level: community
+commercial: false
+ai: false
+urls:
+  home: https://github.com/lollopod/home-assistant-oebb
+  repo: https://github.com/lollopod/home-assistant-oebb
+access:
+  auth: unknown
+  license: MIT
+region: AT
+tags:
+  - öbb
+  - home-assistant
+  - öffentlicher-verkehr
+  - abfahrten
+keywords:
+  - train departures
+  - austrian railways
+  - home automation
+  - sensor
+  - railway timetable
+  - real-time departures
+  - oebb stop
+  - austria
+provenance:
+  source: github
+  generated: llm
+  added: 2026-12-31

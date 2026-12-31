@@ -1,0 +1,36 @@
+id: wegenernet-data-portal
+name: WegenerNet Data Portal
+type: data-service
+summary: Das Portal der WegenerNet-Klimastation in der Oststeiermark bietet Wetter- und Klimadaten von Basisstationen sowie Gitterdaten zum Download. Daraus lassen sich Zeitreihen und Auswertungen zu Temperatur, Niederschlag und Wind erstellen.
+provider:
+  name: Wegener Center for Climate and Global Change, Universität Graz
+  level: forschung
+commercial: false
+ai: false
+urls:
+  home: https://wegenernet.org/portal/
+access:
+  auth: unknown
+  formats:
+    - NetCDF
+    - XML
+region: Steiermark
+tags:
+  - klima
+  - wetter
+  - stationsdaten
+  - griddaten
+  - forschung
+keywords:
+  - weather station data
+  - climate data
+  - gridded data
+  - netcdf
+  - meteorology
+  - styria
+  - open data
+  - precipitation
+provenance:
+  source: submission
+  generated: llm
+  added: 2026-12-31

@@ -315,6 +315,12 @@
     "kind": "source",
     "command": "git clone https://github.com/austriapro/ebinterface-web.git"
   },
+  "ediktefinder-analyzer": {
+    "repo": "JakOb-dotcom/EdikteFinder-Analyzer",
+    "checked": "2026-12-31",
+    "kind": "source",
+    "command": "git clone https://github.com/JakOb-dotcom/EdikteFinder-Analyzer.git"
+  },
   "eegfaktura": {
     "repo": "eegfaktura/eegfaktura-docker-compose",
     "checked": "2026-12-26",
@@ -336,7 +342,7 @@
   },
   "ehyd-tools": {
     "repo": "MarkusPic/ehyd_tools",
-    "checked": "2026-12-30",
+    "checked": "2026-12-31",
     "kind": "package",
     "command": "pip install ehyd-tools",
     "registry": "PyPI",
@@ -765,7 +771,7 @@
   },
   "iobroker-awattar": {
     "repo": "sirjojo69/ioBroker.awattar",
-    "checked": "2026-12-30",
+    "checked": "2026-12-31",
     "kind": "package",
     "command": "npm install iobroker.awattar",
     "registry": "npm",
@@ -860,7 +866,7 @@
   },
   "marktguru-cli-mcp": {
     "repo": "udondan/marktguru",
-    "checked": "2026-12-30",
+    "checked": "2026-12-31",
     "kind": "package",
     "command": "npx @udondan/marktguru",
     "registry": "npm",
@@ -883,7 +889,7 @@
   },
   "matricula-mcp": {
     "repo": "ianderso/matricula-mcp",
-    "checked": "2026-12-30",
+    "checked": "2026-12-31",
     "kind": "package",
     "command": "pip install matricula-mcp",
     "registry": "PyPI",
@@ -1030,7 +1036,7 @@
   },
   "oebb-mcp-server": {
     "repo": "slettmayer/oebb-mcp-server",
-    "checked": "2026-12-30",
+    "checked": "2026-12-31",
     "kind": "package",
     "command": "pip install oebb-mcp-server",
     "registry": "PyPI",
@@ -1465,6 +1471,12 @@
     "checked": "2026-12-26",
     "kind": "source",
     "command": "git clone https://github.com/Charly-2/Tasmota-TD3511-MBus.git"
+  },
+  "taxlogic-local": {
+    "repo": "LEEI1337/taxlogic-local",
+    "checked": "2026-12-31",
+    "kind": "source",
+    "command": "git clone https://github.com/LEEI1337/taxlogic-local.git"
   },
   "themis-legal-ai-plugin-for-claude-code": {
     "repo": "schenkei-code/themis",

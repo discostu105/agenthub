@@ -1,0 +1,39 @@
+id: ar4-orf-radio-archiver
+name: ar4 – ORF Radio Archiver
+type: project
+summary: Java-Werkzeug zum Herunterladen und Archivieren der Streams aller 12 ORF-Radiosender, inklusive Sendungs-MP3s, Metadaten als JSON, Bildern und m3u-Playlists. Damit lassen sich lokale Radioarchive aufbauen, die sich täglich aktualisieren lassen.
+provider:
+  name: faljse
+  level: community
+commercial: false
+ai: false
+urls:
+  home: https://github.com/faljse/ar4
+  repo: https://github.com/faljse/ar4
+access:
+  auth: unknown
+  license: GPL-3.0
+  formats:
+    - mp3
+    - json
+    - m3u
+    - html
+region: AT
+tags:
+  - orf
+  - radio
+  - archiv
+  - java
+keywords:
+  - orf radio archive
+  - download radio streams
+  - fm4 archive
+  - oe1 radio
+  - austrian radio
+  - m3u playlist
+  - broadcast metadata
+  - radio show archiver
+provenance:
+  source: github
+  generated: llm
+  added: 2026-12-31

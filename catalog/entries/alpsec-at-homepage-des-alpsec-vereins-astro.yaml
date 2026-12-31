@@ -1,0 +1,34 @@
+id: alpsec-at-homepage-des-alpsec-vereins-astro
+name: alpsec.at – Homepage des AlpSec-Vereins (Astro)
+type: project
+summary: Quellcode der Homepage des Vereins AlpSec, gebaut mit Astro und dem AstroPaper-Theme sowie TailwindCSS und TypeScript. Man kann die Seite lokal oder per Docker starten und als Vorlage für eigene Blog- oder Vereinsseiten nutzen.
+provider:
+  name: AlpSec
+  level: community
+commercial: false
+ai: false
+urls:
+  home: https://alpsec.at
+  repo: https://github.com/AlpSecAustria/alpsec.at
+access:
+  auth: none
+  license: MIT
+region: AT
+tags:
+  - homepage
+  - astro
+  - verein
+  - blog
+keywords:
+  - website
+  - homepage source
+  - astro blog
+  - tailwindcss
+  - typescript
+  - non-profit
+  - security association
+  - open source website
+provenance:
+  source: github
+  generated: llm
+  added: 2026-12-31

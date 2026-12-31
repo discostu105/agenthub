@@ -1,0 +1,32 @@
+id: systematic-measurements-of-the-night-sky-brightness
+name: Systematic measurements of the night sky brightness
+type: data-service
+summary: Die Universität Wien veröffentlicht Messdaten und Diagramme zur Nachthimmelhelligkeit aus automatisierten SQM-Stationen, vor allem in Ostösterreich bis zum Dachstein. Jahresauswertungen und Langzeittrends der Lichtverschmutzung lassen sich für Forschung und Umweltbeobachtung nutzen.
+provider:
+  name: Universität Wien, Institut für Astrophysik
+  level: forschung
+commercial: false
+ai: false
+urls:
+  home: https://nightsky.univie.ac.at/
+access:
+  auth: none
+region: AT
+tags:
+  - lichtverschmutzung
+  - nachthimmel
+  - astronomie
+  - messdaten
+keywords:
+  - night sky brightness
+  - light pollution
+  - sqm measurements
+  - astronomy
+  - dark sky
+  - environmental monitoring
+  - time series
+  - austria
+provenance:
+  source: submission
+  generated: llm
+  added: 2026-12-31

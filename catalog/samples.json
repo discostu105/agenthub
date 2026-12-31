@@ -85,16 +85,16 @@
   },
   "elga-terminologieserver": {
     "url": "https://tergi.elga.gv.at/fhir-server/api/v4/CodeSystem?title=ICD&_count=3&_elements=name,title,url,version",
-    "fetched": "2026-12-23T17:17:55.216Z",
+    "fetched": "2026-12-31T11:11:41.471Z",
     "format": "JSON",
-    "text": "{\n  \"resourceType\": \"Bundle\",\n  \"id\": \"789ebf69-93d3-4666-ac36-fa2b75e123be\",\n  \"meta\": {\n    \"lastUpdated\": \"2026-12-23T17:17:55.681+00:00\"\n  },\n  \"type\": \"searchset\",\n  \"total\": 9,\n  \"link\": [\n    {\n      \"relation\": \"self\",\n      \"url\": \"https://tergi.elga.gv.at/fhir-server/api/v4/CodeSystem?_count=3&_elements=name%2Ctitle%2Curl%2Cversion&title=ICD\"\n    },\n    {\n      \"relation\": \"next\",\n      \"url\": \"https://tergi.elga.gv.at/fhir-server/api/v4?_getpages=789ebf69-93d3-4666-ac36-fa2b75e123be&_getpagesoffset=3&_count=3&_pretty=true&_bundletype=se…\n    }\n  ],\n  \"entry\": [\n    {\n      \"fullUrl\": \"https://tergi.elga.gv.at/fhir-server/api/v4/CodeSystem/bmg-icd-10-2022\",\n      \"resource\": {\n        \"resourceType\": \"CodeSystem\",\n        \"id\": \"bmg-icd-10-2022\",",
+    "text": "{\n  \"resourceType\": \"Bundle\",\n  \"id\": \"81aa1d98-2e36-45ad-a1af-faa9237fd524\",\n  \"meta\": {\n    \"lastUpdated\": \"2026-12-31T11:11:42.391+00:00\"\n  },\n  \"type\": \"searchset\",\n  \"total\": 9,\n  \"link\": [\n    {\n      \"relation\": \"self\",\n      \"url\": \"https://tergi.elga.gv.at/fhir-server/api/v4/CodeSystem?_count=3&_elements=name%2Ctitle%2Curl%2Cversion&title=ICD\"\n    },\n    {\n      \"relation\": \"next\",\n      \"url\": \"https://tergi.elga.gv.at/fhir-server/api/v4?_getpages=81aa1d98-2e36-45ad-a1af-faa9237fd524&_getpagesoffset=3&_count=3&_pretty=true&_bundletype=se…\n    }\n  ],\n  \"entry\": [\n    {\n      \"fullUrl\": \"https://tergi.elga.gv.at/fhir-server/api/v4/CodeSystem/bmg-icd-10-2022\",\n      \"resource\": {\n        \"resourceType\": \"CodeSystem\",\n        \"id\": \"bmg-icd-10-2022\",",
     "cut": true
   },
   "energy-charts": {
     "url": "https://api.energy-charts.info/price?bzn=AT",
-    "fetched": "2026-12-21T21:53:26.026Z",
+    "fetched": "2026-12-31T11:11:41.471Z",
     "format": "JSON",
-    "text": "{\n  \"license_info\": \"CC BY 4.0 (creativecommons.org/licenses/by/4.0) from Bundesnetzagentur | SMARD.de\",\n  \"unix_seconds\": [\n    1797807600,\n    1797808500,\n    1797809400,\n    1797810300,\n    1797811200,\n    1797812100,\n    1797813000,\n    1797813900,\n    1797814800,\n    1797815700,\n    1797816600,\n    1797817500,\n    1797818400,\n    1797819300,\n    1797820200,\n    1797821100,\n    1797822000,\n    1797822900,\n    1797823800,\n    1797824700,\n    1797825600,",
+    "text": "{\n  \"license_info\": \"CC BY 4.0 (creativecommons.org/licenses/by/4.0) from Bundesnetzagentur | SMARD.de\",\n  \"unix_seconds\": [\n    1798671600,\n    1798672500,\n    1798673400,\n    1798674300,\n    1798675200,\n    1798676100,\n    1798677000,\n    1798677900,\n    1798678800,\n    1798679700,\n    1798680600,\n    1798681500,\n    1798682400,\n    1798683300,\n    1798684200,\n    1798685100,\n    1798686000,\n    1798686900,\n    1798687800,\n    1798688700,\n    1798689600,",
     "cut": true
   },
   "eur-lex-cellar": {
@@ -155,7 +155,7 @@
   },
   "gisa-schnittstelle": {
     "url": "https://www.gisa.gv.at/gisa-svc-public/GisaPublicV1.svc/xml/Gewerbe/29111770/Test%20Natperson%2001",
-    "fetched": "2026-12-23T17:17:55.216Z",
+    "fetched": "2026-12-31T11:11:41.471Z",
     "format": "XML",
     "text": "<GewerbeResponse xmlns:i=\"http://www.w3.org/2001/XMLSchema-instance\">\n<Status>\n<Code>2</Code>\n<Beschreibung>Gewerbe mit GISAZahl nicht vorhanden bzw. Name stimmt nicht überein</Beschreibung>\n<Deprecated>false</Deprecated>\n</Status>\n<Gewerbe i:nil=\"true\"/>\n</GewerbeResponse>",
     "cut": false
@@ -183,7 +183,7 @@
   },
   "id-austria-anbindung": {
     "url": "https://idp.id-austria.gv.at/.well-known/openid-configuration",
-    "fetched": "2026-12-23T17:17:55.216Z",
+    "fetched": "2026-12-31T11:11:41.471Z",
     "format": "JSON",
     "text": "{\n  \"authorization_endpoint\": \"https://idp.id-austria.gv.at/auth/idp/profile/oidc/authorize\",\n  \"token_endpoint\": \"https://idp.id-austria.gv.at/auth/idp/profile/oidc/token\",\n  \"issuer\": \"https://idp.id-austria.gv.at\",\n  \"jwks_uri\": \"https://idp.id-austria.gv.at/auth/idp/profile/oidc/keyset\",\n  \"scopes_supported\": [\n    \"openid\",\n    \"profile\"\n  ],\n  \"response_types_supported\": [\n    \"code\"\n  ],\n  \"grant_types_supported\": [\n    \"authorization_code\"\n  ],\n  \"code_challenge_methods_supported\": [\n    \"S256\"\n  ],\n  \"token_endpoint_auth_methods_supported\": [\n    \"client_secret_post\"\n  ],\n  \"subject_types_supported\": [\n    \"public\",\n    \"pairwise\"",
     "cut": true
@@ -232,16 +232,16 @@
   },
   "netzradar-api": {
     "url": "https://netzradar.at/api/v1/status.json",
-    "fetched": "2026-12-23T17:17:55.216Z",
+    "fetched": "2026-12-31T11:11:41.471Z",
     "format": "JSON",
-    "text": "{\n  \"stand\": \"2026-12-23T17:16:02Z\",\n  \"gesamt\": \"ok\",\n  \"kategorien\": [\n    {\n      \"id\": \"dienste\",\n      \"zustand\": \"ok\",\n      \"aktiv\": 0\n    },\n    {\n      \"id\": \"cloud\",\n      \"zustand\": \"ok\",\n      \"aktiv\": 0\n    }\n  ],\n  \"dienste\": [\n    {\n      \"gruppe\": \"Cloud-Dienste\",\n      \"name\": \"Google Cloud Status\",\n      \"grundlage\": \"gemeldet\",\n      \"url\": \"https://status.cloud.google.com/\",\n      \"url_art\": \"status\",\n      \"zustand\": \"ok\"\n    },",
+    "text": "{\n  \"stand\": \"2026-12-31T11:10:02Z\",\n  \"gesamt\": \"ok\",\n  \"kategorien\": [\n    {\n      \"id\": \"dienste\",\n      \"zustand\": \"ok\",\n      \"aktiv\": 0\n    },\n    {\n      \"id\": \"cloud\",\n      \"zustand\": \"ok\",\n      \"aktiv\": 0\n    }\n  ],\n  \"dienste\": [\n    {\n      \"gruppe\": \"Cloud-Dienste\",\n      \"name\": \"Google Cloud Status\",\n      \"grundlage\": \"gemeldet\",\n      \"url\": \"https://status.cloud.google.com/\",\n      \"url_art\": \"status\",\n      \"zustand\": \"ok\"\n    },",
     "cut": true
   },
   "nextbike-gbfs": {
     "url": "https://gbfs.nextbike.net/maps/gbfs/v2/nextbike_wr/de/station_status.json",
-    "fetched": "2026-12-23T17:17:55.216Z",
+    "fetched": "2026-12-31T11:11:41.471Z",
     "format": "JSON",
-    "text": "{\n  \"last_updated\": 1798046273,\n  \"ttl\": 60,\n  \"data\": {\n    \"stations\": [\n      {\n        \"station_id\": \"68577704\",\n        \"num_bikes_available\": 6,\n        \"vehicle_types_available\": [\n          {\n            \"vehicle_type_id\": \"192\",\n            \"count\": 2\n          },\n          {\n            \"vehicle_type_id\": \"348\",\n            \"count\": 4\n          }\n        ],\n        \"num_docks_available\": 9,\n        \"is_installed\": true,\n        \"is_renting\": true,\n        \"is_returning\": true,\n        \"last_reported\": 1798046273\n      },",
+    "text": "{\n  \"last_updated\": 1798715494,\n  \"ttl\": 60,\n  \"data\": {\n    \"stations\": [\n      {\n        \"station_id\": \"68577704\",\n        \"num_bikes_available\": 12,\n        \"vehicle_types_available\": [\n          {\n            \"vehicle_type_id\": \"192\",\n            \"count\": 8\n          },\n          {\n            \"vehicle_type_id\": \"452\",\n            \"count\": 3\n          },\n          {\n            \"vehicle_type_id\": \"348\",\n            \"count\": 1\n          }\n        ],\n        \"num_docks_available\": 5,\n        \"is_installed\": true,",
     "cut": true
   },
   "noe-geoserver": {
@@ -267,7 +267,7 @@
   },
   "onb-labs": {
     "url": "https://lod.onb.ac.at/sparql/akon?query=SELECT%20*%20WHERE%20%7B%3Fs%20%3Fp%20%3Fo%7D%20LIMIT%203&format=json",
-    "fetched": "2026-12-23T17:17:55.216Z",
+    "fetched": "2026-12-31T11:11:41.471Z",
     "format": "JSON",
     "text": "{\n  \"head\": {\n    \"vars\": [\n      \"s\",\n      \"p\",\n      \"o\"\n    ]\n  },\n  \"results\": {\n    \"bindings\": [\n      {\n        \"s\": {\n          \"type\": \"uri\",\n          \"value\": \"http://data.onb.ac.at/AKON/AK001_001\"\n        },\n        \"p\": {\n          \"type\": \"uri\",\n          \"value\": \"http://purl.org/dc/terms/spatial\"\n        },\n        \"o\": {\n          \"type\": \"literal\",\n          \"value\": \"Annaberg\"\n        }\n      },",
     "cut": true
@@ -288,7 +288,7 @@
   },
   "openholidays-api": {
     "url": "https://openholidaysapi.org/PublicHolidays?countryIsoCode=AT&languageIsoCode=DE&validFrom=2027-01-01&validTo=2027-12-31",
-    "fetched": "2026-12-23T17:17:55.216Z",
+    "fetched": "2026-12-31T11:11:41.471Z",
     "format": "JSON",
     "text": "[\n  {\n    \"id\": \"a8827fbc-587a-48b6-8fc9-25a1c9cf2f25\",\n    \"startDate\": \"2027-01-01\",\n    \"endDate\": \"2027-01-01\",\n    \"type\": \"Public\",\n    \"name\": [\n      {\n        \"language\": \"DE\",\n        \"text\": \"Neujahr\"\n      }\n    ],\n    \"regionalScope\": \"National\",\n    \"temporalScope\": \"FullDay\",\n    \"nationwide\": true\n  },\n  {\n    \"id\": \"886497b4-fac6-4ba5-a125-5dc21722866c\",\n    \"startDate\": \"2027-01-06\",\n    \"endDate\": \"2027-01-06\",\n    \"type\": \"Public\",\n    \"name\": [\n      {\n        \"language\": \"DE\",",
     "cut": true
@@ -400,16 +400,16 @@
   },
   "umweltbundesamt-ozon": {
     "url": "https://luft.umweltbundesamt.at/pub/ozonbericht/aktuell.json",
-    "fetched": "2026-12-23T17:17:55.216Z",
+    "fetched": "2026-12-31T11:11:41.471Z",
     "format": "Text",
-    "text": "jsonpResponse([\n{\n \"id\": \"03:2101\",\n \"name\": \"Wiesmath\",\n \"timestamp_utc\": \"Wed, 23 Dec 2026 16:00:00 GMT\",\n \"lat\" : 47.6075,\n \"lon\" : 16.2931,\n \"height\": 738,\n \"state\": \"NÖ\",\n \"ozon1h\": 60,\n \"ozon1hTimestamp_utc\": \"Wed, 23 Dec 2026 16:00:00 GMT\",\n \"ozon8h\": 63,\n \"ozon1hMax\": 69,\n \"ozon1hMaxTimestamp_utc\": \"Wed, 23 Dec 2026 13:00:00 GMT\"\n},\n{\n \"id\": \"01:0309\",\n \"name\": \"Lutzmannsburg Sportplatz\",\n \"timestamp_utc\": \"Wed, 23 Dec 2026 16:00:00 GMT\",\n \"lat\" : 47.4593,\n \"lon\" : 16.6361,\n \"height\": 202,\n \"state\": \"B\",\n \"ozon1h\": 47,",
+    "text": "jsonpResponse([\n{\n \"id\": \"01:0309\",\n \"name\": \"Lutzmannsburg Sportplatz\",\n \"timestamp_utc\": \"Thu, 31 Dec 2026 10:00:00 GMT\",\n \"lat\" : 47.4593,\n \"lon\" : 16.6361,\n \"height\": 202,\n \"state\": \"B\",\n \"ozon1h\": 74,\n \"ozon1hTimestamp_utc\": \"Thu, 31 Dec 2026 10:00:00 GMT\",\n \"ozon8h\": 71,\n \"ozon1hMax\": 74,\n \"ozon1hMaxTimestamp_utc\": \"Thu, 31 Dec 2026 10:00:00 GMT\"\n},\n{\n \"id\": \"03:1102\",\n \"name\": \"Annaberg, Joachimsberg\",\n \"timestamp_utc\": \"Thu, 31 Dec 2026 10:00:00 GMT\",\n \"lat\" : 47.8614,\n \"lon\" : 15.3209,\n \"height\": 880,\n \"state\": \"NÖ\",\n \"ozon1h\": 71,",
     "cut": true
   },
   "vies-uid-pruefung": {
     "url": "https://ec.europa.eu/taxation_customs/vies/rest-api/ms/AT/vat/U18522105",
-    "fetched": "2026-12-23T17:17:55.216Z",
+    "fetched": "2026-12-31T11:11:41.471Z",
     "format": "JSON",
-    "text": "{\n  \"isValid\": true,\n  \"requestDate\": \"2026-12-23T17:17:56.551Z\",\n  \"userError\": \"VALID\",\n  \"name\": \"KSR Group GmbH\",\n  \"address\": \"Im Wirtschaftspark 15\\nAT-3494 Gedersdorf\",\n  \"requestIdentifier\": \"\",\n  \"originalVatNumber\": \"U18522105\",\n  \"vatNumber\": \"U18522105\",\n  \"viesApproximate\": {\n    \"name\": \"---\",\n    \"street\": \"---\",\n    \"postalCode\": \"---\",\n    \"city\": \"---\",\n    \"companyType\": \"---\",\n    \"matchName\": 3,\n    \"matchStreet\": 3,\n    \"matchPostalCode\": 3,\n    \"matchCity\": 3,\n    \"matchCompanyType\": 3\n  }\n}",
+    "text": "{\n  \"isValid\": true,\n  \"requestDate\": \"2026-12-31T11:11:43.897Z\",\n  \"userError\": \"VALID\",\n  \"name\": \"KSR Group GmbH\",\n  \"address\": \"Im Wirtschaftspark 15\\nAT-3494 Gedersdorf\",\n  \"requestIdentifier\": \"\",\n  \"originalVatNumber\": \"U18522105\",\n  \"vatNumber\": \"U18522105\",\n  \"viesApproximate\": {\n    \"name\": \"---\",\n    \"street\": \"---\",\n    \"postalCode\": \"---\",\n    \"city\": \"---\",\n    \"companyType\": \"---\",\n    \"matchName\": 3,\n    \"matchStreet\": 3,\n    \"matchPostalCode\": 3,\n    \"matchCity\": 3,\n    \"matchCompanyType\": 3\n  }\n}",
     "cut": false
   },
   "vogis-geoserver": {
@@ -421,9 +421,9 @@
   },
   "wien-ogd": {
     "url": "https://data.wien.gv.at/daten/geo?service=WFS&version=1.1.0&request=GetFeature&typeName=ogdwien:UBAHNHALTOGD&srsName=EPSG:4326&outputFormat=json&maxFeatures=1",
-    "fetched": "2026-12-21T20:50:46.384Z",
+    "fetched": "2026-12-31T11:11:41.471Z",
     "format": "JSON",
-    "text": "{\n  \"type\": \"FeatureCollection\",\n  \"features\": [\n    {\n      \"type\": \"Feature\",\n      \"id\": \"UBAHNHALTOGD.414549\",\n      \"geometry\": {\n        \"type\": \"Point\",\n        \"coordinates\": [\n          16.3242297,\n          48.16071547\n        ]\n      },\n      \"geometry_name\": \"SHAPE\",\n      \"properties\": {\n        \"OBJECTID\": 414549,\n        \"LINFO\": 6,\n        \"HSTNR\": null,\n        \"HTXT\": \"Am Schöpfwerk\",\n        \"HBEM\": null,\n        \"EROEFFNUNG_JAHR\": 1995,\n        \"EROEFFNUNG_MONAT\": 4,\n        \"SE_ANNO_CAD_DATA\": null\n      }",
+    "text": "{\n  \"type\": \"FeatureCollection\",\n  \"features\": [\n    {\n      \"type\": \"Feature\",\n      \"id\": \"UBAHNHALTOGD.415734\",\n      \"geometry\": {\n        \"type\": \"Point\",\n        \"coordinates\": [\n          16.3242297,\n          48.16071547\n        ]\n      },\n      \"geometry_name\": \"SHAPE\",\n      \"properties\": {\n        \"OBJECTID\": 415734,\n        \"LINFO\": 6,\n        \"HSTNR\": null,\n        \"HTXT\": \"Am Schöpfwerk\",\n        \"HBEM\": null,\n        \"EROEFFNUNG_JAHR\": 1995,\n        \"EROEFFNUNG_MONAT\": 4,\n        \"SE_ANNO_CAD_DATA\": null\n      }",
     "cut": true
   },
   "wien-wmts": {
@@ -442,7 +442,7 @@
   },
   "wiener-linien-stoerungsarchiv": {
     "url": "https://wls.byleo.net/api/disturbances?Lines=U6&FromDate=2026-12-01&ToDate=2026-12-07",
-    "fetched": "2026-12-24T10:35:45.740Z",
+    "fetched": "2026-12-31T11:11:41.471Z",
     "format": "JSON",
     "text": "[\n  {\n    \"id\": \"I20261207-0043\",\n    \"title\": \"U6: Verspätungen\",\n    \"type\": \"Delay\",\n    \"startedAt\": \"2026-12-07T23:33:00\",\n    \"endedAt\": \"2026-12-08T00:04:21.249572\",\n    \"descriptions\": [\n      {\n        \"text\": \"Linie U6: Unregelmäßige Intervalle in Richtung Floridsdorf. Grund: Betriebsstörung.\",\n        \"createdAt\": \"2026-12-07T23:33:00\"\n      }\n    ],\n    \"lines\": [\n      {\n        \"id\": \"U6\",\n        \"type\": \"Metro\",\n        \"displayName\": \"U6\"\n      }\n    ]\n  },\n  {\n    \"id\": \"I20261207-0041\",\n    \"title\": \"U6: Rettungseinsatz\",",
     "cut": true

@@ -286,5 +286,9 @@
   "https://github.com/Grimnog/falter-map-extension": {
     "reason": "Adresse antwortet nicht",
     "date": "2026-12-30"
+  },
+  "https://wgms.ch/data_databaseversions/": {
+    "reason": "Modell: Kein erkennbarer Österreich-Bezug: Die Quelle beschreibt die globale Gletscherdatenbank FoG des WGMS mit Sitz in Zürich, ohne Österreich zu nennen.",
+    "date": "2026-12-31"
   }
 }
