@@ -13,16 +13,17 @@ permissions:
   pages: write
   id-token: write
 
-concurrency:
-  group: pipeline-${{ github.ref }}
-  cancel-in-progress: false
-
+# Two jobs with a queue each: the daily update takes up to 40 minutes, and a push must not wait behind it.
 jobs:
-  build:
+  # Fetches new data once a day and commits it, if the website and the tests still work with it.
+  update:
+    if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
     runs-on: ubuntu-latest
     timeout-minutes: 90
+    concurrency:
+      group: update-${{ github.ref }}
+      cancel-in-progress: false
     outputs:
-      target: ${{ steps.target.outputs.target }}
       failed: ${{ steps.update.outputs.failed }}
     steps:
       - uses: actions/checkout@v4
@@ -39,7 +40,6 @@ jobs:
       # One failing script does not stop the others, see scripts/update.mjs. The last job reports it.
       - name: Katalog aktualisieren
         id: update
-        if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
@@ -52,7 +52,6 @@ jobs:
       # The list in the catalog changes only after the upload, so the website never points to a file that is not there.
       # If the upload fails, the next run tries again. A file of the same day can only be left over from such a run.
       - name: Datensatz-Index hochladen
-        if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
         continue-on-error: true
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
@@ -68,6 +67,56 @@ jobs:
             --notes "Jede Woche eine Parquet-Datei, eine Zeile je Datensatz. Beschreibung: https://agenthub.at/entwickler/#datensaetze"
           gh release upload "$release" "index/$file" --clobber
           cp index/datensaetze.json catalog/datensaetze.json
+
+      # The tests read the real catalog too. New data that breaks them or the website is neither stored nor published:
+      # the site stays as it was the day before, and the red run says so.
+      - run: npm run build
+      - run: npm run check-dist
+      - name: Tests mit den neuen Daten
+        if: steps.update.outcome == 'success'
+        run: npm test
+
+      - name: Änderungen committen
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add catalog
+          if git diff --cached --quiet; then
+            echo "Keine Änderungen."
+          else
+            git commit -m "Katalog automatisch aktualisiert"
+            for attempt in 1 2 3 4 5; do
+              git pull --rebase && git push && exit 0
+              sleep $((attempt * 5))
+            done
+            exit 1
+          fi
+
+  # Always builds the newest state of the branch, not the commit that started the run. Only one run publishes at a time,
+  # so an older build never replaces a newer one. A commit the update job pushes starts no run of its own.
+  publish:
+    needs: update
+    if: ${{ !cancelled() && (needs.update.result == 'success' || needs.update.result == 'skipped') }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    concurrency:
+      group: publish-${{ github.ref }}
+      cancel-in-progress: false
+    outputs:
+      target: ${{ steps.target.outputs.target }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event_name != 'pull_request' && github.ref || '' }}
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm run lint
+      - run: npm run typecheck
+      - run: npm run validate
+      - run: npm test
 
       # Cloudflare as soon as the secret CLOUDFLARE_API_TOKEN exists, otherwise GitHub Pages if active.
       - name: Ziel der Veröffentlichung bestimmen
@@ -100,30 +149,7 @@ jobs:
           fi
           npm run build
 
-      # The tests read the real catalog too. New data that breaks them or the website is neither stored nor published:
-      # the site stays as it was the day before, and the red run says so.
-      - name: Fertige Website prüfen
-        run: npm run check-dist
-      - name: Tests mit den neuen Daten
-        if: steps.update.outcome == 'success'
-        run: npm test
-
-      - name: Änderungen committen
-        if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
-        run: |
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add catalog
-          if git diff --cached --quiet; then
-            echo "Keine Änderungen."
-          else
-            git commit -m "Katalog automatisch aktualisiert"
-            for attempt in 1 2 3 4 5; do
-              git pull --rebase && git push && exit 0
-              sleep $((attempt * 5))
-            done
-            exit 1
-          fi
+      - run: npm run check-dist
 
       - name: Auf Cloudflare veröffentlichen
         if: steps.target.outputs.target == 'cloudflare'
@@ -139,8 +165,8 @@ jobs:
           path: dist
 
   deploy:
-    needs: build
-    if: needs.build.outputs.target == 'pages'
+    needs: publish
+    if: ${{ !cancelled() && needs.publish.outputs.target == 'pages' && needs.publish.result == 'success' }}
     runs-on: ubuntu-latest
     environment:
       name: github-pages
@@ -151,13 +177,13 @@ jobs:
 
   # The website is up to date by now, only one part of the update is missing. A red run makes GitHub send a mail.
   report:
-    needs: build
-    if: needs.build.outputs.failed != ''
+    needs: [update, publish]
+    if: ${{ !cancelled() && needs.update.outputs.failed != '' }}
     runs-on: ubuntu-latest
     permissions: {}
     steps:
       - env:
-          FAILED: ${{ needs.build.outputs.failed }}
+          FAILED: ${{ needs.update.outputs.failed }}
         run: |
           echo "::error::Beim täglichen Lauf fehlgeschlagen: $FAILED. Der Rest ist aktualisiert und veröffentlicht."
           exit 1
