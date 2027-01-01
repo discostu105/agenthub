@@ -1,0 +1,38 @@
+id: austria-smartmeter-for-home-assistant
+name: Austria Smartmeter for Home Assistant
+type: project
+summary: Home-Assistant-Integration, die Strom- und Gasdaten österreichischer Netzbetreiber wie Wiener Netze, Netz NÖ und Salzburg Netz sowie Börsenstrompreise und Tarife einliest. Damit lassen sich das Energie-Dashboard und Verbrauchsauswertungen in Home Assistant aufbauen.
+provider:
+  name: acdcnow
+  level: community
+commercial: false
+ai: false
+urls:
+  home: https://github.com/acdcnow/AustrianSmartMeter-for-Home-Assistant
+  repo: https://github.com/acdcnow/AustrianSmartMeter-for-Home-Assistant
+access:
+  auth: unknown
+  license: GPL-3.0
+  formats:
+    - JSON
+    - CSV
+    - DSMR
+region: AT
+tags:
+  - home-assistant
+  - smartmeter
+  - energie
+  - strom
+keywords:
+  - smart meter
+  - electricity
+  - gas consumption
+  - energy dashboard
+  - home assistant integration
+  - energy community
+  - wiener netze
+  - austria
+provenance:
+  source: github
+  generated: llm
+  added: 2027-01-01

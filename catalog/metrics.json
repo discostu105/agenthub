@@ -34,7 +34,7 @@
   "abfahrtsmonitor-wien": {
     "stars": 0,
     "created": "2026-12-27T20:31:48Z",
-    "pushed": "2026-12-30T18:07:27Z",
+    "pushed": "2027-01-01T13:52:54Z",
     "archived": false,
     "license": "GPL-3.0",
     "language": "Python"
@@ -74,7 +74,7 @@
   "agent-hub-austria": {
     "stars": 5,
     "created": "2026-12-21T11:22:13Z",
-    "pushed": "2026-12-31T11:15:12Z",
+    "pushed": "2027-01-01T22:18:30Z",
     "archived": false,
     "license": "Apache-2.0",
     "language": "JavaScript"
@@ -98,7 +98,7 @@
   "aktionenfitness": {
     "stars": 0,
     "created": "2026-11-20T07:52:56Z",
-    "pushed": "2027-01-01T04:31:44Z",
+    "pushed": "2027-01-01T18:19:11Z",
     "archived": false,
     "license": null,
     "language": "Python"
@@ -130,7 +130,7 @@
   "antville": {
     "stars": 91,
     "created": "2015-04-04T16:11:04Z",
-    "pushed": "2026-12-31T16:09:47Z",
+    "pushed": "2027-01-01T22:16:54Z",
     "archived": false,
     "license": "NOASSERTION",
     "language": "JavaScript"
@@ -170,7 +170,7 @@
   "at-economy-dashboard": {
     "stars": 0,
     "created": "2026-12-22T09:46:38Z",
-    "pushed": "2026-12-31T16:39:44Z",
+    "pushed": "2027-01-01T16:53:45Z",
     "archived": false,
     "license": null,
     "language": "HTML"
@@ -250,7 +250,7 @@
   "austria-map-card-oesterreichkarte-fuer-home-assistant": {
     "stars": 0,
     "created": "2026-10-13T15:02:44Z",
-    "pushed": "2026-12-29T10:29:44Z",
+    "pushed": "2027-01-01T14:23:31Z",
     "archived": false,
     "license": "MIT",
     "language": "TypeScript"
@@ -338,7 +338,7 @@
   "austrian-law-lean": {
     "stars": 11,
     "created": "2026-12-03T15:58:18Z",
-    "pushed": "2027-01-01T10:45:50Z",
+    "pushed": "2027-01-01T22:17:59Z",
     "archived": false,
     "license": "Apache-2.0",
     "language": "Lean"
@@ -514,7 +514,7 @@
   "begutachtungs-monitor": {
     "stars": 4,
     "created": "2026-08-15T18:35:44Z",
-    "pushed": "2027-01-01T00:23:44Z",
+    "pushed": "2027-01-01T19:56:33Z",
     "archived": false,
     "license": "AGPL-3.0",
     "language": "TypeScript"
@@ -530,7 +530,7 @@
   "bergfex-home-assistant": {
     "stars": 22,
     "created": "2025-10-29T17:24:52Z",
-    "pushed": "2026-12-02T18:39:51Z",
+    "pushed": "2027-01-01T21:41:15Z",
     "archived": false,
     "license": "MIT",
     "language": "Python"
@@ -554,7 +554,7 @@
   "bierpreislive": {
     "stars": 0,
     "created": "2026-12-18T12:37:12Z",
-    "pushed": "2027-01-01T07:15:33Z",
+    "pushed": "2027-01-01T18:52:39Z",
     "archived": false,
     "license": null,
     "language": "JavaScript"
@@ -682,7 +682,7 @@
   "derstandard-feeds": {
     "stars": 0,
     "created": "2026-11-28T21:47:10Z",
-    "pushed": "2027-01-01T03:43:41Z",
+    "pushed": "2027-01-01T13:32:27Z",
     "archived": false,
     "license": "MIT",
     "language": "Python"
@@ -890,7 +890,7 @@
   "energy-monitor-explore": {
     "stars": 7,
     "created": "2022-11-09T19:03:14Z",
-    "pushed": "2026-12-31T14:17:56Z",
+    "pushed": "2027-01-01T15:14:57Z",
     "archived": false,
     "license": null,
     "language": "R"
@@ -978,7 +978,7 @@
   "evis-posrednik": {
     "stars": 0,
     "created": "2026-11-20T20:28:29Z",
-    "pushed": "2027-01-01T11:14:52Z",
+    "pushed": "2027-01-01T22:20:21Z",
     "archived": false,
     "license": null,
     "language": "JavaScript"
@@ -1026,7 +1026,7 @@
   "finanzonline-databox": {
     "stars": 1,
     "created": "2025-12-22T16:04:02Z",
-    "pushed": "2026-12-26T22:31:45Z",
+    "pushed": "2027-01-01T16:08:59Z",
     "archived": false,
     "license": "MIT",
     "language": "Python"
@@ -1186,7 +1186,7 @@
   "geizhals-mcp": {
     "stars": 15,
     "created": "2026-08-24T18:06:00Z",
-    "pushed": "2026-12-31T11:41:05Z",
+    "pushed": "2027-01-01T11:54:44Z",
     "archived": false,
     "license": "MIT",
     "language": "Python"
@@ -1330,7 +1330,7 @@
   "german-legal-mcp": {
     "stars": 14,
     "created": "2026-09-08T21:14:11Z",
-    "pushed": "2027-01-01T10:38:33Z",
+    "pushed": "2027-01-01T19:40:00Z",
     "archived": false,
     "license": "GPL-3.0",
     "language": "TypeScript"
@@ -1346,7 +1346,7 @@
   "gesetzgebungsmonitor": {
     "stars": 4,
     "created": "2026-08-15T18:35:44Z",
-    "pushed": "2027-01-01T00:23:44Z",
+    "pushed": "2027-01-01T19:56:33Z",
     "archived": false,
     "license": "AGPL-3.0",
     "language": "TypeScript"
@@ -1394,7 +1394,7 @@
   "gspart-vorarlberg": {
     "stars": 0,
     "created": "2026-10-16T06:25:50Z",
-    "pushed": "2027-01-01T10:24:30Z",
+    "pushed": "2027-01-01T20:55:51Z",
     "archived": false,
     "license": "GPL-3.0",
     "language": "TypeScript"
@@ -1882,7 +1882,7 @@
   "legalize-at": {
     "stars": 13,
     "created": "2026-03-30T22:04:55Z",
-    "pushed": "2026-12-31T18:20:18Z",
+    "pushed": "2027-01-01T18:34:12Z",
     "archived": false,
     "license": "NOASSERTION",
     "language": null
@@ -1962,7 +1962,7 @@
   "marktguru-cli-mcp": {
     "stars": 2,
     "created": "2026-05-30T08:08:25Z",
-    "pushed": "2027-01-01T07:10:59Z",
+    "pushed": "2027-01-01T22:24:27Z",
     "archived": false,
     "license": "MIT",
     "language": "TypeScript"
@@ -2056,9 +2056,9 @@
     "language": "Python"
   },
   "mensa": {
-    "stars": 13,
+    "stars": 14,
     "created": "2020-09-16T19:44:39Z",
-    "pushed": "2026-12-31T15:03:06Z",
+    "pushed": "2027-01-01T15:04:09Z",
     "archived": false,
     "license": "GPL-3.0",
     "language": "Python"
@@ -2194,7 +2194,7 @@
   "netz-ooe-eservice": {
     "stars": 7,
     "created": "2026-04-04T04:41:59Z",
-    "pushed": "2027-01-01T07:03:13Z",
+    "pushed": "2027-01-01T17:49:21Z",
     "archived": false,
     "license": "Apache-2.0",
     "language": "Python"
@@ -2202,7 +2202,7 @@
   "netzblick": {
     "stars": 0,
     "created": "2026-11-17T12:38:09Z",
-    "pushed": "2026-12-31T12:46:46Z",
+    "pushed": "2027-01-01T19:15:38Z",
     "archived": false,
     "license": "NOASSERTION",
     "language": "JavaScript"
@@ -2370,7 +2370,7 @@
   "oeffi-spotti": {
     "stars": 0,
     "created": "2026-12-12T21:01:51Z",
-    "pushed": "2027-01-01T08:55:54Z",
+    "pushed": "2027-01-01T17:12:01Z",
     "archived": false,
     "license": null,
     "language": "Kotlin"
@@ -2498,7 +2498,7 @@
   "openwebmap": {
     "stars": 11,
     "created": "2026-11-19T13:38:33Z",
-    "pushed": "2027-01-01T11:18:19Z",
+    "pushed": "2027-01-01T22:17:04Z",
     "archived": false,
     "license": "AGPL-3.0",
     "language": "TypeScript"
@@ -2648,9 +2648,9 @@
     "language": "PHP"
   },
   "pi": {
-    "stars": 130987,
+    "stars": 131072,
     "created": "2025-08-09T14:03:50Z",
-    "pushed": "2027-01-01T11:18:13Z",
+    "pushed": "2027-01-01T22:24:25Z",
     "archived": false,
     "license": "MIT",
     "language": "TypeScript"
@@ -2794,7 +2794,7 @@
   "python-zamg": {
     "stars": 11,
     "created": "2022-03-15T21:24:32Z",
-    "pushed": "2027-01-01T02:24:24Z",
+    "pushed": "2027-01-01T19:20:55Z",
     "archived": false,
     "license": "MIT",
     "language": "Python"
@@ -3058,7 +3058,7 @@
   "schulwahl-enns": {
     "stars": 0,
     "created": "2026-10-27T13:35:32Z",
-    "pushed": "2026-12-31T21:52:07Z",
+    "pushed": "2027-01-01T21:53:01Z",
     "archived": false,
     "license": "MIT",
     "language": "TypeScript"
@@ -3066,7 +3066,7 @@
   "schulweg-roulette": {
     "stars": 2,
     "created": "2026-12-08T21:40:09Z",
-    "pushed": "2027-01-01T01:51:06Z",
+    "pushed": "2027-01-01T12:35:05Z",
     "archived": false,
     "license": null,
     "language": "Java"
@@ -3114,7 +3114,7 @@
   "smartmeter-austria-kundenschnittstelle": {
     "stars": 5,
     "created": "2022-11-17T09:57:09Z",
-    "pushed": "2026-12-23T07:43:03Z",
+    "pushed": "2027-01-01T20:49:40Z",
     "archived": false,
     "license": "GPL-3.0",
     "language": "Python"
@@ -3176,7 +3176,7 @@
     "language": "Python"
   },
   "steuer-skill": {
-    "stars": 36,
+    "stars": 37,
     "created": "2026-10-28T10:32:03Z",
     "pushed": "2026-10-28T13:23:39Z",
     "archived": false,
@@ -3282,7 +3282,7 @@
   "tankstellen-austria-fuer-home-assistant": {
     "stars": 18,
     "created": "2026-03-31T21:38:07Z",
-    "pushed": "2026-12-30T01:45:00Z",
+    "pushed": "2027-01-01T14:23:51Z",
     "archived": false,
     "license": "MIT",
     "language": "TypeScript"
@@ -3378,7 +3378,7 @@
   "transitous": {
     "stars": 795,
     "created": "2024-02-04T11:42:17Z",
-    "pushed": "2027-01-01T10:45:16Z",
+    "pushed": "2027-01-01T20:09:19Z",
     "archived": false,
     "license": null,
     "language": "Lua"
@@ -3386,7 +3386,7 @@
   "trendecon-data": {
     "stars": 2,
     "created": "2020-05-03T13:46:18Z",
-    "pushed": "2026-12-31T12:25:00Z",
+    "pushed": "2027-01-01T12:45:49Z",
     "archived": false,
     "license": "CC-BY-4.0",
     "language": "R"
@@ -3594,7 +3594,7 @@
   "vienna-transport-ha": {
     "stars": 1,
     "created": "2025-10-12T10:13:25Z",
-    "pushed": "2026-12-31T09:03:03Z",
+    "pushed": "2027-01-01T15:45:35Z",
     "archived": false,
     "license": "MIT",
     "language": "Python"
@@ -3602,7 +3602,7 @@
   "vienna-ubahn-live-map": {
     "stars": 0,
     "created": "2026-09-09T15:48:36Z",
-    "pushed": "2026-12-31T11:40:14Z",
+    "pushed": "2027-01-01T11:36:27Z",
     "archived": false,
     "license": "Apache-2.0",
     "language": "JavaScript"
@@ -3618,7 +3618,7 @@
   "virenradar": {
     "stars": 0,
     "created": "2026-01-13T18:20:44Z",
-    "pushed": "2026-12-30T12:27:03Z",
+    "pushed": "2027-01-01T12:26:18Z",
     "archived": false,
     "license": null,
     "language": "Python"
@@ -3770,7 +3770,7 @@
   "wien-oepnv-feed": {
     "stars": 1,
     "created": "2025-09-13T20:38:53Z",
-    "pushed": "2027-01-01T11:02:09Z",
+    "pushed": "2027-01-01T22:00:57Z",
     "archived": false,
     "license": "MIT",
     "language": "Python"
@@ -3822,6 +3822,14 @@
     "archived": false,
     "license": null,
     "language": "TypeScript"
+  },
+  "wiener-linien-abfahrtsmonitor-plug-play": {
+    "stars": 0,
+    "created": "2027-01-01T00:01:17Z",
+    "pushed": "2027-01-01T00:09:38Z",
+    "archived": false,
+    "license": "MIT",
+    "language": "HTML"
   },
   "wiener-linien-abfahrtsmonitor-walterknizak-debug": {
     "stars": 0,
@@ -3906,7 +3914,7 @@
   "wiener-linien-fuer-home-assistant": {
     "stars": 28,
     "created": "2026-04-20T12:23:41Z",
-    "pushed": "2026-12-30T02:53:39Z",
+    "pushed": "2027-01-01T14:24:03Z",
     "archived": false,
     "license": "MIT",
     "language": "Python"
@@ -3946,7 +3954,7 @@
   "wiener-linien-letzte-abfahrten": {
     "stars": 0,
     "created": "2026-10-21T10:35:58Z",
-    "pushed": "2026-12-31T12:31:50Z",
+    "pushed": "2027-01-01T12:59:15Z",
     "archived": false,
     "license": "NOASSERTION",
     "language": "Python"
@@ -4226,7 +4234,7 @@
   "willhaben-mcp-samxel": {
     "stars": 8,
     "created": "2026-08-22T12:42:08Z",
-    "pushed": "2026-12-31T12:36:50Z",
+    "pushed": "2027-01-01T13:02:47Z",
     "archived": false,
     "license": "MIT",
     "language": "Python"
