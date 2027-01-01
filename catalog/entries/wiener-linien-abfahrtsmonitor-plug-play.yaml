@@ -1,0 +1,35 @@
+id: wiener-linien-abfahrtsmonitor-plug-play
+name: Wiener Linien Abfahrtsmonitor (Plug & Play)
+type: project
+summary: Ein zweisprachiger Echtzeit-Abfahrtsmonitor für die Wiener Linien, der Abfahrten nach RBL-Nummer samt Umsteigelinien und Störungsdetails anzeigt. Er lässt sich als Dashboard auf Android-Tablets, Raspberry Pi oder Desktop über einen lokalen Python-Server betreiben.
+provider:
+  name: Sascha Ehrenberger
+  level: community
+commercial: false
+ai: false
+urls:
+  home: https://github.com/SaschaEhrenberger/wiener-linien-abfahrtsmonitor
+  repo: https://github.com/SaschaEhrenberger/wiener-linien-abfahrtsmonitor
+access:
+  auth: unknown
+  license: MIT
+region: Wien
+tags:
+  - wiener-linien
+  - abfahrtsmonitor
+  - dashboard
+  - python
+  - öffentlicher-verkehr
+keywords:
+  - public transport
+  - departure monitor
+  - vienna transit
+  - real-time departures
+  - rbl
+  - python server
+  - transit dashboard
+  - wiener linien
+provenance:
+  source: github
+  generated: llm
+  added: 2027-01-01

@@ -342,7 +342,7 @@
   },
   "ehyd-tools": {
     "repo": "MarkusPic/ehyd_tools",
-    "checked": "2026-12-31",
+    "checked": "2027-01-01",
     "kind": "package",
     "command": "pip install ehyd-tools",
     "registry": "PyPI",
@@ -771,7 +771,7 @@
   },
   "iobroker-awattar": {
     "repo": "sirjojo69/ioBroker.awattar",
-    "checked": "2026-12-31",
+    "checked": "2027-01-01",
     "kind": "package",
     "command": "npm install iobroker.awattar",
     "registry": "npm",
@@ -866,7 +866,7 @@
   },
   "marktguru-cli-mcp": {
     "repo": "udondan/marktguru",
-    "checked": "2026-12-31",
+    "checked": "2027-01-01",
     "kind": "package",
     "command": "npx @udondan/marktguru",
     "registry": "npm",
@@ -889,7 +889,7 @@
   },
   "matricula-mcp": {
     "repo": "ianderso/matricula-mcp",
-    "checked": "2026-12-31",
+    "checked": "2027-01-01",
     "kind": "package",
     "command": "pip install matricula-mcp",
     "registry": "PyPI",
@@ -1036,7 +1036,7 @@
   },
   "oebb-mcp-server": {
     "repo": "slettmayer/oebb-mcp-server",
-    "checked": "2026-12-31",
+    "checked": "2027-01-01",
     "kind": "package",
     "command": "pip install oebb-mcp-server",
     "registry": "PyPI",
@@ -1686,6 +1686,14 @@
     "kind": "home-assistant",
     "registry": "HACS",
     "page": "https://my.home-assistant.io/redirect/hacs_repository/?owner=rolandzeiner&repository=wiener-linien-austria&category=integration"
+  },
+  "wiener-linien-go-sdk": {
+    "repo": "thekhoo/wiener-linien-go-sdk",
+    "checked": "2027-01-01",
+    "kind": "package",
+    "command": "go get github.com/thekhoo/wiener-linien-go-sdk",
+    "registry": "Go",
+    "page": "https://pkg.go.dev/github.com/thekhoo/wiener-linien-go-sdk"
   },
   "wiener-linien-ha-dashboard": {
     "repo": "thoebert/Wiener-Linien-HA-Dashboard",
