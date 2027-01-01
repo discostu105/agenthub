@@ -15,9 +15,34 @@ permissions:
 
 # Two jobs with a queue each: the daily update takes up to 40 minutes, and a push must not wait behind it.
 jobs:
+  # GitHub's schedule comes hours late and is only the fallback: the Worker asks for the update on time (mcp/cron.mjs).
+  # If that run of today is done or still busy, the scheduled one has nothing to do.
+  due:
+    if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-latest
+    permissions:
+      actions: read
+    outputs:
+      update: ${{ steps.due.outputs.update }}
+    steps:
+      - id: due
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          EVENT: ${{ github.event_name }}
+        run: |
+          done=0
+          if [ "$EVENT" = schedule ]; then
+            # If the question fails, the update runs: once too often is better than not at all.
+            done=$(gh run list --repo "$GITHUB_REPOSITORY" --workflow pipeline.yml --event workflow_dispatch --branch main \
+              --created "$(date -u +%F)" --json status,conclusion \
+              --jq '[.[] | select(.status != "completed" or .conclusion == "success")] | length') || done=0
+          fi
+          if [ "$done" = 0 ]; then echo "update=true" >> "$GITHUB_OUTPUT"; else echo "Heute schon aktualisiert."; fi
+
   # Fetches new data once a day and commits it, if the website and the tests still work with it.
   update:
-    if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
+    needs: due
+    if: needs.due.outputs.update == 'true'
     runs-on: ubuntu-latest
     timeout-minutes: 90
     concurrency:

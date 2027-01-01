@@ -22,7 +22,7 @@ Quellen ──► Agent-Pipeline ──► Git-Repo ──► Build ──► We
  Issues)      hart prüfen)       je Eintrag)   Reihung)
 ```
 
-Der Workflow `.github/workflows/pipeline.yml` läuft täglich und bei jedem Push. Der tägliche Lauf führt mit `scripts/update.mjs` einen Schritt nach dem anderen aus. Daten holen und Veröffentlichen sind zwei Jobs mit eigener Warteschlange: Ein Push geht auch während des täglichen Laufs sofort online, und veröffentlicht wird immer der neueste Stand des Zweigs.
+Der Workflow `.github/workflows/pipeline.yml` läuft täglich und bei jedem Push. Der tägliche Lauf führt mit `scripts/update.mjs` einen Schritt nach dem anderen aus. Daten holen und Veröffentlichen sind zwei Jobs mit eigener Warteschlange: Ein Push geht auch während des täglichen Laufs sofort online, und veröffentlicht wird immer der neueste Stand des Zweigs. Pünktlich stößt ihn ein Cron des Workers an (siehe Einrichten), der Zeitplan von GitHub kommt Stunden später und springt nur ein, wenn das nicht geklappt hat.
 Fällt einer aus oder braucht er länger als 30 Minuten, bekommt der Katalog den Stand vor diesem Schritt zurück und der nächste ist dran. Die Website erscheint trotzdem, der Lauf endet danach rot und nennt den Schritt.
 
 | Schritt | Skript | Ergebnis |
@@ -96,7 +96,8 @@ Die Suche im Katalog läuft vollständig im Browser. `site/search.js` enthält d
      in `site.config.json` `url` setzen und die Variable `SITE_URL` löschen. Die Adresse des MCP-Servers ist dann `<url>/mcp`.
    - Ohne Cloudflare-Secret veröffentlicht die Pipeline wie bisher auf GitHub Pages (Settings > Pages > Source: „GitHub Actions“).
 2. **Sprachmodell:** Unter Settings > Secrets and variables > Actions das Secret `ANTHROPIC_API_KEY` oder `OPENROUTER_API_KEY` anlegen. Sind beide da, gilt das erste. Ohne Schlüssel läuft alles außer der Aufnahme neuer Einträge. Über die Variable `ENRICH_MAX` lässt sich begrenzen, wie viele Kandidaten pro Lauf verarbeitet werden (Standard 5).
-3. **Impressum und Datenschutz:** Name, Adresse und E-Mail stehen in `site.config.json` unter `owner`, die Texte in `scripts/seiten/rechtliches.mjs`. Wer den Katalog selbst betreibt, trägt dort die eigenen Angaben ein.
+3. **Pünktlicher Tageslauf (freiwillig):** GitHub startet geplante Läufe oft Stunden zu spät. Deshalb fragt ein Cron des Workers um 03:17 UTC nach dem Lauf (`mcp/cron.mjs`). Dafür unter GitHub > Settings > Developer settings ein Fine-grained Token nur für dieses Repository mit der Berechtigung „Actions: Read and write“ anlegen und als Secret `GITHUB_DISPATCH_TOKEN` beim Worker hinterlegen (`npx wrangler secret put GITHUB_DISPATCH_TOKEN`). Läuft das Token ab, greift wieder der Zeitplan von GitHub. Wer das Repository kopiert, trägt in `wrangler.toml` unter `GITHUB_REPO` das eigene ein.
+4. **Impressum und Datenschutz:** Name, Adresse und E-Mail stehen in `site.config.json` unter `owner`, die Texte in `scripts/seiten/rechtliches.mjs`. Wer den Katalog selbst betreibt, trägt dort die eigenen Angaben ein.
 
 ## MCP-Server
 

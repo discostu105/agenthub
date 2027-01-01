@@ -13,6 +13,13 @@ routes = [
   { pattern = "www.agenthub.at", custom_domain = true },
 ]
 
+# The daily update, at the time the schedule in the workflow names. It needs the secret GITHUB_DISPATCH_TOKEN, see mcp/cron.mjs.
+[triggers]
+crons = ["17 3 * * *"]
+
+[vars]
+GITHUB_REPO = "discostu105/agenthub"
+
 [assets]
 directory = "./dist"
 binding = "ASSETS"

@@ -1,4 +1,5 @@
 // Minimal stateless MCP server (Streamable HTTP, JSON responses) for Cloudflare Workers.
+import { startUpdate } from './cron.mjs';
 import { LIVE_TOOLS, LIVE_FOR, isLiveTool, callLive } from './live.mjs';
 import { clampInt } from './live/shared.mjs';
 import { GOOD, answers, brief, contentPage, createSearch, worthShowing } from './search.mjs';
@@ -545,6 +546,9 @@ async function answer(request, env, ctx) {
 
 // Agents read every answer as JSON, so a failure is one too, with the headers a browser needs to see it.
 export default {
+  async scheduled(controller, env) {
+    await startUpdate(env);
+  },
   async fetch(request, env, ctx) {
     try {
       return await answer(request, env, ctx);
