@@ -8,7 +8,7 @@
   },
   "aufstiegshilfen-tirol": {
     "url": "https://services3.arcgis.com/hG7UfxX49PQ8XkXh/arcgis/rest/services/Aufstiegshilfen/FeatureServer/0/query?where=1%3D1&outFields=*&resultRecordCount=1&f=geojson",
-    "fetched": "2026-12-26T10:15:06.401Z",
+    "fetched": "2027-01-02T10:34:16.527Z",
     "format": "JSON",
     "text": "{\n  \"type\": \"FeatureCollection\",\n  \"properties\": {\n    \"exceededTransferLimit\": true\n  },\n  \"features\": [\n    {\n      \"type\": \"Feature\",\n      \"id\": 1,\n      \"geometry\": {\n        \"type\": \"LineString\",\n        \"coordinates\": [\n          \"…\"\n        ]\n      },\n      \"properties\": {\n        \"STAND\": 1675339614000,\n        \"OBJECTID\": 1,\n        \"OBJEKT\": \"SCHL\",\n        \"UPDATETIMESTAMP\": 1775341868000,\n        \"STAETTE_ID\": 292,\n        \"STAETTE_NAME\": \"Galtwiesenlift\",\n        \"ANLAGE_NAME\": null,\n        \"ATTR_SCHRAEGELAENGE\": 425,",
     "cut": true
@@ -29,21 +29,21 @@
   },
   "basg-vertriebseinschraenkungen": {
     "url": "https://www.basg.gv.at/fileadmin/uploadVERE/VertriebseinschraenkungenASP.xml",
-    "fetched": "2026-12-26T10:15:06.401Z",
+    "fetched": "2027-01-02T10:34:16.527Z",
     "format": "XML",
-    "text": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<VEASP xmlns:vc=\"http://www.w3.org/2007/XMLSchema-versioning\" xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\" xsi:noNamespaceSchemaLocation=\"veasp.xsd\">\n<Meta version=\"1\" countryScope=\"AUT\" producedOn=\"2026-12-26T02:00:13\">\n<Author>AGES</Author>\n<Notes>\n</Notes>\n<MD5sum>AD842AC942069E7E7C300CD22A40871D</MD5sum>\n</Meta>\n<Packungen>\n<Packung PZN=\"3508325\" Zulassungsnummer=\"1-26756\" Datum_Meldung=\"2026-04-09\" Datum_letzte_Aenderung=\"2026-07-08\" Beginn_Vertriebseinschraenkung=\"2026-04-10\">\n<Bezeichnung_Arzneispezialitaet>Grazax 75.000 SQ-T - Lyophilisat zur sublingualen Anwendung</Bezeichnung_Arzneispezialitaet>\n<Status>eingeschränkt verfügbar</Status>\n<Staerke>75000</Staerke>\n<Unit>SQ-T</Unit>\n<ATCCodes>V01AA02</ATCCodes>\n<Darreichungsform>Lyophilisat zur sublingualen Anwendung</Darreichungsform>\n<Parallelexportverbot>Ja</Parallelexportverbot>\n<Packungsgroesse>30</Packungsgroesse>\n<Packungseinheit>Stück</Packungseinheit>\n<Packungscontainer>Schachtel, Blisterpackung</Packungscontainer>\n<Packungsbeschreibung>30 (3 x 10) Stück in Aluminiumblisterstreifen mit entfernbarer Aluminiumfolie</Packungsbeschreibung>",
+    "text": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<VEASP xmlns:vc=\"http://www.w3.org/2007/XMLSchema-versioning\" xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\" xsi:noNamespaceSchemaLocation=\"veasp.xsd\">\n<Meta version=\"1\" countryScope=\"AUT\" producedOn=\"2027-01-02T02:00:10\">\n<Author>AGES</Author>\n<Notes>\n</Notes>\n<MD5sum>7902947390DBE7D2C66E6B195D28AD9A</MD5sum>\n</Meta>\n<Packungen>\n<Packung PZN=\"0041269\" Zulassungsnummer=\"13968\" Datum_Meldung=\"2023-12-18\" Datum_letzte_Aenderung=\"2023-12-18\" Beginn_Vertriebseinschraenkung=\"2023-11-01\">\n<Bezeichnung_Arzneispezialitaet>Pankreoflat - Dragees</Bezeichnung_Arzneispezialitaet>\n<Status>Nicht verfügbar</Status>\n<Staerke>\n</Staerke>\n<Unit>\n</Unit>\n<ATCCodes>A09AA02</ATCCodes>\n<Darreichungsform>überzogene Tablette</Darreichungsform>\n<Parallelexportverbot>Nein</Parallelexportverbot>\n<Packungsgroesse>50</Packungsgroesse>\n<Packungseinheit>Stück</Packungseinheit>\n<Packungscontainer>Behältnis, Schachtel</Packungscontainer>\n<Packungsbeschreibung>50 Stück</Packungsbeschreibung>\n<Melder>Pharmaselect International Beteiligungs GmbH, Ernst-Melchior-Gasse 20, 1020 Wien, Österreich</Melder>",
     "cut": true
   },
   "biodiversitaetsatlas": {
     "url": "https://biocache.biodiversityatlas.at/ws/occurrences/search?q=Marmota%20marmota&pageSize=1",
-    "fetched": "2026-12-26T10:15:06.401Z",
+    "fetched": "2027-01-02T10:34:16.527Z",
     "format": "JSON",
     "text": "{\n  \"pageSize\": 1,\n  \"startIndex\": 0,\n  \"totalRecords\": 7100,\n  \"sort\": \"score\",\n  \"dir\": \"asc\",\n  \"status\": \"OK\",\n  \"occurrences\": [\n    {\n      \"uuid\": \"20f1e345-75fd-4003-9bf3-84a0a71fa660\",\n      \"occurrenceID\": \"1137145175\",\n      \"dataHubUid\": [\n        \"dh0\",\n        \"dh5\"\n      ],\n      \"institutionUid\": \"in4\",\n      \"raw_institutionCode\": \"HNS\",\n      \"institutionName\": \"Haus der Natur Salzburg\",\n      \"collectionUid\": \"co2\",\n      \"raw_collectionCode\": \"BDDB_HNS\",\n      \"collectionName\": \"Biodiversitätsdatenbank Salzburg\",\n      \"raw_catalogNumber\": \"BD963F45-D2D3-48CE-8172-68049AB86775\",\n      \"taxonConceptID\": \"735R2\",\n      \"occurrenceYear\": 1325376000000,",
     "cut": true
   },
   "cert-at-feeds": {
     "url": "https://www.cert.at/cert-at.de.warnings.rss_2.0.xml",
-    "fetched": "2026-12-26T10:15:06.401Z",
+    "fetched": "2027-01-02T10:34:16.527Z",
     "format": "XML",
     "text": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<rss xmlns:dc=\"http://purl.org/dc/elements/1.1/\" version=\"2.0\">\n<channel>\n<title>CERT.at - Warnungen</title>\n<link>https://www.cert.at</link>\n<description>Dieser Feed beinhaltet alle Warnungen von www.CERT.at</description>\n<item>\n<title>Weitere kritische Sicherheitslücke in Microsoft Internet Information Services (IIS) - aktiv ausgenutzt - Updates verfügbar</title>\n<link>https://www.cert.at/de/warnungen/2026/12/weitere-kritische-sicherheitslucke-in-microsoft-internet-information-services-iis-aktiv-ausgenutzt-updates-verfu…\n<description>&lt;p class=&quot;block&quot;&gt;11. Dezember 2026&lt;/p&gt;&#13;\n&lt;h2 class=&quot;block&quot;&gt;Beschreibung&lt;/h2&gt;&#13;\n&lt;p class=&quot;block&quot;&gt;Microsoft hat au&amp;szlig;erhalb des regul&amp;auml;ren Patch-Zyklus Sicherheitsupdates f&amp;uuml;r eine Schwachstelle in de…\n&lt;p class=&quot;block&quot;&gt;CVE-Nummer(n):&amp;nbsp;CVE-2026-105519&lt;/p&gt;&#13;\n&lt;p class=&quot;block&quot;&gt;CVSS Base Score: 8.1&lt;/p&gt;&#13;\n&lt;h2 class=&quot;block&quot;&gt;Auswirkungen&lt;/h2&gt;&#13;",
     "cut": true
@@ -120,9 +120,9 @@
   },
   "gbif-austria": {
     "url": "https://api.gbif.org/v1/occurrence/search?country=AT&limit=1",
-    "fetched": "2026-12-26T10:15:06.401Z",
+    "fetched": "2027-01-02T10:34:16.527Z",
     "format": "JSON",
-    "text": "{\n  \"offset\": 0,\n  \"limit\": 1,\n  \"endOfRecords\": false,\n  \"count\": 20134757,\n  \"results\": [\n    {\n      \"key\": 5937961378,\n      \"datasetKey\": \"6ac3f774-d9fb-4796-b3e9-92bf6c81c084\",\n      \"publishingOrgKey\": \"bb646dff-a905-4403-a49b-6d378c2cf0d9\",\n      \"datasetCategory\": [\n        \"CitizenScience\"\n      ],\n      \"installationKey\": \"36cae45c-1983-48be-9cf9-0672c4a60612\",\n      \"hostingOrganizationKey\": \"bb646dff-a905-4403-a49b-6d378c2cf0d9\",\n      \"publishingCountry\": \"DE\",\n      \"protocol\": \"BIOCASE\",\n      \"lastCrawled\": \"2026-11-25T22:33:40.092+00:00\",\n      \"lastParsed\": \"2026-11-26T00:14:19.683+00:00\",\n      \"crawlId\": 447,\n      \"extensions\": {},\n      \"basisOfRecord\": \"HUMAN_OBSERVATION\",\n      \"occurrenceStatus\": \"DETECTED\",\n      \"classifications\": {",
+    "text": "{\n  \"offset\": 0,\n  \"limit\": 1,\n  \"endOfRecords\": false,\n  \"count\": 20149416,\n  \"results\": [\n    {\n      \"key\": 5937961378,\n      \"datasetKey\": \"6ac3f774-d9fb-4796-b3e9-92bf6c81c084\",\n      \"publishingOrgKey\": \"bb646dff-a905-4403-a49b-6d378c2cf0d9\",\n      \"datasetCategory\": [\n        \"CitizenScience\"\n      ],\n      \"installationKey\": \"36cae45c-1983-48be-9cf9-0672c4a60612\",\n      \"hostingOrganizationKey\": \"bb646dff-a905-4403-a49b-6d378c2cf0d9\",\n      \"publishingCountry\": \"DE\",\n      \"protocol\": \"BIOCASE\",\n      \"lastCrawled\": \"2026-11-25T22:33:40.092+00:00\",\n      \"lastParsed\": \"2026-11-26T00:14:19.683+00:00\",\n      \"crawlId\": 447,\n      \"extensions\": {},\n      \"basisOfRecord\": \"HUMAN_OBSERVATION\",\n      \"occurrenceStatus\": \"DETECTED\",\n      \"classifications\": {",
     "cut": true
   },
   "geosphere-data-hub": {
@@ -204,9 +204,9 @@
   },
   "lawinen-wetterstationen": {
     "url": "https://static.avalanche.report/weather_stations/stations.geojson",
-    "fetched": "2026-12-26T10:15:06.401Z",
+    "fetched": "2027-01-02T10:34:16.527Z",
     "format": "JSON",
-    "text": "{\n  \"features\": [\n    {\n      \"id\": \"01766df3-cdec-b653-3d29-9a1acf03a479\",\n      \"geometry\": {\n        \"coordinates\": [\n          11.132125,\n          47.243247,\n          2419\n        ],\n        \"type\": \"Point\"\n      },\n      \"properties\": {\n        \"LD\": 767.6,\n        \"LT\": 1.2,\n        \"LT_MAX\": 1.2,\n        \"LT_MIN\": -1.9,\n        \"LWD-Region\": \"AT-07-09 Grieskogelgruppe\",\n        \"N24\": 0,\n        \"N48\": 0,\n        \"N6\": 0,\n        \"N72\": 0,\n        \"RH\": 84,\n        \"TD\": -1.196,",
+    "text": "{\n  \"features\": [\n    {\n      \"id\": \"01766df3-cdec-b653-3d29-9a1acf03a479\",\n      \"geometry\": {\n        \"coordinates\": [\n          11.132125,\n          47.243247,\n          2419\n        ],\n        \"type\": \"Point\"\n      },\n      \"properties\": {\n        \"LD\": 735,\n        \"LT\": -8.7,\n        \"LT_MAX\": -4.7,\n        \"LT_MIN\": -9.3,\n        \"LWD-Region\": \"AT-07-09 Grieskogelgruppe\",\n        \"N24\": 0,\n        \"N48\": 0,\n        \"N6\": 0,\n        \"N72\": 0,\n        \"RH\": 91,\n        \"TD\": -9.896,",
     "cut": true
   },
   "lfrz-inspire-geodienste": {
@@ -351,7 +351,7 @@
   },
   "snowgrid-klima": {
     "url": "https://dataset.api.hub.geosphere.at/v1/grid/historical/snowgrid_cl-v2-1d-1km?parameters=snow_depth&start=2026-12-20T00:00&end=2026-12-20T00:00&bbox=47.2,11.3,47.22,11.33&output_format=geojson",
-    "fetched": "2026-12-26T10:15:06.401Z",
+    "fetched": "2027-01-02T10:34:16.527Z",
     "format": "JSON",
     "text": "{\n  \"media_type\": \"application/json\",\n  \"type\": \"FeatureCollection\",\n  \"version\": \"v1\",\n  \"timestamps\": [\n    \"2026-12-20T00:00+00:00\"\n  ],\n  \"features\": [\n    {\n      \"type\": \"Feature\",\n      \"geometry\": {\n        \"type\": \"Point\",\n        \"coordinates\": [\n          11.306328773498535,\n          47.207557678222656\n        ]\n      },\n      \"properties\": {\n        \"parameters\": {\n          \"snow_depth\": {\n            \"name\": \"total snow depth\",\n            \"unit\": \"m\",\n            \"data\": [\n              0.39",
     "cut": true

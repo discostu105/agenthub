@@ -113,6 +113,13 @@
     "registry": "HACS",
     "page": "https://my.home-assistant.io/redirect/hacs_repository/?owner=slettmayer&repository=austria-public-transport&category=integration"
   },
+  "austria-smartmeter-for-home-assistant": {
+    "repo": "acdcnow/AustrianSmartMeter-for-Home-Assistant",
+    "checked": "2027-01-02",
+    "kind": "home-assistant",
+    "registry": "HACS",
+    "page": "https://my.home-assistant.io/redirect/hacs_repository/?owner=acdcnow&repository=AustrianSmartMeter-for-Home-Assistant&category=integration"
+  },
   "austria-transit-home-assistant": {
     "repo": "nedimat/Austria-Public-Transit-Home-Assistant",
     "checked": "2026-12-24",
@@ -342,7 +349,7 @@
   },
   "ehyd-tools": {
     "repo": "MarkusPic/ehyd_tools",
-    "checked": "2027-01-01",
+    "checked": "2027-01-02",
     "kind": "package",
     "command": "pip install ehyd-tools",
     "registry": "PyPI",
@@ -771,7 +778,7 @@
   },
   "iobroker-awattar": {
     "repo": "sirjojo69/ioBroker.awattar",
-    "checked": "2027-01-01",
+    "checked": "2027-01-02",
     "kind": "package",
     "command": "npm install iobroker.awattar",
     "registry": "npm",
@@ -866,7 +873,7 @@
   },
   "marktguru-cli-mcp": {
     "repo": "udondan/marktguru",
-    "checked": "2027-01-01",
+    "checked": "2027-01-02",
     "kind": "package",
     "command": "npx @udondan/marktguru",
     "registry": "npm",
@@ -889,7 +896,7 @@
   },
   "matricula-mcp": {
     "repo": "ianderso/matricula-mcp",
-    "checked": "2027-01-01",
+    "checked": "2027-01-02",
     "kind": "package",
     "command": "pip install matricula-mcp",
     "registry": "PyPI",
@@ -1036,7 +1043,7 @@
   },
   "oebb-mcp-server": {
     "repo": "slettmayer/oebb-mcp-server",
-    "checked": "2027-01-01",
+    "checked": "2027-01-02",
     "kind": "package",
     "command": "pip install oebb-mcp-server",
     "registry": "PyPI",
